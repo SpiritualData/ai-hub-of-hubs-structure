@@ -36,7 +36,7 @@ TERMS_IN_DIGEST = 4
 class Slice:
     """What of one source is worth reading: an inclusive date window (``YYYY-MM-DD``, a note's day is its ``due`` else its ``timestamp``), the statuses wanted (empty is
     any), the words the request is about and the order of the result (``rank``, ``soonest`` due first, ``latest`` first). An empty slice is the whole source: a step
-    that is that broad is marked so in the plan (``Step.broad``)."""
+    that is that broad is marked so in the plan (``ReadStep.broad``)."""
     window_start: str = ""
     window_end: str = ""
     statuses: Tuple[str, ...] = ()
@@ -67,7 +67,7 @@ class Source:
 
 
 @dataclass(frozen=True)
-class Step:
+class ReadStep:
     source: str
     slice: Slice
     why: str = ""
@@ -80,7 +80,7 @@ class Step:
 @dataclass
 class Plan:
     """What will be read, and by whom it was decided (``model`` or ``code``)."""
-    steps: List[Step] = field(default_factory=list)
+    steps: List[ReadStep] = field(default_factory=list)
     planned_by: str = "code"
     problem: str = ""
 
@@ -109,7 +109,7 @@ At most {most} steps. A source the request does not bear on is left out. Do not 
 def code_plan(request: str, sources: Sequence[Source]) -> Plan:
     """The fallback plan: every source read for the request's own words, no window (ranked and bounded afterwards)."""
     words = tuple(dict.fromkeys(t for t in tokens(request) if len(t) > 2))[:8]
-    return Plan([Step(s.name, Slice(terms=words), "the request's own words") for s in sources][:MAX_STEPS], "code")
+    return Plan([ReadStep(s.name, Slice(terms=words), "the request's own words") for s in sources][:MAX_STEPS], "code")
 
 
 def plan_retrieval(ask: Optional[Callable[[str], str]], request: str, sources: Sequence[Source], today: Optional[date] = None) -> Plan:
@@ -129,7 +129,7 @@ def plan_retrieval(ask: Optional[Callable[[str], str]], request: str, sources: S
         fallback.problem = f"the read plan was not made ({type(error).__name__})"
         return fallback
     known = {s.name for s in sources}
-    steps: List[Step] = []
+    steps: List[ReadStep] = []
     for item in (data.get("steps") or [])[:MAX_STEPS]:
         if not isinstance(item, Mapping) or item.get("source") not in known:
             continue
@@ -137,7 +137,7 @@ def plan_retrieval(ask: Optional[Callable[[str], str]], request: str, sources: S
         found = Slice(valid_day(item.get("window_start")), valid_day(item.get("window_end")),
                       tuple(str(s).lower() for s in (item.get("statuses") or []) if str(s).strip()),
                       tuple(str(t).lower() for t in (item.get("terms") or []) if str(t).strip())[:10], order)
-        steps.append(Step(str(item["source"]), found, str(item.get("why") or "")[:120]))
+        steps.append(ReadStep(str(item["source"]), found, str(item.get("why") or "")[:120]))
     if not steps and (data.get("steps") or []) == []:
         return Plan([], "model")          # the model judged that nothing here bears on the request
     return Plan(steps, "model") if steps else fallback
@@ -313,4 +313,4 @@ def shortlist(notes: Sequence[Note], slice_: Slice = Slice(), request: str = "",
     return out
 
 
-__all__ = ["Slice", "Source", "Step", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores"]
+__all__ = ["Slice", "Source", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores"]
