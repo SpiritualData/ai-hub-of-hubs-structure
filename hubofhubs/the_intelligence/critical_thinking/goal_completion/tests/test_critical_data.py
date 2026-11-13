@@ -37,11 +37,14 @@ def test_the_helpers_read_structure_only():
     assert critical_data.unread_sources(None) == []
 
 
-def test_a_declaration_keeps_only_the_menu_items_the_model_names_and_declares_nothing_without_a_menu_or_on_an_outage():
+def test_a_source_is_declared_only_when_both_views_name_it_and_nothing_is_declared_without_a_menu_or_on_an_outage():
     menu = [{"id": "waiting-on-people", "what": "asks that wait on a person"}, {"id": "calendar", "what": "events"}]
-    named = critical_data.declare("who is blocked?", menu, lambda prompt: 'sure {"depends_on": ["waiting-on-people", "invented"]}')
+
+    def both(prompt):
+        return '{"needed": ["waiting-on-people", "invented"]}' if "WITHOUT reading" in prompt else '{"about": ["waiting-on-people", "calendar"]}'
+    named = critical_data.declare("who is blocked?", menu, both)
     assert [i["source"] for i in named] == ["waiting-on-people"] and named[0]["consulted"] is False
-    assert critical_data.declare("when is the page due?", menu, lambda prompt: '{"depends_on": []}') == []
+    assert critical_data.declare("when is the page due?", menu, lambda prompt: '{"needed": [], "about": ["waiting-on-people"]}') == []      # one view alone does not declare it
     assert critical_data.declare("anything", [], lambda prompt: "must not be called") == []
 
     def outage(prompt):

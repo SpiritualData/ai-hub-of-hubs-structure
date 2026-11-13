@@ -51,12 +51,21 @@ def reason_unread(raw: Any) -> str:
 # Each is ONE narrow question to the fast tier (``ask`` takes a prompt and returns text), answered as JSON the code parses: the model's words are never matched against anything.
 # A failed call or an unusable reply is "not judged" (``None`` or no declaration), never a verdict, so an outage cannot make a goal met or unmet.
 
-DECLARE_PROMPT = """A person asked: {request}
+NEED_PROMPT = """A person asked: {request}
 
-These sources are available. A source is DEPENDED ON only when the request cannot be answered correctly without reading it; a source that is merely related, or that the request does not need, is not.
+These sources are available:
 {menu}
 
-Reply with JSON only: {{"depends_on": [<ids of the sources the request depends on, from the list, possibly none>]}}. Never use em dashes."""
+For each source: could the request be answered correctly WITHOUT reading it? List only the sources whose content the answer must state or rest on. A source that is merely related to the topic, or that could add background, is not needed: when in doubt, leave it out.
+Reply with JSON only: {{"needed": [<ids, possibly none>]}}. Never use em dashes."""
+
+ABOUT_PROMPT = """A person asked: {request}
+
+These sources are available:
+{menu}
+
+For each source: is the SUBJECT of what the person asked the very thing the source holds (not a neighbouring topic, not something the answer might mention in passing)? List only those.
+Reply with JSON only: {{"about": [<ids, possibly none>]}}. Never use em dashes."""
 
 JUDGE_PROMPT = """A person asked for this (the request as understood): {request}
 
@@ -82,22 +91,28 @@ def parsed(reply: Any) -> Dict[str, Any]:
 
 
 def declare(request: str, menu: Any, ask: Any) -> List[Dict[str, Any]]:
-    """The items of ``menu`` (mappings with ``id`` and ``what``) the request depends on, as declared items (not yet consulted). No menu means nothing is asked and nothing is declared."""
+    """The items of ``menu`` (mappings with ``id`` and ``what``) the request depends on, as declared items (not yet consulted). A source is declared only when two independent
+    narrow questions both name it (does the answer NEED it, and is the request ABOUT what it holds), run side by side, the way Focus Context keeps a note: one view alone
+    over-selects. No menu means nothing is asked and nothing is declared; an outage or an unusable reply declares nothing."""
     items = [m for m in (menu if isinstance(menu, (list, tuple)) else ()) if isinstance(m, Mapping) and str(m.get("id") or "").strip()]
     if not items or not str(request or "").strip():
         return []
     listing = "\n".join(f"- {m['id']}: {str(m.get('what') or '').strip()}" for m in items)
-    try:
-        said = parsed(ask(DECLARE_PROMPT.format(request=str(request).strip()[:1500], menu=listing)))
-    except Exception:  # noqa: BLE001 -- an outage declares nothing; the answer check still runs
-        return []
-    chosen = said.get("depends_on")
     known = {str(m["id"]): m for m in items}
-    out: List[Dict[str, Any]] = []
-    for source in chosen if isinstance(chosen, list) else ():
-        if str(source) in known and str(source) not in {o["source"] for o in out}:
-            out.append({"source": str(source), "why": str(known[str(source)].get("what") or "").strip(), "consulted": False, "unreadable": False})
-    return out
+    asked = str(request).strip()[:1500]
+
+    def view(prompt: str, key: str) -> set:
+        try:
+            said = parsed(ask(prompt.format(request=asked, menu=listing)))
+        except Exception:  # noqa: BLE001 -- an outage names nothing
+            return set()
+        names = said.get(key)
+        return {str(x) for x in names if str(x) in known} if isinstance(names, list) else set()
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        need, about = (f.result() for f in (pool.submit(view, NEED_PROMPT, "needed"), pool.submit(view, ABOUT_PROMPT, "about")))
+    return [{"source": str(m["id"]), "why": str(m.get("what") or "").strip(), "consulted": False, "unreadable": False}
+            for m in items if str(m["id"]) in need and str(m["id"]) in about]
 
 
 def judge_answer(request: str, answer: str, ask: Any) -> Dict[str, Any]:
