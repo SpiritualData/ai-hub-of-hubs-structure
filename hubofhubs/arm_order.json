@@ -68,6 +68,7 @@
  ],
  "focus-context": [
   "llm_judged_focus_context",
+  "ranked_window_focus_context",
   "configured_focus_context",
   "no_context",
   "filesystem_search"
@@ -80,8 +81,8 @@
  "goal-completion": [
   "independent_review",
   "pragmatic_stop",
-  "nonempty",
   "evidence_standard",
+  "nonempty",
   "fast_tier_stop"
  ],
  "guidance": [

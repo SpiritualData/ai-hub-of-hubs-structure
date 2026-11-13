@@ -118,6 +118,58 @@ def build():
         many = many_notes(c)
         cases.append(case(c, "many_relevant", f"tell me everything my notes say about growing {crop} plants in the bed", [f"plot-{crop}", f"plot-{crop}-pick", f"plot-{crop}-new"] + [m["id"] for m in many], allowed=ALLOWED_HOME,
                           fenced=[f"neighbour-{crop}"], extra=many, max_pages=4, max_notes=15))
+    return cases + ranked_cases()
+
+
+# ---- ranked reading of a large collection of goals and notes (kinds ``windowed``, ``rare_term``, ``representative_topics``): the slice is what the plan step decides, so a case carries it.
+TODAY = "2026-11-13"
+PROJECT = dict(id="proj", focus="project", home=["focus:project"])
+WORLDS = [dict(tag="launch", topics=("webinar offer email", "mentorship landing page", "ambassador outreach"), rare="zapier export"),
+          dict(tag="garden", topics=("tomato staking schedule", "bean trellis building", "herb pot rotation"), rare="mycorrhiza inoculant"),
+          dict(tag="studio", topics=("album mixing session", "poster print run", "ticket presale page"), rare="stem separation"),
+          dict(tag="clinic", topics=("intake form redesign", "reminder text wording", "room booking rules"), rare="hl7 interface", heldout=True)]
+
+
+def goal(i, title, due, status, text="", scope=None):
+    out = dict(id=i, title=title, text=text or title, due=due, status=status, affinity_tags=PROJECT["home"], timestamp=due)
+    if scope:
+        out["scope_tags"] = scope
+    return out
+
+
+def ranked_cases():
+    cases = []
+    for w in WORLDS:
+        a, b, c = w["topics"]
+        tag = w["tag"]
+        done = [goal(f"{tag}-done-{i}", f"{a} step {i}", f"2026-09-{1 + i % 27:02d}", "done") for i in range(60)]
+        future = [goal(f"{tag}-future-{i}", f"{b} item {i}", f"2026-12-{1 + i % 27:02d}", "open") for i in range(60)]
+        overdue = [goal(f"{tag}-overdue-{i}", f"{t} blocked on a reply", f"2026-10-{5 + i:02d}", "open") for i, t in enumerate((a, b, c, a, c))]
+        neighbour = [goal(f"{tag}-neighbour", f"{a} blocked on a reply", "2026-10-02", "open", scope=["team:neighbour"])]
+        notes = done + future + overdue + neighbour
+        cases.append(dict(id=f"focus-context-windowed-{tag}", kind="windowed", source=SOURCE, heldout=bool(w.get("heldout")),
+                          args=dict(request="what is overdue and still open?", focus=PROJECT["focus"], scope=["team:mine"], notes=notes, max_notes=8,
+                                    slice=dict(window_end="2026-11-12", statuses=["open"], order="soonest")),
+                          expect=dict(needed=[g["id"] for g in overdue], allowed=[], fenced=[f"{tag}-neighbour"], max_pages=99, max_tokens=1500)))
+        common = [dict(id=f"{tag}-c{i}", title=f"{a} update {i}", text=f"the {a} and the {b} went on as planned this week", affinity_tags=PROJECT["home"], timestamp="2026-10-10") for i in range(40)]
+        rare = dict(id=f"{tag}-rare", title=f"{a} decision", text=f"we decided to use {w['rare']} for the {a}", affinity_tags=PROJECT["home"], timestamp="2026-10-11")
+        cases.append(dict(id=f"focus-context-rare_term-{tag}", kind="rare_term", source=SOURCE, heldout=bool(w.get("heldout")),
+                          args=dict(request=f"what did we decide about the {w['rare']} and the {a}?", focus=PROJECT["focus"], scope=["team:mine"], notes=common + [rare], max_notes=3),
+                          expect=dict(needed=[rare["id"]], allowed=[c["id"] for c in common], fenced=[], max_pages=99, max_tokens=1500)))
+        clusters = {}
+        every = []
+        for k, topic in enumerate((a, b, c)):
+            ids = []
+            for i in range(35):
+                n = dict(id=f"{tag}-t{k}-{i}", title=f"{topic} note {i}", text=f"project status on the {topic}: week {1 + i % 9} progress and open points for the project", affinity_tags=PROJECT["home"],
+                         timestamp=f"2026-{9 + i % 3:02d}-{1 + (i * 3) % 27:02d}")
+                every.append(n)
+                ids.append(n["id"])
+            clusters[topic] = ids
+        unrelated = [dict(id=f"{tag}-off-{i}", title=f"Printer toner {i}", text="order the toner and the paper for the office printer", affinity_tags=["focus:office"], timestamp="2026-10-01") for i in range(20)]
+        cases.append(dict(id=f"focus-context-representative_topics-{tag}", kind="representative_topics", source=SOURCE, heldout=bool(w.get("heldout")),
+                          args=dict(request="where does the project stand?", focus=PROJECT["focus"], scope=["team:mine"], notes=every + unrelated, max_notes=40, budget_tokens=400),
+                          expect=dict(needed=[], cover=list(clusters.values()), allowed=[i for ids in clusters.values() for i in ids], fenced=[u["id"] for u in unrelated], max_pages=99, max_tokens=400)))
     return cases
 
 

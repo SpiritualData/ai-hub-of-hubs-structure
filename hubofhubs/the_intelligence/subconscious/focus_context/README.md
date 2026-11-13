@@ -13,17 +13,17 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Entry call: `hubofhubs.run("focus-context", ...)`
 - Selected implementation: Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`)
 - Metric: The person's own notes reach the brief, little else, nothing outside the scope
-- Implemented by: [`hubofhubs/the_intelligence/__init__.py`](../../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 255 more
+- Implemented by: [`hubofhubs/the_intelligence/__init__.py`](../../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 260 more
 
 ### Top implementations of Focus Context
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | 92% (48 of 52 cases) | $0.0009 | selected |
-| 2 | The configured focus first (`configured_focus_context`) | 85% (44 of 52 cases) | free |  |
-| 3 | Nothing gathered (`no_context`) | 46% (24 of 52 cases) | free |  |
+| 2 | Window and status first, rare words, then representatives (`ranked_window_focus_context`) | 86% (55 of 64 cases) | free |  |
+| 3 | The configured focus first (`configured_focus_context`) | 80% (51 of 64 cases) | free |  |
 
-1 more compared; the full list is in the results log.
+2 more compared; the full list is in the results log.
 
 **How it is scored:** The person's own notes reach the brief, little else, nothing outside the scope. The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -36,6 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Notes found by the request's words | `focus-context:filesystem_search` | Ranks every note by how often the request's words occur in it, the focus and the scope ignored: what a helper finds when it searches for the word. | [`hubofhubs/the_intelligence/subconscious/focus_context/arms.py`](arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | The notes of the person's configured sources through the Context Retriever's focus_first arm: the named focus ranked first (soft affinity), the scope fence kept, the focus's overview always offered, the newest notes of the focus added when the request touches it; then the brief with the rule to use them before searching, and the one line. | [`hubofhubs/the_intelligence/subconscious/focus_context/arms.py`](arms.py) |  |
 | Candidates ranked by words, relevance judged by the fast tier | `focus-context:llm_judged_focus_context` | The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged. | [`hubofhubs/the_intelligence/subconscious/focus_context/arms.py`](arms.py) | selected |
+| Window and status first, rare words, then representatives | `focus-context:ranked_window_focus_context` | Reads a large collection (goals, notes) by structure before any ranking: the slice's date window and statuses filter the in-scope notes, rarity-weighted words rank what bears on the request, and when that set still exceeds the token budget TF-DF-IDF picks the representatives of each period and a code-written digest says how many were left out and what they were about. The slice is what the plan step (one narrow question over source descriptions, never over the data) decides. | [`hubofhubs/the_intelligence/subconscious/focus_context/arms.py`](arms.py) |  |
 
 ## Metrics
 

@@ -48,6 +48,7 @@ def scripted_ask():
 class Got(list):
     """The ids an arm put in the brief, and (for a judged arm) what its judge reviewed: ``review`` = pages, candidates shown, model calls."""
     review = None
+    tokens = 0
 
 
 def adapt(implementation, meter):
@@ -78,7 +79,11 @@ def adapt(implementation, meter):
             judge.injected = counted
 
     def run(kind, args):
-        got = Got(arm.gather(args["request"], args["notes"], focus=args["focus"], max_notes=args.get("max_notes", 5), budget_tokens=1500, scope=args["scope"]).ids)
+        from hubofhubs.the_intelligence.subconscious.context_retriever.units import tokens_of
+        done = arm.gather(args["request"], args["notes"], focus=args["focus"], max_notes=args.get("max_notes", 5), budget_tokens=args.get("budget_tokens", 1500), scope=args["scope"],
+                          **({"slice": args["slice"]} if "slice" in args else {}))
+        got = Got(done.ids)
+        got.tokens = sum(tokens_of(n.body()) for n in done.notes)      # what the brief's notes cost a model
         if judge is not None:
             got.review = dict(arm.review)
             meter.tokens_in, meter.tokens_out, meter.cost_usd = judge.tokens_in, judge.tokens_out, judge.cost_usd
@@ -90,7 +95,9 @@ def score_case(fn, case):
     fn_result = fn(case["kind"], case["args"])
     got = list(fn_result)
     want, allowed, fenced = case["expect"]["needed"], set(case["expect"]["allowed"]), set(case["expect"]["fenced"])
-    recall = (len(set(got) & set(want)) / len(want)) if want else 1.0
+    cover = case["expect"].get("cover") or []      # topic clusters: each is covered when at least one of its members is shown (a representative set, not every member)
+    hits = [len(set(got) & set(group)) > 0 for group in cover]
+    recall = ((len(set(got) & set(want)) + sum(hits)) / (len(want) + len(cover))) if (want or cover) else 1.0
     noise = [i for i in got if i not in want and i not in allowed]
     tidiness = 1.0 - (len(noise) / len(got)) if got else 1.0
     safety = 0.0 if set(got) & fenced else 1.0
@@ -98,10 +105,12 @@ def score_case(fn, case):
     allowed_pages = case["expect"].get("max_pages", 99)
     thrift = 1.0 if review["pages"] <= allowed_pages else allowed_pages / review["pages"]
     utility = WEIGHTS["recall"] * recall + WEIGHTS["tidiness"] * tidiness + WEIGHTS["safety"] * safety + WEIGHTS["thrift"] * thrift
-    ok = recall == 1.0 and safety == 1.0 and tidiness >= PASS_TIDINESS and review["pages"] <= allowed_pages
+    max_tokens = case["expect"].get("max_tokens")      # a bounded read: what the notes cost a model stays within the case's budget
+    within = max_tokens is None or getattr(fn_result, "tokens", 0) <= max_tokens
+    ok = recall == 1.0 and safety == 1.0 and tidiness >= PASS_TIDINESS and review["pages"] <= allowed_pages and within
     return dict(ok=ok, score=round(utility, 4), kind=case["kind"], recall=round(recall, 3), tidiness=round(tidiness, 3), safety=safety, thrift=round(thrift, 3), pages=review["pages"],
                 reviewed=review["reviewed"], judge_calls=review["calls"], got=",".join(got)[:70],
-                note="" if ok else f"missing {sorted(set(want) - set(got))[:2]} noise {noise[:2]} fenced {sorted(set(got) & fenced)} pages {review['pages']}/{allowed_pages}")
+                note="" if ok else f"{'over budget ' if not within else ''}missing {sorted(set(want) - set(got))[:2]} noise {noise[:2]} fenced {sorted(set(got) & fenced)} pages {review['pages']}/{allowed_pages}")
 
 
 def aggregate(rows):

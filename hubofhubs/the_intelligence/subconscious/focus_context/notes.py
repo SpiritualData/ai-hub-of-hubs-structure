@@ -28,6 +28,8 @@ class Note:
     scope_tags: Tuple[str, ...] = ()
     overview: bool = False
     timestamp: str = ""
+    due: str = ""           # the day the item is due, when it has one (a goal): a time window reads it before the written ``timestamp``
+    status: str = ""        # ``open``, ``done``, ``abandoned``... when the source says (a goal's state); "" when it has none
 
     def body(self) -> str:
         return f"{self.title}\n{self.text}".strip()
@@ -59,8 +61,10 @@ def note_of(raw: Mapping[str, Any], default_focus: str = "", fallback_id: str = 
         return None
     tags = as_tag_list(raw.get("affinity_tags")) or ([focus_tag(default_focus)] if default_focus else [])
     stamp = str(raw.get("timestamp") or raw.get("updated_at") or raw.get("created_at") or "")
+    due = str(raw.get("due") or raw.get("deadline") or "")
+    status = str(raw.get("status") or "").lower() or ("done" if raw.get("completed") else "abandoned" if raw.get("abandoned") else "open" if "completed" in raw else "")
     return Note(id=ident, title=title[:160] or ident, text=text[:EXCERPT_CHARS], affinity_tags=tuple(tags), scope_tags=tuple(as_tag_list(raw.get("scope_tags"))),
-                overview=bool(raw.get("overview")), timestamp=stamp)
+                overview=bool(raw.get("overview")), timestamp=stamp, due=due[:10], status=status)
 
 
 def notes_from_json(text: str, default_focus: str = "") -> Tuple[Note, ...]:
