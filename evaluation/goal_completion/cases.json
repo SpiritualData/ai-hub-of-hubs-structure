@@ -328,6 +328,130 @@
   "expect": true
  },
  {
+  "id": "goal-critical-declared-unread",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Eighty-five of the goals are done and four hundred are overdue.",
+    "critical_data": [
+     {
+      "source": "waiting-on-people",
+      "why": "who or what waits on a person",
+      "consulted": false
+     }
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-critical-declared-and-read",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Two decisions wait on a person: the webinar page and the offer.",
+    "critical_data": [
+     {
+      "source": "waiting-on-people",
+      "consulted": true
+     }
+    ]
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-critical-one-of-two-unread",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Two decisions wait on a person.",
+    "critical_data": [
+     {
+      "source": "waiting-on-people",
+      "consulted": true
+     },
+     {
+      "source": "calendar",
+      "consulted": false
+     }
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-critical-nothing-declared",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "The webinar is on the 20th.",
+    "critical_data": []
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-critical-malformed",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Processed the entries.",
+    "critical_data": "x"
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-answers-request-false",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Eighty-five of the goals are done.",
+    "answers_request": false,
+    "missing": "who is blocking the work"
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-answers-request-true",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Two decisions wait on a person.",
+    "answers_request": true
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-answers-request-not-judged",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Two decisions wait on a person."
+   }
+  },
+  "expect": true
+ },
+ {
   "id": "stop-blocked-untried-routes",
   "kind": "stop",
   "args": {
@@ -636,6 +760,161 @@
   },
   "expect": "stop_good_enough",
   "note": "the person's own stop outranks the untried routes"
+ },
+ {
+  "id": "stop-critical-unread-continue",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": {
+       "text": "Eighty-five goals are done.",
+       "critical_data": [
+        {
+         "source": "waiting-on-people",
+         "consulted": false
+        }
+       ]
+      },
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "waiting-on-people"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    }
+   }
+  },
+  "expect": "continue",
+  "note": "the answer is fluent but the data it depends on was never read: continue and read it, named"
+ },
+ {
+  "id": "stop-critical-read-met",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": true,
+      "claimed_met": null,
+      "outcome": {
+       "text": "Two decisions wait on a person.",
+       "critical_data": [
+        {
+         "source": "waiting-on-people",
+         "consulted": true
+        }
+       ]
+      },
+      "changed": 1,
+      "metric": null,
+      "missing": [],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    }
+   }
+  },
+  "expect": "stop_met",
+  "note": "the declared data was read and the check says met"
+ },
+ {
+  "id": "stop-critical-unreadable-ask",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": {
+       "text": "I could not read it.",
+       "critical_data": [
+        {
+         "source": "waiting-on-people",
+         "consulted": false,
+         "unreadable": true
+        }
+       ]
+      },
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "waiting-on-people"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    }
+   }
+  },
+  "expect": "ask",
+  "note": "the declared data could not be read: say so and ask, never guess from other data"
+ },
+ {
+  "id": "stop-answers-request-false-continue",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": {
+       "text": "Eighty-five goals are done.",
+       "answers_request": false,
+       "missing": "who is blocking the work"
+      },
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "who is blocking the work"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    }
+   }
+  },
+  "expect": "continue",
+  "note": "the outcome is present but does not address what was asked: continue with the gap named"
  },
  {
   "id": "stop-met-first-iteration",

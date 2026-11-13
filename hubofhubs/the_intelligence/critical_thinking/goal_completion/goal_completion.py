@@ -2,7 +2,8 @@
 
 ``evidence_standard`` reads two things and no prose judgment: the outcome's declared coverage (a ``coverage`` record from the worker's own
 bookkeeping, through ``done_evidence``: a set that was not fully processed is not met), the names the request holds that no source placed (``terms`` with
-``grounded`` false, or a worker's own ``unresolved`` list: a goal is not met while one is open), and the done-standard's requirements (each a
+``grounded`` false, or a worker's own ``unresolved`` list: a goal is not met while one is open), the data the answer depends on (``critical_data``, each item
+consulted or not: a goal is not met while a declared item is unread; ``answers_request`` false: it is not met either), and the done-standard's requirements (each a
 checkable phrase that the outcome's text must contain). An outcome that is empty, or that says a step was refused, is not met. Pure
 functions, no model call. ``decide_stop`` answers the second question a flow asks (iterate again?): the two baselines above, the pragmatic rule, an independent reviewer and a fast-tier model
 judgment below, the rule itself in ``stop_rule``. Standard library plus the hub and ``esoi``."""
@@ -11,7 +12,7 @@ from typing import Any, Callable, List, Mapping, Optional
 
 from esoi import Lazy, implementation
 
-from hubofhubs.the_intelligence.critical_thinking.goal_completion import stop_rule
+from hubofhubs.the_intelligence.critical_thinking.goal_completion import critical_data, stop_rule
 from hubofhubs.the_intelligence.critical_thinking.goal_completion.done_evidence import clean_requirements, coverage_gap, render_coverage_line
 from hubofhubs.the_self.role_understanding.term_grounding import ungrounded
 from hubofhubs.the_world.model_plumbing.interface import ModelPlumbing
@@ -52,6 +53,12 @@ class EvidenceStandard:
             if open_names:      # a reply that guesses a name, or asks what it stands for, is not an answer while no source placed the name
                 return {"met": False, "reason": "no source placed what the request names: " + ", ".join(dict.fromkeys(open_names))
                         + "; search the readable files for it, or ask the person, before calling the goal met"}
+        if isinstance(outcome, Mapping):
+            if critical_data.unread(outcome.get("critical_data")):      # the data the answer depends on was declared and not consulted: the answer is not grounded in it
+                return {"met": False, "reason": critical_data.reason_unread(outcome.get("critical_data"))}
+            if outcome.get("answers_request") is False:                 # the checking step's structured finding: the outcome is present but does not address what was asked
+                missing = str(outcome.get("missing") or "").strip()
+                return {"met": False, "reason": "the outcome does not answer the request" + (": " + missing if missing else "")}
         raw = outcome.get("coverage") if isinstance(outcome, Mapping) else None
         if coverage_gap(raw) is not None:
             return {"met": False, "reason": render_coverage_line(raw)}

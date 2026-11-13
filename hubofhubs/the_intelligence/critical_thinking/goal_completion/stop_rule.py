@@ -32,12 +32,15 @@ The history, all of it optional:
      "needs_human": str | bool,
      "blocked": bool | str,        # the run's own structured claim that it cannot go on ("no information", "blocked"); never read from its wording
      "available": [str],           # the routes that could supply what is missing (glossary, file-search, reads, web, deep-run, ...): the run's own catalogue
-     "attempted": [str]}           # the routes the run actually used, from its own record (a route used in any iteration counts)
+     "attempted": [str],           # the routes the run actually used, from its own record (a route used in any iteration counts)
+     "critical_data": [{"source": str, "consulted": bool, "unreadable": bool}]}   # what the answer depends on (also carried on an iteration's outcome): unread means continue and read it
 
 Standard library only."""
 from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+
+from hubofhubs.the_intelligence.critical_thinking.goal_completion import critical_data
 
 CONTINUE, STOP_MET, STOP_GOOD_ENOUGH, STOP_NOT_WORTH_IT, ASK = "continue", "stop_met", "stop_good_enough", "stop_not_worth_it", "ask"
 DECISIONS = (CONTINUE, STOP_MET, STOP_GOOD_ENOUGH, STOP_NOT_WORTH_IT, ASK)
@@ -179,6 +182,18 @@ def decide(history: Mapping[str, Any], met: Optional[bool] = None) -> Dict[str, 
     if history.get("needs_human") and not last_met:
         return result(ASK, "needs_human", "what is missing only a person can supply, so another iteration cannot supply it", facts, left)
     reached = max((s for s in shares.values() if s is not None), default=0.0)
+    unread = critical_data.unread((its[-1].get("outcome") or {}).get("critical_data") if its and isinstance(its[-1].get("outcome"), Mapping) else history.get("critical_data"))
+    if unread and not last_met and not (reached >= 1.0 or reached >= soft):
+        # Data the answer depends on was declared and never consulted: that is a route not tried, so the next iteration reads it (named), and "I could not read it" is the
+        # person's to hear only after a read failed.
+        cannot = [i["source"] for i in unread if i["unreadable"]]
+        sources = [i["source"] for i in unread if not i["unreadable"]]
+        if sources and n < DEFAULT_ITERATION_CAP:
+            return dict(result(CONTINUE, "critical_unread", "the answer depends on data that was not consulted: " + ", ".join(sources), dict(facts, unread=sources)), untried=sources)
+        if cannot and not sources:
+            return result(ASK, "critical_unreadable", "the data the answer depends on could not be read: " + ", ".join(cannot) + "; say so and ask the person", dict(facts, unreadable=cannot), left)
+    if its and isinstance(its[-1].get("outcome"), Mapping) and its[-1]["outcome"].get("answers_request") is False and not last_met and n < DEFAULT_ITERATION_CAP:
+        return result(CONTINUE, "not_answering", "the outcome does not address what was asked: " + (str(its[-1]["outcome"].get("missing") or "").strip() or "answer the request itself"), facts)
     blocked = history.get("blocked") or any(i.get("blocked") for i in its[-1:])
     if blocked and not last_met and not (reached >= 1.0 or reached >= soft):
         # A claim of being blocked (no information, cannot go on) is checked against the run's own record: a route that could supply what is missing and was never

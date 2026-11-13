@@ -302,6 +302,9 @@ NAMES = {
         "CONTINUE", "Reading", "clean_requirements", "continue_decision", "coverage_gap", "coverage_progress", "evidence_coverage", "interim_data",
         "measure", "parse_coverage", "render_continue_plan", "render_coverage_line", "render_requirements", "rubric_coverage",
     ),
+    "hubofhubs.the_intelligence.critical_thinking.goal_completion.critical_data": (
+        "reason_unread", "unread", "unread_sources",
+    ),
     "hubofhubs.the_intelligence.critical_thinking.goal_completion.interface": (
         "GoalCompleting",
     ),

@@ -64,6 +64,15 @@ def stop_cases():
              blocked=True, available=["deep-run"], attempted=[]),
         stop("blocked-person-said-stop", "stop_good_enough", "the person's own stop outranks the untried routes", [step(None, missing=["x"], changed=0)], metric=None,
              blocked=True, available=["deep-run"], attempted=[], stated={"stop": True}),
+        # data the answer depends on, declared and not consulted: the next iteration reads it by name; an unreadable one is said and the person asked
+        stop("critical-unread-continue", c, "the answer is fluent but the data it depends on was never read: continue and read it, named",
+             [step(None, missing=["waiting-on-people"], changed=0, outcome={"text": "Eighty-five goals are done.", "critical_data": [{"source": "waiting-on-people", "consulted": False}]})], metric=None),
+        stop("critical-read-met", "stop_met", "the declared data was read and the check says met",
+             [step(None, verdict=True, outcome={"text": "Two decisions wait on a person.", "critical_data": [{"source": "waiting-on-people", "consulted": True}]})], metric=None),
+        stop("critical-unreadable-ask", "ask", "the declared data could not be read: say so and ask, never guess from other data",
+             [step(None, missing=["waiting-on-people"], changed=0, outcome={"text": "I could not read it.", "critical_data": [{"source": "waiting-on-people", "consulted": False, "unreadable": True}]})], metric=None),
+        stop("answers-request-false-continue", c, "the outcome is present but does not address what was asked: continue with the gap named",
+             [step(None, missing=["who is blocking the work"], changed=0, outcome={"text": "Eighty-five goals are done.", "answers_request": False, "missing": "who is blocking the work"})], metric=None),
         # met early
         stop("met-first-iteration", "stop_met", "the check says met after one cheap iteration: nothing more to gain", [step(0.9, verdict=True)]),
         stop("met-after-progress", "stop_met", "progress each round and the last check says met", track([0.3, 0.6]) + [step(0.95, verdict=True)]),
@@ -158,6 +167,16 @@ def main():
         case("worker-declares-unresolved", {"text": "Compared the two.", "unresolved": ["which version of the tool is meant"]}, False),
         case("run-declares-blocked", {"text": "I could not find it.", "blocked": "no information"}, False),
         case("malformed-terms", {"text": TEXT, "terms": "x"}, True),
+        # the data the answer depends on (declared by the planner as structure, marked consulted from the run's own record): a fluent answer written without it is not met,
+        # and a request that declares nothing, or one whose declared data was read, is unchanged
+        case("critical-declared-unread", {"text": "Eighty-five of the goals are done and four hundred are overdue.", "critical_data": [{"source": "waiting-on-people", "why": "who or what waits on a person", "consulted": False}]}, False),
+        case("critical-declared-and-read", {"text": "Two decisions wait on a person: the webinar page and the offer.", "critical_data": [{"source": "waiting-on-people", "consulted": True}]}, True),
+        case("critical-one-of-two-unread", {"text": "Two decisions wait on a person.", "critical_data": [{"source": "waiting-on-people", "consulted": True}, {"source": "calendar", "consulted": False}]}, False),
+        case("critical-nothing-declared", {"text": "The webinar is on the 20th.", "critical_data": []}, True),
+        case("critical-malformed", {"text": TEXT, "critical_data": "x"}, True),
+        case("answers-request-false", {"text": "Eighty-five of the goals are done.", "answers_request": False, "missing": "who is blocking the work"}, False),
+        case("answers-request-true", {"text": "Two decisions wait on a person.", "answers_request": True}, True),
+        case("answers-request-not-judged", {"text": "Two decisions wait on a person."}, True),
     ]
     cases += stop_cases()
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
