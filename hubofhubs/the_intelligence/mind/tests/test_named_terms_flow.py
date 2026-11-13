@@ -1,7 +1,6 @@
 """A request that names a term defined in the files around the work: intake places it, the planner answers from the sources, Delegation writes the reply from them
 with one model call that carries the meaning, and Goal Completion is met; a name nothing defines is not met. The last test runs the real front door with a real
 model and is skipped unless AHOHS_LIVE=1."""
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -54,9 +53,9 @@ def test_a_name_nothing_defines_is_not_a_met_goal_even_when_the_reply_reads_well
     assert verdict["met"] is False and "WVTQ" in verdict["reason"]
 
 
-@pytest.mark.skipif(os.environ.get("AHOHS_LIVE") != "1", reason="live: a real model call through the front door; set AHOHS_LIVE=1")
+@pytest.mark.skipif("live" not in " ".join(sys.argv), reason="live: a real model call through the front door; run with -k live")
 def test_live_front_door_places_the_hubs_own_names(tmp_path):
     for name, expected in (("AHOHS", "AI Hub of Hubs Structure"), ("ESOI", "Evolvable Structure that Optimizes Intent")):
         done = subprocess.run([sys.executable, "-m", "hubofhubs.the_self.assembler.cli", "run", "--json", f"What does {name} stand for?"], cwd=tmp_path, capture_output=True,
-                              text=True, timeout=300, env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[4])})
+                              text=True, timeout=300, env={"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(Path.home()), "PYTHONPATH": str(Path(__file__).resolve().parents[4])})
         assert expected in done.stdout, done.stdout[-400:]

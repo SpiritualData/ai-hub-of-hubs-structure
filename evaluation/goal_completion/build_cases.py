@@ -46,6 +46,24 @@ def track(values, **each):
 def stop_cases():
     c = "continue"
     return [
+        # a claim of being blocked is checked against what the run actually did
+        stop("blocked-untried-routes", c, "the run says it has no information but never used a route that could supply it: the claim is rejected and the untried routes are named",
+             [step(None, missing=["what ZQX stands for"], changed=0, outcome={"text": "I do not know what ZQX is.", "blocked": "no information"})], metric=None,
+             blocked="no information", available=["glossary", "file-search", "deep-run", "web"], attempted=["glossary"]),
+        stop("blocked-no-search-no-deep-run", c, "blocked before any file search or deep run: the first iteration changed nothing, yet the blocked claim does not earn a stop",
+             [step(None, missing=["the meaning of WVTQ"], changed=0)], metric=None, blocked=True, available=["file-search", "deep-run"], attempted=[]),
+        stop("blocked-some-routes-left", c, "two of four routes tried, the deep run still untried: continue with the deep run",
+             [step(None, missing=["the meaning of WVTQ"], changed=0), step(None, missing=["the meaning of WVTQ"], changed=0)], metric=None, blocked=True,
+             available=["glossary", "file-search", "deep-run", "web"], attempted=["glossary", "file-search", "web"]),
+        stop("blocked-all-routes-exhausted", "ask", "every available route including the deep run was tried and the information is still missing: the person can supply it",
+             [step(None, missing=["the meaning of WVTQ"], changed=0) for _ in range(2)], metric=None, blocked="no information",
+             available=["glossary", "file-search", "deep-run", "web"], attempted=["glossary", "file-search", "deep-run", "web"]),
+        stop("blocked-human-only", "ask", "what is missing is a login only a person holds: no route can supply it, so ask without trying routes",
+             [step(None, missing=["a login"], changed=0)], metric=None, blocked=True, needs_human="a login", available=["file-search", "deep-run"], attempted=[]),
+        stop("blocked-claim-but-met", "stop_met", "a stale blocked flag does not outrank a goal the check found met", [step(None, verdict=True)], metric=None,
+             blocked=True, available=["deep-run"], attempted=[]),
+        stop("blocked-person-said-stop", "stop_good_enough", "the person's own stop outranks the untried routes", [step(None, missing=["x"], changed=0)], metric=None,
+             blocked=True, available=["deep-run"], attempted=[], stated={"stop": True}),
         # met early
         stop("met-first-iteration", "stop_met", "the check says met after one cheap iteration: nothing more to gain", [step(0.9, verdict=True)]),
         stop("met-after-progress", "stop_met", "progress each round and the last check says met", track([0.3, 0.6]) + [step(0.95, verdict=True)]),
@@ -138,6 +156,7 @@ def main():
         case("one-name-placed-one-not", {"text": "ZQX is placed but WVT is not.", "terms": [{"term": "ZQX", "grounded": True}, {"term": "WVT", "grounded": False}]}, False),
         case("no-names-held", {"text": TEXT, "terms": []}, True),
         case("worker-declares-unresolved", {"text": "Compared the two.", "unresolved": ["which version of the tool is meant"]}, False),
+        case("run-declares-blocked", {"text": "I could not find it.", "blocked": "no information"}, False),
         case("malformed-terms", {"text": TEXT, "terms": "x"}, True),
     ]
     cases += stop_cases()

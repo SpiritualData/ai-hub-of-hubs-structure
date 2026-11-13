@@ -302,6 +302,19 @@
   "expect": false
  },
  {
+  "id": "goal-run-declares-blocked",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "I could not find it.",
+    "blocked": "no information"
+   }
+  },
+  "expect": false
+ },
+ {
   "id": "goal-malformed-terms",
   "kind": "outcome",
   "args": {
@@ -313,6 +326,316 @@
    }
   },
   "expect": true
+ },
+ {
+  "id": "stop-blocked-untried-routes",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": {
+       "text": "I do not know what ZQX is.",
+       "blocked": "no information"
+      },
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "what ZQX stands for"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": "no information",
+    "available": [
+     "glossary",
+     "file-search",
+     "deep-run",
+     "web"
+    ],
+    "attempted": [
+     "glossary"
+    ]
+   }
+  },
+  "expect": "continue",
+  "note": "the run says it has no information but never used a route that could supply it: the claim is rejected and the untried routes are named"
+ },
+ {
+  "id": "stop-blocked-no-search-no-deep-run",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "the meaning of WVTQ"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": true,
+    "available": [
+     "file-search",
+     "deep-run"
+    ],
+    "attempted": []
+   }
+  },
+  "expect": "continue",
+  "note": "blocked before any file search or deep run: the first iteration changed nothing, yet the blocked claim does not earn a stop"
+ },
+ {
+  "id": "stop-blocked-some-routes-left",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "the meaning of WVTQ"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     },
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "the meaning of WVTQ"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": true,
+    "available": [
+     "glossary",
+     "file-search",
+     "deep-run",
+     "web"
+    ],
+    "attempted": [
+     "glossary",
+     "file-search",
+     "web"
+    ]
+   }
+  },
+  "expect": "continue",
+  "note": "two of four routes tried, the deep run still untried: continue with the deep run"
+ },
+ {
+  "id": "stop-blocked-all-routes-exhausted",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "the meaning of WVTQ"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     },
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "the meaning of WVTQ"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": "no information",
+    "available": [
+     "glossary",
+     "file-search",
+     "deep-run",
+     "web"
+    ],
+    "attempted": [
+     "glossary",
+     "file-search",
+     "deep-run",
+     "web"
+    ]
+   }
+  },
+  "expect": "ask",
+  "note": "every available route including the deep run was tried and the information is still missing: the person can supply it"
+ },
+ {
+  "id": "stop-blocked-human-only",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "a login"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": true,
+    "needs_human": "a login",
+    "available": [
+     "file-search",
+     "deep-run"
+    ],
+    "attempted": []
+   }
+  },
+  "expect": "ask",
+  "note": "what is missing is a login only a person holds: no route can supply it, so ask without trying routes"
+ },
+ {
+  "id": "stop-blocked-claim-but-met",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": true,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 1,
+      "metric": null,
+      "missing": [],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": true,
+    "available": [
+     "deep-run"
+    ],
+    "attempted": []
+   }
+  },
+  "expect": "stop_met",
+  "note": "a stale blocked flag does not outrank a goal the check found met"
+ },
+ {
+  "id": "stop-blocked-person-said-stop",
+  "kind": "stop",
+  "args": {
+   "history": {
+    "goal": "process every entry",
+    "done_standard": "every entry was processed",
+    "iterations": [
+     {
+      "verdict": false,
+      "claimed_met": null,
+      "outcome": null,
+      "changed": 0,
+      "metric": null,
+      "missing": [
+       "x"
+      ],
+      "spend_usd": 1.0,
+      "seconds": 60.0
+     }
+    ],
+    "metric": null,
+    "ceiling": {
+     "spend_usd": 20.0,
+     "seconds": 14400.0,
+     "soft_fraction": 0.8
+    },
+    "blocked": true,
+    "available": [
+     "deep-run"
+    ],
+    "attempted": [],
+    "stated": {
+     "stop": true
+    }
+   }
+  },
+  "expect": "stop_good_enough",
+  "note": "the person's own stop outranks the untried routes"
  },
  {
   "id": "stop-met-first-iteration",

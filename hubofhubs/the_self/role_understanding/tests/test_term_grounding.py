@@ -27,9 +27,9 @@ def test_initials_spell_the_name_and_small_words_add_no_letter():
 
 
 def test_names_are_runs_of_capitals_or_glossary_words_and_well_known_ones_are_left_out():
-    index = {"hub of hubs": {}}
+    index = {"ahohs": {"term": "AHOHS"}, "seat": {"term": "seat"}}
     assert names_in("How does ZQE use the API and the CPU?", index) == ["ZQE"]
-    assert names_in("what is a hub of hubs", {"hubs": {}}) == ["hubs"]
+    assert names_in("what is ahohs, and a Seat or a seat?", index) == ["ahohs", "seat"]
 
 
 def test_a_name_the_glossary_lists_is_placed_from_it_without_a_search(tmp_path):

@@ -70,9 +70,19 @@ class OpencodeServer:
     def serve_forever(self) -> None:
         self.httpd.serve_forever()
 
-    def stop(self) -> None:
-        self.httpd.shutdown()
-        self.httpd.server_close()
+    def stop(self, seconds: float = 2.0) -> None:
+        """Stop serving within ``seconds``: ``shutdown`` waits for the serving loop in a helper thread (which is a daemon, so a loop that never answers cannot hold the process), and an
+        interrupt while waiting ends the wait instead of raising: the process is on its way out and the sockets close with it."""
+        stopper = threading.Thread(target=self.httpd.shutdown, daemon=True)
+        stopper.start()
+        try:
+            stopper.join(seconds)
+        except KeyboardInterrupt:
+            pass
+        try:
+            self.httpd.server_close()
+        except (OSError, KeyboardInterrupt):
+            pass
 
     def handler(self) -> Any:
         server = self

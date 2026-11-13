@@ -62,14 +62,15 @@ def glossary_index(extra: Iterable[Mapping[str, Any]] = ()) -> Dict[str, Dict[st
 
 
 def names_in(request: str, glossary: Mapping[str, Any]) -> List[str]:
-    """The names a request holds: each run of capitals that is not well known, and each word the glossary lists, once, in the order they appear."""
+    """The names a request holds: each run of capitals that is not well known, and each word the glossary lists (an acronym in any case, a plain word as written), once, in the order they appear."""
     known = well_known()
     found: List[str] = []
     seen = set()
     for match in re.finditer(r"[A-Za-z][A-Za-z0-9]*", request or ""):
         word = match.group(0)
         key = word.lower()
-        listed = key in glossary
+        row = glossary.get(key)
+        listed = row is not None and (word == row.get("term") or str(row.get("term") or "").isupper())      # an acronym of the glossary matches in any case; a plain word only as written
         shaped = bool(NAME_SHAPE.fullmatch(word)) and key not in known
         if (listed or shaped) and key not in seen:
             seen.add(key)
@@ -123,13 +124,16 @@ def definition_in(text: str, term: str) -> Optional[Dict[str, str]]:
     return {"expansion": expansion, "passage": passage}
 
 
-def walk(root: Path, depth: int, started: float, seen: set) -> Iterable[Path]:
-    """Text files under ``root`` to ``depth`` folders down, shallow first, skipping hidden, vendored and archived folders."""
+def walk(root: Path, depth: int, started: float, seen: set, left: Optional[List[str]] = None, seconds: float = MAX_SECONDS) -> Iterable[Path]:
+    """Text files under ``root`` to ``depth`` folders down, shallow first, skipping hidden, vendored and archived folders. When the time budget cuts the walk, the folders
+    not yet read are appended to ``left`` (the part that was not searched)."""
     level = [root]
     for _ in range(depth + 1):
         later: List[Path] = []
-        for folder in level:
-            if time.monotonic() - started > MAX_SECONDS:
+        for at, folder in enumerate(level):
+            if time.monotonic() - started > seconds:
+                if left is not None:
+                    left.extend(str(f) for f in level[at:] + later)
                 return
             try:
                 entries = sorted(os.scandir(folder), key=lambda e: (not e.name.lower().startswith(PRIORITY_NAMES), e.name))
@@ -148,11 +152,11 @@ def walk(root: Path, depth: int, started: float, seen: set) -> Iterable[Path]:
         level = later
 
 
-def search_roots(folder: str) -> List[Path]:
+def search_roots(folder: str, levels_up: int = LEVELS_UP) -> List[Path]:
     """The working folder, then the folders above it (a bounded number), so a name defined in a parent's guide or in a repository beside the work is found."""
     start = Path(folder).resolve()
     roots = [start]
-    for parent in list(start.parents)[:LEVELS_UP]:
+    for parent in list(start.parents)[:levels_up]:
         if parent == Path(parent.anchor) or parent == Path.home():
             break
         roots.append(parent)
@@ -165,18 +169,20 @@ def definition_score(text: str, term: str, path: Path) -> int:
     return (2 if says_is else 0) + (1 if path.name.lower().startswith("readme") else 0)
 
 
-def search_files(term: str, folder: str) -> Optional[Dict[str, str]]:
-    """The best definition of ``term`` in the files after the bounded search (shallow folders first; it stops early on a README that says what the term is):
-    ``{expansion, passage, source}``, or None."""
+def search_files(term: str, folder: str, seconds: float = MAX_SECONDS, levels_up: int = LEVELS_UP, depth_down: int = DEPTH_DOWN) -> Dict[str, Any]:
+    """The bounded search of the files for a definition of ``term``: ``{found, complete, unsearched}``. ``found`` is the best definition (``expansion``, ``passage``,
+    ``source``) or None; shallow folders go first and a README that says what the term is ends the search. ``complete`` is False when the time or file budget cut the
+    search, and ``unsearched`` then names the folders not read, because a search that was cut short is not evidence that nothing defines the term."""
     if not folder or not Path(folder).is_dir():
-        return None
-    started, seen, read = time.monotonic(), set(), 0
+        return {"found": None, "complete": True, "unsearched": []}
+    started, seen, read, left = time.monotonic(), set(), 0, []
     best: Optional[Dict[str, str]] = None
     best_score = -1
-    for root in search_roots(folder):
-        for path in walk(root, DEPTH_DOWN, started, seen):
-            if read >= MAX_FILES or time.monotonic() - started > MAX_SECONDS:
-                return best
+    for root in search_roots(folder, levels_up):
+        for path in walk(root, depth_down, started, seen, left, seconds):
+            if read >= MAX_FILES:
+                left.append(str(path.parent))
+                return {"found": best, "complete": False, "unsearched": list(dict.fromkeys(left))[:8]}
             try:
                 if path.stat().st_size > MAX_FILE_BYTES:
                     continue
@@ -192,11 +198,14 @@ def search_files(term: str, folder: str) -> Optional[Dict[str, str]]:
             if score > best_score:
                 best, best_score = found, score
             if best_score >= 3:
-                return best
-    return best
+                return {"found": best, "complete": True, "unsearched": []}
+        if left:
+            return {"found": best, "complete": False, "unsearched": list(dict.fromkeys(left))[:8]}
+    return {"found": best, "complete": True, "unsearched": []}
 
 
-def ground_terms(request: str, folder: str = "", glossary: Iterable[Mapping[str, Any]] = (), search: bool = True) -> List[Dict[str, Any]]:
+def ground_terms(request: str, folder: str = "", glossary: Iterable[Mapping[str, Any]] = (), search: bool = True, seconds: float = MAX_SECONDS,
+                 levels_up: int = LEVELS_UP, depth_down: int = DEPTH_DOWN) -> List[Dict[str, Any]]:
     """One record per name in the request: ``term``, ``grounded``, ``expansion``, ``meaning``, ``passage``, ``source`` and ``basis`` (``glossary``, ``files`` or
     ``none``). A name the glossary lists is placed from it; any other name is searched for in the readable files (``search``), and a name nothing defined is
     ``grounded: False`` with ``basis: none``, which the answer and Goal Completion treat as not understood."""
@@ -208,12 +217,14 @@ def ground_terms(request: str, folder: str = "", glossary: Iterable[Mapping[str,
             records.append({"term": name, "grounded": True, "expansion": row["expansion"], "meaning": row["meaning"], "passage": "", "source": row["source"],
                             "basis": "glossary"})
             continue
-        found = search_files(name, folder) if search else None
+        searched = search_files(name, folder, seconds, levels_up, depth_down) if search else {"found": None, "complete": True, "unsearched": []}
+        found = searched["found"]
         if found is not None:
             records.append({"term": name, "grounded": True, "expansion": found["expansion"], "meaning": "", "passage": found["passage"],
-                            "source": found["source"], "basis": "files"})
+                            "source": found["source"], "basis": "files", "complete": True, "unsearched": []})
         else:
-            records.append({"term": name, "grounded": False, "expansion": "", "meaning": "", "passage": "", "source": "", "basis": "none"})
+            records.append({"term": name, "grounded": False, "expansion": "", "meaning": "", "passage": "", "source": "", "basis": "none",
+                            "complete": bool(searched["complete"]), "unsearched": list(searched["unsearched"])})
     return records
 
 
@@ -230,7 +241,12 @@ def term_lines(terms: Iterable[Mapping[str, Any]]) -> List[str]:
         if t.get("grounded"):
             said = " ".join(x for x in (str(t.get("expansion") or ""), str(t.get("meaning") or "")) if x)
             passage = " ".join(str(t.get("passage") or "").split())
-            lines.append(f"{name} stands for: {said}. Source: {t.get('source') or 'the glossary'}." + (f" {passage}" if passage else ""))
+            where = str(t.get("source") or "")
+            scope = f" Scope any search for more about it to {Path(where).parent}, never the whole tree." if t.get("basis") == "files" and where else ""
+            lines.append(f"{name} stands for: {said}. Source: {where or 'the glossary'}.{scope}" + (f" {passage}" if passage else ""))
+        elif t.get("complete") is False:
+            left = ", ".join(str(x) for x in t.get("unsearched") or ()) or "part of the readable files"
+            lines.append(f"{name} was not found, but the search was cut short before it reached: {left}. That is not evidence that nothing defines it: search those folders next.")
         else:
             lines.append(f"{name} is not defined in the glossary or in the files that could be read here. Do not guess what it stands for; say so and ask.")
     return lines

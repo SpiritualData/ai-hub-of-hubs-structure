@@ -45,6 +45,8 @@ class EvidenceStandard:
             return {"met": False, "reason": f"the work failed: {outcome['error']}"}
         if not text.strip():
             return {"met": False, "reason": "the outcome is empty"}
+        if isinstance(outcome, Mapping) and outcome.get("blocked"):
+            return {"met": False, "reason": "the run says it is blocked: " + (str(outcome["blocked"]) if outcome["blocked"] is not True else "it cannot go on")}
         if isinstance(outcome, Mapping):
             open_names = ungrounded(outcome.get("terms") or ()) + [str(n) for n in outcome.get("unresolved") or ()]
             if open_names:      # a reply that guesses a name, or asks what it stands for, is not an answer while no source placed the name

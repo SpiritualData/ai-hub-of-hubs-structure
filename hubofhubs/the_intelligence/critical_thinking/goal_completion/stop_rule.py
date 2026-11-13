@@ -29,7 +29,10 @@ The history, all of it optional:
      "milestone": {"text": str, "reached": bool},
      "stated": {"stop": bool, "one_pass": bool, "max_iterations": int, "keep_going_until": str, "until_reached": bool},
      "policy": {"forbids_iteration": bool, "max_iterations": int, "authority_exhausted": bool},
-     "needs_human": str | bool}
+     "needs_human": str | bool,
+     "blocked": bool | str,        # the run's own structured claim that it cannot go on ("no information", "blocked"); never read from its wording
+     "available": [str],           # the routes that could supply what is missing (glossary, file-search, reads, web, deep-run, ...): the run's own catalogue
+     "attempted": [str]}           # the routes the run actually used, from its own record (a route used in any iteration counts)
 
 Standard library only."""
 from __future__ import annotations
@@ -122,6 +125,14 @@ def result(decision: str, code: str, reason: str, facts: Mapping[str, Any], left
     return out
 
 
+def untried_routes(history: Mapping[str, Any]) -> List[str]:
+    """The available routes the run never used, in the order the run lists them: the used ones are the history's ``attempted`` and each iteration's own."""
+    used = {str(x) for x in (history.get("attempted") or ())}
+    for iteration in iterations_of(history):
+        used |= {str(x) for x in (iteration.get("attempted") or ())}
+    return [str(r) for r in (history.get("available") or ()) if str(r) not in used]
+
+
 def what_is_left(history: Mapping[str, Any]) -> str:
     its = iterations_of(history)
     missing = list(its[-1].get("missing") or []) if its else []
@@ -168,6 +179,16 @@ def decide(history: Mapping[str, Any], met: Optional[bool] = None) -> Dict[str, 
     if history.get("needs_human") and not last_met:
         return result(ASK, "needs_human", "what is missing only a person can supply, so another iteration cannot supply it", facts, left)
     reached = max((s for s in shares.values() if s is not None), default=0.0)
+    blocked = history.get("blocked") or any(i.get("blocked") for i in its[-1:])
+    if blocked and not last_met and not (reached >= 1.0 or reached >= soft):
+        # A claim of being blocked (no information, cannot go on) is checked against the run's own record: a route that could supply what is missing and was never
+        # used rejects the claim, whatever the answer said. Only when every available route was tried is the missing piece the person's to supply.
+        untried = untried_routes(history)
+        if untried and n < DEFAULT_ITERATION_CAP:
+            return dict(result(CONTINUE, "blocked_untried", "the run says it is blocked, but routes that could supply what is missing were not tried: " + ", ".join(untried),
+                               dict(facts, untried=untried)), untried=untried)
+        if not untried:
+            return result(ASK, "blocked_exhausted", "every available route was tried and what is missing is still missing: only the person can supply it", facts, left)
     if reached >= 1.0 or reached >= soft:
         if until:
             return result(ASK, "ceiling_with_keep_going", "the person asked to keep going and the ceiling is reached: raising it is theirs to say", facts, left)
