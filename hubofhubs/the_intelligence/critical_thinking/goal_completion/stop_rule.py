@@ -265,6 +265,15 @@ def selected_stop_decider() -> Optional[Callable[[Mapping[str, Any]], Mapping[st
         return None
 
 
+def selected_goal_checker() -> Optional[Callable[[str, str, Any], Mapping[str, Any]]]:
+    """The ``check`` of the hub's selected Goal Completion implementation (the same resolution as ``selected_stop_decider``), or None when none can be assembled here."""
+    try:
+        from esoi import selection
+        return selection.resolve("goal-completion", scope="hubofhubs")().check
+    except Exception:  # noqa: BLE001 -- no arm, a missing key or a broken install is no check, never a failed run
+        return None
+
+
 def fixed_cap(history: Mapping[str, Any], cap: int = FIXED_CAP) -> Dict[str, Any]:
     """The baseline: a fixed number of iterations, whatever else is true (stop met only when the last verdict says so)."""
     its = iterations_of(history)

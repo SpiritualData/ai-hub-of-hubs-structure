@@ -35,3 +35,22 @@ def test_the_stop_decision_continues_by_naming_the_unread_source_and_asks_when_i
 def test_the_helpers_read_structure_only():
     assert critical_data.unread_sources(["a", {"source": "b", "consulted": True}, {"nothing": 1}]) == ["a"]
     assert critical_data.unread_sources(None) == []
+
+
+def test_a_declaration_keeps_only_the_menu_items_the_model_names_and_declares_nothing_without_a_menu_or_on_an_outage():
+    menu = [{"id": "waiting-on-people", "what": "asks that wait on a person"}, {"id": "calendar", "what": "events"}]
+    named = critical_data.declare("who is blocked?", menu, lambda prompt: 'sure {"depends_on": ["waiting-on-people", "invented"]}')
+    assert [i["source"] for i in named] == ["waiting-on-people"] and named[0]["consulted"] is False
+    assert critical_data.declare("when is the page due?", menu, lambda prompt: '{"depends_on": []}') == []
+    assert critical_data.declare("anything", [], lambda prompt: "must not be called") == []
+
+    def outage(prompt):
+        raise RuntimeError("down")
+    assert critical_data.declare("who is blocked?", menu, outage) == []
+
+
+def test_the_answer_judgment_is_structured_and_an_unusable_reply_is_not_judged():
+    assert critical_data.judge_answer("who", "figures", lambda p: '{"answers_request": false, "missing": "who is blocking"}') == {"answers_request": False, "missing": "who is blocking"}
+    assert critical_data.judge_answer("who", "Zee", lambda p: '{"answers_request": true}')["answers_request"] is True
+    assert critical_data.judge_answer("who", "Zee", lambda p: "no idea")["answers_request"] is None
+    assert critical_data.judge_answer("who", "", lambda p: '{"answers_request": true}')["answers_request"] is None

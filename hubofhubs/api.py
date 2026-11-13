@@ -303,13 +303,13 @@ NAMES = {
         "measure", "parse_coverage", "render_continue_plan", "render_coverage_line", "render_requirements", "rubric_coverage",
     ),
     "hubofhubs.the_intelligence.critical_thinking.goal_completion.critical_data": (
-        "reason_unread", "unread", "unread_sources",
+        "declare", "judge_answer", "reason_unread", "unread", "unread_sources",
     ),
     "hubofhubs.the_intelligence.critical_thinking.goal_completion.interface": (
         "GoalCompleting",
     ),
     "hubofhubs.the_intelligence.critical_thinking.goal_completion.stop_rule": (
-        "STOP_DECISIONS", "selected_stop_decider", "untried_routes",
+        "STOP_DECISIONS", "selected_goal_checker", "selected_stop_decider", "untried_routes",
     ),
     "hubofhubs.the_intelligence.critical_thinking.goal_completion.sufficiency": (
         "AbridgedTurnState", "READ_SPEC_KEYS", "collect_abridged_items", "render_abridged_notice",
