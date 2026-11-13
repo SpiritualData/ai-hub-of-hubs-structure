@@ -72,8 +72,8 @@ JUDGE_PROMPT = """A person asked for this (the request as understood): {request}
 The reply written for them:
 {answer}
 
-Does the reply itself answer what was asked, rather than something nearby (general figures, a different question, or a deflection)? Judge only whether it addresses the request; do not judge whether its facts are true.
-Reply with JSON only: {{"answers_request": true or false, "missing": "<when false: what the request asked for that the reply does not give, one short sentence; else empty>"}}. Never use em dashes."""
+First say, in a few words, WHAT THE REQUEST ASKS FOR: the exact thing to be given (a name, a person, a number, a date, a yes or no, a list, a reason). Then decide whether the reply GIVES that exact thing in its own words. A reply that gives related figures, a general status, or something nearby, and leaves the asked-for thing unnamed, does NOT give it. Judge only whether the asked-for thing is given, not whether the facts are true.
+Reply with JSON only: {{"asked_for": "<a few words>", "answers_request": true or false, "missing": "<when false: the asked-for thing the reply does not give, one short sentence; else empty>"}}. Never use em dashes."""
 
 
 def parsed(reply: Any) -> Dict[str, Any]:
