@@ -176,3 +176,9 @@ def test_an_env_file_hides_only_itself_while_a_key_file_hides_its_folder(tmp_pat
     root = make(tmp_path, **{"app::.env": "TOKEN=abcdefghijklmnop12345\n", "app::main.py": "x = 1\n", "keys::id_rsa": "k", "keys::notes.txt": "n"})
     out = left(root)
     assert out["app/.env"].is_file and "app/" not in out and out["keys/"].risky
+
+
+def test_a_folder_of_unedited_copies_is_known_by_its_name(tmp_path):
+    from hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.judgment import is_copy_folder, folder_verdict
+    assert is_copy_folder("originals") and is_copy_folder("Originals") and not is_copy_folder("notes")
+    assert folder_verdict(str(tmp_path), "originals", "originals", set(), set()).kind == "copy"

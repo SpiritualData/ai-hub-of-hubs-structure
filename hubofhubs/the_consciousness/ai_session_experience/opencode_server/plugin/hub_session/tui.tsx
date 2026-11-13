@@ -32,7 +32,7 @@ export default Plugin.define({
     const line = (sessionID?: string) => {
       const h = hub(sessionID)
       const notes = (h.corrections ?? []).map((n) => (n.taken_up ? "taken up: " : "sent: ") + n.text)
-      return [h.serves ? "serves " + h.serves : "", h.acting_for ? "for " + h.acting_for : "", h.quiet ?? "", h.metric ?? "", ...(h.header ?? []), ...notes].filter((part) => part).join(" · ")
+      return [h.serves ? "Serves " + h.serves : "", h.acting_for ? "Acting for: " + h.acting_for : "", h.quiet ?? "", h.metric ?? "", ...(h.header ?? []), ...notes].filter((part) => part).join(" · ")
     }
 
     context.ui.slot({
@@ -46,7 +46,7 @@ export default Plugin.define({
         <box>
           {hub(props.sessionID).serves ? <text fg={context.theme.text.base}>{"Serves " + hub(props.sessionID).serves}</text> : null}
           {hub(props.sessionID).milestone ? <text fg={muted()}>{hub(props.sessionID).milestone}</text> : null}
-          {hub(props.sessionID).acting_for ? <text fg={muted()}>{"for " + hub(props.sessionID).acting_for}</text> : null}
+          {hub(props.sessionID).acting_for ? <text fg={muted()}>{"Acting for: " + hub(props.sessionID).acting_for}</text> : null}
           {hub(props.sessionID).metric ? <text fg={muted()}>{hub(props.sessionID).metric}</text> : null}
           {(hub(props.sessionID).header ?? []).map((row) => (
             <text fg={muted()}>{row}</text>

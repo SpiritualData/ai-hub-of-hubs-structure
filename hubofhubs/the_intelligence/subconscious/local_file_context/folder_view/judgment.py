@@ -101,6 +101,12 @@ def gitignore_names(root: str) -> Tuple[Set[str], Set[str]]:
     return names, paths
 
 
+def is_copy_folder(name: str) -> bool:
+    """True for a folder that holds unedited copies of files kept elsewhere (by its name). A marker file found inside one belongs to another folder: a caller that
+    looks for working folders by their marker file leaves it out."""
+    return any(m.kind == "copy" and matches(name, m.names) for m in markers.FOLDERS)
+
+
 def folder_verdict(folder: str, name: str, rel: str, own: Set[str], parent: Set[str], ignored: Tuple[Set[str], Set[str]] = (set(), set())) -> Optional[Verdict]:
     """Why a folder is not worth scanning, or None. ``own`` and ``parent`` are the lower-case entry names of the folder and of its parent."""
     held = [n for n in own if secret_name(n) and not matches(n, markers.FILE_ONLY_SECRETS)]

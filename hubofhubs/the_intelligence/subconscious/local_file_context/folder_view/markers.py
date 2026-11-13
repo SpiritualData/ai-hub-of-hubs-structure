@@ -6,7 +6,7 @@ A new ecosystem is one more row here and no code. Matching is by the rules of ``
 * ``beside`` are entries that must sit in the PARENT folder (a project file that proves the name is the tool's output and not a folder of the
   same name that holds work), and ``inside`` are entries that must sit in the folder itself. Either list is "any of"; an item written
   ``a+b`` needs both. When a row has both lists empty, the name alone is the evidence (``node_modules`` is nothing else).
-* ``kind`` groups the reason: dependency, build, cache, vcs, generated, binary, scratch, risky.
+* ``kind`` groups the reason: dependency, build, cache, vcs, generated, binary, scratch, copy, risky.
 * ``risky`` rows (credentials, backups, other people's private data) are never read into a view unasked; the rest are merely unlikely to help.
 
 Standard library only; importing this module runs nothing.
@@ -73,6 +73,9 @@ FOLDERS: Tuple[Marker, ...] = (
     Marker("scratch", ("tmp", "temp", ".tmp", ".temp"), "temporary files"),
     # version control internals
     Marker("vcs", (".git", ".hg", ".svn", ".bzr", "CVS", "_darcs", ".fossil", ".jj"), "version control internals"),
+    # copies: a folder of unedited copies of files that live somewhere else. A marker file inside one (a synced folder's sync file, a project's
+    # manifest) names something that belongs to ANOTHER folder, so it must never be taken as a working folder of its own.
+    Marker("copy", ("originals", "original_copies", "unedited_copies"), "unedited copies of files that live elsewhere"),
     # risky: credentials and secrets
     Marker("risky", ("credentials", "credential", "secrets", "secret", ".secrets", "private_keys", "private-keys", "keystore", "keystores", "passwords",
                      "password-store", ".password-store", ".vault", "vault-keys"), "holds credentials or secrets", risky=True),

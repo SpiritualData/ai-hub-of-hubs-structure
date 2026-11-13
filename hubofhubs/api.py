@@ -360,7 +360,7 @@ NAMES = {
         "FolderChoice", "LeftOut", "Pick",
     ),
     "hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.judgment": (
-        "folder_verdict", "file_verdict", "path_verdict", "scan",
+        "folder_verdict", "file_verdict", "is_copy_folder", "path_verdict", "scan",
     ),
     "hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.ported_baseline": (
         "PortedBaseline",
