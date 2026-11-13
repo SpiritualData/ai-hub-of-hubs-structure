@@ -54,3 +54,12 @@ def test_the_consciousness_flow_carries_a_declared_persons_authority():
     flow = ConsciousnessComposition(arm, Priorities(), None, None, None, None)
     carried = flow.represent("ana")["representative"]
     assert carried["authority"]["allow"] == ["web-search", "file-editing"] and carried["authority"]["data_scope"] == ["ana", "team"] and carried["preferences"] == {"tone": "brief"}
+
+
+def test_a_request_with_no_representative_gets_the_default_one_with_the_least_authority():
+    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["file-editing"], "data_scope": ["team"]}}})
+    nobody = arm.represent("", "ana")
+    assert nobody["representative"] == "general-assistant" and nobody["name"] == "General assistant" and nobody["default"] is True
+    assert nobody["person"] == "" and nobody["authority"]["allow"] == ["web-search", "the-science"] and nobody["authority"]["data_scope"] == ["ana"]
+    assert arm.represent("", "")["authority"]["data_scope"] == []                       # no asker, no one's data
+    assert arm.represent("ana")["default"] is False and arm.represent("ana")["name"] == "ana"

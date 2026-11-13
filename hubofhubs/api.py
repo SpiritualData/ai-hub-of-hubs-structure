@@ -193,6 +193,9 @@ NAMES = {
     "hubofhubs.the_consciousness.representatives.interface": (
         "Representing",
     ),
+    "hubofhubs.the_consciousness.representatives.representatives": (
+        "default_representative",
+    ),
     "hubofhubs.the_consciousness.representatives.stop_limits": (
         "resolve_stop_limits",
     ),

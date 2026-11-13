@@ -10,10 +10,17 @@ from typing import Any, Dict, Mapping, Optional
 from esoi import implementation
 
 READ_ONLY = ("web-search", "the-science")
+DEFAULT_REPRESENTATIVE = "general-assistant"      # who answers when a request names no representative: a character with no person, so it holds the least authority
+DEFAULT_NAME = "General assistant"
 
 
 def least_authority(person: str) -> Dict[str, Any]:
     return {"allow": list(READ_ONLY), "data_scope": [person] if person else [], "ask": {}}
+
+
+def default_representative(person: str = "") -> Mapping[str, Any]:
+    """The representative a request gets when it names none: the built-in General assistant (a character with no person, the least authority)."""
+    return DeclaredAuthority().represent("", person)
 
 
 @implementation("the-representatives", "declared_authority")
@@ -27,7 +34,12 @@ class DeclaredAuthority:
         self.declarations = dict(declarations or {})
 
     def represent(self, representative: str = "", person: str = "") -> Mapping[str, Any]:
-        declared = self.declarations.get(representative) if representative else None
+        if not representative:
+            declared_default = self.declarations.get(DEFAULT_REPRESENTATIVE)
+            return {**self.represent(DEFAULT_REPRESENTATIVE, person), "name": str((declared_default or {}).get("name") or DEFAULT_NAME), "default": True}
+        declared = self.declarations.get(representative)
+        if representative == DEFAULT_REPRESENTATIVE and declared is None:
+            declared = {"character": True}              # the built-in default is a character with no person, never someone's proxy
         stands_for = "" if (declared or {}).get("character") else str((declared or {}).get("person") or representative)
         authority = {**least_authority(stands_for or person), **dict((declared or {}).get("authority") or {})}
         scope = list(authority["data_scope"])
@@ -39,5 +51,5 @@ class DeclaredAuthority:
             scope = []                                      # a character with no asker reaches no one's data (fails closed)
         authority["person"] = stands_for
         authority["data_scope"] = scope
-        return {"representative": representative, "person": stands_for, "authority": authority,
+        return {"representative": representative, "name": str((declared or {}).get("name") or representative), "default": False, "person": stands_for, "authority": authority,
                 "preferences": dict((declared or {}).get("preferences") or {}), "quality_profile": (declared or {}).get("quality_profile")}
