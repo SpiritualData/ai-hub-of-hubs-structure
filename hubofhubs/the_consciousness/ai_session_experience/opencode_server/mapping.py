@@ -360,15 +360,12 @@ class Translator:
         """The answer (its markdown left for the client to draw), the quiet detail, one outcome line and the command that resumes, alone on its own line."""
         view = self.view
         body, tail = session_view.report_parts(_without_report(view), False, 0)
-        resume = present.resume_lines(view)
+        resume = present.resume_lines(view)       # kept only to drop it from the quiet detail below
         parts = [event.report.strip()] if event.report.strip() else []
         parts += [line for line in quiet_detail(body) if line.strip()]
         parts += [row for row in tail if row.strip() and not row.startswith("Session ")] if event.outcome != "stopped" else []
         parts = [p for p in parts if p not in resume]
-        text = "\n\n".join(parts)
-        if resume:
-            text += "\n\n" + resume[0] + "\n\n```\n" + resume[1] + "\n```"
-        return text
+        return "\n\n".join(parts)       # the resume command is said once, when the person leaves (host.py), never after every message
 
 
 def quiet_detail(lines: List[str]) -> List[str]:

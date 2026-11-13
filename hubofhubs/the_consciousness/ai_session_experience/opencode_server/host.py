@@ -67,11 +67,13 @@ def host_in_opencode(build: Callable[..., Any], folder: str, *, client: str = ""
             except BaseException:  # noqa: BLE001 -- a second interrupt or a failing cleanup never raises out of the exit
                 pass
     view = bridge.translator.view
-    if chosen_mode == "full":       # a full-screen client leaves nothing in the scrollback, so the closing line and the resume command are said once it is gone (the resume command also when the person left with Ctrl+C)
+    again = present.resume_lines(view) or (["Continue this session later, in this folder:", hub_lines.resume_command(resume, command)] if resume else [])
+    if chosen_mode == "full":       # a full-screen client leaves nothing in the scrollback, so the closing line is said once it is gone
         closing = present.outcome_rows(view, color=color and not env.get("NO_COLOR")) if view.final is not None else []
-        again = present.resume_lines(view) or (["Continue this session later, in this folder:", hub_lines.resume_command(resume, command)] if resume else [])
-        for row in closing + again:
+        for row in closing:
             say(row)
+    for row in again:               # the resume command is said once, when the person leaves (also after Ctrl+C), in both modes and never after each message
+        say(row)
     return code
 
 

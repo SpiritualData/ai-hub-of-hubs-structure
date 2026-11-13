@@ -232,7 +232,7 @@ def test_an_interim_note_that_is_not_the_answer_is_drawn_once_something_follows(
 PASTED = ("Today is **Wednesday, November 11, 2026**. The system clock read 6:43 PM PST when I checked.\n\nI checked it with the `date` command and didn't change any files.")
 
 
-def test_the_closing_is_the_answer_then_one_outcome_line_then_the_resume_command_alone():
+def test_the_closing_is_the_answer_then_one_outcome_line_and_no_resume_command():
     store, root, t = make()
     t.handle(RunStarted(goal="What is today?", harness="native", session_id="0a239607-4796-46d9-a544-6eebe0537683"))
     t.handle(Step(step_id="s1", kind="run", label="date", state="running"))
@@ -242,7 +242,7 @@ def test_the_closing_is_the_answer_then_one_outcome_line_then_the_resume_command
     closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
     assert closing.startswith("Today is **Wednesday, November 11, 2026**") and "didn't change any files." in closing
     assert "✓ Goal met · 0:05 · $0.21 · 2 calls · 135 tokens · no files changed" in closing
-    assert closing.rstrip().endswith("```\nahohs work --resume 0a239607-4796-46d9-a544-6eebe0537683\n```") and "Continue this session later, in this folder:" in closing
+    assert "--resume" not in closing and "Continue this session later" not in closing      # said once when the person leaves, never after each message
     assert closing.count("Goal met") == 1
 
 
