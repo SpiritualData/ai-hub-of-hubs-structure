@@ -620,6 +620,7 @@ NAMES = {
     "hubofhubs.the_intelligence.subconscious.focus_context.interface": (
         "FocusContexting",
     ),
+    "hubofhubs.the_intelligence.subconscious.focus_context.notes": ("Note", "note_of"),
     "hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan": (
         "Slice", "ReadSource", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores",
     ),
