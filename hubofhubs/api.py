@@ -621,7 +621,7 @@ NAMES = {
         "FocusContexting",
     ),
     "hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan": (
-        "Slice", "Source", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores",
+        "Slice", "ReadSource", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores",
     ),
     "hubofhubs.the_intelligence.subconscious.focus_context.brief": (
         "FocusContext",

@@ -62,3 +62,19 @@ def test_a_submodule_is_listed_by_its_module_path_not_as_an_attribute_of_its_pac
              and any((root.joinpath(*target.partition(":")[0].split("."), target.partition(":")[2] + suffix)).exists()
                      for suffix in (".py", "/__init__.py"))]
     assert not wrong, wrong
+
+
+def test_no_name_is_registered_for_two_modules():
+    """A name listed under two modules resolves to whichever the table builds last, so a new export silently replaces an existing one (a retrieval step once took the event ``Step``)."""
+    import re
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "hubofhubs" / "api.py").read_text()
+    table = text[text.index("LOCATIONS"):text.index("__all__ = ")]
+    seen = {}
+    twice = []
+    for module, names in re.findall(r'"(hubofhubs\.[\w.]+)": \(([^)]*)\)', table):
+        for name in re.findall(r'"(\w+)"', names):
+            if name in seen and seen[name] != module:
+                twice.append((name, seen[name], module))
+            seen[name] = module
+    assert not [t for t in twice if t[0] not in {"OUTCOMES"}], twice      # OUTCOMES: two interfaces already export one name (known, to be renamed by its owners)

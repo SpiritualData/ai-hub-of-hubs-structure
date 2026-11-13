@@ -60,7 +60,7 @@ class Slice:
 
 
 @dataclass(frozen=True)
-class Source:
+class ReadSource:
     """A place the subconscious can read: its ``name`` and what it holds, in words the planner can choose by (never its data)."""
     name: str
     description: str
@@ -106,13 +106,13 @@ Reply with JSON only: {{"steps": [{{"source": "<a source name above>", "window_s
 At most {most} steps. A source the request does not bear on is left out. Do not use em dashes."""
 
 
-def code_plan(request: str, sources: Sequence[Source]) -> Plan:
+def code_plan(request: str, sources: Sequence[ReadSource]) -> Plan:
     """The fallback plan: every source read for the request's own words, no window (ranked and bounded afterwards)."""
     words = tuple(dict.fromkeys(t for t in tokens(request) if len(t) > 2))[:8]
     return Plan([ReadStep(s.name, Slice(terms=words), "the request's own words") for s in sources][:MAX_STEPS], "code")
 
 
-def plan_retrieval(ask: Optional[Callable[[str], str]], request: str, sources: Sequence[Source], today: Optional[date] = None) -> Plan:
+def plan_retrieval(ask: Optional[Callable[[str], str]], request: str, sources: Sequence[ReadSource], today: Optional[date] = None) -> Plan:
     """The reads to make, decided by one narrow question on ``ask`` (a completion function) over source descriptions only; ``code_plan`` when there is no ``ask`` or it fails."""
     sources = list(sources)
     if not sources:
@@ -313,4 +313,4 @@ def shortlist(notes: Sequence[Note], slice_: Slice = Slice(), request: str = "",
     return out
 
 
-__all__ = ["Slice", "Source", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores"]
+__all__ = ["Slice", "ReadSource", "ReadStep", "Plan", "PlannedRead", "Shortlist", "plan_retrieval", "code_plan", "read_planned", "shortlist", "rarity_scores"]

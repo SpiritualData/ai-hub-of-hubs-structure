@@ -4,7 +4,7 @@ import json
 from datetime import date
 
 from hubofhubs.the_intelligence.subconscious.focus_context.notes import Note, note_of
-from hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan import Slice, Source, plan_retrieval, read_planned, shortlist
+from hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan import Slice, ReadSource, plan_retrieval, read_planned, shortlist
 
 TODAY = date(2026, 11, 13)
 
@@ -45,13 +45,13 @@ def test_plan_is_made_from_source_descriptions_only_and_validated():
     def ask(prompt):
         seen["prompt"] = prompt
         return json.dumps({"steps": [{"source": "goals", "window_end": "2026-11-12", "statuses": ["open"], "order": "soonest", "why": "overdue"}, {"source": "nope"}]})
-    plan = plan_retrieval(ask, "what is overdue?", [Source("goals", "the quest's goals with due days"), Source("notes", "saved notes")], TODAY)
+    plan = plan_retrieval(ask, "what is overdue?", [ReadSource("goals", "the quest's goals with due days"), ReadSource("notes", "saved notes")], TODAY)
     assert plan.planned_by == "model" and [s.source for s in plan.steps] == ["goals"] and plan.steps[0].slice.window_end == "2026-11-12"
     assert "the quest's goals with due days" in seen["prompt"] and "Stake" not in seen["prompt"]
 
 
 def test_a_failed_plan_falls_back_to_the_requests_own_words_and_a_failed_read_is_unread_not_empty():
-    plan = plan_retrieval(lambda p: "not json", "tomato plants", [Source("notes", "saved notes")], TODAY)
+    plan = plan_retrieval(lambda p: "not json", "tomato plants", [ReadSource("notes", "saved notes")], TODAY)
     assert plan.planned_by == "code" and plan.steps[0].slice.terms and plan.problem
     read = read_planned(plan, {"notes": lambda s: None})
     assert read.unread == ["notes"] and read.found == {}

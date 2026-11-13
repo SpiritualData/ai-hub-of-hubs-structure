@@ -6,7 +6,7 @@ from datetime import date
 from hubofhubs.the_intelligence.subconscious.context_retriever.units import tokens_of
 from hubofhubs.the_intelligence.subconscious.focus_context.judge import MAX_PAGES, PAGE_SIZE, RelevanceJudge
 from hubofhubs.the_intelligence.subconscious.focus_context.notes import Note
-from hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan import Slice, plan_retrieval, Source, shortlist
+from hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan import Slice, plan_retrieval, ReadSource, shortlist
 
 BIG = [Note(id=f"n{i}", title=f"Goal {i % 7} follow up on the offer", text=f"the offer email for batch {i}", due=f"2026-0{1 + i % 9}-{1 + i % 27:02d}", status="open") for i in range(5000)]
 
@@ -29,5 +29,5 @@ def test_the_relevance_judge_never_reviews_more_than_its_page_ceiling():
 
 def test_a_plan_is_asked_with_source_descriptions_not_with_the_collection():
     prompts = []
-    plan_retrieval(lambda p: prompts.append(p) or "{}", "what is overdue?", [Source("goals", "the goals with their due days")], date(2026, 11, 13))
+    plan_retrieval(lambda p: prompts.append(p) or "{}", "what is overdue?", [ReadSource("goals", "the goals with their due days")], date(2026, 11, 13))
     assert prompts and len(prompts[0]) < 1500 and "Goal 3" not in prompts[0]
