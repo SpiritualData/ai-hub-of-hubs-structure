@@ -97,10 +97,10 @@ def is_the_answer(note: str, answer: str) -> bool:
 
 # --- figures -------------------------------------------------------------------------------------------------------------------------
 
-def cost_text(cost: Optional[float]) -> str:
-    """Dollars at cent precision; a cost under a cent is ``<$0.01``; unknown is said, never shown as zero."""
+def cost_text(cost: Optional[float], basis: str = "") -> str:
+    """Dollars at cent precision; a cost under a cent is ``<$0.01``; unknown is said, never shown as zero. A run on a flat plan with no dollar figure says so (``basis`` ``subscription``)."""
     if cost is None:
-        return "cost unknown"
+        return "included in subscription" if basis == "subscription" else "cost unknown"
     if cost <= 0:
         return "$0.00"
     return "<$0.01" if cost < 0.005 else f"${cost:.2f}"
@@ -150,12 +150,12 @@ def header(view: Any, width: int = 0, color: bool = False, segments: Sequence[st
     state = state_of(view)
     when_ceiling, spend_ceiling = ceilings_in_view(view)
     elapsed = join([hub_lines.clock(view.elapsed()), when_ceiling], " ")
-    spent = join([cost_text(view.cost_usd), spend_ceiling], " ")
+    spent = join([cost_text(view.cost_usd, view.cost_basis), spend_ceiling], " ")
     worker = HARNESS_WORDS.get(view.harness, view.harness or "")
     acting = f"for {view.acting_for}" if view.acting_for else ""
     extra = [s for s in segments if s]
-    ladder = [(worker, acting, extra, elapsed, spent), (worker, acting, extra, hub_lines.clock(view.elapsed()), cost_text(view.cost_usd)),
-              ("", acting, extra, hub_lines.clock(view.elapsed()), cost_text(view.cost_usd)), ("", "", [], hub_lines.clock(view.elapsed()), cost_text(view.cost_usd)),
+    ladder = [(worker, acting, extra, elapsed, spent), (worker, acting, extra, hub_lines.clock(view.elapsed()), cost_text(view.cost_usd, view.cost_basis)),
+              ("", acting, extra, hub_lines.clock(view.elapsed()), cost_text(view.cost_usd, view.cost_basis)), ("", "", [], hub_lines.clock(view.elapsed()), cost_text(view.cost_usd, view.cost_basis)),
               ("", "", [], hub_lines.clock(view.elapsed()), "")]
     mark = paint(GLYPHS[state], STATE_COLOR.get(state, ""), color)
     for worker_, acting_, extra_, when_, spent_ in ladder:
@@ -465,9 +465,9 @@ def outcome_line(view: Any, color: bool = False) -> str:
     return join(outcome_parts(view, color))
 
 
-def outcome_rows(view: Any, color: bool = False, width: int = 0) -> List[str]:
-    """The closing line as rows: it breaks only between its parts (never inside one), the next row hung under the first."""
-    parts = [p for p in outcome_parts(view, color) if p]
+def outcome_rows(view: Any, color: bool = False, width: int = 0, with_time: bool = True) -> List[str]:
+    """The closing line as rows: it breaks only between its parts (never inside one), the next row hung under the first. A surface that shows the elapsed time itself leaves it out (``with_time`` false)."""
+    parts = [p for p in outcome_parts(view, color, with_time) if p]
     if not width:
         return [join(parts)]
     rows: List[str] = []
@@ -481,15 +481,15 @@ def outcome_rows(view: Any, color: bool = False, width: int = 0) -> List[str]:
     return rows
 
 
-def outcome_parts(view: Any, color: bool = False) -> List[str]:
+def outcome_parts(view: Any, color: bool = False, with_time: bool = True) -> List[str]:
     done = view.final
     outcome = done.outcome if done is not None else view.status
     state = {"met": "met", "unmet": "unmet", "stopped": "stopped", "failed": "failed"}.get(outcome, "finished")
     words = stop_headline(view) if outcome == "stopped" else OUTCOME_WORDS.get(outcome, outcome)
     lead = paint(f"{GLYPHS[state]} {words}", STATE_COLOR.get(state, ""), color)
     when_ceiling, spend_ceiling = ceilings_in_view(view)
-    elapsed = join([hub_lines.clock(view.elapsed()), when_ceiling], " ")
-    return [lead, elapsed, join([cost_text(view.cost_usd), spend_ceiling], " "), count_text(view.calls, "call"), count_text(view.tokens, "token"), files_phrase(view.changed())]
+    elapsed = join([hub_lines.clock(view.elapsed()), when_ceiling], " ") if with_time else ""
+    return [lead, elapsed, join([cost_text(view.cost_usd, view.cost_basis), spend_ceiling], " "), count_text(view.calls, "call"), count_text(view.tokens, "token"), files_phrase(view.changed())]
 
 
 def resume_lines(view: Any) -> List[str]:

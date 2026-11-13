@@ -66,6 +66,7 @@ class SessionView:
     notices: List[str] = field(default_factory=list)
     asking: Optional[Waiting] = None
     cost_usd: Optional[float] = None
+    cost_basis: str = ""                     # ``subscription`` when the run is on a flat plan (its cost is said in those words, never as unknown)
     tokens: Optional[int] = None
     calls: Optional[int] = None
     started: float = 0.0
@@ -169,6 +170,8 @@ class SessionView:
             self.session_id = event.session_id or self.session_id
             self.cost_usd = event.cost_usd if event.cost_usd is not None else self.cost_usd
             self.tokens = event.tokens if event.tokens is not None else self.tokens
+            self.calls = event.calls if event.calls is not None else self.calls
+            self.cost_basis = event.cost_basis or self.cost_basis
             self.outside = list(event.outside) + [item for item in self.outside if item not in event.outside]
             self.ended = self.now
 
@@ -253,7 +256,7 @@ def clock(seconds: float) -> str:
 def money(view: SessionView) -> str:
     """The time, the cost, the calls and the tokens as one quiet line; a figure that is missing leaves its segment out, a ceiling is named once it is half used."""
     when_ceiling, spend_ceiling = present.ceilings_in_view(view)
-    return present.join([present.join([hub_lines.clock(view.elapsed()), when_ceiling], " "), present.join([present.cost_text(view.cost_usd), spend_ceiling], " "),
+    return present.join([present.join([hub_lines.clock(view.elapsed()), when_ceiling], " "), present.join([present.cost_text(view.cost_usd, view.cost_basis), spend_ceiling], " "),
                          present.count_text(view.calls, "call"), present.count_text(view.tokens, "token")])
 
 
@@ -490,7 +493,7 @@ def frame(view: SessionView, width: int = 80, color: bool = False, rows: int = 8
     return [clip(line, max(width - 1, 20)) for line in out]
 
 
-def report_parts(view: SessionView, color: bool = False, width: int = 0) -> Tuple[List[str], List[str]]:
+def report_parts(view: SessionView, color: bool = False, width: int = 0, with_time: bool = True) -> Tuple[List[str], List[str]]:
     """``(body, tail)`` of the closing account: the answer and the quiet detail, then the outcome line and the resume command."""
     done = view.final
     outcome = done.outcome if done else view.status
@@ -533,7 +536,7 @@ def report_parts(view: SessionView, color: bool = False, width: int = 0) -> Tupl
         out = [piece for line in out for piece in ([line] if "\x1b" in line or len(line) <= width or line.startswith(("|", "```", "    ", "ahohs ")) else
                                                   textwrap.wrap(line, width, subsequent_indent="  " if line.startswith("  ") else "", break_long_words=False, break_on_hyphens=False) or [line])]
     tail: List[str] = [""]
-    tail.extend(present.outcome_rows(view, color, width))
+    tail.extend(present.outcome_rows(view, color, width, with_time))
     if outcome == "stopped":
         for line in present.stop_lines(view):          # said once, here: what was kept, how to continue, how to raise a ceiling
             tail.extend(present.wrap(line, width, "", "") if width else [line])

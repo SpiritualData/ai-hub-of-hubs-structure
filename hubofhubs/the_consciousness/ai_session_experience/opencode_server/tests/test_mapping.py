@@ -241,7 +241,8 @@ def test_the_closing_is_the_answer_then_one_outcome_line_and_no_resume_command()
     t.handle(Finished(at=5.0, outcome="met", report=PASTED, session_id="0a239607-4796-46d9-a544-6eebe0537683", cost_usd=0.2077, tokens=135))
     closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
     assert closing.startswith("Today is **Wednesday, November 11, 2026**") and "didn't change any files." in closing
-    assert "✓ Goal met · 0:05 · $0.21 · 2 calls · 135 tokens · no files changed" in closing
+    assert "`✓ Goal met · $0.21 · 2 calls · 135 tokens · no files changed`" in closing      # the client's footer says how long it took, so the line does not; inline code is the client's green
+    assert "0:05" not in closing
     assert "--resume" not in closing and "Continue this session later" not in closing      # said once when the person leaves, never after each message
     assert closing.count("Goal met") == 1
 
@@ -290,3 +291,37 @@ def test_ids_sort_in_the_order_they_were_made_and_events_carry_a_sequence_per_se
     t.handle(RunStarted(goal="g"))
     seqs = [e["durable"]["seq"] for _, e in store.log if "durable" in e and e["durable"]["aggregateID"] == root]
     assert seqs == list(range(len(seqs)))
+
+
+def test_an_unmet_outcome_line_is_bold_for_the_clients_amber_and_a_failed_one_stays_plain_and_no_color_leaves_all_plain():
+    for outcome, wrapped in (("unmet", "**◐ Goal not met"), ("failed", "✗ Failed")):
+        store, root, t = make()
+        t.handle(RunStarted(goal="g", harness="native", session_id="s"))
+        t.handle(Finished(at=5.0, outcome=outcome, report="The answer.", session_id="s", cost_usd=0.01, tokens=10, error="x" if outcome == "failed" else ""))
+        closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
+        assert wrapped in closing and ("**" in closing) == (outcome == "unmet")
+    store = Store("/work", lambda: 1.0)
+    root = store.ids.make("ses"); store.create_session(root, "")
+    plain = mapping.Translator(store, root, color=False)
+    plain.handle(RunStarted(goal="g", harness="native", session_id="s"))
+    plain.handle(Finished(at=5.0, outcome="met", report="The answer.", session_id="s"))
+    closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
+    assert "`" not in closing and "✓ Goal met" in closing
+
+
+def test_a_note_followed_by_more_work_is_not_a_final_message_so_the_client_draws_one_footer_per_turn():
+    store, root, t = make()
+    t.handle(RunStarted(goal="g", harness="native", session_id="s"))
+    t.handle(Step(step_id="n1", kind="note", label="I will look in the folder first.", state="done"))
+    t.handle(Finished(at=5.0, outcome="met", report="The answer.", session_id="s"))
+    finishes = [m.get("finish") for m in store.messages[root] if m["type"] == "assistant"]
+    assert finishes == ["tool-calls", "stop"]       # only the last message ends the answer: the client shows its agent, model and time footer under it alone
+
+
+def test_a_run_with_no_measured_cost_on_a_flat_plan_says_so_and_an_unmeasured_one_says_unknown():
+    for basis, words in (("subscription", "included in subscription"), ("", "cost unknown")):
+        store, root, t = make()
+        t.handle(RunStarted(goal="g", harness="native", session_id="s"))
+        t.handle(Finished(at=5.0, outcome="met", report="The answer.", session_id="s", tokens=10, calls=2, cost_basis=basis))
+        closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
+        assert words in closing and "2 calls" in closing and "$0" not in closing

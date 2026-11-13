@@ -33,7 +33,7 @@ class Bridge:
 
     def __init__(self, build: Callable[[str], Harness], folder: str, *, acting_for: str = "", command: str = "ahohs work", clock: Callable[[], float] = time.time,
                  steer_wait: float = STEER_WAIT_SECONDS, folder_name: bool = True, tiers: Tuple[str, ...] = (), tier: str = "",
-                 commands: Sequence[SlashCommand] = (), header: Optional[Callable[[], Sequence[str]]] = None) -> None:
+                 commands: Sequence[SlashCommand] = (), header: Optional[Callable[[], Sequence[str]]] = None, color: bool = True) -> None:
         """With ``tiers`` the client's model picker lists them and ``build(folder, tier)`` is called with the tier in use (the one the person last picked, else ``tier``); without, ``build(folder)``.
         A consumer's own ``commands`` join the client's slash menu (a command typed as a line, such as ``/name argument``, runs the same way), and ``header`` gives the short lines its plugin shows
         beside who the work serves (read again whenever the session's state is published and after each command)."""
@@ -45,7 +45,7 @@ class Bridge:
         self.root = self.store.ids.make("ses")
         self.store.create_session(self.root, "")
         self.commands: Dict[str, SlashCommand] = {c.name: c for c in commands}
-        self.translator = Translator(self.store, self.root, acting_for, command, header=header)
+        self.translator = Translator(self.store, self.root, acting_for, command, header=header, color=color)
         self.lock = threading.RLock()
         self.harness: Optional[Harness] = None
         self.thread: Optional[threading.Thread] = None

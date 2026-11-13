@@ -144,6 +144,8 @@ class Finished(SessionEvent):
     outside: Tuple[str, ...] = ()     # what the run wrote or ran outside its folder, each one short line
     spend_usd: Optional[float] = None
     elapsed_seconds: Optional[float] = None
+    calls: Optional[int] = None       # model calls of the whole run, shallow ones included, when the surface counted them
+    cost_basis: str = ""              # how the run is paid for when no dollar figure was measured: ``subscription`` (a flat plan, no per-call price); empty when it is simply not measured
 
 
 EVENTS: Dict[str, type] = {cls.__dataclass_fields__["type"].default: cls

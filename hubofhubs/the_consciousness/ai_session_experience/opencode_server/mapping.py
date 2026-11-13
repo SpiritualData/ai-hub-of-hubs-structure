@@ -60,8 +60,9 @@ def counts(diff: str) -> Tuple[int, int]:
 class Translator:
     """One run's events turned into store changes, in order. ``root`` is the session id; ``acting_for`` is who the AI acts for; ``command`` is how the resume command starts."""
 
-    def __init__(self, store: Store, root: str, acting_for: str = "", command: str = "ahohs work", header: Optional[Callable[[], Sequence[str]]] = None) -> None:
+    def __init__(self, store: Store, root: str, acting_for: str = "", command: str = "ahohs work", header: Optional[Callable[[], Sequence[str]]] = None, color: bool = True) -> None:
         self.store, self.root, self.acting_for = store, root, acting_for
+        self.color = color                                               # the outcome line takes the client's own green or amber (false: it stays plain, as with NO_COLOR)
         self.header = header                                             # a consumer's own short lines for the client plugin (read at each publish)
         self.view = session_view.SessionView(command=command, acting_for=acting_for)
         self.steps: Dict[Tuple[str, str], Tuple[str, str, str]] = {}      # (agent, step id) -> (session, message, tool call)
@@ -83,9 +84,9 @@ class Translator:
         view = self.view
         when_ceiling, spend_ceiling = present.ceilings_in_view(view)
         done = view.final
-        spend = present.join([present.cost_text(view.cost_usd), spend_ceiling], " ")
+        spend = present.join([present.cost_text(view.cost_usd, view.cost_basis), spend_ceiling], " ")
         quiet = spend if spend_ceiling or (view.cost_usd is not None and 0 < view.cost_usd < 0.005) else ""       # the client shows the cost itself; this says more only when a ceiling is near or the cost is under a cent
-        when_full, spent_full = hub_lines.status_segment(view.elapsed(), view.cost_usd, view.ceiling_usd, view.ceiling_seconds)
+        when_full, spent_full = hub_lines.status_segment(view.elapsed(), view.cost_usd, view.ceiling_usd, view.ceiling_seconds, view.cost_basis)
         return {"hub": {"quiet": quiet, "time_full": when_full, "spend_full": spent_full, "helpers": len(view.agents), "serves": view.solution, "milestone": view.milestone, "frame": view.frame, "acting_for": self.acting_for, "harness": view.harness, "status": view.status,
                         "spend": spend, "time": present.join([hub_lines.clock(view.elapsed()), when_ceiling], " "),
                         "calls": view.calls or 0, "tokens": view.tokens or 0, "metric": session_view.metric_line(view),
@@ -232,7 +233,7 @@ class Translator:
         """Draw the held note as text, once something shows it was not the answer, and (unless a helper's own event is what is coming) the hand-off rows that waited for one."""
         notes, self.held = self.held, []
         for note in notes:
-            self.text(self.sessions.get(note.agent_id, self.root), note.label)
+            self.text(self.sessions.get(note.agent_id, self.root), note.label, "tool-calls")      # more follows, so the client draws no end-of-answer footer (agent, model, time) under it
         for key, step in list(self.deferred.items() if hand_offs else ()):
             del self.deferred[key]
             if key not in self.steps:
@@ -356,14 +357,21 @@ class Translator:
         else:
             self.store.execution(self.root, "failed", error={"type": "failed", "message": event.error or "the run failed"})
 
+    def painted(self, row: str, outcome: str) -> str:
+        """The outcome line in the colour the client gives its own markup (it draws markdown, never escape codes): inline code is its green, bold its amber. A failure keeps its row plain, the client
+        draws the error itself in red; no colour at all with ``NO_COLOR``."""
+        if not self.color or not row.startswith(tuple(present.GLYPHS.values())):
+            return row
+        return f"`{row}`" if outcome == "met" else f"**{row}**" if outcome == "unmet" else row
+
     def closing(self, event: Finished) -> str:
         """The answer (its markdown left for the client to draw), the quiet detail, one outcome line and the command that resumes, alone on its own line."""
         view = self.view
-        body, tail = session_view.report_parts(_without_report(view), False, 0)
+        body, tail = session_view.report_parts(_without_report(view), False, 0, with_time=False)       # the client's footer under the answer already says how long it took
         resume = present.resume_lines(view)       # kept only to drop it from the quiet detail below
         parts = [event.report.strip()] if event.report.strip() else []
         parts += [line for line in quiet_detail(body) if line.strip()]
-        parts += [row for row in tail if row.strip() and not row.startswith("Session ")] if event.outcome != "stopped" else []
+        parts += [self.painted(row, event.outcome) for row in tail if row.strip() and not row.startswith("Session ")] if event.outcome != "stopped" else []
         parts = [p for p in parts if p not in resume]
         return "\n\n".join(parts)       # the resume command is said once, when the person leaves (host.py), never after every message
 

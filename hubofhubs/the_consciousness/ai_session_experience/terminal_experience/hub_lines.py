@@ -43,11 +43,11 @@ def dollars(value: float) -> str:
     return f"${value:.2f}" if value >= 1 else f"${value:.4f}"
 
 
-def status_segment(elapsed: float, cost: Optional[float], ceiling_usd: Optional[float], ceiling_seconds: Optional[float]) -> Tuple[str, str]:
+def status_segment(elapsed: float, cost: Optional[float], ceiling_usd: Optional[float], ceiling_seconds: Optional[float], basis: str = "") -> Tuple[str, str]:
     """The quiet spend and time segments: ``("0:42 of 4:00:00", "$0.0123 of $20.00")``. With no ceiling the figure stands alone."""
     when = f"{clock(elapsed)} of {clock(ceiling_seconds)}" if ceiling_seconds else clock(elapsed)
     if cost is None:
-        spent = "cost unknown"
+        spent = "included in subscription" if basis == "subscription" else "cost unknown"
     else:
         spent = f"{dollars(cost)} of {dollars(ceiling_usd)}" if ceiling_usd else dollars(cost)
     return when, spent

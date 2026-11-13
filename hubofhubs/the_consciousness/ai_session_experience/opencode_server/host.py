@@ -42,7 +42,7 @@ def host_in_opencode(build: Callable[..., Any], folder: str, *, client: str = ""
     if note:
         say("note: " + note)
     chosen_mode = launch.mode_of(mode, env)
-    bridge = Bridge(build, folder, acting_for=person, command=command, folder_name=chosen_mode == "full", tiers=tuple(tiers), tier=tier, commands=commands, header=header)
+    bridge = Bridge(build, folder, acting_for=person, command=command, folder_name=chosen_mode == "full", tiers=tuple(tiers), tier=tier, commands=commands, header=header, color=not env.get("NO_COLOR"))
     bridge.resume_id = resume
     if on_bridge is not None:
         on_bridge(bridge)
