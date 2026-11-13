@@ -352,7 +352,7 @@
  "goal-completion": {
   "default": "independent_review",
   "evidence": {
-   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 34 of 65 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.73e-11, 36 of 65 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.979 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 65 cases disagree)",
+   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 34 of 72 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.46e-12, 40 of 72 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.981 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 72 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -675,9 +675,9 @@
  "terminal-session": {
   "default": "opencode_client_session",
   "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "opencode_client_session has the required lead () over every other arm; weakest: ",
+   "p": 0.245209,
+   "verdict": "WIN"
   },
   "modules": {
    "acp_client_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.acp_client_session",

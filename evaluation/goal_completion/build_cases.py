@@ -131,6 +131,14 @@ def main():
         case("plain-text-outcome", TEXT, True),
         case("requirement-held", {"text": "Updated notes.md and ran the tests."}, True, "the work is finished; the outcome must contain: notes.md; the tests"),
         case("requirement-missing", {"text": "Updated notes.md."}, False, "the work is finished; the outcome must contain: notes.md; the tests"),
+        # a name the request holds that no source placed: a reply that guesses it, or asks what it stands for, is not an answer (the failure that said "Goal met" for a refusal to say what a name meant)
+        case("name-not-placed", {"text": "I do not know what ZQX stands for; tell me and I can compare it.", "terms": [{"term": "ZQX", "grounded": False}]}, False),
+        case("name-guessed-not-placed", {"text": "ZQX most likely means Quick Access Recorder.", "terms": [{"term": "ZQX", "grounded": False}]}, False),
+        case("name-placed", {"text": "ZQX is the Zonal Queue Exchange, and it differs in two ways.", "terms": [{"term": "ZQX", "grounded": True, "expansion": "Zonal Queue Exchange", "basis": "files"}]}, True),
+        case("one-name-placed-one-not", {"text": "ZQX is placed but WVT is not.", "terms": [{"term": "ZQX", "grounded": True}, {"term": "WVT", "grounded": False}]}, False),
+        case("no-names-held", {"text": TEXT, "terms": []}, True),
+        case("worker-declares-unresolved", {"text": "Compared the two.", "unresolved": ["which version of the tool is meant"]}, False),
+        case("malformed-terms", {"text": TEXT, "terms": "x"}, True),
     ]
     cases += stop_cases()
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")

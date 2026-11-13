@@ -12,6 +12,7 @@ from esoi import implementation
 from esoi import Lazy
 
 from hubofhubs.the_world.tools.interface import Tooling
+from hubofhubs.the_world.model_plumbing.interface import ModelPlumbing
 from hubofhubs.the_world.science.interface import WorldKnowing
 from hubofhubs.the_self.role_understanding.interface import RoleUnderstanding
 from hubofhubs.the_self.role_understanding.hub_description import describe_hub
@@ -41,10 +42,33 @@ def from_view(context: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
     return {"text": view, "items": items, "met": True}
 
 
-def worker_request(category: str, piece: Mapping[str, Any]) -> Any:
+def with_meanings(text: str, terms: Sequence[Mapping[str, Any]]) -> str:
+    """The request with what each placed name stands for added in brackets, so a search is not left to guess an acronym."""
+    said = [f"{t['term']} means {t['expansion']}" for t in terms if t.get("grounded") and t.get("expansion")]
+    return f"{text} ({'; '.join(said)})" if said else text
+
+
+FROM_SOURCES = """Answer the request below using only the material. The material starts with what the names in the request stand for and the passage of the file that says so: use those meanings as they are written, never another meaning you know. Answer the request itself, in plain words, as completely as the material allows, and say plainly what the material does not hold. Never ask the person what a name stands for when the material says. Do not use em dashes.
+
+Request: {request}
+
+Material:
+{material}
+"""
+ANSWER_TIER = "balanced"      # a response a person reads is at least balanced
+
+
+def placed(context: Optional[Mapping[str, Any]]) -> bool:
+    """Whether Context Intake placed at least one name the request holds (from the glossary or the readable files)."""
+    return any(isinstance(t, Mapping) and t.get("grounded") for t in (context or {}).get("terms") or ())
+
+
+def worker_request(category: str, piece: Mapping[str, Any], terms: Sequence[Mapping[str, Any]] = ()) -> Any:
     if piece.get("request") is not None:
         return piece["request"]
     text = str(piece.get("piece", ""))
+    if category == SEARCH:
+        text = with_meanings(text, terms)
     if category == SEARCH and len(text) > QUERY_LIMIT:
         text = text[:QUERY_LIMIT].rsplit(" ", 1)[0]
     return {"goal": text, "brief": text} if category in ("file-editing", "connected-system-operations", "delegated-agent-sessions") else text
@@ -75,8 +99,16 @@ class ToTools:
     """Routes a piece to Tools (web search, file editing, connected systems, agent sessions) or to Science for a literature lookup."""
     REQUIRES = ()     # the seats it is handed
 
-    def __init__(self, tools: Lazy[Tooling], science: Lazy[WorldKnowing], roles: Lazy[RoleUnderstanding] = None):
-        self.tools, self.science, self.roles = tools, science, roles
+    def __init__(self, tools: Lazy[Tooling], science: Lazy[WorldKnowing], roles: Lazy[RoleUnderstanding] = None, plumbing: Lazy[ModelPlumbing] = None):
+        self.tools, self.science, self.roles, self.plumbing = tools, science, roles, plumbing
+
+    def from_sources(self, piece: Mapping[str, Any], found: Mapping[str, Any]) -> str:
+        """The reply to a piece answered from the view when the request names a placed term: one model call over the request and the view, so the person reads an
+        answer and not the sources; the view itself when no model can be reached."""
+        try:
+            return str(self.plumbing.ask(FROM_SOURCES.format(request=str(piece.get("piece", "")), material=str(found.get("text", ""))[:24000]), ANSWER_TIER) or "")
+        except Exception:      # noqa: BLE001  the sources are still a true result when the model is out of reach
+            return ""
 
     def delegate(self, pieces: Sequence[Mapping[str, Any]], authority: Optional[Mapping[str, Any]] = None,
                  budget: Optional[Mapping[str, Any]] = None, cancelled: Optional[Callable[[], bool]] = None,
@@ -95,7 +127,8 @@ class ToTools:
             if not category:       # no worker is needed: the piece is answered from the view Context Intake built
                 found = from_view(context)
                 if found.get("met") is not False or not allowed(SEARCH, authority):
-                    results.append({**base, **found})
+                    said = self.from_sources(piece, found) if self.plumbing is not None and found.get("met") and placed(context) else ""
+                    results.append({**base, **found, **({"text": said} if said.strip() else {})})
                     continue
                 category = SEARCH      # the view holds nothing to answer from: the web is the one place left to look
             if not allowed(category, authority):
@@ -113,7 +146,7 @@ class ToTools:
                     got = self.science.search(base["piece"])
                     results.append({**base, "text": str(getattr(got, "text", "")), "met": getattr(got, "kind", "") != "error"})
                     continue
-                got = self.tools.use(category=category, request=worker_request(category, piece), cancel_check=cancelled, authority=authority)
+                got = self.tools.use(category=category, request=worker_request(category, piece, (context or {}).get("terms") or ()), cancel_check=cancelled, authority=authority)
                 spent += float(getattr(got, "cost_usd", 0.0) or 0.0)
                 results.append({**base, **outcome(category, got)})
             except Exception as error:      # noqa: BLE001  a failing worker is a result, not a crash of the flow

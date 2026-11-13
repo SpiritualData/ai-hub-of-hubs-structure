@@ -653,6 +653,7 @@ NAMES = {
     "hubofhubs.the_self.interface": (
         "SelfAnswering",
     ),
+    "hubofhubs.the_self.role_understanding.term_grounding": ("ground_terms", "term_lines", "ungrounded", "glossary_index"),
     "hubofhubs.the_self.role_understanding.interface": (
         "RoleUnderstanding",
     ),

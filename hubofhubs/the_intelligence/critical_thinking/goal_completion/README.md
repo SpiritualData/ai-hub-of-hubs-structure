@@ -19,9 +19,9 @@ Part of [Holding a request to a measure](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Independent review, then the stop rule (`independent_review`) | score 1.00 (65 of 65 cases) | free | selected |
-| 2 | Pragmatic stop rule (`pragmatic_stop`) | score 0.98 (63 of 65 cases) | free |  |
-| 3 | Outcome is not empty (`nonempty`) | score 0.68 (29 of 65 cases) | free |  |
+| 1 | Independent review, then the stop rule (`independent_review`) | score 1.00 (72 of 72 cases) | free | selected |
+| 2 | Pragmatic stop rule (`pragmatic_stop`) | score 0.98 (70 of 72 cases) | free |  |
+| 3 | Outcome is not empty (`nonempty`) | score 0.67 (32 of 72 cases) | free |  |
 
 1 more compared; the full list is in the results log.
 
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 65 of 65 cases
+- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 72 of 72 cases
 
 ## Where to go next
 

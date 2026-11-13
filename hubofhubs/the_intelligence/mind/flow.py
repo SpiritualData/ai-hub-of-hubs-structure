@@ -65,6 +65,10 @@ class MindComposition:
         allowed: List[Mapping[str, Any]] = []
         asked: List[Mapping[str, Any]] = []
         pieces = tie(done(planned) or [], considered) if considered else list(done(planned) or [])
+        placed = [t for t in ((done(log[0]) or {}).get("terms") or []) if isinstance(t, Mapping) and t.get("grounded")]
+        if placed and pieces and not any(p.get("tool") in ("", None) for p in pieces):      # what the request's names stand for is read from where it is written before anything else is asked of a worker
+            pieces = [{"piece": "What " + ", ".join(str(t["term"]) for t in placed) + " stand for, as the sources say", "tool": "",
+                       "sub_goal": {"goal": "state what the named terms stand for from their sources", "done_standard": "the terms are stated as their sources define them"}}] + pieces
         for piece in pieces:
             if unresolved or clarify:      # nothing acts on a guess: a phrase that named no one candidate, or a request not yet understood, hands nothing on
                 asked.append({**piece, "refused": "reference not found: " + ", ".join(r["phrase"] for r in unresolved) if unresolved else "request needs clarifying"})

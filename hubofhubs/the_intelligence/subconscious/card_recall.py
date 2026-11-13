@@ -2,11 +2,14 @@
 the Mind (the cards Internal Context returns for the request, what Intuition offers unasked and the pieces the Context Retriever picks, within a token budget,
 from everything Internal Context can read, plus any files the caller adds); ``recall`` is the cards the Context Retriever picks from the kept cards, then the
 cards Internal Context finds by the query's words; ``learn`` fills the kept cards from a folder's files through the selected card builder, which is built on
-first use, so recall alone never asks for what building cards needs (a model)."""
+first use, so recall alone never asks for what building cards needs (a model). ``prepare`` also places each name the request holds (``terms``): from the hub's
+glossary and the consumer's, then from the files readable from ``folder`` and the folders around it."""
 from typing import Any, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 from esoi import Lazy
+
+from hubofhubs.the_self.role_understanding.term_grounding import ground_terms
 
 from hubofhubs.the_body.internal_context.card_store.card import Card
 from hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.interface import CardsFromFiles
@@ -27,7 +30,9 @@ class CardRecall:
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, internal: InternalContexting, builder: Lazy[CardsFromFiles], intuition: Lazy[Intuiting], retriever: Lazy[ContextRetrieval],
-                 relevance: Lazy[SolutionRelevance] = None, local_files: Lazy[LocalFileContexting] = None):
+                 relevance: Lazy[SolutionRelevance] = None, local_files: Lazy[LocalFileContexting] = None, folder: str = "",
+                 glossary: Sequence[Mapping[str, Any]] = ()):
+        self.folder, self.glossary = folder, tuple(glossary)
         self.internal = internal
         self.builder = builder
         self.intuition = intuition
@@ -48,7 +53,8 @@ class CardRecall:
         pieces = take(self.retriever, "context-retriever", query=request, files=corpus, budget_tokens=budget_tokens) if corpus else skipped(
             "context-retriever", "Internal Context holds nothing to read yet")
         log = [held, offered, pieces]
-        out = {"cards": list(self.recall(request)), "offered": offered.output or [], "pieces": list(pieces.output or [])}
+        out = {"cards": list(self.recall(request)), "offered": offered.output or [], "pieces": list(pieces.output or []),
+               "terms": ground_terms(request, folder or self.folder, self.glossary)}      # each name the request holds, placed from the glossary or the readable files, never guessed
         if records is not None and self.relevance is not None:
             found = take(self.relevance, "relevant-solutions", request=request, records=records, limit=limit, depth=depth)
             log.append(found)

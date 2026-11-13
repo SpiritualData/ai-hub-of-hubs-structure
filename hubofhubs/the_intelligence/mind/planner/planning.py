@@ -17,7 +17,9 @@ ABOUT_CUES = re.compile(r"\b(what (?:can|do|would) you (?:do|help)|what are you|
 FILE_NAME = re.compile(r"(?<![\w/.@-])((?:[\w.-]+/)*[\w][\w.-]*\.(?:txt|md|py|json|csv|toml|ya?ml|js|ts|tsx|html|css|cfg|ini|log|rst|sh|sql|xml))\b(?!@)", re.I)
 EDIT_CUES = re.compile(r"\b(implement|complete the function|fix the bug|refactor|rename|edit|add a (?:line|function|test)|write the function|patch)\b", re.I)
 SCIENCE_CUES = re.compile(r"\b(paper|papers|study|studies|literature|dataset|datasets|benchmark|citation|journal|preprint|research on)\b", re.I)
-FRESH_CUES = re.compile(r"\b(latest|current|today|recent|news|price|release|version|who is|who was|when did|when was|how many|what is the (?:name|capital|population)|which)\b|\?", re.I)
+FRESH_WORDS = r"\b(latest|current|today|recent|news|price|release|version|who is|who was|when did|when was|how many|what is the (?:name|capital|population)|which)\b"
+FRESH_CUES = re.compile(FRESH_WORDS + r"|\?", re.I)
+FRESH_ONLY = re.compile(FRESH_WORDS, re.I)
 
 
 def sub_goal(text: str, target: Optional[Mapping[str, Any]]) -> Dict[str, str]:
@@ -44,6 +46,16 @@ def tool_for(text: str) -> str:
     return SEARCH if FRESH_CUES.search(text) else ""
 
 
+def placed_names(context: Optional[Mapping[str, Any]]) -> List[str]:
+    """The names the request holds that a glossary or the readable files placed (Context Intake's ``terms``)."""
+    return [str(t["term"]) for t in (context or {}).get("terms") or () if isinstance(t, Mapping) and t.get("grounded") and t.get("term")]
+
+
+def answered_from_sources(text: str, context: Optional[Mapping[str, Any]]) -> bool:
+    """A question that names a placed term and asks for nothing that changes with time is answered from the sources that placed the term: the web knows nothing of a private name."""
+    return any(re.search(r"\b" + re.escape(name) + r"\b", text, re.I) for name in placed_names(context)) and not FRESH_ONLY.search(text)
+
+
 def with_request(piece: Dict[str, Any]) -> Dict[str, Any]:
     """A piece that reads files carries the request File Reading takes: the folder the work runs in and the files the words name."""
     if piece["tool"] == READ:
@@ -68,7 +80,8 @@ class CueRouter:
         if len(every) > 1 and not STEP.findall(request) and {tool_for(p) for p in every} <= {SEARCH, ""}:
             every = [request.strip()]      # sentences of one lookup ("find X, then compare, then give the ratio") lean on each other: one search answers them together
         chosen = [p for p in every if p in retry] or every if retry else every
-        return [with_request({"piece": p, "sub_goal": sub_goal(p, target), "tool": tool_for(p)}) for p in chosen]
+        return [with_request({"piece": p, "sub_goal": sub_goal(p, target), "tool": "" if tool_for(p) == SEARCH and answered_from_sources(p, context) else tool_for(p)})
+                for p in chosen]
 
 
 @implementation("planner", "one_piece")

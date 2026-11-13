@@ -1,7 +1,8 @@
 """Goal Completion: says whether a goal's condition was met against its done-standard, as a mapping with ``met`` and ``reason``.
 
 ``evidence_standard`` reads two things and no prose judgment: the outcome's declared coverage (a ``coverage`` record from the worker's own
-bookkeeping, through ``done_evidence``: a set that was not fully processed is not met), and the done-standard's requirements (each a
+bookkeeping, through ``done_evidence``: a set that was not fully processed is not met), the names the request holds that no source placed (``terms`` with
+``grounded`` false, or a worker's own ``unresolved`` list: a goal is not met while one is open), and the done-standard's requirements (each a
 checkable phrase that the outcome's text must contain). An outcome that is empty, or that says a step was refused, is not met. Pure
 functions, no model call. ``decide_stop`` answers the second question a flow asks (iterate again?): the two baselines above, the pragmatic rule, an independent reviewer and a fast-tier model
 judgment below, the rule itself in ``stop_rule``. Standard library plus the hub and ``esoi``."""
@@ -12,6 +13,7 @@ from esoi import Lazy, implementation
 
 from hubofhubs.the_intelligence.critical_thinking.goal_completion import stop_rule
 from hubofhubs.the_intelligence.critical_thinking.goal_completion.done_evidence import clean_requirements, coverage_gap, render_coverage_line
+from hubofhubs.the_self.role_understanding.term_grounding import ungrounded
 from hubofhubs.the_world.model_plumbing.interface import ModelPlumbing
 
 
@@ -43,6 +45,11 @@ class EvidenceStandard:
             return {"met": False, "reason": f"the work failed: {outcome['error']}"}
         if not text.strip():
             return {"met": False, "reason": "the outcome is empty"}
+        if isinstance(outcome, Mapping):
+            open_names = ungrounded(outcome.get("terms") or ()) + [str(n) for n in outcome.get("unresolved") or ()]
+            if open_names:      # a reply that guesses a name, or asks what it stands for, is not an answer while no source placed the name
+                return {"met": False, "reason": "no source placed what the request names: " + ", ".join(dict.fromkeys(open_names))
+                        + "; search the readable files for it, or ask the person, before calling the goal met"}
         raw = outcome.get("coverage") if isinstance(outcome, Mapping) else None
         if coverage_gap(raw) is not None:
             return {"met": False, "reason": render_coverage_line(raw)}

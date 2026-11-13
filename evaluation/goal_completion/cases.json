@@ -196,6 +196,125 @@
   "expect": false
  },
  {
+  "id": "goal-name-not-placed",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "I do not know what ZQX stands for; tell me and I can compare it.",
+    "terms": [
+     {
+      "term": "ZQX",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-name-guessed-not-placed",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "ZQX most likely means Quick Access Recorder.",
+    "terms": [
+     {
+      "term": "ZQX",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-name-placed",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "ZQX is the Zonal Queue Exchange, and it differs in two ways.",
+    "terms": [
+     {
+      "term": "ZQX",
+      "grounded": true,
+      "expansion": "Zonal Queue Exchange",
+      "basis": "files"
+     }
+    ]
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-one-name-placed-one-not",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "ZQX is placed but WVT is not.",
+    "terms": [
+     {
+      "term": "ZQX",
+      "grounded": true
+     },
+     {
+      "term": "WVT",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-no-names-held",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Processed the entries.",
+    "terms": []
+   }
+  },
+  "expect": true
+ },
+ {
+  "id": "goal-worker-declares-unresolved",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Compared the two.",
+    "unresolved": [
+     "which version of the tool is meant"
+    ]
+   }
+  },
+  "expect": false
+ },
+ {
+  "id": "goal-malformed-terms",
+  "kind": "outcome",
+  "args": {
+   "goal": "process every entry",
+   "done_standard": "every entry was processed",
+   "outcome": {
+    "text": "Processed the entries.",
+    "terms": "x"
+   }
+  },
+  "expect": true
+ },
+ {
   "id": "stop-met-first-iteration",
   "kind": "stop",
   "args": {

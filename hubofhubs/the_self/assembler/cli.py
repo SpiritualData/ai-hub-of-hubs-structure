@@ -62,7 +62,7 @@ def work_command(args: argparse.Namespace, hub: object, context_provider=None) -
     records = args.records or (folder if (Path(folder) / "esoi.toml").is_file() else None)
     session = terminal.WorkTerminal(build, sys.stdout, harness=name, why=why, keys=TtyKeys() if interactive else None, records=records,
                                     live=None if interactive else False, represent=lambda person: hub.run("the-representatives", person), person=args.person,
-                                    front_door=lambda text: hub.run("hub-of-hubs", text), once=bool(args.goal) and not interactive, arm=arm)
+                                    front_door=lambda text: hub.run("hub-of-hubs", text, options=working_folder_options(folder)), once=bool(args.goal) and not interactive, arm=arm)
     from hubofhubs.the_intelligence.nervous_system.structure_watch.session import work_hook
     from hubofhubs.the_body.internal_context.run_store.runs import RunStore
     from hubofhubs.the_body.internal_context.run_store.jsonl_ledger import private_directory
@@ -137,6 +137,12 @@ def task_kind_choices() -> tuple:
     """The task kinds the role table knows, for the command line."""
     from hubofhubs.the_world.model_plumbing.model_tier_chooser.role_tiers import task_kinds
     return tuple(sorted(task_kinds()))
+
+
+def working_folder_options(folder: str = ".") -> dict:
+    """The folder the person works in, handed to the Subconscious so a name in the request is looked up in the files around it (``term_grounding``)."""
+    from pathlib import Path
+    return {"the-subconscious": {"folder": str(Path(folder).resolve())}}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -225,10 +231,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "chat":
         from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.repl import LineRepl
         chosen = dict(item.split("=", 1) for item in args.arm)
-        return LineRepl().converse(lambda text: hubofhubs.run("hub-of-hubs", text, arms=chosen or None, lock=args.lock), sys.stdin, sys.stdout)
+        return LineRepl().converse(lambda text: hubofhubs.run("hub-of-hubs", text, arms=chosen or None, lock=args.lock, options=working_folder_options()), sys.stdin, sys.stdout)
     arms = dict(item.split("=", 1) for item in args.arm)
     try:
-        result = hubofhubs.run(args.id, args.input, arms=arms or None, lock=args.lock)
+        result = hubofhubs.run(args.id, args.input, arms=arms or None, lock=args.lock, options=working_folder_options())
     except Pending as error:
         print(error, file=sys.stderr)
         return 2

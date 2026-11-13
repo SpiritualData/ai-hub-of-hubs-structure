@@ -86,7 +86,8 @@ class IntelligenceComposition:
             evidence = " ".join(str(i.get("url", "")) + " " + str(i.get("snippet", "")) for r in results for i in r.get("items") or ())
             checked = support(self.critical, "critical-thinking", method="evaluate", request=request, response=text, target=target, evidence=evidence,
                            outcome={"text": text, "refused": next((r["refused"] for r in results if r.get("refused")), ""),
-                                    "error": next((r["error"] for r in results if r.get("error")), "")}, **profile_inputs)
+                                    "error": next((r["error"] for r in results if r.get("error")), ""),
+                                    "terms": (done(prepared) or {}).get("terms") or []}, **profile_inputs)
             log += [thought, checked]
             goal = (done(checked) or {}).get("goal")
             short: List[Mapping[str, Any]] = []

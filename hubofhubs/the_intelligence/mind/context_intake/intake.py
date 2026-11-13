@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Mapping, Optional
 from esoi import implementation
 
 from hubofhubs.the_intelligence.mind.context_intake.doctrine import within_budget
+from hubofhubs.the_self.role_understanding.term_grounding import term_lines
 
 
 def line(label: str, text: str) -> str:
@@ -24,6 +25,9 @@ class OneView:
         prepared, outside, instructions = prepared or {}, outside or {}, instructions or {}
         lines: List[str] = []
         sources: List[Dict[str, Any]] = []
+        terms = [t for t in prepared.get("terms") or () if isinstance(t, Mapping)]
+        for text in term_lines(terms):      # what the request's names stand for comes first, so no later step guesses it
+            lines.append(line("terms", text))
         for card in prepared.get("cards") or ():
             lines.append(line("card " + card.id, card.text))
             sources.append({"kind": "card", "id": card.id, **({"source": card.source} if card.source else {})})
@@ -41,5 +45,5 @@ class OneView:
         chosen = within_budget(instructions.get("rules") or (), instructions.get("situation") or {}, int(instructions.get("budget_tokens") or 0))
         if chosen.text:
             lines.append(line("instructions", chosen.text))
-        return {"request": request, "view": "\n".join(lines), "sources": sources,
+        return {"request": request, "view": "\n".join(lines), "sources": sources, "terms": terms,
                 "instructions": {"included": list(chosen.included), "excluded": list(chosen.excluded), "tokens": chosen.tokens}}
