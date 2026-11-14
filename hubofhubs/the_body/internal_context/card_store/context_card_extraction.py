@@ -11,6 +11,8 @@ import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 from pathlib import Path
 
+from hubofhubs.the_world.model_plumbing.vendor_model_caller.stops_work import stops_work
+
 from hubofhubs.the_intelligence.subconscious.context_retriever.context_cards.card_content_render import (
     MAX_CARD_CONTENT_ITEMS as _MAX_CARD_CONTENT_ITEMS, normalize_content as _normalize_content, tokenize as _tokenize)
 from hubofhubs.the_body.internal_context.card_store.context_bootstrap_support import (
@@ -614,7 +616,9 @@ def discover_areas(chunk: List[str], provider, model) -> List[Dict[str, Any]]:
             if name and files:
                 areas.append({"name": name, "description": desc, "files": files})
         return areas
-    except Exception:  # noqa: BLE001
+    except Exception as error:  # noqa: BLE001
+        if stops_work(error):
+            raise       # an invalid login or a usage limit fails every call alike: the pass stops here, it does not try the rest
         _log.exception("context index: area discovery failed for chunk")
         return []
 
@@ -781,6 +785,8 @@ def extract_topic_cards(area: Dict[str, Any], allowed: Set[str], provider, model
                 "files": list(dict.fromkeys(kept)),
             })
         return cards
-    except Exception:  # noqa: BLE001
+    except Exception as error:  # noqa: BLE001
+        if stops_work(error):
+            raise
         _log.exception("context index: topic extraction failed for area %r", area.get("name"))
         return []

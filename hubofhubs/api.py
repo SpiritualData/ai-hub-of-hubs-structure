@@ -709,7 +709,7 @@ NAMES = {
         "AnthropicProvider",
     ),
     "hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli": (
-        "CLI_RUNNABLE_MODELS", "ClaudeCliProvider", "_flatten_block", "_flatten_messages", "extract_json_object",
+        "AuthenticationError", "CLI_RUNNABLE_MODELS", "ClaudeCliProvider", "LOGIN", "UsageLimitError", "_flatten_block", "_flatten_messages", "authentication_failed", "extract_json_object", "login_failure", "stops_work",
     ),
     "hubofhubs.the_world.model_plumbing.vendor_model_caller.family": (
         "MODEL_PREFIX_PROVIDERS", "VENDOR_PREFIXES", "newest_in_family", "provider_name_for_model", "resolve_model_name", "split_tokens",

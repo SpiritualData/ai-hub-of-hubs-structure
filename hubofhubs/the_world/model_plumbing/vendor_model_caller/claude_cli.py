@@ -27,6 +27,7 @@ import signal
 import subprocess
 import tempfile
 import threading
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Union
@@ -39,6 +40,7 @@ from hubofhubs.the_world.tools.delegated_agent_sessions.settings import UsageLim
 from hubofhubs.the_world.model_plumbing.model import ModelProviderBase
 from hubofhubs.the_world.model_plumbing.scope import ThreadLocalCounter
 from hubofhubs.the_world.model_plumbing.vendor_model_caller.retry import retry_transient
+from hubofhubs.the_world.model_plumbing.vendor_model_caller.stops_work import stops_work  # noqa: F401 -- re-exported for the api
 
 # Tools the spawned planner/answer process is barred from. plan/answer are PURE completions,
 # the orchestrator does its own retrieval (the RetrievalAdapter) and its own deep execution (the
@@ -433,9 +435,77 @@ class UsageLimitError(RuntimeError):
     catches the provider's RuntimeError keeps working; ``.limit`` is the limit object. A consumer's ``usage_limits`` collaborator
     may carry its own ``UsageLimitError`` class (same constructor), which is raised instead."""
 
+    stops_work = True       # nothing further can run until it resets: a caller doing many calls stops at the first one
+
     def __init__(self, limit: Any, detail: Optional[str] = None):
         super().__init__(detail or f"Claude Code usage limit reached: {getattr(limit, 'message', limit)}")
         self.limit = limit
+
+
+class AuthenticationError(RuntimeError):
+    """A Claude call was refused because the login is not valid (it expired or was signed out). A RuntimeError on purpose, like
+    ``UsageLimitError``, so a caller that catches the provider's RuntimeError keeps working. It needs a person (sign in again), so a
+    caller does not retry or wait: it stops, says so once, and keeps what it already holds."""
+
+    stops_work = True       # every further call fails the same way: a caller doing many calls stops at the first one
+
+    def __init__(self, detail: Optional[str] = None):
+        super().__init__(detail or "The Claude login is not valid")
+
+
+def login_failure(error: Optional[BaseException]) -> Optional[AuthenticationError]:
+    """The invalid-login error behind ``error`` (walks the cause chain), else None."""
+    seen = set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        if isinstance(error, AuthenticationError):
+            return error
+        error = error.__cause__ or error.__context__
+    return None
+
+
+def authentication_failed(envelope: Optional[Mapping[str, Any]], text: str) -> bool:
+    """Whether a failed call's error was an invalid login. Read on the ERROR path only, never from ordinary output.
+
+    The structured field leads: the CLI's JSON envelope carries ``api_error_status`` (an HTTP status; 401 is a rejected login).
+    The CLI is not known to set it for an expired login, whose envelope has only the result text, so when the envelope carries no
+    status at all the CLI's own synthetic message ("Failed to authenticate: ...", which it writes instead of a model reply) is
+    read, at its very start; that is the one text match, and it is of the CLI's wording, not of a model's."""
+    status = envelope.get("api_error_status") if isinstance(envelope, Mapping) else None
+    if status is not None:
+        return status == 401
+    return str(text or "").lstrip().startswith("Failed to authenticate")
+
+
+class LoginState:
+    """Whether the login is known to be invalid, shared by every provider in the process. While it is, no CLI is started: the call
+    fails at once with the same typed error, so a turn that makes many calls (the card index, one per area) pays for one. The note
+    lapses after ``recheck_seconds`` so the next message probes again and a fresh sign-in takes effect without a restart, and any
+    successful call clears it."""
+
+    def __init__(self, recheck_seconds: float = 15.0, clock: Callable[[], float] = time.monotonic):
+        self.recheck_seconds, self.clock = recheck_seconds, clock
+        self.lock = threading.Lock()
+        self.failed_at: Optional[float] = None
+        self.detail = ""
+
+    def failed(self, detail: str) -> None:
+        with self.lock:
+            self.failed_at, self.detail = self.clock(), detail
+
+    def worked(self) -> None:
+        with self.lock:
+            self.failed_at, self.detail = None, ""
+
+    def known_bad(self) -> Optional[str]:
+        """The error text of the failure still in force, else None."""
+        with self.lock:
+            if self.failed_at is not None and self.clock() - self.failed_at < self.recheck_seconds:
+                return self.detail
+            return None
+
+
+LOGIN = LoginState()
 
 
 @implementation("vendor-model-caller", "claude_cli")
@@ -614,6 +684,11 @@ class ClaudeCliProvider(ModelProviderBase):
         paused_on = self.usage_limits.active_limit()
         if paused_on is not None:
             raise self.usage_limit_error(paused_on)
+        # The same for an invalid login: it needs a person, so every call until it is fixed would fail alike. Say so at once
+        # instead of starting a CLI (a turn of many calls would otherwise start one per call).
+        login_bad = LOGIN.known_bad()
+        if login_bad is not None:
+            raise AuthenticationError(login_bad)
         # Pass "-p" with no inline prompt, the CLI reads from stdin when no prompt arg follows.
         binary = self._resolve_binary()
         cmd: List[str] = [binary, "-p", "--output-format", "json"]
@@ -677,16 +752,23 @@ class ClaudeCliProvider(ModelProviderBase):
         out = (proc.stdout or b"").decode("utf-8", errors="replace")
         if proc.returncode != 0:
             err = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
+            failure: Optional[Dict[str, Any]] = None
             # In --output-format json mode the CLI reports errors in the STDOUT envelope
             # ({"is_error": true, "result": "API Error: ..."}), often with an empty stderr,
             # surface that instead of a useless "no stderr".
-            if not err and out:
+            if out:
                 try:
                     envelope = json.loads(out)
-                    if isinstance(envelope, dict) and envelope.get("result"):
-                        err = str(envelope["result"])
+                    failure = envelope if isinstance(envelope, dict) else None
+                    if not err and failure and failure.get("result"):
+                        err = str(failure["result"])
                 except (ValueError, TypeError):
-                    err = out[:300].strip()
+                    if not err:
+                        err = out[:300].strip()
+            if authentication_failed(failure, err):
+                detail = f"claude CLI exited {proc.returncode}: {err}"
+                LOGIN.failed(detail)
+                raise AuthenticationError(detail)
             # The subscription usage limit is not an error to report, it is a wait: raise it typed
             # so the lane can pause and the task can resume at the reset (the usage-limit collaborator).
             limit = self.usage_limits.detect_usage_limit(err)
@@ -701,12 +783,17 @@ class ClaudeCliProvider(ModelProviderBase):
             raise RuntimeError(f"claude CLI returned non-JSON output: {e}")
         if isinstance(envelope, dict):
             if envelope.get("is_error"):
+                if authentication_failed(envelope, str(envelope.get("result") or "")):
+                    detail = f"claude CLI reported an error: {envelope.get('result')}"
+                    LOGIN.failed(detail)
+                    raise AuthenticationError(detail)
                 limit = self.usage_limits.detect_usage_limit(str(envelope.get("result") or ""))
                 if limit is not None:
                     raise self.usage_limit_error(
                         self.usage_limits.record(limit),
                         f"claude CLI reported an error: {envelope.get('result')}")
                 raise RuntimeError(f"claude CLI reported an error: {envelope.get('result') or out[:200]}")
+            LOGIN.worked()
             self._accumulate_usage(envelope)
             return envelope.get("result") or ""
         return ""
@@ -786,7 +873,7 @@ class ClaudeCliProvider(ModelProviderBase):
             extra = ({} if self.plan_thinking_tokens is None
                      else {"thinking_tokens": self.plan_thinking_tokens})
             text = self._invoke(prompt + instruction, model=model, **extra)
-        except (OfflineRefusal, UsageLimitError, getattr(self.usage_limits, "UsageLimitError", UsageLimitError)):
+        except (OfflineRefusal, UsageLimitError, AuthenticationError, getattr(self.usage_limits, "UsageLimitError", UsageLimitError)):
             # Not a hiccup: nothing further in this turn can run, so let the caller stop and wait
             # rather than planning on an empty default decision.
             raise
@@ -852,7 +939,7 @@ class ClaudeCliProvider(ModelProviderBase):
         """Run a web search prompt and read its JSON leniently; a reply that holds no result is an empty result with an error."""
         try:
             text = self.web_call(prompt, model=model, tools=list(tools))
-        except (OfflineRefusal, UsageLimitError, getattr(self.usage_limits, "UsageLimitError", UsageLimitError)):
+        except (OfflineRefusal, UsageLimitError, AuthenticationError, getattr(self.usage_limits, "UsageLimitError", UsageLimitError)):
             raise
         except Exception as exc:  # noqa: BLE001 -- a search that fails is an empty result, never an exception out of the adapter
             log.warning("claude CLI web search failed (%s: %s)", type(exc).__name__, exc)

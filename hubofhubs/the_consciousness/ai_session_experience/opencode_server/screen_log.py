@@ -1,7 +1,7 @@
 """Logs and errors never reach the screen: the opencode client owns the terminal, so a raw log line or a stray write to the error stream is painted over its input rows.
 
 While the client runs, the process's logging goes to a file in full, anything written to the error stream goes to the same file, and the person reads one short plain note in
-the transcript (the one place that writes updates) for the first few distinct warnings and every new error: the first sentence, no time, level or logger name. The rest are counted
+the transcript (the one place that writes updates) for the first few distinct warnings and every new error: the first sentence, no time, level or logger name. The rest, and every repeat of a notice already shown (the same message with other values), are counted
 in one closing line that says where the details are. A record that says ``in_transcript=False`` (its ``extra``: the program already tells the person in words of its own) goes to the
 file only. Which warnings matter is for the call that raises them to say, by the level and that flag; nothing here reads the words of a message to decide that.
 Standard library only; no environment reads."""
@@ -63,7 +63,7 @@ class ScreenLog(logging.Handler):
     def __init__(self, say: Say, path: Path, shown: int = NOTES_SHOWN) -> None:
         super().__init__()
         self.say, self.path, self.shown = say, path, shown
-        self.seen: Dict[str, int] = {}
+        self.seen: Dict[Any, int] = {}
         self.lines_shown = 0
         self.more = 0
         self.timer: Optional[threading.Timer] = None
@@ -96,11 +96,16 @@ class ScreenLog(logging.Handler):
         short = first_sentence(record.getMessage())
         if not short:
             return ""
+        # One cause is one call site with one message template (``record.msg`` before its arguments are filled in), so "failed for area 'a'",
+        # "failed for area 'b'" and the rest are one notice counted, not a line each. Which part of a message is the template is the call's
+        # own structure; nothing here reads the words.
+        cause = (record.name, str(record.msg))
         with self.lock_notes:
-            if short in self.seen:
-                self.seen[short] += 1
+            if cause in self.seen:
+                self.seen[cause] += 1
+                self.more += 1
                 return ""
-            self.seen[short] = 1
+            self.seen[cause] = 1
             if record.levelno < logging.ERROR:
                 if self.lines_shown >= self.shown:
                     self.more += 1

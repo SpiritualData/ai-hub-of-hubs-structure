@@ -209,8 +209,9 @@ class Translator:
             return name, ({field: label, "description": label} if name == "bash" else {field: label})
         if event.kind == "delegate":
             return "task", {"description": label, "agent": "helper"}
-        name = re.sub(r"[^a-z0-9_]+", "_", label.split(":")[0].split(" ")[0].lower()).strip("_") or "tool"
-        return name, {"description": label}
+        # A step of no kind the client draws as a tool of its own (a status or a wait) is one plain row: its words are the row's name, and no
+        # input, because the client prints a tool's input as ``name [key=value]`` (a status drawn as "applied [description=...]").
+        return short(label, 90) if label else "Working", {}
 
     def metadata_of(self, event: Step) -> Dict[str, Any]:
         if event.kind == "edit" and looks_like_diff(event.detail):
