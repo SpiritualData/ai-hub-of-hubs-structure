@@ -100,3 +100,14 @@ def test_an_unnamed_client_prefers_the_tested_major_over_an_older_one_on_the_pat
     environ = {"HOME": str(tmp_path), "PATH": str(old.parent)}
     assert client.find("", environ) == str(new)
     assert client.find("", {"HOME": str(tmp_path), "PATH": str(old.parent), client.CLIENT_ENV: str(old)}) == str(old)
+
+
+def test_a_display_this_account_cannot_use_is_not_passed_to_the_client(tmp_path):
+    """A display cookie inside another user's session folder made every clipboard or opener the client started print 'Authorization required...' over its input."""
+    unreadable = tmp_path / "other-session" / "cookie"
+    readable = tmp_path / "mine"
+    readable.write_text("x")
+    gone = client.without_unusable_display({"DISPLAY": ":0", "XAUTHORITY": str(unreadable), "WAYLAND_DISPLAY": "wayland-0", "XDG_RUNTIME_DIR": str(tmp_path / "nope"), "PATH": "/usr/bin"})
+    assert gone == {"PATH": "/usr/bin", "XDG_RUNTIME_DIR": str(tmp_path / "nope")}
+    kept = client.without_unusable_display({"DISPLAY": ":0", "XAUTHORITY": str(readable)})
+    assert kept == {"DISPLAY": ":0", "XAUTHORITY": str(readable)}

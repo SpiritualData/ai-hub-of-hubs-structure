@@ -116,7 +116,30 @@ def client_environment(environ: Mapping[str, str], run_folder: str, token: str, 
     env.update({"OPENCODE_CONFIG_DIR": str(run / "config"), "XDG_CONFIG_HOME": str(run / "config"), "XDG_DATA_HOME": str(run / "data"), "XDG_STATE_HOME": str(run / "state"),
                 "XDG_CACHE_HOME": str(run / "cache"), "OPENCODE_PASSWORD": token, "OPENCODE_CLI_CONFIG_CONTENT": json.dumps(settings(mode))})
     env.pop("PYTHONPATH", None)
+    return without_unusable_display(env)
+
+
+def without_unusable_display(env: Dict[str, str]) -> Dict[str, str]:
+    """The environment minus a desktop display this account cannot use. A shell started from another user's session inherits ``DISPLAY`` and an ``XAUTHORITY`` file inside that session; any program
+    the client starts (a clipboard or link opener) then fails with "Authorization required, but no authorization protocol specified", and the client's own terminal paints that over its input.
+    Without a display such a program does nothing. A display whose files this account can read is kept."""
+    cookie = env.get("XAUTHORITY", "")
+    if cookie and not readable(cookie):
+        env.pop("XAUTHORITY", None)
+        env.pop("DISPLAY", None)
+    socket = env.get("WAYLAND_DISPLAY", "")
+    if socket and not readable(socket if socket.startswith("/") else str(Path(env.get("XDG_RUNTIME_DIR", "")) / socket)):
+        env.pop("WAYLAND_DISPLAY", None)
     return env
+
+
+def readable(path: str) -> bool:
+    """Whether this account can reach the file (a folder it may not enter, or a file it may not read, is not)."""
+    try:
+        Path(path).stat()
+        return True
+    except OSError:
+        return False
 
 
 def client_command(path: str, url: str, session_id: str, mode: str = "full", goal: str = "") -> List[str]:
