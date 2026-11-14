@@ -298,6 +298,7 @@ class StreamHarness:
         try:
             result = self.runner.run_goal(goal=goal, brief="", emit=emit, run_id=run_id, resume_session_id=resume_session_id or None,
                                           cancel_check=self.stopped.is_set, **extra)
+            result = self.persist(result, goal, emit, run_id, control, extra)
         finally:
             quit_.set()
         changed = list(stream.changed)
@@ -311,7 +312,9 @@ class StreamHarness:
             outcome = "unmet"
             result.error = result.error or f"{len(still)} helper{'' if len(still) == 1 else 's'} still running when the main session ended"
         why = str(getattr(result, "end_reason", "") or "")
-        if why.startswith("resume_stopped:"):          # the hub's own iteration was put to the stop decision and refused: one line with its reason
+        if why.startswith("unmet_stopped:"):          # the goal-not-met run was put to the persist rule and it ended on a budget or a blocker: one line with its reason
+            sink(Notice(kind="decision", decision="stop", reason=why.split(":", 1)[1]))
+        elif why.startswith("resume_stopped:"):          # the hub's own iteration was put to the stop decision and refused: one line with its reason
             sink(Notice(kind="decision", decision="stop", reason=why.split(":", 1)[1]))
         elif why.startswith("stopped_at_hard_limit"):
             sink(Notice(kind="hard-limit", reason=why.split(":", 1)[-1]))
@@ -322,6 +325,42 @@ class StreamHarness:
                         spend_usd=float(spend) if spend else None, elapsed_seconds=float(seconds) if seconds else None)
         sink(done)
         return done
+
+    def persist(self, result: Any, goal: str, emit: Any, run_id: str, control: Any, extra: Dict[str, Any]) -> Any:
+        """Keep a run whose goal is not met going: the session is resumed until the goal is met, the budget (the ceilings of the runner) is reached, or a justified blocker
+        stops it (``stop_rule.persist``). Nothing else ends a run that did not meet its goal: not one pass, not a lack of progress in one round. The reason it ended is in
+        ``result.end_reason`` (``unmet_stopped:<code>``), so the closing line can name it. The run's own end for another cause (the person's stop or pause, a launch that failed,
+        the usage limit, a hard limit, a question only a person can answer) is left as it is."""
+        from hubofhubs.the_intelligence.critical_thinking.goal_completion import stop_rule
+        ceiling_usd, ceiling_seconds = getattr(self.runner, "ceiling_usd", None), getattr(self.runner, "ceiling_seconds", None)
+        soft = float(getattr(self.runner, "soft_fraction", None) or stop_rule.SOFT_FRACTION)
+        started, rounds, spent_before, seconds_before = time.monotonic(), [], 0.0, 0.0
+        while True:
+            if (result.met or result.cancelled or result.paused or result.launch_failed or getattr(result, "usage_limited", False) or getattr(result, "decision_id", None)
+                    or not result.session_id or self.stopped.is_set() or str(getattr(result, "end_reason", "") or "").startswith("stopped_at_hard_limit")):
+                return result
+            spend = float(getattr(result, "spend_usd", None) or result.cost_usd or 0.0)
+            seconds = time.monotonic() - started
+            rounds.append({"verdict": False, "changed": len(self.stream.changed) if not rounds else int(bool(getattr(result, "observations", None))),
+                           "spend_usd": max(spend - spent_before, 0.0), "seconds": max(seconds - seconds_before, 0.0), "missing": [result.error or "the goal"]})
+            spent_before, seconds_before = spend, seconds
+            history = {"goal": goal, "iterations": rounds, "ceiling": {"spend_usd": ceiling_usd, "seconds": ceiling_seconds, "soft_fraction": soft}}
+            verdict = stop_rule.persist(history)
+            if not verdict.get("continue"):
+                result.end_reason = f"unmet_stopped:{verdict.get('code')}"
+                result.error = result.error or str(verdict.get("reason") or "")
+                return result
+            self.sink(Notice(kind="decision", decision="continue", reason=str(verdict.get("code") or "")))
+            why = (result.error or "").strip()
+            message = ("The goal is not met yet" + (f": {why}" if why else "") + ". Continue the same work from where it stands and finish it. "
+                       "Do not report back until the goal is met, or you are blocked by something only the person can supply (say exactly what).")
+            again = self.runner.run_goal(goal=message, brief="", emit=emit, run_id=run_id, resume_session_id=result.session_id, cancel_check=self.stopped.is_set, **extra)
+            if again.session_id == result.session_id:      # a resumed session reports its running total
+                again.cost_usd = max(float(result.cost_usd or 0.0), float(again.cost_usd or 0.0))
+            else:
+                again.cost_usd = float(result.cost_usd or 0.0) + float(again.cost_usd or 0.0)
+            again.tokens = int(result.tokens or 0) + int(again.tokens or 0)
+            result = again
 
     def control(self, control: Control) -> bool:
         if isinstance(control, Stop):

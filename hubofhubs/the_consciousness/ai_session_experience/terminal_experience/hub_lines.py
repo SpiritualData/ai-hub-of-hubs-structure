@@ -22,6 +22,16 @@ REASONS = {
     "plateau": "the last round gained almost nothing",
     "oscillation": "the rounds undo each other",
     "regress": "the last round made it worse",
+    "stalled": "three rounds in a row changed nothing, so another would repeat them",
+    "needs_human": "what is missing only you can supply",
+    "blocked_exhausted": "every available route was tried and what is missing is still missing",
+    "critical_unreadable": "data the answer depends on could not be read",
+    "person_stopped": "you asked to stop",
+    "person_limit": "the number of passes you asked for is done",
+    "policy": "policy does not allow going on",
+    "policy_cap": "the rounds policy allows are used",
+    "authority": "the authority for this is used up",
+    "ceiling_rounds": "the round limit is reached",
 }
 CEILING_WORDS = {"spend": "spend", "time": "time"}
 
@@ -93,6 +103,9 @@ def left_line(outcome: str, error: str, end_reason: str, unseen: int) -> str:
         pass            # the closing's stop lines say it (``present.stop_lines``)
     elif outcome in ("unmet", "failed"):
         parts.append("the goal is not yet met")
+    if end_reason.startswith("unmet_stopped:"):          # a goal not met is shown with why it stopped: the budget or a justified blocker, never nothing
+        code = end_reason.split(":", 1)[1]
+        parts.append(("the budget ran out: " if code.startswith("ceiling") else "blocked: ") + reason_words(code))
     if end_reason.startswith("resume_stopped:"):
         parts.append("the hub chose not to go round again because " + reason_words(end_reason.split(":", 1)[1]))
     elif end_reason.startswith("stopped_at_hard_limit"):

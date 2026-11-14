@@ -255,6 +255,37 @@ def decide(history: Mapping[str, Any], met: Optional[bool] = None) -> Dict[str, 
     return result(CONTINUE, "first_progress", "the first iteration changed things and cost little of the budget", facts)
 
 
+# The codes of ``decide`` that are a stop the person can accept: the goal is met, the person or policy said stop, only a person can go on, or a ceiling (the budget) is used.
+# Everything else ``decide`` stops on (a plateau, a regress, an oscillation, cost over gain, the unasked-iteration bound) is a judgment that the goal is not worth more work,
+# and ``persist`` does not take it.
+JUSTIFIED_STOP_CODES = frozenset({"met", "until_reached", "milestone_reached", "person_stopped", "person_limit", "policy", "policy_cap", "authority", "needs_human",
+                                  "critical_unreadable", "blocked_exhausted", "ceiling_spend", "ceiling_time", "ceiling_with_keep_going", "good_enough"})
+STALL_ROUNDS = 3            # rounds in a row that changed nothing: no further round can be told to differ, so that is a blocker to name
+MAX_PERSIST_ROUNDS = 25     # the round bound of a run that has no spend or time ceiling at all (a ceiling is the budget; without one, this is)
+
+
+def persist(history: Mapping[str, Any], met: Optional[bool] = None) -> Dict[str, Any]:
+    """The stop decision when the person's order is the goal: keep going until the goal is met, the budget (a ceiling) is reached, or a justified blocker stops it.
+
+    A justified blocker is one of ``JUSTIFIED_STOP_CODES`` (what the person stated, a policy bound, something only a person can supply, data that cannot be read, every route tried) or
+    ``stalled`` (``STALL_ROUNDS`` rounds in a row changed nothing). A not-met goal otherwise continues, whatever the gain of the last round: that is ``decide`` with its "not
+    worth it" stops taken out. The result carries ``blocker`` (true for a stop that is neither met nor the budget) so the closing line can name it."""
+    its = iterations_of(history)
+    out = dict(decide(history, met=met))
+    code = str(out.get("code") or "")
+    if out["decision"] == STOP_MET or code in JUSTIFIED_STOP_CODES or out["decision"] == ASK:
+        out["blocker"] = code not in ("met", "until_reached", "milestone_reached", "ceiling_spend", "ceiling_time", "ceiling_with_keep_going", "good_enough")
+        return out
+    left = what_is_left(history)
+    recent = its[-STALL_ROUNDS:]
+    if len(recent) >= STALL_ROUNDS and all(not (number(i.get("changed")) or 0) for i in recent) and not any(verdict_of(i) for i in recent):
+        return dict(result(STOP_NOT_WORTH_IT, "stalled", f"{STALL_ROUNDS} rounds in a row changed nothing, so another round would repeat them", out["facts"], left), blocker=True)
+    ceiling = history.get("ceiling") or {}
+    if len(its) >= MAX_PERSIST_ROUNDS and number(ceiling.get("spend_usd")) is None and number(ceiling.get("seconds")) is None:
+        return dict(result(STOP_GOOD_ENOUGH, "ceiling_rounds", f"{MAX_PERSIST_ROUNDS} rounds are the budget when no spend or time ceiling is set", out["facts"], left), blocker=False)
+    return dict(result(CONTINUE, "goal_not_met", "the goal is not met and neither the budget nor a blocker stops the work", out["facts"]), blocker=False)
+
+
 def selected_stop_decider() -> Optional[Callable[[Mapping[str, Any]], Mapping[str, Any]]]:
     """The ``decide_stop`` of the hub's selected Goal Completion implementation, resolved by name from the records (the way Folder View is resolved), or None when none can
     be assembled here: a caller then keeps its deterministic default. Delegation and the runners of Delegated Agent Sessions ask the decision through this."""
