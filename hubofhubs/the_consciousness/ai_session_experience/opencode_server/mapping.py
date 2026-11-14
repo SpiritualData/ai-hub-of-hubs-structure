@@ -66,6 +66,7 @@ class Translator:
         self.header = header                                             # a consumer's own short lines for the client plugin (read at each publish)
         self.view = session_view.SessionView(command=command, acting_for=acting_for)
         self.steps: Dict[Tuple[str, str], Tuple[str, str, str]] = {}      # (agent, step id) -> (session, message, tool call)
+        self.last_plain: Optional[Tuple[str, Tuple[str, str, str]]] = None      # the words and row of the plain row drawn last, while nothing else has been drawn since
         self.open: Dict[str, Tuple[str, str]] = {}                       # message -> (session, tool call) of a call still running
         self.sessions: Dict[str, str] = {MAIN: root}                    # agent id -> session id
         self.helpers: Dict[str, Tuple[str, str, str]] = {}               # agent id -> (parent session, message, tool call) of its task call
@@ -180,6 +181,8 @@ class Translator:
                 return
         self.deferred.pop(key, None)
         self.flush()
+        if key not in self.steps and self.same_plain_row(event):
+            self.steps[key] = self.last_plain[1]       # the same words again with nothing drawn between: one row says it, not a column of identical ones
         if key not in self.steps:
             self.begin(sid, key, event)
         sid, mid, tid = self.steps[key]
@@ -195,12 +198,17 @@ class Translator:
                 self.store.tool_failed(sid, mid, tid, present.one_line(event.detail) or "failed", "tool.failed", meta)
             self.end(sid, mid, "tool-calls")
 
+    def same_plain_row(self, event: Step) -> bool:
+        return event.kind not in TOOLS and event.kind != "delegate" and self.last_plain is not None and self.last_plain[0] == present.one_line(event.label)
+
     def begin(self, sid: str, key: Tuple[str, str], event: Step) -> None:
         mid = self.store.begin_step(sid)
         name, inp = self.tool_of(event)
         tid = self.store.start_tool(sid, mid, name, inp)
         self.steps[key] = (sid, mid, tid)
         self.open[mid] = (sid, tid)
+        plain = event.kind not in TOOLS and event.kind != "delegate" and bool(present.one_line(event.label))
+        self.last_plain = (present.one_line(event.label), self.steps[key]) if plain else None
 
     def tool_of(self, event: Step) -> Tuple[str, Dict[str, Any]]:
         label = present.one_line(event.label)
@@ -241,6 +249,7 @@ class Translator:
                 self.begin(self.sessions.get(step.agent_id, self.root), key, step)
 
     def text(self, sid: str, text: str, finish: str = "stop") -> str:
+        self.last_plain = None
         mid = self.store.begin_step(sid)
         self.store.add_text(sid, mid, text)
         self.end(sid, mid, finish)
@@ -263,6 +272,7 @@ class Translator:
         description = present.one_line(event.task) + (f" (serves {event.solution})" if event.solution else "")
         self.store.create_session(child, title_of(event.task), parent=parent)
         mid = self.store.begin_step(parent)
+        self.last_plain = None
         tid = self.store.start_tool(parent, mid, "task", {"description": description, "agent": helper_name(event.agent_id), "prompt": event.task}, {"sessionId": child})
         self.helpers[event.agent_id] = (parent, mid, tid)
         self.open[mid] = (parent, tid)

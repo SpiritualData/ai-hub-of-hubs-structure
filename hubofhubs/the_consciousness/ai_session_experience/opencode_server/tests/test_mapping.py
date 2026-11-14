@@ -325,3 +325,33 @@ def test_a_run_with_no_measured_cost_on_a_flat_plan_says_so_and_an_unmeasured_on
         t.handle(Finished(at=5.0, outcome="met", report="The answer.", session_id="s", tokens=10, calls=2, cost_basis=basis))
         closing = [p["text"] for m in messages(store, root, "assistant") for p in m["content"] if p["type"] == "text"][-1]
         assert words in closing and "2 calls" in closing and "$0" not in closing
+
+
+DRAWN_AS_THE_CLIENT_PRINTS_THEM = {"read": {"path"}, "edit": {"path"}, "bash": {"command", "description"}, "task": {"description", "agent", "prompt"}}
+
+
+def test_no_row_is_drawn_as_a_name_with_bracketed_key_value_input():
+    """The client prints a tool part as ``name [key=value]`` from its input, so a tool the client has no drawing for must carry no input at all (a status once showed as 'running [description=...]')."""
+    store, root, t = make()
+    t.handle(RunStarted(goal="show every row", harness="native"))
+    for i, (kind, label) in enumerate([("read", "src/app.py"), ("edit", "src/app.py"), ("run", "pytest -q"), ("check", "ruff check ."), ("delegate", "Write the tests"),
+                                      ("status", "Running on a model"), ("other", "Something else"), ("wait", "Reading where the quest stands"), ("applied", "Applied guidance: Propose, do not interrogate")]):
+        t.handle(Step(step_id=f"s{i}", kind=kind, label=label, state="running"))
+        t.handle(Step(step_id=f"s{i}", kind=kind, label=label, state="done"))
+    for part in tools(store, root):
+        allowed = DRAWN_AS_THE_CLIENT_PRINTS_THEM.get(part["name"])
+        assert allowed is not None or part["state"]["input"] == {}, part
+        assert allowed is None or set(part["state"]["input"]) <= allowed, part
+        assert "[" not in part["name"] and "=" not in part["name"], part
+
+
+def test_the_same_plain_row_is_not_drawn_again_until_something_else_was():
+    store, root, t = make()
+    t.handle(RunStarted(goal="long run", harness="native"))
+    for i in range(4):
+        t.handle(Step(step_id=f"w{i}", kind="status", label="Running on a model", state="running"))
+        t.handle(Step(step_id=f"w{i}", kind="status", label="Running on a model", state="done"))
+    assert [p["name"] for p in tools(store, root)] == ["Running on a model"]
+    t.handle(Step(step_id="r", kind="read", label="a.txt", state="done"))
+    t.handle(Step(step_id="w9", kind="status", label="Running on a model", state="running"))
+    assert [p["name"] for p in tools(store, root)] == ["Running on a model", "read", "Running on a model"]
