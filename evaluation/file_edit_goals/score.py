@@ -43,7 +43,7 @@ class SandboxWriter:
             return None
 
     def write_file(self, rel_path, content):
-        from hubofhubs.the_world.tools.deep import WriteResult
+        from hubofhubs.world.tools.deep import WriteResult
         target = self.resolve(rel_path)
         if target is None:
             return WriteResult(ok=False, rel_path=rel_path, error="outside the writable root")
@@ -57,7 +57,7 @@ class DayChooser:
 
     def choose(self):
         import datetime
-        from hubofhubs.the_world.model_plumbing.model_tier_chooser import tiers
+        from hubofhubs.world.model_plumbing.model_tier_chooser import tiers
         return tiers.choose(today=datetime.date.today().isoformat())
 
 
@@ -78,8 +78,8 @@ def tier_of(param=None, environ=None):
 def claude_provider(meter, tier):
     """The Claude CLI provider (subscription login, no key) and the model the tier chooser names for ``tier`` today; ``meter.model`` is that model."""
     from esoi import RunError
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser.tier_registry import TierRegistry
-    from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+    from hubofhubs.world.model_plumbing.model_tier_chooser.tier_registry import TierRegistry
+    from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
     chosen = (DayChooser().choose().get(tier) or {}).get("arm")
     if not chosen or chosen[0] != "anthropic":
         raise RunError(f"the {tier} tier names {chosen!r} today, not an Anthropic model, so the Claude CLI cannot run it")

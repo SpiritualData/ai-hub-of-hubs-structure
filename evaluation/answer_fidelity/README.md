@@ -1,6 +1,6 @@
 # answer_fidelity
 
-Measured evidence for the answer check of Delegated Agent Sessions (`hubofhubs/the_world/tools/delegated_agent_sessions/answer_check.py`): after a run whose result is an
+Measured evidence for the answer check of Delegated Agent Sessions (`hubofhubs/world/tools/delegated_agent_sessions/answer_check.py`): after a run whose result is an
 answer, one fast-tier call holds the answer to the person's own first message and says, part by part, whether it did what was asked, about the subject named. It is a part-level
 metric of the solution (`metric-answer-fidelity`, parent `metric-delegated-agent-sessions`), run on the model call of the check only, not on a whole session.
 

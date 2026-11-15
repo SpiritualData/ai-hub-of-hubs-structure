@@ -7,8 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import score  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.session_events import MAIN, Steer  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.live import LiveSession  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.session_events import MAIN, Steer  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.live import LiveSession  # noqa: E402
 
 
 class ToParent:

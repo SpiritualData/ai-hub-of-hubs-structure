@@ -7,10 +7,10 @@ import tempfile
 from pathlib import Path
 
 from sessions import folder_kit  # noqa: F401  (the shared folder helper of the sibling scenarios)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import (
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import (
     decide, delegate, edit, loop_kit, outside, read, refuse_round, report, soft_limit, stream_kit, turn)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_view import frame
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import frame
 
 SOLUTION = {"solution_id": "the-mind", "name": "The Mind", "purpose": "Think well.", "approach": "Weigh the evidence.", "out_of_scope": "", "authoritative_metric_id": "m1",
             "selected": "arm", "milestones": "", "problem_ids": "", "ideal_ids": "", "delegates_to": "memory"}
@@ -187,7 +187,7 @@ def no_goal_prompt(arm, name):
 
 
 def representative(arm, name):
-    from hubofhubs.the_consciousness.representatives.representatives import DeclaredAuthority
+    from hubofhubs.consciousness.representatives.representatives import DeclaredAuthority
     reps = DeclaredAuthority({"alex": {"authority": {"allow": ["web-search", "files"], "ask": {"outward": "always"}}, "preferences": {"iteration": {"one_pass": True}}}, "sam": {}})
     keys = ScriptedKeys()
     kit = stream_kit(folder(), [turn(read("a.txt"), hook=lambda: keys.press("tree")), turn(report("Done."))])
@@ -201,7 +201,7 @@ def representative(arm, name):
     if " · for sam" not in frame(terminal.reports[0].view, 100)[0]:
         failed.append("quiet-header-segment")
     kit2 = stream_kit(folder(), [turn(read("a.txt"), hook=lambda: keys.press("tree")), turn(report("Done."))])
-    from hubofhubs.the_consciousness.representatives.stop_limits import resolve_stop_limits
+    from hubofhubs.consciousness.representatives.stop_limits import resolve_stop_limits
     alex = reps.represent("alex")
     rep, shown = attend(arm, kit2, keys, representative=alex, stop_limits=resolve_stop_limits(alex))
     for wanted in ("acting for: alex", "worker categories allowed: web-search, files", "data scope: alex", "asking policy: outward: always", "stop limits: one pass only"):

@@ -3,10 +3,10 @@ counted and described (hub CLAUDE.md, "A model is never handed a whole collectio
 import json
 from datetime import date
 
-from hubofhubs.the_intelligence.subconscious.context_retriever.units import tokens_of
-from hubofhubs.the_intelligence.subconscious.focus_context.judge import MAX_PAGES, PAGE_SIZE, RelevanceJudge
-from hubofhubs.the_intelligence.subconscious.focus_context.notes import Note
-from hubofhubs.the_intelligence.subconscious.focus_context.retrieval_plan import Slice, plan_retrieval, ReadSource, shortlist
+from hubofhubs.intelligence.subconscious.context_retriever.units import tokens_of
+from hubofhubs.intelligence.subconscious.focus_context.judge import MAX_PAGES, PAGE_SIZE, RelevanceJudge
+from hubofhubs.intelligence.subconscious.focus_context.notes import Note
+from hubofhubs.intelligence.subconscious.focus_context.retrieval_plan import Slice, plan_retrieval, ReadSource, shortlist
 
 BIG = [Note(id=f"n{i}", title=f"Goal {i % 7} follow up on the offer", text=f"the offer email for batch {i}", due=f"2026-0{1 + i % 9}-{1 + i % 27:02d}", status="open") for i in range(5000)]
 

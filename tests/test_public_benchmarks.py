@@ -18,8 +18,8 @@ INDEPENDENT = {"yes", "no", "vendor"}
 COVERS = {"yes", "partly", "no"}
 USABLE_PREFIXES = ("yes:", "prior-only:", "no:")
 SEATS_THAT_MUST_APPEAR = ["the-world", "the-subconscious", "the-mind", "the-science",
-                          "response-quality", "file-editing", "connected-system-operations", "delegated-agent-sessions", "nervous-system", "the-assembler", "the-learning",
-                          "system-integrity", "the-hands"]
+                          "response-quality", "file-editing", "connected-system-operations", "delegated-agent-sessions", "nervous-system", "assembler", "learning",
+                          "system-integrity", "hands"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 MACHINE_PATH = re.compile(r"(/home/|/Users/|/tmp/|C:\\)")
 ID_LIKE = re.compile(r"[0-9a-f]{24}|qsk_|sk-ant-|teamdec_")      # a database id, an API key or a decision id

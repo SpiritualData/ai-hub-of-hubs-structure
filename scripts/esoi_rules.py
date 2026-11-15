@@ -24,7 +24,7 @@ def read_findings(root) -> List[dict]:
 
 def problems(ctx: Context) -> List[str]:
     """The L1 findings, each as a line opening with ``L1``."""
-    from hubofhubs.the_world.learning import investigation_store as store
+    from hubofhubs.world.learning import investigation_store as store
     root = ctx.root
     since = str(ctx.config.option("L1", "since", "")) or "9999-12-31"
     known = {r["investigation_id"] for r in store.rows(root, store.INVESTIGATIONS)}

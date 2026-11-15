@@ -871,7 +871,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-representatives"
+   "seat": "representatives"
   },
   "expect": "ok"
  },
@@ -880,7 +880,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-assembler"
+   "seat": "assembler"
   },
   "expect": "ok"
  },
@@ -898,7 +898,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-hands"
+   "seat": "hands"
   },
   "expect": "ok"
  },
@@ -1033,7 +1033,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-intuition"
+   "seat": "intuition"
   },
   "expect": "ok"
  },
@@ -1123,7 +1123,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-learning"
+   "seat": "learning"
   },
   "expect": "ok"
  },

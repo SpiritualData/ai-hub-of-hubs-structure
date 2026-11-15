@@ -1,0 +1,41 @@
+# Metric Translation
+
+**Purpose:** Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
+
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure](../README.md) > Metric Translation
+
+Part of [Holding a request to a measure](../README.md)
+
+## Metric Translation (`metric-translation`)
+
+- Out of scope: Creating the specs (ESOI Application does that), keeping the objectives (Objectives does that) and checking the result (Goal Completion does that).
+- Delegates to: esoi-application, live-objectives, goal-completion
+- Entry call: `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
+- Selected implementation: Goal record with default budget (`goal_record`)
+- Metric: A goal record with a target and a budget
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 260 more
+
+### Top implementations of Metric Translation
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** A goal record with a target and a budget. A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected |
+|---|---|---|---|---|
+| Goal record with default budget | `metric-translation:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`hubofhubs/intelligence/critical_thinking/metric_translation/translation.py`](translation.py) | selected |
+
+## Metrics
+
+- A goal record with a target and a budget (`metric-metric-translation`)
+
+## Where to go next
+
+- Up: [hubofhubs](../../../README.md)
+- Intent: [Holding a request to a measure](../README.md)
+- Repository: [top README](../../../../README.md)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -2,7 +2,7 @@
 
 The experience of a person beside an AI that is doing deep work: watching it, stopping it, steering it, trusting it, and understanding what is
 unusual about it. The hub holds the contract in the AI Session Experience solution of Consciousness
-(`hubofhubs/the_consciousness/ai_session_experience/`), with three children: Terminal Experience (the reference terminal), Frontend Interface (the contract
+(`hubofhubs/consciousness/ai_session_experience/`), with three children: Terminal Experience (the reference terminal), Frontend Interface (the contract
 as plain data for a web or mobile frontend) and Structure In View (which solutions the AI is working on, opened only on request). A consumer's terminal, chat page
 and task modal consume the same contract. Researched 2026-11-10.
 
@@ -277,8 +277,8 @@ many calls remain; and one read-only command per reply three times in a row earn
 
 ## Run it
 
-`ahohs` (or `python -m hubofhubs.the_self.assembler.cli`) opens the interactive prompt; `ahohs work "<goal>"` runs a goal on a real harness. Both are described in
-[Talk to the hub in a terminal](../how-to/talk-to-the-hub-in-a-terminal.md). The scripted demo: `python -m hubofhubs.the_consciousness.ai_session_experience.terminal_experience.live --help`. `--demo loop` runs a scripted session on the hub's own loop, `--demo stream` on a fake
+`ahohs` (or `python -m hubofhubs.self.assembler.cli`) opens the interactive prompt; `ahohs work "<goal>"` runs a goal on a real harness. Both are described in
+[Talk to the hub in a terminal](../how-to/talk-to-the-hub-in-a-terminal.md). The scripted demo: `python -m hubofhubs.consciousness.ai_session_experience.terminal_experience.live --help`. `--demo loop` runs a scripted session on the hub's own loop, `--demo stream` on a fake
 that keeps the stream runner's contract; neither calls a model. On a terminal, Escape or Ctrl-C stops and keeps the session, type `resume` to continue, type
 a line to steer, `y` or `n` answers the question, `@name text` steers one helper and `/stop name` stops one. Piped, it prints plain lines and approves
 by itself.

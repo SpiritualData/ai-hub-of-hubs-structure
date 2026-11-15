@@ -35,9 +35,9 @@ honest result of this survey.
 | the-mind | Artificial Analysis index as a sourced shortlist stage, gated by tier sanity cases | HELM (maintenance mode), GPQA, HLE, SimpleQA: exam or recall tests, no decision turns on them |
 | model-call | Artificial Analysis price and speed columns, sourced with date | none |
 | vendor-model-caller | none | Arena (style preference), LiveBench (nothing verified) |
-| the-assembler | none | tau2-bench (vendor board, paid user simulator), GAIA (page unreadable) |
+| assembler | none | tau2-bench (vendor board, paid user simulator), GAIA (page unreadable) |
 | file-editing, delegated-agent-sessions, connected-system-operations | SWE-bench Pro rows for model shortlisting under one scaffold; Terminal-Bench 4.0 rows (two boards: vendor CLIs and mini-swe-agent) as public priors per arm ([the prior rule](../explanation/public-evidence.md#from-public-evidence-to-a-prior-per-arm), `delegated_agent_sessions/public_priors.csv`) | Terminal-Bench 2.0 submitter rows (hints only), Aider polyglot (eleven months old), METR (not updated), OSWorld (unread); SWE-bench Verified saturated, WebArena stale |
-| the-hands | MCP-Atlas model pass rates, triangulated with BFCL | BFCL V4 (call format is the minority of failures), Toolathlon (no primary source) |
+| hands | MCP-Atlas model pass rates, triangulated with BFCL | BFCL V4 (call format is the minority of failures), Toolathlon (no primary source) |
 | the-world | none | BrowseComp (vendor), DeepResearch Bench (changing paid judge), browser-agent vendor figures |
 | web-search | none | single-source search accuracy table, one topic |
 | the-science | run the page-extraction benchmark in full (offline, no model); SciFact as a 20-pair sanity set | LAB-Bench and AstaBench (entrant is the operator), BrainBench, ScienceAgentBench; BixBench stale |
@@ -46,7 +46,7 @@ honest result of this survey.
 | card-store | none | BEIR (generic lexical versus dense) |
 | critical-thinking | LLM-AggreFact subset scored by a CPU checker | Vectara board (vendor evaluator, private set), FACTS Grounding (unread), judge-reliability sets |
 | nervous-system | AgentDojo and InjecAgent strings as offline injection cases | garak and content-harm suites not useful (content, not irreversible actions); OWASP list as a checklist |
-| the-learning | Epoch hub rows (internal versus external, source cited) as the weekly feed | Papers with Code closed |
+| learning | Epoch hub rows (internal versus external, source cited) as the weekly feed | Papers with Code closed |
 | system-integrity | none | IFEval: the seat's rule is a scan of our own files |
 
 Costs are in the CSV `cost_to_run` column; where a page gave no price it says "not priced". No cost here is estimated.

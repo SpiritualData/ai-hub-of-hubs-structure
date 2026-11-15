@@ -8,12 +8,12 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hubofhubs import AssemblyConfig, AssemblyError, assemble, resolve
-from hubofhubs.the_world.learning.research_freshness_reader import registry  # noqa: E402
-from hubofhubs.the_self.assembler.resolution import HUB  # noqa: E402
+from hubofhubs.world.learning.research_freshness_reader import registry  # noqa: E402
+from hubofhubs.self.assembler.resolution import HUB  # noqa: E402
 from esoi import read_tree  # noqa: E402
 import importlib  # noqa: E402
-from hubofhubs.the_body.internal_context.card_store.card import Card  # noqa: E402
-from hubofhubs.the_body.internal_context.card_store.cardstore import LocalCardStore  # noqa: E402
+from hubofhubs.body.internal_context.card_store.card import Card  # noqa: E402
+from hubofhubs.body.internal_context.card_store.cardstore import LocalCardStore  # noqa: E402
 from support import ROOT  # noqa: E402
 
 HUB.prepare()
@@ -24,7 +24,7 @@ IMPLEMENTATIONS = read_tree(ROOT / "esoi", "implementations.csv")
 
 def test_the_interface_modules_hold_only_protocol_classes_and_imports():
     assert HUB.modules, "no interface module was found"
-    for interface in sorted((ROOT / "hubofhubs").rglob("interface.py")) + [ROOT / "hubofhubs" / "the_world" / "tools" / "goal_running.py"]:
+    for interface in sorted((ROOT / "hubofhubs").rglob("interface.py")) + [ROOT / "hubofhubs" / "world" / "tools" / "goal_running.py"]:
         for node in ast.parse(interface.read_text()).body:
             assert isinstance(node, (ast.Import, ast.ImportFrom, ast.ClassDef, ast.Expr)), (interface, ast.dump(node)[:80])
             if isinstance(node, ast.ClassDef):
@@ -104,7 +104,7 @@ def test_sync_uses_check_passes_on_the_repository():
 
 
 def test_know_the_world_is_a_seat_whose_arm_needs_a_search_backend():
-    from hubofhubs.the_world.tools.web_search.search_port import SearchHit, SearchResponse
+    from hubofhubs.world.tools.web_search.search_port import SearchHit, SearchResponse
 
     class Backend:
         name = "toy"

@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import scenarios as S  # noqa: E402
 from screen import Capture, Snapshot  # noqa: E402
 
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import delegate, edit, read, report, stream_kit, turn, use  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import delegate, edit, read, report, stream_kit, turn, use  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys  # noqa: E402
 
 FRAMES = ("start", "mid_run", "waiting", "stopped", "finished", "narrow")
 NARROW = (40, 20)

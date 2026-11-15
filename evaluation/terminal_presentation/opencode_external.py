@@ -30,10 +30,10 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import checks as C
 from screen import SIZES, Capture, Snapshot, Timed, emulator, row_text, styled_cells
 
-from hubofhubs.the_consciousness.ai_session_experience.opencode_server import client as launch
-from hubofhubs.the_consciousness.ai_session_experience.opencode_server.bridge import Bridge
-from hubofhubs.the_consciousness.ai_session_experience.opencode_server.server import OpencodeServer
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import delegate, edit, read, report, run, stream_kit, turn, use
+from hubofhubs.consciousness.ai_session_experience.opencode_server import client as launch
+from hubofhubs.consciousness.ai_session_experience.opencode_server.bridge import Bridge
+from hubofhubs.consciousness.ai_session_experience.opencode_server.server import OpencodeServer
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import delegate, edit, read, report, run, stream_kit, turn, use
 
 PAUSE = 0.5                 # seconds a scripted beat takes: the client needs a settled frame (two identical snapshots) between changes
 SECONDS = 60.0
@@ -186,7 +186,7 @@ def drive(kit_harness: Any, goal: str, size: Tuple[int, int], reactions: Sequenc
     mode = mode or launch.mode_of("", environment())
     width, height = size
     cap = Capture("external", width, height)
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.opencode_client_session import OpencodeClientSession
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience.opencode_client_session import OpencodeClientSession
     cap.labels = dict(OpencodeClientSession.screen_labels)       # what the arm declares its screen says (the checks read the fact through these)
     work = folder()
     path = client_path()
@@ -346,7 +346,7 @@ def plain() -> Dict[str, Any]:
 
 
 def _plain_attend(*args: Any, **kwargs: Any) -> Any:
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.live import LiveSession
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience.live import LiveSession
     return LiveSession().attend(*args, **kwargs)
 
 

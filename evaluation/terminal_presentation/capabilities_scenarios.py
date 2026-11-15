@@ -31,9 +31,9 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import checks as C
 from screen import Capture, Snapshot
 
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import (
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import (
     delegate, edit, fail_run, read, report, run, stream_kit, turn)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
 
 SIZE = (120, 40)
 MIN_LISTED, MIN_BROAD, MIN_KINDS = 5, 12, 4
@@ -237,7 +237,7 @@ def load_session_declared() -> bool:
     import external as X
 
     async def ask() -> bool:
-        from hubofhubs.the_world.tools.delegated_agent_sessions.acp_session import open_agent_connection
+        from hubofhubs.world.tools.delegated_agent_sessions.acp_session import open_agent_connection
         client = X.Client(tempfile.mkdtemp(prefix="acp-"))
         async with open_agent_connection(client, X.AGENT, env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}, cwd=client.folder) as (conn, _):
             reply = await conn.initialize(protocol_version=1, client_capabilities={"fs": {"readTextFile": False, "writeTextFile": False}})

@@ -3,14 +3,14 @@
     python3 scripts/sync_dependencies.py          # rewrite the marked lines
     python3 scripts/sync_dependencies.py --check  # exit 1 when they are not current
 
-The selected arms declare their Python needs with ``REQUIRES``; ``hubofhubs/the_self/integrity/base_dependencies.py`` derives the libraries."""
+The selected arms declare their Python needs with ``REQUIRES``; ``hubofhubs/self/integrity/base_dependencies.py`` derives the libraries."""
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from hubofhubs.the_self.integrity.base_dependencies import current  # noqa: E402
+from hubofhubs.self.integrity.base_dependencies import current  # noqa: E402
 
 
 def main(argv=None) -> int:

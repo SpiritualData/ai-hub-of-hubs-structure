@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from hubofhubs.the_consciousness.ai_session_experience.session_events import Capabilities, event_from_dict
+from hubofhubs.consciousness.ai_session_experience.session_events import Capabilities, event_from_dict
 
 EVENTS = json.loads((Path(__file__).resolve().parent / "real_native_run.json").read_text())
 GOAL = "What is today?"

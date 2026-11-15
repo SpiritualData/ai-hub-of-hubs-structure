@@ -1,11 +1,11 @@
-"""Rebuild cases.json for Goal Completion from the coverage cases the repository's own done-evidence tests assert (hubofhubs/the_intelligence/critical_thinking/goal_completion/tests/test_critique_done_evidence.py:
+"""Rebuild cases.json for Goal Completion from the coverage cases the repository's own done-evidence tests assert (hubofhubs/intelligence/critical_thinking/goal_completion/tests/test_critique_done_evidence.py:
 a known total above processed is a gap, an explicit complete flag wins, a capped read of unknown size is a gap, and anything undeclared or malformed
 never blocks) and from the other ways an outcome can fail a done-standard: empty, refused, or missing a requirement the standard names.
 
     python3 evaluation/goal_completion/build_cases.py
 
 A case of kind ``outcome`` is a goal, its done-standard and an outcome; ``expect`` is whether the goal is met. A case of kind ``stop`` is an iteration history
-(``hubofhubs/the_intelligence/critical_thinking/goal_completion/stop_rule.py`` documents its fields) and ``expect`` is the right decision: ``continue``,
+(``hubofhubs/intelligence/critical_thinking/goal_completion/stop_rule.py`` documents its fields) and ``expect`` is the right decision: ``continue``,
 ``stop_met``, ``stop_good_enough``, ``stop_not_worth_it`` or ``ask``. Each stop case is a neutral scripted scenario of one situation and carries a ``note`` that says
 why that decision is right, written from the ESOI and Consciousness principles (iterate while the gain toward the next milestone is worth its cost; what the
 person stated outranks the default; policy and authority bound it; what only a person can supply is asked, never iterated). Standard library only."""

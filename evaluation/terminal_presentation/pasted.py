@@ -4,7 +4,7 @@ session id long enough that a resume command wraps on a narrow screen. The harne
 import time
 from typing import Callable
 
-from hubofhubs.the_consciousness.ai_session_experience.session_events import Capabilities, Finished, RunStarted, Step, Usage
+from hubofhubs.consciousness.ai_session_experience.session_events import Capabilities, Finished, RunStarted, Step, Usage
 
 SESSION = "0a239607-4796-46d9-a544-6eebe0537683"
 GOAL = "What is today?"

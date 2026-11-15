@@ -27,7 +27,7 @@ example: a role that replaces a tier's capability weights while keeping its cost
 
 The rest of this page describes the passing-work-per-cost functions.
 
-`hubofhubs/the_world/model_plumbing/model_tier_chooser/tiers.py` picks, per tier, the (provider, model) arm that does the most passing work per unit of cost. The metric
+`hubofhubs/world/model_plumbing/model_tier_chooser/tiers.py` picks, per tier, the (provider, model) arm that does the most passing work per unit of cost. The metric
 decides; no provider or model is a default by preference.
 
 - **Arms** are data in `registry/tier_arms.csv`: one default per tier and other providers as candidates, which are measured
@@ -52,5 +52,5 @@ decides; no provider or model is a default by preference.
   cheapest priced available arm, with that reason, because nothing else can run.
 - **Rule**: highest passing cases per cost wins, the cheaper arm on a tie, and the reason is recorded. Nothing switches without a
   measurement of both the held arm and the winner.
-- **Proof**: `hubofhubs/the_world/tests/test_tiers.py` separates the rule from two broken baselines (always the most expensive model, always the
+- **Proof**: `hubofhubs/world/tests/test_tiers.py` separates the rule from two broken baselines (always the most expensive model, always the
   cheapest whatever its quality).

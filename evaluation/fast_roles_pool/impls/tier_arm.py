@@ -17,7 +17,7 @@ KEYS = {"openai": ("OPENAI_API_KEY",), "deepseek": ("DEEPSEEK_API_KEY",), "gemin
 
 
 def arm_of(tier, candidate):
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser import tiers
+    from hubofhubs.world.model_plumbing.model_tier_chooser import tiers
     held, candidates = tiers.default_arms()
     if not candidate:
         return held[tier]
@@ -28,7 +28,7 @@ def build(meter, tier="fast", candidate=0):
     provider_name, model = arm_of(tier, candidate)
     meter.model = model
     if provider_name == "anthropic":
-        from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+        from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
         engine = meter.wrap(ClaudeCliProvider(claude_path="claude"), ("answer",))
 
         def ask(kind, args):
@@ -39,7 +39,7 @@ def build(meter, tier="fast", candidate=0):
         raise RuntimeError(f"no key for {provider_name} in the environment: {model} cannot be run here")
     if provider_name not in ("openai", "deepseek"):
         raise RuntimeError(f"{provider_name} is not wired in this stage")
-    import hubofhubs.the_world.model_plumbing.vendor_model_caller.openai as vendor
+    import hubofhubs.world.model_plumbing.vendor_model_caller.openai as vendor
     engine = priced(vendor.OpenAIProvider if provider_name == "openai" else vendor.DeepSeekProvider, price_of(provider_name, model))(api_key=key)
     meter.wrap(engine, ("complete",))
     limit = "max_completion_tokens" if provider_name == "openai" else "max_tokens"

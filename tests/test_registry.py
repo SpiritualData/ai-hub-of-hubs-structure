@@ -8,9 +8,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from hubofhubs import Binding, evaluate, evaluate_seats
-from hubofhubs.the_self.integrity import cases, render_docs, scan
-from hubofhubs.the_world.learning.research_freshness_reader import registry  # noqa: E402
-from hubofhubs.the_self.integrity.measure import KINDS, check  # noqa: E402
+from hubofhubs.self.integrity import cases, render_docs, scan
+from hubofhubs.world.learning.research_freshness_reader import registry  # noqa: E402
+from hubofhubs.self.integrity.measure import KINDS, check  # noqa: E402
 
 
 def write(path, header, rows):
@@ -178,7 +178,7 @@ def test_seam_and_selectable_shares_are_over_the_areas_that_should_be_connected(
 
 
 def test_connection_checks_are_cases_only_for_seats_with_an_area_that_should_be_connected():
-    from hubofhubs.the_self.integrity import cases
+    from hubofhubs.self.integrity import cases
     hubs = registry.read("hubs.csv")
     have = {(c["args"]["seat"], c["kind"]) for c in cases.cases() if "seat" in c["args"]}
     for seat in registry.seat_ids(hubs):
@@ -198,7 +198,7 @@ def test_every_area_maps_to_a_seat_of_the_mind():
     # Coarse on purpose: an area sits on the solution responsible for it, never one seat per area, and the cap counts GROUPS (the child of a container a
     # seat belongs to: Tools holds web search, file reading, file editing, operations, agent sessions, command execution and action format), not leaves. A seat
     # added under a group that is already counted is the right place for its area; hitting the cap asks for a regrouping, never for parking an area elsewhere.
-    from hubofhubs.the_self.integrity.evidence_summary import MIND_TREE
+    from hubofhubs.self.integrity.evidence_summary import MIND_TREE
     tree = dict(MIND_TREE)
 
     def group(seat):

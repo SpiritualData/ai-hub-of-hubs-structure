@@ -23,5 +23,5 @@ fails on a weak tier. The cases of `agent_sessions` are short enough that every 
       AGENT_SESSIONS_HARD_CASES=... AGENT_INSTRUCTION_PACKS=... PYTHONPATH=.:../evolvable-structure/implementations/python \
         python3 -m esoi run agent_sessions_hard --impl 'stream_json_goal_runner@provider=anthropic,tier=fast' --max-calls 9 --record
 
-  Then refresh what consumers read: `python3 -m hubofhubs.the_world.tools.delegated_agent_sessions.arm_choice`.
+  Then refresh what consumers read: `python3 -m hubofhubs.world.tools.delegated_agent_sessions.arm_choice`.
 - **Limits:** seven cases; the coding cases are rebuilt packages, not the real repositories; a Claude judge rates Claude arms.

@@ -211,7 +211,7 @@ def test_the_row_records_sub_agent_use_per_case_for_a_run_that_reports_it():
 
 
 def test_the_two_level_records_choose_one_agent_per_solution_for_the_goal(tmp_path):
-    from hubofhubs.the_world.tools.delegated_agent_sessions import solution_agents as agents
+    from hubofhubs.world.tools.delegated_agent_sessions import solution_agents as agents
     case = case_of("depth-two-level-records")
     for name, text in case["files"].items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)

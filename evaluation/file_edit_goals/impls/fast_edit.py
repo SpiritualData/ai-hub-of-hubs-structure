@@ -7,8 +7,8 @@ PAID = True
 
 
 def build(meter, tier=None):
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser.tier_registry import TierRegistry
-    from hubofhubs.the_world.tools.file_editing.fast_edit import FastEditRunner
+    from hubofhubs.world.model_plumbing.model_tier_chooser.tier_registry import TierRegistry
+    from hubofhubs.world.tools.file_editing.fast_edit import FastEditRunner
     tier = tier_of(tier)
     provider, model = claude_provider(meter, tier)
 

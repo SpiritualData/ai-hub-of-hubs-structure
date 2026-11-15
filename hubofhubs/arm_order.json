@@ -90,9 +90,22 @@
   "overlap_only",
   "always_nudge"
  ],
+ "hands": [
+  "declared_and_used",
+  "declaration_only"
+ ],
+ "intuition": [
+  "co_taken",
+  "nearest_cards"
+ ],
  "judgment-calls": [
   "severity_policy",
   "ask_every_time"
+ ],
+ "learning": [
+  "systematic_review",
+  "registry_research",
+  "recorded_research"
  ],
  "live-objectives": [
   "rolled_up",
@@ -161,19 +174,6 @@
   "textual_session",
   "polished_session",
   "line_repl"
- ],
- "the-hands": [
-  "declared_and_used",
-  "declaration_only"
- ],
- "the-intuition": [
-  "co_taken",
-  "nearest_cards"
- ],
- "the-learning": [
-  "systematic_review",
-  "registry_research",
-  "recorded_research"
  ],
  "the-science": [
   "openalex_semantic",

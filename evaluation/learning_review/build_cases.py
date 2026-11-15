@@ -59,7 +59,7 @@ cases = [
          review={"links": ["area:terminal"], "solution_id": "web-search"}),
     case("link-fallback-to-top", "solution link", "solution_link", "quick", {"links": ["solution:the-self"], "fallback": True, "recorded": True}, review={"links": []}),
     case("reuse-fresh-of-an-ancestor", "reuse", "reuse", "quick", {"reused": True, "searched": False, "same_record": True, "extends": False},
-         prior={"links": ["solution:the-world"]}, review={"links": ["solution:the-learning"]}),
+         prior={"links": ["solution:the-world"]}, review={"links": ["solution:learning"]}),
     case("refresh-stale", "reuse", "reuse", "quick", {"reused": False, "searched": True, "same_record": False, "extends": True}, prior={"today": "2026-08-01"}),
     case("extend-partial", "reuse", "reuse", "standard", {"reused": False, "searched": True, "same_record": False, "extends": True}, prior={"weight": "quick"}),
 ]

@@ -31,7 +31,7 @@ def test_a_tier_that_the_arm_name_does_not_carry_is_refused_so_the_record_cannot
 
 @pytest.mark.parametrize("tier", score.TIERS)
 def test_the_meter_model_is_the_model_the_chooser_names_today(tier):
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser import tiers
+    from hubofhubs.world.model_plumbing.model_tier_chooser import tiers
     meter = CallMeter()
     provider, model = score.claude_provider(meter, tier)
     assert meter.model == model == tiers.choose(today=datetime.date.today().isoformat())[tier]["arm"][1]

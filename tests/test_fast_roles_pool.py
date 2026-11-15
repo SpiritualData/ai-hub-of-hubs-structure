@@ -16,7 +16,7 @@ def test_the_pool_holds_each_roles_cases_with_the_source_of_every_one():
 
 
 def test_every_pooled_role_is_a_fast_role_of_the_table():
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser import role_tiers
+    from hubofhubs.world.model_plumbing.model_tier_chooser import role_tiers
     for role in score.ROLES:
         assert role_tiers.tier_for(role) == "fast", role
 

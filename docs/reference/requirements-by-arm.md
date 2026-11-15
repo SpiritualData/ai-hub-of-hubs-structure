@@ -19,6 +19,7 @@ at the repository root.
 | Agent Action Format, Native tool calls (`agent-action-format:native_tool_calls`) | none | none | none | none | no |
 | Agent Action Format, Hub text protocol (`agent-action-format:text_protocol`) | none | none | none | none | no |
 | AI Session Experience, One session, three views (`ai-session-experience:composition`) | none | none | none | none | no |
+| Assembler, One-call assembly of the whole hub (`assembler:zero_config`) | none | none | none | none | no |
 | Card Store, Local card store (`card-store:local_card_store`) | none | none | none | none | no |
 | Cards From Files, Cochange topic cards (`cards-from-files:cochange_topic_cards`) | none | none | none | none | no |
 | Cards From Files, File plus topic cards (`cards-from-files:file_plus_topic_cards`) | none | none | none | none | no |
@@ -76,6 +77,7 @@ at the repository root.
 | Focus Context, Notes found by the request's words (`focus-context:filesystem_search`) | none | none | none | none | no |
 | Focus Context, Candidates ranked by words, relevance judged by the fast tier (`focus-context:llm_judged_focus_context`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Focus Context, Nothing gathered (`focus-context:no_context`) | none | none | none | none | no |
+| Focus Context, Window and status first, rare words, then representatives (`focus-context:ranked_window_focus_context`) | none | none | none | none | no |
 | Folder View, Folders judged by evidence, files ranked by what the work points at (`folder-view:evidence_ranked`) | none | none | none | none | no |
 | Folder View, Evidence candidates, then one cheap model call (`folder-view:model_pick`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Folder View, Names, whole folder, shared words (the harness as it was) (`folder-view:ported_baseline`) | none | none | none | none | no |
@@ -88,11 +90,18 @@ at the repository root.
 | Guidance, Always nudge (`guidance:always_nudge`) | none | none | none | none | no |
 | Guidance, Overlap only (`guidance:overlap_only`) | none | none | none | none | no |
 | Guidance, Rule gate (`guidance:rule_gate`) | none | none | none | none | no |
+| Hands, Declaration only (`hands:declaration_only`) | none | none | none | none | no |
+| Hands, Declared and used (`hands:declared_and_used`) | none | none | none | none | no |
 | Higher Mind, Objectives, memory and guidance for one request (`higher-mind:composition`) | none | none | none | none | no |
 | Intake Sources, Folder of queued requests (`intake-sources:folder_queue`) | none | none | none | none | no |
 | Internal Context, Declared sources, cards kept and built from files (`internal-context:composition`) | none | none | none | none | no |
+| Intuition, What was taken for similar requests (`intuition:co_taken`) | none | none | none | none | no |
+| Intuition, Nearest items by wording (`intuition:nearest_cards`) | none | none | none | none | no |
 | Judgment Calls, Ask about every risk (`judgment-calls:ask_every_time`) | none | none | none | none | no |
 | Judgment Calls, Per-person severity policy (`judgment-calls:severity_policy`) | none | none | none | none | no |
+| Learning, Recorded and reused research (`learning:recorded_research`) | none | none | none | none | no |
+| Learning, Stale areas and one search (`learning:registry_research`) | none | none | none | none | no |
+| Learning, Systematic review (`learning:systematic_review`) | none | none | none | none | no |
 | Objectives, Flat list (`live-objectives:flat_list`) | none | none | none | none | no |
 | Objectives, Rolled-up hierarchy and word placement (`live-objectives:rolled_up`) | none | none | none | none | no |
 | Local File Context, Folder view and card builder, called as they are selected (`local-file-context:composition`) | none | none | none | none | no |
@@ -115,6 +124,7 @@ at the repository root.
 | File Reading, Folder reader (`read-files:folder_reader`) | none | none | none | none | no |
 | Relevant Solutions, Records index (`relevant-solutions:records_index`) | none | none | none | none | no |
 | Relevant Solutions, Records index, then a cheap model (`relevant-solutions:records_then_model`) | none | none | none | none | no |
+| Representatives, Declared authority (`representatives:declared_authority`) | none | none | none | none | no |
 | Request Intake, Every declared source (`request-intake:every_declared_source`) | none | none | none | none | no |
 | Research Freshness Reader, Registry date scan (`research-freshness-reader:registry_scan`) | none | none | none | none | no |
 | Resolve a Reference, Id and exact match (`resolve-a-reference:exact_match`) | none | none | none | none | no |
@@ -145,19 +155,10 @@ at the repository root.
 | Terminal Experience, opencode client session (the stock opencode terminal draws the hub over its own HTTP API) (`terminal-session:opencode_client_session`) | none | none | none | program `opencode` | no |
 | Terminal Experience, Polished session (full-screen terminal with the settled screen rules) (`terminal-session:polished_session`) | none | none | `textual` via extra `textual` | none | no |
 | Terminal Experience, Textual session (full-screen terminal) (`terminal-session:textual_session`) | none | none | `textual` via extra `textual` | none | no |
-| Assembler, One-call assembly of the whole hub (`the-assembler:zero_config`) | none | none | none | none | no |
 | Body, Declared sources and enduring integrations (`the-body:composition`) | none | none | none | none | no |
 | Consciousness, Representative, priorities and feedback (`the-consciousness:composition`) | none | none | none | none | no |
-| Hands, Declaration only (`the-hands:declaration_only`) | none | none | none | none | no |
-| Hands, Declared and used (`the-hands:declared_and_used`) | none | none | none | none | no |
 | Intelligence, One request through the long view, the target, the Mind and the checks (`the-intelligence:composition`) | none | none | none | none | no |
-| Intuition, What was taken for similar requests (`the-intuition:co_taken`) | none | none | none | none | no |
-| Intuition, Nearest items by wording (`the-intuition:nearest_cards`) | none | none | none | none | no |
-| Learning, Recorded and reused research (`the-learning:recorded_research`) | none | none | none | none | no |
-| Learning, Stale areas and one search (`the-learning:registry_research`) | none | none | none | none | no |
-| Learning, Systematic review (`the-learning:systematic_review`) | none | none | none | none | no |
 | Mind, The four parts of the Mind in order (`the-mind:composition`) | none | none | none | none | no |
-| Representatives, Declared authority (`the-representatives:declared_authority`) | none | none | none | none | no |
 | Science, OpenAlex keyword search (`the-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, OpenAlex keywords, rule rewrite (`the-science:openalex_keywords`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, OpenAlex keywords, model rewrite (`the-science:openalex_keywords_model`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |

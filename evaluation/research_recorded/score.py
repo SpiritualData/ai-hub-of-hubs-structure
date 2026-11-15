@@ -18,10 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
 
 from learning_review.score import FakeScience, FakeWeb  # noqa: E402
-from hubofhubs.the_world.learning import investigation_store  # noqa: E402
-from hubofhubs.the_world.learning.research_freshness_reader.registry import RegistryScan  # noqa: E402
-from hubofhubs.the_world.learning.research_ports import FolderKnowledge, FolderStore  # noqa: E402
-from hubofhubs.the_world.learning.systematic_review import SystematicReview  # noqa: E402
+from hubofhubs.world.learning import investigation_store  # noqa: E402
+from hubofhubs.world.learning.research_freshness_reader.registry import RegistryScan  # noqa: E402
+from hubofhubs.world.learning.research_ports import FolderKnowledge, FolderStore  # noqa: E402
+from hubofhubs.world.learning.systematic_review import SystematicReview  # noqa: E402
 
 
 class Counting:

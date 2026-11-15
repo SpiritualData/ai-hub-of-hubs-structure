@@ -13,9 +13,9 @@ from typing import Any, Dict, List, Optional, Sequence
 import checks as C
 from screen import Capture
 
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import (
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import (
     bookkeeping, delegate, edit, fail_read, fail_run, hard_stop, read, report, run, search, stream_kit, turn)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
 
 #: a made-up helper whose name is long enough to be cut at the narrowest width
 HELPER = "Find one interesting finding in the garden notes. Then summarise what it shows."

@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from offline import judge  # noqa: E402
 
 from esoi import Pending  # noqa: E402
-from hubofhubs.the_world.tools.deep import ProgressEvent  # noqa: E402
+from hubofhubs.world.tools.deep import ProgressEvent  # noqa: E402
 
 
 @dataclass

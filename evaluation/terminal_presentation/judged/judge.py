@@ -190,5 +190,5 @@ def default_caller(spend: Optional[List[float]] = None) -> Callable[[str, str], 
 
 
 def role_tier() -> str:
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser.role_tiers import tier_for
+    from hubofhubs.world.model_plumbing.model_tier_chooser.role_tiers import tier_for
     return tier_for(ROLE)

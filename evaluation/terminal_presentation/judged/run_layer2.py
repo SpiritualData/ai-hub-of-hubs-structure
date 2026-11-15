@@ -17,7 +17,7 @@ from judged import frames, judge  # noqa: E402
 
 
 def arm_named(name):
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.work import terminal_arm
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience.work import terminal_arm
     return terminal_arm(name, {})[0]
 
 

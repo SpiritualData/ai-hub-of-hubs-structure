@@ -2916,7 +2916,7 @@
     "intent_id": "terminal",
     "today": "2026-11-10",
     "links": [
-     "solution:the-learning"
+     "solution:learning"
     ],
     "criteria": {
      "exclude_terms": [

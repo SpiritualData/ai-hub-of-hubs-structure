@@ -2,7 +2,7 @@
 with research about something else. Zero model calls."""
 from research_recorded import score
 
-from hubofhubs.the_world.learning.recorded_research import RecordedResearch
+from hubofhubs.world.learning.recorded_research import RecordedResearch
 
 
 class PullsEverything(RecordedResearch):

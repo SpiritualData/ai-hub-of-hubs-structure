@@ -101,7 +101,7 @@
   "expect": {
    "gold": [
     "response-writer",
-    "the-representatives"
+    "representatives"
    ]
   }
  },
@@ -436,7 +436,7 @@
   },
   "expect": {
    "gold": [
-    "the-intuition"
+    "intuition"
    ]
   }
  },
@@ -941,7 +941,7 @@
   },
   "expect": {
    "gold": [
-    "the-intuition"
+    "intuition"
    ]
   }
  }

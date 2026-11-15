@@ -23,9 +23,9 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import checks as C
 from screen import SIZES, Capture
 
-from hubofhubs.the_consciousness.ai_session_experience.session_events import (
+from hubofhubs.consciousness.ai_session_experience.session_events import (
     MAIN, AgentEnded, AgentStarted, Capabilities, Finished, RunStarted, Step, Steer, Stop, Usage, event_from_dict)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
 
 #: the words of the helpers: the first of each is in its task, its breadcrumb name (the first ten characters of the task), the file it reads and its row
 NAMES = (("alpha", "survey alpha beds"), ("bravo", "check bravo moon"), ("charlie", "read charlie soil"), ("delta", "scan delta seeds"))

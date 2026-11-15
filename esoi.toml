@@ -318,19 +318,19 @@ enabled = true
 precision = 1.0
 coverage = 1.0
 
-[rules.S38.floors.the_self]
+[rules.S38.floors.self]
 precision = 1.0
 coverage = 0.66
 
-[rules.S38.floors.the_body]
+[rules.S38.floors.body]
 precision = 1.0
 coverage = 0.75
 
-[rules.S38.floors.the_intelligence]
+[rules.S38.floors.intelligence]
 precision = 1.0
 coverage = 0.42
 
-[rules.S38.floors.the_world]
+[rules.S38.floors.world]
 precision = 1.0
 coverage = 0.93
 

@@ -1,6 +1,6 @@
 """Rebuild cases.json for Frontend Interface: does each event and control of a session reach a frontend as plain data, with the run facts, and nothing of a terminal?
 
-The events and the expected values are written by hand from the contract (hubofhubs/the_consciousness/ai_session_experience/session_events.py), never produced by
+The events and the expected values are written by hand from the contract (hubofhubs/consciousness/ai_session_experience/session_events.py), never produced by
 an arm. Kinds of case (case sources of one component, reported separately):
   event    each of the eight event kinds goes to JSON and back to an equal event.
   control  each of the five control kinds does.

@@ -30,7 +30,7 @@ Judge it as a scientist would, on the evidence:
 
 Open the URL, confirm the number, unit and date appear on the page, then add the row with `date_checked` set to the day you read
 it. A number you cannot confirm is not entered. New descriptive prose in a row is unconfirmed: for Joshua to confirm. The rules
-are checked by `hubofhubs/the_world/learning/research_freshness_reader/tests/test_evidence_registry.py`. The per-area row count appears in the generated `docs/reference/registry.md`.
+are checked by `hubofhubs/world/learning/research_freshness_reader/tests/test_evidence_registry.py`. The per-area row count appears in the generated `docs/reference/registry.md`.
 
 ## How the library reads it
 
@@ -49,7 +49,7 @@ Every solution's `public` cascade stage follows this rule. A solution whose arms
 keeps a `public_priors.csv` beside its records: one row per arm, with the columns `arm_id`, `harness` (the implementation),
 the arm's parameters (for example `provider` and `tier`), `prior`, `grade`, `basis_evidence_ids`, `measure_first`, `reason`,
 `date_checked` and `expires`. Delegated Agent Sessions is the first
-(`hubofhubs/the_world/tools/delegated_agent_sessions/public_priors.csv`).
+(`hubofhubs/world/tools/delegated_agent_sessions/public_priors.csv`).
 
 1. **What counts.** Only `quality` rows of `hub_evidence.csv` that `esoi evidence grade` puts at C or better, on a benchmark
    whose status is `live`, run no more than 180 days before `date_checked`. Vendor-only, saturated and archived rows never

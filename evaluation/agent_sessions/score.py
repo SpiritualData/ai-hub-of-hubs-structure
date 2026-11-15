@@ -30,8 +30,8 @@ CHECK_SECONDS = 60
 
 
 def agent_config(root):
-    from hubofhubs.the_world.tools.delegated_agent_sessions.contract import SubprocessConfig
-    from hubofhubs.the_world.tools.delegated_agent_sessions.launch import DeepLaunchSettings
+    from hubofhubs.world.tools.delegated_agent_sessions.contract import SubprocessConfig
+    from hubofhubs.world.tools.delegated_agent_sessions.launch import DeepLaunchSettings
     # No user, project or local settings and no ambient MCP servers, so a Claude Code run does not depend on this machine's configuration.
     return SubprocessConfig(working_dir=str(root), review_interval_seconds=0, timeout_seconds=AGENT_SECONDS,
                             launch=DeepLaunchSettings(setting_sources="", strict_mcp=True))
@@ -39,8 +39,8 @@ def agent_config(root):
 
 def agent_settings(implementation):
     """The worker starts from HOME and PATH, plus the credential variables of the provider the arm names, read from this process."""
-    from hubofhubs.the_world.tools.delegated_agent_sessions import providers
-    from hubofhubs.the_world.tools.delegated_agent_sessions.settings import GoalSettings
+    from hubofhubs.world.tools.delegated_agent_sessions import providers
+    from hubofhubs.world.tools.delegated_agent_sessions.settings import GoalSettings
     provider = (getattr(implementation, "keywords", None) or {}).get("provider", "")
     names = ("HOME", "PATH") + providers.credential_names(provider)
     env = {name: os.environ[name] for name in names if name in os.environ}

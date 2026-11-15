@@ -44,7 +44,7 @@ KINDS = ("file", "topic", "orientation", "none", "topic_open", "grouping", "memo
 def world():
     """The main corpus (path to text), the history and the import links used for labels, read once."""
     if "main" not in STATE:
-        from hubofhubs.the_intelligence.subconscious.context_retriever.units import import_links
+        from hubofhubs.intelligence.subconscious.context_retriever.units import import_links
         pin = pinned.load()
         files = {f: (pin.root / f).read_text(encoding="utf-8", errors="replace") for f in pin.files}
         history = topic_cases.load_history()
@@ -65,7 +65,7 @@ def main_meta(files, history):
 
 def world_for(case):
     """The world a case is asked in: the main corpus, the public repositories (``topic_open``, ``grouping``) or one user's history (``memory``)."""
-    from hubofhubs.the_intelligence.subconscious.context_retriever.units import import_links
+    from hubofhubs.intelligence.subconscious.context_retriever.units import import_links
     if case["kind"] == "memory":
         if STATE.get("memory", {}).get("key") != case["id"]:
             files, meta = memory.world_of(case)
@@ -150,7 +150,7 @@ def needs_of(implementation, meter):
     import os
     found = {}
     if "provider" in inspect.signature(implementation).parameters:
-        from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+        from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
         provider = ClaudeCliProvider(claude_path="claude", timeout_seconds=300, environment=dict(os.environ))      # this component measures with the claude program, whatever the selection is
         found["provider"] = meter.wrap(provider, ("answer",))
     return found

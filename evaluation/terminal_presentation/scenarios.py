@@ -15,9 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 import checks as C  # noqa: E402
 from screen import SIZES, Capture, plain_capture, stream_capture, textual_capture  # noqa: E402
 
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.scripted import (  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted import (  # noqa: E402
     delegate, edit, read, report, run, stream_kit, turn, use)
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys  # noqa: E402
 
 PAUSE = 0.2
 ALL_CHECKS = tuple(C.REQUIREMENTS)
@@ -39,7 +39,7 @@ def textual_hooks(arm: Any) -> Dict[str, Any]:
     """The capture hook of a Textual arm that has its own application and transcript class (``polished_session``: added 2026-11-11 when that arm was first scored, so it is drawn by
     its own screen and not by ``textual_session``'s; no check or weight was changed). Any other Textual arm is drawn by the default hooks."""
     if arm.__class__.__module__.endswith("polished.session"):
-        from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.polished.app import PolishedApp, Transcript
+        from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.app import PolishedApp, Transcript
         return {"make_app": lambda: PolishedApp(title=arm.title), "transcript_class": Transcript}
     own = getattr(arm, "capture_hooks", None)       # an arm that brings its own application and transcript says how it is drawn (``adopted_session``: added 2026-11-11, no check or weight changed)
     return own() if callable(own) else {}

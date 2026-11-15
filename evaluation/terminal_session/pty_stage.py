@@ -45,7 +45,7 @@ class Screen:
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", rows, columns, 0, 0))
         env = {"HOME": os.environ.get("HOME", ""), "PATH": os.environ.get("PATH", ""), "TERM": "xterm-256color", "LANG": "C.UTF-8", "COLUMNS": str(columns), "LINES": str(rows),
                "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT.parent / "evolvable-structure" / "implementations" / "python")]), "PYTHONUNBUFFERED": "1"}
-        argv = [sys.executable, "-m", "hubofhubs.the_self.assembler.cli", "work", "--terminal", arm, "--harness", "stream", "--tier", "fast", "--folder", folder,
+        argv = [sys.executable, "-m", "hubofhubs.self.assembler.cli", "work", "--terminal", arm, "--harness", "stream", "--tier", "fast", "--folder", folder,
                 "--max-spend", "2", "--max-time", "8m", *(extra or []), *([goal] if goal else [])]
 
         def controlling() -> None:

@@ -25,6 +25,6 @@ It shares no case set and no score with File Editing: an agent session is open-e
       PYTHONPATH=.:../evolvable-structure/implementations/python python3 -m esoi run agent_sessions \
         --impl 'opencode_runner@provider=gemini,tier=fast' --sample 6 --max-calls 8 --record
 
-  After recording, refresh the snapshot the consumers read: `python3 -m hubofhubs.the_world.tools.delegated_agent_sessions.arm_choice`.
+  After recording, refresh the snapshot the consumers read: `python3 -m hubofhubs.world.tools.delegated_agent_sessions.arm_choice`.
 - **Limits**: eighteen cases from one author cannot separate close arms; deliverables are judged by rubric terms, not by how well they read;
   the research case uses local files, not the live web.

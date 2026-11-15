@@ -15,7 +15,7 @@ class Plumbing:
 
     def __init__(self, meter):
         import hubofhubs.api as hub
-        from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+        from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
         self.hub, self.options, self.meter = hub, {"vendor-model-caller": {"primary": ClaudeCliProvider()}}, meter
 
     def ask(self, prompt, tier=""):

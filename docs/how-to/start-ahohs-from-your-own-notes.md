@@ -46,4 +46,4 @@ The Context Retriever's `focus_first` arm ranks notes at home in the focus first
 
 ## A consumer that keeps its context elsewhere
 
-Pass a function from a focus to notes: `work_command(args, hub, context_provider=provider)` in `hubofhubs.the_self.assembler.cli`, or `hubofhubs.api.grounded_builder(build, settings, provider)` around a harness builder. The consumer maps its own data model onto the focus tag; the hub knows nothing about it.
+Pass a function from a focus to notes: `work_command(args, hub, context_provider=provider)` in `hubofhubs.self.assembler.cli`, or `hubofhubs.api.grounded_builder(build, settings, provider)` around a harness builder. The consumer maps its own data model onto the focus tag; the hub knows nothing about it.

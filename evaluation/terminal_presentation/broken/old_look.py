@@ -9,8 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import score  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.session_events import Finished, RunStarted, Step, Usage  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_view import SessionReport, SessionView  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.session_events import Finished, RunStarted, Step, Usage  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import SessionReport, SessionView  # noqa: E402
 
 
 class OldLook:

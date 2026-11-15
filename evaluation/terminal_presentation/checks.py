@@ -177,7 +177,7 @@ def closing_report_complete(cap: Capture) -> Optional[bool]:
     words = {"met": ("met", "done"), "unmet": ("unmet", "not met", "left"), "stopped": ("stopped",), "failed": ("failed",)}[last.outcome]
     ok = any(w in text for w in words)
     ok = ok and all(squash(name) in flat for name in last.changed)
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import present
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import present
     ok = ok and (not last.report.strip() or squash(present.strip_markdown(last.report))[:30] in flat)       # the answer is on screen with its markers drawn or taken out
     ok = ok and bool(re.search(r"\$\d|unknown|\d:\d\d", text))
     if last.outcome == "stopped":
@@ -310,8 +310,8 @@ def no_raw_markdown(cap: Capture) -> Optional[bool]:
 
 def internal_words() -> Tuple[Any, ...]:
     """The harness's own vocabulary, read from the renderers' own names (the contract's event types and step kinds, and the lifecycle labels the shared rules hide), never a hand list."""
-    from hubofhubs.the_consciousness.ai_session_experience.session_events import EVENTS, STEP_KINDS
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import present
+    from hubofhubs.consciousness.ai_session_experience.session_events import EVENTS, STEP_KINDS
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import present
     hyphenated = sorted({w for w in list(EVENTS) + list(STEP_KINDS) if "-" in w})
     column = re.compile(r"^\W{0,3}\s*(\[\d+:\d\d\]\s*)?(ok|\.\.|!!|xx)?\s*(" + "|".join(k for k in STEP_KINDS if "-" not in k) + r")\s{2,}\S")       # a kind word padded in a column: "ok run      date"
     return hyphenated, column, re.compile(present.LIFECYCLE.pattern.strip("^$"), re.I)
@@ -337,7 +337,7 @@ def answer_text(cap: Capture) -> str:
 
 def answer_once(cap: Capture) -> Optional[bool]:
     """The answer's words are on the screen once: not again as a truncated note, a step or a summary."""
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import present
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import present
     answer = present.squash(answer_text(cap))
     if len(answer) < 20:
         return None
@@ -363,7 +363,7 @@ def resume_command_unbroken(cap: Capture) -> Optional[bool]:
 
 def header_has_full_name(cap: Capture) -> Optional[bool]:
     """Some live row carries the product's full name whole, and no row cuts it."""
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import present
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import present
     seen = False
     for snap in cap.snapshots:
         for row in snap.rows:
@@ -391,7 +391,7 @@ def cost_at_cent_precision(cap: Capture) -> Optional[bool]:
 
 def goal_as_message(cap: Capture) -> Optional[bool]:
     """The goal is drawn as the person's own message (a prompt glyph and their words), not as a ``started:`` line."""
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import present
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import present
     started = [e for _, e in events(cap) if e.type == "run-started"]
     if not started or not started[0].goal:
         return None
@@ -485,7 +485,7 @@ def labels_capitalised(cap: Capture) -> Optional[bool]:
 
 
 def bookkeeping_names() -> Tuple[str, ...]:
-    from hubofhubs.the_consciousness.ai_session_experience.session_events import BOOKKEEPING_TOOLS
+    from hubofhubs.consciousness.ai_session_experience.session_events import BOOKKEEPING_TOOLS
     return tuple(sorted(BOOKKEEPING_TOOLS))
 
 

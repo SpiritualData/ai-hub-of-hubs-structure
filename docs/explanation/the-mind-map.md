@@ -92,12 +92,12 @@ The table below is generated from the records. Names lead, each part says what i
 | The Self | the hub | 0 | 0 | 0 | none | `the-self` |
 | Integrity | The Self | 3 | 2 | 12 | 2026-10-30 | `system-integrity` |
 | Role Understanding | The Self | 0 | 0 | 0 | none | `role-understanding` |
-| Assembler | The Self | 3 | 1 | 6 | 2026-10-30 | `the-assembler` |
+| Assembler | The Self | 3 | 1 | 6 | 2026-10-30 | `assembler` |
 | Body | the hub | 0 | 0 | 0 | none | `the-body` |
 | Internal Context | Body | 0 | 0 | 0 | none | `internal-context` |
 | Card Store | Internal Context | 0 | 0 | 0 | none | `card-store` |
 | Intake Sources | Body | 0 | 0 | 0 | none | `intake-sources` |
-| Hands | Body | 0 | 0 | 0 | none | `the-hands` |
+| Hands | Body | 0 | 0 | 0 | none | `hands` |
 | Intelligence | the hub | 0 | 0 | 0 | none | `the-intelligence` |
 | Mind | Intelligence | 7 | 1 | 49 | 2026-10-30 | `the-mind` |
 | Context Intake | Mind | 0 | 0 | 0 | none | `context-intake` |
@@ -111,7 +111,7 @@ The table below is generated from the records. Names lead, each part says what i
 | Objectives | Higher Mind | 0 | 0 | 0 | none | `live-objectives` |
 | Guidance | Higher Mind | 0 | 0 | 0 | none | `guidance` |
 | Subconscious | Intelligence | 11 | 8 | 79 | 2026-10-30 | `the-subconscious` |
-| Intuition | Subconscious | 0 | 0 | 0 | none | `the-intuition` |
+| Intuition | Subconscious | 0 | 0 | 0 | none | `intuition` |
 | Cards From Files | Local File Context | 0 | 0 | 0 | none | `cards-from-files` |
 | Context Retriever | Subconscious | 0 | 0 | 0 | none | `context-retriever` |
 | Relevant Solutions | Subconscious | 0 | 0 | 0 | none | `relevant-solutions` |
@@ -143,10 +143,10 @@ The table below is generated from the records. Names lead, each part says what i
 | Model Plumbing | World | 0 | 0 | 0 | none | `model-plumbing` |
 | Model Tier Chooser | Model Plumbing | 0 | 0 | 0 | none | `model-tier-chooser` |
 | Vendor Model Caller | Model Plumbing | 0 | 0 | 0 | none | `vendor-model-caller` |
-| Learning | World | 3 | 2 | 17 | 2026-10-30 | `the-learning` |
+| Learning | World | 3 | 2 | 17 | 2026-10-30 | `learning` |
 | Research Freshness Reader | Learning | 0 | 0 | 0 | none | `research-freshness-reader` |
 | Consciousness | the hub | 0 | 0 | 0 | none | `the-consciousness` |
-| Representatives | Consciousness | 0 | 0 | 0 | none | `the-representatives` |
+| Representatives | Consciousness | 0 | 0 | 0 | none | `representatives` |
 | Judgment Calls | Consciousness | 1 | 1 | 4 | 2026-10-30 | `judgment-calls` |
 | Feedback Learning | Consciousness | 0 | 0 | 0 | none | `feedback-learning` |
 | Prioritization | Consciousness | 0 | 0 | 0 | none | `prioritization` |

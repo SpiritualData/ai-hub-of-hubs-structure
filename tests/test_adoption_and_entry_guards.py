@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from hubofhubs.the_world.learning.research_freshness_reader import registry  # noqa: E402
+from hubofhubs.world.learning.research_freshness_reader import registry  # noqa: E402
 
 GUARDED_SINCE = date(2026, 11, 11)
 DECISIONS = {"arm", "part", "not_adopted"}

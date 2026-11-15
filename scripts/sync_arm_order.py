@@ -2,7 +2,7 @@
 
 The order is the leaderboard of ``esoi/results.csv`` read the way ``Assembler.metric_order`` reads it. An installed copy has no records or
 results, so the order ships with the package; the hub uses it to put the best arm that can run on a machine in place of a selected arm that cannot
-(``hubofhubs/the_self/assembler/availability.py``). Availability only chooses among measured arms in this order, never by preference.
+(``hubofhubs/self/assembler/availability.py``). Availability only chooses among measured arms in this order, never by preference.
 
     python3 scripts/sync_arm_order.py          # rewrite
     python3 scripts/sync_arm_order.py --check  # exit 1 when not current"""
@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from esoi import Assembler  # noqa: E402
 
-from hubofhubs.the_self.assembler.resolution import PACKAGE_DIR, SCOPE, interface_modules  # noqa: E402
+from hubofhubs.self.assembler.resolution import PACKAGE_DIR, SCOPE, interface_modules  # noqa: E402
 
 TARGET = ROOT / "hubofhubs" / "arm_order.json"
 

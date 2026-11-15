@@ -4,7 +4,7 @@ an existing solution, alternative and metric instead of adding a duplicate, stat
 only the missing pieces, and stay quiet about an offer that was declined or a milestone of a held solution? One number: the share of cases whose projected result
 equals what the case expects; every case counts once, so the share by kind shows where an arm is weak. Written cases; no model call.
 
-The advisory judged checks (consistent terms, stands alone for a newcomer) are in ``hubofhubs/the_intelligence/critical_thinking/structure_in_conversation/advisory.py``
+The advisory judged checks (consistent terms, stands alone for a newcomer) are in ``hubofhubs/intelligence/critical_thinking/structure_in_conversation/advisory.py``
 and are never part of this number."""
 import sys
 from pathlib import Path

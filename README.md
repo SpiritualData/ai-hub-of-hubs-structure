@@ -15,7 +15,7 @@ pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/a
 >>> records = pathlib.Path(hubofhubs.__file__).parent        # the hub's own records: the files Body declares as the system's data
 >>> system = hubofhubs.assemble(options={"internal-context": {"root": str(records)}}, environ={})   # no key, no network
 >>> result = system["the-self"].respond("Explain what Judgment Calls decides for a person")
->>> print("[file the_consciousness/judgment_calls/README.md]" in result.answer)   # the answer is built from the files the retriever picked
+>>> print("[file consciousness/judgment_calls/README.md]" in result.answer)   # the answer is built from the files the retriever picked
 True
 ```
 
@@ -199,7 +199,7 @@ Ids are listed in [esoi/README.md](esoi/README.md); [tutorial](docs/tutorials/as
 
 ## The front door
 
-Import from one place. Every part is reached by `hubofhubs.run("<id>", ...)` or by its typed handle `hubofhubs.run(Interface)`, and every interface, result type and helper you may need is a name in `hubofhubs.api` (`from hubofhubs.api import CardStore, Card, DeepRunner`). Never import a path inside the hub, such as `hubofhubs.the_world.tools.deep`: parts move as the hub improves, and a name in `hubofhubs.api` keeps working because only its entry in that file changes. `hubofhubs.api.__all__` lists every public name.
+Import from one place. Every part is reached by `hubofhubs.run("<id>", ...)` or by its typed handle `hubofhubs.run(Interface)`, and every interface, result type and helper you may need is a name in `hubofhubs.api` (`from hubofhubs.api import CardStore, Card, DeepRunner`). Never import a path inside the hub, such as `hubofhubs.world.tools.deep`: parts move as the hub improves, and a name in `hubofhubs.api` keeps working because only its entry in that file changes. `hubofhubs.api.__all__` lists every public name.
 
 ## In a terminal
 

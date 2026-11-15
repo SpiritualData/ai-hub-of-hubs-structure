@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 
-from hubofhubs.the_world.learning import investigation_record as inv
+from hubofhubs.world.learning import investigation_record as inv
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "esoi_rules.py"
 

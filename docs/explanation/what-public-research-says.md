@@ -171,7 +171,7 @@ chase vector store leaderboards without a cardinality that needs one.
 
 ## Seats where no public evidence applies
 
-- **model-call, research-freshness-reader, the-assembler.** Each checks the hub's own mechanics (a tier is
+- **model-call, research-freshness-reader, assembler.** Each checks the hub's own mechanics (a tier is
   answered, a date is read, a seat builds). No public task resembles them, so there is nothing to compare;
   the recorded results stand on our own cases alone.
 

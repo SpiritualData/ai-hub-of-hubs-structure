@@ -1,7 +1,7 @@
 # Install what your seats need
 
 Use this to install the Python packages, and see the keys and programs, for the seats you actually use and nothing else. The
-arms declare their needs beside the code (`REQUIRES`, shared pieces in `hubofhubs/the_self/assembler/arm_needs.py`); the full table is
+arms declare their needs beside the code (`REQUIRES`, shared pieces in `hubofhubs/self/assembler/arm_needs.py`); the full table is
 [requirements by arm](../reference/requirements-by-arm.md), generated from those declarations.
 
 ## Plan, then install
@@ -32,5 +32,5 @@ esoi requirements --package hubofhubs --coherence
 ```
 
 Exit code 1 means the selected arms need package versions that cannot coexist; the output shows the resolution ladder's
-proposed fix. `hubofhubs/the_self/integrity/tests/test_requirements.py` runs the offline form on every change; add `--online` to let pip check in a
+proposed fix. `hubofhubs/self/integrity/tests/test_requirements.py` runs the offline form on every change; add `--online` to let pip check in a
 temporary virtualenv. The explanation is in the esoi page on environment needs.

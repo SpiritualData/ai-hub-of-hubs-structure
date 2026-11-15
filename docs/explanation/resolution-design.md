@@ -1,7 +1,7 @@
 # Resolution design: name-based parts, done safely, for mass adoption
 
 **Status 2026-10-30:** the generic parts of this design (name validation, safe loading, the cascade, needs from typed parameters, the
-`uses_solution_ids` check, build order, startup failure) now live in the esoi library as `esoi.runtime.assemble_by_name.assemble`; `hubofhubs.the_self.assembler.resolution`
+`uses_solution_ids` check, build order, startup failure) now live in the esoi library as `esoi.runtime.assemble_by_name.assemble`; `hubofhubs.self.assembler.resolution`
 binds one `Assembler` to scope `hubofhubs`. Where this page says `needs.py`, `graph.py` or `assembly.py`, read `esoi.runtime.assemble_by_name.assemble`.
 What stays here is the seats, the arms, the registry and the scorer.
 
@@ -101,12 +101,12 @@ Sources: the repo-utils sections and GAP entries of the evolvable-structure skil
 
 | Item | Requirement | Proof |
 |---|---|---|
-| Default install | `pip install hubofhubs` brings `esoi` and every library the selected arm of every solution imports (derived from the arms' `REQUIRES`, `scripts/sync_dependencies.py`); the extras are for the alternatives that are not selected | `hubofhubs/the_self/integrity/tests/test_base_dependencies.py` (supersedes the old `tests/test_default_install.py`) |
+| Default install | `pip install hubofhubs` brings `esoi` and every library the selected arm of every solution imports (derived from the arms' `REQUIRES`, `scripts/sync_dependencies.py`); the extras are for the alternatives that are not selected | `hubofhubs/self/integrity/tests/test_base_dependencies.py` (supersedes the old `tests/test_default_install.py`) |
 | Import boundary | Every import in the package is stdlib, the package or `esoi` (an allowlist) | `tests/test_import_boundary.py` (present) |
 | Inert import | No code, network, thread or file write at import | `tests/test_import_is_inert.py`: subprocess with sockets blocked, read-only directory, empty environment |
 | Reproducible resolution | Same inputs, same result, in any directory, any registration order | `tests/test_resolution_order.py`, plus the hostile-directory and vendored-copy tests (R2) |
 | Clear errors | Every error names solution id, scope, layer, available names and a remedy | `tests/test_errors.py` |
-| Safe loading | Section 2 rules | The library's `tests/test_assemble.py` (config value `os:system`, snapshot module `os`, filepath `../x.py`, a look-alike module earlier on `sys.path`, all rejected); the hub's `hubofhubs/the_self/assembler/tests/test_safe_loading.py` checks that every module its snapshot names is its own file |
+| Safe loading | Section 2 rules | The library's `tests/test_assemble.py` (config value `os:system`, snapshot module `os`, filepath `../x.py`, a look-alike module earlier on `sys.path`, all rejected); the hub's `hubofhubs/self/assembler/tests/test_safe_loading.py` checks that every module its snapshot names is its own file |
 | Quickstart | A second consumer with no Quest content: register a toy part, assemble, print the reason | `docs/how-to/register-a-second-consumer.md` run as `tests/test_quickstart.py` |
 | Types | `py.typed`, hints on the public API, a Protocol per seat | type-check of the package in CI |
 | Public API | Solution ids and implementation names ARE the public API. The `(solution id, name)` pairs are pinned in a stored list; removal without a deprecated alias is a breaking change. Deprecated names warn and name the replacement for at least one minor release | `tests/test_public_api.py` |
@@ -132,7 +132,7 @@ Each step ends with its tests and one local commit by explicit path; nothing is 
    The hole that was left with `esoi` (a hostile `esoi.toml` in a parent folder found by its upward walk) is closed by
    `esoi.Assembler`, which never walks up.
 5. **Resolve wrapper and `assemble`**: cascade, refusal of `replace` on hub names, reason line, name validation, safe
-   loading. Done: `hubofhubs.resolve`, `register`, `assemble`; `tests/test_resolution.py`, `hubofhubs/the_self/assembler/tests/test_safe_loading.py` and `test_example_consumer.py` (a second consumer and a leak detector); the generic tests are the library's `test_assemble.py`.
+   loading. Done: `hubofhubs.resolve`, `register`, `assemble`; `tests/test_resolution.py`, `hubofhubs/self/assembler/tests/test_safe_loading.py` and `test_example_consumer.py` (a second consumer and a leak detector); the generic tests are the library's `test_assemble.py`.
 6. **Needs from typed constructor parameters**, the `uses_solution_ids` check and the graph checks (no cycles, every need
    resolves, external-seat rule). Done: `hubofhubs.seats`, `esoi.runtime.assemble_by_name.assemble`, `scripts/sync_uses.py --check`,
    `tests/test_graph.py`; the default card store `LocalCardStore` is the first executing arm. Eight seats have no natural
@@ -140,13 +140,13 @@ Each step ends with its tests and one local commit by explicit path; nothing is 
 7. **Per-seat import check, then the port move.** Moving ports "as they are" is impossible: 65 of the consumer's 106
    adapter modules import its core. For each seat, compute its imports first; move the Protocol and neutral helpers only;
    everything else arrives through `assemble`. The consumer keeps re-exports at the old paths. The seats to move are
-   measured in the consumer before the move. Done for the first pass (2026-10-29): `hubofhubs.the_world.model_plumbing.scope`, `.model` and `.context`
+   measured in the consumer before the move. Done for the first pass (2026-10-29): `hubofhubs.world.model_plumbing.scope`, `.model` and `.context`
    (usage scoping, `ModelProvider` and the step-hint helpers, the context assembler, conversation store and vector store Protocols) moved
    verbatim from the consumer, comments made consumer-free; the consumer's modules re-export them. The progress events, channels,
    guidance and value objects stay in the consumer (they carry its vocabulary or fields).
    Second pass (2026-10-29), the web-search seat: `hubofhubs.websearch` holds the `web-search` arms (SearXNG, JSON search APIs
    described as data, Gemini grounding, a provider's own search), the cache, the daily limiter, SSRF-guarded fetching and
-   extraction, and the research adapter; `hubofhubs.the_world.tools.web_search.search_port` and `.retrieval` hold the neutral values. The convention for
+   extraction, and the research adapter; `hubofhubs.world.tools.web_search.search_port` and `.retrieval` hold the neutral values. The convention for
    moving a seat, to follow for the next one: (1) compute each module's imports and move a module only if it is generic;
    (2) the hub reads no environment, so a function that read one takes the mapping and the names of its settings as arguments
    (`SelectionKeys`), and the consumer's one-call constructor from its own settings stays in the consumer; (3) the hub resolves

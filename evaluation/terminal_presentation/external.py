@@ -16,7 +16,7 @@ from typing import Any, Dict, List
 
 import checks as C
 
-AGENT = [sys.executable, "-m", "hubofhubs.the_consciousness.ai_session_experience.acp_agent", "--demo", "--pause", "0.12"]
+AGENT = [sys.executable, "-m", "hubofhubs.consciousness.ai_session_experience.acp_agent", "--demo", "--pause", "0.12"]
 CLIENT_RENDERED = ("each-update-once", "current-step-visible", "no-row-wider-than-the-terminal", "repaints-under-bound", "contrast-4.5", "plain-when-not-a-terminal",
                    "key-hints-present-and-whole", "first-output-within-a-second", "unavailable-control-shown")
 CEILING = {"structure-on-request": False, "spend-against-ceilings": False, "who-the-ai-acts-for": True, "correction-taken-up": True, "stop-one-helper": False}
@@ -50,7 +50,7 @@ class Client:
 
 
 async def session(client: Client, script: Any) -> Any:
-    from hubofhubs.the_world.tools.delegated_agent_sessions.acp_session import open_agent_connection
+    from hubofhubs.world.tools.delegated_agent_sessions.acp_session import open_agent_connection
     async with open_agent_connection(client, AGENT, env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}, cwd=client.folder) as (conn, _):
         client.on_connect(conn)
         await conn.initialize(protocol_version=1, client_capabilities={"fs": {"readTextFile": False, "writeTextFile": False}})

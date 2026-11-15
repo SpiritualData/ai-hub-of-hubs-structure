@@ -5,10 +5,10 @@ import logging
 
 import pytest
 
-from hubofhubs.the_world.model_plumbing.vendor_model_caller import claude_cli as ccp
-from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import (
+from hubofhubs.world.model_plumbing.vendor_model_caller import claude_cli as ccp
+from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import (
     LOGIN, AuthenticationError, ClaudeCliProvider, LoginState, UsageLimitError, authentication_failed, login_failure)
-from hubofhubs.the_world.model_plumbing.vendor_model_caller.stops_work import stops_work
+from hubofhubs.world.model_plumbing.vendor_model_caller.stops_work import stops_work
 
 EXPIRED = {"type": "result", "subtype": "success", "is_error": True, "num_turns": 1, "total_cost_usd": 0,
            "result": "Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again"}
@@ -100,7 +100,7 @@ def test_a_usage_limit_also_stops_work_and_an_ordinary_error_does_not():
 
 
 def test_the_area_stages_re_raise_it_so_the_pass_stops(monkeypatch):
-    from hubofhubs.the_body.internal_context.card_store.context_card_extraction import discover_areas, extract_topic_cards
+    from hubofhubs.body.internal_context.card_store.context_card_extraction import discover_areas, extract_topic_cards
 
     class Provider:
         def answer(self, messages, model=None, **kwargs):
@@ -112,7 +112,7 @@ def test_the_area_stages_re_raise_it_so_the_pass_stops(monkeypatch):
 
 
 def test_repeats_of_one_notice_with_other_values_are_one_line_and_a_count(tmp_path):
-    from hubofhubs.the_consciousness.ai_session_experience.opencode_server.screen_log import ScreenLog
+    from hubofhubs.consciousness.ai_session_experience.opencode_server.screen_log import ScreenLog
     said = []
     handler = ScreenLog(lambda text: said.append(text), tmp_path / "chat.log")
     log = logging.getLogger("hub.test.dedupe")

@@ -10,11 +10,11 @@ import time
 
 from sessions import attend  # noqa: F401  (shared helper of the sibling scenarios)
 
-from hubofhubs.the_consciousness.ai_session_experience.session_events import (
+from hubofhubs.consciousness.ai_session_experience.session_events import (
     AgentEnded, AgentStarted, Capabilities, Finished, RunStarted, Step, Steer, Stop, Waiting)
-from hubofhubs.the_consciousness.ai_session_experience.session_harnesses import StreamHarness
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
-from hubofhubs.the_world.tools.deep import DeepResult, ProgressEvent
+from hubofhubs.consciousness.ai_session_experience.session_harnesses import StreamHarness
+from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
+from hubofhubs.world.tools.deep import DeepResult, ProgressEvent
 
 INIT = {"type": "system", "subtype": "init", "session_id": "sess-doc"}
 RESULT = {"type": "result", "total_cost_usd": 0.012, "num_turns": 4, "usage": {"input_tokens": 100, "output_tokens": 40}}

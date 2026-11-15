@@ -19,7 +19,7 @@ class Plumbing:
 
     def __init__(self, meter):
         from priced import first_env, price_of, priced
-        from hubofhubs.the_world.model_plumbing.vendor_model_caller.gemini import GeminiProvider
+        from hubofhubs.world.model_plumbing.vendor_model_caller.gemini import GeminiProvider
         self.provider = meter.wrap(priced(GeminiProvider, price_of("gemini", MODEL))(api_key=first_env("GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_AI_API_KEY")),
                                    ("answer",))
         meter.model = MODEL

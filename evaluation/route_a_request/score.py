@@ -17,7 +17,7 @@ class Plumbing:
     """Model Plumbing for this component: one question to the cheapest Gemini model, counted by the meter and priced from the registry."""
 
     def __init__(self, meter):
-        from hubofhubs.the_world.model_plumbing.vendor_model_caller.gemini import GeminiProvider
+        from hubofhubs.world.model_plumbing.vendor_model_caller.gemini import GeminiProvider
         self.provider = meter.wrap(priced(GeminiProvider, price_of("gemini", MODEL))(api_key=first_env("GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_AI_API_KEY")),
                                    ("answer",))
         meter.model = MODEL
@@ -28,7 +28,7 @@ class Plumbing:
 
 def adapt(implementation, meter):
     import inspect
-    from hubofhubs.the_intelligence.mind.planner.planning import CueRouter
+    from hubofhubs.intelligence.mind.planner.planning import CueRouter
     parameters = inspect.signature(implementation).parameters
     arm = implementation(plumbing=Plumbing(meter)) if "plumbing" in parameters else implementation(planner=CueRouter()) if "planner" in parameters else implementation()
     return lambda kind, args: arm.route(args["request"], args.get("context") or None)["route"]

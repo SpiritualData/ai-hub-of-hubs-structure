@@ -9,9 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hubofhubs  # noqa: E402
 from esoi import Pending  # noqa: E402
-from hubofhubs.the_consciousness.representatives import quality  # noqa: E402
-from hubofhubs.the_intelligence.nervous_system.signals import RiskSignal  # noqa: E402
-from hubofhubs.the_self.steps import NO_ARM  # noqa: E402
+from hubofhubs.consciousness.representatives import quality  # noqa: E402
+from hubofhubs.intelligence.nervous_system.signals import RiskSignal  # noqa: E402
+from hubofhubs.self.steps import NO_ARM  # noqa: E402
 from test_oneline import FakeProvider, whole_hub  # noqa: E402
 
 def walk(steps):
@@ -29,9 +29,9 @@ def test_the_self_responds_through_every_container_and_reports_what_has_no_arm(t
     assert result.steps[-1]["steps"] == [{"solution": "feedback-learning", "status": "skipped", "reason": "no feedback was given"}]   # nothing to learn from
     every = {s["solution"]: s for s in walk(result.steps)}
     for sid in ("planner", "delegation", "response-writer", "context-intake", "higher-mind", "metric-translation", "goal-completion",
-                "long-term-memory", "live-objectives", "guidance", "the-intuition"):
+                "long-term-memory", "live-objectives", "guidance", "intuition"):
         assert every[sid]["status"] == "done", (sid, every[sid])
-    for sid in ("the-hands", "esoi-application"):
+    for sid in ("hands", "esoi-application"):
         assert every[sid]["status"] != "pending", (sid, every[sid])      # both have an arm now: a step is done or says why it was skipped
     assert result.note == "" and result.items[0]["url"].startswith("https://blog.rust-lang.org/")
     assert result.to_dict()["steps"] == list(result.steps)
@@ -44,7 +44,7 @@ def test_without_a_key_a_question_that_needs_the_web_reports_the_failed_piece_an
 
 
 def test_the_run_is_recorded_in_the_run_store_and_never_in_the_cards(tmp_path):
-    store = hubofhubs.run(hubofhubs.the_body.internal_context.card_store.interface.CardStore)
+    store = hubofhubs.run(hubofhubs.body.internal_context.card_store.interface.CardStore)
     keywords = whole_hub(tmp_path, provided={"vendor-model-caller": FakeProvider(), "card-store": store})
     system = hubofhubs.assemble(**keywords)
     result = system["the-self"].respond("what is the latest Rust version?")
@@ -58,7 +58,7 @@ def test_the_run_is_recorded_in_the_run_store_and_never_in_the_cards(tmp_path):
 
 
 @pytest.mark.parametrize("sid, call", (("feedback-learning", {"person": "p", "feedback": {"about": "r", "field": "f", "to": "v"}}),
-                                      ("esoi-application", {"change": {"edit": {"kind": "spec_edit", "target": "r", "field": "f", "value": "v"}}}), ("the-hands", {})))
+                                      ("esoi-application", {"change": {"edit": {"kind": "spec_edit", "target": "r", "field": "f", "value": "v"}}}), ("hands", {})))
 def test_a_solution_that_was_empty_now_has_an_arm_and_answers_with_no_key(sid, call):
     answer = hubofhubs.run(sid, call, environ={}) if call else hubofhubs.run(sid, environ={})
     assert answer is not None
@@ -160,7 +160,7 @@ def test_response_quality_takes_the_resolved_profile_and_judges_only_the_criteri
 
 def test_critical_thinking_resolves_the_profile_and_reports_goal_and_quality_steps():
     arm = hubofhubs.resolve("critical-thinking", "composition")
-    from hubofhubs.the_intelligence.critical_thinking.response_quality.evidence_check import EvidenceCheck
+    from hubofhubs.intelligence.critical_thinking.response_quality.evidence_check import EvidenceCheck
 
     part = arm(Absent(), Absent(), Absent(), EvidenceCheck(), Absent(), Absent())
     result = part.evaluate("q", "See https://other.example/x", {"done_standard": "cited"}, "x", priorities={"quality_weights": {"safety": 0.4}})
@@ -205,7 +205,7 @@ class Quiet:
 
 
 def intelligence(critical, thinker):
-    from hubofhubs.the_intelligence.flow import IntelligenceComposition
+    from hubofhubs.intelligence.flow import IntelligenceComposition
     return IntelligenceComposition(Quiet(), Quiet(), critical, thinker, Quiet(), Absent(), Absent())
 
 
@@ -237,7 +237,7 @@ def test_a_cancel_stops_the_flow_without_asking_anyone():
 
 
 def test_feedback_is_applied_by_esoi_application_with_no_approval_unless_judgment_calls_asks():
-    from hubofhubs.the_consciousness.flow import ConsciousnessComposition
+    from hubofhubs.consciousness.flow import ConsciousnessComposition
 
     class Feedback:
         def learn(self, person="", feedback=None):
@@ -323,16 +323,16 @@ def test_the_self_acts_unasked_in_the_order_prioritization_gives(tmp_path):
 
 
 def test_without_prioritization_the_due_order_stays_and_no_work_is_made_up():
-    from hubofhubs.the_intelligence.flow import IntelligenceComposition
-    from hubofhubs.the_intelligence.proactivity.triggers import CalendarAndEvents
+    from hubofhubs.intelligence.flow import IntelligenceComposition
+    from hubofhubs.intelligence.proactivity.triggers import CalendarAndEvents
     part = IntelligenceComposition(Absent(), Absent(), Absent(), Absent(), Absent(), CalendarAndEvents(), Absent())
     assert [t["schedule"] for t in part.proactive(SCHEDULES[:2], NOW)] == ["weekly-report", "daily-review"]
 
 
 def test_the_asks_judgment_calls_decides_on_go_to_prioritization_for_their_order_and_batch():
-    from hubofhubs.the_consciousness.flow import ConsciousnessComposition
-    from hubofhubs.the_consciousness.judgment_calls.judgment import SeverityPolicy
-    from hubofhubs.the_consciousness.prioritization.ordering import StatedFields
+    from hubofhubs.consciousness.flow import ConsciousnessComposition
+    from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy
+    from hubofhubs.consciousness.prioritization.ordering import StatedFields
     flow = ConsciousnessComposition(Absent(), StatedFields(), SeverityPolicy(), Absent(), Absent(), Absent())
     asks = [{"id": "minor", "severity": "medium", "reason": "pick a colour"}, {"id": "frees-two", "severity": "medium", "reason": "approve the plan", "unblocks": ["a", "b"]},
             {"id": "safe", "severity": "none", "reason": "nothing risky"}, {"id": "third", "severity": "medium", "reason": "pick a name"}]
@@ -344,10 +344,10 @@ def test_the_asks_judgment_calls_decides_on_go_to_prioritization_for_their_order
 
 
 def test_higher_mind_reads_which_milestones_matter_most_from_prioritization_and_the_request_is_translated_under_the_first():
-    from hubofhubs.the_consciousness.prioritization.ordering import StatedFields
-    from hubofhubs.the_intelligence.flow import most_important
-    from hubofhubs.the_intelligence.higher_mind.flow import HigherMindComposition
-    from hubofhubs.the_intelligence.higher_mind.objectives.hierarchy import RolledUp
+    from hubofhubs.consciousness.prioritization.ordering import StatedFields
+    from hubofhubs.intelligence.flow import most_important
+    from hubofhubs.intelligence.higher_mind.flow import HigherMindComposition
+    from hubofhubs.intelligence.higher_mind.objectives.hierarchy import RolledUp
 
     goals = [{"id": "m-a", "title": "Write the guide", "deadline": "2026-09-01T00:00:00Z"}, {"id": "m-b", "title": "Run the pilot", "deadline": "2026-08-01T00:00:00Z"},
              {"id": "m-c", "title": "Done already", "met": True}]
@@ -357,10 +357,10 @@ def test_higher_mind_reads_which_milestones_matter_most_from_prioritization_and_
 
 
 def test_the_self_orders_the_asks_waiting_on_a_person_through_consciousness_and_says_when_it_cannot():
-    from hubofhubs.the_consciousness.flow import ConsciousnessComposition
-    from hubofhubs.the_consciousness.judgment_calls.judgment import SeverityPolicy
-    from hubofhubs.the_consciousness.prioritization.ordering import StatedFields
-    from hubofhubs.the_self.respond import SelfComposition
+    from hubofhubs.consciousness.flow import ConsciousnessComposition
+    from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy
+    from hubofhubs.consciousness.prioritization.ordering import StatedFields
+    from hubofhubs.self.respond import SelfComposition
     asks = [{"id": "minor", "severity": "medium", "reason": "pick a colour"}, {"id": "frees-two", "severity": "medium", "reason": "approve the plan", "unblocks": ["a", "b"]},
             {"id": "safe", "severity": "none", "reason": "nothing risky"}]
     consciousness = ConsciousnessComposition(Absent(), StatedFields(), SeverityPolicy(), Absent(), Absent(), Absent())
@@ -372,7 +372,7 @@ def test_the_self_orders_the_asks_waiting_on_a_person_through_consciousness_and_
 
 def test_consciousness_converse_hands_the_front_door_to_terminal_session():
     import io
-    from hubofhubs.the_consciousness.flow import ConsciousnessComposition
+    from hubofhubs.consciousness.flow import ConsciousnessComposition
 
     class Terminal:
         def converse(self, front_door, lines, out, viewer_id="", prompt="> "):
@@ -385,7 +385,7 @@ def test_consciousness_converse_hands_the_front_door_to_terminal_session():
 
 
 def test_the_mind_resolves_the_phrases_it_is_given_and_routes_the_request_before_it_hands_anything_on():
-    from hubofhubs.the_intelligence.mind.flow import MindComposition
+    from hubofhubs.intelligence.mind.flow import MindComposition
 
     class Resolver:
         def resolve(self, phrase, candidates, context=None, ask=None):

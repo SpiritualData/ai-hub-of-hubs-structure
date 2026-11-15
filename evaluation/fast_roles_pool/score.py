@@ -88,7 +88,7 @@ def score_prompt_case(fn, case):
 
 def score_folder_case(fn, case):
     from folder_view import score as folder_score
-    from hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.model_pick import ModelPick
+    from hubofhubs.intelligence.subconscious.local_file_context.folder_view.model_pick import ModelPick
     source = case["args"]["case"]
 
     def choose(kind, args):

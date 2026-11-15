@@ -293,7 +293,7 @@ def textual_capture(arm: Any, kit_harness: Any, keys: Any, size: Tuple[int, int]
     """Run a Textual arm's session in ``run_test`` at ``size``, sampling the screen every 50 ms until the session ends. ``attach(app, harness, goal, keys)`` is the arm's way
     of drawing a run in an open application (the default is ``TextualSession.attending``)."""
     import asyncio
-    from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import textual_session as session
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience import textual_session as session
     width, height = size
     capture = Capture("textual", width, height)
     begun = capture.begun = time.monotonic()

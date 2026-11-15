@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ahohs = "hubofhubs.the_self.assembler.cli:main"
+ahohs = "hubofhubs.self.assembler.cli:main"
 
 [project.optional-dependencies]
 # One extra per arm that needs a third-party library; the library is imported lazily, only when that arm runs.
@@ -50,4 +50,4 @@ testpaths = ["tests", "hubofhubs"]
 python_files = ["test_*.py"]
 
 [tool.setuptools.package-data]
-hubofhubs = ["the_consciousness/ai_session_experience/opencode_server/plugin/hub_session/tui.tsx", "registry/*.csv", "esoi_selection.json", "arm_order.json", "the_world/model_plumbing/model_tier_chooser/role_tiers.csv", "the_world/model_plumbing/model_tier_chooser/role_tier_metrics.csv", "the_world/model_plumbing/model_tier_chooser/tier_metrics.csv", "the_self/role_understanding/glossary.csv", "the_self/role_understanding/well_known_terms.csv"]
+hubofhubs = ["consciousness/ai_session_experience/opencode_server/plugin/hub_session/tui.tsx", "registry/*.csv", "esoi_selection.json", "arm_order.json", "world/model_plumbing/model_tier_chooser/role_tiers.csv", "world/model_plumbing/model_tier_chooser/role_tier_metrics.csv", "world/model_plumbing/model_tier_chooser/tier_metrics.csv", "self/role_understanding/glossary.csv", "self/role_understanding/well_known_terms.csv"]

@@ -12,9 +12,9 @@ screening, graded items, a synthesis, a decision per candidate, what was applied
 Every investigation is filed under at least one solution (`links` holds a `solution:<id>`: the one given, else `solution_id` from the request being served, else the top
 solution, with the fallback written in its limitations), and before searching Learning looks for an earlier investigation of the same question linked to that solution
 or one above it: a fresh one is returned as it is (`reused`), a stale or smaller one is extended by a new search (`extends` names it). Any solution can read what was
-already looked into before it acts with `system["the-learning"].investigations_for("<solution id>")` (ancestors included by default).
+already looked into before it acts with `system["learning"].investigations_for("<solution id>")` (ancestors included by default).
 
-0. **Run it as a review.** `system["the-learning"].review(**investigation_store.area_request(area_row), today=...)` takes the area's question, its
+0. **Run it as a review.** `system["learning"].review(**investigation_store.area_request(area_row), today=...)` takes the area's question, its
    weight (a registry area selects what a consumer connects, so the size is standard), the area's candidates and its refresh interval of 90 days;
    it fixes the method, searches Web Search and The Science, screens with counts, grades each item, decides for each candidate (adopt, reject or defer, with a
    reason) and names what each item changed. Keep what it returns (`investigation_store.store(record)` writes `investigations.csv` and `investigation_items.csv` beside the registry,
@@ -48,10 +48,10 @@ already looked into before it acts with `system["the-learning"].investigations_f
 
 ## What learning is due
 
-An autopilot asks the assembled Learning solution: `system["the-learning"].due_investigations("2026-11-10")` (the date is optional) returns a list, most overdue
+An autopilot asks the assembled Learning solution: `system["learning"].due_investigations("2026-11-10")` (the date is optional) returns a list, most overdue
 first, of `{"kind", "id", "question", "links", "due_on", "days_overdue", "request"}`, where `kind` is `investigation` (an open investigation past its `refresh_on`),
 `experiment` (a running experiment past its `reevaluate_time`, the older `reevaluate_on` is read too) or `registry-area` (an area older than ninety days or never recorded as an investigation) or `new-tools-sweep` (step 2b on its own, due daily until a review linked `sweep:new-tools` is stored that day, so a new kind of tool is not left waiting up to ninety days for its nearest area), and `request` is the
-instruction to run for it. The weekly refresh is declared as standing work: `system["the-learning"].standing_schedule(last_run)` returns a schedule
+instruction to run for it. The weekly refresh is declared as standing work: `system["learning"].standing_schedule(last_run)` returns a schedule
 (`name` `learning-weekly-refresh`, `cadence` weekly, `request`) that Proactivity reads, so `proactive([schedule, ...], now)` says when to ask `due_investigations`.
 
 Public evidence is refreshed in the same pass: for the area, re-open each `source_url` in `hubofhubs/registry/hub_evidence.csv`,

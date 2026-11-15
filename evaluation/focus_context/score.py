@@ -68,7 +68,7 @@ def adapt(implementation, meter):
                 return inner(request, notes, **kw)
             arm.gather = gather
         else:
-            from hubofhubs.the_intelligence.subconscious.focus_context.judge import fast_ask
+            from hubofhubs.intelligence.subconscious.focus_context.judge import fast_ask
             real = fast_ask(judge.tier, judge.used)
             meter.model = getattr(real, "model", None)
 
@@ -79,7 +79,7 @@ def adapt(implementation, meter):
             judge.injected = counted
 
     def run(kind, args):
-        from hubofhubs.the_intelligence.subconscious.context_retriever.units import tokens_of
+        from hubofhubs.intelligence.subconscious.context_retriever.units import tokens_of
         done = arm.gather(args["request"], args["notes"], focus=args["focus"], max_notes=args.get("max_notes", 5), budget_tokens=args.get("budget_tokens", 1500), scope=args["scope"],
                           **({"slice": args["slice"]} if "slice" in args else {}))
         got = Got(done.ids)

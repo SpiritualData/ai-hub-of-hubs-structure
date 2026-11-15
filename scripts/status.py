@@ -1,6 +1,6 @@
 """Rewrite the generated blocks from the records: the seat summary, the evidence table and the list of what is not measured yet in
 docs/reference/status.md, the area detail in docs/reference/registry.md, and every arm of every check in docs/reference/evidence-by-arm.md. The evidence comes from
-esoi/results.csv, esoi/per_case.csv and esoi/evidence.csv (hubofhubs/the_self/integrity/evidence_summary.py); nothing is typed by hand.
+esoi/results.csv, esoi/per_case.csv and esoi/evidence.csv (hubofhubs/self/integrity/evidence_summary.py); nothing is typed by hand.
 Run: python3 scripts/status.py [--check]. The README is written by hand; the numbers live on docs/reference/status.md and the detail
 file lists every area."""
 import re
@@ -14,7 +14,7 @@ from esoi import config as esoi_config  # noqa: E402
 from esoi import registry as esoi_registry  # noqa: E402
 from esoi import read_tree  # noqa: E402
 from esoi import read_csv  # noqa: E402
-from hubofhubs.the_self.integrity import evidence_summary, readme_compared, render_docs, requirements_doc  # noqa: E402
+from hubofhubs.self.integrity import evidence_summary, readme_compared, render_docs, requirements_doc  # noqa: E402
 
 TARGETS = (("README.md", readme_compared.COUNTS_BEGIN, readme_compared.COUNTS_END),
            ("README.md", readme_compared.COMPARED_BEGIN, readme_compared.COMPARED_END),

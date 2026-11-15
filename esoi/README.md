@@ -31,11 +31,11 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [The form and internal context of a system](../hubofhubs/the_body/README.md) (sub-intent): The AI system fits the particular system it lives in.
-- [Adapting to the humans the system works with](../hubofhubs/the_consciousness/README.md) (sub-intent): The AI system works in alignment with the humans it serves.
-- [How the AI processes information](../hubofhubs/the_intelligence/README.md) (sub-intent): AI requests are handled in the best way possible, given all relevant information.
-- [The parts working as one whole](../hubofhubs/the_self/README.md) (sub-intent): The parts of the AI system work together as one whole.
-- [Awareness of the outside and interaction with it](../hubofhubs/the_world/README.md) (sub-intent): The AI system optimally learns and interacts with the world outside of it.
+- [The form and internal context of a system](../hubofhubs/body/README.md) (sub-intent): The AI system fits the particular system it lives in.
+- [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md) (sub-intent): The AI system works in alignment with the humans it serves.
+- [How the AI processes information](../hubofhubs/intelligence/README.md) (sub-intent): AI requests are handled in the best way possible, given all relevant information.
+- [The parts working as one whole](../hubofhubs/self/README.md) (sub-intent): The parts of the AI system work together as one whole.
+- [Awareness of the outside and interaction with it](../hubofhubs/world/README.md) (sub-intent): The AI system optimally learns and interacts with the world outside of it.
 
 ## Solutions at a glance
 
@@ -80,11 +80,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Where to go next
 
-- Sub-intent: [The form and internal context of a system](../hubofhubs/the_body/README.md)
-- Sub-intent: [Adapting to the humans the system works with](../hubofhubs/the_consciousness/README.md)
-- Sub-intent: [How the AI processes information](../hubofhubs/the_intelligence/README.md)
-- Sub-intent: [The parts working as one whole](../hubofhubs/the_self/README.md)
-- Sub-intent: [Awareness of the outside and interaction with it](../hubofhubs/the_world/README.md)
+- Sub-intent: [The form and internal context of a system](../hubofhubs/body/README.md)
+- Sub-intent: [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md)
+- Sub-intent: [How the AI processes information](../hubofhubs/intelligence/README.md)
+- Sub-intent: [The parts working as one whole](../hubofhubs/self/README.md)
+- Sub-intent: [Awareness of the outside and interaction with it](../hubofhubs/world/README.md)
 - Repository: [top README](../README.md)
 - Records beside the code: [hubofhubs](../hubofhubs/README.md)
 - Records: [intent.csv](intent.csv)
@@ -128,11 +128,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Implementation | Handle | Where | Sub-intent |
 |---|---|---|---|
 | Hand-wired general agent framework | `the-self:hand_wired_agent_framework` |  |  |
-| Responds through every container | `the-self:composition` | [hubofhubs/the_self/respond.py](../hubofhubs/the_self/respond.py) | [the_self](../hubofhubs/the_self/README.md) |
-| Declared sources and enduring integrations | `the-body:composition` | [hubofhubs/the_body/flow.py](../hubofhubs/the_body/flow.py) | [the_body](../hubofhubs/the_body/README.md) |
-| One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | [hubofhubs/the_intelligence/flow.py](../hubofhubs/the_intelligence/flow.py) | [the_intelligence](../hubofhubs/the_intelligence/README.md) |
-| Representative, priorities and feedback | `the-consciousness:composition` | [hubofhubs/the_consciousness/flow.py](../hubofhubs/the_consciousness/flow.py) | [the_consciousness](../hubofhubs/the_consciousness/README.md) |
-| Search and papers through the tools | `the-world:composition` | [hubofhubs/the_world/flow.py](../hubofhubs/the_world/flow.py) | [the_world](../hubofhubs/the_world/README.md) |
+| Responds through every container | `the-self:composition` | [hubofhubs/self/respond.py](../hubofhubs/self/respond.py) | [self](../hubofhubs/self/README.md) |
+| Declared sources and enduring integrations | `the-body:composition` | [hubofhubs/body/flow.py](../hubofhubs/body/flow.py) | [body](../hubofhubs/body/README.md) |
+| One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | [hubofhubs/intelligence/flow.py](../hubofhubs/intelligence/flow.py) | [intelligence](../hubofhubs/intelligence/README.md) |
+| Representative, priorities and feedback | `the-consciousness:composition` | [hubofhubs/consciousness/flow.py](../hubofhubs/consciousness/flow.py) | [consciousness](../hubofhubs/consciousness/README.md) |
+| Search and papers through the tools | `the-world:composition` | [hubofhubs/world/flow.py](../hubofhubs/world/flow.py) | [world](../hubofhubs/world/README.md) |
 
 ### Metrics
 

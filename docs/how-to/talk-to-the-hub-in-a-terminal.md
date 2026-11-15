@@ -1,6 +1,6 @@
 # Talk to the hub in a terminal
 
-Work with the hub from a terminal in two ways: hand it a goal and watch it work (`ahohs`, `ahohs work`), or hold a conversation line by line (`ahohs chat`). Bare `ahohs` and `python -m hubofhubs.the_self.assembler.cli` are the same command; with no terminal on the output they print the short help instead of opening a prompt.
+Work with the hub from a terminal in two ways: hand it a goal and watch it work (`ahohs`, `ahohs work`), or hold a conversation line by line (`ahohs chat`). Bare `ahohs` and `python -m hubofhubs.self.assembler.cli` are the same command; with no terminal on the output they print the short help instead of opening a prompt.
 
 ## Work on a goal
 
@@ -24,4 +24,4 @@ A consumer supplies only a binding to `WorkTerminal` (import it from `hubofhubs.
 4. When the hub asks a question it is drawn with its numbered options. Your next line answers it: a number picks that option, any other text is your own answer, and it is sent as the next message. `/later` folds the question without answering it.
 5. Leave with `/quit`, Ctrl-D or Ctrl-C. A setup that lacks a key prints what to set and the chat goes on.
 
-The front door takes one input and no history, so each line is its own run. The loop is `LineRepl().converse(front_door, lines, out)` in `hubofhubs/the_consciousness/ai_session_experience/terminal_experience/repl.py`, so a script or a test can drive it with any callable and any text stream. It draws with the blocks of [Render a run in a terminal](render-a-run-in-a-terminal.md).
+The front door takes one input and no history, so each line is its own run. The loop is `LineRepl().converse(front_door, lines, out)` in `hubofhubs/consciousness/ai_session_experience/terminal_experience/repl.py`, so a script or a test can drive it with any callable and any text stream. It draws with the blocks of [Render a run in a terminal](render-a-run-in-a-terminal.md).

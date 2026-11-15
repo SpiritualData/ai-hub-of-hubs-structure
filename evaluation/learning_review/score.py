@@ -10,11 +10,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
 
-from hubofhubs.the_world.learning import investigation_store  # noqa: E402
-from hubofhubs.the_world.learning.research_freshness_reader.registry import RegistryScan  # noqa: E402
-from hubofhubs.the_world.learning.systematic_review import SystematicReview  # noqa: E402
-from hubofhubs.the_world.observation import Observation  # noqa: E402
-from hubofhubs.the_world.tools.web_search.search_port import SearchHit, SearchResponse  # noqa: E402
+from hubofhubs.world.learning import investigation_store  # noqa: E402
+from hubofhubs.world.learning.research_freshness_reader.registry import RegistryScan  # noqa: E402
+from hubofhubs.world.learning.systematic_review import SystematicReview  # noqa: E402
+from hubofhubs.world.observation import Observation  # noqa: E402
+from hubofhubs.world.tools.web_search.search_port import SearchHit, SearchResponse  # noqa: E402
 
 
 class FakeWeb:
@@ -75,8 +75,8 @@ def load_cases():
 def real_review(args, meter):
     """One real quick review through the assembled hub on a plain install (a logged-in Claude CLI, no vendor key); every search and model call is metered."""
     from hubofhubs.api import AssemblyConfig, assemble
-    system = assemble(config=AssemblyConfig(solutions=("the-learning", "model-plumbing"), names={"the-learning": "systematic_review", "web-search": "claude_login", "vendor-model-caller": "claude_cli"}))
-    arm = system["the-learning"]
+    system = assemble(config=AssemblyConfig(solutions=("learning", "model-plumbing"), names={"learning": "systematic_review", "web-search": "claude_login", "vendor-model-caller": "claude_cli"}))
+    arm = system["learning"]
     plumbing = system["model-plumbing"]
 
     def ask(prompt):

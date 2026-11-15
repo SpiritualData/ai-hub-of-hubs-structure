@@ -4,9 +4,9 @@ from concurrent.futures import Future
 
 import pytest
 
-from hubofhubs.the_intelligence.mind.delegation.overseer.turn import Emitter, TurnCardCache
-from hubofhubs.the_world.tools.deep import ProgressEvent
-from hubofhubs.the_world.tools.events import EVENT_STATUS, Mode
+from hubofhubs.intelligence.mind.delegation.overseer.turn import Emitter, TurnCardCache
+from hubofhubs.world.tools.deep import ProgressEvent
+from hubofhubs.world.tools.events import EVENT_STATUS, Mode
 
 
 class Assembled:

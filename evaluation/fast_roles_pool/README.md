@@ -1,6 +1,6 @@
 # fast_roles_pool
 
-Measured evidence that the fast tier does the jobs of the roles that resolve to it (`hubofhubs/the_world/model_plumbing/model_tier_chooser/role_tiers.csv`),
+Measured evidence that the fast tier does the jobs of the roles that resolve to it (`hubofhubs/world/model_plumbing/model_tier_chooser/role_tiers.csv`),
 by pooling those roles' own existing cases into one stage and running a tier's model over all of them. It does not choose a tier's default model (that
 stays on public evaluations); it answers whether a role's row may say "measured".
 

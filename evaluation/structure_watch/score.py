@@ -12,9 +12,9 @@ INPUT_CAP, OUTPUT_CAP = 3000, 500
 
 
 def adapt(implementation, meter):
-    from hubofhubs.the_body.internal_context.run_store.runs import RunStore
-    from hubofhubs.the_consciousness.judgment_calls.judgment import SeverityPolicy
-    from hubofhubs.the_intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit
+    from hubofhubs.body.internal_context.run_store.runs import RunStore
+    from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy
+    from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit
 
     def run(kind, args):
         store = RunStore("")

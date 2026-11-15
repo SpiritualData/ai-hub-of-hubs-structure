@@ -10,7 +10,7 @@ Licensed under the Apache License, Version 2.0. See the LICENSE file for terms.
 Third-party code included in this product
 --------------------------------------------------------------------------------
 
-hubofhubs/the_world/tools/file_editing/editblock.py contains code copied and MODIFIED from
+hubofhubs/world/tools/file_editing/editblock.py contains code copied and MODIFIED from
 Aider (https://github.com/Aider-AI/aider), specifically
 aider/coders/editblock_coder.py and aider/coders/wholefile_coder.py at commit
 5dc9490bb35f9729ef2c95d00a19ccd30c26339c (2026-05-22), vendored 2026-08-13 by a
@@ -24,7 +24,7 @@ was changed: Aider runtime coupling removed, unreachable dead code dropped, the
 apply function made pure (it no longer touches the filesystem), and a whole-file
 block parser ported from WholeFileCoder.get_edits.
 
-hubofhubs/the_consciousness/ai_session_experience/terminal_experience/vendor/mistral_vibe_ui contains code copied
+hubofhubs/consciousness/ai_session_experience/terminal_experience/vendor/mistral_vibe_ui contains code copied
 and MODIFIED from the Textual interface of Mistral Vibe (https://github.com/mistralai/mistral-vibe), the folder
 vibe/cli/textual_ui and the parts of vibe/app_server and a few other modules that interface reads, at release tag
 v2.26.1 (a frozen snapshot, vendored 2026-11-11; upstream later replaced this interface).

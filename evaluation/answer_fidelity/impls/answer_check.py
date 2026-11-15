@@ -14,9 +14,9 @@ PAID = True
 def build(meter, input="original"):
     if input not in ("original", "paraphrase"):
         raise ValueError("input is original or paraphrase")
-    from hubofhubs.the_world.model_plumbing.model_tier_chooser import role_tiers
-    from hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
-    from hubofhubs.the_world.tools.delegated_agent_sessions import answer_check, providers
+    from hubofhubs.world.model_plumbing.model_tier_chooser import role_tiers
+    from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+    from hubofhubs.world.tools.delegated_agent_sessions import answer_check, providers
     model = providers.model_for("anthropic", role_tiers.tier_for(answer_check.ROLE))
     meter.model = model
     engine = meter.wrap(ClaudeCliProvider(claude_path="claude"), ("answer",))

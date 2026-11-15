@@ -8,7 +8,7 @@ import hubofhubs
 from hubofhubs.api import Card
 
 
-class ListCardStore:                     # a part the consumer owns; it satisfies hubofhubs.the_body.internal_context.card_store.interface.CardStore
+class ListCardStore:                     # a part the consumer owns; it satisfies hubofhubs.body.internal_context.card_store.interface.CardStore
     def __init__(self):
         self.cards = {}
 

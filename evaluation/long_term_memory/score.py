@@ -15,7 +15,7 @@ def adapt(implementation, meter):
 
     def fresh():
         if needs_store:
-            from hubofhubs.the_body.internal_context.card_store.cardstore import LocalCardStore
+            from hubofhubs.body.internal_context.card_store.cardstore import LocalCardStore
             return implementation(LocalCardStore())
         return implementation()
 

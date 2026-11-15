@@ -8,8 +8,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import score  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.session_events import Finished, Step  # noqa: E402
-from hubofhubs.the_consciousness.ai_session_experience.terminal_experience import live, present, session_view, textual_session  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.session_events import Finished, Step  # noqa: E402
+from hubofhubs.consciousness.ai_session_experience.terminal_experience import live, present, session_view, textual_session  # noqa: E402
 
 
 @dataclasses.dataclass

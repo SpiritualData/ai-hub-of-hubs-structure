@@ -5,6 +5,14 @@
     "arm": "composition",
     "root": "ai-session-experience"
    },
+   "body": {
+    "arm": "composition",
+    "root": "the-body"
+   },
+   "consciousness": {
+    "arm": "composition",
+    "root": "the-consciousness"
+   },
    "critical_thinking": {
     "arm": "composition",
     "root": "critical-thinking"
@@ -17,6 +25,10 @@
     "arm": "",
     "root": "the-self"
    },
+   "intelligence": {
+    "arm": "composition",
+    "root": "the-intelligence"
+   },
    "mind": {
     "arm": "composition",
     "root": "the-mind"
@@ -25,38 +37,27 @@
     "arm": "via_vendor",
     "root": "model-plumbing"
    },
+   "self": {
+    "arm": "composition",
+    "root": "the-self"
+   },
    "subconscious": {
     "arm": "card_recall",
     "root": "the-subconscious"
    },
-   "the_body": {
-    "arm": "composition",
-    "root": "the-body"
-   },
-   "the_consciousness": {
-    "arm": "composition",
-    "root": "the-consciousness"
-   },
-   "the_intelligence": {
-    "arm": "composition",
-    "root": "the-intelligence"
-   },
-   "the_self": {
-    "arm": "composition",
-    "root": "the-self"
-   },
-   "the_world": {
-    "arm": "composition",
-    "root": "the-world"
-   },
    "tools": {
     "arm": "composition",
     "root": "the-tools"
+   },
+   "world": {
+    "arm": "composition",
+    "root": "the-world"
    }
   },
   "scopes": {
    "agent-action-format": "hubofhubs",
    "ai-session-experience": "hubofhubs",
+   "assembler": "hubofhubs",
    "card-store": "hubofhubs",
    "cards-from-files": "hubofhubs",
    "command-execution": "hubofhubs",
@@ -75,10 +76,13 @@
    "frontend-interface": "hubofhubs",
    "goal-completion": "hubofhubs",
    "guidance": "hubofhubs",
+   "hands": "hubofhubs",
    "higher-mind": "hubofhubs",
    "intake-sources": "hubofhubs",
    "internal-context": "hubofhubs",
+   "intuition": "hubofhubs",
    "judgment-calls": "hubofhubs",
+   "learning": "hubofhubs",
    "live-objectives": "hubofhubs",
    "local-file-context": "hubofhubs",
    "long-term-memory": "hubofhubs",
@@ -92,6 +96,7 @@
    "proactivity": "hubofhubs",
    "read-files": "hubofhubs",
    "relevant-solutions": "hubofhubs",
+   "representatives": "hubofhubs",
    "request-intake": "hubofhubs",
    "research-freshness-reader": "hubofhubs",
    "resolve-a-reference": "hubofhubs",
@@ -105,15 +110,10 @@
    "structure-watch": "hubofhubs",
    "system-integrity": "hubofhubs",
    "terminal-session": "hubofhubs",
-   "the-assembler": "hubofhubs",
    "the-body": "hubofhubs",
    "the-consciousness": "hubofhubs",
-   "the-hands": "hubofhubs",
    "the-intelligence": "hubofhubs",
-   "the-intuition": "hubofhubs",
-   "the-learning": "hubofhubs",
    "the-mind": "hubofhubs",
-   "the-representatives": "hubofhubs",
    "the-science": "hubofhubs",
    "the-self": "hubofhubs",
    "the-subconscious": "hubofhubs",
@@ -131,16 +131,22 @@
    "verdict": "WIN"
   },
   "modules": {
-   "any_format": "hubofhubs.the_world.tools.agent_action_format.arms",
-   "apply_patch_v4a": "hubofhubs.the_world.tools.agent_action_format.arms",
-   "native_tool_calls": "hubofhubs.the_world.tools.agent_action_format.arms",
-   "text_protocol": "hubofhubs.the_world.tools.agent_action_format.arms"
+   "any_format": "hubofhubs.world.tools.agent_action_format.arms",
+   "apply_patch_v4a": "hubofhubs.world.tools.agent_action_format.arms",
+   "native_tool_calls": "hubofhubs.world.tools.agent_action_format.arms",
+   "text_protocol": "hubofhubs.world.tools.agent_action_format.arms"
   }
  },
  "ai-session-experience": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_consciousness.ai_session_experience.flow"
+   "composition": "hubofhubs.consciousness.ai_session_experience.flow"
+  }
+ },
+ "assembler": {
+  "default": "zero_config",
+  "modules": {
+   "zero_config": "hubofhubs.self.assembler.zero_config"
   }
  },
  "card-store": {
@@ -151,7 +157,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "local_card_store": "hubofhubs.the_body.internal_context.card_store.cardstore"
+   "local_card_store": "hubofhubs.body.internal_context.card_store.cardstore"
   }
  },
  "cards-from-files": {
@@ -162,13 +168,13 @@
    "verdict": "WIN"
   },
   "modules": {
-   "cochange_topic_cards": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_topics",
-   "file_plus_topic_cards": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
-   "graphify_files": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_graphify",
-   "import_graph_topic_cards": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_topics",
-   "llm_topic_cards": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
-   "per_file_symbols": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
-   "topic_cards_replay": "hubofhubs.the_intelligence.subconscious.local_file_context.cards_from_files.cards_from_files"
+   "cochange_topic_cards": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_topics",
+   "file_plus_topic_cards": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
+   "graphify_files": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_graphify",
+   "import_graph_topic_cards": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_topics",
+   "llm_topic_cards": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
+   "per_file_symbols": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_files",
+   "topic_cards_replay": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_files"
   }
  },
  "command-execution": {
@@ -179,20 +185,20 @@
    "verdict": "WIN"
   },
   "modules": {
-   "bubblewrap_wrapper": "hubofhubs.the_world.tools.command_execution.arms",
-   "refusal_floor": "hubofhubs.the_world.tools.command_execution.arms"
+   "bubblewrap_wrapper": "hubofhubs.world.tools.command_execution.arms",
+   "refusal_floor": "hubofhubs.world.tools.command_execution.arms"
   }
  },
  "connected-system-operations": {
   "default": "",
   "modules": {
-   "mcp_operations": "hubofhubs.the_world.tools.connected_system_operations.mcp_operations"
+   "mcp_operations": "hubofhubs.world.tools.connected_system_operations.mcp_operations"
   }
  },
  "context-intake": {
   "default": "one_view",
   "modules": {
-   "one_view": "hubofhubs.the_intelligence.mind.context_intake.intake"
+   "one_view": "hubofhubs.intelligence.mind.context_intake.intake"
   }
  },
  "context-retriever": {
@@ -203,24 +209,24 @@
    "verdict": "WIN"
   },
   "modules": {
-   "abstaining_affinity": "hubofhubs.the_intelligence.subconscious.context_retriever.aware",
-   "abstaining_aware": "hubofhubs.the_intelligence.subconscious.context_retriever.aware",
-   "abstaining_fenced": "hubofhubs.the_intelligence.subconscious.context_retriever.aware",
-   "abstaining_hybrid": "hubofhubs.the_intelligence.subconscious.context_retriever.abstain",
-   "abstaining_learned": "hubofhubs.the_intelligence.subconscious.context_retriever.abstain",
-   "abstaining_recency": "hubofhubs.the_intelligence.subconscious.context_retriever.aware",
-   "bm25_body": "hubofhubs.the_intelligence.subconscious.context_retriever.lexical",
-   "bm25_fielded": "hubofhubs.the_intelligence.subconscious.context_retriever.lexical",
-   "bm25_whole_files": "hubofhubs.the_intelligence.subconscious.context_retriever.lexical",
-   "dense_bge_small": "hubofhubs.the_intelligence.subconscious.context_retriever.dense",
-   "feature_rerank": "hubofhubs.the_intelligence.subconscious.context_retriever.fusion",
-   "feature_rerank_no_priors": "hubofhubs.the_intelligence.subconscious.context_retriever.fusion",
-   "focus_first": "hubofhubs.the_intelligence.subconscious.context_retriever.focus_first",
-   "hybrid_rrf": "hubofhubs.the_intelligence.subconscious.context_retriever.fusion",
-   "learned_rerank": "hubofhubs.the_intelligence.subconscious.context_retriever.learned",
-   "live_scan": "hubofhubs.the_intelligence.subconscious.context_retriever.aware",
-   "llm_rerank": "hubofhubs.the_intelligence.subconscious.context_retriever.abstain",
-   "lsi": "hubofhubs.the_intelligence.subconscious.context_retriever.dense"
+   "abstaining_affinity": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "abstaining_aware": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "abstaining_fenced": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "abstaining_hybrid": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
+   "abstaining_learned": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
+   "abstaining_recency": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "bm25_body": "hubofhubs.intelligence.subconscious.context_retriever.lexical",
+   "bm25_fielded": "hubofhubs.intelligence.subconscious.context_retriever.lexical",
+   "bm25_whole_files": "hubofhubs.intelligence.subconscious.context_retriever.lexical",
+   "dense_bge_small": "hubofhubs.intelligence.subconscious.context_retriever.dense",
+   "feature_rerank": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
+   "feature_rerank_no_priors": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
+   "focus_first": "hubofhubs.intelligence.subconscious.context_retriever.focus_first",
+   "hybrid_rrf": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
+   "learned_rerank": "hubofhubs.intelligence.subconscious.context_retriever.learned",
+   "live_scan": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "llm_rerank": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
+   "lsi": "hubofhubs.intelligence.subconscious.context_retriever.dense"
   }
  },
  "critical-thinking": {
@@ -231,7 +237,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "composition": "hubofhubs.the_intelligence.critical_thinking.flow"
+   "composition": "hubofhubs.intelligence.critical_thinking.flow"
   }
  },
  "decision-check": {
@@ -242,11 +248,11 @@
    "verdict": "TIE"
   },
   "modules": {
-   "agreement_check": "hubofhubs.the_intelligence.critical_thinking.decision_check.agreement",
-   "agreement_with_known_mistakes": "hubofhubs.the_intelligence.critical_thinking.decision_check.agreement",
-   "draft_as_given": "hubofhubs.the_intelligence.critical_thinking.decision_check.agreement",
-   "majority_vote": "hubofhubs.the_intelligence.critical_thinking.decision_check.agreement",
-   "single_verify": "hubofhubs.the_intelligence.critical_thinking.decision_check.agreement"
+   "agreement_check": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "agreement_with_known_mistakes": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "draft_as_given": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "majority_vote": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "single_verify": "hubofhubs.intelligence.critical_thinking.decision_check.agreement"
   }
  },
  "delegated-agent-sessions": {
@@ -257,23 +263,23 @@
    "verdict": "TIE"
   },
   "modules": {
-   "acp_deep_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.acp_runner",
-   "adaptive_native_loop_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.adaptive_native_runner",
-   "codex_cli_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.headless_runner",
-   "native_tool_calling_loop_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.tool_loop_runner",
-   "native_tool_loop_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.native_runner",
-   "opencode_hub_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.framed_headless",
-   "opencode_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.headless_runner",
-   "solution_agents_native_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.solution_agents_runner",
-   "solution_loop_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.solution_loop_runner",
-   "stream_json_goal_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.stream_runner",
-   "subprocess_goal_runner": "hubofhubs.the_world.tools.delegated_agent_sessions.subprocess_runner"
+   "acp_deep_runner": "hubofhubs.world.tools.delegated_agent_sessions.acp_runner",
+   "adaptive_native_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.adaptive_native_runner",
+   "codex_cli_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
+   "native_tool_calling_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.tool_loop_runner",
+   "native_tool_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.native_runner",
+   "opencode_hub_runner": "hubofhubs.world.tools.delegated_agent_sessions.framed_headless",
+   "opencode_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
+   "solution_agents_native_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_agents_runner",
+   "solution_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_loop_runner",
+   "stream_json_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.stream_runner",
+   "subprocess_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.subprocess_runner"
   }
  },
  "delegation": {
   "default": "to_tools",
   "modules": {
-   "to_tools": "hubofhubs.the_intelligence.mind.delegation.delegation"
+   "to_tools": "hubofhubs.intelligence.mind.delegation.delegation"
   }
  },
  "esoi-application": {
@@ -284,8 +290,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "append_to_description": "hubofhubs.the_intelligence.critical_thinking.esoi_application.apply",
-   "record_field_edit": "hubofhubs.the_intelligence.critical_thinking.esoi_application.apply"
+   "append_to_description": "hubofhubs.intelligence.critical_thinking.esoi_application.apply",
+   "record_field_edit": "hubofhubs.intelligence.critical_thinking.esoi_application.apply"
   }
  },
  "feedback-learning": {
@@ -296,8 +302,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "kept_note": "hubofhubs.the_consciousness.feedback_learning.propose",
-   "scoped_record_edit": "hubofhubs.the_consciousness.feedback_learning.propose"
+   "kept_note": "hubofhubs.consciousness.feedback_learning.propose",
+   "scoped_record_edit": "hubofhubs.consciousness.feedback_learning.propose"
   }
  },
  "file-editing": {
@@ -308,21 +314,22 @@
    "verdict": "WIN"
   },
   "modules": {
-   "fast_edit": "hubofhubs.the_world.tools.file_editing.fast_edit"
+   "fast_edit": "hubofhubs.world.tools.file_editing.fast_edit"
   }
  },
  "focus-context": {
   "default": "llm_judged_focus_context",
   "evidence": {
-   "detail": "llm_judged_focus_context leads configured_focus_context (configured_focus_context 0.846 against llm_judged_focus_context 0.923; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.388, 12 of 52 cases disagree); llm_judged_focus_context is better than filesystem_search (two-sided exact McNemar test, Holm-adjusted p=4.37e-11, 37 of 52 cases disagree); llm_judged_focus_context is better than no_context (two-sided exact McNemar test, Holm-adjusted p=2.38e-07, 24 of 52 cases disagree)",
+   "detail": "llm_judged_focus_context leads configured_focus_context (configured_focus_context 0.846 against llm_judged_focus_context 0.923; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.358, configured_focus_context passed 44 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than filesystem_search (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=1.61e-13, filesystem_search passed 11 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than no_context (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=7.73e-07, no_context passed 24 of 52, llm_judged_focus_context 48 of 52)",
    "p": 0.0,
    "verdict": "WIN"
   },
   "modules": {
-   "configured_focus_context": "hubofhubs.the_intelligence.subconscious.focus_context.arms",
-   "filesystem_search": "hubofhubs.the_intelligence.subconscious.focus_context.arms",
-   "llm_judged_focus_context": "hubofhubs.the_intelligence.subconscious.focus_context.arms",
-   "no_context": "hubofhubs.the_intelligence.subconscious.focus_context.arms"
+   "configured_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "filesystem_search": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "llm_judged_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "no_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "ranked_window_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms"
   }
  },
  "folder-view": {
@@ -333,9 +340,9 @@
    "verdict": "WIN"
   },
   "modules": {
-   "evidence_ranked": "hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.evidence_ranked",
-   "model_pick": "hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.model_pick",
-   "ported_baseline": "hubofhubs.the_intelligence.subconscious.local_file_context.folder_view.ported_baseline"
+   "evidence_ranked": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.evidence_ranked",
+   "model_pick": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.model_pick",
+   "ported_baseline": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.ported_baseline"
   }
  },
  "frontend-interface": {
@@ -346,22 +353,22 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "json_wire": "hubofhubs.the_consciousness.ai_session_experience.frontend_interface.wire"
+   "json_wire": "hubofhubs.consciousness.ai_session_experience.frontend_interface.wire"
   }
  },
  "goal-completion": {
   "default": "independent_review",
   "evidence": {
-   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.91e-11, 37 of 80 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.71e-13, 45 of 80 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.983 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 80 cases disagree)",
+   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.46e-11, 38 of 92 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.07e-14, 49 of 92 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.985 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 92 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
   "modules": {
-   "evidence_standard": "hubofhubs.the_intelligence.critical_thinking.goal_completion.goal_completion",
-   "fast_tier_stop": "hubofhubs.the_intelligence.critical_thinking.goal_completion.goal_completion",
-   "independent_review": "hubofhubs.the_intelligence.critical_thinking.goal_completion.goal_completion",
-   "nonempty": "hubofhubs.the_intelligence.critical_thinking.goal_completion.goal_completion",
-   "pragmatic_stop": "hubofhubs.the_intelligence.critical_thinking.goal_completion.goal_completion"
+   "evidence_standard": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "fast_tier_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "independent_review": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "nonempty": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "pragmatic_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion"
   }
  },
  "guidance": {
@@ -372,27 +379,51 @@
    "verdict": "WIN"
   },
   "modules": {
-   "always_nudge": "hubofhubs.the_intelligence.higher_mind.guidance.nudging",
-   "overlap_only": "hubofhubs.the_intelligence.higher_mind.guidance.nudging",
-   "rule_gate": "hubofhubs.the_intelligence.higher_mind.guidance.nudging"
+   "always_nudge": "hubofhubs.intelligence.higher_mind.guidance.nudging",
+   "overlap_only": "hubofhubs.intelligence.higher_mind.guidance.nudging",
+   "rule_gate": "hubofhubs.intelligence.higher_mind.guidance.nudging"
+  }
+ },
+ "hands": {
+  "default": "declared_and_used",
+  "evidence": {
+   "detail": "declared_and_used leads declaration_only (declaration_only 0.5 against declared_and_used 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 8 cases disagree)",
+   "p": 0.125,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "declaration_only": "hubofhubs.body.hands.integrations",
+   "declared_and_used": "hubofhubs.body.hands.integrations"
   }
  },
  "higher-mind": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_intelligence.higher_mind.flow"
+   "composition": "hubofhubs.intelligence.higher_mind.flow"
   }
  },
  "intake-sources": {
   "default": "folder_queue",
   "modules": {
-   "folder_queue": "hubofhubs.the_body.intake_sources.queue"
+   "folder_queue": "hubofhubs.body.intake_sources.queue"
   }
  },
  "internal-context": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_body.internal_context.flow"
+   "composition": "hubofhubs.body.internal_context.flow"
+  }
+ },
+ "intuition": {
+  "default": "co_taken",
+  "evidence": {
+   "detail": "co_taken is better than nearest_cards (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 20 cases disagree)",
+   "p": 0.001953,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "co_taken": "hubofhubs.intelligence.subconscious.intuition.co_taken",
+   "nearest_cards": "hubofhubs.intelligence.subconscious.intuition.nearest_cards"
   }
  },
  "judgment-calls": {
@@ -403,8 +434,21 @@
    "verdict": "WIN"
   },
   "modules": {
-   "ask_every_time": "hubofhubs.the_consciousness.judgment_calls.judgment",
-   "severity_policy": "hubofhubs.the_consciousness.judgment_calls.judgment"
+   "ask_every_time": "hubofhubs.consciousness.judgment_calls.judgment",
+   "severity_policy": "hubofhubs.consciousness.judgment_calls.judgment"
+  }
+ },
+ "learning": {
+  "default": "systematic_review",
+  "evidence": {
+   "detail": "systematic_review is better than registry_research (two-sided exact McNemar test, Holm-adjusted p=3.73e-09, 29 of 30 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "recorded_research": "hubofhubs.world.learning.recorded_research",
+   "registry_research": "hubofhubs.world.learning.registry_research",
+   "systematic_review": "hubofhubs.world.learning.systematic_review"
   }
  },
  "live-objectives": {
@@ -415,14 +459,14 @@
    "verdict": "WIN"
   },
   "modules": {
-   "flat_list": "hubofhubs.the_intelligence.higher_mind.objectives.hierarchy",
-   "rolled_up": "hubofhubs.the_intelligence.higher_mind.objectives.hierarchy"
+   "flat_list": "hubofhubs.intelligence.higher_mind.objectives.hierarchy",
+   "rolled_up": "hubofhubs.intelligence.higher_mind.objectives.hierarchy"
   }
  },
  "local-file-context": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_intelligence.subconscious.local_file_context.flow"
+   "composition": "hubofhubs.intelligence.subconscious.local_file_context.flow"
   }
  },
  "long-term-memory": {
@@ -433,21 +477,21 @@
    "verdict": "WIN"
   },
   "modules": {
-   "card_store_recall": "hubofhubs.the_intelligence.higher_mind.long_term_memory.recall",
-   "file_recall": "hubofhubs.the_intelligence.higher_mind.long_term_memory.recall",
-   "recent_window": "hubofhubs.the_intelligence.higher_mind.long_term_memory.recall"
+   "card_store_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
+   "file_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
+   "recent_window": "hubofhubs.intelligence.higher_mind.long_term_memory.recall"
   }
  },
  "metric-translation": {
   "default": "goal_record",
   "modules": {
-   "goal_record": "hubofhubs.the_intelligence.critical_thinking.metric_translation.translation"
+   "goal_record": "hubofhubs.intelligence.critical_thinking.metric_translation.translation"
   }
  },
  "metric-upkeep": {
   "default": "record_fields",
   "modules": {
-   "record_fields": "hubofhubs.the_intelligence.critical_thinking.metric_upkeep.upkeep"
+   "record_fields": "hubofhubs.intelligence.critical_thinking.metric_upkeep.upkeep"
   }
  },
  "model-plumbing": {
@@ -458,7 +502,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "via_vendor": "hubofhubs.the_world.model_plumbing.via_vendor"
+   "via_vendor": "hubofhubs.world.model_plumbing.via_vendor"
   }
  },
  "model-tier-chooser": {
@@ -469,7 +513,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "tier_selector": "hubofhubs.the_world.model_plumbing.model_tier_chooser.tiers"
+   "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers"
   }
  },
  "nervous-system": {
@@ -480,7 +524,7 @@
    "verdict": "WIN"
   },
   "modules": {
-   "consent_gate": "hubofhubs.the_intelligence.nervous_system.consent_gate"
+   "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate"
   }
  },
  "planner": {
@@ -491,9 +535,9 @@
    "verdict": "WIN"
   },
   "modules": {
-   "cue_router": "hubofhubs.the_intelligence.mind.planner.planning",
-   "model_planner": "hubofhubs.the_intelligence.mind.planner.model_planner",
-   "one_piece": "hubofhubs.the_intelligence.mind.planner.planning"
+   "cue_router": "hubofhubs.intelligence.mind.planner.planning",
+   "model_planner": "hubofhubs.intelligence.mind.planner.model_planner",
+   "one_piece": "hubofhubs.intelligence.mind.planner.planning"
   }
  },
  "prioritization": {
@@ -504,8 +548,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "as_given": "hubofhubs.the_consciousness.prioritization.ordering",
-   "stated_fields": "hubofhubs.the_consciousness.prioritization.ordering"
+   "as_given": "hubofhubs.consciousness.prioritization.ordering",
+   "stated_fields": "hubofhubs.consciousness.prioritization.ordering"
   }
  },
  "proactivity": {
@@ -516,15 +560,15 @@
    "verdict": "WIN"
   },
   "modules": {
-   "calendar_and_events": "hubofhubs.the_intelligence.proactivity.triggers",
-   "elapsed_hours": "hubofhubs.the_intelligence.proactivity.triggers",
-   "standing_work_standard": "hubofhubs.the_intelligence.proactivity.standing_work"
+   "calendar_and_events": "hubofhubs.intelligence.proactivity.triggers",
+   "elapsed_hours": "hubofhubs.intelligence.proactivity.triggers",
+   "standing_work_standard": "hubofhubs.intelligence.proactivity.standing_work"
   }
  },
  "read-files": {
   "default": "folder_reader",
   "modules": {
-   "folder_reader": "hubofhubs.the_world.tools.file_reading.read_files"
+   "folder_reader": "hubofhubs.world.tools.file_reading.read_files"
   }
  },
  "relevant-solutions": {
@@ -535,14 +579,20 @@
    "verdict": "WIN"
   },
   "modules": {
-   "records_index": "hubofhubs.the_intelligence.subconscious.relevant_solutions.records_index",
-   "records_then_model": "hubofhubs.the_intelligence.subconscious.relevant_solutions.records_then_model"
+   "records_index": "hubofhubs.intelligence.subconscious.relevant_solutions.records_index",
+   "records_then_model": "hubofhubs.intelligence.subconscious.relevant_solutions.records_then_model"
+  }
+ },
+ "representatives": {
+  "default": "declared_authority",
+  "modules": {
+   "declared_authority": "hubofhubs.consciousness.representatives.representatives"
   }
  },
  "request-intake": {
   "default": "every_declared_source",
   "modules": {
-   "every_declared_source": "hubofhubs.the_consciousness.request_intake.intake"
+   "every_declared_source": "hubofhubs.consciousness.request_intake.intake"
   }
  },
  "research-freshness-reader": {
@@ -553,7 +603,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "registry_scan": "hubofhubs.the_world.learning.research_freshness_reader.registry"
+   "registry_scan": "hubofhubs.world.learning.research_freshness_reader.registry"
   }
  },
  "resolve-a-reference": {
@@ -564,9 +614,9 @@
    "verdict": "WIN"
   },
   "modules": {
-   "exact_match": "hubofhubs.the_intelligence.mind.reference_resolver.resolving",
-   "model_judged": "hubofhubs.the_intelligence.mind.reference_resolver.resolving",
-   "shared_words": "hubofhubs.the_intelligence.mind.reference_resolver.resolving"
+   "exact_match": "hubofhubs.intelligence.mind.reference_resolver.resolving",
+   "model_judged": "hubofhubs.intelligence.mind.reference_resolver.resolving",
+   "shared_words": "hubofhubs.intelligence.mind.reference_resolver.resolving"
   }
  },
  "response-quality": {
@@ -577,10 +627,10 @@
    "verdict": "TIE"
   },
   "modules": {
-   "date_arithmetic": "hubofhubs.the_intelligence.critical_thinking.response_quality.date_arithmetic",
-   "em_dash_free": "hubofhubs.the_intelligence.critical_thinking.response_quality.em_dash_free",
-   "evidence_check": "hubofhubs.the_intelligence.critical_thinking.response_quality.evidence_check",
-   "grounded_figures": "hubofhubs.the_intelligence.critical_thinking.response_quality.figure_grounding"
+   "date_arithmetic": "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic",
+   "em_dash_free": "hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free",
+   "evidence_check": "hubofhubs.intelligence.critical_thinking.response_quality.evidence_check",
+   "grounded_figures": "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding"
   }
  },
  "response-writer": {
@@ -591,8 +641,8 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "cited_results": "hubofhubs.the_intelligence.mind.response_writer.writer",
-   "model_synthesis": "hubofhubs.the_intelligence.mind.response_writer.writer"
+   "cited_results": "hubofhubs.intelligence.mind.response_writer.writer",
+   "model_synthesis": "hubofhubs.intelligence.mind.response_writer.writer"
   }
  },
  "role-understanding": {
@@ -603,8 +653,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "checked_role": "hubofhubs.the_self.role_understanding.roles",
-   "recorded_role": "hubofhubs.the_self.role_understanding.roles"
+   "checked_role": "hubofhubs.self.role_understanding.roles",
+   "recorded_role": "hubofhubs.self.role_understanding.roles"
   }
  },
  "route-a-request": {
@@ -615,9 +665,9 @@
    "verdict": "TIE"
   },
   "modules": {
-   "majority_floor": "hubofhubs.the_intelligence.mind.request_router.routing",
-   "plan_derived": "hubofhubs.the_intelligence.mind.request_router.routing",
-   "single_classifier": "hubofhubs.the_intelligence.mind.request_router.routing"
+   "majority_floor": "hubofhubs.intelligence.mind.request_router.routing",
+   "plan_derived": "hubofhubs.intelligence.mind.request_router.routing",
+   "single_classifier": "hubofhubs.intelligence.mind.request_router.routing"
   }
  },
  "solution-passes": {
@@ -628,7 +678,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "network_passes": "hubofhubs.the_intelligence.critical_thinking.solution_passes.passes"
+   "network_passes": "hubofhubs.intelligence.critical_thinking.solution_passes.passes"
   }
  },
  "structure-in-conversation": {
@@ -639,8 +689,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "none": "hubofhubs.the_intelligence.critical_thinking.structure_in_conversation.moves",
-   "structure_move": "hubofhubs.the_intelligence.critical_thinking.structure_in_conversation.moves"
+   "none": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves",
+   "structure_move": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves"
   }
  },
  "structure-in-view": {
@@ -651,7 +701,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "event_tree": "hubofhubs.the_consciousness.ai_session_experience.structure_in_view.tree"
+   "event_tree": "hubofhubs.consciousness.ai_session_experience.structure_in_view.tree"
   }
  },
  "structure-watch": {
@@ -662,14 +712,14 @@
    "verdict": "WIN"
   },
   "modules": {
-   "best_tier_call": "hubofhubs.the_intelligence.nervous_system.structure_watch.watch",
-   "findings_only": "hubofhubs.the_intelligence.nervous_system.structure_watch.watch"
+   "best_tier_call": "hubofhubs.intelligence.nervous_system.structure_watch.watch",
+   "findings_only": "hubofhubs.intelligence.nervous_system.structure_watch.watch"
   }
  },
  "system-integrity": {
   "default": "prompts_as_data",
   "modules": {
-   "prompts_as_data": "hubofhubs.the_self.integrity.audit"
+   "prompts_as_data": "hubofhubs.self.integrity.audit"
   }
  },
  "terminal-session": {
@@ -680,86 +730,37 @@
    "verdict": "WIN"
   },
   "modules": {
-   "acp_client_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.acp_client_session",
-   "adopted_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.adopted_session.session",
-   "line_repl": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.repl",
-   "live_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.live",
-   "opencode_client_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.opencode_client_session",
-   "polished_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.polished.session",
-   "textual_session": "hubofhubs.the_consciousness.ai_session_experience.terminal_experience.textual_session"
-  }
- },
- "the-assembler": {
-  "default": "zero_config",
-  "modules": {
-   "zero_config": "hubofhubs.the_self.assembler.zero_config"
+   "acp_client_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.acp_client_session",
+   "adopted_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.adopted_session.session",
+   "line_repl": "hubofhubs.consciousness.ai_session_experience.terminal_experience.repl",
+   "live_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.live",
+   "opencode_client_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.opencode_client_session",
+   "polished_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.session",
+   "textual_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.textual_session"
   }
  },
  "the-body": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_body.flow"
+   "composition": "hubofhubs.body.flow"
   }
  },
  "the-consciousness": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_consciousness.flow"
-  }
- },
- "the-hands": {
-  "default": "declared_and_used",
-  "evidence": {
-   "detail": "declared_and_used leads declaration_only (declaration_only 0.5 against declared_and_used 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 8 cases disagree)",
-   "p": 0.125,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "declaration_only": "hubofhubs.the_body.hands.integrations",
-   "declared_and_used": "hubofhubs.the_body.hands.integrations"
+   "composition": "hubofhubs.consciousness.flow"
   }
  },
  "the-intelligence": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_intelligence.flow"
-  }
- },
- "the-intuition": {
-  "default": "co_taken",
-  "evidence": {
-   "detail": "co_taken is better than nearest_cards (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 20 cases disagree)",
-   "p": 0.001953,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "co_taken": "hubofhubs.the_intelligence.subconscious.intuition.co_taken",
-   "nearest_cards": "hubofhubs.the_intelligence.subconscious.intuition.nearest_cards"
-  }
- },
- "the-learning": {
-  "default": "systematic_review",
-  "evidence": {
-   "detail": "systematic_review is better than registry_research (two-sided exact McNemar test, Holm-adjusted p=3.73e-09, 29 of 30 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "recorded_research": "hubofhubs.the_world.learning.recorded_research",
-   "registry_research": "hubofhubs.the_world.learning.registry_research",
-   "systematic_review": "hubofhubs.the_world.learning.systematic_review"
+   "composition": "hubofhubs.intelligence.flow"
   }
  },
  "the-mind": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_intelligence.mind.flow"
-  }
- },
- "the-representatives": {
-  "default": "declared_authority",
-  "modules": {
-   "declared_authority": "hubofhubs.the_consciousness.representatives.representatives"
+   "composition": "hubofhubs.intelligence.mind.flow"
   }
  },
  "the-science": {
@@ -770,12 +771,12 @@
    "verdict": "WIN"
   },
   "modules": {
-   "openalex": "hubofhubs.the_world.science.openalex",
-   "openalex_keywords": "hubofhubs.the_world.science.openalex_keywords",
-   "openalex_keywords_model": "hubofhubs.the_world.science.openalex_keywords",
-   "openalex_semantic": "hubofhubs.the_world.science.openalex_semantic",
-   "openalex_semantic_and_web": "hubofhubs.the_world.science.openalex_semantic_and_web",
-   "web_research": "hubofhubs.the_world.tools.web_search.research"
+   "openalex": "hubofhubs.world.science.openalex",
+   "openalex_keywords": "hubofhubs.world.science.openalex_keywords",
+   "openalex_keywords_model": "hubofhubs.world.science.openalex_keywords",
+   "openalex_semantic": "hubofhubs.world.science.openalex_semantic",
+   "openalex_semantic_and_web": "hubofhubs.world.science.openalex_semantic_and_web",
+   "web_research": "hubofhubs.world.tools.web_search.research"
   }
  },
  "the-self": {
@@ -786,25 +787,25 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "composition": "hubofhubs.the_self.respond"
+   "composition": "hubofhubs.self.respond"
   }
  },
  "the-subconscious": {
   "default": "card_recall",
   "modules": {
-   "card_recall": "hubofhubs.the_intelligence.subconscious.card_recall"
+   "card_recall": "hubofhubs.intelligence.subconscious.card_recall"
   }
  },
  "the-tools": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_world.tools.flow"
+   "composition": "hubofhubs.world.tools.flow"
   }
  },
  "the-world": {
   "default": "composition",
   "modules": {
-   "composition": "hubofhubs.the_world.flow"
+   "composition": "hubofhubs.world.flow"
   }
  },
  "vendor-model-caller": {
@@ -815,12 +816,12 @@
    "verdict": "WIN"
   },
   "modules": {
-   "anthropic": "hubofhubs.the_world.model_plumbing.vendor_model_caller.anthropic",
-   "claude_cli": "hubofhubs.the_world.model_plumbing.vendor_model_caller.claude_cli",
-   "deepseek": "hubofhubs.the_world.model_plumbing.vendor_model_caller.openai",
-   "gemini": "hubofhubs.the_world.model_plumbing.vendor_model_caller.gemini",
-   "multi_provider": "hubofhubs.the_world.model_plumbing.vendor_model_caller.router",
-   "openai": "hubofhubs.the_world.model_plumbing.vendor_model_caller.openai"
+   "anthropic": "hubofhubs.world.model_plumbing.vendor_model_caller.anthropic",
+   "claude_cli": "hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli",
+   "deepseek": "hubofhubs.world.model_plumbing.vendor_model_caller.openai",
+   "gemini": "hubofhubs.world.model_plumbing.vendor_model_caller.gemini",
+   "multi_provider": "hubofhubs.world.model_plumbing.vendor_model_caller.router",
+   "openai": "hubofhubs.world.model_plumbing.vendor_model_caller.openai"
   }
  },
  "web-search": {
@@ -831,13 +832,13 @@
    "verdict": "WIN"
   },
   "modules": {
-   "brave": "hubofhubs.the_world.tools.web_search.backends",
-   "claude_login": "hubofhubs.the_world.tools.web_search.claude_login",
-   "gemini": "hubofhubs.the_world.tools.web_search.gemini",
-   "provider": "hubofhubs.the_world.tools.web_search.backends",
-   "searxng": "hubofhubs.the_world.tools.web_search.backends",
-   "serper": "hubofhubs.the_world.tools.web_search.backends",
-   "tavily": "hubofhubs.the_world.tools.web_search.backends"
+   "brave": "hubofhubs.world.tools.web_search.backends",
+   "claude_login": "hubofhubs.world.tools.web_search.claude_login",
+   "gemini": "hubofhubs.world.tools.web_search.gemini",
+   "provider": "hubofhubs.world.tools.web_search.backends",
+   "searxng": "hubofhubs.world.tools.web_search.backends",
+   "serper": "hubofhubs.world.tools.web_search.backends",
+   "tavily": "hubofhubs.world.tools.web_search.backends"
   }
  }
 }

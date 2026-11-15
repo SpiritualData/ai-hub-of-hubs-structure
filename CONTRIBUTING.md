@@ -5,7 +5,7 @@ This page covers adding an implementation to an existing interface. Terms are in
 ## 1. The files
 
 - The class, in its module under `hubofhubs/`, decorated `@implementation("<solution-id>", "<name>")`, with `REQUIRES = (...)` built from
-  `hubofhubs/the_self/assembler/arm_needs.py` (`()` if it needs nothing). Constructor parameters typed with an interface from `hubofhubs/seats.py` are its needs.
+  `hubofhubs/self/assembler/arm_needs.py` (`()` if it needs nothing). Constructor parameters typed with an interface from `hubofhubs/seats.py` are its needs.
 - A row in the `implementations.csv` beside the code (`hubofhubs/<area>/implementations.csv`, or `hubofhubs/implementations.csv` for an arm that spans areas; `esoi records place --apply` puts it where it belongs). Run `python3 scripts/sync_uses.py` to fill `uses_solution_ids`, and `python3 scripts/sync_uses.py --check` to verify.
 - The evaluation folder entry `evaluation/<component>/impls/<name>.py`, which builds the implementation for the cases.
 - Third-party libraries go in a per-implementation extra of `pyproject.toml`, never in the core.
@@ -23,7 +23,7 @@ python3 scripts/status.py
 python3 -m esoi requirements --package hubofhubs --env-template .env.example
 ```
 
-Then run the specific test files for what you changed (for example `hubofhubs/the_self/integrity/tests/test_requirements.py`, `tests/test_import_boundary.py` and the
+Then run the specific test files for what you changed (for example `hubofhubs/self/integrity/tests/test_requirements.py`, `tests/test_import_boundary.py` and the
 tests of your module), never the whole suite.
 
 ## 3. How the row gets measured
@@ -46,7 +46,7 @@ the metric says so. A held-out split is an opt-in setting (`[selection] holdout`
 Research that informs a solution, an arm, a metric or a registry finding is recorded as an investigation in the same pass, before the change it informs. An investigation is
 one question, the decision it informs, a method and criteria, the queries with dates and hit counts, what was screened out and why, one item per kept source (with its
 URL, grade and what it changed), what is known, contested and unknown, the limitations, a decision for each candidate and a date to revisit
-(`hubofhubs/the_world/learning/investigation_record.py` has the standard; `hubofhubs/registry/investigations.csv` has examples).
+(`hubofhubs/world/learning/investigation_record.py` has the standard; `hubofhubs/registry/investigations.csv` has examples).
 
 Write it without editing the CSV files: put the record in a JSON file with `investigation` (the cells of `investigations.csv`) and `items` (one object per kept item; cells
 left out are filled) and run
