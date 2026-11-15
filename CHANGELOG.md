@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5 (2026-11-15)
+
+- Release run (2026-11-15): the five container folders and modules lose their leading "the" (`body`, `consciousness`, `intelligence`, `world`, `self`), and the ids learning, assembler, hands, representatives and intuition follow. Consumers import `hubofhubs.body...`, `hubofhubs.intelligence...` and so on from this tag; 0.7.4 and earlier use the old paths. Also: Critical Thinking names its own rounds and the answer check goes round again until the answer passes or its limits say why it stopped; the opencode screen rows carry their whole text, Home and End edit typed text, a typed note is shown queued, handed over, then taken up, and a resumed conversation draws its earlier turns; a run that ends cleanly is asked for a goal verdict so a not-met run is resumed and a real blocker is named.
+
 ## 0.7.4 (2026-11-14)
 
 - Release run (2026-11-14): carries everything since 0.7.3 so consumers can pin one tag. Critical data: the hub's `declare` (a source is declared only when two independent views both name it) and `judge_answer`, the selected Goal Completion that is not met while declared data went unread, and a reply judgement that first names what the request asks for. A run whose goal is not met is resumed until met, the budget is reached, or a justified blocker (`stop_rule.persist`). An invalid Claude login is a typed error that stops work. The subconscious never hands a model a whole collection (plan the read, filter, rank by rarity, representatives within a token budget). `api` exports `Note` and `note_of`; the retrieval plan's names are `ReadSource` and `ReadStep`. Opencode client: rows drawn once, one footer per turn, an unusable desktop display is not passed on. Generated READMEs and reference tables refreshed.
