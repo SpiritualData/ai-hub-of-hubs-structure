@@ -43,3 +43,28 @@ def test_without_an_answer_the_triggers_come_back_as_they_were_and_a_due_trigger
     assert in_priority_order(triggers, (), None) == triggers
     out = in_priority_order(triggers, (), {"ordered": [], "held": []})
     assert [t["schedule"] for t in out] == ["a"]
+
+
+def test_a_recurrence_picks_the_day_of_its_period_and_next_due_says_when():
+    from hubofhubs.api import Recurrence, next_due
+    first_sunday = {"cadence": "monthly", "on": {"nth": 1, "weekday": "sun"}, "run_time": "09:00", "time_zone": "UTC", "grace_minutes": 60}
+    assert next_due({"recurrence": first_sunday}, "2026-07-12T09:00:00Z", 3) == ["2026-08-02T09:00:00Z", "2026-09-06T09:00:00Z", "2026-10-04T09:00:00Z"]
+    last_friday = Recurrence(cadence="monthly", on={"nth": "last", "weekday": "fri"}, time_zone="UTC")
+    assert last_friday.next_starts(__import__("datetime").datetime.fromisoformat("2026-07-12T09:00:00+00:00"), 1)[0].date().isoformat() == "2026-07-31"
+    short = {"cadence": "monthly", "on": {"month_day": 31}, "time_zone": "UTC"}
+    assert next_due({"recurrence": short}, "2026-01-31T10:00:00Z", 2) == ["2026-02-28T09:00:00Z", "2026-03-31T09:00:00Z"]
+    quarterly = {"cadence": "quarterly", "on": {"month_day": 15, "start_month": 1}, "time_zone": "UTC"}
+    assert next_due({"recurrence": quarterly}, "2026-07-12T09:00:00Z", 2) == ["2026-07-15T09:00:00Z", "2026-10-15T09:00:00Z"]
+    yearly = {"cadence": "yearly", "on": {"month": 3, "month_day": "last"}, "time_zone": "UTC"}
+    assert next_due({"recurrence": yearly}, "2026-07-12T09:00:00Z") == ["2027-03-31T09:00:00Z"]
+
+
+def test_a_recurrence_is_due_once_inside_its_grace_and_the_arm_answers_next_due():
+    arm = CalendarAndEvents()
+    schedule = {"name": "r", "recurrence": {"cadence": "monthly", "on": {"month_day": 12}, "run_time": "09:00", "time_zone": "UTC", "grace_minutes": 120}, "last_run": "2026-06-12T09:00:00Z"}
+    assert [t["kind"] for t in arm.due([schedule], "2026-07-12T10:00:00Z")] == ["window"]
+    assert arm.due([schedule], "2026-07-12T12:00:00Z") == []
+    assert arm.due([{**schedule, "last_run": "2026-07-12T09:00:00Z"}], "2026-07-12T10:00:00Z") == []
+    assert arm.next_due([schedule], "2026-07-12T10:00:00Z") == [{"schedule": "r", "at": ["2026-08-12T09:00:00Z"]}]
+    assert arm.next_due([{"name": "d", "cadence": "daily", "zone": "UTC"}], "2026-07-12T10:00:00Z")[0]["at"] == ["2026-07-13T00:00:00Z"]
+    assert ElapsedHours().next_due([{"name": "e", "cadence": "daily", "last_run": "2026-07-12T08:00:00Z"}], NOW)[0]["at"] == ["2026-07-13T08:00:00Z"]

@@ -21,9 +21,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from esoi import implementation
 
+from hubofhubs.intelligence.proactivity.recurrence import Recurrence, next_due
 from hubofhubs.intelligence.proactivity.window import Window
 
-HOURS = {"daily": 24, "weekly": 24 * 7, "monthly": 24 * 30}
+HOURS = {"daily": 24, "weekly": 24 * 7, "monthly": 24 * 30, "quarterly": 24 * 91, "yearly": 24 * 365}
 KINDS = ("requested", "event", "period", "window", "elapsed")
 #: The fields of a schedule that Prioritization reads when it puts due work in order (see ``hubofhubs.consciousness.prioritization.types.FIELDS``).
 PRIORITY_FIELDS = ("rank", "deadline", "asked_at", "blocked_by", "waiting", "last_nudged_at")
@@ -112,6 +113,10 @@ class CalendarAndEvents:
             if asked is not None and (last is None or asked > last):
                 out.append(trigger(schedule, "a run was requested after the last run", "requested"))
                 continue
+            if schedule.get("recurrence") is not None:
+                if Recurrence.of(schedule["recurrence"]).is_due(last, moment):
+                    out.append(trigger(schedule, "the schedule's day of its period and time of day have come and its grace window is open", "window"))
+                continue
             if schedule.get("window") is not None:
                 if Window.of(schedule["window"]).is_due(last, moment):
                     out.append(trigger(schedule, "the schedule's day and time of day have come and its grace window is open", "window"))
@@ -125,6 +130,10 @@ class CalendarAndEvents:
                 out.append(trigger(schedule, "the schedule has not run in this period", "period"))
         return out
 
+    def next_due(self, schedules: Sequence[Mapping[str, Any]], now: str = "", count: int = 1) -> List[Dict[str, Any]]:
+        """When each schedule next becomes due after ``now``: ``{"schedule", "at"}`` rows (``at``: ISO UTC times, ``count`` of them)."""
+        return [{"schedule": str(s.get("name") or s.get("request") or i), "at": next_due(s, now, count)} for i, s in enumerate(schedules)]
+
     def new_period(self, schedule: Mapping[str, Any], last: datetime, now: datetime) -> bool:
         zone = str(schedule.get("zone") or "")
         then, here = local(last, zone), local(now, zone)
@@ -133,6 +142,10 @@ class CalendarAndEvents:
             return then.date() < here.date()
         if cadence == "monthly":
             return (then.year, then.month) < (here.year, here.month)
+        if cadence == "quarterly":
+            return (then.year, (then.month - 1) // 3) < (here.year, (here.month - 1) // 3)
+        if cadence == "yearly":
+            return then.year < here.year
         return then.isocalendar()[:2] < here.isocalendar()[:2]
 
 
@@ -153,3 +166,16 @@ class ElapsedHours:
             if last is None or moment - last >= timedelta(hours=hours):
                 out.append(trigger(schedule, "the cadence's hours have passed", "elapsed"))
         return out
+
+    def next_due(self, schedules: Sequence[Mapping[str, Any]], now: str = "", count: int = 1) -> List[Dict[str, Any]]:
+        """When each schedule next becomes due after ``now`` (see ``CalendarAndEvents.next_due``); a cadence with no calendar is last run plus its hours."""
+        moment = parse(now) or datetime.now(timezone.utc)
+        rows = []
+        for i, s in enumerate(schedules):
+            found = next_due(s, now, count)
+            if not found and s.get("cadence"):
+                last = parse(s.get("last_run")) or moment
+                hours = HOURS.get(str(s["cadence"]).lower(), HOURS["weekly"])
+                found = [max(last + timedelta(hours=hours), moment).strftime("%Y-%m-%dT%H:%M:%SZ")]
+            rows.append({"schedule": str(s.get("name") or s.get("request") or i), "at": found})
+        return rows

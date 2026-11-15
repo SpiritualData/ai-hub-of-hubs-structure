@@ -541,6 +541,9 @@ NAMES = {
     "hubofhubs.intelligence.proactivity.triggers": (
         "attach_events", "candidate_of", "in_priority_order",
     ),
+    "hubofhubs.intelligence.proactivity.recurrence": (
+        "Recurrence", "next_due",
+    ),
     "hubofhubs.intelligence.proactivity.window": (
         "Window",
     ),

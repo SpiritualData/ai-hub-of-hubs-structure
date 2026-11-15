@@ -13,3 +13,8 @@ class Proactive(typing.Protocol):
     ``priority_reason`` and ``metric``, and leaves out what Prioritization holds back, so the entry carries what is due and what matters first."""
 
     def due(self, schedules: Sequence[Mapping[str, Any]], now: str = "", priorities: Optional[Mapping[str, Any]] = None) -> Sequence[Mapping[str, Any]]: ...
+
+    def next_due(self, schedules: Sequence[Mapping[str, Any]], now: str = "", count: int = 1) -> Sequence[Mapping[str, Any]]:
+        """When each schedule next becomes due after ``now``: one ``{"schedule", "at"}`` row per schedule, ``at`` the next ``count`` times (ISO, UTC) of its
+        ``recurrence`` (cadence daily, weekly, monthly, quarterly or yearly and the day ``on`` of its period), its ``window`` or its bare ``cadence``: the
+        same rule ``due`` answers with, so a screen's "next run" and the scheduler cannot disagree."""
