@@ -13,15 +13,15 @@ Part of [Holding a request to a measure](../README.md)
 - Entry call: `hubofhubs.run("goal-completion", ...)`
 - Selected implementation: Independent review, then the stop rule (`independent_review`)
 - Metric: Goals judged met only when they are, and iteration stopped when it should be
-- Implemented by: [`hubofhubs/the_intelligence/__init__.py`](../../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 256 more
+- Implemented by: [`hubofhubs/the_intelligence/__init__.py`](../../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/the_intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 260 more
 
 ### Top implementations of Goal Completion
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Independent review, then the stop rule (`independent_review`) | score 1.00 (80 of 80 cases) | free | selected |
-| 2 | Pragmatic stop rule (`pragmatic_stop`) | score 0.98 (78 of 80 cases) | free |  |
-| 3 | Evidence standard (`evidence_standard`) | score 0.68 (43 of 80 cases) | free |  |
+| 1 | Independent review, then the stop rule (`independent_review`) | score 1.00 (92 of 92 cases) | free | selected |
+| 2 | Pragmatic stop rule (`pragmatic_stop`) | score 0.98 (90 of 92 cases) | free |  |
+| 3 | Evidence standard (`evidence_standard`) | score 0.71 (54 of 92 cases) | free |  |
 
 1 more compared; the full list is in the results log.
 
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 80 of 80 cases
+- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 92 of 92 cases
 
 ## Where to go next
 

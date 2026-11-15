@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 (2026-11-14)
+
+- Release run (2026-11-14): carries everything since 0.7.3 so consumers can pin one tag. Critical data: the hub's `declare` (a source is declared only when two independent views both name it) and `judge_answer`, the selected Goal Completion that is not met while declared data went unread, and a reply judgement that first names what the request asks for. A run whose goal is not met is resumed until met, the budget is reached, or a justified blocker (`stop_rule.persist`). An invalid Claude login is a typed error that stops work. The subconscious never hands a model a whole collection (plan the read, filter, rank by rarity, representatives within a token budget). `api` exports `Note` and `note_of`; the retrieval plan's names are `ReadSource` and `ReadStep`. Opencode client: rows drawn once, one footer per turn, an unusable desktop display is not passed on. Generated READMEs and reference tables refreshed.
+
 ## 0.7.3 (2026-11-13)
 
 - 2026-11-12, the selected Terminal Experience arm is `opencode_client_session`, chosen by the cascade of the presentation metric (capability probes of every arm's screen and the owner's trial verdicts as a human trial stage), not set by preference; the metric still reports every arm. A program that is not `ahohs` uses it through the new library entry point `host_in_opencode` with its own harness, slash commands (`SlashCommand`), header lines and model choices, and `opencode_available` (a client of another major version counts as not available) lets it fall back to its own terminal; the server lists the program's commands, runs them from the menu or as a typed line, and `Bridge.say` adds a quiet row.

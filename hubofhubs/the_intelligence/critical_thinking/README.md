@@ -75,7 +75,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Decisions right within a call cap (`metric-decision-check`): leader `agreement_check`, 20 of 21 cases
 - Edits change exactly the field proposed (`metric-esoi-application`): leader `record_field_edit`, 10 of 10 cases
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 72 of 72 cases
+- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 92 of 92 cases
 - A goal record with a target and a budget (`metric-metric-translation`)
 - Metric states and intermediates are right (`metric-metric-upkeep`)
 - Balanced score of a response against its quality profile (`metric-response-quality`): leader `date_arithmetic`, 15 of 15 cases

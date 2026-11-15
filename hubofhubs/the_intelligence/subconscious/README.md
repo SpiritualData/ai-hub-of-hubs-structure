@@ -138,6 +138,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/the_intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/the_intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Candidates ranked by words, relevance judged by the fast tier | `focus-context:llm_judged_focus_context` | [hubofhubs/the_intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
+| Window and status first, rare words, then representatives | `focus-context:ranked_window_focus_context` | [hubofhubs/the_intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Nearest items by wording | `the-intuition:nearest_cards` | [hubofhubs/the_intelligence/subconscious/intuition/nearest_cards.py](intuition/nearest_cards.py) |  |
 | What was taken for similar requests | `the-intuition:co_taken` | [hubofhubs/the_intelligence/subconscious/intuition/co_taken.py](intuition/co_taken.py) |  |
 | Folder view and card builder, called as they are selected | `local-file-context:composition` | [hubofhubs/the_intelligence/subconscious/local_file_context/flow.py](local_file_context/flow.py) |  |
