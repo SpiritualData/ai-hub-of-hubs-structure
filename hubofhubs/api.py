@@ -711,6 +711,9 @@ NAMES = {
     "hubofhubs.world.model_plumbing.vendor_model_caller.anthropic": (
         "AnthropicProvider",
     ),
+    "hubofhubs.world.model_plumbing.vendor_model_caller.call_guard": (
+        "CallBudgetExceeded", "CallGuard", "CallLimits", "KeyedCallRefused", "ModelNotAllowed",
+    ),
     "hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli": (
         "AuthenticationError", "CLI_RUNNABLE_MODELS", "ClaudeCliProvider", "LOGIN", "UsageLimitError", "_flatten_block", "_flatten_messages", "authentication_failed", "extract_json_object", "login_failure", "stops_work",
     ),

@@ -4,7 +4,7 @@ credit (a billing error), times out or its provider is down, and keeps the calli
 
 Everything specific to a consumer comes in through the constructor: the provider map, an optional tier registry for the step-down
 (``top_models()``, ``resolve_tier(tier)``, ``lower_tier(tier)``), an optional usage tracker (``over_limit()``, ``record(tokens_in,
-tokens_out, spec_id=, seconds=)``), the text shown when the tracker's limit is reached, and the id of the spec a call belongs to, and the ordered ``fallback_models``.
+tokens_out, spec_id=, seconds=)``), the text shown when the tracker's limit is reached, and the id of the spec a call belongs to, and the ordered ``fallback_models``. An optional ``call_guard`` (``call_guard.CallGuard``) applies call-count budgets and the best-tier and never-model rules to every routed call.
 """
 import logging
 import threading
@@ -16,6 +16,7 @@ from esoi import implementation
 from hubofhubs.world.model_plumbing.model import ModelProvider, answer_with_reasoning, plan_with_step
 from hubofhubs.world.model_plumbing.scope import ThreadLocalCounter
 from hubofhubs.world.model_plumbing.vendor_model_caller import outage
+from hubofhubs.world.model_plumbing.vendor_model_caller.call_guard import CallBudgetExceeded
 from hubofhubs.world.model_plumbing.vendor_model_caller.family import MODEL_PREFIX_PROVIDERS, provider_name_for_model
 from hubofhubs.self.assembler import arm_needs as needs
 
@@ -33,6 +34,8 @@ def is_failover_error(exc: Exception) -> bool:
     """Whether ``exc`` says this model cannot answer now but another may: a quota or rate limit, no credit or billing (the
     "credit balance is too low" of 2026-10-22), a timeout, or a provider outage. A bad request or a bug in the caller is not one:
     asking another provider would only hide it."""
+    if isinstance(exc, CallBudgetExceeded):
+        return False        # a spent call budget or a refused model is a stop, never a reason to ask another model
     return is_quota_or_rate_limit_error(exc) or outage.is_billing_error(exc) or outage.is_outage(exc) or outage.is_timeout(exc)
 
 
@@ -49,8 +52,9 @@ class MultiProvider(ModelProvider):
                  registry: Any = None, *, prefixes: Mapping[str, str] = MODEL_PREFIX_PROVIDERS,
                  limit_message: Callable[[], str] = lambda: "The usage limit is reached.",
                  spec_of: Callable[[], str] = lambda: "",
-                 fallback_models: Sequence[str] = ()):
+                 fallback_models: Sequence[str] = (), call_guard: Any = None):
         super().__init__()
+        self.call_guard = call_guard                    # an optional ``CallGuard``: call-count budgets, the best-needs-a-person rule, the never-models
         self.fallback_models = tuple(fallback_models)   # ordered models to ask next (any provider) when no lower tier is left
         self.primary = primary
         self.providers = providers or {}
@@ -120,7 +124,13 @@ class MultiProvider(ModelProvider):
 
     def routed(self, model: str, call: Callable[[ModelProvider, str], Any]) -> Any:
         """One routed call with tier fallback; the token delta the provider reports is added to this object and the tracker."""
+        guard = self.call_guard
+        if guard is not None:
+            model = guard.admit(model, self.tier_of, lambda tier: self.registry.resolve_tier(tier) if self.registry else None)
+
         def attempt(m: str) -> Any:
+            if guard is not None:
+                guard.check_model(m, self.tier_of(m))      # a fallback model is held to the never-models too
             provider = self.provider_for(m)
             before_in, before_out, started = getattr(provider, "tokens_in", 0), getattr(provider, "tokens_out", 0), time.monotonic()
             result = call(provider, m)
