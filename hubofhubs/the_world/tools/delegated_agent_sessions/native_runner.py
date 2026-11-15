@@ -480,7 +480,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             log.info("native loop: the code check found %d things; resuming the session (resume %d)", len(found), resumes + 1)
             if emit is not None:
                 try:
-                    emit(ProgressEvent(type=EVENT_STATUS, text=f"The hub's code check found {len(found)} things; the session is resumed once more.",
+                    emit(ProgressEvent(type=EVENT_STATUS, text=f"Critical Thinking: the code check found {len(found)} things; the session is resumed once more.",
                                        data=dict(phase="hub_resume", resumes=resumes + 1, reason=reason)))
                 except Exception:  # noqa: BLE001
                     pass

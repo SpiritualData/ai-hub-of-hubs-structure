@@ -275,6 +275,8 @@ def limit_events(kind: str, event: Any, data: Mapping[str, Any]) -> List[Session
         return [Notice(kind="soft-limit", text=short(getattr(event, "text", "")))]
     if phase == "hub_resume":
         return [Notice(kind="decision", decision="continue", reason=str(data.get("reason") or ""), text=short(getattr(event, "text", "")))]
+    if phase == "hub_stop":
+        return [Notice(kind="decision", decision="stop", reason=str(data.get("reason") or ""), text=short(getattr(event, "text", "")))]
     if phase == "outside_folder":
         return [Notice(kind="outside-folder", items=tuple(short(item, 160) for item in data.get("items") or ()), text=short(getattr(event, "text", "")))]
     return []

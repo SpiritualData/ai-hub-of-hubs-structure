@@ -162,20 +162,35 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
         emit("answer_check", "answer check: " + ("passed" if verdict["passed"] else resume_reason(verdict)), {"verdict": verdict})
     if verdict["passed"]:
         return record
-    reason = allowed()
-    if reason:
-        record["skipped"] = reason
-        return record
-    if emit is not None:
-        emit("hub_resume", "The answer did not do what was asked; the session is resumed once more.", {"reason": resume_reason(verdict)})
-    record["resumed"] = True
-    new = resume(steer_message(original_input, verdict))
-    if new and str(new).strip():
-        record["answer"] = str(new)
-        record["after"] = judge(original_input, str(new), ask)
-        if emit is not None and record["after"] is not None:
-            emit("answer_check", "answer check after the resume: " + ("passed" if record["after"]["passed"] else resume_reason(record["after"])), {"verdict": record["after"]})
-    return record
+    # The check does not stop after one more round: while the answer still fails it goes round again, until the answer passes, the runner's limits say no (``allowed``: the resume cap, the
+    # ceilings, a cancel) or a round cannot be run. The reason it stopped is said, never left to a silence.
+    current = answer
+    while True:
+        reason = allowed()
+        if reason:
+            record["skipped"] = reason
+            if emit is not None and record["resumed"]:
+                emit("hub_stop", "Critical Thinking: the answer still does not do what was asked, and no further round was started.", {"reason": reason})
+            return record
+        if emit is not None:
+            emit("hub_resume", "Critical Thinking: the answer did not do what was asked; the session is resumed once more.", {"reason": resume_reason(verdict)})
+        record["resumed"] = True
+        new = resume(steer_message(original_input, verdict))
+        if not (new and str(new).strip()):
+            record["skipped"] = "the round could not be run"
+            if emit is not None:
+                emit("hub_stop", "Critical Thinking: a further round could not be run, so the answer stands as it is.", {"reason": "round_failed"})
+            return record
+        current = str(new)
+        record["answer"] = current
+        verdict = judge(original_input, current, ask)
+        record["after"] = verdict
+        if verdict is None:
+            return record
+        if emit is not None:
+            emit("answer_check", "answer check after the resume: " + ("passed" if verdict["passed"] else resume_reason(verdict)), {"verdict": verdict})
+        if verdict["passed"]:
+            return record
 
 
 __all__ = ["ROLE", "answer_ask", "judge", "parse_verdict", "resume_reason", "run_round", "steer_message", "unmet_parts"]

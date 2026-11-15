@@ -289,7 +289,7 @@ class ScriptedStreamRunner:
                 elif beat.kind == "soft":
                     say(ProgressEvent(type="status", text="The soft limit is reached.", data={"phase": "soft_limit"}))
                 elif beat.kind == "decide":
-                    say(ProgressEvent(type="status", text="The hub's code check found things; the session is resumed once more.", data={"phase": "hub_resume", "reason": beat.label}))
+                    say(ProgressEvent(type="status", text="Critical Thinking: the code check found things; the session is resumed once more.", data={"phase": "hub_resume", "reason": beat.label}))
                 elif beat.kind == "hard":
                     self.end_reason = "stopped_at_hard_limit:" + beat.label
                     self.places[session] = (turn_index, beat_index + 1)

@@ -1,1 +1,1 @@
-"""The World."""
+"""World."""

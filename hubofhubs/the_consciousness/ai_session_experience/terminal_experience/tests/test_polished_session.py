@@ -235,7 +235,7 @@ def test_a_clock_is_shown_after_three_seconds_of_waiting_and_not_before(recorded
 def test_a_warning_notice_of_the_contract_is_one_line_and_the_decision_lines_are_the_hubs():
     fake = Fake([[begin(), Notice(kind="soft-limit"), Notice(kind="decision", decision="stop", reason="plateau"), met()]])
     rep, text = attend(fake)
-    assert sum("Wrapping up:" in r for r in text.splitlines()) == 1 and "Hub decision: stop, the last round gained almost nothing" in text
+    assert sum("Wrapping up:" in r for r in text.splitlines()) == 1 and "Critical Thinking: not going round again, the last round gained almost nothing" in text
 
 
 # --- the consumer's extension points -----------------------------------------------------------------------------------------------------------------------

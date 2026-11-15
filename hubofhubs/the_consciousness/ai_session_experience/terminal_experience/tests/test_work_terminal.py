@@ -86,8 +86,8 @@ def test_soft_limit_decision_and_the_end_of_the_run_are_one_line_each():
                      limits=(0.01, 1800.0))
     rep, text = attend(kit)
     assert text.count("Wrapping up:") == 1 and "spend ceiling" in text
-    assert "Hub decision: go on, the check found something to fix" in text and "Hub decision: stop, it already went round once more" in text
-    assert "Left: the hub chose not to go round again" in text and "Outside the folder (report only" in text and "ahohs work --resume sess-" in text
+    assert "Critical Thinking: going round again, the check found something to fix" in text and "Critical Thinking: not going round again, it already went round once more" in text
+    assert "Left: Critical Thinking did not go round again" in text and "Outside the folder (report only" in text and "ahohs work --resume sess-" in text
 
 
 def test_a_follow_up_continues_the_session_and_a_switch_starts_a_new_one_with_a_recap():

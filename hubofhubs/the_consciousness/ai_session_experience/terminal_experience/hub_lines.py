@@ -1,4 +1,4 @@
-"""The lines that show what is unique to the hub, in plain words: the ceilings against the spend and the time, the soft limit, the hub's own stop or continue, and the
+"""The lines that show what is unique to the hub, in plain words: the ceilings against the spend and the time, the soft limit, the stop rule's own stop or continue, and the
 end of a run (what is left and the command that resumes it). All are small pure functions of the values a ``SessionView`` keeps; none is shown unless there is something
 to say, and the detail behind them is opened only on request. Standard library only."""
 from __future__ import annotations
@@ -9,6 +9,8 @@ REASONS = {
     "no_code_finding": "the check found nothing left to fix",
     "resume_limit": "it already went round once more and that is the most it does by itself",
     "resume_cap": "it reached the most rounds it may start by itself",
+    "ceiling_reached": "the spend or time ceiling is reached",
+    "round_failed": "a further round could not be run, so the answer stands as it is",
     "ceiling_spend": "the spend ceiling is nearly used",
     "ceiling_time": "the time ceiling is nearly used",
     "ceiling_turns": "the turn ceiling is reached",
@@ -93,7 +95,14 @@ def stopping_line() -> str:
 
 
 def decision_line(decision: str, reason: str) -> str:
-    return f"Hub decision: {'go on' if decision == 'continue' else 'stop'}, {reason_words(reason)}"
+    """One line for a round the run did or did not start, said by the part of the AI that decided it: Critical Thinking (its answer check and stop rule). A finding of the answer check
+    (a sentence) is said as that finding; one of the stop rule's codes in its plain words: "Critical Thinking: the answer did not say ... Going round again to fix it";
+    "Critical Thinking: not going round again, it reached the most rounds it may start by itself"."""
+    code = (reason or "").strip()
+    goes = decision == "continue"
+    if " " in code and code not in REASONS and not code.startswith("decision_failed"):
+        return f"Critical Thinking: {code.rstrip('.')}. {'Going round again to fix it' if goes else 'Not going round again'}"
+    return f"Critical Thinking: {'going round again' if goes else 'not going round again'}, {reason_words(reason)}"
 
 
 def left_line(outcome: str, error: str, end_reason: str, unseen: int) -> str:
@@ -107,7 +116,7 @@ def left_line(outcome: str, error: str, end_reason: str, unseen: int) -> str:
         code = end_reason.split(":", 1)[1]
         parts.append(("the budget ran out: " if code.startswith("ceiling") else "blocked: ") + reason_words(code))
     if end_reason.startswith("resume_stopped:"):
-        parts.append("the hub chose not to go round again because " + reason_words(end_reason.split(":", 1)[1]))
+        parts.append("Critical Thinking did not go round again because " + reason_words(end_reason.split(":", 1)[1]))
     elif end_reason.startswith("stopped_at_hard_limit"):
         pass            # said once by the closing's stop lines
     elif end_reason == "wrapped_up_at_soft_limit":

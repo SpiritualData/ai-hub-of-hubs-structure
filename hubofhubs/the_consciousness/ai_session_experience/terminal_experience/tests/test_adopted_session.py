@@ -164,7 +164,7 @@ def test_waiting_is_an_approval_with_its_preview_or_a_question_when_the_options_
 def test_a_notice_and_a_review_are_quiet_hub_lines_and_a_stop_names_the_session_that_resumes():
     _, _, out = feed([Notice(kind="soft-limit"), Notice(kind="decision", decision="stop", reason="plateau"), Review(text="two corrections"), Finished(outcome="stopped", session_id="s9")])
     assert out[0][0].kind == "limit" and "Wrapping up" in out[0][0].text
-    assert out[1][0].kind == "notice" and out[1][0].text.startswith("Hub decision: stop")
+    assert out[1][0].kind == "notice" and out[1][0].text.startswith("Critical Thinking: not going round again")
     assert out[2][0] == hub.HubLine("review", "Review: two corrections")
     assert not [h for entries in out for h in entries if getattr(h, "kind", "") == "stopped"]      # a stop is said once, in the closing
 

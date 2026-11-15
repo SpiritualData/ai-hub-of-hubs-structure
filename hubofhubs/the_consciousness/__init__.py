@@ -1,1 +1,1 @@
-"""The Consciousness."""
+"""Consciousness."""

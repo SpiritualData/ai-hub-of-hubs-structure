@@ -1,1 +1,1 @@
-"""The Intelligence."""
+"""Intelligence."""
