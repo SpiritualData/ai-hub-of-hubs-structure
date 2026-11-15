@@ -76,6 +76,7 @@ class Translator:
         self.closed: Optional[Tuple[str, str]] = None                    # (session, message) of the closing text, kept so a later ``Finished`` (the metric after) replaces it
         self.billed = 0.0
         self.corrections: List[Dict[str, Any]] = []
+        self.long_rows: Dict[Tuple[str, str], str] = {}                 # a plain row whose words were clipped to fit its name: the whole text, shown when the row is opened
         self.counter = 0
         self.titled = False
 
@@ -157,6 +158,8 @@ class Translator:
         return (event.agent_id, event.step_id)
 
     def step(self, event: Step) -> None:
+        if event.full:                       # this client expands a row: it is given the whole text, never the words shortened to fit one line
+            event = dataclasses.replace(event, label=event.full)
         sid = self.sessions.get(event.agent_id, self.root)
         if event.kind == "message-received":
             self.taken_up(event, sid)
@@ -185,13 +188,16 @@ class Translator:
             self.steps[key] = self.last_plain[1]       # the same words again with nothing drawn between: one row says it, not a column of identical ones
         if key not in self.steps:
             self.begin(sid, key, event)
+            plain_label = present.one_line(event.label)
+            if event.kind not in TOOLS and event.kind != "delegate" and len(plain_label) > 90:
+                self.long_rows[key] = plain_label        # the row's name is clipped to a line: the client opens the whole text when the row ends
         sid, mid, tid = self.steps[key]
         if event.kind == "delegate" and key in self.linked and mid in self.open and event.state == "done":
             return                                # the helper's own ending completes its row, with its summary
         if event.state in ("done", "failed", "blocked") and mid in self.open:
             meta = self.metadata_of(event)
             if event.state == "done":
-                self.store.tool_succeeded(sid, mid, tid, event.detail, meta)
+                self.store.tool_succeeded(sid, mid, tid, event.detail or self.long_rows.get(key, ""), meta)
             elif event.state == "blocked":
                 self.store.tool_failed(sid, mid, tid, "Refused: " + (present.one_line(event.detail) or "this step was not allowed"), "refused", meta)
             else:
@@ -350,7 +356,8 @@ class Translator:
                 self.store.fail_step(sid, mid, "interrupted", "Step interrupted")
                 self.open.pop(mid, None)
             else:                                          # a run that ended has nothing still running
-                self.store.tool_succeeded(sid, mid, tid, "")
+                whole_text = next((self.long_rows[k] for k, v in self.steps.items() if v[1] == mid and k in self.long_rows), "")
+                self.store.tool_succeeded(sid, mid, tid, whole_text)
                 self.end(sid, mid, "tool-calls")
         if self.closed is not None and event.outcome != "stopped":      # a second ``Finished`` (the metric after) replaces the closing text, it does not add a second one
             text = self.closing(event)

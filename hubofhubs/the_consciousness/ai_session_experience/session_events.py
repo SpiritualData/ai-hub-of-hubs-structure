@@ -62,6 +62,13 @@ class Step(SessionEvent):
     label: str = ""
     state: str = "done"
     detail: str = ""
+    full: str = ""        # the whole text of a label that was shortened to fit a line, so a surface that can expand a row shows all of it (empty when the label is whole)
+
+
+def whole(text: Any, label: str) -> str:
+    """The full one-line text when ``label`` (``short`` of it) is not all of it, else empty."""
+    one = " ".join(str(text or "").split())
+    return one if one != label else ""
 
 
 @dataclass(frozen=True)
@@ -263,6 +270,6 @@ def short(text: Any, chars: int = 100) -> str:
     return one if len(one) <= chars else one[:max(chars - 3, 0)] + "..."
 
 
-__all__ = ["BOOKKEEPING_TOOLS", "is_bookkeeping", "AGENT_STATES", "AgentEnded", "AgentStarted", "Approve", "Capabilities", "Control", "Finished", "Harness", "MAIN", "NOTICE_KINDS", "Notice", "OUTCOMES", "Refuse",
+__all__ = ["whole", "BOOKKEEPING_TOOLS", "is_bookkeeping", "AGENT_STATES", "AgentEnded", "AgentStarted", "Approve", "Capabilities", "Control", "Finished", "Harness", "MAIN", "NOTICE_KINDS", "Notice", "OUTCOMES", "Refuse",
            "Resume", "Review", "RunStarted", "STEP_KINDS", "STEP_STATES", "SessionEvent", "Step", "Steer", "Stop", "Usage", "Waiting",
            "control_from_dict", "event_from_dict", "short"]

@@ -341,22 +341,27 @@ class StreamHarness:
             asked = self.runner.run_goal(goal=self.VERDICT_ASK, brief="", emit=emit, run_id=run_id, resume_session_id=result.session_id, cancel_check=self.stopped.is_set, **extra)
         except Exception:  # noqa: BLE001 -- a failed check leaves the run as it was reported
             return result
-        lines = [line.strip().strip("`") for line in str(getattr(asked, "report", None) or getattr(asked, "output", None) or "").splitlines() if line.strip()]
+        text = str(getattr(asked, "report", None) or getattr(asked, "output", None) or "")
+        lines = [line.strip().strip("`") for line in text.splitlines() if line.strip()]
         verdict = next((line for line in reversed(lines) if line.upper().startswith("GOAL:")), "")
-        if asked.session_id == result.session_id:
-            asked.cost_usd = max(float(result.cost_usd or 0.0), float(asked.cost_usd or 0.0))
-        else:
-            asked.cost_usd = float(result.cost_usd or 0.0) + float(asked.cost_usd or 0.0)
-        asked.tokens = int(result.tokens or 0) + int(asked.tokens or 0)
-        if verdict.upper().startswith("GOAL: BLOCKED"):
-            asked.met = False
-            asked.error = verdict.split("-", 1)[1].strip() if "-" in verdict else "blocked"
-            asked.end_reason = "unmet_stopped:needs_human"
-        elif verdict.upper().startswith("GOAL: NOT MET"):
-            asked.met = False
-            asked.error = verdict.split("-", 1)[1].strip() if "-" in verdict else "the goal is not met"
-        elif not verdict.upper().startswith("GOAL: MET"):
+        cost = max(float(result.cost_usd or 0.0), float(asked.cost_usd or 0.0)) if asked.session_id == result.session_id else float(result.cost_usd or 0.0) + float(asked.cost_usd or 0.0)
+        tokens = int(result.tokens or 0) + int(asked.tokens or 0)
+        if verdict.upper().startswith("GOAL: MET"):            # the run's own report stands; only the check's spend is added
+            result.cost_usd, result.tokens = cost, tokens
             return result
+        if not verdict.upper().startswith(("GOAL: NOT MET", "GOAL: BLOCKED")):
+            return result
+        asked.cost_usd, asked.tokens, asked.met = cost, tokens, False
+        missing = verdict.split("-", 1)[1].strip() if "-" in verdict else ""
+        if verdict.upper().startswith("GOAL: BLOCKED"):
+            asked.error, asked.end_reason = missing or "blocked", "unmet_stopped:needs_human"
+        else:
+            asked.error = missing or "the goal is not met"
+        kept = "\n".join(line for line in text.splitlines() if not line.strip().strip("`").upper().startswith("GOAL:")).strip()
+        if hasattr(asked, "output"):
+            asked.output = kept
+        if getattr(asked, "report", None) is not None:
+            asked.report = kept
         return asked
 
     def persist(self, result: Any, goal: str, emit: Any, run_id: str, control: Any, extra: Dict[str, Any]) -> Any:

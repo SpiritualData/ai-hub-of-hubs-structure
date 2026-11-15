@@ -256,6 +256,9 @@ class ScriptedStreamRunner:
 
     def run_goal(self, *, goal: str, brief: str = "", emit: Optional[Callable[[Any], None]] = None, run_id: Optional[str] = None,
                  resume_session_id: Optional[str] = None, cancel_check: Optional[Callable[[], bool]] = None, control: Any = None, **ignored: Any) -> DeepResult:
+        from hubofhubs.the_consciousness.ai_session_experience.session_harnesses import StreamHarness
+        if goal == StreamHarness.VERDICT_ASK and resume_session_id:      # the hub's closing check of a run said met: the script's worker confirms it and the script's turns are left as they are
+            return DeepResult(met=True, output="GOAL: MET", session_id=resume_session_id)
         seed(self.folder)
         session = resume_session_id or f"sess-{run_id}"
         turn_index, beat_index = self.places.get(session, (0, 0))

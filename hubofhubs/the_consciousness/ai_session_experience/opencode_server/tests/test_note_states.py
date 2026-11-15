@@ -34,3 +34,19 @@ def test_home_and_end_edit_the_text_and_ctrl_home_and_end_move_through_the_messa
     assert "home" in keys["input.line.home"].split(",") and "end" in keys["input.line.end"].split(",")
     assert "ctrl+home" in keys["session.first"].split(",") and "ctrl+end" in keys["session.last"].split(",")
     assert "home" not in keys["session.first"].split(",") and "end" not in keys["session.last"].split(",")
+
+
+def test_a_clipped_row_carries_its_whole_text_so_the_client_can_open_it():
+    from hubofhubs.the_consciousness.ai_session_experience.session_events import short, whole
+    command = "cd /work; " + "uname -m; " * 30 + "echo done"
+    assert short(command) != " ".join(command.split()) and whole(command, short(command)) == " ".join(command.split())
+    bridge = Bridge(lambda folder: None, "work")
+    bridge.sink(Step(step_id="r1", kind="run", label=short(command), full=whole(command, short(command)), state="running"))
+    note = "Now checking " * 20
+    bridge.sink(Step(step_id="r2", kind="note", label=short(note), full=whole(note, short(note)), state="done"))
+    bridge.sink(Step(step_id="r3", kind="read", label="a.txt", state="done"))          # a later row shows the note was not the answer, so it is drawn
+    rows = bridge.store.messages[bridge.root]
+    tools = [part for m in rows if m["type"] == "assistant" for part in m["content"] if part["type"] == "tool"]
+    texts = [part["text"] for m in rows if m["type"] == "assistant" for part in m["content"] if part["type"] == "text"]
+    assert tools[0]["state"]["input"]["command"] == " ".join(command.split())
+    assert " ".join(note.split()) in texts

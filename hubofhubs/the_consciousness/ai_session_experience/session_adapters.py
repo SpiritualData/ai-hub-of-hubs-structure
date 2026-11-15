@@ -15,7 +15,7 @@ import re
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 
 from hubofhubs.the_consciousness.ai_session_experience.session_events import (
-    MAIN, AgentEnded, AgentStarted, Notice, Review, SessionEvent, Step, Usage, Waiting, event_from_dict, is_bookkeeping, short)
+    MAIN, AgentEnded, AgentStarted, Notice, Review, SessionEvent, Step, Usage, Waiting, event_from_dict, is_bookkeeping, short, whole)
 
 LOOP_ACTION = re.compile(r"^call (\d+): (READ|EDIT|RUN|DELEGATE|USE|NOTE)\s*(.*?)\s+(ok|failed)$")
 LOOP_CHECK = re.compile(r"^call (\d+): check (passed|failed)$")
@@ -56,7 +56,7 @@ class LoopLines:
         if not text:
             return []
         self.count += 1
-        return [Step(step_id=f"note-{self.count}", kind="note", label=short(text))]
+        return [Step(step_id=f"note-{self.count}", kind="note", label=short(text), full=whole(text, short(text)))]
 
 
 def loop_log_events(log: Sequence[Mapping[str, Any]], parent: str = MAIN) -> List[SessionEvent]:
@@ -142,7 +142,7 @@ class StreamJson:
             out: List[SessionEvent] = [Usage(agent_id=ident, tokens=tokens, calls=calls)]
             if ident not in self.streamed and raw.get("description"):
                 self.now_rows[ident] = None
-                out.append(Step(agent_id=ident, step_id=f"{ident}-now", kind="tool", label=short(raw["description"]), state="running"))
+                out.append(Step(agent_id=ident, step_id=f"{ident}-now", kind="tool", label=short(raw["description"]), full=whole(raw["description"], short(raw["description"])), state="running"))
             return out
         if subtype == "task_notification":
             state = {"completed": "met", "stopped": "stopped", "killed": "stopped", "failed": "failed"}.get(str(raw.get("status") or ""), "unmet")
@@ -179,7 +179,7 @@ class StreamJson:
                 if block.get("type") == "tool_use":
                     out.extend(self.tool_use(block, who))
                 elif block.get("type") == "text" and str(block.get("text") or "").strip():
-                    out.append(Step(agent_id=who, step_id=f"text-{len(self.kinds)}", kind="note", label=short(block["text"])))
+                    out.append(Step(agent_id=who, step_id=f"text-{len(self.kinds)}", kind="note", label=short(block["text"]), full=whole(block["text"], short(block["text"]))))
                     self.kinds[f"text-{len(self.kinds)}"] = "note"
         elif kind == "user":
             for block in (raw.get("message") or {}).get("content") or []:
@@ -231,7 +231,7 @@ class StreamJson:
                 return []        # the agent's own task list is not work on the goal: nothing is drawn, and its result (no known id) draws nothing either
         self.kinds[ident] = step_kind
         self.labels[ident] = short(label)
-        return [Step(agent_id=who, step_id=ident, kind=step_kind, label=short(label), state="running")]
+        return [Step(agent_id=who, step_id=ident, kind=step_kind, label=short(label), full=whole(label, short(label)), state="running")]
 
     def tool_result(self, block: Mapping[str, Any]) -> List[SessionEvent]:
         ident = str(block.get("tool_use_id") or "")
