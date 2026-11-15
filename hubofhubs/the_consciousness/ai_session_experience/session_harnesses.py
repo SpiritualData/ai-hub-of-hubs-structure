@@ -326,6 +326,39 @@ class StreamHarness:
         sink(done)
         return done
 
+    VERDICT_ASK = ("Before this is reported as done, check the goal against what exists now (run the check, read the file, do not rely on memory). "
+                   "Then end your reply with exactly one last line: `GOAL: MET` if the goal as written is fully met, or `GOAL: NOT MET - <what is still missing>`, or "
+                   "`GOAL: BLOCKED - <exactly what only the person can supply or approve>` when nothing you can do now would get it further. "
+                   "A goal you could not finish, or could only partly do, is NOT MET; BLOCKED is only for something outside your reach, never for effort or difficulty.")
+
+    def verify(self, result: Any, goal: str, emit: Any, run_id: str, extra: Dict[str, Any]) -> Any:
+        """A session that ends cleanly is not a goal that is met: the worker may have said it could not finish. A run reported as met is asked once, in its own
+        session, for the closing verdict line (``GOAL: MET`` or ``GOAL: NOT MET - <missing>``); a NOT MET sets ``met`` false with the missing part as the error, so
+        ``persist`` carries on. A reply with no verdict line leaves the run as it was reported."""
+        if not (result.met and result.session_id) or self.stopped.is_set() or getattr(result, "decision_id", None):
+            return result
+        try:
+            asked = self.runner.run_goal(goal=self.VERDICT_ASK, brief="", emit=emit, run_id=run_id, resume_session_id=result.session_id, cancel_check=self.stopped.is_set, **extra)
+        except Exception:  # noqa: BLE001 -- a failed check leaves the run as it was reported
+            return result
+        lines = [line.strip().strip("`") for line in str(getattr(asked, "report", None) or getattr(asked, "output", None) or "").splitlines() if line.strip()]
+        verdict = next((line for line in reversed(lines) if line.upper().startswith("GOAL:")), "")
+        if asked.session_id == result.session_id:
+            asked.cost_usd = max(float(result.cost_usd or 0.0), float(asked.cost_usd or 0.0))
+        else:
+            asked.cost_usd = float(result.cost_usd or 0.0) + float(asked.cost_usd or 0.0)
+        asked.tokens = int(result.tokens or 0) + int(asked.tokens or 0)
+        if verdict.upper().startswith("GOAL: BLOCKED"):
+            asked.met = False
+            asked.error = verdict.split("-", 1)[1].strip() if "-" in verdict else "blocked"
+            asked.end_reason = "unmet_stopped:needs_human"
+        elif verdict.upper().startswith("GOAL: NOT MET"):
+            asked.met = False
+            asked.error = verdict.split("-", 1)[1].strip() if "-" in verdict else "the goal is not met"
+        elif not verdict.upper().startswith("GOAL: MET"):
+            return result
+        return asked
+
     def persist(self, result: Any, goal: str, emit: Any, run_id: str, control: Any, extra: Dict[str, Any]) -> Any:
         """Keep a run whose goal is not met going: the session is resumed until the goal is met, the budget (the ceilings of the runner) is reached, or a justified blocker
         stops it (``stop_rule.persist``). Nothing else ends a run that did not meet its goal: not one pass, not a lack of progress in one round. The reason it ended is in
@@ -335,9 +368,10 @@ class StreamHarness:
         ceiling_usd, ceiling_seconds = getattr(self.runner, "ceiling_usd", None), getattr(self.runner, "ceiling_seconds", None)
         soft = float(getattr(self.runner, "soft_fraction", None) or stop_rule.SOFT_FRACTION)
         started, rounds, spent_before, seconds_before = time.monotonic(), [], 0.0, 0.0
+        result = self.verify(result, goal, emit, run_id, extra)
         while True:
             if (result.met or result.cancelled or result.paused or result.launch_failed or getattr(result, "usage_limited", False) or getattr(result, "decision_id", None)
-                    or not result.session_id or self.stopped.is_set() or str(getattr(result, "end_reason", "") or "").startswith("stopped_at_hard_limit")):
+                    or not result.session_id or self.stopped.is_set() or str(getattr(result, "end_reason", "") or "").startswith(("stopped_at_hard_limit", "unmet_stopped:"))):
                 return result
             spend = float(getattr(result, "spend_usd", None) or result.cost_usd or 0.0)
             seconds = time.monotonic() - started
@@ -360,7 +394,7 @@ class StreamHarness:
             else:
                 again.cost_usd = float(result.cost_usd or 0.0) + float(again.cost_usd or 0.0)
             again.tokens = int(result.tokens or 0) + int(again.tokens or 0)
-            result = again
+            result = self.verify(again, goal, emit, run_id, extra)
 
     def control(self, control: Control) -> bool:
         if isinstance(control, Stop):

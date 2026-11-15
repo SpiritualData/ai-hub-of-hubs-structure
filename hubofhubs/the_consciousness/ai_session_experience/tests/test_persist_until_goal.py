@@ -6,11 +6,14 @@ from hubofhubs.the_world.tools.deep import DeepResult
 
 
 class FakeRunner:
-    def __init__(self, script, ceiling_usd=20.0):
+    def __init__(self, script, ceiling_usd=20.0, verdicts=()):
+        self.verdicts = list(verdicts)
         self.script, self.calls, self.ceiling_usd, self.ceiling_seconds = list(script), [], ceiling_usd, 4 * 3600.0
 
     def run_goal(self, goal, brief="", emit=None, run_id="", resume_session_id=None, cancel_check=None, **extra):
         self.calls.append((goal, resume_session_id))
+        if goal.startswith("Before this is reported"):
+            return DeepResult(met=True, output=self.verdicts.pop(0) if self.verdicts else "GOAL: MET", session_id="s1", cost_usd=0.0, tokens=1)
         met, cost, changed = self.script.pop(0) if self.script else (False, 0.1, ["a.txt"])
         return DeepResult(met=met, output="out", error=None if met else "not done yet", session_id="s1", cost_usd=cost, tokens=10,
                           observations=[f"changed {n}" for n in changed])
@@ -25,7 +28,7 @@ def run(script, **kwargs):
 
 def test_an_unmet_run_is_resumed_until_it_is_met():
     runner, done, _ = run([(False, 0.1, ["a"]), (False, 0.2, ["b"]), (True, 0.3, ["c"])])
-    assert done.outcome == "met" and len(runner.calls) == 3 and runner.calls[1][1] == "s1"
+    assert done.outcome == "met" and len(runner.calls) == 4 and runner.calls[1][1] == "s1"
 
 
 def test_the_budget_ends_an_unmet_run_and_the_closing_line_says_so():
@@ -56,3 +59,11 @@ def test_persist_rule_continues_on_a_plateau_that_decide_would_stop_on():
                "metric": {"better": "lower", "target": 0.0}, "ceiling": {"spend_usd": 20.0}}
     assert stop_rule.decide(history)["code"] == "plateau"
     assert stop_rule.persist(history)["continue"] is True
+
+
+def test_a_run_that_ends_cleanly_but_says_not_met_is_resumed_and_a_blocker_is_named():
+    runner = FakeRunner([(True, 0.1, ["a"]), (True, 0.1, ["b"])], verdicts=["GOAL: NOT MET - b.txt missing", "GOAL: BLOCKED - an approval only you can give"])
+    done = StreamHarness(runner).start("do the thing", [].append)
+    assert done.outcome == "unmet" and done.end_reason == "unmet_stopped:needs_human"
+    assert any("b.txt missing" in call[0] for call in runner.calls)
+    assert "blocked: what is missing only you can supply" in hub_lines.left_line(done.outcome, done.error, done.end_reason, 0)
