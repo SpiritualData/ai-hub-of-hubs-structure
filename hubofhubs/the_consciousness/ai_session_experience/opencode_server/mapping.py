@@ -107,7 +107,7 @@ class Translator:
     # --- the person's own words ----------------------------------------------------------------------------------------------------
 
     def correction_sent(self, message_id: str, text: str) -> None:
-        self.corrections.append({"id": message_id, "text": short(text, 80), "taken_up": False})
+        self.corrections.append({"id": message_id, "text": short(text, 80), "taken_up": False, "state": "queued"})
         self.publish()
 
     # --- events --------------------------------------------------------------------------------------------------------------------
@@ -232,10 +232,12 @@ class Translator:
         item = next((i for i in self.store.pending[sid] if i["id"] == event.step_id), None) or next((i for i in self.store.pending[sid] if i["payload"]["text"] == event.label), None) \
             or next(iter(self.store.pending[sid]), None)
         if item is not None:
-            self.store.deliver(sid, item["id"])
+            self.store.deliver(sid, item["id"])       # the note is in the transcript from the moment the AI has it, in order with what the AI does next, never left waiting at the bottom
+        handed = event.state == "running"            # handed to the live worker, not yet confirmed written to its model
         for note in self.corrections:
             if not note["taken_up"] and (note["id"] == event.step_id or note["id"] == (item or {}).get("id")):
-                note["taken_up"] = True
+                note["state"] = "handed" if handed else "taken_up"
+                note["taken_up"] = not handed
                 break
 
     def flush(self, hand_offs: bool = True) -> None:

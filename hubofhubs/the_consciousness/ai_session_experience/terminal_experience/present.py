@@ -322,7 +322,7 @@ def step_line(step: Step, color: bool = False, who: str = "", times: int = 1, de
     mark = f"{HELPER_GLYPH} " if who else ""
     glyph = paint(GLYPHS.get(step.state, GLYPHS["running"]), STATE_COLOR.get(step.state, ""), color)
     if step.kind == "message-received":
-        return f"{glyph} Your note was taken up: {clip_words(one_line(step.label), 70)}"
+        return f"{glyph} Your note {'was handed to the AI' if step.state == 'running' else 'was taken up'}: {clip_words(one_line(step.label), 70)}"
     if is_failed_command(step):
         return failed_line(step, color, who, times, detail)
     phrase = step_phrase(step)

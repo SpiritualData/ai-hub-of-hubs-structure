@@ -87,11 +87,15 @@ def unavailable(client: str = "", environ: Optional[Mapping[str, str]] = None) -
     return ""
 
 
+# Home and End move within the typed text, as in Claude Code; jumping to the first or last message is Ctrl+Home and Ctrl+End (the client's defaults give those keys to the transcript).
+KEYBINDS = {"session.first": "ctrl+g,ctrl+home", "session.last": "ctrl+alt+g,ctrl+end", "input.line.home": "ctrl+a,home", "input.line.end": "ctrl+e,end"}
+
+
 def settings(mode: str) -> Dict[str, Any]:
     """The client's own settings for a run: every transcript item drawn on its own (a read is named, never counted), tool detail open, markdown drawn; the sidebar left to its width."""
     if mode == "inline":
         return {"mini": {"tools": "show"}}
-    return {"session": {"grouping": "none", "verbosity": "high", "markdown": "rendered", "sidebar": "auto"}}
+    return {"session": {"grouping": "none", "verbosity": "high", "markdown": "rendered", "sidebar": "auto"}, "keybinds": KEYBINDS}
 
 
 def prepare_run_folder(mode: str, parent: str = "", plugin: bool = True) -> str:

@@ -269,7 +269,7 @@ def test_a_message_the_run_took_up_moves_from_the_inbox_into_the_transcript_and_
     t.handle(RunStarted(goal="g"))
     iid = store.enqueue_user(root, "use the short name", iid="msg_mine000000000000000000000")
     t.correction_sent(iid, "use the short name")
-    assert [i["id"] for i in store.pending[root]] == [iid] and t.hub_metadata()["hub"]["corrections"] == [{"id": iid, "text": "use the short name", "taken_up": False}]
+    assert [i["id"] for i in store.pending[root]] == [iid] and t.hub_metadata()["hub"]["corrections"] == [{"id": iid, "text": "use the short name", "taken_up": False, "state": "queued"}]
     t.handle(Step(step_id=iid, kind="message-received", label="use the short name", state="done"))
     assert store.pending[root] == [] and messages(store, root, "user")[-1]["id"] == iid
     assert t.hub_metadata()["hub"]["corrections"][0]["taken_up"] is True

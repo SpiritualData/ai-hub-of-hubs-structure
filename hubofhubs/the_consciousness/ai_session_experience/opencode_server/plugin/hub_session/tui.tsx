@@ -2,10 +2,10 @@ import { Plugin } from "@opencode/plugin/tui"
 
 // What only the hub knows, in the client's own slots. The hub server puts it in the session's metadata (`hub`), already worded by the hub's shared presentation rules; this file only places it.
 //   session.composer.top  one quiet line above the prompt, at every width: who the work serves, who the AI acts for, a spend note (only once a ceiling is half used or a cost is under a cent),
-//                         the metric before and after at the end, the consumer's own short lines (`header`), and the person's notes as sent, then taken up
+//                         the metric before and after at the end, the consumer's own short lines (`header`), and the person's notes as queued, handed to the AI, then taken up
 //   sidebar.content       the same in full, in the client's sidebar (the client shows it only on a wide terminal)
 //   session.panel         the structure overview with spend and time against the ceilings, opened by the /structure command
-type Note = { text: string; taken_up: boolean }
+type Note = { text: string; taken_up: boolean; state?: string }
 type Hub = {
   serves?: string
   milestone?: string
@@ -31,7 +31,7 @@ export default Plugin.define({
     const muted = () => context.theme.text.muted
     const line = (sessionID?: string) => {
       const h = hub(sessionID)
-      const notes = (h.corrections ?? []).map((n) => (n.taken_up ? "taken up: " : "sent: ") + n.text)
+      const notes = (h.corrections ?? []).map((n) => (n.taken_up ? "taken up: " : n.state === "handed" ? "handed to the AI: " : "queued, not read yet: ") + n.text)
       return [h.serves ? "Serves " + h.serves : "", h.acting_for ? "Acting for: " + h.acting_for : "", h.quiet ?? "", h.metric ?? "", ...(h.header ?? []), ...notes].filter((part) => part).join(" · ")
     }
 
