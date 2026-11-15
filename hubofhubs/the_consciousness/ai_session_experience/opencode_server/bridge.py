@@ -121,6 +121,20 @@ class Bridge:
                 self.store.synthetic(self.root, text, text.splitlines()[0][:160])
             self.translator.publish()
 
+    def earlier(self, turns: Sequence[Tuple[str, str]]) -> None:
+        """Draw turns that happened before this session opened (a resumed conversation) as the person's messages and the AI's replies, oldest first, so the transcript
+        shows where the work stood. They are shown only: the harness is not told of them (a consumer that resumes keeps its own copy as context)."""
+        with self.lock:
+            for person, reply in turns:
+                if person.strip():
+                    iid = self.store.enqueue_user(self.root, person, "steer")
+                    self.store.deliver(self.root, iid)
+                if reply.strip():
+                    mid = self.store.begin_step(self.root)
+                    self.store.add_text(self.root, mid, reply)
+                    self.store.end_step(self.root, mid, "stop")
+            self.translator.publish()
+
     def typed_command(self, text: str) -> bool:
         """True when ``text`` is a line for one of the consumer's commands (``/name`` and what follows), which is then run and is never a message to the AI."""
         word, _, rest = text.strip().partition(" ")
