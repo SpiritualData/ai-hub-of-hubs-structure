@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.7.6 (2026-11-15)
 
 - Proactivity says when work is next due (2026-11-15): `next_due(schedule, now, count)` (also `Proactive.next_due(schedules, now, count)` on both arms, exported from `hubofhubs.api` with `Recurrence`) answers with the next times a schedule becomes due, from the same rule `due` uses, so a screen's "next run" and a scheduler cannot disagree. A schedule may carry a `recurrence`: `cadence` daily, weekly, monthly, quarterly or yearly and the day `on` of its period (weekly `days`; monthly `{"month_day": 1..31 or "last"}` or `{"nth": 1|2|3|4|"last", "weekday"}`; quarterly adds `start_month`; yearly adds `month`; a month shorter than the day runs on its last day), with `run_time`, `time_zone` and `grace_minutes` as a `window` has. The `window` and bare `cadence` schedules are unchanged; `quarterly` and `yearly` are new cadence values for the bare form.
+- Call guard for model calls (2026-11-15): `CallGuard`, `CallLimits` and `CallBudgetExceeded` are exported from `hubofhubs.api`. Per-job and hourly call counts, step-down to cheaper tiers, the best tier only on request or an allowed role, and a keyless mode. quest-backend imports these names, so consumers need this tag.
+- Every claude child runs on the subscription (2026-11-15): the shared environment scrub also drops a base URL that points at a local spend proxy.
+
+## 0.7.5 (2026-11-15)
+
+- Release run (2026-11-15): the five container folders and modules lose their leading "the" (`body`, `consciousness`, `intelligence`, `world`, `self`), and the ids learning, assembler, hands, representatives and intuition follow. Consumers import `hubofhubs.body...`, `hubofhubs.intelligence...` and so on from this tag; 0.7.4 and earlier use the old paths. Also: Critical Thinking names its own rounds and the answer check goes round again until the answer passes or its limits say why it stopped; the opencode screen rows carry their whole text, Home and End edit typed text, a typed note is shown queued, handed over, then taken up, and a resumed conversation draws its earlier turns; a run that ends cleanly is asked for a goal verdict so a not-met run is resumed and a real blocker is named.
 
 ## 0.7.4 (2026-11-14)
 
