@@ -14,6 +14,11 @@ solution, with the fallback written in its limitations), and before searching Le
 or one above it: a fresh one is returned as it is (`reused`), a stale or smaller one is extended by a new search (`extends` names it). Any solution can read what was
 already looked into before it acts with `system["learning"].investigations_for("<solution id>")` (ancestors included by default).
 
+An unattended pass names its arms, because the search arm selected by the metric is a paid one and it is used whenever its key is set:
+`system = hubofhubs.assemble(arms={"web-search": "claude_login", "vendor-model-caller": "claude_cli"})` searches and writes through the Claude Code
+login with no key and no paid call (one real quick review ran this way in 57 seconds on 2026-11-16 with every paid key removed). On that arm a quick
+review still returns snippets found by the question as typed, so read its items before relying on them; the experiment `exp-review-search-quality` holds that gap.
+
 0. **Run it as a review.** `system["learning"].review(**investigation_store.area_request(area_row), today=...)` takes the area's question, its
    weight (a registry area selects what a consumer connects, so the size is standard), the area's candidates and its refresh interval of 90 days;
    it fixes the method, searches Web Search and The Science, screens with counts, grades each item, decides for each candidate (adopt, reject or defer, with a
