@@ -26,6 +26,7 @@ from typing import Callable, Optional, Set
 
 from esoi import implementation
 
+from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import forced_out_names
 from hubofhubs.world.tools.deep import DeepResult, DeepRunner, LAUNCH_MISSING_PROGRAM, LAUNCH_PERMISSION_DENIED, ProgressEvent
 from hubofhubs.world.tools.events import EVENT_EXEC
 from hubofhubs.world.tools.delegated_agent_sessions.contract import (
@@ -105,9 +106,8 @@ class SubprocessGoalRunner(DeepRunner):
         if run_id and settings.run_id_env:
             env[settings.run_id_env] = run_id
         # Don't let a spawned headless run reuse our own session / API billing.
-        env.pop("CLAUDECODE", None)
-        env.pop("ANTHROPIC_API_KEY", None)
-        env.pop("ANTHROPIC_AUTH_TOKEN", None)
+        for name in forced_out_names(env):
+            env.pop(name, None)
         if self.cfg.extra_path_dirs:
             cur = env.get("PATH", "")
             for d in self.cfg.extra_path_dirs:

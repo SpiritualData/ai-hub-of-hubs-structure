@@ -191,7 +191,8 @@ class SolutionLoopRunner(DeepRunnerBase):
         env["PYTHONUNBUFFERED"] = "1"
         if run_id and settings.run_id_env:
             env[settings.run_id_env] = run_id
-        for name in ("CLAUDECODE", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+        from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import forced_out_names
+        for name in forced_out_names(env):
             env.pop(name, None)
         if self.cfg.extra_path_dirs:
             env["PATH"] = os.pathsep.join(list(self.cfg.extra_path_dirs) + [env.get("PATH", "")])

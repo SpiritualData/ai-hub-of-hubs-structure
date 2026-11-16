@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from esoi import implementation
+from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import forced_out_names
 from hubofhubs.world.tools.deep import DeepResult, DeepRunnerBase, ProgressEvent
 from hubofhubs.world.tools.delegated_agent_sessions.acp_config import (
     AcpConfig, AcpSettings, AcpSettingsSource, build_agent_argv, resolve_acp_settings, resolve_node_binary)
@@ -223,9 +224,8 @@ class AcpDeepRunner(DeepRunnerBase):
         goal.apply_requester(env, requester_user_id)
         if run_id and goal.run_id_env:
             env[goal.run_id_env] = run_id
-        env.pop("CLAUDECODE", None)
-        env.pop("ANTHROPIC_API_KEY", None)
-        env.pop("ANTHROPIC_AUTH_TOKEN", None)
+        for name in forced_out_names(env):
+            env.pop(name, None)
         path_dirs = list(self.cfg.extra_path_dirs or [])
         node = resolve_node_binary(self.cfg.node_path, settings)
         if node and os.path.sep in node:

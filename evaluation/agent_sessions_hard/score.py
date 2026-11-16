@@ -121,8 +121,8 @@ THE RECORDS THE AGENT HAD:
 
 def ask_judge(prompt):
     """The judge's list of verdicts for one prompt, or None when two tries gave nothing readable."""
-    from hubofhubs.api import model_for
-    env = {n: os.environ[n] for n in ("HOME", "PATH") if n in os.environ}
+    from hubofhubs.api import model_for, subscription_env
+    env = subscription_env({n: os.environ[n] for n in ("HOME", "PATH") if n in os.environ})
     for attempt in range(2):
         try:
             done = subprocess.run(["claude", "-p", "--output-format", "json", "--model", model_for("anthropic", JUDGE_TIER),

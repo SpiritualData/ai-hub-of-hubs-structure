@@ -83,7 +83,8 @@ def claude_arm(alias):
     def build(meter):
         counter = SubscriptionCounter()
         scratch = tempfile.TemporaryDirectory(prefix="aime-claude-")   # removed when the arm is collected or the process exits
-        environ = {k: v for k, v in os.environ.items() if not k.startswith("ANTHROPIC_API") and k not in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL")}
+        from hubofhubs.api import subscription_env
+        environ = subscription_env({k: v for k, v in os.environ.items() if not k.startswith("ANTHROPIC_API")})
 
         def ask(question):
             done = subprocess.run(

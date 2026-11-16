@@ -130,3 +130,22 @@ def test_a_worker_that_never_started_is_a_launch_failure_and_a_missing_binary_sa
 def test_running_out_of_turns_is_unconfirmed_and_resumable(monkeypatch):
     res, _ = run(monkeypatch, (1, envelope("partial", is_error=True, subtype="error_max_turns"), ""))
     assert not res.met and res.limit_hit and "UNCONFIRMED" in res.error and res.session_id
+
+
+def test_every_runner_child_environment_lacks_the_billing_credentials(monkeypatch, tmp_path):
+    from hubofhubs.world.tools.delegated_agent_sessions.acp_config import AcpConfig, AcpSettings
+    from hubofhubs.world.tools.delegated_agent_sessions.acp_runner import AcpDeepRunner
+    from hubofhubs.world.tools.delegated_agent_sessions.solution_loop_runner import SolutionLoopRunner
+    dirty = {"PATH": "/bin", "KEEP": "1", "ANTHROPIC_API_KEY": "a", "ANTHROPIC_AUTH_TOKEN": "b", "CLAUDECODE": "1",
+             "ANTHROPIC_BASE_URL": "http://127.0.0.1:18770"}
+    settings = GoalSettings(environment=lambda: dict(dirty))
+    gone = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDECODE", "ANTHROPIC_BASE_URL"}
+    envs = [
+        SubprocessGoalRunner(SubprocessConfig(working_dir="/w"), settings=settings).build_env(),
+        AcpDeepRunner(AcpConfig(working_dir="/w")).build_env(settings=AcpSettings(goal=settings)),
+        SolutionLoopRunner(SubprocessConfig(working_dir=str(tmp_path)), settings=settings).child_environment(settings),
+    ]
+    for env in envs:
+        assert env["KEEP"] == "1" and not gone & set(env)
+    own = GoalSettings(environment=lambda: {**dirty, "ANTHROPIC_BASE_URL": "http://127.0.0.1:18764"})
+    assert SubprocessGoalRunner(SubprocessConfig(working_dir="/w"), settings=own).build_env()["ANTHROPIC_BASE_URL"] == "http://127.0.0.1:18764"

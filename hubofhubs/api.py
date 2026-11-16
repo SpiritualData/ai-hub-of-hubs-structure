@@ -715,7 +715,7 @@ NAMES = {
         "CallBudgetExceeded", "CallGuard", "CallLimits", "KeyedCallRefused", "ModelNotAllowed",
     ),
     "hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli": (
-        "AuthenticationError", "CLI_RUNNABLE_MODELS", "ClaudeCliProvider", "LOGIN", "UsageLimitError", "_flatten_block", "_flatten_messages", "authentication_failed", "extract_json_object", "login_failure", "stops_work",
+        "AuthenticationError", "CLI_RUNNABLE_MODELS", "ClaudeCliProvider", "LOGIN", "UsageLimitError", "_flatten_block", "_flatten_messages", "authentication_failed", "extract_json_object", "forced_out_names", "login_failure", "points_at_spend_proxy", "stops_work", "subscription_env",
     ),
     "hubofhubs.world.model_plumbing.vendor_model_caller.family": (
         "MODEL_PREFIX_PROVIDERS", "VENDOR_PREFIXES", "newest_in_family", "provider_name_for_model", "resolve_model_name", "split_tokens",

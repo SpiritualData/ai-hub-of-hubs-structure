@@ -30,7 +30,7 @@ import threading
 import time
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Union
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple, Union
 
 from esoi import implementation
 
@@ -279,6 +279,28 @@ CLI_RUNNABLE_MODELS = ["claude-opus", "claude-sonnet", "claude-haiku"]
 # types it interactively. Home-relative, not any one machine's real absolute path, so this
 # stays generic across consumers/deployments (repo hard rule #2).
 FORCED_OUT = ("CLAUDECODE", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")   # removed from the child so it uses the subscription
+SPEND_PROXY_PORT = 18770   # the port of a local spend proxy; a base URL that points at it would bill the child per token
+BASE_URL_VARIABLE = "ANTHROPIC_BASE_URL"
+
+
+def points_at_spend_proxy(base_url: Any, port: int = SPEND_PROXY_PORT) -> bool:
+    """True when ``base_url`` names the local spend proxy (``127.0.0.1:<port>`` or ``localhost:<port>``); any other gateway is left alone."""
+    text = str(base_url or "")
+    return f"127.0.0.1:{port}" in text or f"localhost:{port}" in text
+
+
+def forced_out_names(environ: Optional[Mapping[str, str]], port: int = SPEND_PROXY_PORT) -> Tuple[str, ...]:
+    """The variable names to remove from a child's environment: ``FORCED_OUT`` plus the base URL when ``environ`` has it pointing at the spend proxy."""
+    names = FORCED_OUT
+    if environ and points_at_spend_proxy(environ.get(BASE_URL_VARIABLE), port):
+        names = names + (BASE_URL_VARIABLE,)
+    return names
+
+
+def subscription_env(environ: Mapping[str, str], port: int = SPEND_PROXY_PORT) -> Dict[str, str]:
+    """A copy of ``environ`` without the credentials that would bill the child per token, so ``claude`` runs on the subscription login."""
+    gone = forced_out_names(environ, port)
+    return {name: value for name, value in environ.items() if name not in gone}
 _FALLBACK_CLAUDE_LOCATIONS = ("~/.local/bin/claude", "~/.claude/local/claude")
 
 
@@ -545,8 +567,12 @@ class ClaudeCliProvider(ModelProviderBase):
         environment: Union[Mapping[str, str], None, Callable[[], Mapping[str, str]]] = None,
         usage_limits: Optional[UsageLimits] = None,
         newest_family_id: Optional[Callable[[str], Optional[str]]] = None,
+        inherited_environment: Union[Mapping[str, str], None, Callable[[], Mapping[str, str]]] = None,
     ):
         super().__init__()
+        # ``inherited_environment``: the caller's view of the environment the child inherits when ``environment`` is None; it only
+        # lets the base URL be removed when it points at the spend proxy (this module reads no environment itself).
+        self.inherited_environment = inherited_environment
         # ``effort``: the CLI's --effort level (low, medium, high, xhigh, max); None leaves the CLI default.
         # ``haiku_thinking_tokens``: thinking cap for Haiku completions; None leaves the CLI default.
         # ``environment``: the child's environment (a mapping or a callable returning one). None lets the child inherit this
@@ -588,11 +614,12 @@ class ClaudeCliProvider(ModelProviderBase):
         """The typed error for a usage limit: the collaborator's own ``UsageLimitError`` when it carries one."""
         return getattr(self.usage_limits, "UsageLimitError", UsageLimitError)(limit, detail)
 
-    def inherit_prefix(self, thinking_tokens: Optional[int]) -> List[str]:
-        """The ``env`` words that apply the subscription-forcing removals to an inherited environment (no ``environment`` given)."""
+    def inherit_prefix(self, thinking_tokens: Optional[int], inherited: Optional[Mapping[str, str]] = None) -> List[str]:
+        """The ``env`` words that apply the subscription-forcing removals to an inherited environment (no ``environment`` given).
+        ``inherited`` is the caller's view of that environment; with it the base URL is removed too when it points at the spend proxy."""
         if self.environment is not None or not shutil.which("env"):
             return []
-        words = ["env"] + [w for name in FORCED_OUT for w in ("-u", name)]
+        words = ["env"] + [w for name in forced_out_names(inherited) for w in ("-u", name)]
         if thinking_tokens is not None:
             words.append(f"MAX_THINKING_TOKENS={max(0, int(thinking_tokens))}")
         return words + ["PYTHONUNBUFFERED=1"]
@@ -608,7 +635,7 @@ class ClaudeCliProvider(ModelProviderBase):
         env["PYTHONUNBUFFERED"] = "1"
         # Force the SUBSCRIPTION login path: never let the headless run reuse our session or fall
         # back to API-key billing (mirrors the subprocess goal runner's build_env).
-        for name in FORCED_OUT:
+        for name in forced_out_names(env):
             env.pop(name, None)
         if self.extra_path_dirs:
             cur = env.get("PATH", "")
@@ -737,7 +764,7 @@ class ClaudeCliProvider(ModelProviderBase):
 
         try:
             proc = run_in_group(
-                self.inherit_prefix(thinking_tokens) + cmd,
+                self.inherit_prefix(thinking_tokens, value_of(self.inherited_environment)) + cmd,
                 input=prompt.encode("utf-8"),
                 env=self._build_env(thinking_tokens),
                 cwd=_neutral_cwd(),

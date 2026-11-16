@@ -171,10 +171,10 @@ def default_caller(spend: Optional[List[float]] = None) -> Callable[[str, str], 
     gets HOME and PATH only, so no API key reaches it); each call's cost as the CLI reports it (a list-price estimate on a subscription) is appended to ``spend``."""
     import os
     import subprocess
-    from hubofhubs.api import model_for
+    from hubofhubs.api import model_for, subscription_env
 
     def call(prompt: str, tier: str) -> str:
-        env = {n: os.environ[n] for n in ("HOME", "PATH") if n in os.environ}
+        env = subscription_env({n: os.environ[n] for n in ("HOME", "PATH") if n in os.environ})
         for attempt in range(2):
             try:
                 done = subprocess.run(["claude", "-p", "--output-format", "json", "--model", model_for("anthropic", tier), "--setting-sources", "", "--strict-mcp-config", "--max-turns", "1"],
