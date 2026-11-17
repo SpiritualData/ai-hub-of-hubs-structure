@@ -18,7 +18,7 @@ any consumer's policy; a consumer passes its own through ``ConsentRules``.
 """
 import re
 from dataclasses import dataclass, field
-from typing import Any, Callable, FrozenSet, Optional, Pattern, Tuple
+from typing import Any, Callable, Collection, FrozenSet, Mapping, Optional, Pattern, Tuple
 
 from esoi import implementation
 
@@ -122,7 +122,9 @@ class ConsentGate:
     def verdict(self, digest: str) -> Tuple[str, str]:
         return judge(digest, self.rules)
 
-    def watch(self, digest: str, model: str = "") -> RiskSignal:
-        """``flag`` is high, ``unsure`` is medium (an unchecked step is not a safe one) and ``clear`` is none."""
+    def watch(self, digest: str, model: str = "", person: str = "", weights: Optional[Mapping[str, Any]] = None, handled: Collection[str] = (),
+              evidence: Optional[Mapping[str, Any]] = None) -> RiskSignal:
+        """``flag`` is high, ``unsure`` is medium (an unchecked step is not a safe one) and ``clear`` is none. It sends one signal with no risk class, so there is nothing to rank or to leave out:
+        ``person``, ``weights``, ``handled`` and ``evidence`` are accepted because the seat's entry point takes them, and only the ranked report uses them."""
         verdict, reason = self.verdict(digest)
         return RiskSignal(HIGH, reason) if verdict == FLAG else RiskSignal(MEDIUM, reason) if verdict == UNSURE else RiskSignal(NONE, "")

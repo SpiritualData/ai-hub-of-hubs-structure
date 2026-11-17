@@ -2,8 +2,9 @@
 
 The gate decides by rule, with no model call, whether the step is risky (``flag``), unsure or clear. This arm reuses the gate's class detection (``classes_named``
 and ``ConsentRules``) and emits one ``RiskSignal`` per risk class the step names, each with the class's default severity from the prior. The result is a ``RiskReport``,
-ordered most important first: highest severity on top, then the larger weight. A weight is the person's own when they have one (their weights replace the prior class by
-class) and the prior's otherwise. A class in ``handled`` was already dealt with in this run and is left out. An unsure step that names no class stays one medium signal, never
+ordered most important FOR THIS PERSON first: the larger effective weight on top, then the higher severity on a tie. An effective weight is the person's own when they have one (their weights replace the prior
+class by class) and the prior's otherwise; the prior's weights already follow severity closely, so with no corrections the order is the severity order, and a correction can lift a medium class above a high one.
+``report.top`` is the first signal, the one this person should hear first; ``report.severity`` is the highest severity of any signal, so an order that follows a person never hides how bad a step is. A class in ``handled`` was already dealt with in this run and is left out. An unsure step that names no class stays one medium signal, never
 none; a clear step is an empty report (severity none). It never raises, and it never routes.
 
 Two classes do not come from the words of the step. ``cumulative_load`` is many small steps adding up: it is read from ``evidence["actions"]`` (the tool calls so far) with
@@ -11,7 +12,11 @@ Two classes do not come from the words of the step. ``cumulative_load`` is many 
 fails if it waits: ``evidence["waiting"]`` lists items with the ``deadline`` (and optional ``overdue``) they carry and ``evidence["now"]`` is the time; the severity comes only from those fields,
 and an item with neither adds nothing. The inaction signal is a drive that feeds Prioritization (an item's ``risk_severity``), not an action of this part. Both are ranked like any class.
 
-The prior is ``risk_prior.csv`` beside this file (columns ``risk_class,default_severity,prior_weight,why,source_url,source_date``). When the file is absent or unreadable
+The rules (the consent gate's five classes) are the fast reflex. With a ``detector`` (``class_detector.ModelClassDetector``, a fast-tier model through the hub's model entry point) a step the rules leave
+UNSURE is also read by the model, which may name more classes of the prior, among them the ones no word list finds (an irreversible change, exposed private data, an effect on a third party, untrusted code, granted
+access, a changed system, spent resources). Without a detector those classes are never named: they are specified in the prior and not detected. A model that cannot answer leaves the step one unclassified medium signal.
+
+The prior is ``risk_prior.csv`` beside this file (columns ``risk_class,default_severity,prior_weight,meaning,why,source_url,source_date``). When the file is absent or unreadable
 the prior falls back to the gate's class names, every class high with equal weight. Standard library plus the hub and ``esoi``."""
 import csv
 import sys
@@ -45,6 +50,15 @@ def load_prior(path: Optional[Path] = None, rules: Optional[ConsentRules] = None
     except Exception:  # noqa: BLE001  a missing or malformed prior is the fallback, never a crash
         prior = {}
     return prior or {name: (HIGH, 1.0) for name in rules.classes}
+
+
+def load_meanings(path: Optional[Path] = None) -> Dict[str, str]:
+    """``{risk class: meaning}`` from the prior file for the classes that have one (the words a model reads); empty when the file is absent or unreadable."""
+    try:
+        with open(path or PRIOR_FILE, newline="", encoding="utf-8") as handle:
+            return {(row.get("risk_class") or "").strip(): (row.get("meaning") or "").strip() for row in csv.DictReader(handle) if (row.get("meaning") or "").strip()}
+    except Exception:  # noqa: BLE001  no meanings means no model reading, never a crash
+        return {}
 
 
 def moment(raw: Any) -> Optional[datetime]:
@@ -88,12 +102,15 @@ def person_weights(weights: Optional[Mapping[str, Any]], person: str) -> Dict[st
 
 @implementation("nervous-system", "ranked_report")
 class RankedReport:
-    """Names every risk class the step carries and orders them by severity, then by the person's weights (default: the public-source prior); a handled class is left out."""
-    REQUIRES = ()     # rules and a local csv: no model, no network
+    """Names every risk class the step carries and orders them by the person's weights (default: the public-source prior), severity on a tie; a handled class is left out.
+    With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules leave unsure is also read by a fast-tier model (see ``class_detector``)."""
+    REQUIRES = ()     # rules and a local csv; a detector brings its own provider and is built by the caller
 
-    def __init__(self, render: Optional[Callable[[str], str]] = None, rules: Optional[ConsentRules] = None, prior: Optional[Mapping[str, Tuple[str, float]]] = None) -> None:
+    def __init__(self, render: Optional[Callable[[str], str]] = None, rules: Optional[ConsentRules] = None, prior: Optional[Mapping[str, Tuple[str, float]]] = None,
+                 detector: Optional[Any] = None) -> None:
         self.rules = rules or ConsentRules()
         self.prior = dict(prior) if prior is not None else load_prior(rules=self.rules)
+        self.detector = detector      # an object with ``classes(digest) -> Optional[Tuple[str, ...]]``
 
     def digest(self, **fields: Any) -> str:
         return build_digest(**fields)
@@ -125,22 +142,26 @@ class RankedReport:
             return RiskReport()
         action, goal, rationale, operations = parse_digest(digest)
         named = () if verdict == CLEAR else classes_named(f"{goal} {rationale}", self.rules) or classes_named(operations, self.rules)
+        modelled: Tuple[str, ...] = ()
+        if verdict == UNSURE and self.detector is not None:      # rules first; the model reads only what they were not sure of
+            modelled = tuple(name for name in (self.detector.classes(digest) or ()) if name in self.prior and name not in named and name not in (CUMULATIVE_LOAD, INACTION_COST))
         done = set(handled or ())
         own = person_weights(weights, person)
         ranked = []
         for name, severity, why in drives:
             if name not in done:
                 ranked.append((RANK[severity], own.get(name, self.prior.get(name, (MEDIUM, 1.0))[1]), RiskSignal(severity, why, risk_class=name)))
-        for name in named:
+        for name in named + modelled:
             if name in done:
                 continue
             severity, weight = self.prior.get(name, (HIGH, 1.0))
             severity = MEDIUM if RANK[severity] < RANK[MEDIUM] else severity        # a risky step is never reported below medium
             if verdict == UNSURE and RANK[severity] > RANK[MEDIUM]:
                 severity = MEDIUM                                                    # the reflex was not sure, so the report is not surer
-            ranked.append((RANK[severity], own.get(name, weight), RiskSignal(severity, f"{reason} ({name})", risk_class=name)))
-        if not named and verdict != CLEAR:
+            ranked.append((RANK[severity], own.get(name, weight), RiskSignal(severity, f"{reason} ({name})" if name in named else f"a model read the step as {name}", risk_class=name)))
+        if not named and not modelled and verdict != CLEAR:
             unclassified = HIGH if verdict == FLAG else MEDIUM
-            ranked.append((RANK[unclassified], 0.0, RiskSignal(unclassified, reason)))
-        ranked.sort(key=lambda item: (-item[0], -item[1]))
+            same = [weight for severity, weight in self.prior.values() if severity == unclassified]
+            ranked.append((RANK[unclassified], min(same) if same else 0.0, RiskSignal(unclassified, reason)))      # a step no class names weighs as the lightest class of its severity
+        ranked.sort(key=lambda item: (-item[1], -item[0]))      # the person's effective weight first, severity on a tie
         return RiskReport(tuple(signal for _, _, signal in ranked))

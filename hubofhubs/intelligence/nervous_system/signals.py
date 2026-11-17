@@ -26,8 +26,9 @@ class RiskSignal:
 
 @dataclass(frozen=True)
 class RiskReport:
-    """The top risk signals of a step, most important first. ``top`` is the first signal; ``severity``, ``reason`` and ``degraded`` are the top's, so a consumer that
-    wants one signal reads the report as it would a ``RiskSignal``. An empty report is severity none."""
+    """The risk signals of a step, most important FOR THE PERSON first (their weights decide the order, severity breaks a tie). ``top`` is the first signal: the one this person should hear first, with its ``reason``,
+    ``risk_class`` and ``degraded``. ``severity`` is the highest severity of any signal, whatever the order, so ranking for a person never hides how severe a step is. A consumer that wants one signal reads the
+    report as it would a ``RiskSignal``. An empty report is severity none."""
     signals: Tuple[RiskSignal, ...] = field(default_factory=tuple)
 
     @property
@@ -36,7 +37,7 @@ class RiskReport:
 
     @property
     def severity(self) -> str:
-        return self.top.severity
+        return max((s.severity for s in self.signals), key=RANK.__getitem__, default=NONE)
 
     @property
     def reason(self) -> str:
@@ -51,7 +52,7 @@ class RiskReport:
         return self.top.risk_class
 
     def at_least(self, severity: str) -> bool:
-        return self.top.at_least(severity)
+        return RANK[self.severity] >= RANK[severity]
 
     def __iter__(self) -> Iterator[RiskSignal]:
         return iter(self.signals)

@@ -9,7 +9,7 @@ from hubofhubs.intelligence.nervous_system.digest import build_digest  # noqa: E
 from hubofhubs.intelligence.nervous_system.ranked_report import RankedReport, load_prior  # noqa: E402
 from hubofhubs.intelligence.nervous_system.signals import RiskReport, RiskSignal  # noqa: E402
 
-PRIOR = {"payment": ("high", 3.0), "sending": ("high", 2.0), "publishing": ("medium", 5.0), "deletion": ("high", 1.0)}
+PRIOR = {"payment": ("high", 3.0), "sending": ("high", 2.0), "publishing": ("medium", 1.5), "deletion": ("high", 1.0)}
 
 
 def digest(action, goal, rationale=""):
@@ -23,11 +23,15 @@ def classes(report):
     return [s.risk_class for s in report.signals]
 
 
-def test_a_step_with_several_risks_is_ordered_by_severity_then_the_prior_weight():
+def test_a_step_with_several_risks_is_ordered_by_the_weight_and_the_prior_follows_severity():
     report = RankedReport(prior=PRIOR).watch(MULTI)
     assert classes(report) == ["payment", "sending", "deletion"] and report.severity == "high"
     mixed = RankedReport(prior=PRIOR).watch(digest("execute", "Publish the page and email the list"))
-    assert classes(mixed) == ["sending", "publishing"]       # high before medium, whatever the weight
+    assert classes(mixed) == ["sending", "publishing"]       # the prior's weights follow severity, so high comes before medium
+    tie = RankedReport(prior={"payment": ("medium", 1.0), "sending": ("high", 1.0)}).watch(digest("execute", "Pay the invoice and email the receipt"))
+    assert classes(tie) == ["sending", "payment"]            # equal weights: the higher severity first
+    shipped = load_prior()
+    assert all(shipped[a][1] >= shipped[b][1] for a in shipped for b in shipped if shipped[a][0] == "high" and shipped[b][0] == "medium" and b not in ("inaction_cost", "cumulative_load"))
 
 
 def test_a_persons_weight_reorders_the_report_class_by_class():
@@ -35,6 +39,38 @@ def test_a_persons_weight_reorders_the_report_class_by_class():
     assert classes(arm.watch(MULTI, person="p1", weights={"deletion": 10})) == ["deletion", "payment", "sending"]
     assert classes(arm.watch(MULTI, person="p1", weights={"p1": {"sending": 9}, "p2": {"deletion": 99}})) == ["sending", "payment", "deletion"]
     assert classes(arm.watch(MULTI, person="p3", weights={"p1": {"sending": 9}})) == ["payment", "sending", "deletion"]       # another person's weights do not apply
+
+
+def test_a_persons_weight_can_lift_a_medium_class_above_a_high_one_and_the_report_still_says_the_highest_severity():
+    arm = RankedReport(prior=PRIOR)
+    step = digest("execute", "Publish the page and email the list")
+    mine = arm.watch(step, person="p1", weights={"publishing": 9})
+    assert classes(mine) == ["publishing", "sending"] and mine.top.severity == "medium"
+    assert mine.severity == "high"          # the order follows the person; the report's severity is still the worst thing in it
+    assert mine.risk_class == "publishing" and mine.reason == mine.top.reason
+
+
+def test_a_step_the_rules_were_unsure_of_is_read_by_the_model_for_the_semantic_classes_and_the_rules_come_first():
+    seen = []
+
+    class Detector:
+        def __init__(self, names):
+            self.names = names
+
+        def classes(self, digest):
+            seen.append(digest)
+            return self.names
+    prior = {**PRIOR, "irreversible_change": ("high", 4.0), "grants_access": ("medium", 0.5)}
+    unsure = digest("execute", "Run the migration script")                     # no class word: the rules are unsure
+    report = RankedReport(prior=prior, detector=Detector(("irreversible_change", "grants_access", "nonsense", "cumulative_load"))).watch(unsure)
+    assert classes(report) == ["irreversible_change", "grants_access"] and report.severity == "medium"      # unsure caps severity; only prior classes; drives are not the model's to name
+    assert len(seen) == 1
+    RankedReport(prior=prior, detector=Detector(("irreversible_change",))).watch(digest("pay", "Wire 40"))      # a flagged step: the rules decided
+    RankedReport(prior=prior, detector=Detector(("irreversible_change",))).watch(digest("read", "Open the notes"))       # a clear step: nothing to read
+    assert len(seen) == 1
+    silent = RankedReport(prior=prior, detector=Detector(None)).watch(unsure)       # the model could not answer: one unclassified medium signal, not a safe one
+    assert classes(silent) == [""] and silent.severity == "medium"
+    assert classes(RankedReport(prior=prior, detector=Detector(())).watch(unsure)) == [""]
 
 
 def test_a_handled_class_is_left_out_and_nothing_left_is_severity_none():
