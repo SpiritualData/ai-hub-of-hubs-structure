@@ -10,8 +10,9 @@ from hubofhubs.consciousness.prioritization.interface import Prioritizing
 from hubofhubs.intelligence.proactivity.interface import Proactive
 from hubofhubs.intelligence.proactivity.triggers import attach_events, candidate_of, in_priority_order
 from hubofhubs.intelligence.mind.interface import Reasoning
+from hubofhubs.intelligence.nervous_system.interface import RiskWatching
 from hubofhubs.intelligence.subconscious.interface import Remembering
-from hubofhubs.self.steps import Step, listing, skipped, support, take
+from hubofhubs.self.steps import DONE, Step, listing, skipped, support, take
 from hubofhubs.self.steps import done
 from hubofhubs.intelligence.mind.flow import failed_pieces, outside_of
 
@@ -28,14 +29,33 @@ class IntelligenceComposition:
     """One request through Intelligence: Higher Mind gives the long view, Critical Thinking translates the request into a target with a budget,
     the Subconscious prepares information, the Mind plans, delegates and writes, and Critical Thinking checks the goal and the response quality.
     When Goal Completion says the goal is unmet the flow returns to the Planner with what failed, within the attempts the budget allows; when the
-    budget or the authority runs out it goes to Judgment Calls. Proactivity says what is due without being asked, and Prioritization, which
+    budget or the authority runs out it goes to Judgment Calls. Proactivity says what is due without being asked, the Nervous System gives each waiting item that carries a deadline the severity of leaving it waiting (its ``inaction_cost``, set as the item's ``risk_severity``), and Prioritization, which
     Consciousness gives the person's priorities, says what matters first among the due work and the other work that is waiting."""
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, higher: Lazy[HigherMind], subconscious: Lazy[Remembering], critical: Lazy[CriticalThinking], mind: Lazy[Reasoning],
-                 judgment: Lazy[JudgmentCalling], proactivity: Lazy[Proactive], priorities: Lazy[Prioritizing]):
+                 judgment: Lazy[JudgmentCalling], proactivity: Lazy[Proactive], priorities: Lazy[Prioritizing], watch: Lazy[RiskWatching] = None):
         self.higher, self.subconscious, self.critical, self.mind = higher, subconscious, critical, mind
-        self.judgment, self.proactivity, self.priorities = judgment, proactivity, priorities
+        self.judgment, self.proactivity, self.priorities, self.watch = judgment, proactivity, priorities, watch
+
+    def with_inaction_cost(self, items: Sequence[Mapping[str, Any]], now: str = "") -> List[Mapping[str, Any]]:
+        """Each waiting item that carries a ``deadline`` (or ``overdue``) and no ``risk_severity`` of its own, with the severity the Nervous System gives the cost of leaving it waiting (its
+        ``inaction_cost`` signal, read from the item's own due fields), so Prioritization orders by it. An arm of the Nervous System that sends no ``inaction_cost`` signal (the consent gate sends one
+        signal with no class) adds nothing, and an item that carries no due field is left as it is: nothing is invented."""
+        if self.watch is None:
+            return list(items)
+        out: List[Mapping[str, Any]] = []
+        for item in items:
+            if item.get("risk_severity") or not (item.get("deadline") or item.get("overdue")):
+                out.append(item)
+                continue
+            digest = support(self.watch, "nervous-system", method="digest", user_message=str(item.get("title") or item.get("id") or ""), step=1, max_steps=1,
+                             plan_action="read", plan_goal="check the waiting work")
+            report = support(self.watch, "nervous-system", digest=done(digest), evidence={"waiting": [dict(item)], "now": now}) if digest.status == DONE else digest
+            found = report.output if report.status == DONE else None
+            cost = next((s.severity for s in getattr(found, "signals", (found,)) if getattr(s, "risk_class", "") == "inaction_cost"), None)
+            out.append({**item, "risk_severity": cost} if cost else item)
+        return out
 
     def proactive(self, schedules: Sequence[Mapping[str, Any]], now: str = "", person: str = "", candidates: Sequence[Mapping[str, Any]] = (),
                   stated: Optional[Mapping[str, Any]] = None, events: Sequence[Mapping[str, Any]] = ()) -> Sequence[Mapping[str, Any]]:
@@ -44,15 +64,15 @@ class IntelligenceComposition:
         asks) in order for this person, and the triggers come back in that order with each one's rank and reason. Without Prioritization the due order stays."""
         due = take(self.proactivity, "proactivity", schedules=attach_events(schedules, events), now=now)
         triggers = list(done(due) or [])
-        ordered = take(self.priorities, "prioritization", person=person, candidates=[candidate_of(t, schedules) for t in triggers] + list(candidates),
-                       stated=stated, now=now)
-        return in_priority_order(triggers, candidates, done(ordered))
+        waiting = self.with_inaction_cost([candidate_of(t, schedules) for t in triggers] + list(candidates), now)      # the cost of waiting, from the Nervous System, before anything is ordered
+        ordered = take(self.priorities, "prioritization", person=person, candidates=waiting, stated=stated, now=now)
+        return in_priority_order(triggers, waiting[len(triggers):], done(ordered))
 
     def process(self, request: str, person: str = "", representative: Optional[Mapping[str, Any]] = None,
                 priorities: Optional[Mapping[str, Any]] = None, cancelled: Optional[Callable[[], bool]] = None,
                 objectives: Sequence[Mapping[str, Any]] = (), stated: Optional[Mapping[str, Any]] = None, now: str = "",
                 records: Any = None, own_passes: Optional[Mapping[str, Callable[..., Mapping[str, Any]]]] = None, knowledge: str = "retrieved",
-                ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]:
+                ask: Optional[Callable[[str], str]] = None, handled: Sequence[str] = (), evidence: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
         view = support(self.higher, "higher-mind", request=request, person=person, objectives=objectives, stated=stated, now=now)
         long_view = done(view) or {}
         prepared = support(self.subconscious, "the-subconscious", method="prepare", request=request,
@@ -80,7 +100,7 @@ class IntelligenceComposition:
         for attempt in range(1, max(attempts, 1) + 1):
             thought = take(self.mind, "the-mind", request=request, authority=representative, target=target, guidance=long_view.get("guidance"),
                            profile=resolve_profile(**profile_inputs), prepared=done(prepared), unmet=unmet, outside=outside, budget=budget,
-                           cancelled=cancelled, **with_solutions)
+                           cancelled=cancelled, handled=handled, evidence=evidence, **with_solutions)
             thinking = done(thought) or {}
             text, results = thinking.get("text", ""), thinking.get("results", [])
             evidence = " ".join(str(i.get("url", "")) + " " + str(i.get("snippet", "")) for r in results for i in r.get("items") or ())

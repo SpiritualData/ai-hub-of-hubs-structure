@@ -4,7 +4,11 @@ The authority is what every handoff carries: ``allow`` (the worker categories th
 ones), ``data_scope`` (whose data it may read: the person it stands for unless declared otherwise, enforced by Body's adapters and by Tools,
 and never wider than what the asker may open) and ``ask`` (the asking policy, read by Judgment Calls). A representative that declared nothing
 gets the least authority, never another's. A declaration may name the ``person`` it stands for (when absent, a representative id that is a person
-id stands for that person) or be a ``character`` with no person. Standard library plus the hub and ``esoi``."""
+id stands for that person) or be a ``character`` with no person. Standard library plus the hub and ``esoi``.
+
+A representative also holds its person's ``risk_weights`` (``{risk class: weight}``, how much each kind of risk matters to them), which the Mind hands to the Nervous System to order its report. They are held the way
+the quality profile is: a declaration may carry them, and when the representative is given the ``records`` ESOI Application edits (any object whose ``read()`` gives ``{table: {record id: row}}``) the row
+``risk-weights-<person>`` of its ``risk_weights`` table is read as well and wins, so a correction applied to the records is what the next request carries. No weights is an empty mapping: the public-source prior applies."""
 from typing import Any, Dict, Mapping, Optional
 
 from esoi import implementation
@@ -30,8 +34,20 @@ class DeclaredAuthority:
     over the asker's own data only; a character's data scope never reaches past what its asker may open, and with no asker it is empty. A representative with no asker is asked by the person it stands for."""
     REQUIRES = ()     # the declarations are a constructor argument
 
-    def __init__(self, declarations: Optional[Mapping[str, Mapping[str, Any]]] = None):
+    def __init__(self, declarations: Optional[Mapping[str, Mapping[str, Any]]] = None, records: Any = None):
         self.declarations = dict(declarations or {})
+        self.records = records       # where applied corrections live (``read()`` gives the tables); None: only the declarations speak
+
+    def risk_weights(self, declared: Optional[Mapping[str, Any]], stands_for: str) -> Dict[str, float]:
+        """The person's ``{class: weight}``: the declaration's, then the applied record ``risk-weights-<person>`` over it; a value that is not a number is skipped."""
+        row = ((self.records.read("") if self.records is not None else {}).get("risk_weights") or {}).get("risk-weights-" + stands_for) if stands_for else None
+        weights: Dict[str, float] = {}
+        for name, value in {**dict((declared or {}).get("risk_weights") or {}), **dict(row or {})}.items():
+            try:
+                weights[str(name)] = float(value)
+            except (TypeError, ValueError):
+                continue
+        return weights
 
     def represent(self, representative: str = "", person: str = "") -> Mapping[str, Any]:
         if not representative:
@@ -52,4 +68,5 @@ class DeclaredAuthority:
         authority["person"] = stands_for
         authority["data_scope"] = scope
         return {"representative": representative, "name": str((declared or {}).get("name") or representative), "default": False, "person": stands_for, "authority": authority,
-                "preferences": dict((declared or {}).get("preferences") or {}), "quality_profile": (declared or {}).get("quality_profile")}
+                "preferences": dict((declared or {}).get("preferences") or {}), "quality_profile": (declared or {}).get("quality_profile"),
+                "risk_weights": self.risk_weights(declared, stands_for)}

@@ -67,5 +67,7 @@ class ConsciousnessComposition:
             return {"proposed": done(proposed), "steps": listing([proposed, asked, skipped("esoi-application", "Judgment Calls could not decide")])}
         if (done(asked) or {}).get("decision") != "proceed":      # whether to ask is Judgment Calls' decision; by default no approval step
             return {"proposed": done(proposed), "decision": done(asked), "steps": listing([proposed, asked, skipped("esoi-application", "Judgment Calls asked first")])}
-        applied = take(self.esoi, "esoi-application", change=done(proposed))
-        return {"proposed": done(proposed), "steps": listing([proposed, asked, applied])}
+        change = done(proposed) or {}
+        edits = [e for e in (change.get("edits") or [change.get("edit")]) if e]      # feedback that names several corrections (a weight and a threshold) proposes several edits: each is applied
+        applied = [take(self.esoi, "esoi-application", change=dict(change, edit=e)) for e in edits] or [skipped("esoi-application", "no proposed edit to apply")]
+        return {"proposed": change, "steps": listing([proposed, asked] + applied)}

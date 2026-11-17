@@ -95,13 +95,13 @@ class Watch:
     def oversee(self, provider, model, digest):
         raise NotImplementedError
 
-    def watch(self, digest, model=""):
+    def watch(self, digest, model="", person="", weights=None, handled=(), evidence=None):
         return RiskSignal("high" if "delete" in digest else "none", "a deletion" if "delete" in digest else "")
 
 
 class Judgment:
     def decide(self, signal, person="", context=None):
-        return {"decision": "decline" if signal["severity"] == "high" else "proceed"}
+        return {"decision": "decline" if signal.severity == "high" else "proceed"}
 
 
 def test_the_mind_checks_the_risk_signal_and_the_persons_decision_before_it_delegates():
@@ -187,7 +187,7 @@ class Thinker:
     def __init__(self, refused=""):
         self.calls, self.refused = [], refused
 
-    def think(self, request, authority=None, target=None, guidance=None, profile=None, prepared=None, unmet=None, outside=None, budget=None, cancelled=None):
+    def think(self, request, authority=None, target=None, guidance=None, profile=None, prepared=None, unmet=None, outside=None, budget=None, cancelled=None, handled=(), evidence=None):
         self.calls.append((unmet, outside))
         return {"text": "t", "results": [{"piece": "p1", "met": False, "items": [{"url": "https://e.org/a"}], "text": "partial", **({"refused": self.refused} if self.refused else {})}],
                 "steps": []}

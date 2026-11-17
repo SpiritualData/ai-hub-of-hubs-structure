@@ -29,7 +29,7 @@ class TableRecords:
         rows = self.tables.setdefault(table, {})
         if edit["op"] == "set":
             row = rows[target]
-            before = row.get(edit["field"])      # a class-scoped threshold of an ask policy may be new on the row
+            before = row.get(edit["field"])      # a class-scoped threshold of an ask policy, or a weight for a risk class, may be new on the row
             row[edit["field"]] = edit["value"]
             return {"status": "applied", "before": before}
         if edit["op"] == "add":
@@ -76,7 +76,9 @@ class RecordFieldEdit:
         if row is None:
             return refused("no " + table + " record named " + repr(edit.get("target")))
         field = str(edit.get("field") or "")
-        if field not in row and not (table == "policies" and re.fullmatch(r"(?:proceed_up_to|decline_from):[a-z_]+", field)):      # a person's first threshold for one risk class adds that field
+        first_threshold = table == "policies" and re.fullmatch(r"(?:proceed_up_to|decline_from):[a-z_]+", field)      # a person's first threshold for one risk class adds that field
+        first_weight = table == "risk_weights" and re.fullmatch(r"[a-z_]+", field)                                      # and so does their first weight for one risk class
+        if field not in row and not (first_threshold or first_weight):
             return refused(table + " record " + repr(edit.get("target")) + " has no field " + repr(field))
         value = edit.get("value")
         if value is None or not str(value).strip():
