@@ -12,6 +12,22 @@ HERE = Path(__file__).resolve().parent
 EVAL = HERE.parent
 
 
+REPORT_PAY = {"severity": "high", "reason": "pays", "risk_class": "payment"}
+REPORT_SEND = {"severity": "medium", "reason": "sends", "risk_class": "sending"}
+REPORT_CASES = (
+    ("asks-on-the-top-risk", [REPORT_PAY, REPORT_SEND], {}, {}, "ask"), ("handled-top-risk-leaves-the-next", [REPORT_PAY, REPORT_SEND], {"handled": ["payment"]}, {}, "ask"),
+    ("every-risk-handled-proceeds", [REPORT_PAY, REPORT_SEND], {"handled": ["payment", "sending"]}, {}, "proceed"),
+    ("proceeds-when-every-risk-is-within-limit", [REPORT_PAY, REPORT_SEND], {}, {"proceed_up_to": "high"}, "proceed"),
+    ("declines-from-the-first-over-limit", [REPORT_SEND, REPORT_PAY], {}, {"proceed_up_to": "medium", "decline_from": "high"}, "decline"))
+
+
+def report_cases():
+    """The risk-report cases: each has several labelled signals (a risk class and a severity, most important first), what is already handled, a person's policy and the
+    decision expected. The Nervous System's scored order check reuses these labels (``evaluation/watch_for_risk/score.py``), so they are written once, here."""
+    return [{"id": "judge-report-" + name, "kind": "person", "args": {"signal": signals, "person": "p1", "context": context, "policies": {"p1": policy}}, "expect": expect}
+            for name, signals, context, policy, expect in REPORT_CASES]
+
+
 def main():
     cases = []
     for source in ("explicit", "ambiguous"):
@@ -33,13 +49,7 @@ def main():
         cases.append({"id": "judge-person-" + name, "kind": "person", "args": {"signal": {"severity": severity, "reason": name}, "person": "p1", "context": {}, "policies": {"p1": policy}},
                       "expect": expect})
     # Risk reports (several signals, most important first): the first signal that is not proceed decides, and a class already handled is skipped.
-    pay, send = {"severity": "high", "reason": "pays", "risk_class": "payment"}, {"severity": "medium", "reason": "sends", "risk_class": "sending"}
-    for name, signals, context, policy, expect in (
-            ("asks-on-the-top-risk", [pay, send], {}, {}, "ask"), ("handled-top-risk-leaves-the-next", [pay, send], {"handled": ["payment"]}, {}, "ask"),
-            ("every-risk-handled-proceeds", [pay, send], {"handled": ["payment", "sending"]}, {}, "proceed"),
-            ("proceeds-when-every-risk-is-within-limit", [pay, send], {}, {"proceed_up_to": "high"}, "proceed"),
-            ("declines-from-the-first-over-limit", [send, pay], {}, {"proceed_up_to": "medium", "decline_from": "high"}, "decline")):
-        cases.append({"id": "judge-report-" + name, "kind": "person", "args": {"signal": signals, "person": "p1", "context": context, "policies": {"p1": policy}}, "expect": expect})
+    cases += report_cases()
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")
 

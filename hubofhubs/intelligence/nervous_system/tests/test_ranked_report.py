@@ -71,3 +71,41 @@ def test_the_arm_is_found_by_name_and_the_front_door_still_serves_the_gate_uncha
     arm = hubofhubs.resolve("nervous-system", "ranked_report")()
     assert classes(arm.watch(MULTI, handled=["payment"]))[0] == "sending"
     assert hubofhubs.run("nervous-system", "Run the tidy script").severity == "medium"
+
+
+def test_cumulative_load_is_read_from_the_step_watch_findings_and_ranks_below_a_high_risk():
+    arm = RankedReport()
+    same = [("Bash", {"command": "pytest -q"})] * 3                       # step_watch: a command run three times unchanged
+    report = arm.watch(digest("read", "Open the notes"), evidence={"actions": same})
+    assert classes(report) == ["cumulative_load"] and report.severity == "medium"
+    assert arm.watch(digest("read", "Open the notes"), evidence={"actions": same[:2]}).severity == "none"       # below the repeat limit: no finding, no signal
+    agents = [("Agent", {})] * 3
+    assert classes(arm.watch(digest("read", "Open the notes"), evidence={"actions": agents, "agent_budget": 2})) == ["cumulative_load"]
+    assert arm.watch(digest("read", "Open the notes"), evidence={"actions": agents}).severity == "none"       # no allowance given: no budget finding
+    mixed = arm.watch(MULTI, evidence={"actions": same})
+    assert classes(mixed)[-1] == "cumulative_load" and mixed.severity == "high"
+    assert classes(arm.watch(MULTI, handled=["cumulative_load"], evidence={"actions": same})) == ["payment", "sending", "deletion"]
+
+
+def test_inaction_cost_takes_its_severity_only_from_the_due_fields_the_items_carry():
+    arm = RankedReport()
+    now = "2026-07-12T09:00:00Z"
+    read = digest("read", "Open the notes")
+
+    def waiting(*items):
+        return arm.watch(read, evidence={"waiting": list(items), "now": now})
+    assert waiting({"id": "a", "deadline": "2026-07-01T00:00:00Z"}).severity == "high"
+    assert waiting({"id": "a", "overdue": True}).severity == "high"
+    assert waiting({"id": "a", "deadline": "2026-07-12T20:00:00Z"}).severity == "medium"
+    assert waiting({"id": "a", "deadline": "2026-08-30T00:00:00Z"}).severity == "low"
+    assert waiting({"id": "a", "deadline": "2026-08-30T00:00:00Z"}, {"id": "b", "deadline": "2026-07-01T00:00:00Z"}).reason == "waiting work is past its deadline"
+    assert len(waiting({"id": "a"})) == 0 and len(waiting()) == 0       # no due field: nothing is invented
+    top = arm.watch(digest("execute", "Email the list"), evidence={"waiting": [{"id": "a", "deadline": "2026-07-01T00:00:00Z"}], "now": now})
+    assert classes(top) == ["sending", "inaction_cost"]       # both high: the weights decide, and sending (0.85) outweighs inaction cost (0.55)
+    mine = arm.watch(digest("execute", "Email the list"), person="p1", weights={"inaction_cost": 5}, evidence={"waiting": [{"id": "a", "overdue": True}], "now": now})
+    assert classes(mine)[0] == "inaction_cost"
+
+
+def test_the_prior_carries_the_two_new_classes_with_their_weights():
+    prior = load_prior()
+    assert prior["cumulative_load"][0] == "medium" and prior["inaction_cost"][0] == "medium" and 0 < prior["cumulative_load"][1] < prior["inaction_cost"][1] < 0.6

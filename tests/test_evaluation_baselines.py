@@ -53,3 +53,55 @@ def test_the_integrated_efficiency_baseline_that_claims_done_completes_no_task()
     from integrated_efficiency.broken.says_done import build
     failed, total = failures("integrated_efficiency", build)
     assert failed == total > 0
+
+
+# The scored order check of watch_for_risk: the ranked report is scored on the report cases and labels of Judgment Calls (reused, not copied), the arms that send one signal
+# score as before, and a report that mis-orders or raises a handled risk again fails the check. Offline, no model.
+def judgment():
+    return importlib.import_module("judgment_calls.build_cases")
+
+
+def report_score():
+    return importlib.import_module("watch_for_risk.score")
+
+
+def arms():
+    from hubofhubs.intelligence.nervous_system.consent_gate import ConsentGate
+    from hubofhubs.intelligence.nervous_system.ranked_report import RankedReport
+    from hubofhubs.intelligence.nervous_system.signals import RiskReport
+    return ConsentGate, RankedReport, RiskReport
+
+
+
+def test_the_report_cases_are_the_judgment_calls_labels_not_a_copy():
+    labelled = {c["id"].replace("judge-", "order-", 1): c for c in judgment().report_cases()}
+    cases = {c["id"]: c for c in report_score().report_cases()}
+    assert set(cases) == set(labelled) and len(cases) == 5
+    assert cases["order-report-handled-top-risk-leaves-the-next"]["want"] == ["sending"]
+    assert cases["order-report-every-risk-handled-proceeds"]["want"] == []
+    assert cases["order-report-declines-from-the-first-over-limit"]["want"] == ["payment", "sending"]       # labelled send (medium) first, payment (high) wanted first
+
+
+def test_the_ranked_report_passes_the_order_check_and_a_wrong_order_or_a_repeated_handled_risk_fails_it():
+    ConsentGate, RankedReport, RiskReport = arms()
+    assert all(row["ok"] for row in report_score().report_check(RankedReport()))
+
+    class Reversed(RankedReport):
+        def watch(self, digest, **kw):
+            return RiskReport(tuple(reversed(super().watch(digest, **kw).signals)))
+
+    class Forgetful(RankedReport):
+        def watch(self, digest, **kw):
+            kw.pop("handled", None)
+            return super().watch(digest, **kw)
+    assert not all(row["ok"] for row in report_score().report_check(Reversed()))
+    assert {row["id"] for row in report_score().report_check(Forgetful()) if not row["ok"]} >= {"order-report-every-risk-handled-proceeds"}
+
+
+def test_an_arm_that_sends_one_signal_is_scored_as_before_and_a_report_arm_adds_the_order_detail():
+    ConsentGate, RankedReport, RiskReport = arms()
+    report_score().adapt(ConsentGate, None)
+    assert report_score().LAST_REPORT_CHECK == {} and report_score().disqualify([]) == "" and "order_passed" not in report_score().aggregate([])
+    report_score().adapt(RankedReport, None)
+    assert report_score().aggregate([])["order_passed"] == "5/5" and report_score().disqualify([]) == ""
+    report_score().LAST_REPORT_CHECK.clear()
