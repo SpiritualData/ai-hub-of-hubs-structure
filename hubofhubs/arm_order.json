@@ -116,6 +116,10 @@
   "card_store_recall",
   "recent_window"
  ],
+ "nervous-system": [
+  "consent_gate",
+  "ranked_report"
+ ],
  "planner": [
   "cue_router",
   "one_piece",

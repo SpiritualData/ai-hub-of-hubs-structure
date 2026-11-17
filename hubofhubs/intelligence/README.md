@@ -156,7 +156,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Answer quality per dollar and per second (`metric-the-mind`): `none`
 - Right context admitted, none from another scope (`metric-the-subconscious`): `none`
 - The long view survives between requests (`metric-higher-mind`): `none`
-- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): `esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none`
+- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): `esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report`
 - Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): `python3 -m pytest hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py`
 - Schedules due when they should be (`metric-proactivity`): `esoi run proactivity --impl calendar_and_events; esoi run proactivity --impl elapsed_hours`
 - Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): `python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_standing_work.py`

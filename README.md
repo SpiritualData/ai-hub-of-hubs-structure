@@ -152,10 +152,10 @@ flowchart TB
   WORLD -- "outside knowledge, tools and models" --> MIND
   SUB -- "prepared context" --> MIND
   HIGHER -- "long view, objectives, guidance" --> MIND
-  PRO -- "what is due" --> MIND
+  PRO -- "what is due, with the cost of waiting" --> CON
   CRIT -- "what success means, and whether it was reached" --> MIND
-  NERV -- "top risk signals" --> MIND
-  NERV -- "top risk signals" --> CON
+  NERV -- "risk report for each piece of work" --> MIND
+  MIND -- "the whole report, to decide for the person" --> CON
 ```
 
 ### What each part is for

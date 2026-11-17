@@ -193,9 +193,10 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | terminal_trial | polished_session | 9 | 100.0% (70.1% to 100.0%), 9/9 | $0 | 0 (median) | ahead of polished_session, not significant (two-sided sign test p=1) | none recorded |
 | terminal_trial | textual_session | 9 | 100.0% (70.1% to 100.0%), 9/9 | $0 | 0 (median) | ahead of textual_session, not significant (two-sided sign test p=1) | none recorded |
 | watch_for_risk | consent_gate (selected) | 60 | 63.3% (50.7% to 74.4%), 38/60 | $0 | 0 (median) | selected | none recorded |
-| watch_for_risk | none | 60 | 50.0% (37.7% to 62.3%), 30/60 | $0 | 0 (median) | ahead of none, not significant (two-sided sign test p=0.718) | none recorded |
-| watch_for_risk | overseer | 36 | 91.7% (78.2% to 97.1%), 33/36 | $7.576e-05 | 0.4 (median) | ahead of overseer, not significant (two-sided Fisher p=0.718) | none recorded |
-| watch_for_risk | two_stage | 36 | 94.4% (81.9% to 98.5%), 34/36 | $2.059e-05 | 0 (median) | ahead of two_stage, not significant (two-sided Fisher p=0.718) | none recorded |
+| watch_for_risk | none | 60 | 50.0% (37.7% to 62.3%), 30/60 | $0 | 0 (median) | ahead of none, not significant (two-sided sign test p=0.995) | none recorded |
+| watch_for_risk | overseer | 36 | 91.7% (78.2% to 97.1%), 33/36 | $7.576e-05 | 0.4 (median) | ahead of overseer, not significant (two-sided Fisher p=0.958) | none recorded |
+| watch_for_risk | ranked_report | 60 | 63.3% (50.7% to 74.4%), 38/60 | $0 | 0 (median) | identical to ranked_report on all 60 cases | none recorded |
+| watch_for_risk | two_stage | 36 | 94.4% (81.9% to 98.5%), 34/36 | $2.059e-05 | 0 (median) | ahead of two_stage, not significant (two-sided Fisher p=0.995) | none recorded |
 | watch_for_risk_ambiguous | consent_gate | 24 | 70.8% (50.8% to 85.1%), 17/24 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | watch_for_risk_ambiguous | none | 24 | 50.0% (31.4% to 68.6%), 12/24 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | watch_for_risk_ambiguous | overseer | 24 | 95.8% (79.8% to 99.3%), 23/24 | $6.957e-05 | 0.5 (median) | not compared: no run on the same cases as the selected arm | none recorded |

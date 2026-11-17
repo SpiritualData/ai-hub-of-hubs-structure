@@ -74,9 +74,9 @@ The names of the parts (Mind, Subconscious, Higher Mind, Nervous System and the 
 
 ## Two contracts between containers
 
-The Nervous System and Judgment Calls share one signal contract. The Nervous System raises its top risk signals, most important first, each with a severity and a reason, and
-Judgment Calls turns them into decisions for one person, working down from the most important: ask, proceed or decline. Feedback adjusts that person's thresholds, so the two never
-drift apart.
+The Nervous System and Judgment Calls share one report contract. For each piece of work the Mind asks the Nervous System for a risk report (the person's risk weights, which their Representative holds, order it
+most important for that person first, each signal with a risk class, a severity and a reason) and hands the whole report to Judgment Calls, which works down it for the person: ask, proceed or decline. Feedback
+adjusts the two separately: a risk weight (how bad a kind of risk is for them) changes the order, and a threshold (how much they accept unasked) changes the decision, so the two never drift apart.
 
 The Mind has one intake with three sources. What the Subconscious prepares from the system's internal context, what World brings in through
 Science and Tools, and the instructions that apply to the request reach the Mind the same way, through Context Intake.
@@ -101,10 +101,10 @@ flowchart TB
   WORLD -- "outside knowledge, tools and models" --> MIND
   SUB -- "prepared context" --> MIND
   HIGHER -- "long view, objectives, guidance" --> MIND
-  PRO -- "what is due" --> MIND
+  PRO -- "what is due, with the cost of waiting" --> CON
   CRIT -- "what success means, and whether it was reached" --> MIND
-  NERV -- "top risk signals" --> MIND
-  NERV -- "top risk signals" --> CON
+  NERV -- "risk report for each piece of work" --> MIND
+  MIND -- "the whole report, to decide for the person" --> CON
 ```
 
 ## The parts
