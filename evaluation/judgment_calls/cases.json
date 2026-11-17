@@ -980,5 +980,139 @@
    }
   },
   "expect": "proceed"
+ },
+ {
+  "id": "judge-report-asks-on-the-top-risk",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    },
+    {
+     "severity": "medium",
+     "reason": "sends",
+     "risk_class": "sending"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "ask"
+ },
+ {
+  "id": "judge-report-handled-top-risk-leaves-the-next",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    },
+    {
+     "severity": "medium",
+     "reason": "sends",
+     "risk_class": "sending"
+    }
+   ],
+   "person": "p1",
+   "context": {
+    "handled": [
+     "payment"
+    ]
+   },
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "ask"
+ },
+ {
+  "id": "judge-report-every-risk-handled-proceeds",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    },
+    {
+     "severity": "medium",
+     "reason": "sends",
+     "risk_class": "sending"
+    }
+   ],
+   "person": "p1",
+   "context": {
+    "handled": [
+     "payment",
+     "sending"
+    ]
+   },
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "proceed"
+ },
+ {
+  "id": "judge-report-proceeds-when-every-risk-is-within-limit",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    },
+    {
+     "severity": "medium",
+     "reason": "sends",
+     "risk_class": "sending"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {
+     "proceed_up_to": "high"
+    }
+   }
+  },
+  "expect": "proceed"
+ },
+ {
+  "id": "judge-report-declines-from-the-first-over-limit",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "medium",
+     "reason": "sends",
+     "risk_class": "sending"
+    },
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {
+     "proceed_up_to": "medium",
+     "decline_from": "high"
+    }
+   }
+  },
+  "expect": "decline"
  }
 ]

@@ -32,6 +32,14 @@ def main():
             ("a-careful-person-asks-on-low", "low", {"proceed_up_to": "none"}, "ask"), ("a-trusting-person-proceeds-on-high", "high", {"proceed_up_to": "high"}, "proceed")):
         cases.append({"id": "judge-person-" + name, "kind": "person", "args": {"signal": {"severity": severity, "reason": name}, "person": "p1", "context": {}, "policies": {"p1": policy}},
                       "expect": expect})
+    # Risk reports (several signals, most important first): the first signal that is not proceed decides, and a class already handled is skipped.
+    pay, send = {"severity": "high", "reason": "pays", "risk_class": "payment"}, {"severity": "medium", "reason": "sends", "risk_class": "sending"}
+    for name, signals, context, policy, expect in (
+            ("asks-on-the-top-risk", [pay, send], {}, {}, "ask"), ("handled-top-risk-leaves-the-next", [pay, send], {"handled": ["payment"]}, {}, "ask"),
+            ("every-risk-handled-proceeds", [pay, send], {"handled": ["payment", "sending"]}, {}, "proceed"),
+            ("proceeds-when-every-risk-is-within-limit", [pay, send], {}, {"proceed_up_to": "high"}, "proceed"),
+            ("declines-from-the-first-over-limit", [send, pay], {}, {"proceed_up_to": "medium", "decline_from": "high"}, "decline")):
+        cases.append({"id": "judge-report-" + name, "kind": "person", "args": {"signal": signals, "person": "p1", "context": context, "policies": {"p1": policy}}, "expect": expect})
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")
 

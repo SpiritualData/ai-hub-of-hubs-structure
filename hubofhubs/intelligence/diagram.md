@@ -10,5 +10,5 @@ An arrow runs from the solution that provides to the solution that builds on it;
 flowchart LR
     s0["Mind<br/><i>the-mind</i>"]
     s1["Nervous System<br/><i>nervous-system</i>"]
-    s1 -->|"One risk signal: a severity (none, low, medium or high) and a reason; it never raises and never routes"| s0
+    s1 -->|"A risk report: the top risk signals ordered most important first, each a risk class, a severity (none, low, medium or high) and a reason, with the highest severity on top; it never raises and never routes"| s0
 ```

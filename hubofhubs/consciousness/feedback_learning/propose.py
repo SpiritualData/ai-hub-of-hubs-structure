@@ -1,4 +1,4 @@
-"""Feedback Learning: turns one person's feedback into a proposed edit to a spec or a metric (or to their quality profile), kept for that person and
+"""Feedback Learning: turns one person's feedback into a proposed edit to a spec or a metric (or to their quality profile or the weights that rank risks for them), kept for that person and
 never written into a prompt. ESOI Application applies the proposal; Judgment Calls decides whether anyone is asked first. Standard library plus
 ``esoi``."""
 import hashlib
@@ -6,7 +6,7 @@ from typing import Any, Dict, Mapping, Optional
 
 from esoi import implementation
 
-KINDS = {"spec": "spec_edit", "metric": "metric_edit", "quality_profile": "quality_profile_edit"}
+KINDS = {"spec": "spec_edit", "metric": "metric_edit", "quality_profile": "quality_profile_edit", "risk_weights": "risk_weights_edit"}
 #: The structured facts of a turn that mean an input was handled badly, as the consumer reports them (booleans, never read from the words of a reply).
 SIGNALS = ("unmet", "error", "empty_reply", "pushed_back", "unhappy_followup")
 
@@ -28,6 +28,13 @@ class ScopedRecordEdit:
         kind = KINDS.get(str(feedback.get("concerns") or "spec"))
         if kind is None:
             return {"edit": None, "person": person, "unresolved": "the feedback concerns " + str(feedback["concerns"]) + ", which is not a spec, a metric or a quality profile"}
+        if kind == "risk_weights_edit":        # the one weight of one risk class for this person: ``about`` is their weights record, ``field`` the class, ``to`` the weight
+            try:
+                weight = float(feedback["to"])
+            except (TypeError, ValueError):
+                weight = -1.0
+            if weight < 0:
+                return {"edit": None, "person": person, "unresolved": "a risk weight is a number, zero or more"}
         return {"edit": {"kind": kind, "target": str(feedback["about"]), "field": str(feedback["field"]), "value": feedback["to"], "scope": person,
                          "reason": str(feedback.get("text") or "")}, "person": person}
 

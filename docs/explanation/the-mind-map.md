@@ -31,7 +31,7 @@ solution states its role: what it is responsible for, what it is not, and which 
   Guidance. The Subconscious finds and prepares information for the Mind: Cards From Files builds cards, the Context Retriever picks what bears on
   the request and Intuition offers what comes to mind unasked. Critical Thinking turns a request into a metric with a target through Metric
   Translation, applies ESOI through ESOI Application, and checks the result with Goal Completion and Response Quality, which are separate
-  solutions. The Nervous System raises one risk signal with a severity and a reason, and Proactivity says what is due without being asked.
+  solutions. The Nervous System raises its top risk signals, most important first, each with a severity and a reason, and Proactivity says what is due without being asked.
 - **World** is awareness of the outside and interaction with it, and its metrics change with outside systems. Science returns observations a
   reader can cite. Tools groups what the AI can use by category, and every implementation of a category does the same job: Web Search, File
   Reading, File Editing, Connected System Operations and Delegated Agent Sessions. Model Plumbing is the one way every part asks a model (the Model
@@ -56,10 +56,14 @@ arm yet is reported as pending with the reason and not faked.
 Response Quality judges against a profile: a named set of criteria with weights and targets, resolved for each request from the Representative,
 Guidance and Prioritization, with a researched default profile as the fallback.
 
+## Every name is an analogy with a check
+
+The names of the parts (Mind, Subconscious, Higher Mind, Nervous System and the rest) are analogies on purpose. Each is a check that the part does its job and a way for everyone to know what to expect of it. Where a part does not do what its analogy does, the reason is written down. The Nervous System has the first such table: [the Nervous System and its analogy](the-nervous-system-and-its-analogy.md). The other parts follow the same form.
+
 ## Two contracts between containers
 
-The Nervous System and Judgment Calls share one signal contract. The Nervous System raises a risk signal with a severity and a reason, and
-Judgment Calls turns it into a decision for one person: ask, proceed or decline. Feedback adjusts that person's thresholds, so the two never
+The Nervous System and Judgment Calls share one signal contract. The Nervous System raises its top risk signals, most important first, each with a severity and a reason, and
+Judgment Calls turns them into decisions for one person, working down from the most important: ask, proceed or decline. Feedback adjusts that person's thresholds, so the two never
 drift apart.
 
 The Mind has one intake with three sources. What the Subconscious prepares from the system's internal context, what World brings in through
@@ -69,17 +73,26 @@ Science and Tools, and the instructions that apply to the request reach the Mind
 flowchart TB
   SELF["The Self"]
   BODY["Body"]
-  INT["Intelligence"]
   WORLD["World"]
   CON["Consciousness"]
-  SELF --> BODY
-  SELF --> INT
-  SELF --> WORLD
-  SELF --> CON
-  CON -- "authority, priorities, quality profile" --> INT
-  BODY -- "the system's data and integrations" --> INT
-  WORLD -- "outside knowledge, tools and models" --> INT
-  INT -- "risk signal" --> CON
+  subgraph INT["Intelligence"]
+    MIND["Mind"]
+    HIGHER["Higher Mind"]
+    SUB["Subconscious"]
+    CRIT["Critical Thinking"]
+    NERV["Nervous System"]
+    PRO["Proactivity"]
+  end
+  SELF --> BODY & INT & WORLD & CON
+  CON -- "authority, priorities, quality profile" --> MIND
+  BODY -- "the system's data and integrations" --> SUB
+  WORLD -- "outside knowledge, tools and models" --> MIND
+  SUB -- "prepared context" --> MIND
+  HIGHER -- "long view, objectives, guidance" --> MIND
+  PRO -- "what is due" --> MIND
+  CRIT -- "what success means, and whether it was reached" --> MIND
+  NERV -- "top risk signals" --> MIND
+  NERV -- "top risk signals" --> CON
 ```
 
 ## The parts

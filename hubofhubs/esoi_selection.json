@@ -524,7 +524,8 @@
    "verdict": "WIN"
   },
   "modules": {
-   "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate"
+   "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate",
+   "ranked_report": "hubofhubs.intelligence.nervous_system.ranked_report"
   }
  },
  "planner": {

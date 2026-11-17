@@ -136,14 +136,26 @@ A request flows from Consciousness (who is asking, with what authority) to Intel
 flowchart TB
   SELF["The Self"]
   BODY["Body"]
-  INT["Intelligence"]
   WORLD["World"]
   CON["Consciousness"]
+  subgraph INT["Intelligence"]
+    MIND["Mind"]
+    HIGHER["Higher Mind"]
+    SUB["Subconscious"]
+    CRIT["Critical Thinking"]
+    NERV["Nervous System"]
+    PRO["Proactivity"]
+  end
   SELF --> BODY & INT & WORLD & CON
-  CON -- "authority, priorities, quality profile" --> INT
-  BODY -- "the system's data and integrations" --> INT
-  WORLD -- "outside knowledge, tools and models" --> INT
-  INT -- "risk signal" --> CON
+  CON -- "authority, priorities, quality profile" --> MIND
+  BODY -- "the system's data and integrations" --> SUB
+  WORLD -- "outside knowledge, tools and models" --> MIND
+  SUB -- "prepared context" --> MIND
+  HIGHER -- "long view, objectives, guidance" --> MIND
+  PRO -- "what is due" --> MIND
+  CRIT -- "what success means, and whether it was reached" --> MIND
+  NERV -- "top risk signals" --> MIND
+  NERV -- "top risk signals" --> CON
 ```
 
 ### What each part is for
@@ -164,7 +176,7 @@ flowchart TB
 - **Higher Mind**: keeps the AI working toward what matters beyond the request in front of it: Long-Term Memory, Objectives and Guidance.
 - **Subconscious**: finds and prepares the information a request needs, without crossing into another person's data: Context Retriever, Cards From Files and Intuition (useful things that surface unasked).
 - **Critical Thinking**: says what success means and checks it was reached: Metric Translation, Goal Completion, Response Quality and ESOI Application (keeps the system's own specs and scores improving).
-- **Nervous System**: one risk signal before steps that cannot be undone or that belong to a person.
+- **Nervous System**: the top risk signals before steps that cannot be undone or that belong to a person, most important first.
 - **Proactivity**: starts standing work when it is due, without being asked: by calendar period in the person's own time zone, a requested run, an event or elapsed time. With Prioritization it is the foundation of an autopilot ([build one](docs/how-to/build-an-autopilot-on-the-hub.md)).
 
 **World**
