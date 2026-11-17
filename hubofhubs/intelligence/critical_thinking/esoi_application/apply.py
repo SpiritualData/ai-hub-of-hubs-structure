@@ -1,12 +1,13 @@
 """ESOI Application: applies one proposed change to the specs and metrics it is handed, as an edit to a record field and never as a longer prompt,
 and says exactly what changed. Standard library plus ``esoi``."""
+import re
 from typing import Any, Dict, Mapping, Optional
 
 from esoi import implementation
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.interface import RecordsSource
 
-EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile_edit": "profiles", "risk_weights_edit": "risk_weights", "problem_edit": "problems", "ideal_edit": "ideals",
+EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile_edit": "profiles", "risk_weights_edit": "risk_weights", "ask_policy_edit": "policies", "problem_edit": "problems", "ideal_edit": "ideals",
             "implementation_edit": "implementations"}
 ADDING = ("record_add", "milestone_add")
 ADDABLE = ("problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
@@ -28,7 +29,7 @@ class TableRecords:
         rows = self.tables.setdefault(table, {})
         if edit["op"] == "set":
             row = rows[target]
-            before = row[edit["field"]]
+            before = row.get(edit["field"])      # a class-scoped threshold of an ask policy may be new on the row
             row[edit["field"]] = edit["value"]
             return {"status": "applied", "before": before}
         if edit["op"] == "add":
@@ -75,7 +76,7 @@ class RecordFieldEdit:
         if row is None:
             return refused("no " + table + " record named " + repr(edit.get("target")))
         field = str(edit.get("field") or "")
-        if field not in row:
+        if field not in row and not (table == "policies" and re.fullmatch(r"(?:proceed_up_to|decline_from):[a-z_]+", field)):      # a person's first threshold for one risk class adds that field
             return refused(table + " record " + repr(edit.get("target")) + " has no field " + repr(field))
         value = edit.get("value")
         if value is None or not str(value).strip():

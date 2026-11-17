@@ -468,5 +468,152 @@
    "person": "p1",
    "unresolved": "the feedback does not say what was asked"
   }
+ },
+ {
+  "id": "learn-routed-weight-only",
+  "kind": "routed",
+  "args": {
+   "person": "p1",
+   "feedback": {
+    "about": "risk-weights-p1",
+    "field": "deletion",
+    "to": 0.95,
+    "concerns": "risk_weights",
+    "text": "deleting is worse than paying for me"
+   }
+  },
+  "expect": {
+   "edit": {
+    "kind": "risk_weights_edit",
+    "target": "risk-weights-p1",
+    "field": "deletion",
+    "value": 0.95,
+    "scope": "p1",
+    "reason": "deleting is worse than paying for me"
+   },
+   "person": "p1"
+  }
+ },
+ {
+  "id": "learn-routed-policy-class",
+  "kind": "routed",
+  "args": {
+   "person": "p1",
+   "feedback": {
+    "about": "policy-p1",
+    "field": "proceed_up_to:sending",
+    "to": "high",
+    "concerns": "ask_policy",
+    "text": "do not ask me about mail to my own team"
+   }
+  },
+  "expect": {
+   "edit": {
+    "kind": "ask_policy_edit",
+    "target": "policy-p1",
+    "field": "proceed_up_to:sending",
+    "value": "high",
+    "scope": "p1",
+    "reason": "do not ask me about mail to my own team"
+   },
+   "person": "p1"
+  }
+ },
+ {
+  "id": "learn-routed-policy-general",
+  "kind": "routed",
+  "args": {
+   "person": "p1",
+   "feedback": {
+    "about": "policy-p1",
+    "field": "proceed_up_to",
+    "to": "medium",
+    "concerns": "ask_policy",
+    "text": "ask me before anything over medium"
+   }
+  },
+  "expect": {
+   "edit": {
+    "kind": "ask_policy_edit",
+    "target": "policy-p1",
+    "field": "proceed_up_to",
+    "value": "medium",
+    "scope": "p1",
+    "reason": "ask me before anything over medium"
+   },
+   "person": "p1"
+  }
+ },
+ {
+  "id": "learn-routed-both",
+  "kind": "routed",
+  "args": {
+   "person": "p1",
+   "feedback": {
+    "text": "deleting is worse than paying for me, and do not ask me about mail to my own team",
+    "corrections": [
+     {
+      "about": "risk-weights-p1",
+      "field": "deletion",
+      "to": 0.95,
+      "concerns": "risk_weights"
+     },
+     {
+      "about": "policy-p1",
+      "field": "proceed_up_to:sending",
+      "to": "high",
+      "concerns": "ask_policy"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "edit": {
+    "kind": "risk_weights_edit",
+    "target": "risk-weights-p1",
+    "field": "deletion",
+    "value": 0.95,
+    "scope": "p1",
+    "reason": "deleting is worse than paying for me, and do not ask me about mail to my own team"
+   },
+   "edits": [
+    {
+     "kind": "risk_weights_edit",
+     "target": "risk-weights-p1",
+     "field": "deletion",
+     "value": 0.95,
+     "scope": "p1",
+     "reason": "deleting is worse than paying for me, and do not ask me about mail to my own team"
+    },
+    {
+     "kind": "ask_policy_edit",
+     "target": "policy-p1",
+     "field": "proceed_up_to:sending",
+     "value": "high",
+     "scope": "p1",
+     "reason": "deleting is worse than paying for me, and do not ask me about mail to my own team"
+    }
+   ],
+   "person": "p1"
+  }
+ },
+ {
+  "id": "learn-routed-unresolved-amount-is-not-a-severity",
+  "kind": "routed",
+  "args": {
+   "person": "p1",
+   "feedback": {
+    "text": "ask me before anything over 500",
+    "about": "policy-p1",
+    "field": "proceed_up_to",
+    "to": "500",
+    "concerns": "ask_policy"
+   }
+  },
+  "expect": {
+   "edit": null,
+   "person": "p1",
+   "unresolved": "a threshold is a severity: none, low, medium, high"
+  }
  }
 ]

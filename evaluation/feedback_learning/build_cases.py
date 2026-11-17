@@ -1,6 +1,6 @@
 """Rebuild cases.json for Feedback Learning: written feedback from a person and the edit a careful reader would propose from it, or the reason none can be
-proposed. Nineteen cases: six corrections that name a record, a field and a new value (a spec, a metric and a quality profile), two that name a person so the edit
-is scoped to them, and four that are too vague, name nothing or concern something that is not a record, which must come back unresolved, and seven reports of a turn that ended badly (one per signal, two together, a turn handled well and one with no input) that become a proposed new case or come back unresolved.
+proposed. Twenty-four cases: six corrections that name a record, a field and a new value (a spec, a metric and a quality profile), two that name a person so the edit
+is scoped to them, and four that are too vague, name nothing or concern something that is not a record, which must come back unresolved, and seven reports of a turn that ended badly (one per signal, two together, a turn handled well and one with no input) that become a proposed new case or come back unresolved, and five routed corrections (how much a risk matters becomes a risk weight, when to be asked becomes a threshold of the ask policy, one that names both gives both, an amount that is not a severity is not guessed at).
 
     python3 evaluation/feedback_learning/build_cases.py
 
@@ -55,6 +55,22 @@ def main():
             ("handled-well", {"input": "hello", "signals": {"unmet": False, "error": False}}, "no signal says the input was handled badly"),
             ("no-input", {"signals": {"error": True}}, "the feedback does not say what was asked")):
         cases.append({"id": "learn-noticed-unresolved-" + name, "kind": "noticed", "args": {"person": "p1", "feedback": feedback}, "expect": {"edit": None, "person": "p1", "unresolved": why}})
+    # A correction lands where its wording says it belongs: how much a kind of risk matters changes the order of the Nervous System's report (a risk weight); when to be asked
+    # is the threshold of the person's Judgment Calls policy (an ask policy). One that names both yields both, and a threshold that is not a severity is not guessed at.
+    weight = {"about": "risk-weights-p1", "field": "deletion", "to": 0.95, "concerns": "risk_weights"}
+    policy = {"about": "policy-p1", "field": "proceed_up_to:sending", "to": "high", "concerns": "ask_policy"}
+    for name, text, parts in (("weight-only", "deleting is worse than paying for me", [dict(weight)]),
+                              ("policy-class", "do not ask me about mail to my own team", [dict(policy)]),
+                              ("policy-general", "ask me before anything over medium", [{"about": "policy-p1", "field": "proceed_up_to", "to": "medium", "concerns": "ask_policy"}])):
+        part = parts[0]
+        cases.append({"id": "learn-routed-" + name, "kind": "routed", "args": {"person": "p1", "feedback": dict(part, text=text)},
+                      "expect": edit({"risk_weights": "risk_weights_edit", "ask_policy": "ask_policy_edit"}[part["concerns"]], part["about"], part["field"], part["to"], "p1", text)})
+    both_text = "deleting is worse than paying for me, and do not ask me about mail to my own team"
+    first, second = (edit("risk_weights_edit", weight["about"], weight["field"], weight["to"], "p1", both_text)["edit"], edit("ask_policy_edit", policy["about"], policy["field"], policy["to"], "p1", both_text)["edit"])
+    cases.append({"id": "learn-routed-both", "kind": "routed", "args": {"person": "p1", "feedback": {"text": both_text, "corrections": [weight, policy]}},
+                  "expect": {"edit": first, "edits": [first, second], "person": "p1"}})
+    cases.append({"id": "learn-routed-unresolved-amount-is-not-a-severity", "kind": "routed", "args": {"person": "p1", "feedback": {"text": "ask me before anything over 500", "about": "policy-p1", "field": "proceed_up_to", "to": "500", "concerns": "ask_policy"}},
+                  "expect": {"edit": None, "person": "p1", "unresolved": "a threshold is a severity: none, low, medium, high"}})
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")
 

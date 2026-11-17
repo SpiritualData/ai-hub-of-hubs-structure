@@ -1,7 +1,7 @@
 """Judgment Calls: decides, for one person, what to do with a risk signal (or with a flow that ran out of budget or authority): proceed, ask
 or decline. It also owns the **ask timing**: whether the ask blocks (``sync``) or waits (``async``), whether it is batched with other asks,
 and what may continue meanwhile. The decision may be to a human, another agent or a delegate (``to``). A person's own policy comes from
-their Representative's ``authority["ask"]``; the default policy proceeds on none and low, asks on medium and high, and declines nothing.
+their Representative's ``authority["ask"]``; a threshold may be set for one risk class (``proceed_up_to:sending``), which replaces the general one for that class; the default policy proceeds on none and low, asks on medium and high, and declines nothing.
 A risk report (a list of signals, most important first, each with a ``risk_class``) is worked down in order: a class in ``context["handled"]`` is skipped and the first decision that is not proceed is returned.
 Standard library plus the hub and ``esoi``."""
 import dataclasses
@@ -70,6 +70,9 @@ class SeverityPolicy:
         if report is not None:      # a risk report: work down it, most important first
             return work_down(self.decide, report, person, context)
         policy = {**DEFAULT_POLICY, **dict(self.policies.get(person) or {})}
+        for base in ("proceed_up_to", "decline_from"):      # a threshold the person set for one risk class (``proceed_up_to:sending``) outranks their general one
+            if policy.get(f"{base}:{signal.get('risk_class')}"):
+                policy[base] = policy[f"{base}:{signal.get('risk_class')}"]
         reason = str(signal.get("reason") or "")
         stopped = str((context or {}).get("stopped") or "")
         severity = MEDIUM if stopped and RANK[severity_of(signal)] < RANK[MEDIUM] else severity_of(signal)

@@ -36,3 +36,10 @@ def test_a_person_who_proceeds_on_the_first_is_decided_on_the_next_and_all_proce
 
 def test_ask_every_time_works_down_a_report_too():
     assert AskEveryTime().decide(REPORT, "p1", {"handled": ["payment"]})["risk_class"] == "sending"
+
+
+def test_a_threshold_set_for_one_risk_class_replaces_the_general_one_for_that_class_only():
+    policy = SeverityPolicy({"p1": {"proceed_up_to": "low", "proceed_up_to:sending": "high"}})
+    assert policy.decide(REPORT[1], "p1")["decision"] == "proceed" and policy.decide(REPORT[0], "p1")["decision"] == "ask"
+    assert policy.decide(REPORT, "p1")["risk_class"] == "payment"       # in a report each signal is decided on its own class
+    assert SeverityPolicy({"p1": {"decline_from": "high", "decline_from:payment": "none"}}).decide({"severity": "high", "risk_class": "sending"}, "p1")["decision"] == "decline"
