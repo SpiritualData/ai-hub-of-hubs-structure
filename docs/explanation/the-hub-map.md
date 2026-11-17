@@ -1,6 +1,7 @@
-# The mind map
+# The hub map
 
-The hub is organised as a mind. It is a grouping for people; the interfaces do not depend on it, and a call such as
+The hub is organised as a being: a Self that holds it together, a Body, an Intelligence, the World it perceives and acts in, and a
+Consciousness of the people it serves. The Mind is one part of Intelligence, not the whole. The grouping is for people; the interfaces do not depend on it, and a call such as
 `hubofhubs.run("card-store", "rust")` never mentions it.
 
 The picture is one request. The Mind is a stream of consciousness focused on the goal of that request: what the planning and responding
@@ -58,6 +59,17 @@ Guidance and Prioritization, with a researched default profile as the fallback.
 
 ## Every name is an analogy with a check
 
+The whole is an analogy too. A being, not a mind, because the Mind is only the part of Intelligence that plans and responds;
+the Self, Body, World and Consciousness are not inside it. Two containers depart from a living being on purpose:
+
+| What a living being has | What this container is | Same or different, and why |
+|---|---|---|
+| A self that keeps it one whole | The Self: integrity, roles, assembly | Same |
+| A body, its own form | Body: the system's own data, request sources and integrations | Same |
+| Intelligence that understands, plans and checks | Intelligence: Mind, Higher Mind, Subconscious, Critical Thinking, Nervous System, Proactivity | Same |
+| A world it perceives and acts in, outside itself | World: models, tools, science, learning | Same: World is the hub's awareness of the outside and its reach into it, not part of its body |
+| Consciousness, its own awareness | Consciousness: the people the AI works for and acts as | Different. An AI that acts for people takes its authority, priorities and consent from them, so the awareness that steers it is theirs |
+
 The names of the parts (Mind, Subconscious, Higher Mind, Nervous System and the rest) are analogies on purpose. Each is a check that the part does its job and a way for everyone to know what to expect of it. Where a part does not do what its analogy does, the reason is written down. The Nervous System has the first such table: [the Nervous System and its analogy](the-nervous-system-and-its-analogy.md). The other parts follow the same form.
 
 ## Two contracts between containers
@@ -100,7 +112,7 @@ flowchart TB
 The table below is generated from the records. Names lead, each part says what it is inside, and the id is the handle a call uses.
 
 <!-- seats:start -->
-| Part of the mind | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |
+| Part | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |
 |---|---|---|---|---|---|---|
 | The Self | the hub | 0 | 0 | 0 | none | `the-self` |
 | Integrity | The Self | 3 | 2 | 12 | 2026-10-30 | `system-integrity` |

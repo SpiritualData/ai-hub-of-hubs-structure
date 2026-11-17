@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**66 solutions** in the full hierarchy, with **172 alternative implementations** and **94 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**66 solutions** in the full hierarchy, with **173 alternative implementations** and **94 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -120,9 +120,9 @@ How current models do exact-answer competition maths, one prompt for all. Score:
 In use: none of these rows directly; Model Tier Chooser picks among them by its own metric, and these rows are the hub's own check of the candidates.
 <!-- compared:end -->
 
-## The hub as a mind
+## The hub as a being
 
-The hub is drawn as a mind so you can follow one request through it. Five containers hold the parts. Each is named for the kind of change that moves its scores:
+The hub is organised as a being so you can follow one request through it. The Mind is one part of its Intelligence. Five containers hold the parts. Each is named for the kind of change that moves its scores:
 
 - **The Self** keeps all the parts working as one honest whole.
 - **Body** is the particular system the AI lives in: where its data is, where its requests come from, which integrations it already depends on.
@@ -192,7 +192,7 @@ flowchart TB
 - **Prioritization**: turns the priorities a person states or implies into scores the system can optimize, and orders three things for them with a reason for each place: the work the AI starts unasked, the asks it puts to the person (what they unblock first, no more at once than a batch limit) and the person's goals (the milestones of their solutions).
 - **Request Intake**: takes in each request once, from wherever the system listens.
 
-Every part is reached by its id, such as `hubofhubs.run("card-store", "rust")`. The full table of parts, with their research, is on [the mind map](docs/explanation/the-mind-map.md).
+Every part is reached by its id, such as `hubofhubs.run("card-store", "rust")`. The full table of parts, with their research, is on [the hub map](docs/explanation/the-hub-map.md).
 
 ## Every id the same way
 

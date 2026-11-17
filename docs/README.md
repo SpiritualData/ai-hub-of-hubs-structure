@@ -32,7 +32,7 @@ The pages are in four folders by what they are for. Start with the tutorial.
 - [How we measure](explanation/how-we-measure.md)
 - [Compared with other projects](explanation/compared.md)
 - [Glossary](explanation/glossary.md)
-- [The mind map](explanation/the-mind-map.md)
+- [The hub map](explanation/the-hub-map.md)
 - [Resolution design](explanation/resolution-design.md)
 - [The front door on a plain install](explanation/the-front-door-on-a-plain-install.md)
 - [Scholarly search](explanation/science-search.md)

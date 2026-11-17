@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The hub is described as a being, not a mind (2026-11-17): the Mind is one part of Intelligence, so the whole is named for all five containers. `docs/explanation/the-mind-map.md` is now `docs/explanation/the-hub-map.md`, with a table of where the being analogy departs (World, Consciousness), and the generated parts table heads its first column "Part".
+
 ## 0.7.6 (2026-11-15)
 
 - Proactivity says when work is next due (2026-11-15): `next_due(schedule, now, count)` (also `Proactive.next_due(schedules, now, count)` on both arms, exported from `hubofhubs.api` with `Recurrence`) answers with the next times a schedule becomes due, from the same rule `due` uses, so a screen's "next run" and a scheduler cannot disagree. A schedule may carry a `recurrence`: `cadence` daily, weekly, monthly, quarterly or yearly and the day `on` of its period (weekly `days`; monthly `{"month_day": 1..31 or "last"}` or `{"nth": 1|2|3|4|"last", "weekday"}`; quarterly adds `start_month`; yearly adds `month`; a month shorter than the day runs on its last day), with `run_time`, `time_zone` and `grace_minutes` as a `window` has. The `window` and bare `cadence` schedules are unchanged; `quarterly` and `yearly` are new cadence values for the bare form.

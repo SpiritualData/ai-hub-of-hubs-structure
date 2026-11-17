@@ -42,7 +42,7 @@ def seat_summary(folder=None, seats=None, link="../reference/registry.md"):
     hubs = registry.read("hubs.csv", folder)
     findings = registry.read("hub_findings.csv", folder)
     seats = seats or [(s, s, "") for s in dict.fromkeys(r["seat"] for r in hubs)]
-    lines = ["| Part of the mind | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |", "|---|---|---|---|---|---|---|"]
+    lines = ["| Part | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |", "|---|---|---|---|---|---|---|"]
     for seat, part, inside in (tuple(s) + ("",) * (3 - len(s)) for s in seats):
         mine = [r for r in hubs if r["seat"] == seat]
         found = sum(len(registry.findings_of(r, findings)) for r in mine)

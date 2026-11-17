@@ -59,7 +59,7 @@ def test_generated_files_are_current():
 def test_readme_stays_small():
     readme = (status.ROOT / "README.md").read_text()
     assert len(readme.splitlines()) <= 230
-    page = (status.ROOT / "docs" / "explanation" / "the-mind-map.md").read_text()   # the seats table lives on the mind map page
+    page = (status.ROOT / "docs" / "explanation" / "the-hub-map.md").read_text()   # the seats table lives on the hub map page
     assert status.rewrite(page, status.build()) == page
 
 

@@ -18,7 +18,7 @@ from hubofhubs.self.integrity import evidence_summary, readme_compared, render_d
 
 TARGETS = (("README.md", readme_compared.COUNTS_BEGIN, readme_compared.COUNTS_END),
            ("README.md", readme_compared.COMPARED_BEGIN, readme_compared.COMPARED_END),
-           ("docs/explanation/the-mind-map.md", render_docs.STATUS_BEGIN, render_docs.STATUS_END),
+           ("docs/explanation/the-hub-map.md", render_docs.STATUS_BEGIN, render_docs.STATUS_END),
            ("docs/reference/registry.md", render_docs.DETAIL_BEGIN, render_docs.DETAIL_END),
            ("docs/reference/status.md", render_docs.CONTAINERS_BEGIN, render_docs.CONTAINERS_END),
            ("docs/reference/status.md", evidence_summary.HEADLINE_BEGIN, evidence_summary.HEADLINE_END),
@@ -46,7 +46,7 @@ def names_by_id():
 
 
 def seats():
-    """``(seat id, part of the mind, the part it is inside)`` for each part in ``evidence_summary.MIND_TREE``, in the order of the tree, named by
+    """``(seat id, part of the hub, the part it is inside)`` for each part in ``evidence_summary.MIND_TREE``, in the order of the tree, named by
     the records tree (``esoi.read_tree``). A part with no researched area still appears, with 0."""
     names = names_by_id()
     return [(sid, names[sid], names[inside] if inside else "") for sid, inside in evidence_summary.MIND_TREE if sid in names]
