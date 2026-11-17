@@ -134,17 +134,9 @@ A request flows from Consciousness (who is asking, with what authority) to Intel
 
 ```mermaid
 flowchart TB
-  SELF["The Self"]
-  BODY["Body"]
-  WORLD["World"]
-  CON["Consciousness"]
+  SELF["The Self"]; BODY["Body"]; WORLD["World"]; CON["Consciousness"]
   subgraph INT["Intelligence"]
-    MIND["Mind"]
-    HIGHER["Higher Mind"]
-    SUB["Subconscious"]
-    CRIT["Critical Thinking"]
-    NERV["Nervous System"]
-    PRO["Proactivity"]
+    MIND["Mind"]; HIGHER["Higher Mind"]; SUB["Subconscious"]; CRIT["Critical Thinking"]; NERV["Nervous System"]; PRO["Proactivity"]
   end
   SELF --> BODY & INT & WORLD & CON
   CON -- "authority, priorities, quality profile" --> MIND
