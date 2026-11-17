@@ -8,7 +8,7 @@ Part of [How the AI processes information](../README.md)
 
 ## Nervous System (`nervous-system`)
 
-- Out of scope: Deciding whether to ask a particular person (Judgment Calls does that), routing a run (the Planner and Delegation do that), carrying out the step (the tools do that) and learning a person's weights from feedback (Feedback Learning proposes them, Representatives hold them).
+- Out of scope: Deciding whether to ask a particular person (Judgment Calls does that, with the person's thresholds), ordering work, asks and goals or the fatigue of being asked too often (Prioritization does that; it may read the inaction cost as an item's risk severity), routing a run (the Planner and Delegation do that), carrying out the step (the tools do that) and learning a person's weights from feedback (Feedback Learning proposes them, Representatives hold them).
 - Delegates to: judgment-calls, representatives
 - Entry call: `hubofhubs.run("nervous-system", 'delete the old backup folder')`
 - Selected implementation: Consent gate (`consent_gate`)

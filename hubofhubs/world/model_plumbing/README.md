@@ -10,6 +10,10 @@ This sub-intent arises as the implementation `model-plumbing:via_vendor` of its 
 
 Model Plumbing is how every part asks a model. Model Tier Chooser picks, per tier, the model that did the most passing work per unit of cost. Vendor Model Caller asks that vendor and steps to the next provider when one fails.
 
+## Running experiments
+
+1. `exp-watch-model-releases` Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-11-23)
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -77,6 +81,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Multi-provider router | `vendor-model-caller:multi_provider` | [hubofhubs/world/model_plumbing/vendor_model_caller/router.py](vendor_model_caller/router.py) |  |
 | OpenAI provider | `vendor-model-caller:openai` | [hubofhubs/world/model_plumbing/vendor_model_caller/openai.py](vendor_model_caller/openai.py) |  |
 | Claude Code CLI | `vendor-model-caller:claude_cli` | [hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli.py](vendor_model_caller/claude_cli.py) |  |
+
+### Experiments
+
+- `exp-watch-model-releases` (running, from 2026-11-16, reevaluate 2026-11-23): Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? Held fixed: refresh every 7 days; size = quick; a model enters only through the tier metrics.
 
 ### Metrics
 

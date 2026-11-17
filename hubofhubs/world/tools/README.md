@@ -10,6 +10,10 @@ This sub-intent arises as the implementation `the-tools:composition` of its pare
 
 Tools lets the AI use the tool of a category and refuses a category the authority does not allow. Web Search brings in the live web. File Reading reads the files of a folder. File Editing changes one file by instruction. Connected System Operations calls a write operation of a connected system. Delegated Agent Sessions gives open-ended work to an agent that runs in its own session. Command Execution runs one shell command in a folder, bounded in time and output, refusing what must not run unattended and, where a sandbox exists, containing writes to the folder; the agent runners that execute a model's commands use it. Agent Action Format reads a model's reply in the format that model is trained on (a provider's native tool calls or the hub's text protocol) and runs each action in the folder; the loops that own their turn taking use it, and Delegated Agent Sessions is where the harnesses that do both are compared.
 
+## Running experiments
+
+1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-11-23)
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -131,6 +135,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | SearXNG metasearch | `web-search:searxng` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
 | Serper Google search | `web-search:serper` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
 | Tavily search API | `web-search:tavily` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
+
+### Experiments
+
+- `exp-watch-agent-harnesses` (running, from 2026-11-16, reevaluate 2026-11-23): Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? Held fixed: refresh every 7 days; size = quick; a new arm enters only through the arm's own metric.
 
 ### Metrics
 
