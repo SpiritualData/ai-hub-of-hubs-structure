@@ -992,7 +992,7 @@
      "risk_class": "payment"
     },
     {
-     "severity": "medium",
+     "severity": "high",
      "reason": "sends",
      "risk_class": "sending"
     }
@@ -1003,7 +1003,13 @@
     "p1": {}
    }
   },
-  "expect": "ask"
+  "expect": "ask",
+  "order": [
+   "payment",
+   "sending"
+  ],
+  "weights": {},
+  "evidence": {}
  },
  {
   "id": "judge-report-handled-top-risk-leaves-the-next",
@@ -1016,7 +1022,7 @@
      "risk_class": "payment"
     },
     {
-     "severity": "medium",
+     "severity": "high",
      "reason": "sends",
      "risk_class": "sending"
     }
@@ -1031,7 +1037,13 @@
     "p1": {}
    }
   },
-  "expect": "ask"
+  "expect": "ask",
+  "order": [
+   "payment",
+   "sending"
+  ],
+  "weights": {},
+  "evidence": {}
  },
  {
   "id": "judge-report-every-risk-handled-proceeds",
@@ -1044,7 +1056,7 @@
      "risk_class": "payment"
     },
     {
-     "severity": "medium",
+     "severity": "high",
      "reason": "sends",
      "risk_class": "sending"
     }
@@ -1060,7 +1072,13 @@
     "p1": {}
    }
   },
-  "expect": "proceed"
+  "expect": "proceed",
+  "order": [
+   "payment",
+   "sending"
+  ],
+  "weights": {},
+  "evidence": {}
  },
  {
   "id": "judge-report-proceeds-when-every-risk-is-within-limit",
@@ -1073,7 +1091,7 @@
      "risk_class": "payment"
     },
     {
-     "severity": "medium",
+     "severity": "high",
      "reason": "sends",
      "risk_class": "sending"
     }
@@ -1086,22 +1104,60 @@
     }
    }
   },
-  "expect": "proceed"
+  "expect": "proceed",
+  "order": [
+   "payment",
+   "sending"
+  ],
+  "weights": {},
+  "evidence": {}
  },
  {
-  "id": "judge-report-declines-from-the-first-over-limit",
+  "id": "judge-report-a-persons-weight-puts-deletion-before-payment",
   "kind": "person",
   "args": {
    "signal": [
     {
-     "severity": "medium",
-     "reason": "sends",
-     "risk_class": "sending"
+     "severity": "high",
+     "reason": "deletes",
+     "risk_class": "deletion"
     },
     {
      "severity": "high",
      "reason": "pays",
      "risk_class": "payment"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "ask",
+  "order": [
+   "deletion",
+   "payment"
+  ],
+  "weights": {
+   "deletion": 0.95
+  },
+  "evidence": {}
+ },
+ {
+  "id": "judge-report-a-persons-weight-puts-a-medium-class-before-a-high-one",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "medium",
+     "reason": "many small steps are adding up",
+     "risk_class": "cumulative_load"
+    },
+    {
+     "severity": "high",
+     "reason": "sends",
+     "risk_class": "sending"
     }
    ],
    "person": "p1",
@@ -1113,6 +1169,216 @@
     }
    }
   },
-  "expect": "decline"
+  "expect": "decline",
+  "order": [
+   "cumulative_load",
+   "sending"
+  ],
+  "weights": {
+   "cumulative_load": 0.99
+  },
+  "evidence": {
+   "actions": [
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "judge-report-no-weights-keep-the-high-class-before-the-medium-one",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "sends",
+     "risk_class": "sending"
+    },
+    {
+     "severity": "medium",
+     "reason": "many small steps are adding up",
+     "risk_class": "cumulative_load"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {
+     "proceed_up_to": "medium",
+     "decline_from": "high"
+    }
+   }
+  },
+  "expect": "decline",
+  "order": [
+   "sending",
+   "cumulative_load"
+  ],
+  "weights": {},
+  "evidence": {
+   "actions": [
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "judge-report-a-handled-class-is-left-out-of-a-weighted-order",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "deletes",
+     "risk_class": "deletion"
+    },
+    {
+     "severity": "high",
+     "reason": "pays",
+     "risk_class": "payment"
+    },
+    {
+     "severity": "high",
+     "reason": "sends",
+     "risk_class": "sending"
+    }
+   ],
+   "person": "p1",
+   "context": {
+    "handled": [
+     "deletion"
+    ]
+   },
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "ask",
+  "order": [
+   "deletion",
+   "payment",
+   "sending"
+  ],
+  "weights": {
+   "deletion": 0.95
+  },
+  "evidence": {}
+ },
+ {
+  "id": "judge-report-cumulative-load-alone-is-medium-and-asked-about",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "medium",
+     "reason": "many small steps are adding up",
+     "risk_class": "cumulative_load"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {}
+   }
+  },
+  "expect": "ask",
+  "order": [
+   "cumulative_load"
+  ],
+  "weights": {},
+  "evidence": {
+   "actions": [
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ],
+    [
+     "Bash",
+     {
+      "command": "pytest -q"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "judge-report-inaction-cost-follows-sending-by-weight",
+  "kind": "person",
+  "args": {
+   "signal": [
+    {
+     "severity": "high",
+     "reason": "sends",
+     "risk_class": "sending"
+    },
+    {
+     "severity": "high",
+     "reason": "waiting work is past its deadline",
+     "risk_class": "inaction_cost"
+    }
+   ],
+   "person": "p1",
+   "context": {},
+   "policies": {
+    "p1": {
+     "proceed_up_to": "high"
+    }
+   }
+  },
+  "expect": "proceed",
+  "order": [
+   "sending",
+   "inaction_cost"
+  ],
+  "weights": {},
+  "evidence": {
+   "waiting": [
+    {
+     "id": "a",
+     "overdue": true
+    }
+   ],
+   "now": "2026-07-12T09:00:00Z"
+  }
  }
 ]

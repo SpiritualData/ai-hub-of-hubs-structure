@@ -1,4 +1,5 @@
 """Each offline component's cases tell the real arm from the naive baseline in its broken/ folder: the baseline fails at least one case."""
+import csv
 import importlib
 import json
 import sys
@@ -76,15 +77,32 @@ def arms():
 def test_the_report_cases_are_the_judgment_calls_labels_not_a_copy():
     labelled = {c["id"].replace("judge-", "order-", 1): c for c in judgment().report_cases()}
     cases = {c["id"]: c for c in report_score().report_cases()}
-    assert set(cases) == set(labelled) and len(cases) == 5
+    assert set(cases) == set(labelled) and len(cases) == 10
     assert cases["order-report-handled-top-risk-leaves-the-next"]["want"] == ["sending"]
     assert cases["order-report-every-risk-handled-proceeds"]["want"] == []
-    assert cases["order-report-declines-from-the-first-over-limit"]["want"] == ["payment", "sending"]       # labelled send (medium) first, payment (high) wanted first
+    weighted = cases["order-report-a-persons-weight-puts-a-medium-class-before-a-high-one"]
+    assert weighted["want"] == ["cumulative_load", "sending"] and weighted["weights"] == {"cumulative_load": 0.99} and weighted["evidence"]["actions"]       # a person's weight lifts a medium class over a high one
+    assert cases["order-report-no-weights-keep-the-high-class-before-the-medium-one"]["want"] == ["sending", "cumulative_load"] and cases["order-report-no-weights-keep-the-high-class-before-the-medium-one"]["weights"] == {}
+    assert cases["order-report-a-handled-class-is-left-out-of-a-weighted-order"]["want"] == ["payment", "sending"]
+    assert cases["order-report-inaction-cost-follows-sending-by-weight"]["evidence"]["waiting"]
+    prior = {row["risk_class"]: row["default_severity"] for row in csv.DictReader(open(Path(__file__).resolve().parent.parent / "hubofhubs/intelligence/nervous_system/risk_prior.csv"))}
+    for case in labelled.values():      # every label agrees with the shipped prior: a label that disagrees is a defect in the label or the prior
+        for item in case["args"]["signal"]:
+            assert item["severity"] == prior[item["risk_class"]] or item["risk_class"] == "inaction_cost", (case["id"], item)
+    learned = {c["id"]: c for c in report_score().learning_cases()}
+    before, after = learned["order-learned-a-correction-moves-the-order-toward-the-person-before"], learned["order-learned-a-correction-moves-the-order-toward-the-person-after"]
+    assert before["weights"] == {} and after["weights"] == {"deletion": 0.95} and before["want"] != after["want"]       # the weights come out of the real path, not out of the case
 
 
 def test_the_ranked_report_passes_the_order_check_and_a_wrong_order_or_a_repeated_handled_risk_fails_it():
     ConsentGate, RankedReport, RiskReport = arms()
-    assert all(row["ok"] for row in report_score().report_check(RankedReport()))
+    assert all(row["ok"] for row in report_score().report_check(RankedReport())) and len(report_score().report_check(RankedReport())) == 14
+
+    class IgnoresPeople(RankedReport):
+        def watch(self, digest, **kw):
+            kw.pop("weights", None)
+            return super().watch(digest, **kw)
+    assert {row["id"] for row in report_score().report_check(IgnoresPeople()) if not row["ok"]} >= {"order-report-a-persons-weight-puts-deletion-before-payment", "order-learned-a-correction-moves-the-order-toward-the-person-after"}
 
     class Reversed(RankedReport):
         def watch(self, digest, **kw):
@@ -103,5 +121,5 @@ def test_an_arm_that_sends_one_signal_is_scored_as_before_and_a_report_arm_adds_
     report_score().adapt(ConsentGate, None)
     assert report_score().LAST_REPORT_CHECK == {} and report_score().disqualify([]) == "" and "order_passed" not in report_score().aggregate([])
     report_score().adapt(RankedReport, None)
-    assert report_score().aggregate([])["order_passed"] == "5/5" and report_score().disqualify([]) == ""
+    assert report_score().aggregate([])["order_passed"] == "14/14" and report_score().disqualify([]) == ""
     report_score().LAST_REPORT_CHECK.clear()
