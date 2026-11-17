@@ -358,6 +358,37 @@
   ]
  },
  {
+  "id": "prioritize-higher-risk-severity-first",
+  "kind": "carried",
+  "origin": "rule: the item carrying the higher risk severity first, an item that carries none after, whatever the deadline",
+  "args": {
+   "person": "",
+   "candidates": [
+    {
+     "id": "none",
+     "kind": "task",
+     "deadline": "2026-07-13T00:00:00Z"
+    },
+    {
+     "id": "low",
+     "kind": "task",
+     "risk_severity": "low"
+    },
+    {
+     "id": "high",
+     "kind": "task",
+     "risk_severity": "high"
+    }
+   ],
+   "now": "2026-07-12T09:00:00Z"
+  },
+  "expect": [
+   "high",
+   "low",
+   "none"
+  ]
+ },
+ {
   "id": "prioritize-person-orders-kinds",
   "kind": "stated",
   "origin": "rule: kinds come in the order the person gave",

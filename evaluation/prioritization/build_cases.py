@@ -4,7 +4,7 @@ code and tests. The expected order is written by hand from the rule, never produ
 
 Families (the ``kind`` of a case, reported separately):
   rank      the person's own rank: ranked first ascending (0 is highest), unranked after in the order given, and before the deadline.
-  carried   fields the data carries: nearest deadline first (undated last), oldest ask first, more people waiting first, longest since a nudge first, a blocked
+  carried   fields the data carries: nearest deadline first (undated last), oldest ask first, more people waiting first, longest since a nudge first, a higher risk severity first, a blocked
             item after the unblocked.
   stated    what the person said: the order of kinds, an explicit order with a deferral, feedback that implies sooner or later, a not-before time, only some kinds.
 
@@ -112,6 +112,8 @@ def main():
                       [item("recent", last_nudged_at="2026-07-11T00:00:00Z"), item("old", last_nudged_at="2026-07-01T00:00:00Z"), item("never")], ["never", "old", "recent"]))
     cases.append(case("blocked-after-unblocked", "carried", "an item that waits for a present item comes after the unblocked",
                       [item("b", blocked_by=["a"]), item("a"), item("c")], ["a", "c", "b"]))
+    cases.append(case("higher-risk-severity-first", "carried", "the item carrying the higher risk severity first, an item that carries none after, whatever the deadline",
+                      [item("none", deadline="2026-07-13T00:00:00Z"), item("low", risk_severity="low"), item("high", risk_severity="high")], ["high", "low", "none"]))
     cases.append(case("person-orders-kinds", "stated", "kinds come in the order the person gave",
                       [item("n1", "note"), item("t1"), item("a1", "ask")], ["a1", "n1", "t1"], stated={"kind_order": ["ask", "note"]}))
     cases.append(case("person-order-then-deferral", "stated", "the person's order first, what they deferred last",

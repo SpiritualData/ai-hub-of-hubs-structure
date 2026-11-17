@@ -34,6 +34,7 @@ FIELDS: Mapping[str, str] = {
     "met": "true, or the ISO time, when the milestone has been reached; a met milestone is no longer a priority",
     "metric": "the metric value the milestone targets; absent for a milestone that is not strictly measured (it is ordered all the same)",
     "ends_at": "ISO time after which the milestone is no longer a priority (its end condition)",
+    "risk_severity": "none, low, medium or high: the risk the item carries or the cost of leaving it waiting (the Nervous System's inaction_cost, for one); higher first, after the person's own rank, absent counts as none",
     "request": "what to run for it when it is chosen",
     "title": "what it is, for the reason and the milestone",
 }

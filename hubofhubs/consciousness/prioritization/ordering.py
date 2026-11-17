@@ -3,7 +3,7 @@ reason and metric-ready priority), ``held`` (items the person's constraints keep
 
 ``stated_fields`` orders by the fields a candidate carries and what the person stated: the person's pins first and what they deferred last, what their
 feedback implies next to those, then the kind in the order the person or consumer gave, a blocked item after the unblocked, the person's own rank (ranked
-first, ascending, unranked after in the order given), the earlier deadline, the earlier ask, the more people waiting, and the longer since a nudge. Ties keep
+first, ascending, unranked after in the order given), the higher ``risk_severity`` (when the data carries one, such as the Nervous System's inaction cost), the earlier deadline, the earlier ask, the more people waiting, and the longer since a nudge. Ties keep
 the order given. ``as_given`` keeps the order given: the bound the first arm has to beat.
 
 A call names its ``subject`` (``work``, ``asks`` or ``goals``, see ``types.SUBJECTS``). The person's stated order, deferrals, feedback and kind order come first for
@@ -21,6 +21,7 @@ from esoi import implementation
 from hubofhubs.consciousness.prioritization.signals import unblocks_of
 from hubofhubs.consciousness.prioritization.types import SUBJECTS, Ranked, Stated
 
+SEVERITY = {"none": 0, "low": 1, "medium": 2, "high": 3}
 NEVER = datetime.max.replace(tzinfo=timezone.utc)
 
 
@@ -150,6 +151,9 @@ class StatedFields:
         rank_key = (0, int(own)) if isinstance(own, int) and not isinstance(own, bool) else (1, 0)
         if rank_key[0] == 0:
             why.append(f"ranked {own}")
+        risk = SEVERITY.get(str(item.get("risk_severity") or "").lower(), 0)
+        if risk:
+            why.append(f"risk severity {item['risk_severity']}")
         deadline = moment(item.get("deadline"))
         if deadline is not None:
             why.append(f"due {item['deadline']}" + (" and overdue" if deadline < now else ""))
@@ -168,12 +172,12 @@ class StatedFields:
             minutes = effort if isinstance(effort, (int, float)) and not isinstance(effort, bool) else float("inf")
             if minutes != float("inf"):
                 why.append(f"takes about {effort} minutes")
-            return (stance, spot, tier, blocked, rank_key, -freed, deadline or NEVER, -waiting, minutes, asked or NEVER, nudged, index), why
+            return (stance, spot, tier, blocked, rank_key, -risk, -freed, deadline or NEVER, -waiting, minutes, asked or NEVER, nudged, index), why
         if subject == "goals":
             freed = unblocks_of(item, candidates)
             if freed:
                 why.append(f"reaching it frees {freed} other milestone{'s' if freed != 1 else ''}")
             if item.get("solution"):
                 why.append(f"a milestone of {item['solution']}")
-            return (stance, spot, tier, blocked, rank_key, -freed, deadline or NEVER, index), why
-        return (stance, spot, tier, blocked, rank_key, deadline or NEVER, asked or NEVER, -waiting, nudged, index), why
+            return (stance, spot, tier, blocked, rank_key, -risk, -freed, deadline or NEVER, index), why
+        return (stance, spot, tier, blocked, rank_key, -risk, deadline or NEVER, asked or NEVER, -waiting, nudged, index), why

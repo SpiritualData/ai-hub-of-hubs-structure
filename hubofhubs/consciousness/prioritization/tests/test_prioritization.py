@@ -121,3 +121,13 @@ def test_what_the_person_said_about_a_solution_or_intent_counts_for_its_mileston
 def test_a_subject_the_seat_does_not_know_is_refused():
     with pytest.raises(ValueError):
         StatedFields().prioritize(candidates=ASKS, subject="chores")
+
+
+def test_an_item_carrying_a_risk_severity_comes_before_one_that_carries_none_for_every_subject():
+    items = [{"id": "none", "kind": "ask"}, {"id": "low", "kind": "ask", "risk_severity": "low"}, {"id": "high", "kind": "ask", "risk_severity": "high"}]
+    for subject in ("work", "asks", "goals"):
+        out = StatedFields().prioritize(candidates=items, now=NOW, subject=subject)
+        assert ordered_ids(out["ordered"]) == ["high", "low", "none"]
+    assert "risk severity high" in StatedFields().prioritize(candidates=items, now=NOW)["ordered"][0]["reason"]
+    ranked = [{"id": "own", "kind": "ask", "rank": 0}, {"id": "risky", "kind": "ask", "risk_severity": "high"}]
+    assert ordered_ids(StatedFields().prioritize(candidates=ranked, now=NOW)["ordered"]) == ["own", "risky"]       # the person's own rank still comes first
