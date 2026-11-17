@@ -62,6 +62,15 @@ The best arm can depend on the model and the harness. Each run records both, and
 circumstance when the results show it (`esoi.optimization.leaderboard.circumstances`). "No add-on" is always an arm of an additive seat, so an
 add-on has to earn its place over the model and harness as they are.
 
+## Cost and time count against accuracy
+
+An arm is only worth using when it earns what it costs. So each solution's metric weighs accuracy, cost and time together, through a
+`[balance.<component>]` section in `esoi.toml`: the library's default weights and a budget for what one case is worth in dollars and
+seconds. A component whose arms call a paid model and has no recorded cost per case yet carries a waiver row in `esoi/waivers.csv`
+instead, with the reason and what ends it (the first run that records a cost). A balance is fixed before an arm is scored and is never
+changed to move a result. `tests/test_metric_cost_balance.py` fails a scored component with neither. The idea is explained in
+"When metrics are run" in the esoi documentation (`when-metrics-are-run`).
+
 ## What counts as an alternative
 
 The README headline counts distinct arms (an arm that appears in two stages of one area counts once) that have a recorded whole run

@@ -1,4 +1,8 @@
-"""The hub's own esoi rule, named in ``esoi.toml`` as a plugin (``esoi rules`` lists it with esoi's own).
+"""The hub's own esoi rules, named in ``esoi.toml`` as a plugin (``esoi rules`` lists them with esoi's own).
+
+B1: every solution's metric weighs cost and time against accuracy. A component under ``evaluation/`` with a ``score.py`` has ``[balance.<component>]`` in ``esoi.toml`` or
+a B1 waiver in ``esoi/waivers.csv`` (path = the component folder name, reason = why no balance yet and what ends it).
+
 
 L1: research that informs the hub is recorded as an investigation. A registry finding (a row of ``hubofhubs/registry/hub_findings.csv``) researched on or after
 ``[rules.L1] since`` names an investigation that exists (its own ``investigation_id``, or the one linked to its area and day), and every kept item of every
@@ -54,5 +58,18 @@ def research_recorded(ctx: Context) -> List[str]:
     return []
 
 
-RULES = [RuleGroup({"L1": "Research that informs a registry finding is recorded as an investigation: a finding researched on or after `[rules.L1] since` names an investigation "
+def cost_balance(ctx: Context) -> List[str]:
+    """B1: a scored component with neither a balance section nor a waiver."""
+    import tomllib
+    root = ctx.root
+    balanced = set(tomllib.loads((root / "esoi.toml").read_text(encoding="utf-8")).get("balance", {}))
+    out: List[str] = []
+    for folder in sorted((root / "evaluation").iterdir()):
+        if folder.is_dir() and (folder / "score.py").is_file() and folder.name not in balanced and not ctx.waived("B1", folder.name):
+            out.append(f"B1 {folder.name}: the metric has no [balance.{folder.name}] in esoi.toml and no waiver; add the balance (library default weights, budgets fixed before any arm is scored) or a B1 row in esoi/waivers.csv with the reason and what ends it")
+    return out
+
+
+RULES = [RuleGroup({"B1": "Every scored component under evaluation/ weighs cost and time against accuracy: a `[balance.<component>]` in esoi.toml or a waiver row with a reason and an end condition."}, cost_balance),
+         RuleGroup({"L1": "Research that informs a registry finding is recorded as an investigation: a finding researched on or after `[rules.L1] since` names an investigation "
                           "that exists, and every kept item has a source (advisory until `fail_from`)."}, research_recorded)]

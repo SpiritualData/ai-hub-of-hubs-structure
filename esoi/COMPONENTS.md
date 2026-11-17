@@ -6,7 +6,7 @@ Edit the CSV, never this file. The rules are listed by `esoi rules`.
 | Component | Handle | Layer | Role | Serves |
 |---|---|---|---|---|
 | Records and top intent | `esoi-records` | docs | The intent, problems, ideals, solutions, implementations and metrics records, their generated docs and the checker configuration | assembler |
-| Status script | `status-script` | scripts | Rewrites the status block of README.md from the records, and its test,  also the hub's own esoi rule L1 (research is recorded as an investigation) and its test | research-freshness-reader |
+| Status script | `status-script` | scripts | Rewrites the status block of README.md from the records, and its test,  also the hub's own esoi rule L1 (research is recorded as an investigation) and its test,  also its rule B1 (every metric weighs cost and time, or a waiver) and test | research-freshness-reader |
 | Registry and docs | `hub-registry` | docs | The registry of hubs (areas, researched candidates, each consumer hub connections and hand-wired services), the example lane config and the guides | research-freshness-reader, the-tools, hands |
 | The Self code | `hub-the-self` | core | The Self: the assembly, the flow of a whole response, and Integrity. | role-understanding, system-integrity, assembler, the-self |
 | Body code | `hub-the-body` | core | Body: internal context, the card store, run records and intake sources. | card-store, intake-sources, internal-context, the-body |

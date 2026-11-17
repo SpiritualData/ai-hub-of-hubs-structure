@@ -1,6 +1,6 @@
 # esoi configuration for ai-hub-of-hubs-structure.
 package = "hubofhubs"
-plugins = ["scripts/esoi_rules.py"]   # the hub's own rule L1 (research is recorded as an investigation)
+plugins = ["scripts/esoi_rules.py"]   # the hub's own rules L1 (research is recorded as an investigation) and B1 (cost balance)
 layers = ["core"]
 other_layers = ["docs", "tests", "scripts", "evaluation", "vendor"]   # vendor: third-party code kept as its authors wrote it (a folder named vendor; esoi asks it no docstring and finds no port in it)
 max_lines = 1500
@@ -374,6 +374,136 @@ seconds_per_case = 2
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.002
 seconds_per_case = 5
+
+# Cost and time balance of the components below (esoi/balance.py): every solution's metric weighs what an arm costs and how long it takes against its accuracy, so an arm is only worth
+# using when it earns its cost. The weights are the library's defaults and every budget was fixed before any arm was scored, never tuned on a score. A component whose arms call a paid
+# model and has no recorded cost per case has a waiver row in esoi/waivers.csv instead (rule B1, checked by scripts/esoi_rules.py), with what ends it. tests/test_metric_cost_balance.py fails a scored component with neither.
+
+# agent-action-format: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.agent_action_format]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# assemble-the-whole: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.assemble_the_whole]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# card-store: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.card_store]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# command-execution: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.command_execution]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# esoi-application: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.esoi_application]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# feedback-learning: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.feedback_learning]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# hands: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.hands]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# intuition: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.intuition]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# judgment-calls: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.judgment_calls]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# model-call: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.model_call]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# proactivity: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.proactivity]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# provider-failover: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.provider_failover]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# reason-and-answer: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.reason_and_answer]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# research-recorded: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.research_recorded]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# stay-current: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.stay_current]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# structure-in-conversation: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.structure_in_conversation]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# answer-fidelity: one fidelity check is a single cheap model call; the recorded runs in esoi/results.csv spent about a twentieth of a cent and under four seconds a case. The budgets sit above that recorded cost per case and were fixed before any arm was scored on the balance; the weights are the library's defaults.
+[balance.answer_fidelity]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.002
+seconds_per_case = 10
+
+# call-a-model: one model call through a vendor; the recorded runs spent under a twentieth of a cent and under four seconds a call. The budgets sit above that recorded cost per case and were fixed before any arm was scored on the balance; the weights are the library's defaults.
+[balance.call_a_model]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 10
+
+# focus-context: the model-judged arm asks a few cheap judgments per case and the recorded runs spent under a tenth of a cent and about four seconds a case; the other arms are free. The budgets sit above that recorded cost per case and were fixed before any arm was scored on the balance; the weights are the library's defaults.
+[balance.focus_context]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.002
+seconds_per_case = 10
+
+# fast-roles-pool: a case is one role call on a tier; the recorded runs spent between a hundredth of a cent and six tenths of a cent a case and under three seconds. The budgets sit above that recorded cost per case and were fixed before any arm was scored on the balance; the weights are the library's defaults.
+[balance.fast_roles_pool]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.01
+seconds_per_case = 10
+
+# search-backend: a case is one search with a model grounding call; the recorded runs spent under a tenth of a cent and about two seconds a case. The budgets sit above that recorded cost per case and were fixed before any arm was scored on the balance; the weights are the library's defaults.
+[balance.search_backend]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 10
 
 # Relevant Solutions builds on the library's Solution Relevance: its general cases are the foundation and the hub's own cases (mined from this
 # repository's history and hand-labelled requests) are added.
