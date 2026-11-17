@@ -198,8 +198,8 @@ def test_every_area_maps_to_a_seat_of_the_mind():
     # Coarse on purpose: an area sits on the solution responsible for it, never one seat per area, and the cap counts GROUPS (the child of a container a
     # seat belongs to: Tools holds web search, file reading, file editing, operations, agent sessions, command execution and action format), not leaves. A seat
     # added under a group that is already counted is the right place for its area; hitting the cap asks for a regrouping, never for parking an area elsewhere.
-    from hubofhubs.self.integrity.evidence_summary import MIND_TREE
-    tree = dict(MIND_TREE)
+    from hubofhubs.self.integrity.evidence_summary import HUB_TREE
+    tree = dict(HUB_TREE)
 
     def group(seat):
         while tree.get(seat) and tree.get(tree[seat]):

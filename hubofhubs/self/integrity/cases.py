@@ -11,7 +11,7 @@ from hubofhubs.self.integrity.measure import KINDS
 
 
 def cases(folder=None):
-    """Area checks once per area, seat checks once per seat (a seat is an arm-holding part of the mind; an area is an arm or tool
+    """Area checks once per area, seat checks once per seat (a seat is an arm-holding part of the hub; an area is an arm or tool
     inside it), so a consumer binds one row per seat it uses and not one per research area."""
     out = []
     hubs = registry.read("hubs.csv", folder)

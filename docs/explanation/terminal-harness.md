@@ -81,7 +81,7 @@ Proposed records, wording unconfirmed and for the owner to approve (the hub's ru
 - **Problem:** every consumer re-builds a terminal for AI runs, and each gets streaming, folding, asks and replay slightly
   differently, so the AIs that manage it have no stable text contract.
 - **Solution seat:** `converse-in-a-terminal`, a `typing.Protocol` with `run(source, profile)` (interactive) and `render(event,
-  state)` (pure). Under the World part of the mind (taking in and handing back to a person). Layer 1 is the seat's shared
+  state)` (pure). Under the World part of the hub (taking in and handing back to a person). Layer 1 is the seat's shared
   contract, not an arm.
 - **Ideals to link:** calm and flicker free; every event visible with its right meaning; usable by an AI without a
   human; works over SSH; one line to adopt; the privacy allowlist is never widened on screen.

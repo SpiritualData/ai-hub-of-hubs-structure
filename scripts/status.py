@@ -46,20 +46,20 @@ def names_by_id():
 
 
 def seats():
-    """``(seat id, part of the hub, the part it is inside)`` for each part in ``evidence_summary.MIND_TREE``, in the order of the tree, named by
+    """``(seat id, part of the hub, the part it is inside)`` for each part in ``evidence_summary.HUB_TREE``, in the order of the tree, named by
     the records tree (``esoi.read_tree``). A part with no researched area still appears, with 0."""
     names = names_by_id()
-    return [(sid, names[sid], names[inside] if inside else "") for sid, inside in evidence_summary.MIND_TREE if sid in names]
+    return [(sid, names[sid], names[inside] if inside else "") for sid, inside in evidence_summary.HUB_TREE if sid in names]
 
 
 def containers():
     """``(name, id, what it evolves, names of the parts it holds)`` for each container, in order."""
     names = names_by_id()
     held = {}
-    for sid, inside in evidence_summary.MIND_TREE:
+    for sid, inside in evidence_summary.HUB_TREE:
         if inside:
             held.setdefault(inside, []).append(sid)
-    return [(names[sid], sid, EVOLVES[sid], [names[x] for x in held.get(sid, ())]) for sid, inside in evidence_summary.MIND_TREE if not inside]
+    return [(names[sid], sid, EVOLVES[sid], [names[x] for x in held.get(sid, ())]) for sid, inside in evidence_summary.HUB_TREE if not inside]
 
 
 def build():

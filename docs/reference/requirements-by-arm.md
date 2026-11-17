@@ -113,6 +113,7 @@ at the repository root.
 | Model Plumbing, Tier chooser then vendor (`model-plumbing:via_vendor`) | none | none | none | none | no |
 | Model Tier Chooser, Tier metric selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
 | Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |
+| Nervous System, Ranked risk report (`nervous-system:ranked_report`) | none | none | none | none | no |
 | Planner, Split and route by cues (`planner:cue_router`) | none | none | none | none | no |
 | Planner, Plan by a model (`planner:model_planner`) | none | none | none | none | no |
 | Planner, One piece, no worker (`planner:one_piece`) | none | none | none | none | no |

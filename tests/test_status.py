@@ -10,8 +10,8 @@ def test_readme_table_lists_every_seat_with_its_area_count():
     block = status.build()
     hubs = registry.read("hubs.csv")
     from hubofhubs.self.integrity import evidence_summary
-    assert len(status.seats()) == len(evidence_summary.MIND_TREE), "every part of the tree is a solution of the records"
-    assert len([1 for _sid, inside in evidence_summary.MIND_TREE if not inside]) == 5, "five containers at the top"
+    assert len(status.seats()) == len(evidence_summary.HUB_TREE), "every part of the tree is a solution of the records"
+    assert len([1 for _sid, inside in evidence_summary.HUB_TREE if not inside]) == 5, "five containers at the top"
     for seat, part, inside in status.seats():
         count = sum(1 for r in hubs if r["seat"] == seat)
         assert f"| {part} | {inside or 'the hub'} | {count} |" in block
@@ -22,10 +22,10 @@ def test_readme_table_lists_every_seat_with_its_area_count():
 def test_every_solution_of_the_records_has_one_place_in_the_tree():
     from esoi import read_tree
     from hubofhubs.self.integrity import evidence_summary
-    placed = [sid for sid, _inside in evidence_summary.MIND_TREE]
+    placed = [sid for sid, _inside in evidence_summary.HUB_TREE]
     recorded = {r["solution_id"] for r in read_tree(status.ROOT / "esoi", "solutions.csv")}
     assert len(placed) == len(set(placed)) and set(placed) == recorded
-    assert all(inside in placed for _sid, inside in evidence_summary.MIND_TREE if inside)
+    assert all(inside in placed for _sid, inside in evidence_summary.HUB_TREE if inside)
 
 
 def test_the_containers_table_names_each_container_with_its_parts():

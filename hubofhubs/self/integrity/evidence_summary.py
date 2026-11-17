@@ -137,7 +137,7 @@ def claims(config: Config, registry: Registry, root: Path, today: Optional[datet
         fraction = policy.holdout
         seat = solutions.get(label["seat"], {})
         record: Row = {"component": component, "solution": sid, "area": label.get("area", ""), "apart": apart, "label": label, "rows": rows,
-                       "seat": mind_part(seat), "display": solutions.get(sid, {}).get("name", ""),
+                       "seat": hub_part(seat), "display": solutions.get(sid, {}).get("name", ""),
                        "does": solutions.get(sid, {}).get("purpose", ""), "selected": selected, "decisions": [], "leader": selected,
                        "deciding": deciding.get(component) == sid, "fraction": fraction, "stage": "", "pending": "",
                        "conformance": "(this repo)" in label["cases"] and len(rows) == 1 and not apart}
@@ -190,7 +190,7 @@ def checks_block(config: Config, registry: Registry, root: Path, today: Optional
     if compact:
         records = [r for r in records if r["deciding"] and not r["apart"]]
     head = ["Seat", "Deciding check, stage", "Selected arm", f"{rate_head} (95% interval)", "n", "Cost per passing case", "Median seconds", "Two-sided result against each rival"] if compact \
-        else ["Check (solution, part of the mind)", "What it does", "Common-sense check", "Cases and source", "Deciding stage", "Selected arm", f"{rate_head} (95% interval)", "n",
+        else ["Check (solution, part of the hub)", "What it does", "Common-sense check", "Cases and source", "Deciding stage", "Selected arm", f"{rate_head} (95% interval)", "n",
               "Cost per passing case", "Median seconds", "Two-sided result against each rival", "What public research says"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in records:
@@ -298,16 +298,16 @@ def arms_block(config: Config, registry: Registry, today: Optional[datetime.date
 
 
 def first_cell(row: Row) -> str:
-    """The first cell of a check row: the solution's display name, its part of the mind when that differs, then its id as the call handle."""
+    """The first cell of a check row: the solution's display name, its part of the hub when that differs, then its id as the call handle."""
     name = row.get("display") or ""
     shown = ", ".join(x for x in (name, row["seat"] if row["seat"] != name else "") if x)
     handle = f"`{row['solution'] or row['component']}`"
     return f"{shown} ({handle})" if shown else handle
 
 
-#: The parts of the mind as Joshua approved them: five containers, each holding its second-level parts, with the parts nested under them. Each
+#: The parts of the hub as Joshua approved them: five containers, each holding its second-level parts, with the parts nested under them. Each
 #: entry is ``(solution id, the id of the part it is inside, or "" for a container)``. Names, counts and descriptions come from the records.
-MIND_TREE = (
+HUB_TREE = (
     ("the-self", ""),
     ("system-integrity", "the-self"), ("role-understanding", "the-self"), ("assembler", "the-self"),
     ("the-body", ""),
@@ -337,8 +337,8 @@ MIND_TREE = (
     ("ai-session-experience", "the-consciousness"), ("terminal-session", "ai-session-experience"), ("frontend-interface", "ai-session-experience"),
     ("structure-in-view", "ai-session-experience"),
 )
-#: A solution with one of these ids is a mind seat, and its name is the part's name.
-MIND_SEATS = tuple(sid for sid, _inside in MIND_TREE)
+#: A solution with one of these ids is a hub seat, and its name is the part's name.
+HUB_SEATS = tuple(sid for sid, _inside in HUB_TREE)
 
 
 def arm_name(registry: Registry, solution_id: str, arm: str) -> str:
@@ -349,13 +349,13 @@ def arm_name(registry: Registry, solution_id: str, arm: str) -> str:
     return f"`{arm}`" if arm else ""
 
 
-def mind_part(sol: Dict[str, str]) -> str:
-    """The part of the mind a solution is, which is its display name, or "" when it is not a mind seat."""
-    return sol.get("name", "") if sol.get("solution_id") in MIND_SEATS else ""
+def hub_part(sol: Dict[str, str]) -> str:
+    """The part of the hub a solution is, which is its display name, or "" when it is not a hub seat."""
+    return sol.get("name", "") if sol.get("solution_id") in HUB_SEATS else ""
 
 
 def unmeasured_block(config: Config, registry: Registry, root: Path) -> str:
-    """What is named but has no run: mind seats with no measured solution, and arms a metric names that have no recorded row."""
+    """What is named but has no run: hub seats with no measured solution, and arms a metric names that have no recorded row."""
     history = leaderboard.all_results(config.results_path)
     reasons = {x["key"]: x["reason"] for x in labels(root) if x["kind"] == "gap"}
     waived = {w["path"]: w["reason"] for w in registry.waivers if w.get("rule") == "S24"}   # a waiver already says why an arm has no run
@@ -363,10 +363,10 @@ def unmeasured_block(config: Config, registry: Registry, root: Path) -> str:
     lines = []
     seats = {sol["solution_id"]: sol for sol in registry.every_solution()}
     empty = []
-    tree = dict(MIND_TREE)
-    for sid in MIND_SEATS:
+    tree = dict(HUB_TREE)
+    for sid in HUB_SEATS:
         sol = seats.get(sid)
-        part = mind_part(sol) if sol else ""
+        part = hub_part(sol) if sol else ""
         if not part:
             continue
         if not sol.get("interface_name") or not sol.get("implementations"):
