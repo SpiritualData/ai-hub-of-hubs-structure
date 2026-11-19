@@ -13,7 +13,8 @@ STANDING_WORK_STANDARD = """STANDING WORK STANDARD. Work that repeats unattended
 5. EVERY RUN IS A TRIAL. Vary one thing at a time (the offer, the wording, the audience, the channel), keep what the responses favor, and record what was learned where the next run starts from it.
 6. LEAVE THE NEXT STEP ORDERED. End by ranking what comes next, so the next run or person starts on the most valuable item.
 7. SCALE ON FEW TOKENS. Records live in a store that is read in slices, a step repeated by hand becomes a script, bulk work goes to cheaper models, and the strongest model keeps the strategy and the words people read.
-8. REVIEW IS SAMPLED AND SCHEDULED. Where a person wants to see outgoing words, they skim a batch at a set time and what they leave unchanged goes out. Approval of every item is used only where they asked for it."""
+8. REVIEW IS SAMPLED AND SCHEDULED. Where a person wants to see outgoing words, they skim a batch at a set time and what they leave unchanged goes out. Approval of every item is used only where they asked for it.
+9. IMPROVE WHAT IS ALREADY THERE. Every run raises the quality of its own earlier output that is still in progress (drafts not yet sent, listings and pages already live, posts awaiting review, open work), in place, before or alongside making more. When nothing new can go out because it waits on a review or a gate, this is the run's main work."""
 
 
 
