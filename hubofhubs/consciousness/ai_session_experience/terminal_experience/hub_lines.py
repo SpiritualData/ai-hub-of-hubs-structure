@@ -11,6 +11,7 @@ REASONS = {
     "resume_cap": "it reached the most rounds it may start by itself",
     "ceiling_reached": "the spend or time ceiling is reached",
     "round_failed": "a further round could not be run, so the answer stands as it is",
+    "answer_stalled": "three rounds in a row got no closer to what was asked, so another would repeat them",
     "ceiling_spend": "the spend ceiling is nearly used",
     "ceiling_time": "the time ceiling is nearly used",
     "ceiling_turns": "the turn ceiling is reached",

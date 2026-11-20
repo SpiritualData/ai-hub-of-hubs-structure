@@ -20,6 +20,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, jsonable, tool_message, user_message
 from hubofhubs.world.tools.delegated_agent_sessions.hub_frame import build_frame
+from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import settle_check
 from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import (
     CANCEL_POLL_SECONDS, CallCounter, LoopResult, LoopState, Repeats, Telling, bounded_state, short, snapshot, track, unsupported)
 from hubofhubs.world.tools.delegated_agent_sessions.tool_box import OPERATIONS, ToolBox, tools_for
@@ -264,7 +265,7 @@ def loop(result: LoopResult, goal: str, working_dir: str, turn, provider: str, c
         # The model reported with no tool call: the hub decides whether that is accepted. Each refusal below is iteration the person did not ask for.
         report = got.text.strip()
         track(root, before, changed)
-        refusal_text, kind = "", ""
+        refusal_text, kind, found = "", "", []
         if not report:
             refusal_text, kind = FINISH_MESSAGE if nudges["finish"] == 0 else "", "nudge"
             nudges["finish"] += 1
@@ -289,6 +290,15 @@ def loop(result: LoopResult, goal: str, working_dir: str, turn, provider: str, c
         result.ended = "met" if report else "no_action"
         if not report:
             result.error = "the model ended without a final report"
+        if report and found:          # the review still finds what it would go round for, and no round is started: giving up is not a met goal
+            if not refusal_text:
+                stopped = "resume_cap"                     # the one review round is used
+            elif not go:
+                stopped = why or "declined"                # the stop decision refused it
+            else:
+                stopped = "ceiling_turns"                  # no call is left
+            settle_check(result, stopped, found)
+            result.ended = "met" if result.met else "unmet"
         break
     result.report = result.report or last_text
     result.state = plan["text"]

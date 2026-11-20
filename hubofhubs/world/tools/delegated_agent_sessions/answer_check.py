@@ -4,14 +4,18 @@ Role: the code check (``code_check``) reads files; a run whose result is an answ
 about something else (material a helper picked up that was about another subject). After the session reports, one short call on the fast tier is given ONLY the person's original input,
 verbatim (the first message of the session, never a restated goal), and the final answer, and returns a small verdict: the asked parts of the input, each met or unmet with a short
 reason, whether the answer is about the subject the input named, whether it invents a different task, and an overall pass that this module computes from those (a model's own "pass"
-is never trusted). On a fail the same session is resumed once with a steer built from the original input and the unmet parts (``steer_message``), through the resume path of the
-runner that called (its resume limit and ceilings apply; ``run_round`` is given them as ``allowed``). A check that cannot run or cannot be read is no opinion: the answer stands.
-The tier comes from the ``answer_check`` role of the role table; no model is named here. Standard library only; the model call is injected (``ask``) or built from the hub's
+is never trusted). On a fail the same session is resumed with a steer built from the original input and the unmet parts (``steer_message``), which tells it to do the missing
+work, not to restate an answer, through the resume path of the runner that called (its resume limit and ceilings apply; ``run_round`` is given them as ``allowed``); rounds that
+get no closer stop (``STALL_ROUNDS``). An answer that still fails when the rounds stop is not a met goal (``settle``). A check that cannot run or cannot be read is no opinion:
+the answer stands.
+The tier comes from the ``answer_check`` role of the role table; no model is named here. Standard library and the stop rule only; the model call is injected (``ask``) or built from the hub's
 Claude CLI provider on first use."""
 from __future__ import annotations
 
 import json
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+
+from hubofhubs.intelligence.critical_thinking.goal_completion import stop_rule
 
 ROLE = "answer_check"
 FALLBACK_TIER = "fast"
@@ -42,7 +46,15 @@ Reply with exactly this JSON shape:
 
 STEER = ("The request was: {request}\n"
          "{misses}"
-         "Answer it directly, as your own answer to those words. If the material you found is about something else, say so and look again.")
+         "Do what is still missing now, in this session: carry out the work itself (run the commands, make the changes, check the result), never only a description or a plan "
+         "of it. Then give your own answer to those words: what you did and what you saw. If the material you found is about something else, say so and look again. "
+         "If something outside your reach stops you (a refused command, a missing permission, credential or device), name exactly what it is and what the person must do, "
+         "and do not repeat what was already tried.")
+#: Resumed rounds in a row whose answer fell short by as much as before: the hub's one definition of a stall (Goal Completion's stop rule), so another round would repeat
+#: them, and the run ends not met with the reason said.
+STALL_ROUNDS = stop_rule.STALL_ROUNDS
+#: The stop codes under which the answer still fails when no further round is started: the run ends NOT met (``settle``). A check that gave no opinion leaves the run as it was.
+GAVE_UP = ("resume_cap", "ceiling_reached", "answer_stalled", "round_failed", "cancelled")
 
 
 def clip(text: str, limit: int) -> str:
@@ -124,6 +136,28 @@ def resume_reason(verdict: Mapping[str, Any]) -> str:
     return "the answer took on a task you did not ask for"
 
 
+def shortfall(verdict: Mapping[str, Any]) -> int:
+    """How far an answer falls short: its unmet parts, plus one when it is about another subject and one when it invents a task."""
+    return len(unmet_parts(verdict)) + (0 if verdict.get("about_subject", True) else 1) + (1 if verdict.get("invents_task") else 0)
+
+
+def settle(result: Any, record: Mapping[str, Any]) -> Any:
+    """The run's outcome after the answer check: an answer that still fails the check when no further round is started is NOT a met goal, whatever the session said of itself.
+    ``met`` is set false, ``error`` names what is still missing and ``end_reason`` is ``unmet_stopped:<code>`` (the closing names it, and an outer keep-going loop does not
+    start the same rounds again); a stop by the person is ``cancelled``. A check that gave no opinion (no model, no readable verdict) leaves the run as it was."""
+    code = str(record.get("stopped") or "")
+    final = record.get("final")
+    if code not in GAVE_UP or not isinstance(final, Mapping) or final.get("passed"):
+        return result
+    result.met = False
+    if code == "cancelled":
+        result.cancelled = True
+        return result
+    result.error = resume_reason(final)
+    result.end_reason = f"unmet_stopped:{code}"
+    return result
+
+
 def answer_ask(model_of: Callable[[str], Optional[str]], requested: str = "", tier_of: Optional[Callable[..., str]] = None,
                claude_path: str = "claude") -> Optional[Callable[[str, str], str]]:
     """The model call of the check on the ``answer_check`` role's tier (the fast tier when the table has no row for it), through the hub's Claude CLI provider; None when no model is
@@ -145,16 +179,17 @@ def answer_ask(model_of: Callable[[str], Optional[str]], requested: str = "", ti
 
 def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str], str]], resume: Callable[[str], Any], *, allowed: Callable[[], str] = lambda: "",
           emit: Optional[Callable[[str, str, Mapping[str, Any]], None]] = None) -> Dict[str, Any]:
-    """One answer-check round. Judges ``answer`` against ``original_input``; on a fail asks ``allowed()`` (an empty string: the runner's resume limit and ceilings allow another
-    resume, else the reason it does not) and, when allowed, calls ``resume(steer)``, which resumes the session and returns the new answer text (None when it failed), and judges
-    that once more. ``emit(phase, text, data)`` tells a watcher. Returns the record: ``verdict``, ``resumed``, ``skipped`` (why no resume), ``after`` (the second verdict), ``answer``
-    (the answer to keep: the resumed one when it came back, else the first)."""
-    record: Dict[str, Any] = {"input": original_input, "verdict": None, "resumed": False, "skipped": "", "after": None, "answer": answer}
+    """The answer check's rounds. Judges ``answer`` against ``original_input``; on a fail asks ``allowed()`` (an empty string: the runner's resume limit and ceilings allow another
+    resume, else the reason it does not) and, when allowed, calls ``resume(steer)``, which resumes the session to do what is missing and returns the new answer text (None when it
+    failed), and judges that again. ``emit(phase, text, data)`` tells a watcher. Returns the record: ``verdict`` (the first), ``resumed``, ``skipped`` (why no further resume),
+    ``stopped`` (the stop code while the answer still fails, see ``GAVE_UP``), ``after`` (the latest verdict after a resume), ``final`` (the verdict of the answer kept, None when the
+    check gave no opinion on it) and ``answer`` (the answer to keep: the latest resumed one when it came back, else the first). ``settle`` turns the record into the run's outcome."""
+    record: Dict[str, Any] = {"input": original_input, "verdict": None, "resumed": False, "skipped": "", "stopped": "", "after": None, "final": None, "answer": answer}
     if ask is None:
         record["skipped"] = "no model for the check"
         return record
     verdict = judge(original_input, answer, ask)
-    record["verdict"] = verdict
+    record["verdict"] = record["final"] = verdict
     if verdict is None:
         record["skipped"] = "the check gave no readable verdict"
         return record
@@ -162,35 +197,39 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
         emit("answer_check", "answer check: " + ("passed" if verdict["passed"] else resume_reason(verdict)), {"verdict": verdict})
     if verdict["passed"]:
         return record
-    # The check does not stop after one more round: while the answer still fails it goes round again, until the answer passes, the runner's limits say no (``allowed``: the resume cap, the
-    # ceilings, a cancel) or a round cannot be run. The reason it stopped is said, never left to a silence.
-    current = answer
+
+    def stop(code: str, text: str) -> Dict[str, Any]:
+        record["skipped"] = record["stopped"] = code
+        if emit is not None:
+            emit("hub_stop", text, {"reason": code})
+        return record
+
+    # While the answer still fails, the check goes round again: until it passes, the runner's limits say no (``allowed``: the resume cap, the ceilings, a cancel), a round cannot
+    # be run, or ``STALL_ROUNDS`` rounds in a row got no closer. The reason it stopped is said, never left to a silence, and ``settle`` makes the run not met.
+    no_gain = 0
     while True:
         reason = allowed()
         if reason:
-            record["skipped"] = reason
-            if emit is not None and record["resumed"]:
-                emit("hub_stop", "Critical Thinking: the answer still does not do what was asked, and no further round was started.", {"reason": reason})
-            return record
+            return stop(reason, "Critical Thinking: the answer still does not do what was asked, and no further round was started.")
         if emit is not None:
-            emit("hub_resume", "Critical Thinking: the answer did not do what was asked; the session is resumed once more.", {"reason": resume_reason(verdict)})
+            emit("hub_resume", "Critical Thinking: the answer did not do what was asked; the session is resumed to do what is missing.", {"reason": resume_reason(verdict)})
         record["resumed"] = True
         new = resume(steer_message(original_input, verdict))
         if not (new and str(new).strip()):
-            record["skipped"] = "the round could not be run"
-            if emit is not None:
-                emit("hub_stop", "Critical Thinking: a further round could not be run, so the answer stands as it is.", {"reason": "round_failed"})
-            return record
-        current = str(new)
-        record["answer"] = current
-        verdict = judge(original_input, current, ask)
-        record["after"] = verdict
-        if verdict is None:
+            return stop("round_failed", "Critical Thinking: a further round could not be run, so the answer stands as it is.")
+        record["answer"] = str(new)
+        after = judge(original_input, str(new), ask)
+        record["after"] = record["final"] = after
+        if after is None:
             return record
         if emit is not None:
-            emit("answer_check", "answer check after the resume: " + ("passed" if verdict["passed"] else resume_reason(verdict)), {"verdict": verdict})
-        if verdict["passed"]:
+            emit("answer_check", "answer check after the resume: " + ("passed" if after["passed"] else resume_reason(after)), {"verdict": after})
+        if after["passed"]:
             return record
+        no_gain = no_gain + 1 if shortfall(after) >= shortfall(verdict) else 0
+        verdict = after
+        if no_gain >= STALL_ROUNDS:
+            return stop("answer_stalled", "Critical Thinking: the last rounds got no closer to what was asked, so another would repeat them.")
 
 
-__all__ = ["ROLE", "answer_ask", "judge", "parse_verdict", "resume_reason", "run_round", "steer_message", "unmet_parts"]
+__all__ = ["GAVE_UP", "ROLE", "STALL_ROUNDS", "answer_ask", "judge", "parse_verdict", "resume_reason", "run_round", "settle", "shortfall", "steer_message", "unmet_parts"]

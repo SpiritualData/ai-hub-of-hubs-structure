@@ -40,7 +40,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.launch import DeepLaunchSett
 from hubofhubs.world.tools.delegated_agent_sessions.control import ControlMessage, RunControl
 from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import (   # the ceilings are shared with the other runners; the names stay importable from here
     BACKSTOP_SECONDS, DEFAULT_CEILING_SECONDS, DEFAULT_CEILING_USD, MAX_RESUMES, SOFT_FRACTION, UNLIMITED, WRAP_UP_MESSAGE, LimitWatch, active_watch, ceiling_of,
-    current_session_file, decision_of, default_should_continue, estimate_spend, session_spend, soft_fraction_of, stop_aware)
+    current_session_file, decision_of, default_should_continue, estimate_spend, plain, session_spend, settle_check, soft_fraction_of, stop_aware)
 from hubofhubs.world.tools.delegated_agent_sessions.session import find_session_file, resolve_session_file
 from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import read_text, snapshot, track, walk
 from hubofhubs.world.tools.delegated_agent_sessions.code_check import NO_SOURCE, NOT_IN_FOLDER, unsupported
@@ -445,7 +445,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
     def iterate(self, result: DeepResult, root: str, before: Any, common: Dict[str, Any], emit: Any, cancel_check: Any) -> DeepResult:
         """The hub's own iteration, the part the person did not ask for: after the session reports, the code check runs, and each resume it would start is
         first put to ``should_continue`` with plain facts. A refusal ends the run with its reason in ``end_reason``; nothing else decides."""
-        if not (self.check and result.met and result.session_id):
+        if not (self.check and result.met and result.session_id) or plain(self):
             return result
         resumes, changed_outcome, last, rounds = 0, None, None, []
         while True:
@@ -476,7 +476,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             if not go:
                 if found or everything:
                     result.end_reason = f"resume_stopped:{reason or 'declined'}"
-                return result
+                return settle_check(result, reason, found)        # giving up while the check still finds what it went round for is not a met goal
             log.info("native loop: the code check found %d things; resuming the session (resume %d)", len(found), resumes + 1)
             if emit is not None:
                 try:
@@ -497,16 +497,17 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             self.local.hub_resumes = resumes
             self.usage(again, root, emit, resumes)
             if not again.met and again.session_id == result.session_id and not again.cancelled:
-                return result      # a failed second turn does not undo an accepted first one
+                return settle_check(result, "round_failed", found)      # the first answer is kept, but what the check found is still there
             result = again
             if not result.met or not result.session_id:
                 return result
 
     def answer_round(self, result: DeepResult, root: str, common: Dict[str, Any], emit: Any, cancel_check: Any) -> DeepResult:
-        """The answer check (``answer_check``): the final answer is held to the person's first message, verbatim, and on a fail the same session is resumed once with a steer built
-        from it. The resume limit, the ceilings and a cancel apply as for the code check's resumes. The record is ``result.answer_check``."""
+        """The answer check (``answer_check``): the final answer is held to the person's first message, verbatim, and on a fail the same session is resumed with a steer built
+        from it to do what is missing, until it passes or the rounds stall. The resume limit, the ceilings and a cancel apply as for the code check's resumes; an answer that still
+        fails when the rounds stop leaves the run not met (``answer_check.settle``). The record is ``result.answer_check``."""
         original = str(self.original_input or "").strip()
-        if not (self.check and self.check_answer and result.met and result.session_id and str(result.output or "").strip() and original):
+        if not (self.check and self.check_answer and result.met and result.session_id and str(result.output or "").strip() and original) or plain(self):
             return result
         ask = self.answer_asker
         if ask is None:
@@ -550,7 +551,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         if "again" in taken and record["answer"] != result.output:
             result = taken["again"]
         result.answer_check = record                         # type: ignore[attr-defined]
-        return result
+        return answer_check.settle(result, record)          # an answer that still fails when the rounds stop is not a met goal
 
     def flag_outside(self, result: DeepResult, root: str, emit: Any) -> None:
         """Report, on the result, what the session wrote or ran outside the working folder (``result.outside_folder``, a list of short lines). A report only."""

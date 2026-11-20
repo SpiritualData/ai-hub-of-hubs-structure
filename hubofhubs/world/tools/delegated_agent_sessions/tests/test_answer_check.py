@@ -43,7 +43,7 @@ def test_the_steer_is_built_from_the_original_words_and_the_unmet_parts():
     steer = check.steer_message(ASKED, check.parse_verdict(DRIFT))
     assert steer.startswith("The request was: " + ASKED)
     assert "Your answer did not find something about the garden notes" in steer and "Your answer did not give an opinion" in steer
-    assert "was not about the garden notes" in steer and "Answer it directly" in steer and "say so and look again" in steer
+    assert "was not about the garden notes" in steer and "carry out the work itself" in steer and "say so and look again" in steer
     assert "—" not in steer
 
 
@@ -66,7 +66,7 @@ def test_a_drifting_answer_is_resumed_once_and_the_new_answer_is_checked_and_kep
 def test_a_limit_or_a_ceiling_stops_the_resume_and_says_why():
     resumed = []
     got = check.run_round(ASKED, "drift", lambda s, p: DRIFT, lambda message: resumed.append(message), allowed=lambda: "ceiling_reached")
-    assert not resumed and got["skipped"] == "ceiling_reached" and not got["resumed"] and got["answer"] == "drift"
+    assert not resumed and got["skipped"] == got["stopped"] == "ceiling_reached" and not got["resumed"] and got["answer"] == "drift"
 
 
 def test_a_failed_resume_keeps_the_first_answer_and_no_model_is_no_opinion():
@@ -117,7 +117,7 @@ def test_the_native_runner_resumes_the_same_session_once_with_a_steer_from_the_o
     launches = [r for r in records(log) if "argv" in r]
     messages = [r["message"] for r in records(log) if "message" in r]
     assert len(launches) == 2 and "--resume" in launches[1]["argv"]
-    assert "The request was: " + ASKED in messages[1] and "Answer it directly" in messages[1]
+    assert "The request was: " + ASKED in messages[1] and "carry out the work itself" in messages[1]
     assert got.answer_check["resumed"] and got.answer_check["verdict"]["passed"] is False and got.answer_check["after"]["passed"]
     assert ASKED in runner.answer_asker.prompts[0] and runner.original_input == ASKED
 
@@ -135,6 +135,7 @@ def test_the_resume_limit_applies_to_the_answer_check(tmp_path, monkeypatch):
     monkeypatch.setattr(native_runner, "MAX_RESUMES", 0)
     got = runner.run_goal(goal=ASKED, brief="")
     assert len([r for r in records(log) if "argv" in r]) == 1 and got.answer_check["skipped"] == "resume_cap" and not got.answer_check["resumed"]
+    assert got.met is False and got.end_reason == "unmet_stopped:resume_cap" and got.error.startswith("the answer did not")      # giving up is not a met goal
 
 
 def test_the_answer_check_is_off_when_asked(tmp_path, monkeypatch):

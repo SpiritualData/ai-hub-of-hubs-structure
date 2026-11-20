@@ -117,7 +117,9 @@ def test_a_figure_no_source_holds_resumes_the_same_session_once_with_the_finding
     messages = [r["message"] for r in records(log) if "message" in r]
     assert len(launches) == 2 and launches[1]["argv"][launches[1]["argv"].index("--resume") + 1] == launches[0]["argv"][launches[0]["argv"].index("--session-id") + 1]
     assert "4242" in messages[1] and "code check" in messages[1]
-    assert got.met and got.output == "done: figures fixed" and got.tokens == 240 and got.cost_usd == pytest.approx(0.02)   # the session total after two turns, not 0.01 + 0.02
+    assert got.output == "done: figures fixed" and got.tokens == 240 and got.cost_usd == pytest.approx(0.02)   # the session total after two turns, not 0.01 + 0.02
+    # the resumed turn said it fixed the figure, the file still holds it, and the rounds stopped: giving up is not a met goal
+    assert not got.met and got.end_reason == "unmet_stopped:plateau" and "4242" in got.error
 
 
 def test_the_code_check_can_be_turned_off(tmp_path, monkeypatch):
@@ -183,7 +185,7 @@ def test_no_ceiling_adds_no_spend_flag_and_a_ceiling_reaches_the_cli_and_shrinks
 def test_a_ceiling_reached_stops_the_hubs_own_resume_and_says_why(tmp_path, monkeypatch):
     runner, log, _work = runner_for(tmp_path, monkeypatch, ceiling_usd=0.01)
     got = runner.run_goal(goal="write the report", brief="write the report on the notes")
-    assert len([r for r in records(log) if "argv" in r]) == 1 and got.end_reason == "resume_stopped:ceiling_spend"
+    assert len([r for r in records(log) if "argv" in r]) == 1 and got.end_reason == "unmet_stopped:ceiling_spend" and not got.met
 
 
 def test_an_injected_decision_gates_every_resume_with_plain_facts(tmp_path, monkeypatch):
@@ -197,12 +199,12 @@ def test_an_injected_decision_gates_every_resume_with_plain_facts(tmp_path, monk
     assert len([r for r in records(log) if "argv" in r]) == 3 and [f["resumes"] for f in seen] == [0, 1, 2]
     assert set(seen[0]) >= {"spend_usd", "turns", "resumes", "findings", "changed_outcome", "ceiling_usd", "ceiling_turns"}
     assert seen[0]["changed_outcome"] is None and seen[1]["changed_outcome"] is False and any("4242" in x for x in seen[0]["findings"])
-    assert seen[2]["spend_usd"] == pytest.approx(0.03) and got.end_reason == "resume_stopped:enough"
+    assert seen[2]["spend_usd"] == pytest.approx(0.03) and got.end_reason == "unmet_stopped:enough" and not got.met
     declined, log2, _w = runner_for(tmp_path / "c", monkeypatch, should_continue=lambda facts: False)
-    assert declined.run_goal(goal="write the report", brief="write the report on the notes").end_reason == "resume_stopped:declined"
+    assert declined.run_goal(goal="write the report", brief="write the report on the notes").end_reason == "unmet_stopped:declined"
     assert len([r for r in records(log2) if "argv" in r]) == 1
     broken, log3, _w = runner_for(tmp_path / "d", monkeypatch, should_continue=lambda facts: 1 / 0)
-    assert broken.run_goal(goal="write the report", brief="write the report on the notes").end_reason == "resume_stopped:decision_failed:ZeroDivisionError"
+    assert broken.run_goal(goal="write the report", brief="write the report on the notes").end_reason == "unmet_stopped:decision_failed:ZeroDivisionError"
 
 
 def test_the_default_decision_is_one_resume_for_a_code_finding_inside_the_ceiling():
@@ -329,7 +331,7 @@ def test_a_spend_limit_acts_the_same_way(tmp_path, monkeypatch):
 def test_the_hubs_own_resume_counts_against_the_same_ceiling(tmp_path, monkeypatch):
     runner, log, _work = runner_for(tmp_path, monkeypatch, ceiling_seconds=0.001)     # the soft share of the time is used before the check finishes
     got = runner.run_goal(goal="write the report", brief="write the report on the notes")
-    assert len([r for r in records(log) if "argv" in r]) == 1 and got.end_reason == "resume_stopped:ceiling_time"
+    assert len([r for r in records(log) if "argv" in r]) == 1 and got.end_reason == "unmet_stopped:ceiling_time" and not got.met
     facts = dict(spend_usd=0.0, turns=0, resumes=0, findings=["x"], changed_outcome=None, ceiling_usd=20.0, ceiling_seconds=100.0, elapsed_seconds=81.0, soft_fraction=0.8)
     assert default_should_continue(facts)["reason"] == "ceiling_time"
     assert default_should_continue({**facts, "elapsed_seconds": 79.0})["continue"] is True

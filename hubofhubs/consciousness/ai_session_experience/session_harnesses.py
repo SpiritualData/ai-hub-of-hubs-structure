@@ -276,9 +276,12 @@ class StreamHarness:
         run_id = short_id()
         sink(RunStarted(goal=goal, harness=self.name, session_id=resume_session_id, resumed=bool(resume_session_id)))
         sink(Step(step_id="starting", kind="note", label="starting the session", state="running"))     # the first seconds show that the run began
+        said_stops = set()          # the stop reasons a runner already said while it ran: the closing does not say the same one again
 
         def emit(event: Any) -> None:
             for item in progress_events(event, stream=stream):
+                if isinstance(item, Notice) and item.kind == "decision" and item.decision == "stop":
+                    said_stops.add(item.reason)
                 if isinstance(item, AgentEnded) and item.agent_id in self.stopping and item.state == "met":
                     item = replace(item, state="stopped")        # the person stopped it: it reported what it had and ended
                 if isinstance(item, AgentEnded) and item.cost_usd is None and hasattr(self.runner, "agent_cost") and stream.task_ids.get(item.agent_id):
@@ -312,9 +315,8 @@ class StreamHarness:
             outcome = "unmet"
             result.error = result.error or f"{len(still)} helper{'' if len(still) == 1 else 's'} still running when the main session ended"
         why = str(getattr(result, "end_reason", "") or "")
-        if why.startswith("unmet_stopped:"):          # the goal-not-met run was put to the persist rule and it ended on a budget or a blocker: one line with its reason
-            sink(Notice(kind="decision", decision="stop", reason=why.split(":", 1)[1]))
-        elif why.startswith("resume_stopped:"):          # the hub's own iteration was put to the stop decision and refused: one line with its reason
+        if why.startswith(("unmet_stopped:", "resume_stopped:")) and why.split(":", 1)[1] not in said_stops:
+            # the goal-not-met run ended on a budget or a blocker (persist, or the answer check's rounds), or the hub's own iteration was refused: one line with its reason
             sink(Notice(kind="decision", decision="stop", reason=why.split(":", 1)[1]))
         elif why.startswith("stopped_at_hard_limit"):
             sink(Notice(kind="hard-limit", reason=why.split(":", 1)[-1]))
@@ -337,8 +339,10 @@ class StreamHarness:
         ``persist`` carries on. A reply with no verdict line leaves the run as it was reported."""
         if not (result.met and result.session_id) or self.stopped.is_set() or getattr(result, "decision_id", None):
             return result
+        from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import plain_turn
         try:
-            asked = self.runner.run_goal(goal=self.VERDICT_ASK, brief="", emit=emit, run_id=run_id, resume_session_id=result.session_id, cancel_check=self.stopped.is_set, **extra)
+            with plain_turn(self.runner):          # a question about the work, not the work: the hub's checks do not judge or steer its reply
+                asked = self.runner.run_goal(goal=self.VERDICT_ASK, brief="", emit=emit, run_id=run_id, resume_session_id=result.session_id, cancel_check=self.stopped.is_set, **extra)
         except Exception:  # noqa: BLE001 -- a failed check leaves the run as it was reported
             return result
         text = str(getattr(asked, "report", None) or getattr(asked, "output", None) or "")

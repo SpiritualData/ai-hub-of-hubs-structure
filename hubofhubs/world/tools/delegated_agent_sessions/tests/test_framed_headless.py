@@ -80,7 +80,7 @@ def test_the_code_check_continues_the_session_only_when_the_stop_decision_allows
     assert (tmp_path / "work" / "report.md").read_text() == "Revenue was 1.00 dollars.\n" and result.cost_usd > 0.01 - 1e-9
     (tmp_path / "calls.jsonl").unlink()
     refused = build(tmp_path, fake(tmp_path), should_continue=lambda facts: {"continue": False, "reason": "ceiling_spend"}).run_goal(goal="g", brief="g")
-    assert len(calls(tmp_path)) == 1 and refused.end_reason == "resume_stopped:ceiling_spend" and refused.met
+    assert len(calls(tmp_path)) == 1 and refused.end_reason == "unmet_stopped:ceiling_spend" and not refused.met      # giving up with the finding still there is not a met goal
 
 
 def test_the_hard_limit_stops_the_process_and_keeps_the_session_to_resume(tmp_path):

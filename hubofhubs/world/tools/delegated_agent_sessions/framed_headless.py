@@ -36,7 +36,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.headless_runner import DEFAU
 from hubofhubs.world.tools.delegated_agent_sessions.hub_frame import build_frame
 from hubofhubs.world.tools.delegated_agent_sessions.native_runner import CHECK_MESSAGE, outside_the_folder, worth_resuming
 from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import (
-    DEFAULT_CEILING_SECONDS, DEFAULT_CEILING_USD, MAX_RESUMES, SOFT_FRACTION, LimitWatch, ceiling_of, decision_of, soft_fraction_of, stop_aware)
+    DEFAULT_CEILING_SECONDS, DEFAULT_CEILING_USD, MAX_RESUMES, SOFT_FRACTION, LimitWatch, ceiling_of, decision_of, plain, settle_check, soft_fraction_of, stop_aware)
 from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import Telling, short, snapshot, track, unsupported
 
 #: what each harness calls its tools, mapped to the names of Claude Code's own (the shapes ``outside_the_folder`` reads)
@@ -181,7 +181,7 @@ class HubWrapped:
     def iterate(self, result: DeepResult, root: str, before: Any, model: Optional[str], cancel_check: Any) -> DeepResult:
         """The hub's own iteration, which the person did not ask for: after the harness reports, the code check of written text runs, and each continuation it would start is put
         to ``should_continue`` (Goal Completion's stop decision) with plain facts first. A refusal ends the run with its reason in ``end_reason``; nothing else decides."""
-        if not (self.check and result.met and result.session_id):
+        if not (self.check and result.met and result.session_id) or plain(self):
             return result
         watch: LimitWatch = self.local.watch
         resumes, last, rounds, changed_outcome = 0, None, [], None
@@ -212,12 +212,12 @@ class HubWrapped:
                 go, reason = False, "cancelled"
             if not go:
                 result.end_reason = f"resume_stopped:{reason or 'declined'}"
-                return result
+                return settle_check(result, reason, found)        # giving up while the check still finds what it went round for is not a met goal
             more = self.resume(result.session_id, CHECK_MESSAGE + "\n".join(found), model, root, cancel_check, time.monotonic())
             resumes += 1
             self.local.hub_resumes = resumes
             if more.error and not more.text.strip():
-                return result            # a failed continuation does not undo the accepted first report
+                return settle_check(result, "round_failed", found)      # the first report is kept, but what the check found is still there
             cost = more.cost_usd if more.cost_usd else list_price(self.provider, self.model or "", more.tokens_in, more.tokens_out)     # type: ignore[attr-defined]
             result.output = more.text.strip() or result.output
             result.tokens = int(result.tokens or 0) + more.tokens_in + more.tokens_out
@@ -227,7 +227,7 @@ class HubWrapped:
         """The answer check (``answer_check``) for a harness run: the final answer against the person's own words, one resume of the harness's session on a fail, within the shared
         resume limit and ceilings. The record is ``result.answer_check``."""
         original = str(getattr(self.local, "original_input", "") or "").strip()
-        if not (self.check and getattr(self, "check_answer", True) and result.met and result.session_id and str(result.output or "").strip() and original):
+        if not (self.check and getattr(self, "check_answer", True) and result.met and result.session_id and str(result.output or "").strip() and original) or plain(self):
             return result
         ask = getattr(self, "answer_asker", None)
         if ask is None:
@@ -265,7 +265,7 @@ class HubWrapped:
         record = answer_check.run_round(original, str(result.output), ask, resume, allowed=allowed, emit=tell)
         result.output = record["answer"]
         result.answer_check = record                         # type: ignore[attr-defined]
-        return result
+        return answer_check.settle(result, record)          # an answer that still fails when the rounds stop is not a met goal
 
     # --- the account of the run --------------------------------------------------------------------------------------------------------
 

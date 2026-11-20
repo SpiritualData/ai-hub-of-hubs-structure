@@ -10,13 +10,14 @@ Shared by ``native_runner`` (the model's own tool loop), ``stream_runner`` (the 
 Standard library plus the hub."""
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
 import threading
 import time
 import uuid
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
 
 from hubofhubs.world.tools.events import EVENT_STATUS
 from hubofhubs.world.tools.delegated_agent_sessions.control import ControlMessage, RunControl
@@ -75,6 +76,48 @@ def decision_of(raw: Any) -> Tuple[bool, str]:
     if isinstance(raw, (tuple, list)) and raw:
         return bool(raw[0]), str(raw[1]) if len(raw) > 1 else ""
     return bool(raw), "" if raw else "declined"
+
+
+@contextlib.contextmanager
+def plain_turn(runner: Any) -> Iterator[None]:
+    """A turn of the runner's session with none of the hub's own iteration after it (no code check, no answer check), for the calls made in this thread inside the block. For a
+    question put to the session about its own work, such as the closing verdict: its reply is not the work, so judging it against the person's request and steering it again
+    would start rounds nobody asked for. A runner with no per-thread state (``local``) runs as it is."""
+    local = getattr(runner, "local", None)
+    if not isinstance(local, threading.local):
+        yield
+        return
+    before = getattr(local, "plain", False)
+    local.plain = True
+    try:
+        yield
+    finally:
+        local.plain = before
+
+
+def plain(runner: Any) -> bool:
+    """True inside ``plain_turn`` for this thread: the hub's own iteration does not run after the turn."""
+    return bool(getattr(getattr(runner, "local", None), "plain", False))
+
+
+#: The stop reasons of the hub's own iteration that say the goal is reached, or good enough as it stands. Any other stop while the check still finds what it went round for
+#: (a cap, a ceiling, a plateau, a failed decision) is giving up, and giving up is not a met goal.
+MET_STOPS = frozenset({"met", "until_reached", "milestone_reached", "good_enough", "no_code_finding", "stop_met", "stop_good_enough"})
+
+
+def settle_check(result: Any, reason: str, found: Sequence[str]) -> Any:
+    """The run's outcome when the code check's rounds stop with ``found`` still worth a round: ``met`` false, ``error`` naming the first finding and ``end_reason``
+    ``unmet_stopped:<reason>``; a stop by the person is ``cancelled``. Nothing changes when nothing is left or the stop says the goal is met or good enough."""
+    if not found or reason in MET_STOPS:
+        return result
+    result.met = False
+    if reason == "cancelled":
+        result.cancelled = True
+        return result
+    more = f" (and {len(found) - 1} more)" if len(found) > 1 else ""
+    result.error = f"the code check still finds: {str(found[0]).strip()}{more}"
+    result.end_reason = f"unmet_stopped:{reason or 'declined'}"
+    return result
 
 
 # --- the stop decision of Goal Completion, reached through the hub's own resolution ------------------------------------------------------

@@ -81,7 +81,8 @@ def test_a_code_finding_goes_back_to_the_model_only_when_the_stop_decision_allow
                                                                                    ModelTurn(text="fixed")]), permit=lambda k, f: (asked.append(k) or (True, "")), check_message="found:\n")
     assert asked == ["review"] and result.report == "fixed" and (tmp_path / "r.md").read_text() == "No figure.\n"
     refused = run_tool_loop("report", working_dir=str(tmp_path), turn=scripted([write, ModelTurn(text="ok")]), permit=lambda k, f: (False, "ceiling_spend"))
-    assert refused.met and refused.report == "ok" and refused.end_reason == "resume_stopped:ceiling_spend"
+    # the finding is still there and no round is allowed: the report is kept, and giving up is not a met goal
+    assert not refused.met and refused.report == "ok" and refused.end_reason == "unmet_stopped:ceiling_spend" and "987654" in refused.error
 
 
 def test_steering_a_saved_session_resume_and_the_call_limit(tmp_path):

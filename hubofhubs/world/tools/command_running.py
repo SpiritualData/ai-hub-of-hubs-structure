@@ -20,12 +20,11 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
-from typing import Iterable, List, Mapping, Sequence, Tuple
+from typing import Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from hubofhubs.world.tools.delegated_agent_sessions.contract import kill_process_group
 
 CLIPPED = "\n... [{n} characters left out] ...\n"
-SEGMENT = re.compile(r"\|\||&&|[;&|\n]")
 SHELL_PIPE = re.compile(r"\|\s*(?:sudo\s+)?(?:\S*/)?(?:ba|z|da|k)?sh\b")
 DOWNLOADER = re.compile(r"\b(?:curl|wget|fetch)\b")
 POWER = ("shutdown", "reboot", "halt", "poweroff")
@@ -116,15 +115,75 @@ def sandbox_wrap(working_dir: str, *, program: str = "bwrap", network: bool = Tr
     return tuple(argv)
 
 
+def split_command(command: str) -> Tuple[List[str], List[str]]:
+    """``(segments, substitutions)``: the simple commands of ``command`` as the shell sees them, split at ``;``, ``&``, ``|``, ``&&``, ``||`` and new lines only outside
+    quotes and command substitutions, and the text of each command substitution (``$(...)``, backticks), which runs as a command of its own. A substitution stands in its
+    segment as ``$SUB``, so the word that holds it is known to be expanded at run time."""
+    segments: List[str] = []
+    inner: List[str] = []
+    current: List[str] = []
+    quote, i, n = "", 0, len(command)
+    while i < n:
+        c = command[i]
+        if quote == "'":
+            current.append(c)
+            quote = "" if c == "'" else quote
+            i += 1
+            continue
+        if c == "\\" and i + 1 < n:
+            current.append(command[i:i + 2])
+            i += 2
+            continue
+        if c == "'" and not quote:
+            quote = "'"
+        elif c == '"':
+            quote = "" if quote == '"' else '"'
+        elif command.startswith("$(", i) or c == "`":
+            close = ")" if c == "$" else "`"
+            j, depth = i + (2 if c == "$" else 1), 1
+            while j < n and depth:
+                if close == ")" and command[j] == "(":
+                    depth += 1
+                elif command[j] == close:
+                    depth -= 1
+                j += 1
+            inner.append(command[i + (2 if c == "$" else 1):j - 1 if depth == 0 else j])
+            current.append("$SUB")
+            i = j
+            continue
+        elif not quote and (c in ";&|\n"):
+            segments.append("".join(current))
+            current = []
+            i += 2 if command[i:i + 2] in ("&&", "||") else 1
+            continue
+        current.append(c)
+        i += 1
+    segments.append("".join(current))
+    return [x for x in segments if x.strip()], inner
+
+
 def refusal(command: str, working_dir: str, *, paths: bool = True) -> str:
     """The reason ``command`` should not run, or '' when it may. A floor, not a sandbox (see the module text): it refuses ``sudo``,
     ``rm -r`` of the disk or the home folder, ``git push``, shutdown or reboot, a download piped into a shell, and (when ``paths``) any
-    absolute, home or ``..`` path word that leads outside ``working_dir`` and the temp folder."""
+    absolute, home or ``..`` path word that leads outside ``working_dir`` and the temp folder. A relative word is read from where the command stands
+    at that point: a ``cd`` earlier in the same command moves it (a ``cd`` to a place only known at run time leaves relative words unjudged), and a word
+    the shell expands at run time (a variable, a command substitution) is not a literal path, so only its home prefix is judged. The commands inside a
+    substitution are judged as commands of their own."""
     root = posixpath.normpath(os.path.abspath(working_dir))
     allowed = {root, posixpath.normpath(tempfile.gettempdir())}
     if SHELL_PIPE.search(command) and DOWNLOADER.search(command):
         return "a download piped into a shell is not run"
-    for segment in SEGMENT.split(command):
+    return judge_segments(command, root, root, allowed, paths)
+
+
+def judge_segments(command: str, root: str, base: Optional[str], allowed: Iterable[str], paths: bool) -> str:
+    """``refusal`` for the segments of ``command``, relative words read from ``base`` (None: unknown, so they are not judged)."""
+    segments, substitutions = split_command(command)
+    for inner in substitutions:
+        reason = judge_segments(inner, root, base, allowed, paths)
+        if reason:
+            return reason
+    for segment in segments:
         tokens = words(segment)
         rest = command_words(tokens)
         if not rest:
@@ -144,11 +203,21 @@ def refusal(command: str, working_dir: str, *, paths: bool = True) -> str:
                 continue
             if word.startswith("~") or word.startswith("$HOME") or word.startswith("${HOME}"):
                 return f"the path {word!r} is outside the working folder"
+            if "$" in word or "`" in word:
+                continue              # expanded at run time: not a literal path
             if word.startswith("/") and not (index == 0 and word.count("/") >= 2 and re.match(r"^/(?:usr/|usr/local/|opt/)?s?bin/", word)):
                 if outside(word, root, allowed):
                     return f"the path {word!r} is outside the working folder"
-            elif ".." in word.split("/") and outside(word, root, allowed):
+            elif ".." in word.split("/") and base is not None and outside(word, base, allowed):
                 return f"the path {word!r} is outside the working folder"
+        if name in ("cd", "pushd"):
+            target = next((t for t in rest[1:] if not t.startswith("-")), "")
+            if not target or target.startswith("~") or "$" in target or "`" in target:
+                base = None
+            elif target.startswith("/"):
+                base = posixpath.normpath(target)
+            elif base is not None:
+                base = posixpath.normpath(posixpath.join(base, target))
     return ""
 
 

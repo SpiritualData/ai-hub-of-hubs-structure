@@ -98,3 +98,22 @@ def test_a_wrap_skips_the_path_checks_but_keeps_the_rest_of_the_floor(tmp_path):
     assert refusal("sudo ls", str(tmp_path), paths=False) and refusal("git push", str(tmp_path), paths=False)
     done = run_command("sudo true", working_dir=str(tmp_path), wrap=("env",))
     assert done.refused
+
+
+def test_a_cd_earlier_in_the_command_moves_where_relative_paths_start():
+    """Live report of 2026-11-19: ``cd <folder>/app; grep X ../../.env`` read the .env of the folder itself, yet was reported as outside it."""
+    from hubofhubs.world.tools.command_running import refusal
+    root = "/srv/work"                      # not under the temp folder, which is always allowed
+    assert refusal("cd /srv/work/code/app; grep -c X ../../.env", root) == ""
+    assert "outside" in refusal("cd /srv/work/code/app; cat ../../../x", root)
+    assert "outside" in refusal("cd ..; cat ../x", root)
+    assert refusal("cd $SOMEWHERE; cat ../../x", root) == ""          # a place known only at run time leaves relative words unjudged
+
+
+def test_separators_inside_quotes_and_substitutions_do_not_split_the_command(tmp_path):
+    from hubofhubs.world.tools.command_running import refusal, split_command
+    assert split_command('a && b || c | d; e & f\ng') == (["a ", " b ", " c ", " d", " e ", " f", "g"], [])
+    assert refusal("echo 'x | /etc'; ls", str(tmp_path)) == ""
+    assert refusal('D=$(cd sub && pwd); ls "$D"/node_modules', str(tmp_path)) == ""
+    assert "outside" in refusal('echo "$(cat /etc/shadow)"', str(tmp_path))     # the command inside a substitution is judged as its own
+    assert "outside" in refusal('grep "a;b" /etc/hosts', str(tmp_path))
