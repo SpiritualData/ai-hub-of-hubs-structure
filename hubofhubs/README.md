@@ -13,7 +13,7 @@ Bring in what is outside the system and let the AI act on it through the best av
 - Entry call: `hubofhubs.run("the-world", 'latest Rust version')`
 - Selected implementation: Search and papers through the tools (`composition`)
 - Metric: Task pass rate and cost per passing task
-- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 214 more
+- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 215 more
 
 ### Top implementations of World
 
@@ -53,7 +53,7 @@ Let the hub apply to one particular system by declaring where its data lives, wh
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: Declared sources and enduring integrations (`composition`)
 - Metric: A system applies the hub to itself
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py), [`hubofhubs/body/hands/interface.py`](body/hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](body/hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](body/intake_sources/__init__.py) and 64 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py), [`hubofhubs/body/hands/interface.py`](body/hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](body/hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](body/intake_sources/__init__.py) and 65 more
 
 ### Top implementations of Body
 
@@ -71,7 +71,7 @@ Turn one request and what is known into a response that meets its goal.
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
 - Selected implementation: One request through the long view, the target, the Mind and the checks (`composition`)
 - Metric: A request is answered from what bears on it
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 264 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 268 more
 
 ### Top implementations of Intelligence
 

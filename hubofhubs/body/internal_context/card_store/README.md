@@ -13,7 +13,7 @@ Part of [Internal Context](../README.md)
 - Entry call: `hubofhubs.run("card-store", 'rust release')`
 - Selected implementation: Local card store (`local_card_store`)
 - Metric: Cards found again, none lost
-- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/filemodes.py`](../../filemodes.py), [`hubofhubs/body/flow.py`](../../flow.py), [`hubofhubs/body/hands/__init__.py`](../../hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](../../hands/integrations.py), [`hubofhubs/body/hands/interface.py`](../../hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](../../hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](../../intake_sources/__init__.py) and 64 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/filemodes.py`](../../filemodes.py), [`hubofhubs/body/flow.py`](../../flow.py), [`hubofhubs/body/hands/__init__.py`](../../hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](../../hands/integrations.py), [`hubofhubs/body/hands/interface.py`](../../hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](../../hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](../../intake_sources/__init__.py) and 65 more
 
 ### Top implementations of Card Store
 

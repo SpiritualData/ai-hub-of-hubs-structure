@@ -13,7 +13,7 @@ Part of [The form and internal context of a system](../README.md)
 - Entry call: `hubofhubs.run("internal-context", 'rust release')`
 - Selected implementation: Declared sources, cards kept and built from files (`composition`)
 - Metric: An internal source reaches the AI through one declaration
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/filemodes.py`](../filemodes.py), [`hubofhubs/body/flow.py`](../flow.py), [`hubofhubs/body/hands/__init__.py`](../hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](../hands/integrations.py), [`hubofhubs/body/hands/interface.py`](../hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](../hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](../intake_sources/__init__.py) and 64 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/filemodes.py`](../filemodes.py), [`hubofhubs/body/flow.py`](../flow.py), [`hubofhubs/body/hands/__init__.py`](../hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](../hands/integrations.py), [`hubofhubs/body/hands/interface.py`](../hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](../hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](../intake_sources/__init__.py) and 65 more
 
 ### Top implementations of Internal Context
 
