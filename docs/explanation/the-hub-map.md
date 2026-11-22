@@ -162,7 +162,7 @@ The table below is generated from the records. Names lead, each part says what i
 | File Reading | Tools | 0 | 0 | 0 | none | `read-files` |
 | File Editing | Tools | 2 | 2 | 10 | 2026-10-30 | `file-editing` |
 | Connected System Operations | Tools | 10 | 2 | 59 | 2026-10-30 | `connected-system-operations` |
-| Delegated Agent Sessions | Tools | 7 | 1 | 58 | 2026-10-30 | `delegated-agent-sessions` |
+| Delegated Agent Sessions | Tools | 7 | 1 | 59 | 2026-10-30 | `delegated-agent-sessions` |
 | Command Execution | Tools | 1 | 0 | 7 | 2026-10-30 | `command-execution` |
 | Agent Action Format | Tools | 1 | 1 | 6 | 2026-11-10 | `agent-action-format` |
 | Model Plumbing | World | 0 | 0 | 0 | none | `model-plumbing` |
