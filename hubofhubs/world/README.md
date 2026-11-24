@@ -28,7 +28,7 @@ flowchart LR
 
 ## Running experiments
 
-1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-11-23)
+1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-11-30)
 
 ## One level below
 
@@ -48,19 +48,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Tools | `the-tools` | `hubofhubs.run("the-tools", ...)` | Categories of tools (`composition`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
 | Learning | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
 | Research Freshness Reader | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | Registry freshness reading |
-
-### Top implementations of Science
-
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | OpenAlex semantic search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
-| 2 | Semantic and web paper search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
-| 3 | Web research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
-
-3 more compared; the full list is in the results log.
-
-**How it is scored:** Research question finds its paper. The paper that answers a research question is among the observations an arm returns.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Problems and ideals
 
@@ -148,7 +135,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Experiments
 
-- `exp-review-search-quality` (running, from 2026-11-16, reevaluate 2026-11-23): How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? Held fixed: search arm = claude_login; model caller = claude_cli; size = quick; no paid model or search call.
+- `exp-review-search-quality` (running, from 2026-11-16, reevaluate 2026-11-30): How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? Held fixed: search arm = claude_login; model caller = claude_cli; size = quick; no paid model or search call.
 - `exp-keyless-review-path` (ended, from 2026-11-16, reevaluate 2026-11-16): Can an unattended review run through the hub's own review with no paid search or model call when a paid search key is present in the environment? Held fixed: size = quick; one real question; paid keys removed from the trial process.
 - `exp-watch-tool-registries` (planned, from 2026-11-20, reevaluate 2026-11-27): Which tool registries, connectors and MCP servers were newly released or materially changed in the last 7 days, and is any worth connecting? Held fixed: refresh every 7 days; size = quick.
 

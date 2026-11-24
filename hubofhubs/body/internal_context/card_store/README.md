@@ -13,16 +13,7 @@ Part of [Internal Context](../README.md)
 - Entry call: `hubofhubs.run("card-store", 'rust release')`
 - Selected implementation: Local card store (`local_card_store`)
 - Metric: Cards found again, none lost
-- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/filemodes.py`](../../filemodes.py), [`hubofhubs/body/flow.py`](../../flow.py), [`hubofhubs/body/hands/__init__.py`](../../hands/__init__.py), [`hubofhubs/body/hands/integrations.py`](../../hands/integrations.py), [`hubofhubs/body/hands/interface.py`](../../hands/interface.py), [`hubofhubs/body/hands/tests/test_hands.py`](../../hands/tests/test_hands.py), [`hubofhubs/body/intake_sources/__init__.py`](../../intake_sources/__init__.py) and 65 more
-
-### Top implementations of Card Store
-
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | Local card store (`local_card_store`) | 100% (35 of 35 cases) | free | selected |
-
-**How it is scored:** Cards found again, none lost. A card that was added is found again by its words, and adding the same id twice loses nothing.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/filemodes.py`](../../filemodes.py), [`hubofhubs/body/flow.py`](../../flow.py), [`hubofhubs/body/hands/__init__.py`](../../hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](../../hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](../../hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](../../hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](../../hands/integrations.py) and 68 more
 
 ## Implementations
 

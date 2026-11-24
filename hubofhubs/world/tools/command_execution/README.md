@@ -14,16 +14,6 @@ Part of [Using the tools of the outside world](../README.md)
 - Metric: Commands run, refused and contained as scripted
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
-### Top implementations of Command Execution
-
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | Bubblewrap wrapper (`bubblewrap_wrapper`) | 100% (11 of 11 cases) | free | selected |
-| 2 | Refusal floor alone (`refusal_floor`) | 82% (9 of 11 cases) | free |  |
-
-**How it is scored:** Commands run, refused and contained as scripted. An arm runs the commands that must run, refuses the ones that must never run unattended, contains a write outside its folder (also by a program that opens the path itself) and keeps a scratch folder for the whole session.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |

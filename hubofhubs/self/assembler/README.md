@@ -15,13 +15,6 @@ Part of [The parts working as one whole](../README.md)
 - Metric: Whole assembly
 - Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 470 more
 
-### Top implementations of Assembler
-
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
-
-**How it is scored:** Whole assembly. Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
