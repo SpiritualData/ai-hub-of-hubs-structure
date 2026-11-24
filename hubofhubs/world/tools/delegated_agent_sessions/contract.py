@@ -79,7 +79,7 @@ def resolve_deep_review_interval_seconds(configured: Optional[float], settings: 
 DEEP_REVIEW_PROMPT = """You are a watchdog for an AI worker running a long task. Below is the tail of its live session log. Decide whether the worker should STILL be running.
 
 Answer stop=true ONLY if the log shows one of these:
-- nothing has happened for more than 5 minutes (see the idle time below) with no legitimate reason
+- nothing has happened for more than 5 minutes (see the idle time below) with no legitimate reason. A command that is running is a legitimate reason however long it takes (an evaluation or build can run for hours); a quiet log while the last command is still running is NOT idleness
 - it ran out of Claude/LLM tokens or hit a usage or rate limit
 - it is blocked on the task or is asking for or waiting on a human decision, answer, approval, confirmation or credential (nobody is watching this run, so a question to a person will never be answered, however reasonable the question is)
 - it is stuck repeating the SAME COMPLETE action with no new progress between repeats

@@ -522,9 +522,12 @@ def subagent_work_in_flight(path: Optional[Path], *, fresh_seconds: float = 300.
     """Why a quiet parent session is NOT idle: a subagent is doing the work, or None.
 
     A foreground ``Agent``/``Task`` call blocks the parent, whose log then stays unchanged for the
-    whole subagent run while the subagent writes its own file under ``<session>/subagents/``. Two
-    signals, either one is enough: a subagent file touched within ``fresh_seconds``, or an
-    ``Agent``/``Task`` tool_use in the parent's tail with no matching tool_result yet. Never raises.
+    whole subagent run while the subagent writes its own file under ``<session>/subagents/``. A long
+    shell command (an evaluation, a build, a test run) is the same: the log is quiet until it returns.
+    Two signals, either one is enough: a subagent file touched within ``fresh_seconds``, or ANY
+    tool_use (``Agent``, ``Task``, ``Bash``, ...) in the parent's tail with no matching tool_result yet.
+    A tool call that has started and not returned is work in progress, never idleness (2026-11-24: an
+    evaluation run was killed as "idle" and its results were never acted on). Never raises.
     """
     if path is None:
         return None
@@ -551,12 +554,12 @@ def subagent_work_in_flight(path: Optional[Path], *, fresh_seconds: float = 300.
             for block in content:
                 if not isinstance(block, dict):
                     continue
-                if block.get("type") == "tool_use" and block.get("name") in ("Agent", "Task"):
+                if block.get("type") == "tool_use":
                     pending[block.get("id")] = block.get("name")
                 elif block.get("type") == "tool_result":
                     pending.pop(block.get("tool_use_id"), None)
         if pending:
-            return f"a {next(iter(pending.values()))} tool call is still running"
+            return f"a {next(reversed(pending.values()))} tool call is still running"
     except Exception as e:  # noqa: BLE001, a failed check falls back to the normal review
         log.debug("subagent in-flight check failed for %s: %s", path, e)
     return None
