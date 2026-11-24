@@ -30,7 +30,7 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import forced
 from hubofhubs.world.tools.deep import DeepResult, DeepRunner, LAUNCH_MISSING_PROGRAM, LAUNCH_PERMISSION_DENIED, ProgressEvent
 from hubofhubs.world.tools.events import EVENT_EXEC
 from hubofhubs.world.tools.delegated_agent_sessions.contract import (
-    BALANCED_CLI_MODEL, CANCEL_POLL_SECONDS, DEEP_REVIEW_CALL_TIMEOUT_SECONDS, DEEP_REVIEW_PROMPT, DEFAULT_DEEP_MAX_TURNS, SubprocessConfig,
+    BALANCED_CLI_MODEL, CANCEL_POLL_SECONDS, DEEP_REVIEW_CALL_TIMEOUT_SECONDS, DEEP_REVIEW_IDLE_SECONDS, DEEP_REVIEW_PROMPT, DEFAULT_DEEP_MAX_TURNS, SubprocessConfig,
     cli_safe_model, compose_goal_prompt_fitted, envelope_reports_no_work, extract_escalation_id, kill_process_group, log, parse_deep_review,
     parse_worker_output, resolve_deep_launch, resolve_deep_review_interval_seconds, resolve_deep_timeout_seconds, resume_target_missing,
     stop_process_group)
@@ -137,6 +137,12 @@ class SubprocessGoalRunner(DeepRunner):
                 idle = max(0.0, time.time() - path.stat().st_mtime)
         except OSError:
             pass
+        # New output since the last look means the run is alive: no reviewer call is spent on it. The LLM is asked only
+        # once the log has been quiet for the idle threshold (the prompt's own 5 minutes).
+        if 0 <= idle < DEEP_REVIEW_IDLE_SECONDS:
+            reason = f"The session log changed {int(idle)}s ago."
+            log.info("deep run %s liveness review after %ds: keep running (%s)", session_id, int(elapsed), reason)
+            return False, reason, None
         # A quiet parent log while a subagent works is real work, never idleness: skip the LLM.
         busy = subagent_work_in_flight(path)
         if busy is not None:

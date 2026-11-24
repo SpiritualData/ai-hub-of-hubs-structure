@@ -44,6 +44,9 @@ DEFAULT_DEEP_REVIEW_MODEL = BALANCED_CLI_MODEL
 
 DEEP_REVIEW_CALL_TIMEOUT_SECONDS = 120.0
 
+# The reviewer LLM is only consulted once the session log has been unchanged this long.
+DEEP_REVIEW_IDLE_SECONDS = 300.0
+
 
 # How often the progress monitor emits a liveness beat while otherwise quiet (before the session
 # file exists, or while it exists but nothing new has been written since). Design rule: silence

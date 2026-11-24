@@ -58,3 +58,18 @@ def test_pending_long_shell_command_is_not_idle(tmp_path):
     assert "Bash" in subagent_work_in_flight(p)
     _write(p, [rec, _res("b")])
     assert subagent_work_in_flight(p) is None
+
+
+def test_review_skips_the_reviewer_while_the_log_is_fresh(tmp_path, monkeypatch):
+    from hubofhubs.world.tools.delegated_agent_sessions import subprocess_runner as sr
+    log = tmp_path / "s.jsonl"
+    _write(log, [_res("a")])
+    calls = []
+    runner = sr.SubprocessGoalRunner(sr.SubprocessConfig(working_dir=str(tmp_path), reviewer=lambda p: calls.append(p) or '{"stop": true, "reason": "x"}'))
+    monkeypatch.setattr(sr, "resolve_session_file", lambda *a, **k: log)
+    stop, _reason, _limit = runner.review_liveness(str(tmp_path), "s", 900, None, "r")
+    assert stop is False and calls == []
+    old = time.time() - 3600
+    os.utime(log, (old, old))
+    stop, _reason, _limit = runner.review_liveness(str(tmp_path), "s", 900, None, "r")
+    assert stop is True and len(calls) == 1
