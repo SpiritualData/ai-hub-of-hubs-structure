@@ -1,36 +1,33 @@
 """Scores a Route a Request arm: for a request (and the view the Mind already has), does the arm say the route the case expects (information, act, draft or clarify)?
 
 One number: the share of requests routed correctly, with the share per route beside it. The model-free arms make no call: ``majority_floor`` and ``plan_derived`` over the hub's rule
-Planner. The single classifier (a paid arm) is built with the cheapest Gemini model and runs only when asked with ``--max-calls``."""
+Planner. The single classifier asks the ``cheap`` tier through Model Plumbing on the claude program's login (the tier chooser picks the model; this file names none) and runs only when
+asked with ``--max-calls``. ``thinking`` is the thinking cap of that call, 0 unless a run says otherwise: a closed-list choice is paid for by its output tokens."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
-from priced import first_env, price_of, priced  # noqa: E402,F401
-
-
-MODEL = "gemini-2.5-flash-lite"
 
 
 class Plumbing:
-    """Model Plumbing for this component: one question to the cheapest Gemini model, counted by the meter and priced from the registry."""
+    """Model Plumbing for this component: one question at the cheap tier, each call of the caller counted by the meter."""
 
-    def __init__(self, meter):
-        from hubofhubs.world.model_plumbing.vendor_model_caller.gemini import GeminiProvider
-        self.provider = meter.wrap(priced(GeminiProvider, price_of("gemini", MODEL))(api_key=first_env("GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_AI_API_KEY")),
-                                   ("answer",))
-        meter.model = MODEL
+    def __init__(self, meter, thinking=0):
+        import hubofhubs.api as hub
+        from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
+        caller = meter.wrap(ClaudeCliProvider(haiku_thinking_tokens=thinking), ("answer",))
+        self.hub, self.options = hub, {"vendor-model-caller": {"primary": caller}}
 
     def ask(self, prompt, tier=""):
-        return self.provider.answer([{"role": "user", "content": prompt}], model=MODEL)
+        return self.hub.run("model-plumbing", {"prompt": prompt, "tier": tier or "cheap"}, options=self.options)
 
 
-def adapt(implementation, meter):
+def adapt(implementation, meter, thinking=0):
     import inspect
     from hubofhubs.intelligence.mind.planner.planning import CueRouter
     parameters = inspect.signature(implementation).parameters
-    arm = implementation(plumbing=Plumbing(meter)) if "plumbing" in parameters else implementation(planner=CueRouter()) if "planner" in parameters else implementation()
+    arm = implementation(plumbing=Plumbing(meter, thinking)) if "plumbing" in parameters else implementation(planner=CueRouter()) if "planner" in parameters else implementation()
     return lambda kind, args: arm.route(args["request"], args.get("context") or None)["route"]
 
 
