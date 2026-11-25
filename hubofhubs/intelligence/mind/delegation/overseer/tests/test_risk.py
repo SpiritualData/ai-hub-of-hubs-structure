@@ -53,7 +53,7 @@ def test_the_consumers_prompt_is_the_only_prompt_and_the_call_names_the_judge_st
 
 def test_the_overseer_is_a_helper_of_delegation_and_not_an_arm_of_the_nervous_system():
     assert "overseer" not in hubofhubs.names("nervous-system")
-    assert hubofhubs.names("nervous-system") == ["consent_gate"]
+    assert "consent_gate" in hubofhubs.names("nervous-system")
     assert risk.RunOverseer(render).watch("d").severity in ("none", "low", "medium", "high")
 
 

@@ -225,6 +225,12 @@ def score_case(fn, case):
 def aggregate(rows):
     """The details of a run: each kind's mean utility and counted share, the means behind the utility, the store and the source access."""
     out = {}
+    failed = [r for r in rows if "utility" not in r]    # a case the arm could not run (a missing dependency, a failed call) has no scores; it is counted, not averaged
+    rows = [r for r in rows if "utility" in r]
+    if failed:
+        out["unscored_cases"] = len(failed)
+    if not rows:
+        return out
     for kind in KINDS:
         mine = [r for r in rows if r.get("kind") == kind]
         if mine:

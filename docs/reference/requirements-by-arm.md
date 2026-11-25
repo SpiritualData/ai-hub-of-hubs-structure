@@ -45,6 +45,7 @@ at the repository root.
 | Context Retriever, Local feature reranker (`context-retriever:feature_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Feature reranker without priors (`context-retriever:feature_rerank_no_priors`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Whole-item BM25F with the request's focus first (`context-retriever:focus_first`) | none | none | none | none | no |
+| Context Retriever, Body BM25 and dense by convex combination (`context-retriever:hybrid_convex`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, BM25F and dense by rank fusion (`context-retriever:hybrid_rrf`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Learned reranker (`context-retriever:learned_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Scan of the live sources (`context-retriever:live_scan`) | none | none | none | none | no |

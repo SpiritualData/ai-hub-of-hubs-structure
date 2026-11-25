@@ -204,7 +204,7 @@
  "context-retriever": {
   "default": "bm25_body",
   "evidence": {
-   "detail": "bm25_body is better than abstaining_affinity (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.32e-32, 270 of 395 cases disagree); bm25_body is better than abstaining_aware (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.64e-31, 266 of 395 cases disagree); bm25_body is better than abstaining_fenced (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.32e-32, 270 of 395 cases disagree); bm25_body is better than abstaining_hybrid (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.79e-32, 271 of 395 cases disagree); bm25_body is better than abstaining_learned (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.5e-35, 285 of 395 cases disagree); bm25_body is better than abstaining_recency (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.79e-32, 271 of 395 cases disagree); bm25_body is better than bm25_fielded (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00779, 52 of 395 cases disagree); bm25_body is better than bm25_whole_files (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.83e-29, 153 of 395 cases disagree); bm25_body is better than dense_bge_small (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.29e-16, 122 of 395 cases disagree); bm25_body is better than feature_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.14e-26, 144 of 395 cases disagree); bm25_body is better than feature_rerank_no_priors (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.34e-23, 127 of 395 cases disagree); bm25_body is better than hybrid_rrf (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.09e-17, 101 of 395 cases disagree); bm25_body is better than learned_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.35e-24, 135 of 395 cases disagree); bm25_body is better than live_scan (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.07e-103, 395 of 395 cases disagree); bm25_body is better than lsi (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.53e-19, 115 of 395 cases disagree)",
+   "detail": "bm25_body is better than abstaining_affinity (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.32e-32, 270 of 395 cases disagree); bm25_body is better than abstaining_aware (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.64e-31, 266 of 395 cases disagree); bm25_body is better than abstaining_fenced (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.32e-32, 270 of 395 cases disagree); bm25_body is better than abstaining_hybrid (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.79e-32, 271 of 395 cases disagree); bm25_body is better than abstaining_learned (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.5e-35, 285 of 395 cases disagree); bm25_body is better than abstaining_recency (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.79e-32, 271 of 395 cases disagree); bm25_body is better than bm25_fielded (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00779, 52 of 395 cases disagree); bm25_body is better than bm25_whole_files (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.83e-29, 153 of 395 cases disagree); bm25_body is better than dense_bge_small (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.29e-16, 122 of 395 cases disagree); bm25_body is better than feature_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.14e-26, 144 of 395 cases disagree); bm25_body is better than feature_rerank_no_priors (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.34e-23, 127 of 395 cases disagree); bm25_body is better than hybrid_convex (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.83e-70, 291 of 395 cases disagree); bm25_body is better than hybrid_rrf (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.09e-17, 101 of 395 cases disagree); bm25_body is better than learned_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.35e-24, 135 of 395 cases disagree); bm25_body is better than live_scan (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.14e-103, 395 of 395 cases disagree); bm25_body is better than lsi (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.53e-19, 115 of 395 cases disagree)",
    "p": 0.0,
    "verdict": "WIN"
   },
@@ -222,6 +222,7 @@
    "feature_rerank": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
    "feature_rerank_no_priors": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
    "focus_first": "hubofhubs.intelligence.subconscious.context_retriever.focus_first",
+   "hybrid_convex": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
    "hybrid_rrf": "hubofhubs.intelligence.subconscious.context_retriever.fusion",
    "learned_rerank": "hubofhubs.intelligence.subconscious.context_retriever.learned",
    "live_scan": "hubofhubs.intelligence.subconscious.context_retriever.aware",
@@ -659,11 +660,11 @@
   }
  },
  "route-a-request": {
-  "default": "majority_floor",
+  "default": "single_classifier",
   "evidence": {
-   "detail": "plan_derived is exactly equal to majority_floor on the metric (plan_derived 0.293 against majority_floor 0.293), so majority_floor stays",
-   "p": 1.0,
-   "verdict": "TIE"
+   "detail": "single_classifier is better than majority_floor (two-sided exact McNemar test, Holm-adjusted p=1.82e-12, 41 of 57 cases disagree); single_classifier is better than plan_derived (two-sided exact McNemar test, Holm-adjusted p=1.82e-12, 41 of 57 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
   },
   "modules": {
    "majority_floor": "hubofhubs.intelligence.mind.request_router.routing",

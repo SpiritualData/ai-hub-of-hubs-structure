@@ -53,7 +53,7 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-In use: Hub's frame on the model's own tool loop (provider=anthropic, tier=fast).
+In use: Hub's frame on the model's own tool loop (provider=anthropic, tier=fast). On the 27 pooled cases that decide it, the leader passed 25 and this one 24, a gap that is not significant, and this one costs less per case, so it stays until a rival wins clearly.
 
 #### Terminal UIs
 

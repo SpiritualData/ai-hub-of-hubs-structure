@@ -33,6 +33,7 @@
   "abstaining_learned",
   "learned_rerank",
   "bm25_whole_files",
+  "hybrid_convex",
   "dense_bge_small",
   "live_scan",
   "focus_first",
@@ -158,9 +159,9 @@
   "recorded_role"
  ],
  "route-a-request": [
+  "single_classifier",
   "majority_floor",
-  "plan_derived",
-  "single_classifier"
+  "plan_derived"
  ],
  "structure-in-conversation": [
   "structure_move",
