@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body`, 203 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent`, 229 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -132,6 +132,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Scan of the live sources | `context-retriever:live_scan` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
 | Whole-item BM25F with the request's focus first | `context-retriever:focus_first` | [hubofhubs/intelligence/subconscious/context_retriever/focus_first.py](context_retriever/focus_first.py) |  |
 | Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
+| BM25 over chunk text that can say nothing | `context-retriever:bm25_body_silent` | [hubofhubs/intelligence/subconscious/context_retriever/silent.py](context_retriever/silent.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**66 solutions** in the full hierarchy, with **174 alternative implementations** and **94 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**66 solutions** in the full hierarchy, with **175 alternative implementations** and **94 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -73,11 +73,13 @@ The Subconscious picks what a request needs from the files, cards and memory. Sc
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | BM25 over chunk text | score 0.66, 203 of 395 cases | free | selected |
-| 2 | BM25F over path, title and body | score 0.63, 187 of 395 cases | free |  |
-| 3 | BM25F and dense by rank fusion | score 0.60, 169 of 395 cases | free |  |
+| 1 | BM25 over chunk text that can say nothing | score 0.70, 229 of 395 cases | free |  |
+| 2 | BM25 over chunk text | score 0.66, 203 of 395 cases | free | selected |
+| 3 | BM25F over path, title and body | score 0.63, 187 of 395 cases | free |  |
 
-17 compared on the same 395 cases; latest run 2026-11-24.
+18 compared on the same 395 cases; latest run 2026-11-25.
+
+In use: BM25 over chunk text.
 
 #### Context management: cards built from files
 
