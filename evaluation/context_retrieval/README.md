@@ -64,6 +64,7 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
 
   | arm | balanced | file | topic | orient. | none | topic_open | grouping | memory |
   |---|---|---|---|---|---|---|---|---|
+  | bm25_body_silent (25 Nov) | 0.703 | .68 | .47 | .58 | .81 | .37 | .49 | .71 |
   | bm25_body | 0.658 | .69 | .47 | .58 | .04 | .37 | .49 | .71 |
   | bm25_fielded | 0.630 | .75 | .39 | .64 | .03 | .27 | .37 | .71 |
   | hybrid_rrf | 0.596 | .77 | .41 | .65 | .00 | .32 | .38 | .74 |

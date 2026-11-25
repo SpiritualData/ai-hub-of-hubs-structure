@@ -1,6 +1,7 @@
 """The retrieval units, the lexical arms and the budgeted choice, on a tiny corpus: no model, no network."""
 from hubofhubs.intelligence.subconscious.context_retriever.base import within_budget
-from hubofhubs.intelligence.subconscious.context_retriever.lexical import GENERIC_REQUESTS, MIN_ANSWERABLE, Bm25Body, Bm25BodySilent, Bm25Fielded, Bm25WholeFiles
+from hubofhubs.intelligence.subconscious.context_retriever.lexical import Bm25Body, Bm25Fielded, Bm25WholeFiles
+from hubofhubs.intelligence.subconscious.context_retriever.silent import GENERIC_REQUESTS, MIN_ANSWERABLE, Bm25BodySilent
 from hubofhubs.intelligence.subconscious.context_retriever.units import build_corpus, cochange_counts, import_links, python_pieces, tokens
 
 NET = '"""Network helpers."""\nimport time\n\n\ndef retry_delay(attempt):\n    """How long to wait before the next retry."""\n    return 2 ** attempt\n\n\ndef open_socket(host):\n    return host\n'
