@@ -131,6 +131,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Hybrid behind a hard focus fence | `context-retriever:abstaining_fenced` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
 | Scan of the live sources | `context-retriever:live_scan` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
 | Whole-item BM25F with the request's focus first | `context-retriever:focus_first` | [hubofhubs/intelligence/subconscious/context_retriever/focus_first.py](context_retriever/focus_first.py) |  |
+| Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

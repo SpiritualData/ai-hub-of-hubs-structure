@@ -28,7 +28,7 @@ flowchart LR
 
 ## Running experiments
 
-1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-11-30)
+1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-01)
 
 ## One level below
 
@@ -135,9 +135,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Experiments
 
-- `exp-review-search-quality` (running, from 2026-11-16, reevaluate 2026-11-30): How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? Held fixed: search arm = claude_login; model caller = claude_cli; size = quick; no paid model or search call.
+- `exp-review-search-quality` (running, from 2026-11-16, reevaluate 2026-12-01): How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? Held fixed: search arm = claude_login; model caller = claude_cli; size = quick; no paid model or search call.
 - `exp-keyless-review-path` (ended, from 2026-11-16, reevaluate 2026-11-16): Can an unattended review run through the hub's own review with no paid search or model call when a paid search key is present in the environment? Held fixed: size = quick; one real question; paid keys removed from the trial process.
 - `exp-watch-tool-registries` (planned, from 2026-11-20, reevaluate 2026-11-27): Which tool registries, connectors and MCP servers were newly released or materially changed in the last 7 days, and is any worth connecting? Held fixed: refresh every 7 days; size = quick.
+- `exp-science-dense-recall` (planned, from 2026-11-25, reevaluate 2026-12-01): Does a dense embedding retriever over paper titles and abstracts, as in the public literature-search benchmark, beat the selected meaning-based arm (12 of 40 offline) on the same 40 questions? Held fixed: the same 40 questions; offline stage; no paid call.
 
 ### Metrics
 

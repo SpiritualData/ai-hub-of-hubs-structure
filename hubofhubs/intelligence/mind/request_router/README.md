@@ -11,7 +11,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Out of scope: Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 - Delegates to: planner, model-plumbing
 - Entry call: `hubofhubs.run("route-a-request", ...)`
-- Selected implementation: Always information (`majority_floor`)
+- Selected implementation: One cheap classifier call (`single_classifier`)
 - Metric: Requests routed to what they ask for
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 268 more
 
@@ -19,13 +19,13 @@ Part of [What the Mind sees and does for one request](../README.md)
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| One cheap classifier call | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) |  |
+| One cheap classifier call | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) | selected |
 | Route read off the plan | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) |  |
-| Always information | `route-a-request:majority_floor` | Says information for every request. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) | selected |
+| Always information | `route-a-request:majority_floor` | Says information for every request. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) |  |
 
 ## Metrics
 
-- Requests routed to what they ask for (`metric-route-a-request`): leader `majority_floor`, 12 of 41 cases
+- Requests routed to what they ask for (`metric-route-a-request`): leader `single_classifier`, 57 of 57 cases
 
 ## Problems
 

@@ -116,11 +116,11 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
-| browser_use | Operating web pages and screens | compared | adopt | none | Playwright MCP; Browser Use; Stagehand; Anthropic computer use tool | 6 | 0 | 2026-10-30 |
+| browser_use | Operating web pages and screens | compared | adopt | none | Playwright MCP; Browser Use; Stagehand; Anthropic computer use tool | 8 | 0 | 2026-10-30 |
 | mcp_gateway | Central auth, routing and audit when several consumers share MCP servers | compared | watch | none | agentgateway; IBM ContextForge; LiteLLM MCP Gateway; Docker MCP Gateway; MetaMCP; Obot; Microsoft mcp-gateway; mozilla-ai mcpd | 8 | 0 | 2026-10-30 |
 | mcp_registry | Finding and vetting MCP servers | builds_on | adopt | Official MCP Registry | Smithery; PulseMCP; Glama; Docker MCP Catalog | 5 | 0 | 2026-10-30 |
 | mcp_client | Speaking MCP to a server from QAR | builds_on | keep | Model Context Protocol Python SDK | FastMCP; Pydantic AI; Claude Code native MCP client | 4 | 0 | 2026-10-30 |
-| openapi_tools | Turning a REST API into callable tools without writing a wrapper | compared | keep | none | FastMCP from_openapi; LiteLLM OpenAPI to MCP; agentgateway; ContextForge REST wrapping; Speakeasy; Stainless; openapi-mcp-generator | 5 | 0 | 2026-10-30 |
+| openapi_tools | Turning a REST API into callable tools without writing a wrapper | compared | keep | none | FastMCP from_openapi; LiteLLM OpenAPI to MCP; agentgateway; ContextForge REST wrapping; Speakeasy; Stainless; openapi-mcp-generator | 6 | 0 | 2026-10-30 |
 | tool_schema | Making a model's tool calls valid and measuring tool-calling quality | compared | adopt | none | Anthropic strict tool use; Instructor; BAML; Pydantic AI; BFCL V4; MCP-Atlas | 7 | 0 | 2026-10-30 |
 | tool_discovery | Showing a model only the tools it needs | compared | keep | none | Anthropic tool search tool; Code execution with MCP; Claude Code ToolSearch; Klavis Strata; Smithery Toolbox; Programmatic tool calling | 6 | 3 | 2026-10-30 |
 | tool_sandbox | Running commands and stdio MCP servers with limited reach | compared | adopt | none | Anthropic sandbox-runtime; microsandbox; E2B; Cloudflare Sandbox SDK; Modal sandboxes; Daytona | 6 | 0 | 2026-10-30 |
@@ -137,7 +137,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | agent_verify | Checking a run's work and undoing it | compared | keep | none | Claude Code checkpointing; Anthropic long-running harness pattern; Aider commit per edit; Agentless validation | 6 | 1 | 2026-10-30 |
 | agent_bench | Choosing a harness by measured results | compared | keep | none | SWE-bench Verified bash-only (Vals); Terminal-Bench 2.0; Aider polyglot; SWE-bench Pro; Holistic Agent Leaderboard | 6 | 8 | 2026-10-30 |
 | science_run_analysis | Designing and running analyses on data with code | compared | adopt | none | K-Dense Scientific Agent Skills; ToolUniverse; Biomni; Edison Analysis; AstaBench and Asta agents; ScienceAgentBench; Jupyter AI; E2B code interpreter | 9 | 0 | 2026-10-30 |
-| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 9 | 0 | 2026-11-21 |
+| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 10 | 0 | 2026-11-21 |
 
 ### Command Execution (`command-execution`)
 

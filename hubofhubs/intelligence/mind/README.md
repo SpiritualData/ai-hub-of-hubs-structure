@@ -40,7 +40,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Delegation | `delegation` | `hubofhubs.run("delegation", {'pieces': [], 'authority': {}})` | Route to Tools and Science (`to_tools`) | Handoffs keep authority, budget and cancellation |
 | Planner | `planner` | `hubofhubs.run("planner", {'request': 'what is the latest Rust version?'})` | Split and route by cues (`cue_router`) | Requests routed to the right worker |
 | Resolve a Reference | `resolve-a-reference` | `hubofhubs.run("resolve-a-reference", ...)` | Id and exact match (`exact_match`) | References settled without a wrong match |
-| Route a Request | `route-a-request` | `hubofhubs.run("route-a-request", ...)` | Always information (`majority_floor`) | Requests routed to what they ask for |
+| Route a Request | `route-a-request` | `hubofhubs.run("route-a-request", ...)` | One cheap classifier call (`single_classifier`) | Requests routed to what they ask for |
 | Response Writer | `response-writer` | `hubofhubs.run("response-writer", {'results': [], 'profile': None})` | Cited results (`cited_results`) | Responses that say what the results hold |
 
 ## Problems and ideals
@@ -66,7 +66,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Handoffs keep authority, budget and cancellation (`metric-work-delegation`)
 - Requests routed to the right worker (`metric-request-planner`): leader `cue_router`, 67 of 105 cases
 - References settled without a wrong match (`metric-resolve-a-reference`): leader `exact_match`, 28 of 32 cases
-- Requests routed to what they ask for (`metric-route-a-request`): leader `majority_floor`, 12 of 41 cases
+- Requests routed to what they ask for (`metric-route-a-request`): leader `single_classifier`, 57 of 57 cases
 - Responses that say what the results hold (`metric-response-writer`): leader `cited_results`, 44 of 44 cases
 
 ## Where to go next
@@ -104,7 +104,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Delegation | `delegation` | Route to Tools and Science (`to_tools`) | Handoffs keep authority, budget and cancellation |
 | Planner | `planner` | Split and route by cues (`cue_router`) | Requests routed to the right worker |
 | Resolve a Reference | `resolve-a-reference` | Id and exact match (`exact_match`) | References settled without a wrong match |
-| Route a Request | `route-a-request` | Always information (`majority_floor`) | Requests routed to what they ask for |
+| Route a Request | `route-a-request` | One cheap classifier call (`single_classifier`) | Requests routed to what they ask for |
 | Response Writer | `response-writer` | Cited results (`cited_results`) | Responses that say what the results hold |
 
 ### Implementations

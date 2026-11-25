@@ -75,9 +75,10 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | context_retrieval | dense_bge_small | 395 | 44.3% (39.5% to 49.2%), 175/395 | $0 | 0 (median) | ahead of dense_bge_small (two-sided sign test p=2.29e-16) | none recorded |
 | context_retrieval | feature_rerank | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of feature_rerank (two-sided sign test p=7.14e-26) | none recorded |
 | context_retrieval | feature_rerank_no_priors | 395 | 41.0% (36.3% to 45.9%), 162/395 | $0 | 0 (median) | ahead of feature_rerank_no_priors (two-sided sign test p=1.34e-23) | none recorded |
+| context_retrieval | hybrid_convex | 395 | 48.9% (44.0% to 53.8%), 193/395 | $0 | 0.1 (median) | ahead of hybrid_convex (two-sided sign test p=2.83e-70) | none recorded |
 | context_retrieval | hybrid_rrf | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of hybrid_rrf (two-sided sign test p=5.09e-17) | none recorded |
 | context_retrieval | learned_rerank | 395 | 37.0% (32.3% to 41.8%), 146/395 | $0 | 0 (median) | ahead of learned_rerank (two-sided sign test p=1.35e-24) | none recorded |
-| context_retrieval | live_scan | 395 | 20.3% (16.6% to 24.5%), 80/395 | $1.609 | 1.9 (median) | ahead of live_scan (two-sided sign test p=1.07e-103) | none recorded |
+| context_retrieval | live_scan | 395 | 20.3% (16.6% to 24.5%), 80/395 | $1.609 | 1.9 (median) | ahead of live_scan (two-sided sign test p=1.14e-103) | none recorded |
 | context_retrieval | lsi | 395 | 45.8% (41.0% to 50.8%), 181/395 | $0 | 0 (median) | ahead of lsi (two-sided sign test p=1.53e-19) | none recorded |
 | critical_thinking | composition (selected) | 18 | 100.0% (82.4% to 100.0%), 18/18 | $0 | 0 (median) | selected | none recorded |
 | decision_check | agreement_check (selected) | 21 | 95.2% (77.3% to 99.2%), 20/21 | $0 | 7 (median) | selected | none recorded |
@@ -164,8 +165,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | response_writing | cited_results (selected) | 44 | 100.0% (92.0% to 100.0%), 44/44 | $0 | 0 (median) | selected | none recorded |
 | role_understanding | checked_role (selected) | 13 | 100.0% (77.2% to 100.0%), 13/13 | $0 | 0 (median) | selected | none recorded |
 | role_understanding | recorded_role | 13 | 69.2% (42.4% to 87.3%), 9/13 | $0 | 0 (median) | ahead of recorded_role, not significant (two-sided sign test p=0.125) | none recorded |
-| route_a_request | majority_floor (selected) | 41 | 29.3% (17.6% to 44.5%), 12/41 | $0 | 0 (median) | selected | none recorded |
-| route_a_request | plan_derived | 41 | 29.3% (17.6% to 44.5%), 12/41 | $0 | 0 (median) | identical to plan_derived on all 41 cases | none recorded |
+| route_a_request | single_classifier (selected) | 57 | 100.0% (93.7% to 100.0%), 57/57 | $4.386e-05 | 1.6 (median) | selected | none recorded |
+| route_a_request | majority_floor | 57 | 28.1% (18.1% to 40.8%), 16/57 | $0 | 0 (median) | ahead of majority_floor (two-sided McNemar p=1.82e-12) | none recorded |
+| route_a_request | plan_derived | 57 | 28.1% (18.1% to 40.8%), 16/57 | $0 | 0 (median) | ahead of plan_derived (two-sided McNemar p=1.82e-12) | none recorded |
 | search_backend | gemini (selected) | 40 | 80.0% (65.2% to 89.5%), 32/40 | $5.625e-05 | 2 (median) | selected | none recorded |
 | search_backend | provider | 40 | 30.0% (18.1% to 45.4%), 12/40 | $0.0001333 | 1.4 (median) | ahead of provider (two-sided McNemar p=1.1e-05) | none recorded |
 | solution_passes | `network_passes` | no run on the whole case set yet (2 partial run(s) recorded) | not stated | not stated | not stated | not compared: no whole run | none recorded |

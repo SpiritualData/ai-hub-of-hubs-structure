@@ -161,8 +161,8 @@ The table below is generated from the records. Names lead, each part says what i
 | Web Search | Tools | 0 | 0 | 0 | none | `web-search` |
 | File Reading | Tools | 0 | 0 | 0 | none | `read-files` |
 | File Editing | Tools | 2 | 2 | 10 | 2026-10-30 | `file-editing` |
-| Connected System Operations | Tools | 10 | 2 | 59 | 2026-10-30 | `connected-system-operations` |
-| Delegated Agent Sessions | Tools | 7 | 1 | 61 | 2026-10-30 | `delegated-agent-sessions` |
+| Connected System Operations | Tools | 10 | 2 | 62 | 2026-10-30 | `connected-system-operations` |
+| Delegated Agent Sessions | Tools | 7 | 1 | 62 | 2026-10-30 | `delegated-agent-sessions` |
 | Command Execution | Tools | 1 | 0 | 7 | 2026-10-30 | `command-execution` |
 | Agent Action Format | Tools | 1 | 1 | 6 | 2026-11-10 | `agent-action-format` |
 | Model Plumbing | World | 0 | 0 | 0 | none | `model-plumbing` |
@@ -181,5 +181,5 @@ The table below is generated from the records. Names lead, each part says what i
 | Frontend Interface | AI Session Experience | 0 | 0 | 0 | none | `frontend-interface` |
 | Structure In View | AI Session Experience | 0 | 0 | 0 | none | `structure-in-view` |
 
-78 areas and 519 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
+78 areas and 523 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

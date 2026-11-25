@@ -12,7 +12,7 @@ Tools lets the AI use the tool of a category and refuses a category the authorit
 
 ## Running experiments
 
-1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-11-30)
+1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-01)
 
 ## One level below
 
@@ -138,7 +138,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Experiments
 
-- `exp-watch-agent-harnesses` (running, from 2026-11-16, reevaluate 2026-11-30): Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? Held fixed: refresh every 7 days; size = quick; a new arm enters only through the arm's own metric.
+- `exp-watch-agent-harnesses` (running, from 2026-11-16, reevaluate 2026-12-01): Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? Held fixed: refresh every 7 days; size = quick; a new arm enters only through the arm's own metric.
 
 ### Metrics
 

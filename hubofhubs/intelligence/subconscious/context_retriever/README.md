@@ -37,6 +37,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 | Hybrid behind a hard focus fence | `context-retriever:abstaining_fenced` | The hard-fence comparison: items outside the request's focus are removed from the candidates, as a scope fence would. | [`hubofhubs/intelligence/subconscious/context_retriever/aware.py`](aware.py) |  |
 | Scan of the live sources | `context-retriever:live_scan` | The diagnostic bound for source access: no index, every request reads every source and ranks whole files by how often the request's terms occur. | [`hubofhubs/intelligence/subconscious/context_retriever/aware.py`](aware.py) |  |
 | Whole-item BM25F with the request's focus first | `context-retriever:focus_first` | BM25F over whole items with the request's focus ranked first (soft affinity, ranking only), the scope fence kept, an item flagged as the focus's overview always offered, and the newest items of the focus added when the request touches it; an item from another home appears only when it matches about as well as the best item. Measured through Focus Context. | [`hubofhubs/intelligence/subconscious/context_retriever/focus_first.py`](focus_first.py) |  |
+| Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | The body keyword scores and the dense scores each scaled to 0..1, then mixed 0.7 and 0.3 (weight fixed before scoring). | [`hubofhubs/intelligence/subconscious/context_retriever/fusion.py`](fusion.py) |  |
 
 ## Metrics
 
