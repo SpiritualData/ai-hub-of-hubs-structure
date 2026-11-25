@@ -1,6 +1,6 @@
 """The retrieval units, the lexical arms and the budgeted choice, on a tiny corpus: no model, no network."""
 from hubofhubs.intelligence.subconscious.context_retriever.base import within_budget
-from hubofhubs.intelligence.subconscious.context_retriever.lexical import Bm25Body, Bm25Fielded, Bm25WholeFiles
+from hubofhubs.intelligence.subconscious.context_retriever.lexical import GENERIC_REQUESTS, MIN_ANSWERABLE, Bm25Body, Bm25BodySilent, Bm25Fielded, Bm25WholeFiles
 from hubofhubs.intelligence.subconscious.context_retriever.units import build_corpus, cochange_counts, import_links, python_pieces, tokens
 
 NET = '"""Network helpers."""\nimport time\n\n\ndef retry_delay(attempt):\n    """How long to wait before the next retry."""\n    return 2 ** attempt\n\n\ndef open_socket(host):\n    return host\n'
@@ -75,3 +75,38 @@ def test_the_corpus_cache_defaults_to_a_private_folder_and_is_written_whole(tmp_
     import pickle
     monkeypatch.setattr(pickle, "loads", lambda data: (_ for _ in ()).throw(AssertionError("read an unsafe cache")))
     assert units.cached_corpus(files).digest == first.digest
+
+
+def corpus_with_history(count):
+    files = {f"part{n}.py": f"def widget{n}():\n    return 'alpha{n} beta{n} gamma{n}'\n" for n in range(count)}
+    files["words.md"] = "# Words\n\nname colour month correct short good plain words\n"
+    history = [dict(date=f"2026-01-{n % 28 + 1:02d}", subject=f"alpha{n} beta{n} gamma{n} widget{n}", files=[f"part{n}.py"]) for n in range(count)]
+    return files, history
+
+
+def test_the_silent_search_learns_a_floor_from_past_changes_and_answers_only_above_it():
+    files, history = corpus_with_history(MIN_ANSWERABLE + 5)
+    arm = Bm25BodySilent()
+    arm.prepare(files, history)
+    assert arm.floor > 0 and arm.trained_on == MIN_ANSWERABLE + 5
+    assert arm.retrieve("Name three primary colours.") == []
+    assert [h.file for h in arm.retrieve("alpha3 beta3 gamma3 widget3")][:1] == ["part3.py"]
+
+
+def test_the_silent_search_without_enough_labelled_history_ranks_as_the_plain_search():
+    files, history = corpus_with_history(MIN_ANSWERABLE - 1)
+    plain, silent = Bm25Body(), Bm25BodySilent()
+    for past in ([], history):
+        plain.prepare(files, past)
+        silent.prepare(files, past)
+        assert silent.floor == 0.0
+        assert silent.retrieve("name a good colour") == plain.retrieve("name a good colour")
+
+
+def test_the_generic_requests_are_the_validation_list_and_share_none_with_the_scored_cases():
+    import json
+    from pathlib import Path
+    data = Path(__file__).resolve().parents[5] / "evaluation" / "context_retrieval" / "datasets"
+    read = lambda name: [c["task"] for c in json.loads((data / name).read_text())]
+    assert list(GENERIC_REQUESTS) == read("no_context_validation.json")
+    assert not set(GENERIC_REQUESTS) & set(read("no_context.json"))
