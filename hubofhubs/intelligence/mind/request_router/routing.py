@@ -18,13 +18,13 @@ from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 #: The workers of the Planner whose work changes something outside the reply; the others only read.
 CHANGING_WORKERS = ("file-editing", "connected-system-operations", "delegated-agent-sessions")
 
-PROMPT = """Decide what this request asks of the assistant. Reply with JSON only, no other text: {{"route": "<one of: {routes}>", "reason": "<one short sentence>"}}.
+PROMPT = """Decide what this request asks of the assistant. Reply with JSON only, no other text: {{"route": "<one of: {routes}>", "reason": "<at most eight words>"}}.
 
 information: the person wants to be told something (a question, a status, a count, a lookup, an explanation). Reading data to answer is still information.
-act: the person wants something done or changed (create, update, send, schedule, run, move a milestone forward), or work that needs a worker.
+act: the person wants something done or changed (create, update, send, schedule, run, move a milestone forward), or work that needs a worker. A bare name of something tracked in what the assistant can see asks to move it forward.
 draft: the person wants text written and handed back in the reply (a post, a caption, an email body, a plan), not saved or sent.
-clarify: the request cannot be acted on yet (it points at something unnamed, is cut off, or is too vague to tell which of the above it is).
-Judge by what the person is asking for, not by how the sentence begins. Do not use em dashes.
+clarify: only when the words do not say what is wanted: they point at something unnamed ("it", "that"), are cut off, or are too vague to tell which of the above it is.
+Judge by what the person is asking for, not by how the sentence begins. Details still to be found out (facts, tone, recipient, a named item you cannot see) never make a clear request clarify: what the assistant can see is only part of what it can reach. Do not use em dashes.
 
 What the assistant can already see:
 {view}

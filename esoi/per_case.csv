@@ -14950,3 +14950,13 @@ context_retrieval,hybrid_convex,69799873,,,MEM-031748ae_abs,,0,0,0,0,22.7,,0.15
 context_retrieval,hybrid_convex,69799873,,,MEM-gpt4_70e84552_abs,,0,0,0,0,22.2,,0.15
 context_retrieval,hybrid_convex,69799873,,,MEM-09ba9854_abs,,0,0,0,0,21.5,,0.15
 context_retrieval,hybrid_convex,69799873,,,MEM-f4f1d8a4_abs,,0,0,0,0,19.7,,0.15
+route_a_request,single_classifier,08addfa3,,sample:10,route-act-01,,1,1,981,100,2.2,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-act-02,,0,1,976,221,4.4,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-clarify-02,,1,1,940,59,1.7,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-clarify-03,,1,1,942,58,3.4,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-clarify-06,,1,1,943,50,2.0,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-cue-03,,0,1,967,130,3.9,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-draft-01,,0,1,949,180,4.1,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-draft-07,,0,1,956,264,3.1,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-information-01,,1,1,982,51,1.7,,
+route_a_request,single_classifier,08addfa3,,sample:10,route-information-08,,1,1,981,161,2.2,,
