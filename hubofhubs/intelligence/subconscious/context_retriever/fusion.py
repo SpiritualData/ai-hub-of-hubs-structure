@@ -10,7 +10,7 @@ from esoi import implementation
 from hubofhubs.self.assembler import arm_needs as needs
 from hubofhubs.intelligence.subconscious.context_retriever.base import Retriever, query_terms
 from hubofhubs.intelligence.subconscious.context_retriever.dense import DenseBgeSmall
-from hubofhubs.intelligence.subconscious.context_retriever.lexical import Bm25Fielded
+from hubofhubs.intelligence.subconscious.context_retriever.lexical import Bm25Body, Bm25Fielded
 from hubofhubs.intelligence.subconscious.context_retriever.units import Corpus
 
 RRF_K = 60
@@ -57,6 +57,24 @@ class HybridRrf(Retriever):
 
     def index_bytes(self) -> int:
         return self.lexical.index_bytes() + self.dense.index_bytes()
+
+
+CONVEX_WEIGHT = 0.7     # written before any score: the exact-word ranking counts more because the body index is the selected arm; not fitted
+
+
+@implementation("context-retriever", "hybrid_convex")
+class HybridConvex(HybridRrf):
+    """Convex combination of the min-max scaled body BM25 scores and the scaled dense scores (0.7 and 0.3, fixed before scoring): keeps the
+    size of a strong keyword match that rank fusion throws away."""
+    weight = CONVEX_WEIGHT
+
+    def __init__(self, cache_dir: Optional[str] = None, lexical: Any = None, dense: Any = None) -> None:
+        super().__init__(cache_dir=cache_dir, lexical=lexical or Bm25Body(), dense=dense)
+
+    def scores(self, query: str) -> Dict[int, float]:
+        lex = scale(dict(self.lexical.ranking(query)))
+        den = scale(dict(self.dense.ranking(query)))
+        return {i: self.weight * lex.get(i, 0.0) + (1 - self.weight) * den.get(i, 0.0) for i in set(lex) | set(den)}
 
 
 class Candidates:
