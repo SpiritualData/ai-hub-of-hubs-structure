@@ -417,5 +417,183 @@
    "context": {}
   },
   "expect": "clarify"
+ },
+ {
+  "id": "route-heldout-01",
+  "kind": "information",
+  "args": {
+   "request": "Did the open house reach its attendance target?",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "information",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-02",
+  "kind": "information",
+  "args": {
+   "request": "How long has the partner referrals milestone been behind?",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "information",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-03",
+  "kind": "information",
+  "args": {
+   "request": "Tell me which enrolments came in through the referral page.",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "information",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-04",
+  "kind": "information",
+  "args": {
+   "request": "What is left before course enrolments is finished?",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "information",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-05",
+  "kind": "act",
+  "args": {
+   "request": "Close the open house attendance goal, it is finished.",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "act",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-06",
+  "kind": "act",
+  "args": {
+   "request": "Put a note on partner referrals that the first two partners signed.",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "act",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-07",
+  "kind": "act",
+  "args": {
+   "request": "Change the due date of the enrolments goal to the 12th.",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "act",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-08",
+  "kind": "act",
+  "args": {
+   "request": "Open a task to book the hall and give it to Sam.",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "act",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-09",
+  "kind": "draft",
+  "args": {
+   "request": "Write me a friendly two line reminder about the open house.",
+   "context": {}
+  },
+  "expect": "draft",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-10",
+  "kind": "draft",
+  "args": {
+   "request": "Suggest three titles for the enrolment page, just list them here.",
+   "context": {}
+  },
+  "expect": "draft",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-11",
+  "kind": "draft",
+  "args": {
+   "request": "Word a short apology for the late agenda.",
+   "context": {}
+  },
+  "expect": "draft",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-12",
+  "kind": "draft",
+  "args": {
+   "request": "Compose a tweet about the new course date.",
+   "context": {}
+  },
+  "expect": "draft",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-13",
+  "kind": "clarify",
+  "args": {
+   "request": "Change that to the other date.",
+   "context": {}
+  },
+  "expect": "clarify",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-14",
+  "kind": "clarify",
+  "args": {
+   "request": "Send her the thing.",
+   "context": {}
+  },
+  "expect": "clarify",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-15",
+  "kind": "clarify",
+  "args": {
+   "request": "Redo the last one but better.",
+   "context": {}
+  },
+  "expect": "clarify",
+  "heldout": true
+ },
+ {
+  "id": "route-heldout-16",
+  "kind": "act",
+  "args": {
+   "request": "course enrolments",
+   "context": {
+    "view": "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+   }
+  },
+  "expect": "act",
+  "heldout": true
  }
 ]

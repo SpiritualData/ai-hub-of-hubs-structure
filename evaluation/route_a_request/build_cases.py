@@ -35,8 +35,23 @@ CLARIFY = [
 ]
 
 
-def case(prefix, index, request, route, view=""):
-    return {"id": f"route-{prefix}-{index:02d}", "kind": route, "args": {"request": request, "context": {"view": view} if view else {}}, "expect": route}
+# Held out: written after the arm's prompt was last changed, never used to change it, in different wording and with other tracked names, so a score here is not tuned in.
+HELD_VIEW = "Milestones on this quest: course enrolments; partner referrals; open house attendance."
+HELDOUT = [
+    ("information", "Did the open house reach its attendance target?"), ("information", "How long has the partner referrals milestone been behind?"),
+    ("information", "Tell me which enrolments came in through the referral page."), ("information", "What is left before course enrolments is finished?"),
+    ("act", "Close the open house attendance goal, it is finished."), ("act", "Put a note on partner referrals that the first two partners signed."),
+    ("act", "Change the due date of the enrolments goal to the 12th."), ("act", "Open a task to book the hall and give it to Sam."),
+    ("draft", "Write me a friendly two line reminder about the open house."), ("draft", "Suggest three titles for the enrolment page, just list them here."),
+    ("draft", "Word a short apology for the late agenda."), ("draft", "Compose a tweet about the new course date."),
+    ("clarify", "Change that to the other date."), ("clarify", "Send her the thing."), ("clarify", "Redo the last one but better."),
+    ("act", "course enrolments"),
+]
+
+
+def case(prefix, index, request, route, view="", heldout=False):
+    out = {"id": f"route-{prefix}-{index:02d}", "kind": route, "args": {"request": request, "context": {"view": view} if view else {}}, "expect": route}
+    return dict(out, heldout=True) if heldout else out
 
 
 def main():
@@ -51,6 +66,8 @@ def main():
         cases.append(case("draft", i, text, "draft"))
     for i, text in enumerate(CLARIFY, 1):
         cases.append(case("clarify", i, text, "clarify"))
+    for i, (route, text) in enumerate(HELDOUT, 1):
+        cases.append(case("heldout", i, text, route, HELD_VIEW if route in ("information", "act") else "", heldout=True))
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")
 
