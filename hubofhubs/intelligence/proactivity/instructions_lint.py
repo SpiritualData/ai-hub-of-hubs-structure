@@ -42,5 +42,5 @@ def lint(text: str) -> dict:
         "size_score": size_score(text),
         "log_like_lines": len(log_like_lines(text)),
         "addresses": len(addresses(text)),
-        "em_dash": "—" in text,
+        "em_dash": "\u2014" in text,
     }

@@ -16,5 +16,5 @@ def test_log_like_lines_and_addresses_and_em_dash():
     text = "Purpose: do the work.\n- 2026-11-24: deployed a page.\nSee https://example.org/a for the list.\nA menu item was added.\n"
     assert len(il.log_like_lines(text)) == 2
     assert il.addresses(text) == ["https://example.org/a"]
-    assert il.lint("a — b")["em_dash"] is True
+    assert il.lint("a \u2014 b")["em_dash"] is True
     assert il.lint("plain")["em_dash"] is False
