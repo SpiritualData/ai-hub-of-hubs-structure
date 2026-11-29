@@ -13,6 +13,7 @@ ZERO_SCORE_AT = 8000   # characters at or over which size scores 0 (the common c
 _DATED = re.compile(r"^\s*(?:[-*]\s*)?(?:\[?\d{4}-\d{2}-\d{2}\]?|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b)")
 _STATE_NOTE = re.compile(r"\b(?:uncommitted|deployed? from|menu item|footer link|nav(?:igation)? (?:item|link)|revert (?:them|it))\b", re.I)
 _URL = re.compile(r"https?://\S+")
+_QUOTED = re.compile(r"\"([^\"\n]+)\"|\u201c([^\u201d\n]+)\u201d")
 
 
 def size_score(text: str, full: int = FULL_SCORE_AT, zero: int = ZERO_SCORE_AT) -> float:
@@ -44,6 +45,13 @@ def addresses(text: str) -> list[str]:
     return _URL.findall(text)
 
 
+def quoted_characters(text: str) -> int:
+    """Characters inside quotation marks: the words marked as a person's own (typos corrected). Read beside the size score, because a
+    text mostly made of the person's quoted words cannot be shortened by trimming AI-written text; the next step then is to move the
+    words a run needs only sometimes into the specification or index, quoted, not to cut them."""
+    return sum(len(a or b) for a, b in _QUOTED.findall(text))
+
+
 def lint(text: str) -> dict:
     """The counted facts about one instruction text."""
     return {
@@ -51,5 +59,6 @@ def lint(text: str) -> dict:
         "size_score": size_score(text),
         "log_like_lines": len(log_like_lines(text)),
         "addresses": len(addresses(text)),
+        "quoted_characters": quoted_characters(text),
         "em_dash": "\u2014" in text,
     }

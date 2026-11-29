@@ -23,3 +23,9 @@ def test_log_like_lines_and_addresses_and_em_dash():
 def test_a_line_that_forbids_state_notes_is_not_one():
     assert il.log_like_lines("No menu items, link lists or deploy notes.\nNever add a footer link here.") == []
     assert len(il.log_like_lines("Added a menu item; no footer link yet.")) == 1
+
+
+def test_quoted_characters_count_what_sits_inside_quotation_marks():
+    assert il.quoted_characters('He said "do the work" and \u201cnever skip\u201d it.') == 21
+    assert il.lint("plain")["quoted_characters"] == 0
+

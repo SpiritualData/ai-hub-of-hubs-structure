@@ -25,8 +25,8 @@ class StandingWorkStandard:
     text = STANDING_WORK_STANDARD
 
 STANDING_INSTRUCTIONS_STANDARD = """STANDING INSTRUCTIONS STANDARD. Every run reads its instructions in full, so each line it does not need draws attention from what the person wants. Whoever writes or edits them holds to this:
-1. HUMAN INTENT FIRST. Open with what the person wants, in their own words. Keep every purpose, direction and rule they stated, in their words, through every cut and rewrite.
-2. ONLY WHAT A RUN NEEDS TO SERVE THAT INTENT: the metric its own acts move, its scope and who owns what, and the rules and limits it must hold, each naming the problem it prevents. Aim for under 4,000 characters by cutting AI-written text, never the person's, and report the character count before and after each change.
+1. HUMAN INTENT FIRST. Open with what the person wants, in their own words. Mark what comes from a person with quotation marks (typos corrected). Not every human input belongs here: the index, the guidance selected for the moment and the specification decide what an AI sees when, so a direction a run needs only sometimes lives there, quoted, and is kept.
+2. ONLY WHAT EVERY RUN NEEDS TO SERVE THAT INTENT: the metric its own acts move, its scope and who owns what, and the rules and limits it must hold, each naming the problem it prevents. Aim for under 4,000 characters by cutting AI-written text, never the person's quoted words (move them to the specification or index instead), and report the character count before and after each change.
 3. NOTHING THAT CHANGES WHILE THE PURPOSE STAYS THE SAME: no menu items, link lists, deploy or uncommitted-change notes, dated lines or a line for each day's run. State and findings live in the notes and files the run reads.
 4. NO COPIES. A fact another file the run reads already holds stays there, with a pointer here.
 5. THE RUNNING COPY IS THE SOURCE. Edit the source text, then put that text where the system runs it."""
