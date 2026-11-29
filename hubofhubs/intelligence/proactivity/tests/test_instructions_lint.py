@@ -18,3 +18,8 @@ def test_log_like_lines_and_addresses_and_em_dash():
     assert il.addresses(text) == ["https://example.org/a"]
     assert il.lint("a \u2014 b")["em_dash"] is True
     assert il.lint("plain")["em_dash"] is False
+
+
+def test_a_line_that_forbids_state_notes_is_not_one():
+    assert il.log_like_lines("No menu items, link lists or deploy notes.\nNever add a footer link here.") == []
+    assert len(il.log_like_lines("Added a menu item; no footer link yet.")) == 1

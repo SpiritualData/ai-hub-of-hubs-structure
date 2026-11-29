@@ -25,9 +25,18 @@ def size_score(text: str, full: int = FULL_SCORE_AT, zero: int = ZERO_SCORE_AT) 
     return round(1 - (n - full) / (zero - full), 4)
 
 
+CLAUSE_END = re.compile(r"[.;:!?]")
+FORBIDS = re.compile(r"\b(?:no|never|not)\b", re.I)
+
+
+def state_note(line: str) -> bool:
+    """A deploy, uncommitted-change or menu note, unless its clause only forbids such notes ("no menu items, deploy notes")."""
+    return any(not FORBIDS.search(CLAUSE_END.split(line[:m.start()])[-1]) for m in _STATE_NOTE.finditer(line))
+
+
 def log_like_lines(text: str) -> list[str]:
     """Lines that read as a log or a state note, not an instruction: a dated line or a deploy or uncommitted-change note."""
-    return [ln.strip() for ln in text.splitlines() if _DATED.match(ln) or _STATE_NOTE.search(ln)]
+    return [ln.strip() for ln in text.splitlines() if _DATED.match(ln) or state_note(ln)]
 
 
 def addresses(text: str) -> list[str]:

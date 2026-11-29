@@ -20,5 +20,5 @@ def test_standing_instructions_standard_has_five_points_human_intent_first_and_g
     assert re.findall(r"^(\d)\. [A-Z]", text, flags=re.M) == [str(n) for n in range(1, 6)]
     assert text.index("1. HUMAN INTENT FIRST") < text.index("2. ")
     assert "\u2014" not in text and "quest" not in text.lower()
-    assert len(text) < 2000
+    assert len(text) <= 1400  # it rides in every brief, so it holds itself to its own point 2
 

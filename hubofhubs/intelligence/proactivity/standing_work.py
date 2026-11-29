@@ -24,12 +24,12 @@ class StandingWorkStandard:
     REQUIRES = ()     # standard library
     text = STANDING_WORK_STANDARD
 
-STANDING_INSTRUCTIONS_STANDARD = """STANDING INSTRUCTIONS STANDARD. The instructions of recurring work are read in full at the start of every run, so each line must earn its place. Whoever writes or edits them holds to this:
-1. HUMAN INTENT FIRST. Open with what the person wants, in their own words, and keep every purpose, direction and rule they stated in their words. A cut or a rewrite never removes what a human asked for.
-2. ONLY WHAT A RUN NEEDS TO SERVE THAT INTENT: the metric its own acts move, its scope and who owns what, and the rules and limits it must hold, each naming the problem it prevents. Aim for under 4,000 characters; past 8,000, part of the text is not an instruction.
-3. NOTHING THAT GOES STALE. No menu items, link lists, deploy or uncommitted-change notes, dated lines or a line for each day's run. State and findings live in the notes and files the run reads in slices, and the instructions point to them.
-4. NO COPIES. A fact that another file the run reads already holds stays there, with a pointer here.
-5. THE RUNNING COPY IS THE SOURCE. Edit the source text, then put it where the system runs it, so what runs is what was written. Count the characters before and after a change."""
+STANDING_INSTRUCTIONS_STANDARD = """STANDING INSTRUCTIONS STANDARD. Every run reads its instructions in full, so each line it does not need draws attention from what the person wants. Whoever writes or edits them holds to this:
+1. HUMAN INTENT FIRST. Open with what the person wants, in their own words. Keep every purpose, direction and rule they stated, in their words, through every cut and rewrite.
+2. ONLY WHAT A RUN NEEDS TO SERVE THAT INTENT: the metric its own acts move, its scope and who owns what, and the rules and limits it must hold, each naming the problem it prevents. Aim for under 4,000 characters by cutting AI-written text, never the person's, and report the character count before and after each change.
+3. NOTHING THAT CHANGES WHILE THE PURPOSE STAYS THE SAME: no menu items, link lists, deploy or uncommitted-change notes, dated lines or a line for each day's run. State and findings live in the notes and files the run reads.
+4. NO COPIES. A fact another file the run reads already holds stays there, with a pointer here.
+5. THE RUNNING COPY IS THE SOURCE. Edit the source text, then put that text where the system runs it."""
 
 
 @implementation("proactivity", "standing_instructions_standard")
