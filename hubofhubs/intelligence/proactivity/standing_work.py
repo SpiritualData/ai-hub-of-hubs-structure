@@ -1,6 +1,6 @@
 """The standard for standing work: work that repeats unattended is judged by what it changes outside itself.
 
-``STANDING_WORK_STANDARD`` is a prompt constant. A consumer puts it into the brief of every unattended recurring run and shows it to
+``STANDING_WORK_STANDARD`` is a prompt constant (and ``STANDING_INSTRUCTIONS_STANDARD`` its companion for the text of the instructions themselves). A consumer puts it into the brief of every unattended recurring run and shows it to
 whoever writes the standing instructions of such a run. Proactivity says when the work is due; this says how the work is written and run.
 Standard library only; no model call is made here."""
 from esoi import implementation
@@ -23,3 +23,17 @@ class StandingWorkStandard:
     """The standard as a declared implementation of Proactivity: a text a consumer puts into a run's brief; it decides nothing and calls no model."""
     REQUIRES = ()     # standard library
     text = STANDING_WORK_STANDARD
+
+STANDING_INSTRUCTIONS_STANDARD = """STANDING INSTRUCTIONS STANDARD. The instructions of recurring work are read in full at the start of every run, so each line must earn its place. Whoever writes or edits them holds to this:
+1. HUMAN INTENT FIRST. Open with what the person wants, in their own words, and keep every purpose, direction and rule they stated in their words. A cut or a rewrite never removes what a human asked for.
+2. ONLY WHAT A RUN NEEDS TO SERVE THAT INTENT: the metric its own acts move, its scope and who owns what, and the rules and limits it must hold, each naming the problem it prevents. Aim for under 4,000 characters; past 8,000, part of the text is not an instruction.
+3. NOTHING THAT GOES STALE. No menu items, link lists, deploy or uncommitted-change notes, dated lines or a line for each day's run. State and findings live in the notes and files the run reads in slices, and the instructions point to them.
+4. NO COPIES. A fact that another file the run reads already holds stays there, with a pointer here.
+5. THE RUNNING COPY IS THE SOURCE. Edit the source text, then put it where the system runs it, so what runs is what was written. Count the characters before and after a change."""
+
+
+@implementation("proactivity", "standing_instructions_standard")
+class StandingInstructionsStandard:
+    """The standard for writing the instructions themselves, as a declared implementation of Proactivity: a text a consumer shows to whoever writes or edits the standing instructions of a recurring run, and puts in that run's brief; it decides nothing and calls no model."""
+    REQUIRES = ()     # standard library
+    text = STANDING_INSTRUCTIONS_STANDARD
