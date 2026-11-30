@@ -75,8 +75,9 @@ class SystematicReview:
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, freshness: FreshnessReading, science: Lazy[WorldKnowing], web: Lazy[SearchBackend], plumbing: Lazy[ModelPlumbing],
-                 tier: str = "fast", ask: Optional[Callable[[str], str]] = None):
+                 tier: str = "fast", ask: Optional[Callable[[str], str]] = None, read_page: Optional[Callable[[str], str]] = None):
         self.freshness, self.science, self.web, self.plumbing, self.tier, self.injected = freshness, science, web, plumbing, tier, ask
+        self.read_page = read_page or read_web_page     # opens a web page the Science seat's arm refuses because it reads scholarly works only
 
     # --- what is stale and what is due -------------------------------------------------------------------------------------------------
     def stale_areas(self, today: str = "") -> Sequence[str]:
@@ -226,8 +227,11 @@ class SystematicReview:
         for n in (first + rest)[:budget] if budget else []:
             try:
                 page = self.science.fetch(kept[n]["url"], focus=question)
-                if getattr(page, "kind", "") != "error" and getattr(page, "text", ""):
-                    pages[n] = str(page.text)[:4000]
+                text = str(getattr(page, "text", "") or "") if getattr(page, "kind", "") != "error" else ""
+                if not text and "not_a_doi" in str(getattr(page, "error", "") or ""):
+                    text = self.read_page(kept[n]["url"])          # a web page, not a scholarly work: read it free, no model call
+                if text:
+                    pages[n] = text[:4000]
                 elif "a page could not be opened" not in limits:
                     limits.append("a page could not be opened")
             except Exception:
@@ -325,6 +329,22 @@ class SystematicReview:
             return self.injected(prompt) if self.injected is not None else self.plumbing.ask(prompt, self.tier)
         except Exception:
             return ""
+
+
+def read_web_page(url: str) -> str:
+    """The main text of a public web page, read directly (bounded fetch with the address guard, no model call), or "" when it cannot be read."""
+    from hubofhubs.world.tools.web_search.fetch import PageFetchError, default_page_fetcher
+    from hubofhubs.world.tools.web_search.page_extract import check_url_is_safe, extract_main_text
+    if not url.startswith(("http://", "https://")) or check_url_is_safe(url):
+        return ""
+    try:
+        page = default_page_fetcher(url)
+    except PageFetchError:
+        return ""
+    if not page.html:
+        return ""
+    title, text = extract_main_text(page.html)
+    return " ".join(f"{title} {text}".split())
 
 
 def load_json(raw: str) -> Dict[str, Any]:

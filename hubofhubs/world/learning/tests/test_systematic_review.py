@@ -124,6 +124,22 @@ def test_quick_opens_its_top_three_pages_and_an_unreadable_page_stays_a_snippet(
     assert {i["verified"] for i in again["items"]} == {"snippet"} and "a page could not be opened" in again["investigation"]["limitations"]
 
 
+def test_a_web_page_the_scholarly_arm_refuses_is_read_directly_and_counts_as_opened():
+    read = []
+
+    class DoiOnly(Science):
+        def fetch(self, url, **k):
+            return Observation(kind="error", error="this arm reads works by DOI (10.xxxx/...) only [not_a_doi]")
+
+    def page(url):
+        read.append(url)
+        return "" if "blog" in url else "This page says MIT license and is maintained."
+    got = SystematicReview(RegistryScan(), DoiOnly(), Web(), None, read_page=page).review("which terminal UI libraries are adoptable", "adopt or build", weight="quick",
+                                                                                          today=DAY, intent_id="terminal")
+    assert len(read) == 3 and any(i["verified"] != "snippet" for i in got["items"])
+    assert "a page could not be opened" in got["investigation"]["limitations"]        # the page that read empty stays a snippet and is named
+
+
 def test_the_applied_part_says_what_each_item_changed_or_why_not():
     got = run()
     applied = {a["item"]: a["applied"] for a in got["applied"]}
