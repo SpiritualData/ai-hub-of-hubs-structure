@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent_capped`, 237 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent_compact`, 239 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -136,6 +136,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Silent BM25 with a cap of units per file | `context-retriever:bm25_body_silent_capped` | [hubofhubs/intelligence/subconscious/context_retriever/capped.py](context_retriever/capped.py) |  |
 | Capped silent BM25 over contextual units | `context-retriever:bm25_contextual_capped` | [hubofhubs/intelligence/subconscious/context_retriever/contextual.py](context_retriever/contextual.py) |  |
 | Capped silent BM25 that stops at a share of the best score | `context-retriever:bm25_body_silent_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/trimmed.py](context_retriever/trimmed.py) |  |
+| Capped silent BM25 shown without blank and comment lines | `context-retriever:bm25_body_silent_compact` | [hubofhubs/intelligence/subconscious/context_retriever/compact.py](context_retriever/compact.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
