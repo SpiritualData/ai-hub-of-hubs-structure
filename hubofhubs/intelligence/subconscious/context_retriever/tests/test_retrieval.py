@@ -143,3 +143,15 @@ def test_contextual_units_index_the_path_and_title_words_with_the_body():
     assert "net" in unit.fields[FIELD] and "net" not in unit.fields["body"]
     hits = contextual.retrieve("net socket")
     assert hits and hits[0].id == unit.id
+
+
+def test_the_trimmed_search_drops_units_below_its_share_of_the_best_score_and_without_history_ranks_as_the_capped_search():
+    from hubofhubs.intelligence.subconscious.context_retriever.trimmed import Bm25BodySilentTrimmed, trimmed
+    assert trimmed([(0, 10.0), (1, 6.0), (2, 4.0)], 0.5) == [(0, 10.0), (1, 6.0)]
+    assert trimmed([(0, 10.0), (1, 1.0)], 0.0) == [(0, 10.0), (1, 1.0)]
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    arm, base = Bm25BodySilentTrimmed(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    assert arm.share == 0.0
+    assert arm.retrieve("net socket") == base.retrieve("net socket")
