@@ -134,6 +134,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
 | BM25 over chunk text that can say nothing | `context-retriever:bm25_body_silent` | [hubofhubs/intelligence/subconscious/context_retriever/silent.py](context_retriever/silent.py) |  |
 | Silent BM25 with a cap of units per file | `context-retriever:bm25_body_silent_capped` | [hubofhubs/intelligence/subconscious/context_retriever/capped.py](context_retriever/capped.py) |  |
+| Capped silent BM25 over contextual units | `context-retriever:bm25_contextual_capped` | [hubofhubs/intelligence/subconscious/context_retriever/contextual.py](context_retriever/contextual.py) |  |
+| Capped silent BM25 that stops at a share of the best score | `context-retriever:bm25_body_silent_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/trimmed.py](context_retriever/trimmed.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
