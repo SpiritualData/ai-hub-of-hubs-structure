@@ -19,6 +19,7 @@
   "refusal_floor"
  ],
  "context-retriever": [
+  "bm25_outline_tail",
   "bm25_body_silent_compact",
   "bm25_compact_dedent",
   "bm25_dedent_trimmed",

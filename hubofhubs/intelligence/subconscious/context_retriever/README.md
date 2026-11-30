@@ -13,20 +13,20 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Entry call: `hubofhubs.run("context-retriever", ...)`
 - Selected implementation: Silent BM25 with a cap of units per file (`bm25_body_silent_capped`)
 - Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 278 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 279 more
 
 ### Top implementations of Context Retriever
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Capped silent BM25 shown without blank and comment lines (`bm25_body_silent_compact`) | score 0.72 (239 of 395 cases) | free |  |
-| 2 | Capped silent BM25 shown compacted and dedented (`bm25_compact_dedent`) | score 0.72 (240 of 395 cases) | free |  |
-| 3 | Capped silent BM25 trimmed at a learned score share and shown dedented (`bm25_dedent_trimmed`) | score 0.72 (239 of 395 cases) | free |  |
-| 5 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.72 (237 of 395 cases) | free | selected |
+| 1 | Compact dedented capped silent BM25 with an outline tail (`bm25_outline_tail`) | score 0.77 (268 of 395 cases) | free |  |
+| 2 | Capped silent BM25 shown without blank and comment lines (`bm25_body_silent_compact`) | score 0.72 (239 of 395 cases) | free |  |
+| 3 | Capped silent BM25 shown compacted and dedented (`bm25_compact_dedent`) | score 0.72 (240 of 395 cases) | free |  |
+| 6 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.72 (237 of 395 cases) | free | selected |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-21 more compared; the full list is in the results log.
+22 more compared; the full list is in the results log.
 
 **How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -62,10 +62,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Capped silent BM25 trimmed at a learned score share and shown compacted | `context-retriever:bm25_compact_trimmed` | The capped silent keyword search showing only units that reach a learned share of the best score, each shown without blank lines and, in Python, comment-only lines; the share is learned under that compacted display. | [`hubofhubs/intelligence/subconscious/context_retriever/compact_trimmed.py`](compact_trimmed.py) |  |
 | Capped silent BM25 shown compacted and dedented | `context-retriever:bm25_compact_dedent` | The compact capped silent keyword search with the same ranking, floor and cap, whose shown units also drop the indentation all their lines share, so a method is shown from its own margin and the same token budget carries more of what was found. | [`hubofhubs/intelligence/subconscious/context_retriever/compact_dedent.py`](compact_dedent.py) |  |
 | Capped silent BM25 trimmed at a learned score share and shown dedented | `context-retriever:bm25_dedent_trimmed` | The capped silent keyword search showing only units that reach a learned share of the best score, each shown without blank lines, Python comment-only lines and the indentation all its lines share; the share is learned under that display. | [`hubofhubs/intelligence/subconscious/context_retriever/dedent_trimmed.py`](dedent_trimmed.py) |  |
+| Compact dedented capped silent BM25 with an outline tail | `context-retriever:bm25_outline_tail` | The compact dedented capped silent keyword search that shows its first four units in full and every later code unit only by its signature lines and the first line of its docstring. | [`hubofhubs/intelligence/subconscious/context_retriever/outline_tail.py`](outline_tail.py) |  |
 
 ## Metrics
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent_compact`, 239 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_outline_tail`, 268 of 395 cases
 
 ## Where to go next
 
