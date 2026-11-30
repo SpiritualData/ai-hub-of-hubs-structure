@@ -9,6 +9,9 @@ when the arm returned units of the file but none holds one. Free: git and the ar
     python -m context_retrieval.passages bm25_body_silent bm25_body_silent_capped      (from the hub's evaluation folder)
 
 Prints, per arm, passage recall (passage-shown files over judged files, averaged per case) and the share of shown judged files that were slice only.
+It also prints the token side of the same question: of the tokens an arm shows, the share outside every needed or helpful file (the noise the
+retrieval metric already counts) and the share inside a judged needed file but in a unit that holds none of its passage lines (off-passage
+tokens, which the metric counts as signal today). Their sum is what the noise share would be if off-passage tokens counted as noise.
 """
 from __future__ import annotations
 
@@ -51,10 +54,15 @@ def passage(case: dict, file: str, repo: Path) -> Set[str]:
 
 
 def judge(case: dict, hits: Iterable, units_text: Dict[str, str], files: Dict[str, str], repo: Path) -> Optional[dict]:
-    """Per case: judged files, passage-shown files and slice-only files. None when no needed file can be judged."""
-    shown: Dict[str, List[str]] = {}
+    """Per case: judged files, passage-shown and slice-only files, and the tokens shown, off the passage and outside every labelled file.
+    None when no needed file can be judged."""
+    shown: Dict[str, List[tuple]] = {}
     for hit in hits:
-        shown.setdefault(hit.file, []).append(units_text.get(hit.id, ""))
+        shown.setdefault(hit.file, []).append((units_text.get(hit.id, ""), getattr(hit, "tokens", 0)))
+    labelled = set(case["needed"]) | set(case.get("helpful", []))
+    shown_tokens = sum(t for units in shown.values() for _, t in units)
+    outside_tokens = sum(t for file, units in shown.items() if file not in labelled for _, t in units)
+    off_passage_tokens = 0
     judged = found = slice_only = 0
     for file in case["needed"]:
         text = files.get(file, "")
@@ -63,11 +71,15 @@ def judge(case: dict, hits: Iterable, units_text: Dict[str, str], files: Dict[st
             continue
         judged += 1
         if file in shown:
-            if any(line in unit for unit in shown[file] for line in lines):
+            off_passage_tokens += sum(t for unit, t in shown[file] if not any(line in unit for line in lines))
+            if any(line in unit for unit, _ in shown[file] for line in lines):
                 found += 1
             else:
                 slice_only += 1
-    return dict(judged=judged, found=found, slice_only=slice_only) if judged else None
+    if not judged:
+        return None
+    return dict(judged=judged, found=found, slice_only=slice_only, shown_tokens=shown_tokens, outside_tokens=outside_tokens,
+                off_passage_tokens=off_passage_tokens)
 
 
 def run(arm_name: str, cases: List[dict]) -> dict:
@@ -87,7 +99,12 @@ def run(arm_name: str, cases: List[dict]) -> dict:
             rows.append(dict(row, id=case["id"]))
     recall = statistics.mean(r["found"] / r["judged"] for r in rows) if rows else 0.0
     shown = sum(r["found"] + r["slice_only"] for r in rows)
-    return dict(arm=arm_name, cases=len(rows), judged_files=sum(r["judged"] for r in rows), passage_recall=round(recall, 4),
+    with_tokens = [r for r in rows if r["shown_tokens"]]
+    outside = statistics.mean(r["outside_tokens"] / r["shown_tokens"] for r in with_tokens) if with_tokens else 0.0
+    off = statistics.mean(r["off_passage_tokens"] / r["shown_tokens"] for r in with_tokens) if with_tokens else 0.0
+    return dict(outside_noise_share=round(outside, 4), off_passage_share=round(off, 4), noise_share_if_off_passage_counted=round(outside + off, 4),
+                tokens_shown=sum(r["shown_tokens"] for r in rows),
+                arm=arm_name, cases=len(rows), judged_files=sum(r["judged"] for r in rows), passage_recall=round(recall, 4),
                 passage_files=sum(r["found"] for r in rows), slice_only_files=sum(r["slice_only"] for r in rows),
                 slice_only_share=round(sum(r["slice_only"] for r in rows) / shown, 4) if shown else 0.0, rows=rows)
 
