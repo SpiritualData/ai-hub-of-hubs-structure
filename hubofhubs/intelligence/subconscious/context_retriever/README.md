@@ -19,10 +19,10 @@ Part of [Finding and preparing information for the Mind](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Compact dedented capped silent BM25 with an outline tail (`bm25_outline_tail`) | score 0.77 (268 of 395 cases) | free |  |
-| 2 | Capped silent BM25 shown without blank and comment lines (`bm25_body_silent_compact`) | score 0.72 (239 of 395 cases) | free |  |
-| 3 | Capped silent BM25 shown compacted and dedented (`bm25_compact_dedent`) | score 0.72 (240 of 395 cases) | free |  |
-| 6 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.72 (237 of 395 cases) | free | selected |
+| 1 | Capped silent BM25 shown compacted and dedented (`bm25_compact_dedent`) | score 0.70 (226 of 395 cases) | free |  |
+| 2 | Compact dedented capped silent BM25 with an outline tail (`bm25_outline_tail`) | score 0.70 (226 of 395 cases) | free |  |
+| 3 | Capped silent BM25 shown without blank and comment lines (`bm25_body_silent_compact`) | score 0.70 (225 of 395 cases) | free |  |
+| 5 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.70 (225 of 395 cases) | free | selected |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
@@ -66,7 +66,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_outline_tail`, 268 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_compact_dedent`, 226 of 395 cases
 
 ## Where to go next
 

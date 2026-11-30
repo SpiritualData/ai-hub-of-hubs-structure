@@ -41,7 +41,10 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
   refresh over the unchanged corpus against the full build, `refresh_share`). What stays with an arm is the index derived for that one method (its
   postings, vectors), charged here as the store-size term and the build seconds, which land on the first case of each world.
 - **Graded labels**: a file is needed (the target, or a file the commit changed), helpful (it imports or is imported by a needed file) or
-  irrelevant. A request is answered with units best first within 4,000 tokens.
+  irrelevant. On the cases that carry a commit (since 2026-11-30) a needed file counts toward recall only when a shown unit holds a line
+  the commit added to it (`passages.py`); a file with no such line left in the corpus keeps its file label. Rescored on it (free): the selected cap 225 of 395
+  (balanced 0.697, was 237 and 0.718), compact units 225, compact plus dedent 226, dedent plus trim 225, the outline tail 226 (was 268) at 4,232 shown
+  tokens per passing case against the cap's 6,441, and the silent search 221. The table below holds the file-label numbers. A request is answered with units best first within 4,000 tokens.
 - **Utility of a case** (`mix.UTILITY`, fixed before any arm was scored): 0.60 recall of the needed files among the units returned, 0.25 graded
   nDCG@10 (gain 2 needed, 1 helpful) and 0.15 times one minus the share of tokens shown that belong to irrelevant files. A request that needs no
   context scores one for returning nothing and loses the share of the budget it filled. An arm that returns nothing for a request that needs
