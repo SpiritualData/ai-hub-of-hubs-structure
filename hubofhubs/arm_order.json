@@ -20,6 +20,7 @@
  ],
  "context-retriever": [
   "bm25_body_silent_compact",
+  "bm25_compact_dedent",
   "bm25_compact_trimmed",
   "bm25_body_silent_capped",
   "bm25_body_silent_trimmed",
