@@ -536,7 +536,7 @@ NAMES = {
         "Proactive",
     ),
     "hubofhubs.intelligence.proactivity.standing_work": (
-        "STANDING_INSTRUCTIONS_STANDARD", "STANDING_WORK_STANDARD",
+        "INCOMING_ITEMS_STANDARD", "STANDING_INSTRUCTIONS_STANDARD", "STANDING_WORK_STANDARD",
     ),
     "hubofhubs.intelligence.proactivity.triggers": (
         "attach_events", "candidate_of", "in_priority_order",

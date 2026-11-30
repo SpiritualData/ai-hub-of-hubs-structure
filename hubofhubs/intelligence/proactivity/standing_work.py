@@ -1,6 +1,6 @@
 """The standard for standing work: work that repeats unattended is judged by what it changes outside itself.
 
-``STANDING_WORK_STANDARD`` is a prompt constant (and ``STANDING_INSTRUCTIONS_STANDARD`` its companion for the text of the instructions themselves). A consumer puts it into the brief of every unattended recurring run and shows it to
+``STANDING_WORK_STANDARD`` is a prompt constant (and ``STANDING_INSTRUCTIONS_STANDARD`` its companion for the text of the instructions themselves, ``INCOMING_ITEMS_STANDARD`` the one for what arrives between runs). A consumer puts it into the brief of every unattended recurring run and shows it to
 whoever writes the standing instructions of such a run. Proactivity says when the work is due; this says how the work is written and run.
 Standard library only; no model call is made here."""
 from esoi import implementation
@@ -37,3 +37,21 @@ class StandingInstructionsStandard:
     """The standard for writing the instructions themselves, as a declared implementation of Proactivity: a text a consumer shows to whoever writes or edits the standing instructions of a recurring run, and puts in that run's brief; it decides nothing and calls no model."""
     REQUIRES = ()     # standard library
     text = STANDING_INSTRUCTIONS_STANDARD
+
+
+INCOMING_ITEMS_STANDARD = """INCOMING ITEMS STANDARD. What arrives between runs of recurring work (a person's note or reply, an answer to an ask, an insight, a failed task, a changed file in the human folder) reaches every AI that works on it without anyone writing "check X" into its instructions. Every reader and every run holds to this:
+1. EVERY CHANNEL IS A SOURCE. A new kind of input is registered once and every reader receives it; standing instructions never list what to check.
+2. SEEN IS PER READER, APPLIED IS PER ITEM. Each reader keeps its own record of what it was handed, so one reading never uses it up for another. What became of an item is recorded on the item where it lives (an insight's acted-on mark, an ask's state), so the person and every other reader see the same answer.
+3. ACT ON WHAT BEARS ON THE WORK, ACCOUNT FOR ALL OF IT. Judge which items bear on this run's work and act on those; give every item shown one line, a state from the fixed list and a few words on what was done.
+4. APPLIED MEANS NOTHING MORE IS OWED. Mark an item done only when it is applied fully enough that the person needs no further suggestion about it. Partly done, a standing rule, or something left for the person to decide or do stays open with its state, so it is still offered to them.
+5. NOTHING IS DROPPED FOR LACK OF ROOM. When more arrives than one run can take, the rest waits for the next run in order and the run is told how many wait.
+6. A FAILED RUN APPLIED NOTHING. What a run was handed counts as seen, and what it applied is recorded, only once it finished; a failure leaves the items for the next run."""
+
+
+@implementation("proactivity", "incoming_items_standard")
+class IncomingItemsStandard:
+    """The standard for what arrives between runs, as a declared implementation of Proactivity: a text a consumer puts into the brief of a run
+    that is handed incoming items, and the rule its intake code follows (sources registered once, seen per reader, applied recorded on the
+    item, nothing dropped by the cap, nothing moved by a failed run); it decides nothing and calls no model."""
+    REQUIRES = ()     # standard library
+    text = INCOMING_ITEMS_STANDARD
