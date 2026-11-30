@@ -279,14 +279,20 @@ def write_table(path: Path, columns: Sequence[str], rows_: Sequence[Mapping[str,
 
 def store(investigation: Mapping[str, Any], folder: Any = None) -> str:
     """Write an investigation's row and items into ``investigations.csv`` and ``investigation_items.csv`` of ``folder`` (default: beside the registry), replacing
-    one of the same id and marking any earlier open investigation of the same links superseded. Records held under the older file names are carried over under
+    one of the same id and marking any earlier open investigation of the same links and question superseded (for the new-tools sweep, any earlier open
+    sweep, since its question names a moving window). Records held under the older file names are carried over under
     the new ones. Returns the investigation id."""
     folder = Path(folder or registry.DATA)
     row = investigation["investigation"]
     with locked(folder):      # read, merge and write under one lock: a row another writer added since the caller looked is kept
         held = [r for r in read_records(folder, INVESTIGATIONS) if r["investigation_id"] != row["investigation_id"]]
+        sweep = SWEEP_LINK in split_ids(row.get("links", ""))
         for r in held:
-            if r.get("links") == row.get("links") and r.get("question") == row.get("question") and (r.get("status") or "open") == "open":
+            if (r.get("status") or "open") != "open":
+                continue
+            same = r.get("links") == row.get("links") and r.get("question") == row.get("question")
+            # a sweep is one standing question whose window moves with each run, so its question text changes; the newest sweep answers it
+            if same or (sweep and SWEEP_LINK in split_ids(r.get("links", "")) and (r.get("done_on") or "") <= (row.get("done_on") or "")):
                 r["status"] = "superseded"
         items = [i for i in read_records(folder, ITEMS) if i["investigation_id"] != row["investigation_id"]] + list(investigation["items"])
         write_table(folder / INVESTIGATIONS, inv.COLUMNS, held + [row])

@@ -340,3 +340,18 @@ def test_the_top_solution_is_the_overall_solution_the_top_intent_names():
     with open(root / "esoi" / "intent.csv", newline="", encoding="utf-8") as handle:
         top = list(csv.DictReader(handle))[0]
     assert top["overall_solution_id"] == investigation_store.TOP_SOLUTION and overall_solution(top) == investigation_store.TOP_SOLUTION
+
+
+def test_a_new_tools_sweep_supersedes_every_earlier_open_sweep_so_no_old_window_comes_due_again(tmp_path, monkeypatch):
+    monkeypatch.setattr("hubofhubs.world.learning.research_freshness_reader.registry.DATA", tmp_path / "registry")
+    link = investigation_store.SWEEP_LINK + ";solution:learning"
+    def sweep(rid, since, done, refresh):
+        row = {c: "" for c in inv.COLUMNS}
+        row.update(investigation_id=rid, links=link, question=f"Which tools since {since}?", size="quick", done_on=done, refresh_on=refresh, status="open")
+        return {"investigation": row, "items": []}
+    investigation_store.store(sweep("s-old", "2026-10-30", "2026-11-01", "2026-11-08"), tmp_path / "registry")
+    investigation_store.store(sweep("s-other", "x", "2026-11-01", "2026-11-08") | {"investigation": {**sweep("s-other", "x", "2026-11-01", "2026-11-08")["investigation"],
+                                                                                                    "links": "solution:learning"}}, tmp_path / "registry")
+    investigation_store.store(sweep("s-new", "2026-11-01", DAY, "2026-11-17"), tmp_path / "registry")
+    rows = {r["investigation_id"]: r["status"] for r in csv.DictReader(open(tmp_path / "registry" / "investigations.csv"))}
+    assert rows == {"s-old": "superseded", "s-other": "open", "s-new": "open"}
