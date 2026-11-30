@@ -170,3 +170,16 @@ def test_the_compact_search_ranks_as_the_capped_search_and_shows_units_without_b
     assert all(h.tokens <= w.tokens for h, w in zip(got, was))
     assert all("\n\n" not in h.text for h in got)
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_compact_trimmed_search_shows_compacted_units_of_the_trimmed_search():
+    from hubofhubs.intelligence.subconscious.context_retriever.compact_trimmed import Bm25CompactTrimmed
+    from hubofhubs.intelligence.subconscious.context_retriever.trimmed import Bm25BodySilentTrimmed
+    arm, base = Bm25CompactTrimmed(), Bm25BodySilentTrimmed()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    assert arm.share == base.share == 0.0
+    got, was = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.id for h in got][:len(was)] == [h.id for h in was]
+    assert all(h.tokens <= w.tokens for h, w in zip(got, was))
+    assert all("\n\n" not in h.text for h in got)

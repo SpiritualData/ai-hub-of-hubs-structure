@@ -45,7 +45,7 @@ class Bm25BodySilentTrimmed(Bm25BodySilentCapped):
         if len(changes) < MIN_ANSWERABLE:
             return 0.0
         def recall(share: float) -> float:
-            return sum(len(needed & {h.file for h in within_budget(corpus, trimmed(ranked, share), DEFAULT_BUDGET)}) / len(needed)
+            return sum(len(needed & {h.file for h in self.shown(corpus, trimmed(ranked, share), DEFAULT_BUDGET)}) / len(needed)
                        for ranked, needed in changes) / len(changes)
         full = recall(0.0)
         for share in sorted(SHARES, reverse=True):
@@ -64,4 +64,8 @@ class Bm25BodySilentTrimmed(Bm25BodySilentCapped):
         ranked = self.ranking(query)
         if self.best(ranked) < self.floor:
             return []
-        return within_budget(self.corpus, trimmed(capped(self.corpus, ranked, self.cap), self.share), budget_tokens)
+        return self.shown(self.corpus, trimmed(capped(self.corpus, ranked, self.cap), self.share), budget_tokens)
+
+    def shown(self, corpus: Corpus, ranked: Sequence[tuple], budget_tokens: int) -> List[Hit]:
+        """The units the reader sees from ``ranked`` within the budget; a subclass may change how each unit is shown and charged."""
+        return within_budget(corpus, ranked, budget_tokens)
