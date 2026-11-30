@@ -48,3 +48,14 @@ def test_a_case_with_no_judgeable_file_is_left_out(monkeypatch):
     monkeypatch.setattr(passages, "passage", lambda case, file, repo: {"a line that is no longer in the file"})
     case = dict(kind="topic", needed=["pkg/a.py"], commit="c")
     assert passages.judge(case, [], {}, {"pkg/a.py": "other text"}, Path(".")) is None
+
+
+def test_the_metric_credits_a_needed_file_only_when_its_passage_is_shown(monkeypatch):
+    from context_retrieval import score
+    monkeypatch.setattr(score, "passage_lines", lambda case, file: {"return compute_the_total(items)"} if file == "pkg/a.py" else set())
+    case = dict(id="T1", kind="topic", needed=["pkg/a.py", "pkg/b.py"], commit="c")
+    named_only = [dict(file="pkg/a.py", tokens=5, text="def total(items): ..."), dict(file="pkg/b.py", tokens=3, text="anything")]
+    shown = [dict(file="pkg/a.py", tokens=9, text="def total(items):\n    return compute_the_total(items)"), dict(file="pkg/b.py", tokens=3, text="x")]
+    assert score.passage_recall(case, named_only, {"pkg/a.py", "pkg/b.py"}) == 0.5     # b has no judgeable line, so its file label stands
+    assert score.passage_recall(case, shown, {"pkg/a.py", "pkg/b.py"}) == 1.0
+    assert score.passage_recall(case, shown[:1], {"pkg/a.py", "pkg/b.py"}) == 0.5

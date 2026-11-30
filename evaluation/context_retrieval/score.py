@@ -14,7 +14,9 @@ LongMemEval). The case sources (``mix.py``):
 * ``memory``: a question about a user's chat history; evidence turns are needed, an outdated fact is irrelevant, an unanswered question needs nothing.
 
 Labels are graded: *needed*, *helpful* (an import neighbour of a needed file, or the rest of a needed chat session) or irrelevant. For each request an
-arm returns units best first within ``BUDGET_TOKENS``; the utility is ``0.60 recall + 0.25 nDCG@10 + 0.15 quiet`` (``mix.UTILITY``). A request that
+arm returns units best first within ``BUDGET_TOKENS``; the utility is ``0.60 recall + 0.25 nDCG@10 + 0.15 quiet`` (``mix.UTILITY``). On a case that carries a commit
+(``topic``, ``topic_open``, ``grouping``) a needed file counts toward recall only when a shown unit holds a line the commit added to it (its passage,
+``passages.py``); a file with no such line still in the corpus keeps file-level credit. Naming a file without showing the needed part earns no recall. A request that
 needs no context scores 1 for returning nothing and loses the share of the budget it filled. Store size is a term (``store_penalty``), and so is what
 an arm reads from the live sources while answering (``source_usd``, charged to the cost). The balanced score weighs accuracy, cost and time by
 ``[balance.context_retrieval]``.
@@ -129,6 +131,38 @@ def ndcg(files, needed, helpful, k=10):
     return dcg / best if best else 0.0
 
 
+PASSAGE_KINDS = ("topic", "topic_open", "grouping")
+_PASSAGES: dict = {}
+
+
+def passage_lines(case, file):
+    """The lines the case's commit added to ``file`` that are still in the corpus text an arm indexes (empty: the file cannot be judged). Read once
+    per case and file with git (``passages.py``), free."""
+    key = (case["id"], file)
+    if key not in _PASSAGES:
+        from context_retrieval import passages
+        state = world_for(case)
+        text = state["files"].get(file, "")
+        _PASSAGES[key] = {line for line in passages.passage(case, file, passages.repo_of(state["key"], case.get("repo", ""))) if line in text}
+    return _PASSAGES[key]
+
+
+def passage_recall(case, hits, needed):
+    """Recall of the needed files where a file counts only when a shown unit holds one of its passage lines; a file with no judgeable line counts
+    when any unit of it is shown (the file label is all there is for it)."""
+    shown = {}
+    for hit in hits:
+        shown.setdefault(hit["file"], []).append(hit.get("text", ""))
+    found = 0
+    for file in needed:
+        if file not in shown:
+            continue
+        lines = passage_lines(case, file)
+        if not lines or any(line in text for text in shown[file] for line in lines):
+            found += 1
+    return found / len(needed)
+
+
 def utility(case, hits, links):
     """The graded utility of the units returned for a case, in 0..1, and the numbers behind it."""
     shown = sum(h["tokens"] for h in hits)
@@ -138,11 +172,12 @@ def utility(case, hits, links):
         return 0.0, dict(recall=0.0, ndcg=0.0, noise=0.0)
     needed, helpful = labels(case, links)
     files = list(dict.fromkeys(h["file"] for h in hits))
-    recall = (1.0 if any(f in needed for f in files[:3]) else 0.0) if case["kind"] == "orientation" else len(needed & set(files)) / len(needed)
+    file_recall = (1.0 if any(f in needed for f in files[:3]) else 0.0) if case["kind"] == "orientation" else len(needed & set(files)) / len(needed)
+    recall = passage_recall(case, hits, needed) if case["kind"] in PASSAGE_KINDS and case.get("commit") else file_recall
     noise_tokens = sum(h["tokens"] for h in hits if h["file"] not in needed and h["file"] not in helpful)
     noise = noise_tokens / shown if shown else 0.0
     u = mix.UTILITY["recall"] * recall + mix.UTILITY["ndcg"] * ndcg(files, needed, helpful) + mix.UTILITY["quiet"] * (1.0 - noise)
-    return u, dict(recall=recall, ndcg=ndcg(files, needed, helpful), noise=noise)
+    return u, dict(recall=recall, ndcg=ndcg(files, needed, helpful), noise=noise, file_recall=file_recall)
 
 
 def needs_of(implementation, meter):
@@ -192,7 +227,7 @@ def adapt(implementation, meter, **settings):
         counts = arm.source.snapshot()
         counts["out_of_scope"] += arm.source.outside(arm.corpus, list(dict.fromkeys(h.file for h in hits)))
         meter.cost_usd += source_usd(counts)
-        return dict(hits=[dict(file=h.file, tokens=h.tokens, id=h.id) for h in hits], index_bytes=arm.index_bytes(), build=built,
+        return dict(hits=[dict(file=h.file, tokens=h.tokens, id=h.id, text=h.text) for h in hits], index_bytes=arm.index_bytes(), build=built,
                     size=arm.corpus.size_bytes, units=len(arm.corpus.units), extra=getattr(arm, "trained_on", 0), source=counts,
                     records=len(arm.corpus.files), world=state["key"])
     return fn
@@ -210,7 +245,7 @@ def score_case(fn, case):
         counted = 0.0
     shown = sum(h["tokens"] for h in got["hits"])
     row = dict(ok=bool(counted > place(case["id"])), kind=case["kind"], utility=round(u, 4), counted=round(counted, 4), penalty=round(penalty, 4),
-               shown=shown, returned=len(got["hits"]), recall=round(parts["recall"], 4), ndcg=round(parts["ndcg"], 4), noise=round(parts["noise"], 4),
+               shown=shown, returned=len(got["hits"]), recall=round(parts["recall"], 4), file_recall=round(parts.get("file_recall", 0.0), 4), ndcg=round(parts["ndcg"], 4), noise=round(parts["noise"], 4),
                needs=not needs_nothing(case), source_calls=src["calls"], source_records=src["records"], source_mb=round(src["bytes"] / 1e6, 4),
                source_usd=round(source_usd(src), 6), risky=risky, scan_share=round(src["records"] / max(got["records"], 1), 4), out_of_scope=src["out_of_scope"],
                got=f"{len(got['hits'])} units, {shown} tokens, utility {u:.2f}",
