@@ -37,7 +37,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Context Retriever | `context-retriever` | `hubofhubs.run("context-retriever", ...)` | BM25 over chunk text that can say nothing (`bm25_body_silent`) | Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources |
+| Context Retriever | `context-retriever` | `hubofhubs.run("context-retriever", ...)` | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources |
 | Focus Context | `focus-context` | `hubofhubs.run("focus-context", ...)` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | The person's own notes reach the brief, little else, nothing outside the scope |
 | Intuition | `intuition` | `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})` | What was taken for similar requests (`co_taken`) | Unasked items are taken and useful |
 | Local File Context | `local-file-context` | `hubofhubs.run("local-file-context", ...)` | Folder view and card builder, called as they are selected (`composition`) | A working folder is ready as context |
@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent`, 229 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_body_silent_capped`, 237 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -101,7 +101,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Context Retriever | `context-retriever` | BM25 over chunk text that can say nothing (`bm25_body_silent`) | Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources |
+| Context Retriever | `context-retriever` | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources |
 | Focus Context | `focus-context` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | The person's own notes reach the brief, little else, nothing outside the scope |
 | Intuition | `intuition` | What was taken for similar requests (`co_taken`) | Unasked items are taken and useful |
 | Local File Context | `local-file-context` | Folder view and card builder, called as they are selected (`composition`) | A working folder is ready as context |

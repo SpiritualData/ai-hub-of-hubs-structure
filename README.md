@@ -73,13 +73,11 @@ The Subconscious picks what a request needs from the files, cards and memory. Sc
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | Silent BM25 with a cap of units per file | score 0.72, 237 of 395 cases | free |  |
-| 2 | BM25 over chunk text that can say nothing | score 0.70, 229 of 395 cases | free | selected |
+| 1 | Silent BM25 with a cap of units per file | score 0.72, 237 of 395 cases | free | selected |
+| 2 | BM25 over chunk text that can say nothing | score 0.70, 229 of 395 cases | free |  |
 | 3 | BM25 over chunk text | score 0.66, 203 of 395 cases | free |  |
 
 19 compared on the same 395 cases; latest run 2026-11-30.
-
-In use: BM25 over chunk text that can say nothing; the metric's leader won by a significant margin (BM25 over chunk text that can say nothing is better than Hybrid with soft affinity to the request's focus (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.33e-46, 252 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Hybrid with recency, affinity and supersession (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.02e-45, 248 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Hybrid behind a hard focus fence (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.33e-46, 252 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Hybrid that can say nothing (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.52e-46, 254 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Learned reranker that can say nothing (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=7.42e-51, 267 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Hybrid that prefers newer items (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=4.31e-46, 253 of 395 cases disagree); BM25 over chunk text that can say nothing is better than BM25 over chunk text (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.98e-08, 27 of 395 cases disagree); BM25 over chunk text that can say nothing is better than BM25F over path, title and body (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.59e-07, 79 of 395 cases disagree); BM25 over chunk text that can say nothing is better than BM25F over whole files (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.37e-37, 175 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Dense bge-small vectors (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.13e-22, 146 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Local feature reranker (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.96e-31, 169 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Feature reranker without priors (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.03e-30, 152 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Body BM25 and dense by convex combination (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=4.15e-71, 294 of 395 cases disagree); BM25 over chunk text that can say nothing is better than BM25F and dense by rank fusion (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.15e-22, 127 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Learned reranker (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.96e-31, 161 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Scan of the live sources (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=4.21e-118, 395 of 395 cases disagree); BM25 over chunk text that can say nothing is better than Latent semantic index (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.88e-26, 141 of 395 cases disagree)).
 
 #### Context management: cards built from files
 
@@ -100,10 +98,10 @@ Which model does the fast roles (classification, choosing files) as well as the 
 | # | Alternative | Model | Result | Cost per case | In use |
 |---|---|---|---|---|---|
 | 1 | `tier_arm` (candidate=3, tier=fast) | gpt-6-luna | 96%, 108 of 112 cases | $0.0001 |  |
-| 2 | `tier_arm` (tier=fast) | claude-haiku-5-5 | 96%, 108 of 112 cases | $0.0004 |  |
-| 3 | `tier_arm` (tier=balanced) | claude-sonnet-5-5 | 96%, 107 of 112 cases | $0.0061 |  |
+| 2 | `tier_arm` (candidate=1, tier=fast) | gpt-6.1-terra | 95%, 106 of 112 cases | $0.0010 |  |
+| 3 | `tier_arm` (candidate=2, tier=fast) | gpt-6.1-sol | 95%, 106 of 112 cases | $0.0014 |  |
 
-5 compared on the same 112 cases; latest run 2026-11-10.
+3 compared on the same 112 cases; latest run 2026-11-10.
 
 In use: none of these rows directly; Model Tier Chooser picks among them by its own metric, and these rows are the hub's own check of the candidates.
 

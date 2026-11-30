@@ -19,6 +19,8 @@
   "refusal_floor"
  ],
  "context-retriever": [
+  "bm25_body_silent_capped",
+  "bm25_body_silent",
   "bm25_body",
   "bm25_fielded",
   "hybrid_rrf",
@@ -133,6 +135,8 @@
  "proactivity": [
   "calendar_and_events",
   "elapsed_hours",
+  "incoming_items_standard",
+  "standing_instructions_standard",
   "standing_work_standard"
  ],
  "relevant-solutions": [

@@ -85,5 +85,8 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
   lose elsewhere, the hard fence scores 0 on `grouping` where the soft arms keep their score, and `live_scan` gives up cases on the source limits.
 - **One number, no gates.** The stages of `metric-context-retriever` compare arms on the balanced score alone. Risk (source calls, full scans, reads outside the scope) is a limit inside each case's score, the kinds count by the weights of `mix.MIX`, and the pins are checked by the case loaders.
 - **Limits**: one benchmark of chat memory (English, one style, sessions as turns) and four Python repositories with commit-subject wording; the mix is set by value and a sample of real requests should calibrate it; file
-  labels stand for relevance, so the right passage inside a needed file is not told from the rest; the cold embedding time is not in the seconds
-  per request.
+  labels stand for relevance, so the right passage inside a needed file is not told from the rest by the score; `passages.py` checks it apart on
+  the cases that carry a commit (the lines the commit added are the passage; free, no model call). On 2026-11-30, over 198 cases and 612 judged
+  files: `bm25_body_silent` shows the passage for 0.403 of needed files per case (233 files, 41 shown only as another slice),
+  `bm25_body_silent_capped` 0.417 (241 files, 70 slice only; 19 cases gained, 10 lost). The cap adds real passages, and also more slices that
+  miss them. The cold embedding time is not in the seconds per request.
