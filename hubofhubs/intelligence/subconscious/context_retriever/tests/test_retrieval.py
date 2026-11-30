@@ -225,3 +225,21 @@ def test_the_outline_tail_search_shows_the_first_units_in_full_and_the_rest_as_s
     assert [h.text for h in got][:4] == [h.text for h in was][:4]
     assert all(h.tokens <= w.tokens for h, w in zip(got, was))
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_file_evidence_search_orders_files_by_their_summed_unit_scores_and_keeps_the_same_units():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped, capped
+    from hubofhubs.intelligence.subconscious.context_retriever.file_evidence import Bm25FileEvidence, by_file_evidence
+    corpus = build_corpus({"a.py": NET, "b.py": UI})
+    a_units = [i for i, u in enumerate(corpus.units) if u.file == "a.py"]
+    b_unit = next(i for i, u in enumerate(corpus.units) if u.file == "b.py")
+    ranked = [(b_unit, 3.0), (a_units[0], 2.0), (a_units[1], 2.0)]
+    assert by_file_evidence(corpus, ranked) == [(a_units[0], 2.0), (a_units[1], 2.0), (b_unit, 3.0)]
+    assert by_file_evidence(corpus, [(b_unit, 2.0), (a_units[0], 2.0)]) == [(b_unit, 2.0), (a_units[0], 2.0)]
+    arm, base = Bm25FileEvidence(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    got = arm.retrieve("retry delay")
+    ranked = base.ranking("retry delay")
+    assert {h.id for h in got} <= {base.corpus.units[i].id for i, _ in capped(base.corpus, ranked, base.cap)}
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
