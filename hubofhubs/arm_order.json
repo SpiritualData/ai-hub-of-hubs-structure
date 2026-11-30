@@ -19,6 +19,8 @@
   "refusal_floor"
  ],
  "context-retriever": [
+  "bm25_body_silent_compact",
+  "bm25_compact_trimmed",
   "bm25_body_silent_capped",
   "bm25_body_silent_trimmed",
   "bm25_contextual_capped",
