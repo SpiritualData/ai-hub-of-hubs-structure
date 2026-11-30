@@ -155,3 +155,18 @@ def test_the_trimmed_search_drops_units_below_its_share_of_the_best_score_and_wi
     base.prepare(FILES)
     assert arm.share == 0.0
     assert arm.retrieve("net socket") == base.retrieve("net socket")
+
+
+def test_the_compact_search_ranks_as_the_capped_search_and_shows_units_without_blank_or_comment_lines():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    from hubofhubs.intelligence.subconscious.context_retriever.compact import Bm25BodySilentCompact, compacted
+    assert compacted("a = 1\n\n    # why\nb = 2  \n") == "a = 1\nb = 2"
+    assert compacted("# Notes\n\nText.", code=False) == "# Notes\nText."
+    arm, base = Bm25BodySilentCompact(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    got, was = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.id for h in got][:len(was)] == [h.id for h in was]
+    assert all(h.tokens <= w.tokens for h, w in zip(got, was))
+    assert all("\n\n" not in h.text for h in got)
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
