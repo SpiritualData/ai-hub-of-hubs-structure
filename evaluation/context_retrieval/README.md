@@ -90,6 +90,6 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
   labels stand for relevance, so the right passage inside a needed file is not told from the rest by the score; `passages.py` checks it apart on
   the cases that carry a commit (the lines the commit added are the passage; free, no model call). On 2026-11-30, over 198 cases and 612 judged
   files: `bm25_body_silent` shows the passage for 0.403 of needed files per case (233 files, 41 shown only as another slice),
-  `bm25_body_silent_capped` 0.417 (241 files, 70 slice only; 19 cases gained, 10 lost). The cap adds real passages, and also more slices that
+  `bm25_body_silent_capped` 0.417 (241 files, 70 slice only; 19 cases gained, 10 lost); `bm25_body_silent_compact` 0.428 (246 files, 71 slice only; 8 cases gained, 3 lost against the cap). The cap adds real passages, and also more slices that
   miss them. Leaving the lead file uncapped (30 Nov trial, not kept) fell to 0.405 (233 files, 62 slice only; 4 cases gained, 12 lost against
   the cap): the passages the cap finds come from the breadth it buys, so the cap stays on every file. Contextual units (`bm25_contextual_capped`: each unit indexed with its file path and its own names and docstring, extractive) fell to 0.400 (235 files, 68 slice only; 10 cases gained, 14 lost) and 232 of 395 on the file labels, so it is measured and not selected. The cold embedding time is not in the seconds per request.
