@@ -196,3 +196,17 @@ def test_the_dedent_search_ranks_as_the_compact_search_and_shows_units_from_thei
     assert [h.id for h in got][:len(was)] == [h.id for h in was]
     assert all(h.tokens <= w.tokens for h, w in zip(got, was))
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_dedent_trimmed_search_shows_dedented_units_of_the_trimmed_search():
+    import textwrap
+    from hubofhubs.intelligence.subconscious.context_retriever.dedent_trimmed import Bm25DedentTrimmed
+    from hubofhubs.intelligence.subconscious.context_retriever.trimmed import Bm25BodySilentTrimmed
+    arm, base = Bm25DedentTrimmed(), Bm25BodySilentTrimmed()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    got, was = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.id for h in got][:len(was)] == [h.id for h in was]
+    assert all(h.tokens <= w.tokens for h, w in zip(got, was))
+    assert all(h.text == textwrap.dedent(h.text) for h in got)
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
