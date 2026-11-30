@@ -133,3 +133,13 @@ def test_the_capped_search_without_enough_labelled_history_has_no_cap_and_ranks_
     capped_arm.prepare(files, history)
     assert capped_arm.cap is None
     assert capped_arm.retrieve("alpha3 beta3 gamma3 widget3") == silent.retrieve("alpha3 beta3 gamma3 widget3")
+
+
+def test_contextual_units_index_the_path_and_title_words_with_the_body():
+    from hubofhubs.intelligence.subconscious.context_retriever.contextual import FIELD, Bm25ContextualCapped
+    contextual = Bm25ContextualCapped()
+    contextual.prepare(FILES)
+    unit = next(u for u in contextual.corpus.units if u.file == "net.py" and "open_socket" in u.text)
+    assert "net" in unit.fields[FIELD] and "net" not in unit.fields["body"]
+    hits = contextual.retrieve("net socket")
+    assert hits and hits[0].id == unit.id
