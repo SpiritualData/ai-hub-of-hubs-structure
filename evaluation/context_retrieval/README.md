@@ -89,4 +89,5 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
   the cases that carry a commit (the lines the commit added are the passage; free, no model call). On 2026-11-30, over 198 cases and 612 judged
   files: `bm25_body_silent` shows the passage for 0.403 of needed files per case (233 files, 41 shown only as another slice),
   `bm25_body_silent_capped` 0.417 (241 files, 70 slice only; 19 cases gained, 10 lost). The cap adds real passages, and also more slices that
-  miss them. The cold embedding time is not in the seconds per request.
+  miss them. Leaving the lead file uncapped (30 Nov trial, not kept) fell to 0.405 (233 files, 62 slice only; 4 cases gained, 12 lost against
+  the cap): the passages the cap finds come from the breadth it buys, so the cap stays on every file. The cold embedding time is not in the seconds per request.
