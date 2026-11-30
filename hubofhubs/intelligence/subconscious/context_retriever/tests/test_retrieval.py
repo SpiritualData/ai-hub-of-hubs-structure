@@ -111,3 +111,25 @@ def test_the_generic_requests_are_the_validation_list_and_share_none_with_the_sc
     read = lambda name: [c["task"] for c in json.loads((data / name).read_text())]
     assert list(GENERIC_REQUESTS) == read("no_context_validation.json")
     assert not set(GENERIC_REQUESTS) & set(read("no_context.json"))
+
+
+def test_the_capped_search_keeps_the_first_units_of_each_file_in_rank_order():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import capped
+    files, history = corpus_with_history(MIN_ANSWERABLE + 5)
+    arm = Bm25BodySilent()
+    arm.prepare(files, history)
+    ranked = arm.ranking("alpha3 beta3 gamma3 widget3")
+    assert capped(arm.corpus, ranked, None) == list(ranked)
+    once = capped(arm.corpus, ranked, 1)
+    names = [arm.corpus.units[i].file for i, _ in once]
+    assert len(names) == len(set(names)) and once == [r for r in ranked if r in once]
+
+
+def test_the_capped_search_without_enough_labelled_history_has_no_cap_and_ranks_as_the_silent_search():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    files, history = corpus_with_history(MIN_ANSWERABLE - 1)
+    silent, capped_arm = Bm25BodySilent(), Bm25BodySilentCapped()
+    silent.prepare(files, history)
+    capped_arm.prepare(files, history)
+    assert capped_arm.cap is None
+    assert capped_arm.retrieve("alpha3 beta3 gamma3 widget3") == silent.retrieve("alpha3 beta3 gamma3 widget3")
