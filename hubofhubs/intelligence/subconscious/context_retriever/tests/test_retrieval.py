@@ -243,3 +243,20 @@ def test_the_file_evidence_search_orders_files_by_their_summed_unit_scores_and_k
     ranked = base.ranking("retry delay")
     assert {h.id for h in got} <= {base.corpus.units[i].id for i, _ in capped(base.corpus, ranked, base.cap)}
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_unit_coverage_search_keeps_file_order_and_picks_the_unit_with_most_request_words():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    from hubofhubs.intelligence.subconscious.context_retriever.unit_coverage import Bm25UnitCoverage, by_coverage
+    corpus = build_corpus({"a.py": NET, "b.py": UI})
+    retry = next(u.index for u in corpus.units if u.file == "a.py" and "retry_delay" in u.text and "def" in u.text)
+    sock = next(u.index for u in corpus.units if u.file == "a.py" and "open_socket" in u.text)
+    draw = next(u.index for u in corpus.units if u.file == "b.py" and "draw_window" in u.text)
+    ranked = [(sock, 5.0), (draw, 4.0), (retry, 1.0)]
+    assert by_coverage(corpus, ranked, tokens("retry delay"), 1)[:2] == [(retry, 1.0), (draw, 4.0)]
+    assert by_coverage(corpus, ranked, [], None) == ranked
+    arm, base = Bm25UnitCoverage(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    assert {h.file for h in arm.retrieve("retry delay")} == {h.file for h in base.retrieve("retry delay")}
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
