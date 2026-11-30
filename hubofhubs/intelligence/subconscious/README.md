@@ -139,6 +139,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Capped silent BM25 shown without blank and comment lines | `context-retriever:bm25_body_silent_compact` | [hubofhubs/intelligence/subconscious/context_retriever/compact.py](context_retriever/compact.py) |  |
 | Capped silent BM25 trimmed at a learned score share and shown compacted | `context-retriever:bm25_compact_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/compact_trimmed.py](context_retriever/compact_trimmed.py) |  |
 | Capped silent BM25 shown compacted and dedented | `context-retriever:bm25_compact_dedent` | [hubofhubs/intelligence/subconscious/context_retriever/compact_dedent.py](context_retriever/compact_dedent.py) |  |
+| Capped silent BM25 trimmed at a learned score share and shown dedented | `context-retriever:bm25_dedent_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/dedent_trimmed.py](context_retriever/dedent_trimmed.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

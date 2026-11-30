@@ -67,6 +67,7 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
   | bm25_body_silent_capped (30 Nov) | 0.718 | .72 | .49 | .58 | .81 | .41 | .51 | .71 |
   | bm25_body_silent_compact (30 Nov, not selected yet: 239 of 395, 5 cases gained and 3 lost, passage recall 0.428 against 0.417) | 0.722 | .71 | .49 | .57 | .81 | .44 | .52 | .71 |
   | bm25_compact_dedent (30 Nov, not selected: 240 of 395, 3 cases gained and 1 lost against compact, 1.3 percent fewer shown tokens per passing case) | 0.722 | .71 | .50 | .57 | .81 | .45 | .53 | .71 |
+  | bm25_dedent_trimmed (30 Nov, not selected: 239 of 395; passage recall 0.433 as dedent with 2.3 percent fewer shown tokens on the 198 commit cases; 5,965 shown tokens per passing case) | 0.722 | .71 | .50 | .57 | .81 | .45 | .52 | .71 |
   | bm25_body_silent_trimmed (30 Nov, not selected: same 237, 3.0 percent fewer tokens per passing case, one passage case lost) | 0.718 | .72 | .49 | .58 | .81 | .41 | .50 | |
   | bm25_body_silent (25 Nov) | 0.703 | .68 | .47 | .58 | .81 | .37 | .49 | .71 |
   | bm25_body | 0.658 | .69 | .47 | .58 | .04 | .37 | .49 | .71 |

@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**66 solutions** in the full hierarchy, with **183 alternative implementations** and **95 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**66 solutions** in the full hierarchy, with **184 alternative implementations** and **95 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -53,7 +53,7 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-In use: Hub's frame on the model's own tool loop (provider=anthropic, tier=fast).
+In use: Hub's frame on the model's own tool loop (provider=anthropic, tier=fast). On the 27 pooled cases that decide it, the leader passed 25 and this one 24, a gap that is not significant, and this one costs less per case, so it stays until a rival wins clearly.
 
 #### Terminal UIs
 
@@ -75,10 +75,10 @@ The Subconscious picks what a request needs from the files, cards and memory. Sc
 |---|---|---|---|---|
 | 1 | Capped silent BM25 shown without blank and comment lines | score 0.72, 239 of 395 cases | free |  |
 | 2 | Capped silent BM25 shown compacted and dedented | score 0.72, 240 of 395 cases | free |  |
-| 3 | Capped silent BM25 trimmed at a learned score share and shown compacted | score 0.72, 239 of 395 cases | free |  |
-| 4 | Silent BM25 with a cap of units per file | score 0.72, 237 of 395 cases | free | selected |
+| 3 | Capped silent BM25 trimmed at a learned score share and shown dedented | score 0.72, 239 of 395 cases | free |  |
+| 5 | Silent BM25 with a cap of units per file | score 0.72, 237 of 395 cases | free | selected |
 
-24 compared on the same 395 cases; latest run 2026-11-30.
+25 compared on the same 395 cases; latest run 2026-11-30.
 
 In use: Silent BM25 with a cap of units per file.
 
