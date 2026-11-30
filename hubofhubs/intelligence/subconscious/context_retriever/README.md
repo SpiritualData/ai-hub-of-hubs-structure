@@ -11,30 +11,15 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Out of scope: Formatting the picked text (the renderer where the picks are used does that) and offering what is not asked for (Intuition does that).
 - Delegates to: intuition
 - Entry call: `hubofhubs.run("context-retriever", ...)`
-- Selected implementation: BM25 over chunk text (`bm25_body`)
+- Selected implementation: BM25 over chunk text that can say nothing (`bm25_body_silent`)
 - Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 269 more
-
-### Top implementations of Context Retriever
-
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | BM25 over chunk text that can say nothing (`bm25_body_silent`) | score 0.70 (229 of 395 cases) | free |  |
-| 2 | BM25 over chunk text (`bm25_body`) | score 0.66 (203 of 395 cases) | free | selected |
-| 3 | BM25F over path, title and body (`bm25_fielded`) | score 0.63 (187 of 395 cases) | free |  |
-
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
-
-15 more compared; the full list is in the results log.
-
-**How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 271 more
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| BM25 over chunk text | `context-retriever:bm25_body` | Okapi BM25 over each chunk's text alone: the plain keyword search every other arm is compared with. | [`hubofhubs/intelligence/subconscious/context_retriever/lexical.py`](lexical.py) | selected |
+| BM25 over chunk text | `context-retriever:bm25_body` | Okapi BM25 over each chunk's text alone: the plain keyword search every other arm is compared with. | [`hubofhubs/intelligence/subconscious/context_retriever/lexical.py`](lexical.py) |  |
 | BM25F over path, title and body | `context-retriever:bm25_fielded` | BM25 over three fields of each chunk (the file path and a generated descriptor, the chunk's names and docstring, its text) weighted 2, 3 and 1. | [`hubofhubs/intelligence/subconscious/context_retriever/lexical.py`](lexical.py) |  |
 | BM25F over whole files | `context-retriever:bm25_whole_files` | The same fielded index with a whole file as the unit, so a file costs all its tokens. | [`hubofhubs/intelligence/subconscious/context_retriever/lexical.py`](lexical.py) |  |
 | Latent semantic index | `context-retriever:lsi` | TF-IDF over chunks projected to 128 dimensions by a truncated SVD, cosine in that space. | [`hubofhubs/intelligence/subconscious/context_retriever/dense.py`](dense.py) |  |
@@ -53,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Scan of the live sources | `context-retriever:live_scan` | The diagnostic bound for source access: no index, every request reads every source and ranks whole files by how often the request's terms occur. | [`hubofhubs/intelligence/subconscious/context_retriever/aware.py`](aware.py) |  |
 | Whole-item BM25F with the request's focus first | `context-retriever:focus_first` | BM25F over whole items with the request's focus ranked first (soft affinity, ranking only), the scope fence kept, an item flagged as the focus's overview always offered, and the newest items of the focus added when the request touches it; an item from another home appears only when it matches about as well as the best item. Measured through Focus Context. | [`hubofhubs/intelligence/subconscious/context_retriever/focus_first.py`](focus_first.py) |  |
 | Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | The body keyword scores and the dense scores each scaled to 0..1, then mixed 0.7 and 0.3 (weight fixed before scoring). | [`hubofhubs/intelligence/subconscious/context_retriever/fusion.py`](fusion.py) |  |
-| BM25 over chunk text that can say nothing | `context-retriever:bm25_body_silent` | The plain keyword search with a silence floor learned per corpus from its own past changes: a request whose best score a generic request would also reach gets an empty list. | [`hubofhubs/intelligence/subconscious/context_retriever/silent.py`](silent.py) |  |
+| BM25 over chunk text that can say nothing | `context-retriever:bm25_body_silent` | The plain keyword search with a silence floor learned per corpus from its own past changes: a request whose best score a generic request would also reach gets an empty list. | [`hubofhubs/intelligence/subconscious/context_retriever/silent.py`](silent.py) | selected |
 
 ## Metrics
 
