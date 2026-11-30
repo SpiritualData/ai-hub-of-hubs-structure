@@ -210,3 +210,18 @@ def test_the_dedent_trimmed_search_shows_dedented_units_of_the_trimmed_search():
     assert all(h.tokens <= w.tokens for h, w in zip(got, was))
     assert all(h.text == textwrap.dedent(h.text) for h in got)
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_outline_tail_search_shows_the_first_units_in_full_and_the_rest_as_signatures():
+    from hubofhubs.intelligence.subconscious.context_retriever.compact_dedent import Bm25CompactDedent
+    from hubofhubs.intelligence.subconscious.context_retriever.outline_tail import Bm25OutlineTail, outlined
+    assert outlined('@cache\ndef f(x):\n    """Twice x."""\n    return 2 * x\n') == '@cache\ndef f(x):\n    """Twice x."""'
+    assert outlined("X = 1\nY = 2") == "X = 1"
+    arm, base = Bm25OutlineTail(), Bm25CompactDedent()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    got, was = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.id for h in got][:len(was)] == [h.id for h in was]
+    assert [h.text for h in got][:4] == [h.text for h in was][:4]
+    assert all(h.tokens <= w.tokens for h, w in zip(got, was))
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30

@@ -58,7 +58,8 @@ def judge(case: dict, hits: Iterable, units_text: Dict[str, str], files: Dict[st
     None when no needed file can be judged."""
     shown: Dict[str, List[tuple]] = {}
     for hit in hits:
-        shown.setdefault(hit.file, []).append((units_text.get(hit.id, ""), getattr(hit, "tokens", 0)))
+        # judged on the text the arm SHOWS (a display arm may compact or outline a unit), the indexed unit only when a hit carries no text
+        shown.setdefault(hit.file, []).append((getattr(hit, "text", "") or units_text.get(hit.id, ""), getattr(hit, "tokens", 0)))
     labelled = set(case["needed"]) | set(case.get("helpful", []))
     shown_tokens = sum(t for units in shown.values() for _, t in units)
     outside_tokens = sum(t for file, units in shown.items() if file not in labelled for _, t in units)
