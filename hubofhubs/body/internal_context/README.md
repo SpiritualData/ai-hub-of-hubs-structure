@@ -15,6 +15,13 @@ Part of [The form and internal context of a system](../README.md)
 - Metric: An internal source reaches the AI through one declaration
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/filemodes.py`](../filemodes.py), [`hubofhubs/body/flow.py`](../flow.py), [`hubofhubs/body/hands/__init__.py`](../hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](../hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](../hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](../hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](../hands/integrations.py) and 68 more
 
+### Top implementations of Internal Context
+
+No implementation has a recorded result yet, so the choice is not backed by a measurement.
+
+**How it is scored:** An internal source reaches the AI through one declaration. An internal source is declared once and its context reaches the AI.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## One level below
 
 - [Card Store](card_store/README.md) (solution with implementations): Keep cards and find them again.
