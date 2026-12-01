@@ -30,8 +30,8 @@ flowchart LR
 ## Running experiments
 
 1. `exp-review-search-quality` (intent `world`) Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-01)
-2. `exp-watch-model-releases` (intent `model_plumbing`) Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-01)
-3. `exp-watch-agent-harnesses` (intent `tools`) Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-01)
+2. `exp-watch-model-releases` (intent `model_plumbing`) Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-08)
+3. `exp-watch-agent-harnesses` (intent `tools`) Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08)
 
 ## One level below
 

@@ -79,7 +79,7 @@ def test_model_plumbing_asks_the_model_the_tier_chooser_measured_best():
 
 
 def test_stay_current_lists_the_areas_older_than_ninety_days():
-    arm = RegistryResearch(hubofhubs.world.learning.research_freshness_reader.registry.RegistryScan())
+    arm = RegistryResearch(hubofhubs.world.learning.research_freshness_reader.registry.RegistryScan(), science=None)
     assert arm.stale_areas("2026-10-31") == []
     assert len(arm.stale_areas("2027-06-01")) == len(hubofhubs.world.learning.research_freshness_reader.registry.read("hubs.csv"))
 
@@ -89,7 +89,7 @@ def test_the_connection_metric_reports_the_share_that_needs_no_code():
 
 
 def test_keep_it_generic_finds_a_vendor_branch_in_the_hub_and_reports_the_rest():
-    stay = RegistryResearch(hubofhubs.world.learning.research_freshness_reader.registry.RegistryScan())
+    stay = RegistryResearch(hubofhubs.world.learning.research_freshness_reader.registry.RegistryScan(), science=None)
     arm = PromptsAsData(stay)
     report = arm.audit(["gemini"])
     assert set(report) == {"vendor_branches", "stale_areas", "config_share"}

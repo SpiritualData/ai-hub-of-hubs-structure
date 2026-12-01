@@ -201,8 +201,7 @@ Every part is reached by its id, such as `hubofhubs.run("card-store", "rust")`. 
 [Card(id='rust-1-91', text='Rust 1.91 was released on 2025-10-30.', source='', tags=())]
 ```
 
-Each id is reached through a declared interface. The call builds the implementation its metric selected and passes your input to it.
-Ids are listed in [esoi/README.md](esoi/README.md); [tutorial](docs/tutorials/assemble-and-run-your-first-seat.md).
+Each id is reached through a declared interface. The call builds the implementation its metric selected and passes your input to it. Ids are listed in [esoi/README.md](esoi/README.md); [tutorial](docs/tutorials/assemble-and-run-your-first-seat.md).
 
 ## The front door
 
@@ -228,5 +227,4 @@ Each implementation is scored on the cases of its own solution, and the one that
 ## For a consumer
 
 Install, register a part you own and score your integration: [register a second consumer](docs/how-to/register-a-second-consumer.md).
-To use the hub's solutions as your application's own jobs, adopt them by reference, specialize the ones that need your data and add your own arms: [adopt the hub](docs/how-to/adopt-the-hub.md).
-To add an implementation, see [CONTRIBUTING.md](CONTRIBUTING.md). All documentation: [docs/README.md](docs/README.md). Apache-2.0 (`LICENSE`).
+To use the hub's solutions as your application's own jobs, adopt them by reference, specialize the ones that need your data and add your own arms: [adopt the hub](docs/how-to/adopt-the-hub.md). To add an implementation, see [CONTRIBUTING.md](CONTRIBUTING.md). All documentation: [docs/README.md](docs/README.md). Apache-2.0 (`LICENSE`).

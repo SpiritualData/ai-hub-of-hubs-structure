@@ -35,7 +35,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | prompt_optimization | Improving prompts by measured metric | compared | coexist | none | GEPA; DSPy | 2 | 0 | 2026-10-30 |
 | model_providers | Calling any model vendor with tier fallback | compared | coexist | none | Bifrost; OpenRouter; Vercel AI Gateway; Portkey gateway; any-llm; LiteLLM | 10 | 2 | 2026-10-30 |
 | prompt_cache | Reusing prompt prefixes to cut cost and time | compared | keep | QAR stable render order | Anthropic prompt caching; LMCache | 3 | 0 | 2026-10-30 |
-| model_quality | Knowing how well each model does hard exact-answer maths, to choose a model per tier | compared | keep | none | GPT-5-nano; GPT-5-mini; Gemini 2.5 Flash; DeepSeek-v3.2 (Think); Claude-Sonnet-4.5 (Think) | 9 | 6 | 2026-10-31 |
+| model_quality | Knowing how well each model does hard exact-answer maths, to choose a model per tier | compared | keep | none | GPT-5-nano; GPT-5-mini; Gemini 2.5 Flash; DeepSeek-v3.2 (Think); Claude-Sonnet-4.5 (Think) | 14 | 6 | 2026-10-31 |
 
 ### Delegation (`delegation`)
 
@@ -137,7 +137,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | agent_verify | Checking a run's work and undoing it | compared | keep | none | Claude Code checkpointing; Anthropic long-running harness pattern; Aider commit per edit; Agentless validation | 6 | 1 | 2026-10-30 |
 | agent_bench | Choosing a harness by measured results | compared | keep | none | SWE-bench Verified bash-only (Vals); Terminal-Bench 2.0; Aider polyglot; SWE-bench Pro; Holistic Agent Leaderboard | 6 | 8 | 2026-10-30 |
 | science_run_analysis | Designing and running analyses on data with code | compared | adopt | none | K-Dense Scientific Agent Skills; ToolUniverse; Biomni; Edison Analysis; AstaBench and Asta agents; ScienceAgentBench; Jupyter AI; E2B code interpreter | 9 | 0 | 2026-10-30 |
-| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 10 | 0 | 2026-11-21 |
+| agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 12 | 0 | 2026-11-21 |
 
 ### Command Execution (`command-execution`)
 
