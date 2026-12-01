@@ -2,20 +2,44 @@
 hide stays visible where the request names it."""
 from __future__ import annotations
 
-from typing import Any, List, Mapping, Optional, Sequence
+from typing import Any, Callable, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 
 from hubofhubs.intelligence.subconscious.context_retriever.base import DEFAULT_BUDGET, Hit, query_terms
 from hubofhubs.intelligence.subconscious.context_retriever.capped import capped
 from hubofhubs.intelligence.subconscious.context_retriever.capped_outline import Bm25CappedOutline
-from hubofhubs.intelligence.subconscious.context_retriever.outline_tail import within_budget_outline
+from hubofhubs.intelligence.subconscious.context_retriever.compact_dedent import dedented
+from hubofhubs.intelligence.subconscious.context_retriever.outline_tail import FULL_UNITS, outlined
+from hubofhubs.intelligence.subconscious.context_retriever.units import Corpus, tokens_of
 
 
 def rarest(idf: Mapping[str, float], terms: Sequence[str]) -> Optional[str]:
     """The request word found in the corpus with the highest inverse document frequency; none when no request word is in the corpus."""
     known = [t for t in terms if t in idf]
     return max(known, key=lambda t: idf[t]) if known else None
+
+
+def within_budget_outline_keep(corpus: Corpus, ranked: Sequence[tuple], budget_tokens: int, keep: Callable[[int], bool]) -> List[Hit]:
+    """As ``outline_tail.within_budget_outline``, except a tail unit ``keep`` (given the unit's index) says to show is shown in full. Kept in
+    this file so the arms on the shared outline module stay current."""
+    hits: List[Hit] = []
+    spent, misses = 0, 0
+    for index, score in ranked:
+        unit = corpus.units[index]
+        code = unit.file.endswith(".py")
+        text = dedented(unit.text, code) or unit.text
+        if code and len(hits) >= FULL_UNITS and not keep(index):
+            text = outlined(text) or text
+        cost = tokens_of(text)
+        if spent + cost > budget_tokens:
+            misses += 1
+            if misses >= 25:
+                break
+            continue
+        hits.append(Hit(unit.id, unit.file, unit.start, float(score), cost, text))
+        spent += cost
+    return hits
 
 
 @implementation("context-retriever", "bm25_capped_outline_rare")
@@ -37,5 +61,5 @@ class Bm25CappedOutlineRare(Bm25CappedOutline):
             return []
         word = rarest(self.indexes["body"].idf, query_terms(query))
         units = self.corpus.units
-        keep = (lambda index: word in units[index].fields["body"]) if word else None
-        return within_budget_outline(self.corpus, capped(self.corpus, ranked, self.cap), budget_tokens, keep=keep)
+        return within_budget_outline_keep(self.corpus, capped(self.corpus, ranked, self.cap), budget_tokens,
+                                          lambda index: bool(word) and word in units[index].fields["body"])
