@@ -285,3 +285,15 @@ def test_the_rare_word_outline_search_keeps_the_tail_unit_holding_the_rarest_wor
     shown, outline = arm.retrieve("retry delay"), base.retrieve("retry delay")
     assert [h.file for h in shown] == [h.file for h in outline][:len(shown)]
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_novel_word_outline_search_shows_a_tail_unit_in_full_only_for_a_request_word_not_yet_shown_in_full():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline import Bm25CappedOutline
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_novel import Bm25CappedOutlineNovel
+    arm, base = Bm25CappedOutlineNovel(), Bm25CappedOutline()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    shown, outline = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.file for h in shown] == [h.file for h in outline][:len(shown)]
+    assert sum(h.tokens for h in shown) >= sum(h.tokens for h in outline[:len(shown)])
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
