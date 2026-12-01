@@ -57,6 +57,9 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
 - **Learning is split in time**: the learned reranker trains on `cochange_history.json` (480 commits older than every test case); the abstention
   floor is set by `calibrate.py` on the newest 100 of those commits and on `datasets/no_context_validation.json`, and no scored case is read there.
   A consumer trains the same arm on its private labels by passing them as `history`; nothing private is read here.
+- **Before a silence floor arm is built**: `floor_ceiling.py` reads, free and with no model call, the most any floor on the best score could
+  gain per world (needs-nothing requests silenced less answerable ones) beside what the arm's learned floor gains. A ceiling of 0 means no floor
+  arm is worth building there.
 - **Free and cached**: no arm calls a model, but the dense arms embed the units once with the local `bge-small` model (cached by text in the
   system temporary folder; a cold build of about 13,000 chunks is a few minutes, a cached run seconds). The model reranker `llm_rerank` is paid,
   needs `--cassette DIR` to record and replay, and has not been run.
