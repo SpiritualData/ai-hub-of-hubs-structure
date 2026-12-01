@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_novel`, 227 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_fallback`, 229 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -146,6 +146,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Capped silent BM25 with an outline tail on its own units | `context-retriever:bm25_capped_outline` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline.py](context_retriever/capped_outline.py) |  |
 | Capped outline search that keeps the rarest request word's units in full | `context-retriever:bm25_capped_outline_rare` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_rare.py](context_retriever/capped_outline_rare.py) |  |
 | Capped outline search that keeps each request word's first tail unit in full | `context-retriever:bm25_capped_outline_novel` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_novel.py](context_retriever/capped_outline_novel.py) |  |
+| Capped search that fills the room left with outlines | `context-retriever:bm25_capped_outline_fallback` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_fallback.py](context_retriever/capped_outline_fallback.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
