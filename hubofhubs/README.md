@@ -31,7 +31,7 @@ Keep every part working as one whole for one request.
 - Entry call: `hubofhubs.run("the-self", ...)`
 - Selected implementation: Responds through every container (`composition`)
 - Metric: The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install
-- Implemented by: [`hubofhubs/self/__init__.py`](self/__init__.py), [`hubofhubs/self/assembler/__init__.py`](self/assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](self/assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](self/assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](self/assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](self/assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](self/assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](self/assembler/resolution.py) and 33 more
+- Implemented by: [`hubofhubs/self/__init__.py`](self/__init__.py), [`hubofhubs/self/assembler/__init__.py`](self/assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](self/assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](self/assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](self/assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](self/assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](self/assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](self/assembler/resolution.py) and 34 more
 
 ### Top implementations of The Self
 

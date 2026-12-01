@@ -13,7 +13,7 @@ Part of [The parts working as one whole](../README.md)
 - Entry call: `hubofhubs.run("system-integrity", ['examplevendor'])`
 - Selected implementation: Audit of vendor wording, staleness and configuration (`prompts_as_data`)
 - Metric: Consumer-specific strings found by scan, Intents whose solutions one paragraph and one diagram explain as the code builds them
-- Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 33 more
+- Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 34 more
 
 ### Top implementations of Integrity
 

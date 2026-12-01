@@ -1,6 +1,8 @@
 """Reads the registry together with one consumer's code (a ``Binding``) and answers, per area, whether the hub-of-hubs idea
 holds. ``evaluate`` returns the per-area facts and the combined numbers; ``check`` answers one case. It is the code of a metric (the share of
 connections that need no code, a metric of Tools and of Hands), not a solution with arms."""
+from pathlib import Path
+
 from esoi import read_tree
 
 from hubofhubs.world.learning.research_freshness_reader import registry
@@ -18,6 +20,14 @@ def solution_facts(records_dir, solution_id):
     count = sum(1 for r in read_tree(records_dir, "implementations.csv") if r["solution_id"] == solution_id)
     row = solutions.get(solution_id)
     return (row or {}).get("authoritative_metric_id", ""), count, row is not None
+
+
+def cited(connection, binding) -> bool:
+    """A consumer's wired connection counts only while the file it cites as evidence exists in that consumer: a moved or deleted file is a
+    stale claim, read as not wired. Another consumer's rows, a row with no path and a binding with no root are taken as written."""
+    path = (connection.get("evidence_path") or "").strip()
+    root = getattr(binding, "root", None)
+    return connection.get("consumer") != binding.consumer or not path or root is None or (Path(root) / path).exists()
 
 
 class AreaFacts(dict):
@@ -74,7 +84,7 @@ def evaluate_seats(binding: Binding, folder=None, today=None):
     area-level reading (seam and selectable of the seat, if the area is covered) for anyone who wants it."""
     hubs = registry.read("hubs.csv", folder)
     findings = registry.read("hub_findings.csv", folder)
-    connections = registry.read("hub_capabilities.csv", folder)
+    connections = [c if cited(c, binding) else {**c, "wired": "no"} for c in registry.read("hub_capabilities.csv", folder)]
     integrations = registry.read("hub_integrations.csv", folder)
     area_seat = {r["area"]: r["seat"] for r in hubs}
     bound = bound_seats(binding, area_seat)
