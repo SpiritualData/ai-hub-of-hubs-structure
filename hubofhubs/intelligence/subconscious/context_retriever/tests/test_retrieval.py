@@ -454,3 +454,17 @@ def test_the_turn_floor_search_learns_a_floor_from_each_file_asking_for_the_next
     assert arm.floor >= 0.0 and (arm.trained_on < 20 or arm.floor == kind.floor)
     shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
     assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else shown)
+
+
+def test_the_compact_rare_named_file_search_keeps_the_same_units_and_shows_them_for_no_more_tokens():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_compact import Bm25CappedOutlineFloorPathRareCompact
+    arm, base = Bm25CappedOutlineFloorPathRareCompact(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for request in ("retry delay", "where is the cache"):
+        shown, before = arm.retrieve(request, budget_tokens=4000), base.retrieve(request, budget_tokens=4000)
+        assert {h.id for h in before} <= {h.id for h in shown}
+        assert all("\n\n" not in h.text for h in shown if h.tokens and h.file.endswith(".py"))
+        same = {h.id: h.tokens for h in before}
+        assert all(h.tokens <= same[h.id] for h in shown if h.id in same)
