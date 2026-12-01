@@ -442,3 +442,15 @@ def test_the_self_floor_search_learns_a_floor_from_the_corpus_own_files_and_matc
     assert 0.0 <= arm.floor <= generic.floor
     shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
     assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else shown)
+
+
+def test_the_turn_floor_search_learns_a_floor_from_each_file_asking_for_the_next_and_matches_the_kind_search_otherwise():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorturn import Bm25CappedOutlineFloorTurn, next_in_folder
+    assert next_in_folder(["a/t01.txt", "a/t00.txt", "b/t00.txt"]) == {"a/t00.txt": "a/t01.txt"}
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorkind import Bm25CappedOutlineFloorKind
+    arm, kind = Bm25CappedOutlineFloorTurn(), Bm25CappedOutlineFloorKind()
+    arm.prepare(FILES)
+    kind.prepare(FILES)
+    assert arm.floor >= 0.0 and (arm.trained_on < 20 or arm.floor == kind.floor)
+    shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
+    assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else shown)
