@@ -551,3 +551,18 @@ def test_token_ledger_splits_shown_tokens_by_form_and_label():
     assert abs(out["irrelevant_full_share"] - 0.3) < 1e-9 and abs(out["outline_share"] - 0.1) < 1e-9
     assert ledger([])["total"] == 0 and ledger([])["outline_share"] == 0.0
     assert [label_of(f, {"a"}, {"b"}) for f in ("a", "b", "c")] == ["needed", "helpful", "irrelevant"]
+
+
+def test_the_focus_search_shows_full_units_only_of_the_leading_file_its_links_and_named_files():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_focus import Bm25CappedOutlineFloorPathRareFocus
+    arm, base = Bm25CappedOutlineFloorPathRareFocus(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    shown = arm.retrieve("retry delay", budget_tokens=4000)
+    assert sum(h.tokens for h in shown) <= 4000
+    if shown:
+        lead = shown[0].file
+        focus = {lead} | set(arm.corpus.neighbours(lead))
+        full = {u.id: u.text for u in arm.corpus.units}
+        assert all(h.file in focus or h.text != full[h.id] for h in shown)
