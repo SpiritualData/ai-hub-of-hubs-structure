@@ -468,3 +468,19 @@ def test_the_compact_rare_named_file_search_keeps_the_same_units_and_shows_them_
         assert all("\n\n" not in h.text for h in shown if h.tokens and h.file.endswith(".py"))
         same = {h.id: h.tokens for h in before}
         assert all(h.tokens <= same[h.id] for h in shown if h.id in same)
+
+
+def test_the_stopping_rare_named_file_search_shows_a_prefix_of_the_rare_search_and_stops_once_the_request_words_are_shown():
+    from hubofhubs.intelligence.subconscious.context_retriever.base import query_terms
+    from hubofhubs.intelligence.subconscious.context_retriever.units import tokens
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_stop import Bm25CappedOutlineFloorPathRareStop
+    arm, base = Bm25CappedOutlineFloorPathRareStop(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for request in ("retry delay", "where is the cache"):
+        shown, before = arm.retrieve(request, budget_tokens=4000), base.retrieve(request, budget_tokens=4000)
+        assert {h.id for h in shown} <= {h.id for h in before}
+        assert sum(h.tokens for h in shown) <= sum(h.tokens for h in before)
+        if len(shown) < len(before):
+            assert set(query_terms(request)) <= {w for h in shown for w in tokens(h.text)}
