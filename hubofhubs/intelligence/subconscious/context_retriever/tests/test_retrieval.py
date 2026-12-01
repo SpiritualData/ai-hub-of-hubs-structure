@@ -325,3 +325,19 @@ def test_the_new_file_outline_search_keeps_the_cap_in_full_and_adds_at_most_one_
         extra = [h for h in shown if h.id not in {g.id for g in full}]
         assert not {h.file for h in extra} & {g.file for g in full}
         assert len({h.file for h in extra}) == len(extra)
+
+
+def test_the_floor_outline_search_shows_no_unit_under_the_learned_floor_and_matches_the_fallback_without_one():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallback import Bm25CappedOutlineFallback
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floor import Bm25CappedOutlineFloor
+    arm, base = Bm25CappedOutlineFloor(), Bm25CappedOutlineFallback()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown = arm.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        assert all(h.score >= arm.floor for h in shown)
+        if arm.floor == 0.0:
+            assert [(h.id, h.text) for h in shown] == [(h.id, h.text) for h in base.retrieve("retry delay", budget_tokens=budget)]
+    arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
+    assert all(h.score >= arm.floor for h in arm.retrieve("retry delay", budget_tokens=4000))
