@@ -310,3 +310,18 @@ def test_the_fallback_outline_search_keeps_every_unit_the_cap_shows_in_full_and_
         assert sum(h.tokens for h in shown) <= budget
         assert {h.id for h in full} <= {h.id for h in shown}
         assert all(h.text == g.text for h in shown for g in full if h.id == g.id)
+
+
+def test_the_new_file_outline_search_keeps_the_cap_in_full_and_adds_at_most_one_outline_per_new_file():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_newfile import Bm25CappedOutlineNewfile
+    arm, base = Bm25CappedOutlineNewfile(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown, full = arm.retrieve("retry delay", budget_tokens=budget), base.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        assert {h.id for h in full} <= {h.id for h in shown}
+        extra = [h for h in shown if h.id not in {g.id for g in full}]
+        assert not {h.file for h in extra} & {g.file for g in full}
+        assert len({h.file for h in extra}) == len(extra)
