@@ -2,7 +2,7 @@
 signature lines and the first line of its docstring, so the budget a long tail would fill names more files and costs fewer tokens a file."""
 from __future__ import annotations
 
-from typing import Any, List, Mapping, Optional, Sequence
+from typing import Any, Callable, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 
@@ -30,15 +30,17 @@ def outlined(text: str) -> str:
     return "\n".join(out) if out else (lines[0] if lines else "")
 
 
-def within_budget_outline(corpus: Corpus, ranked: Sequence[tuple], budget_tokens: int, full_units: int = FULL_UNITS) -> List[Hit]:
-    """As ``compact_dedent.within_budget_dedent`` for the first ``full_units`` units; later Python units are shown and charged as outlines."""
+def within_budget_outline(corpus: Corpus, ranked: Sequence[tuple], budget_tokens: int, full_units: int = FULL_UNITS,
+                          keep: Optional[Callable[[int], bool]] = None) -> List[Hit]:
+    """As ``compact_dedent.within_budget_dedent`` for the first ``full_units`` units; later Python units are shown and charged as outlines,
+    except a unit ``keep`` (given the unit's index) says to show in full."""
     hits: List[Hit] = []
     spent, misses = 0, 0
     for index, score in ranked:
         unit = corpus.units[index]
         code = unit.file.endswith(".py")
         text = dedented(unit.text, code) or unit.text
-        if code and len(hits) >= full_units:
+        if code and len(hits) >= full_units and not (keep and keep(index)):
             text = outlined(text) or text
         cost = tokens_of(text)
         if spent + cost > budget_tokens:

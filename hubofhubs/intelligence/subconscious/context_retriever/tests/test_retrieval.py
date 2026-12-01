@@ -272,3 +272,16 @@ def test_the_capped_outline_search_shows_the_caps_files_and_outlines_its_tail():
     assert {h.file for h in plain} <= {h.file for h in shown}
     assert sum(h.tokens for h in shown[:len(plain)]) <= sum(h.tokens for h in plain)
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_rare_word_outline_search_keeps_the_tail_unit_holding_the_rarest_word_in_full():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline import Bm25CappedOutline
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_rare import Bm25CappedOutlineRare, rarest
+    assert rarest({"a": 1.0, "b": 2.0}, ["a", "b", "zz"]) == "b"
+    assert rarest({"a": 1.0}, ["zz"]) is None
+    arm, base = Bm25CappedOutlineRare(), Bm25CappedOutline()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    shown, outline = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert [h.file for h in shown] == [h.file for h in outline][:len(shown)]
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
