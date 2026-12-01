@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorpathrare`, 235 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorkind`, 235 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -152,6 +152,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Fallback outline search with a per-file floor | `context-retriever:bm25_capped_outline_floorfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorfile.py](context_retriever/capped_outline_floorfile.py) |  |
 | Fallback outline search with a floor and named files | `context-retriever:bm25_capped_outline_floorpath` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpath.py](context_retriever/capped_outline_floorpath.py) |  |
 | Fallback outline search with a floor and rare named files | `context-retriever:bm25_capped_outline_floorpathrare` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare.py](context_retriever/capped_outline_floorpathrare.py) |  |
+| Fallback outline search with a floor per file kind | `context-retriever:bm25_capped_outline_floorkind` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorkind.py](context_retriever/capped_outline_floorkind.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
