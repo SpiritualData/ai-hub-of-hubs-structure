@@ -260,3 +260,15 @@ def test_the_unit_coverage_search_keeps_file_order_and_picks_the_unit_with_most_
     base.prepare(FILES)
     assert {h.file for h in arm.retrieve("retry delay")} == {h.file for h in base.retrieve("retry delay")}
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_capped_outline_search_shows_the_caps_files_and_outlines_its_tail():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline import Bm25CappedOutline
+    arm, base = Bm25CappedOutline(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    shown, plain = arm.retrieve("retry delay"), base.retrieve("retry delay")
+    assert {h.file for h in plain} <= {h.file for h in shown}
+    assert sum(h.tokens for h in shown[:len(plain)]) <= sum(h.tokens for h in plain)
+    assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
