@@ -60,6 +60,9 @@ excluded by a mark; the weakest ones are diagnostic bounds that show what a meth
 - **Before a silence floor arm is built**: `floor_ceiling.py` reads, free and with no model call, the most any floor on the best score could
   gain per world (needs-nothing requests silenced less answerable ones) beside what the arm's learned floor gains. A ceiling of 0 means no floor
   arm is worth building there.
+- **Before a token arm is built**: `token_ledger.py` splits, free and with no model call, the shown tokens of passing cases by form (full unit or
+  outline) and file label (needed, helpful, irrelevant) per kind. The irrelevant full share is the most a token cut can save with passes unchanged;
+  a form with a small share is not a lever worth building.
 - **Free and cached**: no arm calls a model, but the dense arms embed the units once with the local `bge-small` model (cached by text in the
   system temporary folder; a cold build of about 13,000 chunks is a few minutes, a cached run seconds). The model reranker `llm_rerank` is paid,
   needs `--cassette DIR` to record and replay, and has not been run.

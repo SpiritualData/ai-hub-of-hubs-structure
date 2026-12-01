@@ -537,3 +537,17 @@ def test_the_file_gap_rare_named_file_search_keeps_the_files_above_the_largest_d
         shown, before = arm.retrieve(request, budget_tokens=4000), base.retrieve(request, budget_tokens=4000)
         assert {h.id for h in shown} <= {h.id for h in before}
         assert bool(shown) == bool(before) and (not shown or shown[0].id == before[0].id)
+
+
+def test_token_ledger_splits_shown_tokens_by_form_and_label():
+    """The free token check counts each passing hit once by form and file label, and the irrelevant full share is the cut's ceiling."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "evaluation"))
+    from context_retrieval.token_ledger import label_of, ledger
+    out = ledger([("topic", "full", "needed", 60), ("topic", "full", "irrelevant", 30), ("memory", "outline", "helpful", 10)])
+    assert out["total"] == 100
+    assert out["by"][("full", "irrelevant")] == 30 and out["per_kind"][("memory", "outline", "helpful")] == 10
+    assert abs(out["irrelevant_full_share"] - 0.3) < 1e-9 and abs(out["outline_share"] - 0.1) < 1e-9
+    assert ledger([])["total"] == 0 and ledger([])["outline_share"] == 0.0
+    assert [label_of(f, {"a"}, {"b"}) for f in ("a", "b", "c")] == ["needed", "helpful", "irrelevant"]
