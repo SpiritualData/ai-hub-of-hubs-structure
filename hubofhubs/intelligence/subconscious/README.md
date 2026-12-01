@@ -143,6 +143,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Compact dedented capped silent BM25 with an outline tail | `context-retriever:bm25_outline_tail` | [hubofhubs/intelligence/subconscious/context_retriever/outline_tail.py](context_retriever/outline_tail.py) |  |
 | Capped silent BM25 with files ordered by summed evidence | `context-retriever:bm25_file_evidence` | [hubofhubs/intelligence/subconscious/context_retriever/file_evidence.py](context_retriever/file_evidence.py) |  |
 | Capped silent BM25 that shows the unit covering most request words | `context-retriever:bm25_unit_coverage` | [hubofhubs/intelligence/subconscious/context_retriever/unit_coverage.py](context_retriever/unit_coverage.py) |  |
+| Capped silent BM25 with an outline tail on its own units | `context-retriever:bm25_capped_outline` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline.py](context_retriever/capped_outline.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

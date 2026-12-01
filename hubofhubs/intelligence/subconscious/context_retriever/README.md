@@ -13,7 +13,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Entry call: `hubofhubs.run("context-retriever", ...)`
 - Selected implementation: Silent BM25 with a cap of units per file (`bm25_body_silent_capped`)
 - Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 281 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 282 more
 
 ### Top implementations of Context Retriever
 
@@ -26,7 +26,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-24 more compared; the full list is in the results log.
+25 more compared; the full list is in the results log.
 
 **How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -65,6 +65,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Compact dedented capped silent BM25 with an outline tail | `context-retriever:bm25_outline_tail` | The compact dedented capped silent keyword search that shows its first four units in full and every later code unit only by its signature lines and the first line of its docstring. | [`hubofhubs/intelligence/subconscious/context_retriever/outline_tail.py`](outline_tail.py) |  |
 | Capped silent BM25 with files ordered by summed evidence | `context-retriever:bm25_file_evidence` | The selected capped silent search with files ordered by the sum of their kept units' scores instead of their best unit, so a file the request touches in several places comes first. | [`hubofhubs/intelligence/subconscious/context_retriever/file_evidence.py`](file_evidence.py) |  |
 | Capped silent BM25 that shows the unit covering most request words | `context-retriever:bm25_unit_coverage` | The selected capped silent search with the same floor, cap and file order, whose kept units of a file are the ones holding the most distinct request words, so the part of a file the whole request is about is shown rather than one strong name match. | [`hubofhubs/intelligence/subconscious/context_retriever/unit_coverage.py`](unit_coverage.py) |  |
+| Capped silent BM25 with an outline tail on its own units | `context-retriever:bm25_capped_outline` | The selected capped silent search with the same units, ranking, floor and cap, whose units past the first four are shown only by their signature lines and the first line of their docstring. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline.py`](capped_outline.py) |  |
 
 ## Metrics
 
