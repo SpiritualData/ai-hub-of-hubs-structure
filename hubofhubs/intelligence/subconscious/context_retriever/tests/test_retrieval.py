@@ -484,3 +484,19 @@ def test_the_stopping_rare_named_file_search_shows_a_prefix_of_the_rare_search_a
         assert sum(h.tokens for h in shown) <= sum(h.tokens for h in before)
         if len(shown) < len(before):
             assert set(query_terms(request)) <= {w for h in shown for w in tokens(h.text)}
+
+
+def test_the_memory_capped_rare_named_file_search_caps_a_corpus_with_no_history_at_its_mean_units_per_file():
+    from collections import Counter
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_memcap import (
+        Bm25CappedOutlineFloorPathRareMemcap, mean_units_per_file)
+    arm, base = Bm25CappedOutlineFloorPathRareMemcap(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    assert base.cap is None
+    assert arm.cap == mean_units_per_file(arm.corpus) >= 1
+    for request in ("retry delay", "where is the cache"):
+        shown = arm.retrieve(request, budget_tokens=4000)
+        full = Counter(h.file for h in shown if h.text == arm.corpus.units[[u.id for u in arm.corpus.units].index(h.id)].text)
+        assert all(n <= arm.cap for n in full.values())
