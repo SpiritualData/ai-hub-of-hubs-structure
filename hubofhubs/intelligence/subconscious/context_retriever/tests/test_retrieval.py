@@ -416,3 +416,17 @@ def test_the_kind_floor_search_matches_the_rare_path_search_without_a_floor_and_
     arm.floor = 1e-9
     arm.kind_floor = {kind_of(path): float("inf") for path in FILES}
     assert arm.retrieve("retry delay", budget_tokens=4000) == []
+
+
+def test_the_generic_floor_search_silences_a_corpus_with_no_history_and_matches_the_kind_search_otherwise():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorgeneric import Bm25CappedOutlineFloorGeneric
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorkind import Bm25CappedOutlineFloorKind
+    from hubofhubs.intelligence.subconscious.context_retriever.silent import GENERIC_REQUESTS
+    arm, base = Bm25CappedOutlineFloorGeneric(), Bm25CappedOutlineFloorKind()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    assert base.floor == 0.0 and arm.floor >= max(arm.best(arm.ranking(r)) for r in GENERIC_REQUESTS)
+    for request in GENERIC_REQUESTS:
+        assert arm.retrieve(request, budget_tokens=4000) == []
+    shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
+    assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else [h.id for h in base.retrieve("retry delay", budget_tokens=4000)])
