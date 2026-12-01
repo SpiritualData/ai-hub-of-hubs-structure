@@ -64,22 +64,23 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | command_execution | refusal_floor | 11 | 81.8% (52.3% to 94.9%), 9/11 | $0 | 0 (median) | ahead of refusal_floor, not significant (two-sided McNemar p=0.5) | none recorded |
 | connect_any_integration | hub_of_hubs_scorer | 33 | 100.0% (89.6% to 100.0%), 33/33 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | context_retrieval | bm25_body_silent_capped (selected) | 395 | 57.0% (52.0% to 61.8%), 225/395 | $0 | 0 (median) | selected | none recorded |
-| context_retrieval | abstaining_affinity | 395 | 42.0% (37.3% to 46.9%), 166/395 | $0 | 0 (median) | ahead of abstaining_affinity (two-sided sign test p=3.92e-43) | none recorded |
-| context_retrieval | abstaining_aware | 395 | 41.8% (37.0% to 46.7%), 165/395 | $0 | 0 (median) | ahead of abstaining_aware (two-sided sign test p=2.3e-42) | none recorded |
-| context_retrieval | abstaining_fenced | 395 | 40.8% (36.0% to 45.7%), 161/395 | $0 | 0 (median) | ahead of abstaining_fenced (two-sided sign test p=1.38e-43) | none recorded |
-| context_retrieval | abstaining_hybrid | 395 | 42.3% (37.5% to 47.2%), 167/395 | $0 | 0 (median) | ahead of abstaining_hybrid (two-sided sign test p=2.29e-43) | none recorded |
-| context_retrieval | abstaining_learned | 395 | 37.0% (32.3% to 41.8%), 146/395 | $0 | 0 (median) | ahead of abstaining_learned (two-sided sign test p=2.55e-48) | none recorded |
-| context_retrieval | abstaining_recency | 395 | 41.8% (37.0% to 46.7%), 165/395 | $0 | 0 (median) | ahead of abstaining_recency (two-sided sign test p=2.29e-43) | none recorded |
-| context_retrieval | bm25_body | 395 | 51.4% (46.5% to 56.3%), 203/395 | $0 | 0 (median) | ahead of bm25_body (two-sided sign test p=0.048) | none recorded |
+| context_retrieval | abstaining_affinity | 395 | 42.0% (37.3% to 46.9%), 166/395 | $0 | 0 (median) | ahead of abstaining_affinity (two-sided sign test p=4.05e-43) | none recorded |
+| context_retrieval | abstaining_aware | 395 | 41.8% (37.0% to 46.7%), 165/395 | $0 | 0 (median) | ahead of abstaining_aware (two-sided sign test p=2.38e-42) | none recorded |
+| context_retrieval | abstaining_fenced | 395 | 40.8% (36.0% to 45.7%), 161/395 | $0 | 0 (median) | ahead of abstaining_fenced (two-sided sign test p=1.42e-43) | none recorded |
+| context_retrieval | abstaining_hybrid | 395 | 42.3% (37.5% to 47.2%), 167/395 | $0 | 0 (median) | ahead of abstaining_hybrid (two-sided sign test p=2.36e-43) | none recorded |
+| context_retrieval | abstaining_learned | 395 | 37.0% (32.3% to 41.8%), 146/395 | $0 | 0 (median) | ahead of abstaining_learned (two-sided sign test p=2.62e-48) | none recorded |
+| context_retrieval | abstaining_recency | 395 | 41.8% (37.0% to 46.7%), 165/395 | $0 | 0 (median) | ahead of abstaining_recency (two-sided sign test p=2.36e-43) | none recorded |
+| context_retrieval | bm25_body | 395 | 51.4% (46.5% to 56.3%), 203/395 | $0 | 0 (median) | ahead of bm25_body, not significant (two-sided sign test p=0.0507) | none recorded |
 | context_retrieval | bm25_body_silent | 395 | 55.9% (51.0% to 60.8%), 221/395 | $0 | 0 (median) | ahead of bm25_body_silent, not significant (two-sided sign test p=1) | none recorded |
 | context_retrieval | bm25_body_silent_compact | 395 | 57.0% (52.0% to 61.8%), 225/395 | $0 | 0 (median) | bm25_body_silent_compact is ahead, not significant (two-sided sign test p=1; 225/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_body_silent_trimmed | 395 | 57.0% (52.0% to 61.8%), 225/395 | $0 | 0 (median) | bm25_body_silent_trimmed is ahead, not significant (two-sided sign test p=1; 225/395, $0 per pass) | none recorded |
-| context_retrieval | bm25_capped_outline | 395 | 57.2% (52.3% to 62.0%), 226/395 | $0 | 0 (median) | ahead of bm25_capped_outline (two-sided sign test p=8e-07) | none recorded |
+| context_retrieval | bm25_capped_outline | 395 | 57.2% (52.3% to 62.0%), 226/395 | $0 | 0 (median) | ahead of bm25_capped_outline (two-sided sign test p=8.38e-07) | none recorded |
 | context_retrieval | bm25_capped_outline_fallback | 395 | 58.0% (53.1% to 62.7%), 229/395 | $0 | 0 (median) | bm25_capped_outline_fallback is ahead, not significant (two-sided sign test p=1; 229/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_capped_outline_floor | 395 | 58.5% (53.6% to 63.2%), 231/395 | $0 | 0 (median) | bm25_capped_outline_floor is ahead, not significant (two-sided sign test p=1; 231/395, $0 per pass) | none recorded |
-| context_retrieval | bm25_capped_outline_floorfile | 395 | 58.5% (53.6% to 63.2%), 231/395 | $0 | 0 (median) | bm25_capped_outline_floorfile beats it (two-sided sign test p=1.21e-06; 231/395, $0 per pass) | none recorded |
+| context_retrieval | bm25_capped_outline_floorfile | 395 | 58.5% (53.6% to 63.2%), 231/395 | $0 | 0 (median) | bm25_capped_outline_floorfile beats it (two-sided sign test p=1.27e-06; 231/395, $0 per pass) | none recorded |
+| context_retrieval | bm25_capped_outline_floorgeneric | 395 | 59.0% (54.1% to 63.7%), 233/395 | $0 | 0 (median) | bm25_capped_outline_floorgeneric is ahead, not significant (two-sided sign test p=0.0664; 233/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_capped_outline_floorkind | 395 | 59.5% (54.6% to 64.2%), 235/395 | $0 | 0 (median) | bm25_capped_outline_floorkind is ahead, not significant (two-sided sign test p=0.216; 235/395, $0 per pass) | none recorded |
-| context_retrieval | bm25_capped_outline_floorpath | 395 | 59.2% (54.3% to 64.0%), 234/395 | $0 | 0.2 (median) | bm25_capped_outline_floorpath beats it (two-sided sign test p=9.7e-48; 234/395, $0 per pass) | none recorded |
+| context_retrieval | bm25_capped_outline_floorpath | 395 | 59.2% (54.3% to 64.0%), 234/395 | $0 | 0.2 (median) | bm25_capped_outline_floorpath beats it (two-sided sign test p=9.99e-48; 234/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_capped_outline_floorpathrare | 395 | 59.5% (54.6% to 64.2%), 235/395 | $0 | 0 (median) | bm25_capped_outline_floorpathrare is ahead, not significant (two-sided sign test p=0.785; 235/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_capped_outline_newfile | 395 | 58.0% (53.1% to 62.7%), 229/395 | $0 | 0 (median) | bm25_capped_outline_newfile is ahead, not significant (two-sided sign test p=1; 229/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_capped_outline_novel | 395 | 57.5% (52.5% to 62.2%), 227/395 | $0 | 0 (median) | bm25_capped_outline_novel is ahead, not significant (two-sided sign test p=1; 227/395, $0 per pass) | none recorded |
@@ -88,19 +89,19 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | context_retrieval | bm25_compact_trimmed | 395 | 57.0% (52.0% to 61.8%), 225/395 | $0 | 0 (median) | identical to bm25_compact_trimmed on all 395 cases | none recorded |
 | context_retrieval | bm25_contextual_capped | 395 | 55.9% (51.0% to 60.8%), 221/395 | $0 | 0 (median) | ahead of bm25_contextual_capped, not significant (two-sided sign test p=1) | none recorded |
 | context_retrieval | bm25_dedent_trimmed | 395 | 57.0% (52.0% to 61.8%), 225/395 | $0 | 0 (median) | ahead of bm25_dedent_trimmed, not significant (two-sided sign test p=1) | none recorded |
-| context_retrieval | bm25_fielded | 395 | 47.3% (42.5% to 52.3%), 187/395 | $0 | 0 (median) | ahead of bm25_fielded (two-sided sign test p=7.97e-05) | none recorded |
+| context_retrieval | bm25_fielded | 395 | 47.3% (42.5% to 52.3%), 187/395 | $0 | 0 (median) | ahead of bm25_fielded (two-sided sign test p=8.39e-05) | none recorded |
 | context_retrieval | bm25_file_evidence | 395 | 56.7% (51.8% to 61.5%), 224/395 | $0 | 0 (median) | ahead of bm25_file_evidence, not significant (two-sided sign test p=1) | none recorded |
 | context_retrieval | bm25_outline_tail | 395 | 57.2% (52.3% to 62.0%), 226/395 | $0 | 0 (median) | bm25_outline_tail is ahead, not significant (two-sided sign test p=1; 226/395, $0 per pass) | none recorded |
 | context_retrieval | bm25_unit_coverage | 395 | 55.7% (50.8% to 60.5%), 220/395 | $0 | 0 (median) | ahead of bm25_unit_coverage, not significant (two-sided sign test p=1) | none recorded |
-| context_retrieval | bm25_whole_files | 395 | 30.1% (25.8% to 34.8%), 119/395 | $0 | 0 (median) | ahead of bm25_whole_files (two-sided sign test p=1.1e-36) | none recorded |
-| context_retrieval | dense_bge_small | 395 | 44.3% (39.5% to 49.2%), 175/395 | $0 | 0 (median) | ahead of dense_bge_small (two-sided sign test p=8.77e-20) | none recorded |
-| context_retrieval | feature_rerank | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of feature_rerank (two-sided sign test p=7.88e-28) | none recorded |
-| context_retrieval | feature_rerank_no_priors | 395 | 41.0% (36.3% to 45.9%), 162/395 | $0 | 0 (median) | ahead of feature_rerank_no_priors (two-sided sign test p=1.02e-25) | none recorded |
-| context_retrieval | hybrid_convex | 395 | 48.9% (44.0% to 53.8%), 193/395 | $0 | 0.1 (median) | ahead of hybrid_convex (two-sided sign test p=2.86e-65) | none recorded |
-| context_retrieval | hybrid_rrf | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of hybrid_rrf (two-sided sign test p=1.11e-18) | none recorded |
-| context_retrieval | learned_rerank | 395 | 37.0% (32.3% to 41.8%), 146/395 | $0 | 0 (median) | ahead of learned_rerank (two-sided sign test p=9.64e-29) | none recorded |
-| context_retrieval | live_scan | 395 | 20.3% (16.6% to 24.5%), 80/395 | $1.609 | 1.9 (median) | ahead of live_scan (two-sided sign test p=3.63e-115) | none recorded |
-| context_retrieval | lsi | 395 | 45.8% (41.0% to 50.8%), 181/395 | $0 | 0 (median) | ahead of lsi (two-sided sign test p=4.28e-23) | none recorded |
+| context_retrieval | bm25_whole_files | 395 | 30.1% (25.8% to 34.8%), 119/395 | $0 | 0 (median) | ahead of bm25_whole_files (two-sided sign test p=1.14e-36) | none recorded |
+| context_retrieval | dense_bge_small | 395 | 44.3% (39.5% to 49.2%), 175/395 | $0 | 0 (median) | ahead of dense_bge_small (two-sided sign test p=9.15e-20) | none recorded |
+| context_retrieval | feature_rerank | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of feature_rerank (two-sided sign test p=8.18e-28) | none recorded |
+| context_retrieval | feature_rerank_no_priors | 395 | 41.0% (36.3% to 45.9%), 162/395 | $0 | 0 (median) | ahead of feature_rerank_no_priors (two-sided sign test p=1.06e-25) | none recorded |
+| context_retrieval | hybrid_convex | 395 | 48.9% (44.0% to 53.8%), 193/395 | $0 | 0.1 (median) | ahead of hybrid_convex (two-sided sign test p=2.94e-65) | none recorded |
+| context_retrieval | hybrid_rrf | 395 | 42.8% (38.0% to 47.7%), 169/395 | $0 | 0 (median) | ahead of hybrid_rrf (two-sided sign test p=1.16e-18) | none recorded |
+| context_retrieval | learned_rerank | 395 | 37.0% (32.3% to 41.8%), 146/395 | $0 | 0 (median) | ahead of learned_rerank (two-sided sign test p=1e-28) | none recorded |
+| context_retrieval | live_scan | 395 | 20.3% (16.6% to 24.5%), 80/395 | $1.609 | 1.9 (median) | ahead of live_scan (two-sided sign test p=3.73e-115) | none recorded |
+| context_retrieval | lsi | 395 | 45.8% (41.0% to 50.8%), 181/395 | $0 | 0 (median) | ahead of lsi (two-sided sign test p=4.46e-23) | none recorded |
 | critical_thinking | composition (selected) | 18 | 100.0% (82.4% to 100.0%), 18/18 | $0 | 0 (median) | selected | none recorded |
 | decision_check | agreement_check (selected) | 21 | 95.2% (77.3% to 99.2%), 20/21 | $0 | 7 (median) | selected | none recorded |
 | decision_check | draft_as_given | 21 | 47.6% (28.3% to 67.6%), 10/21 | $0 | 0 (median) | ahead of draft_as_given (two-sided McNemar p=0.00391) | none recorded |
