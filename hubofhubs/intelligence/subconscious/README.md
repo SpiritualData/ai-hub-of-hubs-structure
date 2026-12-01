@@ -63,7 +63,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorkind`, 235 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
@@ -158,6 +158,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Floor outline search that learns a silence floor from each file asking for the next | `context-retriever:bm25_capped_outline_floorturn` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorturn.py](context_retriever/capped_outline_floorturn.py) |  |
 | Rare named file floor search shown without blank and comment lines | `context-retriever:bm25_capped_outline_floorpathrare_compact` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_compact.py](context_retriever/capped_outline_floorpathrare_compact.py) |  |
 | Rare named file floor search whose outline fill stops once the request words are shown | `context-retriever:bm25_capped_outline_floorpathrare_stop` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_stop.py](context_retriever/capped_outline_floorpathrare_stop.py) |  |
+| Rare named file floor search with a mean units per file cap where no cap can be learned | `context-retriever:bm25_capped_outline_floorpathrare_memcap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_memcap.py](context_retriever/capped_outline_floorpathrare_memcap.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

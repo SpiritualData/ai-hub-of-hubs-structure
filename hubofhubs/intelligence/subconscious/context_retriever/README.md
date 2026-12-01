@@ -13,20 +13,20 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Entry call: `hubofhubs.run("context-retriever", ...)`
 - Selected implementation: Silent BM25 with a cap of units per file (`bm25_body_silent_capped`)
 - Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 296 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 297 more
 
 ### Top implementations of Context Retriever
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Fallback outline search with a floor per file kind (`bm25_capped_outline_floorkind`) | score 0.71 (235 of 395 cases) | free |  |
-| 2 | Fallback outline search with a floor and rare named files (`bm25_capped_outline_floorpathrare`) | score 0.71 (235 of 395 cases) | free |  |
-| 3 | Rare named file floor search shown without blank and comment lines (`bm25_capped_outline_floorpathrare_compact`) | score 0.71 (234 of 395 cases) | free |  |
-| 19 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.70 (225 of 395 cases) | free | selected |
+| 1 | Rare named file floor search with a mean units per file cap where no cap can be learned (`bm25_capped_outline_floorpathrare_memcap`) | score 0.72 (235 of 395 cases) | free |  |
+| 2 | Fallback outline search with a floor per file kind (`bm25_capped_outline_floorkind`) | score 0.71 (235 of 395 cases) | free |  |
+| 3 | Fallback outline search with a floor and rare named files (`bm25_capped_outline_floorpathrare`) | score 0.71 (235 of 395 cases) | free |  |
+| 20 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.70 (225 of 395 cases) | free | selected |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-39 more compared; the full list is in the results log.
+40 more compared; the full list is in the results log.
 
 **How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -80,10 +80,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Floor outline search that learns a silence floor from each file asking for the next | `context-retriever:bm25_capped_outline_floorturn` | The per-kind floor outline search where a corpus with too few labelled past changes learns its floor by the silence rule, with the opening line of each file as a request whose answer is the next file in its folder (a turn and the reply after it), scored with the asking file left out, and the generic requests as requests that need nothing. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorturn.py`](capped_outline_floorturn.py) |  |
 | Rare named file floor search shown without blank and comment lines | `context-retriever:bm25_capped_outline_floorpathrare_compact` | The rare named file floor outline search with the same ranking, floor, named files, cap and outline fill, whose full units are shown and charged without blank lines and Python comment-only lines, so the same pick costs fewer tokens and the room freed goes to more outlines. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_compact.py`](capped_outline_floorpathrare_compact.py) |  |
 | Rare named file floor search whose outline fill stops once the request words are shown | `context-retriever:bm25_capped_outline_floorpathrare_stop` | The rare named file floor outline search with the same ranking, floor, named files, cap and full units, whose outline fill stops as soon as the shown units hold every word of the request, so room the answer never uses is not spent. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_stop.py`](capped_outline_floorpathrare_stop.py) |  |
+| Rare named file floor search with a mean units per file cap where no cap can be learned | `context-retriever:bm25_capped_outline_floorpathrare_memcap` | The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_memcap.py`](capped_outline_floorpathrare_memcap.py) |  |
 
 ## Metrics
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorkind`, 235 of 395 cases
+- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases
 
 ## Where to go next
 
