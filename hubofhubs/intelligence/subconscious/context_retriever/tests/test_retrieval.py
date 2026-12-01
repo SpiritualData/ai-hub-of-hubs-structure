@@ -518,3 +518,22 @@ def test_the_gap_rare_named_file_search_stops_a_corpus_with_no_history_at_its_la
         assert sum(h.tokens for h in shown) <= sum(h.tokens for h in before)
         assert bool(shown) == bool(before) and (not shown or shown[0].id == before[0].id)
     assert len(arm.retrieve("retry delay", budget_tokens=4000)) < len(base.retrieve("retry delay", budget_tokens=4000))
+
+
+def test_the_file_gap_rare_named_file_search_keeps_the_files_above_the_largest_drop_between_file_scores():
+    from types import SimpleNamespace
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_filegap import (
+        Bm25CappedOutlineFloorPathRareFileGap, before_largest_file_drop)
+    corpus = SimpleNamespace(units=[SimpleNamespace(file=name) for name in ("a", "a", "b", "c", "c")])
+    ranked = [(0, 9.0), (2, 8.0), (1, 7.0), (3, 2.0), (4, 1.0)]
+    assert before_largest_file_drop(corpus, ranked) == [(0, 9.0), (2, 8.0), (1, 7.0)]
+    assert before_largest_file_drop(corpus, [(0, 3.0), (1, 2.0), (2, 0.0)]) == [(0, 3.0), (1, 2.0)]
+    assert before_largest_file_drop(corpus, []) == []
+    arm, base = Bm25CappedOutlineFloorPathRareFileGap(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for request in ("retry delay", "where is the cache"):
+        shown, before = arm.retrieve(request, budget_tokens=4000), base.retrieve(request, budget_tokens=4000)
+        assert {h.id for h in shown} <= {h.id for h in before}
+        assert bool(shown) == bool(before) and (not shown or shown[0].id == before[0].id)
