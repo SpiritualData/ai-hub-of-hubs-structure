@@ -500,3 +500,21 @@ def test_the_memory_capped_rare_named_file_search_caps_a_corpus_with_no_history_
         shown = arm.retrieve(request, budget_tokens=4000)
         full = Counter(h.file for h in shown if h.text == arm.corpus.units[[u.id for u in arm.corpus.units].index(h.id)].text)
         assert all(n <= arm.cap for n in full.values())
+
+
+def test_the_gap_rare_named_file_search_stops_a_corpus_with_no_history_at_its_largest_score_drop():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare_gap import (
+        Bm25CappedOutlineFloorPathRareGap, before_largest_drop)
+    assert before_largest_drop([(0, 9.0), (1, 8.5), (2, 2.0), (3, 1.5), (4, 0.0)]) == [(0, 9.0), (1, 8.5)]
+    assert before_largest_drop([(0, 3.0), (1, 0.0)]) == [(0, 3.0)]
+    assert before_largest_drop([]) == []
+    arm, base = Bm25CappedOutlineFloorPathRareGap(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for request in ("retry delay", "where is the cache"):
+        shown, before = arm.retrieve(request, budget_tokens=4000), base.retrieve(request, budget_tokens=4000)
+        assert {h.id for h in shown} <= {h.id for h in before}
+        assert sum(h.tokens for h in shown) <= sum(h.tokens for h in before)
+        assert bool(shown) == bool(before) and (not shown or shown[0].id == before[0].id)
+    assert len(arm.retrieve("retry delay", budget_tokens=4000)) < len(base.retrieve("retry delay", budget_tokens=4000))
