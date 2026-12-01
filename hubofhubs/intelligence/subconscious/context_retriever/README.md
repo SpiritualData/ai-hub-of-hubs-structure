@@ -13,20 +13,20 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Entry call: `hubofhubs.run("context-retriever", ...)`
 - Selected implementation: Silent BM25 with a cap of units per file (`bm25_body_silent_capped`)
 - Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 285 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 286 more
 
 ### Top implementations of Context Retriever
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | Capped search that fills the room left with outlines (`bm25_capped_outline_fallback`) | score 0.70 (229 of 395 cases) | free |  |
-| 2 | Capped outline search that keeps each request word's first tail unit in full (`bm25_capped_outline_novel`) | score 0.70 (227 of 395 cases) | free |  |
-| 3 | Capped outline search that keeps the rarest request word's units in full (`bm25_capped_outline_rare`) | score 0.70 (226 of 395 cases) | free |  |
-| 8 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.70 (225 of 395 cases) | free | selected |
+| 2 | Capped search that outlines only files not yet shown (`bm25_capped_outline_newfile`) | score 0.70 (229 of 395 cases) | free |  |
+| 3 | Capped outline search that keeps each request word's first tail unit in full (`bm25_capped_outline_novel`) | score 0.70 (227 of 395 cases) | free |  |
+| 9 | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | score 0.70 (225 of 395 cases) | free | selected |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-28 more compared; the full list is in the results log.
+29 more compared; the full list is in the results log.
 
 **How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -69,6 +69,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Capped outline search that keeps the rarest request word's units in full | `context-retriever:bm25_capped_outline_rare` | The capped outline search with the same units, ranking, floor, cap and outline tail, except that a tail unit holding the request's rarest word (highest inverse document frequency) is shown in full. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_rare.py`](capped_outline_rare.py) |  |
 | Capped outline search that keeps each request word's first tail unit in full | `context-retriever:bm25_capped_outline_novel` | The capped outline search with the same units, ranking, floor, cap and outline tail, except that a tail unit holding a request word that no unit shown in full holds yet is shown in full. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_novel.py`](capped_outline_novel.py) |  |
 | Capped search that fills the room left with outlines | `context-retriever:bm25_capped_outline_fallback` | The selected capped silent search with the same units, ranking, floor and cap, then the room the cap leaves filled with the outlines of the code units it passed over, in rank order. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_fallback.py`](capped_outline_fallback.py) |  |
+| Capped search that outlines only files not yet shown | `context-retriever:bm25_capped_outline_newfile` | The selected capped silent search with the same units, ranking, floor and cap, then the room the cap leaves filled with the outline of the best passed-over code unit of each file nothing shown names yet, in rank order. | [`hubofhubs/intelligence/subconscious/context_retriever/capped_outline_newfile.py`](capped_outline_newfile.py) |  |
 
 ## Metrics
 

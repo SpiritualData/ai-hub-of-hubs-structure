@@ -147,6 +147,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Capped outline search that keeps the rarest request word's units in full | `context-retriever:bm25_capped_outline_rare` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_rare.py](context_retriever/capped_outline_rare.py) |  |
 | Capped outline search that keeps each request word's first tail unit in full | `context-retriever:bm25_capped_outline_novel` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_novel.py](context_retriever/capped_outline_novel.py) |  |
 | Capped search that fills the room left with outlines | `context-retriever:bm25_capped_outline_fallback` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_fallback.py](context_retriever/capped_outline_fallback.py) |  |
+| Capped search that outlines only files not yet shown | `context-retriever:bm25_capped_outline_newfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_newfile.py](context_retriever/capped_outline_newfile.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
