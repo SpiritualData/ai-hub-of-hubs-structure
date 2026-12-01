@@ -297,3 +297,16 @@ def test_the_novel_word_outline_search_shows_a_tail_unit_in_full_only_for_a_requ
     assert [h.file for h in shown] == [h.file for h in outline][:len(shown)]
     assert sum(h.tokens for h in shown) >= sum(h.tokens for h in outline[:len(shown)])
     assert sum(h.tokens for h in arm.retrieve("retry delay", budget_tokens=30)) <= 30
+
+
+def test_the_fallback_outline_search_keeps_every_unit_the_cap_shows_in_full_and_outlines_only_what_no_longer_fits():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25BodySilentCapped
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallback import Bm25CappedOutlineFallback
+    arm, base = Bm25CappedOutlineFallback(), Bm25BodySilentCapped()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown, full = arm.retrieve("retry delay", budget_tokens=budget), base.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        assert {h.id for h in full} <= {h.id for h in shown}
+        assert all(h.text == g.text for h in shown for g in full if h.id == g.id)
