@@ -374,3 +374,26 @@ def test_the_floor_path_outline_search_keeps_files_named_by_the_request_and_matc
     arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
     words = set(tokens("retry delay"))
     assert all(h.score >= arm.floor or words & set(tokens(h.file)) for h in arm.retrieve("retry delay", budget_tokens=4000))
+
+
+def test_rare_path_words_keep_only_words_under_the_mean_path_frequency():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import rare_path_words
+    rare = rare_path_words(["tests/a_retry.py", "tests/b_clock.py", "tests/c_queue.py", "src/retry.py"])
+    assert "tests" not in rare and "clock" in rare and "queue" in rare
+
+
+def test_the_rare_path_outline_search_keeps_only_files_named_by_a_rare_word_and_matches_the_fallback_without_a_floor():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallback import Bm25CappedOutlineFallback
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    from hubofhubs.intelligence.subconscious.context_retriever.units import tokens
+    arm, base = Bm25CappedOutlineFloorPathRare(), Bm25CappedOutlineFallback()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown = arm.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        if arm.floor == 0.0:
+            assert [(h.id, h.text) for h in shown] == [(h.id, h.text) for h in base.retrieve("retry delay", budget_tokens=budget)]
+    arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
+    words = set(tokens("retry delay")) & set(arm.rare)
+    assert all(h.score >= arm.floor or words & set(tokens(h.file)) for h in arm.retrieve("retry delay", budget_tokens=4000))
