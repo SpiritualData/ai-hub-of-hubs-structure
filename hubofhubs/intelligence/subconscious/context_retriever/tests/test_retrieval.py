@@ -341,3 +341,19 @@ def test_the_floor_outline_search_shows_no_unit_under_the_learned_floor_and_matc
             assert [(h.id, h.text) for h in shown] == [(h.id, h.text) for h in base.retrieve("retry delay", budget_tokens=budget)]
     arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
     assert all(h.score >= arm.floor for h in arm.retrieve("retry delay", budget_tokens=4000))
+
+
+def test_the_floor_file_outline_search_keeps_only_files_with_a_unit_over_the_floor_and_matches_the_fallback_without_one():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallback import Bm25CappedOutlineFallback
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorfile import Bm25CappedOutlineFloorFile
+    arm, base = Bm25CappedOutlineFloorFile(), Bm25CappedOutlineFallback()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown = arm.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        if arm.floor == 0.0:
+            assert [(h.id, h.text) for h in shown] == [(h.id, h.text) for h in base.retrieve("retry delay", budget_tokens=budget)]
+    arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
+    strong = {h.file for h in arm.retrieve("retry delay", budget_tokens=4000) if h.score >= arm.floor}
+    assert all(h.file in strong for h in arm.retrieve("retry delay", budget_tokens=4000))
