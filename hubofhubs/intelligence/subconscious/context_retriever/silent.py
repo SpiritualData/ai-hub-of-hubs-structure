@@ -34,6 +34,19 @@ MIN_ANSWERABLE = 20           # with fewer labelled past requests there is no ev
 NEEDS_NOTHING_SHARE = 0.10    # how many requests are taken to need nothing: a wrong silence is weighed nine times as often as a wrong answer
 
 
+def best_floor(generic: Sequence[tuple], answered: Sequence[tuple]) -> float:
+    """The lowest score that maximises the share of generic requests' filled budget saved less the recall lost on answered past changes, each
+    pair being (best score, filled share) or (best score, recall); 0.0 when no score gains anything."""
+    best_gain, floor = 0.0, 0.0
+    for candidate in sorted({math.nextafter(score, math.inf) for score, _ in generic} | {score for score, _ in answered}):
+        saved = sum(filled for score, filled in generic if score < candidate) / len(generic)
+        lost = sum(recall for score, recall in answered if score < candidate) / len(answered)
+        gain = NEEDS_NOTHING_SHARE * saved - (1 - NEEDS_NOTHING_SHARE) * lost
+        if gain > best_gain + 1e-9:
+            best_gain, floor = gain, candidate
+    return floor
+
+
 @implementation("context-retriever", "bm25_body_silent")
 class Bm25BodySilent(Bm25Body):
     """The plain keyword search that returns nothing when its best score is one a generic request would reach in this corpus. The floor is learned
@@ -63,14 +76,7 @@ class Bm25BodySilent(Bm25Body):
         for request in GENERIC_REQUESTS:
             ranked = self.ranking(request)
             generic.append((self.best(ranked), sum(h.tokens for h in within_budget(corpus, ranked, DEFAULT_BUDGET)) / DEFAULT_BUDGET))
-        best_gain, floor = 0.0, 0.0
-        for candidate in sorted({math.nextafter(score, math.inf) for score, _ in generic} | {score for score, _ in answered}):
-            saved = sum(filled for score, filled in generic if score < candidate) / len(generic)
-            lost = sum(recall for score, recall in answered if score < candidate) / len(answered)
-            gain = NEEDS_NOTHING_SHARE * saved - (1 - NEEDS_NOTHING_SHARE) * lost
-            if gain > best_gain + 1e-9:
-                best_gain, floor = gain, candidate
-        return floor
+        return best_floor(generic, answered)
 
     @staticmethod
     def best(ranked: Sequence[tuple]) -> float:

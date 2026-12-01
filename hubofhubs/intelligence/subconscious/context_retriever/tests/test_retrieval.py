@@ -397,3 +397,22 @@ def test_the_rare_path_outline_search_keeps_only_files_named_by_a_rare_word_and_
     arm.floor = max(h.score for h in arm.retrieve("retry delay", budget_tokens=4000))
     words = set(tokens("retry delay")) & set(arm.rare)
     assert all(h.score >= arm.floor or words & set(tokens(h.file)) for h in arm.retrieve("retry delay", budget_tokens=4000))
+
+
+def test_the_kind_floor_search_matches_the_rare_path_search_without_a_floor_and_holds_each_kind_to_its_own_floor():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorkind import Bm25CappedOutlineFloorKind, kind_of
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorpathrare import Bm25CappedOutlineFloorPathRare
+    assert kind_of("a/b.PY") == ".py" and kind_of("notes/README") == ""
+    arm, base = Bm25CappedOutlineFloorKind(), Bm25CappedOutlineFloorPathRare()
+    arm.prepare(FILES)
+    base.prepare(FILES)
+    for budget in (30, 60, 4000):
+        shown = arm.retrieve("retry delay", budget_tokens=budget)
+        assert sum(h.tokens for h in shown) <= budget
+        if arm.floor == 0.0:
+            assert arm.kind_floor == {}
+            assert [(h.id, h.text) for h in shown] == [(h.id, h.text) for h in base.retrieve("retry delay", budget_tokens=budget)]
+    arm.rare = {}
+    arm.floor = 1e-9
+    arm.kind_floor = {kind_of(path): float("inf") for path in FILES}
+    assert arm.retrieve("retry delay", budget_tokens=4000) == []
