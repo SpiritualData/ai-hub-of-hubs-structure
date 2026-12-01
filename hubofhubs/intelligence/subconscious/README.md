@@ -150,6 +150,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Capped search that outlines only files not yet shown | `context-retriever:bm25_capped_outline_newfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_newfile.py](context_retriever/capped_outline_newfile.py) |  |
 | Fallback outline search with a per-unit floor | `context-retriever:bm25_capped_outline_floor` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floor.py](context_retriever/capped_outline_floor.py) |  |
 | Fallback outline search with a per-file floor | `context-retriever:bm25_capped_outline_floorfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorfile.py](context_retriever/capped_outline_floorfile.py) |  |
+| Fallback outline search with a floor and named files | `context-retriever:bm25_capped_outline_floorpath` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpath.py](context_retriever/capped_outline_floorpath.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
