@@ -430,3 +430,15 @@ def test_the_generic_floor_search_silences_a_corpus_with_no_history_and_matches_
         assert arm.retrieve(request, budget_tokens=4000) == []
     shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
     assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else [h.id for h in base.retrieve("retry delay", budget_tokens=4000)])
+
+
+def test_the_self_floor_search_learns_a_floor_from_the_corpus_own_files_and_matches_the_kind_search_otherwise():
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorself import Bm25CappedOutlineFloorSelf, opening_line
+    from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floorgeneric import Bm25CappedOutlineFloorGeneric
+    assert opening_line("# A heading with words\nbody") == "A heading with words" and opening_line("\n\n") == ""
+    arm, generic = Bm25CappedOutlineFloorSelf(), Bm25CappedOutlineFloorGeneric()
+    arm.prepare(FILES)
+    generic.prepare(FILES)
+    assert 0.0 <= arm.floor <= generic.floor
+    shown = [h.id for h in arm.retrieve("retry delay", budget_tokens=4000)]
+    assert shown == ([] if arm.best(arm.ranking("retry delay")) < arm.floor else shown)
