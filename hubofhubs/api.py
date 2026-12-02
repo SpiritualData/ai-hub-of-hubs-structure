@@ -520,6 +520,9 @@ NAMES = {
     "hubofhubs.intelligence.nervous_system.interface": (
         "RiskWatching",
     ),
+    "hubofhubs.consciousness.judgment_calls.finished_output": (
+        "finished_binding", "judge_finished", "word_question",
+    ),
     "hubofhubs.consciousness.judgment_calls.judgment": (
         "SeverityPolicy",
     ),

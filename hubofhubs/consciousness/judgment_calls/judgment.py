@@ -66,6 +66,9 @@ class SeverityPolicy:
         self.policies = dict(policies or {})
 
     def decide(self, signal: Any, person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
+        if isinstance(signal, Mapping) and isinstance(signal.get("finished"), Mapping):      # a finished piece of work: does its output need a person (finished_output.py)
+            from hubofhubs.consciousness.judgment_calls.finished_output import judge_finished
+            return judge_finished(signal["finished"], context, self.decide, person)
         report = signals_of(signal)
         if report is not None:      # a risk report: work down it, most important first
             return work_down(self.decide, report, person, context)
@@ -95,6 +98,8 @@ class AskEveryTime:
     REQUIRES = ()     # nothing
 
     def decide(self, signal: Any, person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
+        if isinstance(signal, Mapping) and isinstance(signal.get("finished"), Mapping):      # the fixed rule: any finished output is put to the person
+            return {"decision": ASK, "to": "human", "timing": timing(HIGH), "reason": "every finished output is put to a person", "severity": HIGH, "question": "", "person_needed": True}
         report = signals_of(signal)
         if report is not None:
             return work_down(self.decide, report, person, context)
