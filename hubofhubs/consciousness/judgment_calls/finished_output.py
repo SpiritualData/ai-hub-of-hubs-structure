@@ -19,7 +19,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.checks import Check
 
 DONE, PERSON = "done", "person"
 EXCERPT_CHARS = 6000
-MAX_CALLS = 4          # up to four views, and one adjudication when they disagree; the wording of the question is one more call, counted beside
+MAX_CALLS = 5          # up to four views and one adjudication when they disagree; the wording of the question is one more call, counted beside
 
 OPTIONS = ({"id": DONE, "text": "No person is needed: the work is finished, or it carries on without one."},
            {"id": PERSON, "text": "A person is needed: something only a person can give or do stands between this work and being finished."})
