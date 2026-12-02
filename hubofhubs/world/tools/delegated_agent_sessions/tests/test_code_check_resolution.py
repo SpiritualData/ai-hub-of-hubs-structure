@@ -64,3 +64,21 @@ def test_a_plain_figure_in_no_source_is_still_certain_when_nothing_asked_for_a_c
     root = make(tmp_path, {"src.md": "the gate opens at 0800", "out.md": "The gate code is 7731."})
     found = unsupported(root, ["out.md"], goal="Write the gate details.")
     assert found == [f"out.md: the figure 7731 {NO_SOURCE}"] and worth_resuming(root, found) == found
+
+
+def test_a_dot_folder_and_a_parent_relative_path_are_found(tmp_path):
+    """``.github/x.md`` under a root the text names keeps its leading dot (the check used to strip it and look for ``github/x.md``), and ``../repo/x.md`` is read from the
+    written file's own folder (quest_app_downloads/QUEST_SYNC.md, 2026-12-01: both real files were called missing)."""
+    repo = tmp_path / "product" / "repo"
+    make(repo, {".github/EAS_CI_CD_SETUP.md": "runbook", ".maestro/flow.yaml": "flow"})
+    root = make(tmp_path, {"downloads/SYNC.md": f"App repo: {repo}\nSee .github/EAS_CI_CD_SETUP.md and .maestro/flow.yaml, also ../product/repo/.github/EAS_CI_CD_SETUP.md"})
+    assert unsupported(root, ["downloads/SYNC.md"]) == []
+
+
+def test_a_pulled_block_is_not_the_sessions_text(tmp_path):
+    """A QAR managed block is overwritten from Quest on every pull and no session can edit it, so its names and figures are no finding; the same name outside it still is."""
+    pulled = "<!-- QAR:MANAGED:notes START -->\n- note: see .eas/workflows/e2e-android.yml, 4,321 runs\n<!-- QAR:MANAGED:notes END -->\n"
+    root = make(tmp_path, {"SYNC.md": pulled})
+    assert unsupported(root, ["SYNC.md"]) == []
+    root = make(tmp_path, {"SYNC.md": pulled + "My line: see .eas/workflows/e2e-android.yml\n"})
+    assert unsupported(root, ["SYNC.md"]) == [f"SYNC.md: names the file .eas/workflows/e2e-android.yml, which {NOT_IN_FOLDER}"]

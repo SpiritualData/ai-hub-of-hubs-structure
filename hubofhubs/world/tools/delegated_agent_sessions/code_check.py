@@ -18,6 +18,9 @@ NOT_IN_FOLDER = "is not in the folder"
 NO_SOURCE = "is in no source file"
 COULD_NOT_VERIFY = "could not be verified"
 ABSOLUTE_PATH = re.compile(r"(?<![\w.:/~-])/(?:[\w.@+-]+/)*[\w.@+-]+")
+# A block a sync tool pulls into a file and overwrites on every pull (``<!-- QAR:MANAGED:notes START -->`` ... ``END -->``): its text is the remote record's, not the
+# session's, and the session cannot change it, so a figure or a file name inside it is no finding about what the session wrote.
+PULLED_BLOCK = re.compile(r"<!--\s*QAR:MANAGED:([\w-]+)\s+START\s*-->.*?<!--\s*QAR:MANAGED:\1\s+END\s*-->", re.S)
 AGGREGATE_CUES = ("total", "sum ", "sums", "summed", "count", "number of", "overall", "average", "mean", "aggregate", "altogether", "combined", "computed", "calculated",
                   "all together", "in all", "across")
 ASKED_CUES = ("how many", "how much", "convert", "percent", "difference", "largest", "smallest", "most ", "least ", "per ", "rate", "latest", "current", "tally")
@@ -82,7 +85,7 @@ def roots_named(text: str) -> List[str]:
 def resolves(name: str, paths: set, names: set, bases: Sequence[str], roots: Sequence[str]) -> bool:
     """Whether a file a text names exists where the work can reach it: in the working folder (as written, by its own name, or as the end of the path), under a folder the
     goal or the text itself names as the place paths are relative to, as an absolute path, or under another root the session was given."""
-    plain = name.lstrip("./") if not name.startswith("/") else name
+    plain = name if name.startswith("/") else re.sub(r"^(?:\./)+", "", name)        # "./a.md" is "a.md"; ".github/x.md" keeps its dot, "../x.md" its parent step
     if name in names or plain in names:
         return True
     if name.startswith("/") and os.path.isfile(name):
@@ -92,7 +95,7 @@ def resolves(name: str, paths: set, names: set, bases: Sequence[str], roots: Seq
         return True
     if any(f"{base}/{plain}" in paths for base in bases):
         return True
-    return any(os.path.isfile(os.path.join(r, plain)) for r in roots)
+    return any(os.path.isfile(os.path.normpath(os.path.join(r, plain))) for r in roots)
 
 
 def shows_working(lines: Sequence[str], at: int) -> bool:
@@ -113,7 +116,7 @@ def unsupported(root: str, changed: Sequence[str], limit: int = 20, skip: Collec
     the goal or the text names, or under another root the goal names by an absolute path or the caller gives (``roots``), before it is called missing. A figure worked out
     from two source figures is not listed."""
     from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import prose, read_text, walk
-    written = {rel: read_text(Path(root) / rel) or "" for rel in changed if prose(rel)}
+    written = {rel: PULLED_BLOCK.sub("", read_text(Path(root) / rel) or "") for rel in changed if prose(rel)}
     if not written:
         return []
     paths = [rel for rel, _, _ in walk(root, skip=skip)]
