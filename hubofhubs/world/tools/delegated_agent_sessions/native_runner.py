@@ -392,6 +392,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             result = self.answer_round(result, root, common, emit, cancel_check)
             self.flag_outside(result, root, emit)
             self.finish(result, root, emit)
+            self.remove_finished_scratch(result)
         finally:
             self.local.started = None
             if owned:
@@ -414,6 +415,21 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
     def new_watch(self, root: str, emit: Any) -> LimitWatch:
         """The run's ceilings, priced from this runner's own spend (``spend_now`` keeps its own pace, so the watch asks every time)."""
         return LimitWatch(self.ceiling_usd, self.ceiling_seconds, self.soft_fraction, spend_of=lambda: self.spend_now(root), emit=emit, log=log, throttle=0.0)
+
+    def remove_finished_scratch(self, result: DeepResult) -> None:
+        """Remove this run's own scratch folder (``<session folder>/<key>.tmp``, by its exact path) when the run ended for good: it was not cancelled, did not fail and was not
+        stopped at a ceiling, so nothing will resume it. A stopped or failed run keeps its folder (a resume finds it again). Never removes anything but that one folder."""
+        scratch = getattr(self.local, "scratch", "") or ""
+        if not scratch or result.cancelled or result.error or getattr(result, "end_reason", None):
+            return
+        path = os.path.abspath(scratch)
+        if not path.endswith(".tmp") or os.path.islink(path) or not os.path.isdir(path):
+            return
+        try:
+            shutil.rmtree(path)
+            self.local.scratch = ""
+        except OSError as error:
+            log.warning("scratch folder %s not removed (%s)", path, error)
 
     def finish(self, result: DeepResult, root: str, emit: Any) -> None:
         """What the caller needs to account for the run and to continue it: ``spend_usd``, ``elapsed_seconds``, ``resume_handle`` (the session id) and, when a

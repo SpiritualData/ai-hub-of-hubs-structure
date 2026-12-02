@@ -89,6 +89,7 @@ def records(log):
 
 def test_the_session_is_lean_framed_and_in_the_working_folder(tmp_path, monkeypatch):
     runner, log, work = runner_for(tmp_path, monkeypatch)
+    monkeypatch.setattr(NativeToolLoopRunner, "remove_finished_scratch", lambda self, result: None)     # this test reads the frame file after the run; removal is tested below
     got = runner.run_goal(goal="read the notes", brief="read the notes and report the limit", max_turns=5)
     assert got.met and got.output == "report written" and got.session_id
     launch = records(log)[0]
@@ -356,3 +357,30 @@ def test_a_tier_with_no_chosen_model_fails_the_launch_instead_of_running_on_the_
             runner = cls(cfg, settings=GoalSettings(environment=lambda: {"PATH": "/usr/bin:/bin", "FAKE_LOG": str(log)}), provider="anthropic", tier="fast")
         got = runner.run_goal(goal="write the report", brief="b")
         assert got.launch_failed and not got.met and "fast model" in got.error and not log.exists(), cls.__name__
+
+
+def test_a_finished_run_removes_its_own_scratch_folder_and_nothing_beside_it(tmp_path, monkeypatch):
+    runner, log, _work = runner_for(tmp_path, monkeypatch)
+    neighbour = tmp_path / "sessions" / "other-run.tmp"
+    neighbour.mkdir(parents=True)
+    (neighbour / "keep.txt").write_text("x")
+    got = runner.run_goal(goal="read the notes", brief="read the notes and report the limit", max_turns=5)
+    assert got.met
+    scratch = records(log)[0]["tmpdir"]
+    assert scratch.startswith(str(tmp_path / "sessions")) and not os.path.exists(scratch)     # its own folder is gone
+    assert (neighbour / "keep.txt").exists()                                                  # another run's folder is untouched
+
+
+def test_a_failed_or_stopped_run_keeps_its_scratch_folder_for_a_resume(tmp_path):
+    from types import SimpleNamespace
+    runner = NativeToolLoopRunner(SubprocessConfig(working_dir=str(tmp_path)), session_dir=str(tmp_path / "sessions"))
+    for result in (SimpleNamespace(cancelled=True, error=None, end_reason=None), SimpleNamespace(cancelled=False, error="boom", end_reason=None),
+                   SimpleNamespace(cancelled=False, error=None, end_reason="stopped_at_hard_limit")):
+        scratch = tmp_path / "sessions" / "run-1.tmp"
+        scratch.mkdir(parents=True, exist_ok=True)
+        runner.local.scratch = str(scratch)
+        runner.remove_finished_scratch(result)
+        assert scratch.is_dir()
+    runner.local.scratch = str(tmp_path / "sessions")      # a folder that is not a ".tmp" session folder is never removed
+    runner.remove_finished_scratch(SimpleNamespace(cancelled=False, error=None, end_reason=None))
+    assert (tmp_path / "sessions").is_dir()
