@@ -42,6 +42,17 @@ def test_a_path_under_another_root_the_goal_names_is_not_missing(tmp_path):
     assert unsupported(root, ["diag.txt"], roots=[str(other)]) == []                              # a caller that gave the session the folder says so as well
 
 
+def test_a_file_past_the_walk_cap_is_found_from_the_root_or_the_writing_file_folder(tmp_path, monkeypatch):
+    from hubofhubs.world.tools.delegated_agent_sessions import solution_loop
+    root = make(tmp_path, {"a.md": "x", "b.md": "x", "content/news/issues/12a.md": "draft", "growth/launch/ai_driven/nudges.py": "pass",
+                           "growth/GOALS.md": "Draft file: content/news/issues/12a.md", "growth/launch/SYNC.md": "script ai_driven/nudges.py",
+                           "growth/OTHER.md": "see ghost/never.md"})
+    real_walk = solution_loop.walk
+    monkeypatch.setattr(solution_loop, "walk", lambda r, limit=2, skip=(): real_walk(r, limit=2, skip=skip))   # a large corpus: deep files are cut off
+    assert unsupported(root, ["growth/GOALS.md", "growth/launch/SYNC.md"]) == []
+    assert unsupported(root, ["growth/OTHER.md"]) == [f"growth/OTHER.md: names the file ghost/never.md, which {NOT_IN_FOLDER}"]
+
+
 def test_a_pattern_fragment_is_not_a_file(tmp_path):
     root = make(tmp_path, {"a.md": "x", "r.md": "The files match `*-tally.md` in each port."})
     assert unsupported(root, ["r.md"]) == []

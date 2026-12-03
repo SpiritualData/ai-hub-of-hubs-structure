@@ -132,7 +132,11 @@ def unsupported(root: str, changed: Sequence[str], limit: int = 20, skip: Collec
         lines = text.splitlines()
         base_text = (goal or "") + "\n" + text
         bases = [d for d in sorted(folders) if named_in(d, base_text)]
-        other = list(roots) + [r for r in roots_named(base_text) if r not in roots]
+        # The working folder and the written file's own folder are asked directly as well: the walk stops at SNAPSHOT_FILES level by level, so in a large
+        # corpus a deep file that exists (content_creation/newsletter/issues/2026-12a.md) is never listed and would otherwise be called missing.
+        here = [root, str((Path(root) / rel).parent)]
+        other = here + [r for r in list(roots) + roots_named(base_text) if r not in here]
+        other = list(dict.fromkeys(other))
         seen_figures = set()
         for at, line in enumerate(lines):
             for value in figures(CITED_FILE.sub(" ", ABSOLUTE_PATH.sub(" ", line))):          # the digits of a file name or a path are not a claim
