@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Research turns have their own read budget (2026-12-03): `DEFAULT_RESEARCH_TURN_STEPS` (6) and `DEFAULT_MAX_RESEARCH_SECONDS` (240) in `delegation/limits.py`, exported from `hubofhubs.api`. A turn that reads the live web is research (each search is a model call of 10 to 30 seconds, a count to estimate takes several), so it is no longer cut after one re-plan or 90 seconds, and the read clock starts at the first plan, not at the turn's start. A slow context assembly (measured up to 190 seconds) used to leave the reads no time at all.
 - The hub is described as a being, not a mind (2026-11-17): the Mind is one part of Intelligence, so the whole is named for all five containers. `docs/explanation/the-mind-map.md` is now `docs/explanation/the-hub-map.md`, with a table of where the being analogy departs (World, Consciousness), and the generated parts table heads its first column "Part".
 
 ## 0.7.6 (2026-11-15)

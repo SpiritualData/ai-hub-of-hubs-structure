@@ -12,6 +12,12 @@ from typing import Any
 # up mid-cascade and reported a false "could not check X". Widened so a normal few-file lookup completes within budget.
 DEFAULT_MAX_STEPS = 15
 DEFAULT_MAX_ELAPSED_SECONDS = 90.0
+# A turn that reads the LIVE WEB is research: each search or page read is a model call of 10 to 30 seconds and a count to estimate takes
+# several, so it may take up to this many steps and this many seconds of reading (``DEFAULT_MAX_ELAPSED_SECONDS`` otherwise). The clock of
+# the read budget starts at the first plan, not at the turn's start: assembling the person's context is its own stage and a slow one
+# (measured up to 190 seconds) must not leave the reads with no time.
+DEFAULT_RESEARCH_TURN_STEPS = 6
+DEFAULT_MAX_RESEARCH_SECONDS = 240.0
 DEFAULT_MAX_GATHERED_CHARS = 150000
 DEFAULT_MAX_READS_PER_STEP = 8
 DEFAULT_MAX_PARALLEL = 8

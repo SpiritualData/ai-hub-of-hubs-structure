@@ -12,6 +12,13 @@ def test_the_defaults_are_pinned():
     assert limits.DEFAULT_CARD_MERGE_SIMILARITY == 0.85 and limits.DEFAULT_PLANNER_ABBREVIATE_REPEAT_CONTEXT is True
 
 
+def test_a_research_turn_has_more_steps_and_time_than_a_plain_read_and_both_are_exported():
+    import hubofhubs.api as api
+    assert limits.DEFAULT_RESEARCH_TURN_STEPS > 2 and limits.DEFAULT_MAX_RESEARCH_SECONDS > limits.DEFAULT_MAX_ELAPSED_SECONDS
+    assert api.DEFAULT_RESEARCH_TURN_STEPS == limits.DEFAULT_RESEARCH_TURN_STEPS
+    assert api.DEFAULT_MAX_RESEARCH_SECONDS == limits.DEFAULT_MAX_RESEARCH_SECONDS
+
+
 def test_a_result_reports_something_when_it_has_text_a_verified_outcome_or_a_wait():
     assert result_reports_something(NS(output=" text ")) and result_reports_something(NS(output="", met=True))
     assert result_reports_something(NS(output="", usage_limited=True))
