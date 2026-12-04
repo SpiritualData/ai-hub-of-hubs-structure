@@ -305,6 +305,9 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.goal_completion.critical_data": (
         "declare", "judge_answer", "reason_unread", "unread", "unread_sources",
     ),
+    "hubofhubs.intelligence.critical_thinking.goal_completion.requested_figures": (
+        "figures_prompt", "figures_verdict", "parse_figures_judgment", "sum_figure_rows",
+    ),
     "hubofhubs.intelligence.critical_thinking.goal_completion.interface": (
         "GoalCompleting",
     ),
