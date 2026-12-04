@@ -722,3 +722,12 @@ def test_multiprocessing_two_real_processes_land_exactly_fifty_records(tmp_path)
         assert p.exitcode == 0
 
     assert data_count(tmp_path) == 50
+
+
+def test_a_blocked_host_and_its_subdomains_are_dropped_from_results_and_never_fetched():
+    backend = FakeBackend({"q": SearchResponse(hits=[_hit("Blocked", "https://www.blocked.example/paper"), _hit("Other", "https://ok.example/x"),
+                                                     _hit("Lookalike", "https://notblocked.example/y")], answer="")})
+    adapter = WebResearchAdapter(backend, cache=WebCache(), blocked_hosts=["blocked.example"])
+    text = adapter.search("q").text
+    assert "ok.example/x" in text and "notblocked.example/y" in text and "blocked.example/paper" not in text
+    assert adapter.fetch("https://sub.blocked.example/a").kind == "error"

@@ -28,7 +28,7 @@ SHAPE = ('{"items":[{"requirement":"<a figure or part the request asks for>","st
 def figures_prompt(goal: str, requirements: Sequence[str], reply: str, reads_digest: str) -> str:
     """The one judgment: how the reply meets each requirement, read against what the turn read. ``requirements`` may be empty: the judge then lists the
     figures and parts the request itself asks for (one item per part the person's own data lists, plus each total or recommendation asked)."""
-    listed = "\n".join(f"- {r}" for r in requirements) if requirements else "(none written: list the figures and parts the request asks for)"
+    listed = "\n".join(f"- {r}" for r in requirements) if requirements else "(none written: list the figures and parts the request asks for; each figure is a number or a numeric low and high, never a vague size such as \"1000s\"; when a figure is an assumption, one more item: a short plan that would measure it)"
     return ("Judge a reply against the request and against what was read. Answer with JSON only, in exactly this shape:\n" + SHAPE + "\n\n"
             "status: number_with_basis = the reply states a number for it and says where it comes from (a read, a source, or a labelled assumption); "
             "unknown_with_reason = the reply says it does not know and why; missing = the reply does not address it. reads_hold_usable_numbers = true when the "

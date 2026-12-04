@@ -25,7 +25,8 @@ from __future__ import annotations
 import concurrent.futures
 import logging
 
-from typing import Any, Callable, Dict, List, Optional, Union
+from typing import Any, Callable, Dict, List, Optional, Sequence, Union
+from urllib.parse import urlparse
 
 from esoi import implementation
 
@@ -95,7 +96,9 @@ class WebResearchAdapter:
         url_fetch_fallback: Optional[Callable[[str], str]] = None,
         max_parallel: int = 4,
         daily_limit: Optional[int] = None,
+        blocked_hosts: Sequence[str] = (),
     ) -> None:
+        self._blocked_hosts = tuple(h.strip().lower().lstrip(".") for h in blocked_hosts if h and h.strip())
         self._backend = backend
         self._max_results = max_results
         self._page_token_budget = page_token_budget
@@ -107,6 +110,13 @@ class WebResearchAdapter:
         self._url_fetch_fallback = url_fetch_fallback
         self._max_parallel = max(1, max_parallel)
         self._limiter = DailyLimiter(daily_limit, state_dir=self._cache.directory)
+
+    def is_blocked(self, url: str) -> bool:
+        """Whether ``url`` is on a host the consumer never wants read or cited (the host itself or any subdomain of it): decided on the parsed host, not on text."""
+        if not self._blocked_hosts or not url:
+            return False
+        host = (urlparse(url).hostname or "").lower()
+        return any(host == b or host.endswith("." + b) for b in self._blocked_hosts)
 
     @property
     def backend_name(self) -> str:
@@ -189,6 +199,8 @@ class WebResearchAdapter:
 
             shown = 0
             for hit in resp.hits:
+                if self.is_blocked(hit.url):
+                    continue            # a blocked host is never shown, so it can never be read or cited
                 norm_url = canonicalize_url(hit.url) if hit.url else ""
                 if norm_url and norm_url in seen_urls:
                     continue
@@ -292,6 +304,8 @@ class WebResearchAdapter:
         safety_error = check_url_is_safe(url)
         if safety_error:
             return Observation(kind="error", rel_path=url, error=safety_error)
+        if self.is_blocked(url):
+            return Observation(kind="error", rel_path=url, error="web fetch: this site is not read here; use the paper itself or another source")
 
         # A Google Docs / Sheets / Slides / Drive link is read through its public export URL (it
         # works when the file is shared with a link anyone can open). The rewritten URL is a
