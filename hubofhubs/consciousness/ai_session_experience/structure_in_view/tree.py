@@ -109,7 +109,7 @@ def detail_of(tables: Optional[Mapping[str, Sequence[Mapping[str, str]]]], solut
     for each in named(tables, "solutions", "solution_id", row.get("delegates_to", ""), ("name", "purpose", "approach", "selected")):
         delegates.append(each)
     return {"known": True, "fields": fields,
-            "connections": {"problems": named(tables, "problems", "problem_id", row.get("problem_ids", ""), ("name", "problem", "who_has_it", "why_it_matters")),
+            "connections": {"problems": named(tables, "problems", "problem_id", row.get("problem_ids", ""), ("name", "description", "who_has_it", "significance")),
                             "ideals": named(tables, "ideals", "ideal_id", row.get("ideal_ids", ""), ("name", "principle", "state_description")),
                             "delegates": delegates}}
 

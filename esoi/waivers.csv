@@ -4,12 +4,12 @@ S24,web-search:brave,Not measured: no credential (no Brave key is available). Sh
 S24,web-search:serper,Not measured: no credential (no Serper key is available). Shown with public evidence only (docs/reference/public-benchmarks.md).
 S24,web-search:tavily,Not measured: no credential (no Tavily key is available). Shown with public evidence only (docs/reference/public-benchmarks.md).
 S24,context-retriever:llm_rerank,"Not run: a paid arm, one model call per request. Sized by the full set (253 requests, about 2,400 input and 30 output tokens each at the claude-haiku-5-5 price in tier_prices.csv): about 0.07 dollars for one recording, then replays from the cassette are free; on a Claude Code subscription it is counted in calls. Record it with `esoi run context_retrieval --impl llm_rerank --cassette DIR --record` when the free stage shows a gap a reranker could close."
-S51,hprob-ai-treats-every-person-alike:why_it_matters,"Literally true: 'for nothing' means without a reason, not an absolute claim."
-S51,HP7:why_hard,"A requirement, literally true: a user's credentials must not reach another user's turns."
-S51,hprob-addon-guard-without-marginal-value:why_it_matters,"Literally true: a guard that adds nothing is the case described, stated conditionally."
-S51,hprob-claims-without-checkable-sources:problem,Literally true: some answers cite no source at all.
-S51,hprob-context-too-broad-or-missing:problem,Literally true: 'context it never needed' describes context that was not needed.
-S51,hprob-context-too-broad-or-missing:why_it_matters,"Literally true: a request that needs nothing from the corpus should be sent none, stated conditionally."
+S51,hprob-ai-treats-every-person-alike:significance,"Literally true: 'for nothing' means without a reason, not an absolute claim."
+S51,HP7:impediment,"A requirement, literally true: a user's credentials must not reach another user's turns."
+S51,hprob-addon-guard-without-marginal-value:significance,"Literally true: a guard that adds nothing is the case described, stated conditionally."
+S51,hprob-claims-without-checkable-sources:description,Literally true: some answers cite no source at all.
+S51,hprob-context-too-broad-or-missing:description,Literally true: 'context it never needed' describes context that was not needed.
+S51,hprob-context-too-broad-or-missing:significance,"Literally true: a request that needs nothing from the corpus should be sent none, stated conditionally."
 S33,response-quality,"Pending decision: each arm judges one criterion on cases where every other arm must stay silent, so all four score 1.0 on the same cases and the cascade has no real winner; the selected arm (evidence_check, the link check the entry call has always run) stays until a case set scores arms on the same criterion. The other arms are reached by the names of hubofhubs.api."
 S24,resolve-a-reference:model_judged,"Not measured yet: a paid arm that needs a live model call. The offline stage is recorded for the exact-match and shared-word arms; the staged run (esoi run resolve_a_reference --impl model_judged --sample 3 --max-calls 3, then 10 and 30) waits for a decision and a written call budget."
 S24,"delegated-agent-sessions:opencode_runner@provider=openai,tier=fast","Not measured: no OpenAI credential is configured where we measure (only a Claude Code login and a Gemini key are), so this arm stays at the idea and public stages; it runs as soon as a OpenAI key is present."

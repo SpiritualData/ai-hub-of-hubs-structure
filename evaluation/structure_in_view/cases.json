@@ -248,8 +248,8 @@
    "solution": "root-sol",
    "paths": [
     "detail.connections.problems.0.name",
-    "detail.connections.problems.0.problem",
-    "detail.connections.problems.0.why_it_matters",
+    "detail.connections.problems.0.description",
+    "detail.connections.problems.0.significance",
     "detail.connections.problems.1.known",
     "detail.connections.ideals.0.principle",
     "detail.connections.ideals.0.state_description"
@@ -257,8 +257,8 @@
   },
   "expect": {
    "detail.connections.problems.0.name": "Problem One",
-   "detail.connections.problems.0.problem": "Problem one text.",
-   "detail.connections.problems.0.why_it_matters": "Problem one matters.",
+   "detail.connections.problems.0.description": "Problem one text.",
+   "detail.connections.problems.0.significance": "Problem one matters.",
    "detail.connections.problems.1.known": false,
    "detail.connections.ideals.0.principle": "Ideal one principle.",
    "detail.connections.ideals.0.state_description": "Ideal one state."

@@ -11,7 +11,7 @@ TABLES = {
         {"solution_id": "child-b", "name": "Child B", "purpose": "Child B purpose text.", "approach": "Child B approach text.", "milestones": "",
          "problem_ids": "", "ideal_ids": "", "authoritative_metric_id": "", "selected": "", "delegates_to": "none"},
     ],
-    "problems": [{"problem_id": "p-one", "name": "Problem One", "problem": "Problem one text.", "who_has_it": "Problem one people.", "why_it_matters": "Problem one matters."}],
+    "problems": [{"problem_id": "p-one", "name": "Problem One", "description": "Problem one text.", "who_has_it": "Problem one people.", "significance": "Problem one matters."}],
     "ideals": [{"ideal_id": "i-one", "name": "Ideal One", "principle": "Ideal one principle.", "state_description": "Ideal one state."}],
     "metrics": [{"metric_id": "m-root", "name": "Root Metric", "command": "esoi run root_sol --impl arm_a"}],
     "implementations": [{"implementation_id": "root-sol:arm_a", "solution_id": "root-sol", "name": "Arm A Name"}],
