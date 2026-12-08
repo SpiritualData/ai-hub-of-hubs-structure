@@ -90,7 +90,9 @@
    "metric-upkeep": "hubofhubs",
    "model-plumbing": "hubofhubs",
    "model-tier-chooser": "hubofhubs",
+   "muscle-memory": "hubofhubs",
    "nervous-system": "hubofhubs",
+   "neural-pathways": "hubofhubs",
    "planner": "hubofhubs",
    "prioritization": "hubofhubs",
    "proactivity": "hubofhubs",
@@ -517,6 +519,17 @@
    "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers"
   }
  },
+ "muscle-memory": {
+  "default": "declared_operations",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "declared_operations": "hubofhubs.body.muscle_memory.declared_operations"
+  }
+ },
  "nervous-system": {
   "default": "consent_gate",
   "evidence": {
@@ -527,6 +540,18 @@
   "modules": {
    "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate",
    "ranked_report": "hubofhubs.intelligence.nervous_system.ranked_report"
+  }
+ },
+ "neural-pathways": {
+  "default": "strengthened_paths",
+  "evidence": {
+   "detail": "strengthened_paths is better than no_pathway (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.91e-06, 20 of 28 cases disagree)",
+   "p": 2e-06,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "no_pathway": "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway",
+   "strengthened_paths": "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths"
   }
  },
  "planner": {

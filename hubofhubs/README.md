@@ -53,7 +53,7 @@ Let the hub apply to one particular system by declaring where its data lives, wh
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system applies the hub to itself
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 68 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 72 more
 
 ### Top implementations of Body
 
@@ -71,7 +71,7 @@ Turn one request and what is known into a response that meets its goal.
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
 - Selected implementation: How the AI processes information (`intelligence`)
 - Metric: A request is answered from what bears on it
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 302 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 307 more
 
 ### Top implementations of Intelligence
 
@@ -108,6 +108,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Hands](body/hands/README.md) (solution with implementations): Make the integrations a system already depends on accessible to the AI and actually used.
 - [Intake Sources](body/intake_sources/README.md) (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
 - [Internal Context](body/internal_context/README.md) (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
+- [Muscle Memory](body/muscle_memory/README.md) (solution with implementations): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 - [Feedback Learning](consciousness/feedback_learning/README.md) (solution with implementations): Make what went wrong once change behaviour afterwards: propose edits to specs, metrics and the datasets that measure them, which ESOI Application applies directly unless Judgment Calls decides to ask.
 - [Judgment Calls](consciousness/judgment_calls/README.md) (solution with implementations): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 - [Prioritization](consciousness/prioritization/README.md) (solution with implementations): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
@@ -143,6 +144,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Focus Context](intelligence/subconscious/focus_context/README.md) (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 - [Intuition](intelligence/subconscious/intuition/README.md) (solution with implementations): Let useful information surface unasked.
 - [Local File Context](intelligence/subconscious/local_file_context/README.md) (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
+- [Neural Pathways](intelligence/subconscious/neural_pathways/README.md) (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
 - [Relevant Solutions](intelligence/subconscious/relevant_solutions/README.md) (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 - [Model Tier Chooser](world/model_plumbing/model_tier_chooser/README.md) (solution with implementations): Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
 - [Vendor Model Caller](world/model_plumbing/vendor_model_caller/README.md) (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
@@ -212,6 +214,7 @@ flowchart LR
 - Down: [hubofhubs/body/hands](body/hands/README.md)
 - Down: [hubofhubs/body/intake_sources](body/intake_sources/README.md)
 - Down: [hubofhubs/body/internal_context](body/internal_context/README.md)
+- Down: [hubofhubs/body/muscle_memory](body/muscle_memory/README.md)
 - Down: [hubofhubs/consciousness/feedback_learning](consciousness/feedback_learning/README.md)
 - Down: [hubofhubs/consciousness/judgment_calls](consciousness/judgment_calls/README.md)
 - Down: [hubofhubs/consciousness/prioritization](consciousness/prioritization/README.md)
@@ -248,6 +251,7 @@ flowchart LR
 - Down: [hubofhubs/intelligence/subconscious/focus_context](intelligence/subconscious/focus_context/README.md)
 - Down: [hubofhubs/intelligence/subconscious/intuition](intelligence/subconscious/intuition/README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context](intelligence/subconscious/local_file_context/README.md)
+- Down: [hubofhubs/intelligence/subconscious/neural_pathways](intelligence/subconscious/neural_pathways/README.md)
 - Down: [hubofhubs/intelligence/subconscious/relevant_solutions](intelligence/subconscious/relevant_solutions/README.md)
 - Down: [hubofhubs/world/model_plumbing/model_tier_chooser](world/model_plumbing/model_tier_chooser/README.md)
 - Down: [hubofhubs/world/model_plumbing/vendor_model_caller](world/model_plumbing/vendor_model_caller/README.md)

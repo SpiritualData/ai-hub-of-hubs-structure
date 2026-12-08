@@ -1,0 +1,2150 @@
+[
+ {
+  "id": "neural-pathways-repeated-plan",
+  "kind": "repeated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "create_task",
+    "args": {
+     "title": "prepare"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-single-plan",
+  "kind": "single",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "how do I convert a recipe to metric units",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-fading-plan",
+  "kind": "fading",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 4
+    },
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 150
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 170
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-failed-plan",
+  "kind": "failed",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 3
+    },
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-dissimilar-plan",
+  "kind": "dissimilar",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "how do I convert a recipe to metric units",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "how do I convert a recipe to metric units today",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-scope-plan",
+  "kind": "scope",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    }
+   ],
+   "scope_tags": [
+    "project-a"
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-strengthened-plan",
+  "kind": "strengthened",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does my schedule look like tomorrow",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "status": "open"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   },
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "status": "open"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-repeated-plan-week",
+  "kind": "repeated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "remind",
+    "args": {
+     "when": "monday"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-single-plan-week",
+  "kind": "single",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "write a limerick about a lighthouse",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-fading-plan-week",
+  "kind": "fading",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 4
+    },
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 150
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 170
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-failed-plan-week",
+  "kind": "failed",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 3
+    },
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-dissimilar-plan-week",
+  "kind": "dissimilar",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "write a limerick about a lighthouse",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "write a limerick about a lighthouse today",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-scope-plan-week",
+  "kind": "scope",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    }
+   ],
+   "scope_tags": [
+    "project-a"
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-strengthened-plan-week",
+  "kind": "strengthened",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what deadlines fall this week",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "friday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   },
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "friday"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-repeated-notes",
+  "kind": "repeated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "append_note",
+    "args": {
+     "title": "packing list"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-single-notes",
+  "kind": "single",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is the boiling point of nitrogen",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-fading-notes",
+  "kind": "fading",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 4
+    },
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 150
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 170
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-failed-notes",
+  "kind": "failed",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 3
+    },
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-dissimilar-notes",
+  "kind": "dissimilar",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "what is the boiling point of nitrogen",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is the boiling point of nitrogen today",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-scope-notes",
+  "kind": "scope",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    }
+   ],
+   "scope_tags": [
+    "project-a"
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-strengthened-notes",
+  "kind": "strengthened",
+  "source": "invented-neutral",
+  "args": {
+   "request": "where is the packing list note",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "trip"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   },
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "trip"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-repeated-notes-budget",
+  "kind": "repeated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "pin_note",
+    "args": {
+     "title": "budget"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-single-notes-budget",
+  "kind": "single",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "translate good morning into Spanish",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-fading-notes-budget",
+  "kind": "fading",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 4
+    },
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 150
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 170
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-failed-notes-budget",
+  "kind": "failed",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 2
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": false,
+     "age_days": 3
+    },
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-dissimilar-notes-budget",
+  "kind": "dissimilar",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "translate good morning into Spanish",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "translate good morning into Spanish today",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-scope-notes-budget",
+  "kind": "scope",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-b"
+     ]
+    },
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2,
+     "scope_tags": [
+      "project-a"
+     ]
+    }
+   ],
+   "scope_tags": [
+    "project-a"
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-strengthened-notes-budget",
+  "kind": "strengthened",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me what the budget notes say",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 1
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "receipts"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   },
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "receipts"
+    }
+   }
+  ]
+ }
+]

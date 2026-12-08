@@ -130,6 +130,10 @@
   "consent_gate",
   "ranked_report"
  ],
+ "neural-pathways": [
+  "strengthened_paths",
+  "no_pathway"
+ ],
  "planner": [
   "cue_router",
   "one_piece",

@@ -57,6 +57,12 @@ NAMES = {
     "hubofhubs.body.hands.interface": (
         "Connecting",
     ),
+    "hubofhubs.body.muscle_memory.declared_operations": (
+        "DeclaredOperations",
+    ),
+    "hubofhubs.body.muscle_memory.interface": (
+        "Practicing",
+    ),
     "hubofhubs.body.intake_sources.interface": (
         "IntakeSourcing",
     ),
@@ -654,6 +660,15 @@ NAMES = {
     ),
     "hubofhubs.intelligence.subconscious.intuition.nearest_cards": (
         "NearestCards",
+    ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.interface": (
+        "Pathing",
+    ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway": (
+        "NoPathway",
+    ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths": (
+        "StrengthenedPaths",
     ),
     "hubofhubs.self.assembler.interface": (
         "WholeAssembling",

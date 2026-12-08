@@ -59,6 +59,12 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | graph_rag | Answering cross-document and global questions over huge corpora | compared | keep | none | LightRAG; Microsoft LazyGraphRAG; HippoRAG 2; RAPTOR | 5 | 0 | 2026-10-30 |
 | science_provenance | Making a result re-derivable and shareable | compared | adopt | none | RO-Crate (rocrate); prov; MLflow; DVC; OpenLineage; nanopub; Snakemake | 7 | 0 | 2026-10-30 |
 
+### Neural Pathways (`neural-pathways`)
+
+| Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
+|---|---|---|---|---|---|---|---|---|
+| learned_paths | Offering the steps similar earlier requests took when they met their goal | compared | keep | Intuition co-taken arm | consumer anticipation engine | 2 | 0 | 2026-12-08 |
+
 ### Response Quality (`response-quality`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |

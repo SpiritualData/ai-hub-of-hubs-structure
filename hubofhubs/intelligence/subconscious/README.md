@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `the-subconscious` of its p
 
 ## How the solutions fit together
 
-This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
+This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
 ## Diagram
 
@@ -31,6 +31,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - [Focus Context](focus_context/README.md) (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 - [Intuition](intuition/README.md) (solution with implementations): Let useful information surface unasked.
 - [Local File Context](local_file_context/README.md) (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
+- [Neural Pathways](neural_pathways/README.md) (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
 - [Relevant Solutions](relevant_solutions/README.md) (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 
 ## Solutions at a glance
@@ -41,6 +42,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Focus Context | `focus-context` | `hubofhubs.run("focus-context", ...)` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | The person's own notes reach the brief, little else, nothing outside the scope |
 | Intuition | `intuition` | `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})` | What was taken for similar requests (`co_taken`) | Unasked items are taken and useful |
 | Local File Context | `local-file-context` | `hubofhubs.run("local-file-context", ...)` | Folder view and card builder, called as they are selected (`composition`) | A working folder is ready as context |
+| Neural Pathways | `neural-pathways` | `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})` | Strengthened paths (`strengthened_paths`) | Offered steps are the steps the request needed |
 | Relevant Solutions | `relevant-solutions` | `hubofhubs.run("relevant-solutions", ...)` | Records index (`records_index`) | Solutions needing consideration named, recall first |
 | Cards From Files | `cards-from-files` | `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})` | Import graph topic cards (`import_graph_topic_cards`) | Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size |
 | Folder View | `folder-view` | `hubofhubs.run("folder-view", ...)` | Folders judged by evidence, files ranked by what the work points at (`evidence_ranked`) | Needed files shown within the budget, nothing risky or useless read, what was left out said |
@@ -52,6 +54,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Context too broad or missing (`hprob-context-too-broad-or-missing`): A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
 - Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`): A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
 - Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
+- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - Files without cards (`hprob-files-without-cards`): A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
 - Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
 
@@ -59,6 +62,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - The person's own context first (`hideal-the-persons-own-context-first`): A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
 - A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
 - The right files in view, nothing risky read (`hideal-the-right-files-in-view-nothing-risky-read`): A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
 
 ## Metrics and their leaders
@@ -67,6 +71,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): leader `llm_judged_focus_context`, 48 of 52 cases
 - Unasked items are taken and useful (`metric-intuition`): leader `co_taken`, 20 of 20 cases
 - A working folder is ready as context (`metric-local-file-context`)
+- Offered steps are the steps the request needed (`metric-neural-pathways`): leader `strengthened_paths`, 28 of 28 cases
 - Solutions needing consideration named, recall first (`metric-relevant-solutions`): leader `records_index`, 49 of 62 cases
 - Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size (`metric-cards-from-files`): leader `import_graph_topic_cards`, 112 of 252 cases
 - Needed files shown within the budget, nothing risky or useless read, what was left out said (`metric-folder-view`): leader `evidence_ranked`, 39 of 41 cases
@@ -75,7 +80,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - Parent intent: [How the AI processes information](../README.md)
 - Repository: [top README](../../../README.md)
-- Records beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
+- Records beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
 - Records: [intent.csv](intent.csv), [problems.csv](problems.csv)
 - Diagram page: [diagram.md](diagram.md)
 
@@ -88,6 +93,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Context too broad or missing (`hprob-context-too-broad-or-missing`)
 - Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`)
 - Local files are not yet context (`hprob-local-files-are-not-yet-context`)
+- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`)
 - Files without cards (`hprob-files-without-cards`)
 - Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`)
 
@@ -95,6 +101,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - The person's own context first (`hideal-the-persons-own-context-first`): A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
 - A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
 - The right files in view, nothing risky read (`hideal-the-right-files-in-view-nothing-risky-read`): A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
 
 ### Solutions
@@ -105,6 +112,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Focus Context | `focus-context` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | The person's own notes reach the brief, little else, nothing outside the scope |
 | Intuition | `intuition` | What was taken for similar requests (`co_taken`) | Unasked items are taken and useful |
 | Local File Context | `local-file-context` | Folder view and card builder, called as they are selected (`composition`) | A working folder is ready as context |
+| Neural Pathways | `neural-pathways` | Strengthened paths (`strengthened_paths`) | Offered steps are the steps the request needed |
 | Relevant Solutions | `relevant-solutions` | Records index (`records_index`) | Solutions needing consideration named, recall first |
 | Cards From Files | `cards-from-files` | Import graph topic cards (`import_graph_topic_cards`) | Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size |
 | Folder View | `folder-view` | Folders judged by evidence, files ranked by what the work points at (`evidence_ranked`) | Needed files shown within the budget, nothing risky or useless read, what was left out said |
@@ -170,6 +178,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Nearest items by wording | `intuition:nearest_cards` | [hubofhubs/intelligence/subconscious/intuition/nearest_cards.py](intuition/nearest_cards.py) |  |
 | What was taken for similar requests | `intuition:co_taken` | [hubofhubs/intelligence/subconscious/intuition/co_taken.py](intuition/co_taken.py) |  |
 | Folder view and card builder, called as they are selected | `local-file-context:composition` | [hubofhubs/intelligence/subconscious/local_file_context/flow.py](local_file_context/flow.py) |  |
+| No pathway | `neural-pathways:no_pathway` | [hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py](neural_pathways/no_pathway.py) |  |
+| Strengthened paths | `neural-pathways:strengthened_paths` | [hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py](neural_pathways/strengthened_paths.py) |  |
 | Records index | `relevant-solutions:records_index` | [hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py](relevant_solutions/records_index.py) |  |
 | Records index, then a cheap model | `relevant-solutions:records_then_model` | [hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py](relevant_solutions/records_then_model.py) |  |
 | Model-written topic cards | `cards-from-files:llm_topic_cards` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py](local_file_context/cards_from_files/cards_from_files.py) |  |
@@ -189,6 +199,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): `esoi run focus_context --impl no_context; esoi run focus_context --impl filesystem_search; esoi run focus_context --impl configured_focus_context; esoi run focus_context --impl llm_judged_focus_context --max-calls 700 (FOCUS_CONTEXT_JUDGE=scripted for the model-free plumbing stage)`
 - Unasked items are taken and useful (`metric-intuition`): `esoi run intuition --impl nearest_cards; esoi run intuition --impl co_taken`
 - A working folder is ready as context (`metric-local-file-context`): `none`
+- Offered steps are the steps the request needed (`metric-neural-pathways`): `esoi run neural_pathways --impl no_pathway; esoi run neural_pathways --impl strengthened_paths`
 - Solutions needing consideration named, recall first (`metric-relevant-solutions`): `esoi run relevant_solutions --impl records_index; esoi run relevant_solutions --impl records_then_model`
 - Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size (`metric-cards-from-files`): `esoi run cards_from_files --impl llm_topic_cards; esoi run cards_from_files --impl topic_cards_replay; esoi run cards_from_files --impl cochange_topic_cards; esoi run cards_from_files --impl import_graph_topic_cards; esoi run cards_from_files --impl file_plus_topic_cards; esoi run cards_from_files --impl per_file_symbols; esoi run cards_from_files --impl graphify_files`
 - Needed files shown within the budget, nothing risky or useless read, what was left out said (`metric-folder-view`): `esoi run folder_view --impl ported_baseline; esoi run folder_view --impl evidence_ranked; esoi run folder_view --impl model_pick`

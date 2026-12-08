@@ -1,0 +1,53 @@
+# Neural Pathways
+
+**Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
+
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Finding and preparing information for the Mind](../README.md) > Neural Pathways
+
+Part of [Finding and preparing information for the Mind](../README.md)
+
+## Neural Pathways (`neural-pathways`)
+
+- Out of scope: Running the steps (the consumer runs reads through its own read executor, and a mutating tool call is never run by this part, only offered), storing the log (the consumer passes it in), offering items such as cards (Intuition does that), answering a query with cards and file units (Context Retriever does that), declaring operations (Muscle Memory does that) and deciding whether to use a step (the Mind does that). Justification against each sibling: Intuition offers items for a request, this part offers steps to take; Context Retriever answers a query with cards and file units, this part says which reads and tool calls were usually made; Focus Context picks the notes of a named focus, this part has no focus; Local File Context makes the files of a working folder usable, this part reads no file; Relevant Solutions names the solutions a request concerns, this part names steps. Outside the Subconscious, Learning is the hub's own research upkeep, and Muscle Memory declares operations where this part learns them.
+- Delegates to: intuition, context-retriever, muscle-memory
+- Entry call: `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
+- Selected implementation: Strengthened paths (`strengthened_paths`)
+- Metric: Offered steps are the steps the request needed
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 307 more
+
+### Top implementations of Neural Pathways
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Strengthened paths (`strengthened_paths`) | score 1.00 (28 of 28 cases) | free | selected |
+| 2 | No pathway (`no_pathway`) | score 0.50 (8 of 28 cases) | free |  |
+
+**How it is scored:** Offered steps are the steps the request needed. The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected |
+|---|---|---|---|---|
+| No pathway | `neural-pathways:no_pathway` | Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat. | [`hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py`](no_pathway.py) |  |
+| Strengthened paths | `neural-pathways:strengthened_paths` | A step similar earlier requests took gains similarity times a 14-day half-life fade when the request met its goal and loses half of that when it did not; identical steps merge, steps below a floor are pruned, and a step is offered only when at least two distinct similar requests that met their goal took it. A log entry whose scope tags share none with the turn's is ignored. | [`hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py`](strengthened_paths.py) | selected |
+
+## Metrics
+
+- Offered steps are the steps the request needed (`metric-neural-pathways`): leader `strengthened_paths`, 28 of 28 cases
+
+## Problems
+
+- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`)
+
+## Ideals
+
+- Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
+
+## Where to go next
+
+- Up: [hubofhubs](../../../README.md)
+- Intent: [Finding and preparing information for the Mind](../README.md)
+- Repository: [top README](../../../../README.md)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

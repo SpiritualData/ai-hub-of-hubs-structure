@@ -123,6 +123,7 @@ The table below is generated from the records. Names lead, each part says what i
 | Card Store | Internal Context | 0 | 0 | 0 | none | `card-store` |
 | Intake Sources | Body | 0 | 0 | 0 | none | `intake-sources` |
 | Hands | Body | 0 | 0 | 0 | none | `hands` |
+| Muscle Memory | Body | 0 | 0 | 0 | none | `muscle-memory` |
 | Intelligence | the hub | 0 | 0 | 0 | none | `the-intelligence` |
 | Mind | Intelligence | 7 | 1 | 58 | 2026-10-30 | `the-mind` |
 | Context Intake | Mind | 0 | 0 | 0 | none | `context-intake` |
@@ -143,6 +144,7 @@ The table below is generated from the records. Names lead, each part says what i
 | Local File Context | Subconscious | 0 | 0 | 0 | none | `local-file-context` |
 | Folder View | Local File Context | 0 | 0 | 0 | none | `folder-view` |
 | Focus Context | Subconscious | 0 | 0 | 0 | none | `focus-context` |
+| Neural Pathways | Subconscious | 1 | 1 | 2 | 2026-12-08 | `neural-pathways` |
 | Critical Thinking | Intelligence | 0 | 0 | 0 | none | `critical-thinking` |
 | ESOI Application | Critical Thinking | 0 | 0 | 0 | none | `esoi-application` |
 | Metric Translation | Critical Thinking | 0 | 0 | 0 | none | `metric-translation` |
@@ -181,5 +183,5 @@ The table below is generated from the records. Names lead, each part says what i
 | Frontend Interface | AI Session Experience | 0 | 0 | 0 | none | `frontend-interface` |
 | Structure In View | AI Session Experience | 0 | 0 | 0 | none | `structure-in-view` |
 
-78 areas and 530 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
+79 areas and 532 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

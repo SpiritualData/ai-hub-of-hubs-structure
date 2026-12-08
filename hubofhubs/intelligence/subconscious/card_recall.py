@@ -1,5 +1,6 @@
 """The composition arm of ``the-subconscious``. It reads the system's context only through Internal Context: ``prepare`` is what the Subconscious hands
-the Mind (the cards Internal Context returns for the request, what Intuition offers unasked and the pieces the Context Retriever picks, within a token budget,
+the Mind (the cards Internal Context returns for the request, what Intuition offers unasked, the steps Neural Pathways offers (``pathway``: reads and tool calls similar
+earlier requests took when they met their goal, offered only, never run) and the pieces the Context Retriever picks, within a token budget,
 from everything Internal Context can read, plus any files the caller adds); ``recall`` is the cards the Context Retriever picks from the kept cards, then the
 cards Internal Context finds by the query's words; ``learn`` fills the kept cards from a folder's files through the selected card builder, which is built on
 first use, so recall alone never asks for what building cards needs (a model). ``prepare`` also places each name the request holds (``terms``): from the hub's
@@ -17,10 +18,11 @@ from hubofhubs.body.internal_context.interface import InternalContexting
 from hubofhubs.intelligence.subconscious.context_retriever.interface import ContextRetrieval
 from hubofhubs.intelligence.subconscious.local_file_context.interface import LocalFileContexting
 from hubofhubs.intelligence.subconscious.intuition.interface import Intuiting
+from hubofhubs.intelligence.subconscious.neural_pathways.interface import Pathing
 from hubofhubs.intelligence.subconscious.solution_briefs import RETRIEVED, briefs
 from hubofhubs.intelligence.subconscious.relevant_solutions.interface import SolutionRelevance
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import network_of
-from hubofhubs.self.steps import DONE, listing, skipped, take
+from hubofhubs.self.steps import DONE, listing, skipped, support, take
 
 
 @implementation("the-subconscious", "subconscious")
@@ -31,7 +33,7 @@ class CardRecall:
 
     def __init__(self, internal: InternalContexting, builder: Lazy[CardsFromFiles], intuition: Lazy[Intuiting], retriever: Lazy[ContextRetrieval],
                  relevance: Lazy[SolutionRelevance] = None, local_files: Lazy[LocalFileContexting] = None, folder: str = "",
-                 glossary: Sequence[Mapping[str, Any]] = ()):
+                 glossary: Sequence[Mapping[str, Any]] = (), pathways: Lazy[Pathing] = None):
         self.folder, self.glossary = folder, tuple(glossary)
         self.internal = internal
         self.builder = builder
@@ -39,6 +41,7 @@ class CardRecall:
         self.retriever = retriever
         self.relevance = relevance
         self.local_files = local_files
+        self.pathways = pathways
 
     def prepare(self, request: str, files: Optional[Mapping[str, str]] = None, budget_tokens: int = 4000, records: Any = None,
                 knowledge: str = RETRIEVED, limit: int = 5, depth: int = 3, folder: str = "") -> Mapping[str, Any]:
@@ -52,8 +55,9 @@ class CardRecall:
         offered = take(self.intuition, "intuition", request=request)
         pieces = take(self.retriever, "context-retriever", query=request, files=corpus, budget_tokens=budget_tokens) if corpus else skipped(
             "context-retriever", "Internal Context holds nothing to read yet")
-        log = [held, offered, pieces]
-        out = {"cards": list(self.recall(request)), "offered": offered.output or [], "pieces": list(pieces.output or []),
+        paths = support(self.pathways, "neural-pathways", request=request) if self.pathways is not None else skipped("neural-pathways", "the consumer passed no log of earlier requests")
+        log = [held, offered, paths, pieces]
+        out = {"cards": list(self.recall(request)), "offered": offered.output or [], "pathway": list(paths.output or []), "pieces": list(pieces.output or []),
                "terms": ground_terms(request, folder or self.folder, self.glossary)}      # each name the request holds, placed from the glossary or the readable files, never guessed
         if records is not None and self.relevance is not None:
             found = take(self.relevance, "relevant-solutions", request=request, records=records, limit=limit, depth=depth)
