@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**66 solutions** in the full hierarchy, with **205 alternative implementations** and **95 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**66 solutions** in the full hierarchy, with **206 alternative implementations** and **95 metrics**; 65 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -78,7 +78,7 @@ The Subconscious picks what a request needs from the files, cards and memory. Sc
 | 3 | Fallback outline search with a floor and rare named files | score 0.71, 235 of 395 cases | free |  |
 | 22 | Silent BM25 with a cap of units per file | score 0.70, 225 of 395 cases | free | selected |
 
-46 compared on the same 395 cases; latest run 2026-12-01.
+47 compared on the same 395 cases; latest run 2026-12-01.
 
 In use: Silent BM25 with a cap of units per file.
 

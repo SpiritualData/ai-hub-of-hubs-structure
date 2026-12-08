@@ -19,7 +19,7 @@ from hubofhubs.self.steps import DONE, NO_ARM, PENDING, Step, listing, skipped, 
 from hubofhubs.self.steps import done
 
 
-@implementation("critical-thinking", "composition")
+@implementation("critical-thinking", "critical_thinking")
 class CriticalThinkingComposition:
     """A request becomes a target (Metric Translation, recorded as a spec through ESOI Application), and the response is held to it: Goal
     Completion says whether the goal was met, ``pursue`` keeps working while it is unmet, with the untried reads and within a budget, and Response Quality judges the response against the quality profile resolved for this request

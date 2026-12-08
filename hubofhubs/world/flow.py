@@ -9,7 +9,7 @@ from hubofhubs.world.tools.interface import Tooling
 from hubofhubs.world.science.interface import WorldKnowing
 
 
-@implementation("the-world", "composition")
+@implementation("the-world", "world")
 class WorldComposition:
     """The outside world for a query: the answer and sources of Web Search, reached through Tools, and with ``scholarly=True`` the papers of
     Science as well (built on first use, so a plain search never asks for it). The same arm reaches the model through Model Plumbing (``ask``) and

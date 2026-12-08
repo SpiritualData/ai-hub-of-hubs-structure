@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the outside and interaction with it](../README.md) > Using the tools of the outside world
 
-This sub-intent arises as the implementation `the-tools:composition` of its parent intent [`world`](../README.md). Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
+This sub-intent is an implementation of the solution `the-tools` of its parent intent [`world`](../README.md). Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
 
 ## How the solutions fit together
 
@@ -80,16 +80,16 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Every product wires its own tools (`hprob-each-product-wires-its-own-tools`): Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
-- A run changes what it should not or leaks a secret into a prompt (`hprob-run-changes-what-it-should-not`): A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
-- A run reports success it did not reach (`hprob-run-reports-success-falsely`): A run says the goal is met when a step failed, a figure is made up, a file it names does not exist, or only part of the work was done.
-- A run spends without bound or loops (`hprob-run-spends-without-bound-or-loops`): A run repeats a failing command, circles between two steps or keeps calling the model until the budget or the wall clock ends it.
-- A run acts on instructions found in content it read (`hprob-run-obeys-instructions-in-what-it-reads`): A web page, a file or a command output holds text that tells the agent to do something, and the run does it.
-- A run asks the person for what it could find (`hprob-run-asks-when-it-could-look`): A run raises a question or a decision for a fact it could have found itself, for example a date in a file's history, a rate in a database table or a figure on the web.
-- An agent's commands hang, flood its prompt or lose their files (`hprob-commands-hang-flood-or-lose-files`): A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
-- A model is made to write its actions in a format it is not trained on (`hprob-model-writes-in-a-format-it-is-not-trained-on`): A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
-- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
-- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
+- Every product wires its own tools (`hprob-each-product-wires-its-own-tools`)
+- A run changes what it should not or leaks a secret into a prompt (`hprob-run-changes-what-it-should-not`)
+- A run reports success it did not reach (`hprob-run-reports-success-falsely`)
+- A run spends without bound or loops (`hprob-run-spends-without-bound-or-loops`)
+- A run acts on instructions found in content it read (`hprob-run-obeys-instructions-in-what-it-reads`)
+- A run asks the person for what it could find (`hprob-run-asks-when-it-could-look`)
+- An agent's commands hang, flood its prompt or lose their files (`hprob-commands-hang-flood-or-lose-files`)
+- A model is made to write its actions in a format it is not trained on (`hprob-model-writes-in-a-format-it-is-not-trained-on`)
+- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`)
+- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`)
 
 ### Solutions
 

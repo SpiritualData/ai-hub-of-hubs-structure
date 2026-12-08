@@ -83,11 +83,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- One prompt carries every instruction (`hprob-one-prompt-carries-every-instruction`): As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
-- Two intakes wired by hand (`hprob-mind-has-two-intakes-wired-by-hand`): What the Mind sees for a request comes from two sources, the system's internal context and the outside, and each product wires both to the Mind its own way.
-- Handoff loses authority and done standard (`hprob-handoff-loses-authority-and-done-standard`): A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
-- A reference is settled by shared words (`hprob-reference-settled-by-shared-words`): A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
-- The route of a request is decided in many places (`hprob-request-route-decided-in-many-places`): What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
+- One prompt carries every instruction (`hprob-one-prompt-carries-every-instruction`)
+- Two intakes wired by hand (`hprob-mind-has-two-intakes-wired-by-hand`)
+- Handoff loses authority and done standard (`hprob-handoff-loses-authority-and-done-standard`)
+- A reference is settled by shared words (`hprob-reference-settled-by-shared-words`)
+- The route of a request is decided in many places (`hprob-request-route-decided-in-many-places`)
 
 ### Ideals
 

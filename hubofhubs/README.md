@@ -11,7 +11,7 @@ Bring in what is outside the system and let the AI act on it through the best av
 - Out of scope: What the system keeps internally and which parts of the outside a particular system has declared as its own.
 - Delegates to: the-body
 - Entry call: `hubofhubs.run("the-world", 'latest Rust version')`
-- Selected implementation: Search and papers through the tools (`composition`)
+- Selected implementation: Awareness of the outside and interaction with it (`world`)
 - Metric: Task pass rate and cost per passing task
 - Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 215 more
 
@@ -51,7 +51,7 @@ Let the hub apply to one particular system by declaring where its data lives, wh
 - Out of scope: Reading or writing the data (a World tool does that), finding the right context for a request, and the tools of the outside.
 - Delegates to: the-world, the-intelligence
 - Entry call: `hubofhubs.run("the-body", '')`
-- Selected implementation: Declared sources and enduring integrations (`composition`)
+- Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system applies the hub to itself
 - Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 68 more
 
@@ -71,7 +71,7 @@ Turn one request and what is known into a response that meets its goal.
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
 - Selected implementation: One request through the long view, the target, the Mind and the checks (`composition`)
 - Metric: A request is answered from what bears on it
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 299 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 302 more
 
 ### Top implementations of Intelligence
 
@@ -89,7 +89,7 @@ Keep the system aligned with the humans and policies it works for.
 - Entry call: `hubofhubs.run("the-consciousness", '')`
 - Selected implementation: Representative, priorities and feedback (`composition`)
 - Metric: A representative asks when the person would want to be asked
-- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 181 more
+- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 183 more
 
 ### Top implementations of Consciousness
 
@@ -177,10 +177,8 @@ flowchart LR
 |---|---|---|---|---|
 | Hand-wired general agent framework | `the-self:hand_wired_agent_framework` | A team picks a general agent framework (for example LangChain, LlamaIndex or the OpenAI Agents SDK) and writes its own glue for models, search, memory and tools, with each part chosen by taste and tried together by hand. | no code yet |  |
 | Responds through every container | `the-self:composition` | Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World. | [`hubofhubs/self/respond.py`](self/respond.py) | selected |
-| Declared sources and enduring integrations | `the-body:composition` | Describes the form of the system: where its data lives and which enduring integrations the AI may use. | [`hubofhubs/body/flow.py`](body/flow.py) | selected |
 | One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality. | [`hubofhubs/intelligence/flow.py`](intelligence/flow.py) | selected |
 | Representative, priorities and feedback | `the-consciousness:composition` | Represents a person, resolves priorities and learns from feedback. | [`hubofhubs/consciousness/flow.py`](consciousness/flow.py) | selected |
-| Search and papers through the tools | `the-world:composition` | Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries. | [`hubofhubs/world/flow.py`](world/flow.py) | selected |
 
 ## Metrics
 
@@ -194,13 +192,13 @@ flowchart LR
 
 ## Problems
 
-- Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
-- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together.
-- Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
-- Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
-- Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
-- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
-- Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Parts re-glued by every team (`HP1`)
+- Parts not compared on the job at hand (`HP2`)
+- Wired to one hub (`HP4`)
+- Parts not judged by what they add to the whole (`HP5`)
+- Form wired to one product (`hprob-system-form-wired-to-one-product`)
+- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`)
+- Every person treated alike (`hprob-ai-treats-every-person-alike`)
 
 ## Ideals
 

@@ -13,7 +13,7 @@ Part of [Local File Context](../README.md)
 - Entry call: `hubofhubs.run("folder-view", ...)`
 - Selected implementation: Folders judged by evidence, files ranked by what the work points at (`evidence_ranked`)
 - Metric: Needed files shown within the budget, nothing risky or useless read, what was left out said
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../../critical_thinking/decision_check/remainder.py) and 299 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../../critical_thinking/decision_check/remainder.py) and 302 more
 
 ### Top implementations of Folder View
 
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
+- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`)
 
 ## Ideals
 

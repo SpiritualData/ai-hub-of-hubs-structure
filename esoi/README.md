@@ -47,9 +47,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| World | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Search and papers through the tools (`composition`) | Task pass rate and cost per passing task |
+| World | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
 | The Self | `the-self` | `hubofhubs.run("the-self", ...)` | Responds through every container (`composition`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body | `the-body` | `hubofhubs.run("the-body", '')` | Declared sources and enduring integrations (`composition`) | A system applies the hub to itself |
+| Body | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
 | Intelligence | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | One request through the long view, the target, the Mind and the checks (`composition`) | A request is answered from what bears on it |
 | Consciousness | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Representative, priorities and feedback (`composition`) | A representative asks when the person would want to be asked |
 
@@ -102,13 +102,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
-- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together.
-- Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
-- Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
-- Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
-- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
-- Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Parts re-glued by every team (`HP1`)
+- Parts not compared on the job at hand (`HP2`)
+- Wired to one hub (`HP4`)
+- Parts not judged by what they add to the whole (`HP5`)
+- Form wired to one product (`hprob-system-form-wired-to-one-product`)
+- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`)
+- Every person treated alike (`hprob-ai-treats-every-person-alike`)
 
 ### Ideals
 
@@ -123,9 +123,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| World | `the-world` | Search and papers through the tools (`composition`) | Task pass rate and cost per passing task |
+| World | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
 | The Self | `the-self` | Responds through every container (`composition`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body | `the-body` | Declared sources and enduring integrations (`composition`) | A system applies the hub to itself |
+| Body | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
 | Intelligence | `the-intelligence` | One request through the long view, the target, the Mind and the checks (`composition`) | A request is answered from what bears on it |
 | Consciousness | `the-consciousness` | Representative, priorities and feedback (`composition`) | A representative asks when the person would want to be asked |
 
@@ -135,10 +135,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 |---|---|---|---|
 | Hand-wired general agent framework | `the-self:hand_wired_agent_framework` |  |  |
 | Responds through every container | `the-self:composition` | [hubofhubs/self/respond.py](../hubofhubs/self/respond.py) | [self](../hubofhubs/self/README.md) |
-| Declared sources and enduring integrations | `the-body:composition` | [hubofhubs/body/flow.py](../hubofhubs/body/flow.py) | [body](../hubofhubs/body/README.md) |
 | One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | [hubofhubs/intelligence/flow.py](../hubofhubs/intelligence/flow.py) | [intelligence](../hubofhubs/intelligence/README.md) |
 | Representative, priorities and feedback | `the-consciousness:composition` | [hubofhubs/consciousness/flow.py](../hubofhubs/consciousness/flow.py) | [consciousness](../hubofhubs/consciousness/README.md) |
-| Search and papers through the tools | `the-world:composition` | [hubofhubs/world/flow.py](../hubofhubs/world/flow.py) | [world](../hubofhubs/world/README.md) |
+| The form and internal context of a system | `the-body:body` | [hubofhubs/body/flow.py](../hubofhubs/body/flow.py) | [body](../hubofhubs/body/README.md) |
+| Awareness of the outside and interaction with it | `the-world:world` | [hubofhubs/world/flow.py](../hubofhubs/world/flow.py) | [world](../hubofhubs/world/README.md) |
 
 ### Metrics
 

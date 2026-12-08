@@ -13,7 +13,7 @@ Part of [The parts working as one whole](../README.md)
 - Entry call: `hubofhubs.run("assembler", {})`
 - Selected implementation: One-call assembly of the whole hub (`zero_config`)
 - Metric: Whole assembly
-- Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 507 more
+- Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 508 more
 
 ### Top implementations of Assembler
 
@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Assembly judged part by part (`hprob-assembly-judged-part-by-part`): An assembled system is mostly measured part by part, and whole-system checks are usually hand-run demos, so few teams have a repeatable, recorded way to see whether it behaves as one capable assistant: knowing what it may do, asking before anything irreversible and saying truthfully what it did.
+- Assembly judged part by part (`hprob-assembly-judged-part-by-part`)
 
 ## Ideals
 

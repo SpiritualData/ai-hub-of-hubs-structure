@@ -9,7 +9,7 @@ from hubofhubs.self.steps import listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("ai-session-experience", "composition")
+@implementation("ai-session-experience", "ai_session_experience")
 class AiSessionExperienceComposition:
     """One session, three views. Structure In View says which solutions the AI is working on and what each sub-agent does there, collapsed until a person
     asks for more; Frontend Interface carries the run and that structure as plain data for a separate frontend; Terminal Experience draws the structure as

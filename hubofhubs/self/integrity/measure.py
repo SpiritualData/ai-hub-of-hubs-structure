@@ -1,6 +1,7 @@
 """Reads the registry together with one consumer's code (a ``Binding``) and answers, per area, whether the hub-of-hubs idea
 holds. ``evaluate`` returns the per-area facts and the combined numbers; ``check`` answers one case. It is the code of a metric (the share of
 connections that need no code, a metric of Tools and of Hands), not a solution with arms."""
+from functools import lru_cache
 from pathlib import Path
 
 from esoi import read_tree
@@ -14,10 +15,22 @@ KINDS = ("registered", "by_config", "fresh", "seam", "selectable", "core_clean",
 # registry.AREA_KINDS are checked once per area, registry.SEAT_KINDS once per seat (the fact passed to ``check`` is the matching one).
 
 
+@lru_cache(maxsize=8)
+def implementation_pairs(records_dir) -> frozenset:
+    """The (implementation id, solution id) of every implementation record of a consumer's ESOI tree, with the ones a sub-intent derives (a sub-intent is the implementation of its
+    parent's solution and has no row of its own): read through the registry when the consumer has an ``esoi.toml`` beside its records, else as rows."""
+    ids = {(r["implementation_id"], r["solution_id"]) for r in read_tree(records_dir, "implementations.csv")}
+    root = Path(records_dir).parent
+    if (root / "esoi.toml").is_file():
+        import esoi
+        ids |= {(r["implementation_id"], r["solution_id"]) for r in esoi.load(esoi.config.load(start=root)).implementations}
+    return frozenset(ids)
+
+
 def solution_facts(records_dir, solution_id):
     """(authoritative metric id, implementation count, known) for a solution, from the consumer's ESOI records."""
     solutions = {r["solution_id"]: r for r in read_tree(records_dir, "solutions.csv")}
-    count = sum(1 for r in read_tree(records_dir, "implementations.csv") if r["solution_id"] == solution_id)
+    count = sum(1 for _, sid in implementation_pairs(records_dir) if sid == solution_id)
     row = solutions.get(solution_id)
     return (row or {}).get("authoritative_metric_id", ""), count, row is not None
 

@@ -13,7 +13,7 @@ Part of [Holding a request to a measure](../README.md)
 - Entry call: `hubofhubs.run("decision-check")`
 - Selected implementation: Independent views, adjudicated on disagreement (`agreement_check`)
 - Metric: Decisions right within a call cap
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](remainder.py) and 299 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](remainder.py) and 302 more
 
 ### Top implementations of Decision Check
 
@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Cheap model decisions are unreliable (`hprob-cheap-model-decisions-unreliable`): A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
-- The same mistakes repeat (`hprob-same-mistakes-repeat`): A check makes the same kind of mistake again and again, though each one was found (an eval failure, a person's correction, a disagreement that was settled), because the lesson stays in a log and does not reach the prompt.
+- Cheap model decisions are unreliable (`hprob-cheap-model-decisions-unreliable`)
+- The same mistakes repeat (`hprob-same-mistakes-repeat`)
 
 ## Ideals
 

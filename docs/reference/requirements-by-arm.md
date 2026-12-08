@@ -18,7 +18,7 @@ at the repository root.
 | Agent Action Format, OpenAI apply_patch and shell (`agent-action-format:apply_patch_v4a`) | none | none | none | none | no |
 | Agent Action Format, Native tool calls (`agent-action-format:native_tool_calls`) | none | none | none | none | no |
 | Agent Action Format, Hub text protocol (`agent-action-format:text_protocol`) | none | none | none | none | no |
-| AI Session Experience, One session, three views (`ai-session-experience:composition`) | none | none | none | none | no |
+| AI Session Experience, Working with the AI while it works (`ai-session-experience:ai_session_experience`) | none | none | none | none | no |
 | Assembler, One-call assembly of the whole hub (`assembler:zero_config`) | none | none | none | none | no |
 | Card Store, Local card store (`card-store:local_card_store`) | none | none | none | none | no |
 | Cards From Files, Cochange topic cards (`cards-from-files:cochange_topic_cards`) | none | none | none | none | no |
@@ -51,7 +51,7 @@ at the repository root.
 | Context Retriever, Scan of the live sources (`context-retriever:live_scan`) | none | none | none | none | no |
 | Context Retriever, Model reranker (`context-retriever:llm_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Latent semantic index (`context-retriever:lsi`) | none | none | `sklearn` via extra `retrieval` | none | no |
-| Critical Thinking, Target, goal and quality in order (`critical-thinking:composition`) | none | none | none | none | no |
+| Critical Thinking, Holding a request to a measure (`critical-thinking:critical_thinking`) | none | none | none | none | no |
 | Decision Check, Independent views, adjudicated on disagreement (`decision-check:agreement_check`) | none | none | none | none | no |
 | Decision Check, Independent views with known mistakes (`decision-check:agreement_with_known_mistakes`) | none | none | none | none | no |
 | Decision Check, Draft as given (`decision-check:draft_as_given`) | none | none | none | none | no |
@@ -111,7 +111,7 @@ at the repository root.
 | Long-Term Memory, Recent window (`long-term-memory:recent_window`) | none | none | none | none | no |
 | Metric Translation, Goal record with default budget (`metric-translation:goal_record`) | none | none | none | none | no |
 | Metric Upkeep, Record fields (`metric-upkeep:record_fields`) | none | none | none | none | no |
-| Model Plumbing, Tier chooser then vendor (`model-plumbing:via_vendor`) | none | none | none | none | no |
+| Model Plumbing, Asking a model through one measured path (`model-plumbing:model_plumbing`) | none | none | none | none | no |
 | Model Tier Chooser, Tier metric selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
 | Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |
 | Nervous System, Ranked risk report (`nervous-system:ranked_report`) | none | none | none | none | no |
@@ -157,7 +157,7 @@ at the repository root.
 | Terminal Experience, opencode client session (the stock opencode terminal draws the hub over its own HTTP API) (`terminal-session:opencode_client_session`) | none | none | none | program `opencode` | no |
 | Terminal Experience, Polished session (full-screen terminal with the settled screen rules) (`terminal-session:polished_session`) | none | none | `textual` via extra `textual` | none | no |
 | Terminal Experience, Textual session (full-screen terminal) (`terminal-session:textual_session`) | none | none | `textual` via extra `textual` | none | no |
-| Body, Declared sources and enduring integrations (`the-body:composition`) | none | none | none | none | no |
+| Body, The form and internal context of a system (`the-body:body`) | none | none | none | none | no |
 | Consciousness, Representative, priorities and feedback (`the-consciousness:composition`) | none | none | none | none | no |
 | Intelligence, One request through the long view, the target, the Mind and the checks (`the-intelligence:composition`) | none | none | none | none | no |
 | Mind, The four parts of the Mind in order (`the-mind:composition`) | none | none | none | none | no |
@@ -169,8 +169,8 @@ at the repository root.
 | Science, Web research (`the-science:web_research`) | none | none | `httpx` via extra `web`<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
 | The Self, Responds through every container (`the-self:composition`) | none | none | none | none | no |
 | Subconscious, Cards drawn by relevance from a store (`the-subconscious:card_recall`) | none | none | none | none | no |
-| Tools, Categories of tools (`the-tools:composition`) | none | none | none | none | no |
-| World, Search and papers through the tools (`the-world:composition`) | none | none | none | none | no |
+| Tools, Using the tools of the outside world (`the-tools:tools`) | none | none | none | none | no |
+| World, Awareness of the outside and interaction with it (`the-world:world`) | none | none | none | none | no |
 | Vendor Model Caller, Anthropic provider (`vendor-model-caller:anthropic`) | none | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |
 | Vendor Model Caller, Claude Code CLI (`vendor-model-caller:claude_cli`) | none | none | none | program `claude` | no |
 | Vendor Model Caller, DeepSeek provider (`vendor-model-caller:deepseek`) | `DEEPSEEK_BASE_URL` (optional) | DeepSeek (`DEEPSEEK_API_KEY`) | `openai` via extra `openai` | none | no |

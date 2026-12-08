@@ -37,7 +37,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
+- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`)
 
 ## Where to go next
 

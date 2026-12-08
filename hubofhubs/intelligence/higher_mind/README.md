@@ -51,7 +51,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Long view lost between requests (`hprob-long-view-lost-between-requests`): In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+- Long view lost between requests (`hprob-long-view-lost-between-requests`)
 
 ### Solutions
 

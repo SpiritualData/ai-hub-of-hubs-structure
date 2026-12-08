@@ -36,7 +36,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Critical Thinking | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Target, goal and quality in order (`composition`) | Unmet goals pursued within their budget |
+| Critical Thinking | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
 | Subconscious | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Cards drawn by relevance from a store (`card_recall`) | Right context admitted, none from another scope |
 | Mind | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | The four parts of the Mind in order (`composition`) | Answer quality per dollar and per second |
 | Higher Mind | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | Objectives, memory and guidance for one request (`composition`) | The long view survives between requests |
@@ -74,7 +74,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): leader `composition`, 18 of 18 cases
+- Unmet goals pursued within their budget (`metric-critical-thinking`): leader `critical_thinking`, 18 of 18 cases
 - Answer quality per dollar and per second (`metric-the-mind`)
 - Right context admitted, none from another scope (`metric-the-subconscious`)
 - The long view survives between requests (`metric-higher-mind`)
@@ -103,15 +103,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Guards without proven value (`hprob-addon-guard-without-marginal-value`): A guard or reviewer added around a model or harness is often kept because it seems careful, without evidence that it catches anything the model or harness would miss alone.
-- Answers outrun their evidence (`hprob-answers-outrun-their-evidence`): AI answers often claim more than the evidence behind them supports, and the reader cannot tell which claim is unsupported.
-- The Mind sees too little or too much (`hprob-the-mind-sees-too-little-or-too-much`): What the planning and responding AI sees for a request is whatever was wired to it: earlier requests and goals are missing, the right information is not found, or too much of it is pasted in.
-- Risk seen flat and never learned (`hprob-risk-seen-flat-and-unlearned`): A risk check that reports one flat verdict ranks nothing: a step that pays, messages a stranger and uses a credential looks the same as one that does only one of them, and the same fixed rules rank risks the same way for every person and every year.
-- The system only reacts (`hprob-system-waits-to-be-asked`): An AI that acts only when asked misses the standing work (a daily review, a weekly report) and the moment something changed, so people must remember to ask.
-- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`): Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not forever.
-- Standing work spins its wheels (`hprob-standing-work-spins-its-wheels`): Work that repeats unattended drifts into re-reading a number that cannot move, writing briefs and drafts that no one acts on, staging every item for approval and reporting the same missing access each run, so each run looks busy while little outside it changes.
-- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`): The standing instructions of recurring work collect details that are not its purpose: which menu items or links a site has, notes about a deploy or an uncommitted change, a line for each day's run, a copy of a rule that another file already holds.
-- Work is built on structure that needs attention (`hprob-structure-built-on-before-it-is-attended-to`): New work piles onto a structure that has an experiment past its reevaluation, a solution with several implementations and no metric, a duplicate, a missed reuse or a milestone past its date, and nobody looks at the structure itself until the cost shows.
+- Guards without proven value (`hprob-addon-guard-without-marginal-value`)
+- Answers outrun their evidence (`hprob-answers-outrun-their-evidence`)
+- The Mind sees too little or too much (`hprob-the-mind-sees-too-little-or-too-much`)
+- Risk seen flat and never learned (`hprob-risk-seen-flat-and-unlearned`)
+- The system only reacts (`hprob-system-waits-to-be-asked`)
+- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`)
+- Standing work spins its wheels (`hprob-standing-work-spins-its-wheels`)
+- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`)
+- Work is built on structure that needs attention (`hprob-structure-built-on-before-it-is-attended-to`)
 
 ### Ideals
 
@@ -131,7 +131,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Critical Thinking | `critical-thinking` | Target, goal and quality in order (`composition`) | Unmet goals pursued within their budget |
+| Critical Thinking | `critical-thinking` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
 | Subconscious | `the-subconscious` | Cards drawn by relevance from a store (`card_recall`) | Right context admitted, none from another scope |
 | Mind | `the-mind` | The four parts of the Mind in order (`composition`) | Answer quality per dollar and per second |
 | Higher Mind | `higher-mind` | Objectives, memory and guidance for one request (`composition`) | The long view survives between requests |
@@ -146,7 +146,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Cards drawn by relevance from a store | `the-subconscious:card_recall` | [hubofhubs/intelligence/subconscious/card_recall.py](subconscious/card_recall.py) | [subconscious](subconscious/README.md) |
 | Objectives, memory and guidance for one request | `higher-mind:composition` | [hubofhubs/intelligence/higher_mind/flow.py](higher_mind/flow.py) | [higher_mind](higher_mind/README.md) |
 | The four parts of the Mind in order | `the-mind:composition` | [hubofhubs/intelligence/mind/flow.py](mind/flow.py) | [mind](mind/README.md) |
-| Target, goal and quality in order | `critical-thinking:composition` | [hubofhubs/intelligence/critical_thinking/flow.py](critical_thinking/flow.py) | [critical_thinking](critical_thinking/README.md) |
 | Consent gate | `nervous-system:consent_gate` | [hubofhubs/intelligence/nervous_system/consent_gate.py](nervous_system/consent_gate.py) |  |
 | Ranked risk report | `nervous-system:ranked_report` | [hubofhubs/intelligence/nervous_system/ranked_report.py](nervous_system/ranked_report.py) |  |
 | Calendar periods and events | `proactivity:calendar_and_events` | [hubofhubs/intelligence/proactivity/triggers.py](proactivity/triggers.py) |  |
@@ -156,10 +155,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Incoming items standard | `proactivity:incoming_items_standard` | [hubofhubs/intelligence/proactivity/standing_work.py](proactivity/standing_work.py) |  |
 | Best tier call | `structure-watch:best_tier_call` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
 | Findings only | `structure-watch:findings_only` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
+| Holding a request to a measure | `critical-thinking:critical_thinking` | [hubofhubs/intelligence/critical_thinking/flow.py](critical_thinking/flow.py) | [critical_thinking](critical_thinking/README.md) |
 
 ### Metrics
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): `esoi run critical_thinking --impl composition`
+- Unmet goals pursued within their budget (`metric-critical-thinking`): `esoi run critical_thinking --impl critical_thinking`
 - Answer quality per dollar and per second (`metric-the-mind`): `none`
 - Right context admitted, none from another scope (`metric-the-subconscious`): `none`
 - The long view survives between requests (`metric-higher-mind`): `none`

@@ -9,7 +9,7 @@ from hubofhubs.self.steps import listing, take
 from hubofhubs.self.steps import done
 
 
-@implementation("the-body", "composition")
+@implementation("the-body", "body")
 class BodyComposition:
     """Describes the form of the system: where its data lives (Internal Context), where its requests come from (Intake Sources) and which
     enduring integrations the AI may use (Hands), and keeps the run record the flow writes. Every part is specified to be adapted to a particular

@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
+- Research dates read by hand (`hprob-research-dates-are-read-by-hand`)
 
 ## Where to go next
 

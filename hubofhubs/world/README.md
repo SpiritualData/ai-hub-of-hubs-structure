@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../esoi/README.md) > Awareness of the outside and interaction with it
 
-This sub-intent arises as the implementation `the-world:composition` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
+This sub-intent is an implementation of the solution `the-world` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
 
 ## How the solutions fit together
 
@@ -43,9 +43,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Model Plumbing | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Tier chooser then vendor (`via_vendor`) | Model asked at the tier, within the budget |
+| Model Plumbing | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
 | Science | `the-science` | `hubofhubs.run("the-science", 'meditation and attention')` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
-| Tools | `the-tools` | `hubofhubs.run("the-tools", ...)` | Categories of tools (`composition`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
+| Tools | `the-tools` | `hubofhubs.run("the-tools", ...)` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
 | Learning | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
 | Research Freshness Reader | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | Registry freshness reading |
 
@@ -81,7 +81,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics and their leaders
 
-- Model asked at the tier, within the budget (`metric-model-plumbing`): leader `via_vendor`, 30 of 30 cases
+- Model asked at the tier, within the budget (`metric-model-plumbing`): leader `model_plumbing`, 30 of 30 cases
 - Research question finds its paper (`metric-the-science`): leader `openalex_semantic`, 52 of 150 cases
 - The best integration of each category is chosen (`metric-the-tools`)
 - Research kept current and done as a review (`metric-learning`): leader `systematic_review`, 30 of 30 cases
@@ -106,13 +106,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Problems
 
-- One public benchmark trusted alone (`hprob-public-evals-relied-on-singly`): One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
-- Best pick ignores circumstance (`hprob-one-best-pick-ignores-circumstance`): A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
-- Agent harness costly and slow on a subscription (`hprob-harness-dear-and-slow-on-the-subscription`): An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
-- Claims without checkable sources (`hprob-claims-without-checkable-sources`): A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
-- The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`): Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
-- Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`): A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
-- Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
+- One public benchmark trusted alone (`hprob-public-evals-relied-on-singly`)
+- Best pick ignores circumstance (`hprob-one-best-pick-ignores-circumstance`)
+- Agent harness costly and slow on a subscription (`hprob-harness-dear-and-slow-on-the-subscription`)
+- Claims without checkable sources (`hprob-claims-without-checkable-sources`)
+- The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`)
+- Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`)
+- Research dates read by hand (`hprob-research-dates-are-read-by-hand`)
 
 ### Ideals
 
@@ -123,9 +123,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Model Plumbing | `model-plumbing` | Tier chooser then vendor (`via_vendor`) | Model asked at the tier, within the budget |
+| Model Plumbing | `model-plumbing` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
 | Science | `the-science` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
-| Tools | `the-tools` | Categories of tools (`composition`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
+| Tools | `the-tools` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
 | Learning | `learning` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
 | Research Freshness Reader | `research-freshness-reader` | Registry date scan (`registry_scan`) | Registry freshness reading |
 
@@ -134,8 +134,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Where | Sub-intent |
 |---|---|---|---|
 | Web research | `the-science:web_research` | [hubofhubs/world/tools/web_search/research.py](tools/web_search/research.py) |  |
-| Categories of tools | `the-tools:composition` | [hubofhubs/world/tools/flow.py](tools/flow.py) | [tools](tools/README.md) |
-| Tier chooser then vendor | `model-plumbing:via_vendor` | [hubofhubs/world/model_plumbing/via_vendor.py](model_plumbing/via_vendor.py) | [model_plumbing](model_plumbing/README.md) |
 | Stale areas and one search | `learning:registry_research` | [hubofhubs/world/learning/registry_research.py](learning/registry_research.py) |  |
 | Systematic review | `learning:systematic_review` | [hubofhubs/world/learning/systematic_review.py](learning/systematic_review.py) |  |
 | Recorded and reused research | `learning:recorded_research` | [hubofhubs/world/learning/recorded_research.py](learning/recorded_research.py) |  |
@@ -145,6 +143,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | OpenAlex keywords, model rewrite | `the-science:openalex_keywords_model` | [hubofhubs/world/science/openalex_keywords.py](science/openalex_keywords.py) |  |
 | Semantic and web paper search | `the-science:openalex_semantic_and_web` | [hubofhubs/world/science/openalex_semantic_and_web.py](science/openalex_semantic_and_web.py) |  |
 | Registry date scan | `research-freshness-reader:registry_scan` | [hubofhubs/world/learning/research_freshness_reader/registry.py](learning/research_freshness_reader/registry.py) |  |
+| Asking a model through one measured path | `model-plumbing:model_plumbing` | [hubofhubs/world/model_plumbing/via_vendor.py](model_plumbing/via_vendor.py) | [model_plumbing](model_plumbing/README.md) |
+| Using the tools of the outside world | `the-tools:tools` | [hubofhubs/world/tools/flow.py](tools/flow.py) | [tools](tools/README.md) |
 
 ### Experiments
 
@@ -155,7 +155,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Metrics
 
-- Model asked at the tier, within the budget (`metric-model-plumbing`): `esoi run model_call --impl via_vendor`
+- Model asked at the tier, within the budget (`metric-model-plumbing`): `esoi run model_call --impl model_plumbing`
 - Research question finds its paper (`metric-the-science`): `esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model`
 - The best integration of each category is chosen (`metric-the-tools`): `none`
 - Research kept current and done as a review (`metric-learning`): `esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research`

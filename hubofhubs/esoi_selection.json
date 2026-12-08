@@ -2,11 +2,11 @@
  "@intents": {
   "intents": {
    "ai_session_experience": {
-    "arm": "composition",
+    "arm": "ai_session_experience",
     "root": "ai-session-experience"
    },
    "body": {
-    "arm": "composition",
+    "arm": "body",
     "root": "the-body"
    },
    "consciousness": {
@@ -14,7 +14,7 @@
     "root": "the-consciousness"
    },
    "critical_thinking": {
-    "arm": "composition",
+    "arm": "critical_thinking",
     "root": "critical-thinking"
    },
    "higher_mind": {
@@ -34,7 +34,7 @@
     "root": "the-mind"
    },
    "model_plumbing": {
-    "arm": "via_vendor",
+    "arm": "model_plumbing",
     "root": "model-plumbing"
    },
    "self": {
@@ -46,11 +46,11 @@
     "root": "the-subconscious"
    },
    "tools": {
-    "arm": "composition",
+    "arm": "tools",
     "root": "the-tools"
    },
    "world": {
-    "arm": "composition",
+    "arm": "world",
     "root": "the-world"
    }
   },
@@ -138,9 +138,9 @@
   }
  },
  "ai-session-experience": {
-  "default": "composition",
+  "default": "ai_session_experience",
   "modules": {
-   "composition": "hubofhubs.consciousness.ai_session_experience.flow"
+   "ai_session_experience": "hubofhubs.consciousness.ai_session_experience.flow"
   }
  },
  "assembler": {
@@ -231,14 +231,14 @@
   }
  },
  "critical-thinking": {
-  "default": "composition",
+  "default": "critical_thinking",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
    "p": null,
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "composition": "hubofhubs.intelligence.critical_thinking.flow"
+   "critical_thinking": "hubofhubs.intelligence.critical_thinking.flow"
   }
  },
  "decision-check": {
@@ -496,14 +496,14 @@
   }
  },
  "model-plumbing": {
-  "default": "via_vendor",
+  "default": "model_plumbing",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
    "p": null,
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "via_vendor": "hubofhubs.world.model_plumbing.via_vendor"
+   "model_plumbing": "hubofhubs.world.model_plumbing.via_vendor"
   }
  },
  "model-tier-chooser": {
@@ -742,9 +742,9 @@
   }
  },
  "the-body": {
-  "default": "composition",
+  "default": "body",
   "modules": {
-   "composition": "hubofhubs.body.flow"
+   "body": "hubofhubs.body.flow"
   }
  },
  "the-consciousness": {
@@ -799,15 +799,15 @@
   }
  },
  "the-tools": {
-  "default": "composition",
+  "default": "tools",
   "modules": {
-   "composition": "hubofhubs.world.tools.flow"
+   "tools": "hubofhubs.world.tools.flow"
   }
  },
  "the-world": {
-  "default": "composition",
+  "default": "world",
   "modules": {
-   "composition": "hubofhubs.world.flow"
+   "world": "hubofhubs.world.flow"
   }
  },
  "vendor-model-caller": {

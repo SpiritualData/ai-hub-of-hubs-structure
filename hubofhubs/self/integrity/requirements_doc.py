@@ -55,12 +55,15 @@ def arm_cells(items) -> Dict[str, List[str]]:
 
 def arm_names() -> Dict[str, str]:
     """``{solution id:arm: "Part name, Arm name"}`` from the records of a checkout, so the table is read by names; empty in an installed package."""
-    from esoi import read_tree
-    root = Path(__file__).resolve().parents[3] / "esoi"
+    import esoi
+    root = Path(__file__).resolve().parents[3]
+    if not (root / "esoi.toml").is_file():
+        return {}
     try:
-        parts = {r["solution_id"]: r["name"] for r in read_tree(root, "solutions.csv")}
-        arms = read_tree(root, "implementations.csv")
-    except (OSError, KeyError, ValueError):
+        registry = esoi.load(esoi.config.load(start=root))     # read through the registry: a sub-intent is derived as the implementation of its parent solution
+        parts = {r["solution_id"]: r["name"] for r in registry.every_solution()}
+        arms = registry.implementations
+    except (OSError, KeyError, ValueError, AttributeError):
         return {}
     return {r["implementation_id"]: ", ".join(x for x in (parts.get(r["solution_id"], ""), r.get("name", "")) if x) for r in arms}
 

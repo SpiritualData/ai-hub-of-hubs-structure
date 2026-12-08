@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
+- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`)
 
 ## Where to go next
 

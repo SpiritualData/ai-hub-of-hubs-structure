@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hubofhubs import AssemblyConfig, AssemblyError, assemble, resolve
 from hubofhubs.world.learning.research_freshness_reader import registry  # noqa: E402
 from hubofhubs.self.assembler.resolution import HUB  # noqa: E402
+import esoi  # noqa: E402
 from esoi import read_tree  # noqa: E402
 import importlib  # noqa: E402
 from hubofhubs.body.internal_context.card_store.card import Card  # noqa: E402
@@ -19,7 +20,7 @@ from support import ROOT  # noqa: E402
 HUB.prepare()
 SEATS = {HUB.solution_of(c): c for module in HUB.modules for c in vars(importlib.import_module(module)).values() if isinstance(c, type) and HUB.solution_of(c)}
 SOLUTIONS = read_tree(ROOT / "esoi", "solutions.csv")
-IMPLEMENTATIONS = read_tree(ROOT / "esoi", "implementations.csv")
+IMPLEMENTATIONS = esoi.load(esoi.config.load(start=ROOT)).implementations   # a sub-intent is derived as the implementation of its parent solution, so it is read through the registry
 
 
 def test_the_interface_modules_hold_only_protocol_classes_and_imports():
@@ -60,7 +61,7 @@ def test_external_seats_are_consumer_provided_and_have_no_default():
     # web-search and vendor-model-caller are external systems, but a metric selected a default arm for each (it still needs a key or an option)
     assert "external" in registry.split(by["web-search"]["tags"]) and by["web-search"]["selected"] == "gemini"
     # model-plumbing: the hub ships an arm over vendor-model-caller, which is the consumer-provided seat it needs
-    assert by["model-plumbing"]["selected"] == "via_vendor"
+    assert by["model-plumbing"]["selected"] == "model_plumbing"
     assert "external" in registry.split(by["vendor-model-caller"]["tags"]) and by["vendor-model-caller"]["selected"] == "multi_provider"      # the metric selects the router; the consumer passes its providers
 
 

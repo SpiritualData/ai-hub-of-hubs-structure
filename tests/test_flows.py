@@ -159,7 +159,7 @@ def test_response_quality_takes_the_resolved_profile_and_judges_only_the_criteri
 
 
 def test_critical_thinking_resolves_the_profile_and_reports_goal_and_quality_steps():
-    arm = hubofhubs.resolve("critical-thinking", "composition")
+    arm = hubofhubs.resolve("critical-thinking", "critical_thinking")
     from hubofhubs.intelligence.critical_thinking.response_quality.evidence_check import EvidenceCheck
 
     part = arm(Absent(), Absent(), Absent(), EvidenceCheck(), Absent(), Absent())

@@ -25,7 +25,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| AI Session Experience | `ai-session-experience` | `hubofhubs.run("ai-session-experience", ...)` | One session, three views (`composition`) | Scripted sessions right on every surface, with the structure in view |
+| AI Session Experience | `ai-session-experience` | `hubofhubs.run("ai-session-experience", ...)` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
 | Feedback Learning | `feedback-learning` | `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
 | Judgment Calls | `judgment-calls` | `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
 | Prioritization | `prioritization` | `hubofhubs.run("prioritization", ...)` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
@@ -81,15 +81,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Asking by one fixed rule (`hprob-ai-asks-on-one-fixed-rule`): Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
-- Feedback forgotten (`hprob-feedback-is-forgotten`): In many assistants a correction changes the next reply but is not kept, so the person has to give it again.
-- Requests from unseen places (`hprob-requests-come-from-places-the-system-cannot-see`): People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
-- A person cannot work with the AI while it works (`hprob-a-person-cannot-work-with-the-ai-while-it-works`): While the AI works the person cannot see what it reads, changes and runs or which helper is acting, cannot stop it without losing the work, resume it, send a correction and see it taken up, or approve a risky step before it happens, and each surface and harness does this differently.
-- A representative forgets its own past (`hprob-a-representative-forgets-its-own-past`): An AI representative that works for several people across many projects keeps no history of its own (what it was asked, what it produced, which sources it used, how it was corrected), so each request meets a stranger; and what it does keep can reach an asker who may not see the project it came from.
-- Priorities implied, not stated (`hprob-priorities-are-implied-not-stated`): People often imply their priorities instead of stating them, so an AI weighs everything the same or guesses.
-- Asks reach a person in arrival order (`hprob-asks-arrive-in-arrival-order`): The questions, decisions and approvals an AI puts to a person reach them in the order they arrived, whatever each one unblocks, so the answer that would free five waiting tasks sits behind a question nothing waits on, and a person with many open asks is shown all of them at once.
-- A person's milestones are a flat list (`hprob-goals-are-a-flat-list`): The milestones of the solutions of a person's intents (what each solution is to reach next, with its target time and what it depends on) are held as a flat list, so the AI cannot tell which matters most to the person: a milestone others depend on, one with a near target time and one the person said they care most about look alike, and the AI orders its own work and its questions without knowing.
-- Unasked work starts in the order it became due (`hprob-unasked-work-starts-in-due-order`): The work the AI is about to start unasked is started in the order it became due, so a daily chore can run before the report the person is waiting for.
+- Asking by one fixed rule (`hprob-ai-asks-on-one-fixed-rule`)
+- Feedback forgotten (`hprob-feedback-is-forgotten`)
+- Requests from unseen places (`hprob-requests-come-from-places-the-system-cannot-see`)
+- A person cannot work with the AI while it works (`hprob-a-person-cannot-work-with-the-ai-while-it-works`)
+- A representative forgets its own past (`hprob-a-representative-forgets-its-own-past`)
+- Priorities implied, not stated (`hprob-priorities-are-implied-not-stated`)
+- Asks reach a person in arrival order (`hprob-asks-arrive-in-arrival-order`)
+- A person's milestones are a flat list (`hprob-goals-are-a-flat-list`)
+- Unasked work starts in the order it became due (`hprob-unasked-work-starts-in-due-order`)
 
 ### Ideals
 
@@ -107,7 +107,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| AI Session Experience | `ai-session-experience` | One session, three views (`composition`) | Scripted sessions right on every surface, with the structure in view |
+| AI Session Experience | `ai-session-experience` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
 | Feedback Learning | `feedback-learning` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
 | Judgment Calls | `judgment-calls` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
 | Prioritization | `prioritization` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
@@ -118,7 +118,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Implementation | Handle | Where | Sub-intent |
 |---|---|---|---|
-| One session, three views | `ai-session-experience:composition` | [hubofhubs/consciousness/ai_session_experience/flow.py](ai_session_experience/flow.py) | [ai_session_experience](ai_session_experience/README.md) |
 | Kept note | `feedback-learning:kept_note` | [hubofhubs/consciousness/feedback_learning/propose.py](feedback_learning/propose.py) |  |
 | Scoped record edit | `feedback-learning:scoped_record_edit` | [hubofhubs/consciousness/feedback_learning/propose.py](feedback_learning/propose.py) |  |
 | Ask about every risk | `judgment-calls:ask_every_time` | [hubofhubs/consciousness/judgment_calls/judgment.py](judgment_calls/judgment.py) |  |
@@ -127,6 +126,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | As given | `prioritization:as_given` | [hubofhubs/consciousness/prioritization/ordering.py](prioritization/ordering.py) |  |
 | Declared authority | `representatives:declared_authority` | [hubofhubs/consciousness/representatives/representatives.py](representatives/representatives.py) |  |
 | Every declared source | `request-intake:every_declared_source` | [hubofhubs/consciousness/request_intake/intake.py](request_intake/intake.py) |  |
+| Working with the AI while it works | `ai-session-experience:ai_session_experience` | [hubofhubs/consciousness/ai_session_experience/flow.py](ai_session_experience/flow.py) | [ai_session_experience](ai_session_experience/README.md) |
 
 ### Metrics
 

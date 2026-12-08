@@ -85,11 +85,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Context too broad or missing (`hprob-context-too-broad-or-missing`): A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
-- Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`): A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
-- Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
-- Files without cards (`hprob-files-without-cards`): A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
-- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
+- Context too broad or missing (`hprob-context-too-broad-or-missing`)
+- Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`)
+- Local files are not yet context (`hprob-local-files-are-not-yet-context`)
+- Files without cards (`hprob-files-without-cards`)
+- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`)
 
 ### Ideals
 
@@ -161,6 +161,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Rare named file floor search with a mean units per file cap where no cap can be learned | `context-retriever:bm25_capped_outline_floorpathrare_memcap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_memcap.py](context_retriever/capped_outline_floorpathrare_memcap.py) |  |
 | Rare named file floor search that stops at the largest score drop where no floor can be learned | `context-retriever:bm25_capped_outline_floorpathrare_gap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_gap.py](context_retriever/capped_outline_floorpathrare_gap.py) |  |
 | Rare named file floor search that keeps the files above the largest drop between file scores where no floor can be learned | `context-retriever:bm25_capped_outline_floorpathrare_filegap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_filegap.py](context_retriever/capped_outline_floorpathrare_filegap.py) |  |
+| Outline search with full units only near the leading file | `context-retriever:bm25_capped_outline_floorpathrare_focus` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_focus.py](context_retriever/capped_outline_floorpathrare_focus.py) |  |
 | Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
 | The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |

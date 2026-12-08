@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../esoi/README.md) > The form and internal context of a system
 
-This sub-intent arises as the implementation `the-body:composition` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
+This sub-intent is an implementation of the solution `the-body` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
 
 ## How the solutions fit together
 
@@ -80,11 +80,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
-- System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
-- App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
-- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
-- Enduring integrations unused (`hprob-enduring-integrations-unused`): A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+- Picks go out of date (`HP3`)
+- System context not declared (`hprob-system-context-not-declared`)
+- App connections rebuilt by every product (`HP7`)
+- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`)
+- Enduring integrations unused (`hprob-enduring-integrations-unused`)
 
 ### Ideals
 

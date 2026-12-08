@@ -15,7 +15,7 @@ from hubofhubs.world.tools.file_reading.interface import FileReading
 from hubofhubs.world.tools.web_search.interface import SearchBackend
 
 
-@implementation("the-tools", "composition")
+@implementation("the-tools", "tools")
 class ToolsComposition:
     """Uses the tool of a category through the category's own entry point, refusing a category the Representative's authority does not allow. Web
     Search is needed to build it; the other categories are built on first use, so a request that needs no file, operation or agent never asks for one."""

@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the outside and interaction with it](../README.md) > Asking a model through one measured path
 
-This sub-intent arises as the implementation `model-plumbing:via_vendor` of its parent intent [`world`](../README.md). Opportunities: New models, vendors and prices appear outside the system, so the tier choice and the vendor adapters are improved by what is measured about them and not by what was configured once.
+This sub-intent is an implementation of the solution `model-plumbing` of its parent intent [`world`](../README.md). Opportunities: New models, vendors and prices appear outside the system, so the tier choice and the vendor adapters are improved by what is measured about them and not by what was configured once.
 
 ## How the solutions fit together
 
@@ -61,7 +61,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Every part picks its own model (`hprob-every-part-picks-its-own-model`): When each part that needs a model chooses and calls it its own way, tier choice, cost and failover are repeated in each part and drift apart.
+- Every part picks its own model (`hprob-every-part-picks-its-own-model`)
 
 ### Solutions
 

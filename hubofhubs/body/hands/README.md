@@ -38,9 +38,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Problems
 
-- App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
-- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
-- Enduring integrations unused (`hprob-enduring-integrations-unused`): A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+- App connections rebuilt by every product (`HP7`)
+- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`)
+- Enduring integrations unused (`hprob-enduring-integrations-unused`)
 
 ## Ideals
 

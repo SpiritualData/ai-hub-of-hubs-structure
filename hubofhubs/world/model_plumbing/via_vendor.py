@@ -14,7 +14,7 @@ class BudgetSpent(RuntimeError):
     """The goal record's budget has no model calls left."""
 
 
-@implementation("model-plumbing", "via_vendor")
+@implementation("model-plumbing", "model_plumbing")
 class ViaVendor:
     """Asks a model one question. ``tiers`` maps a tier name to a model id; a tier it does not list is looked up in the tier chooser's
     measured picks, and a name the chooser does not list is used as the model id itself. An empty tier uses ``default_tier``. ``system`` is an
