@@ -10,7 +10,7 @@
     "root": "the-body"
    },
    "consciousness": {
-    "arm": "composition",
+    "arm": "consciousness",
     "root": "the-consciousness"
    },
    "critical_thinking": {
@@ -18,7 +18,7 @@
     "root": "critical-thinking"
    },
    "higher_mind": {
-    "arm": "composition",
+    "arm": "higher_mind",
     "root": "higher-mind"
    },
    "hub-of-hubs": {
@@ -26,11 +26,11 @@
     "root": "the-self"
    },
    "intelligence": {
-    "arm": "composition",
+    "arm": "intelligence",
     "root": "the-intelligence"
    },
    "mind": {
-    "arm": "composition",
+    "arm": "mind",
     "root": "the-mind"
    },
    "model_plumbing": {
@@ -38,11 +38,11 @@
     "root": "model-plumbing"
    },
    "self": {
-    "arm": "composition",
+    "arm": "self",
     "root": "the-self"
    },
    "subconscious": {
-    "arm": "card_recall",
+    "arm": "subconscious",
     "root": "the-subconscious"
    },
    "tools": {
@@ -398,9 +398,9 @@
   }
  },
  "higher-mind": {
-  "default": "composition",
+  "default": "higher_mind",
   "modules": {
-   "composition": "hubofhubs.intelligence.higher_mind.flow"
+   "higher_mind": "hubofhubs.intelligence.higher_mind.flow"
   }
  },
  "intake-sources": {
@@ -748,21 +748,21 @@
   }
  },
  "the-consciousness": {
-  "default": "composition",
+  "default": "consciousness",
   "modules": {
-   "composition": "hubofhubs.consciousness.flow"
+   "consciousness": "hubofhubs.consciousness.flow"
   }
  },
  "the-intelligence": {
-  "default": "composition",
+  "default": "intelligence",
   "modules": {
-   "composition": "hubofhubs.intelligence.flow"
+   "intelligence": "hubofhubs.intelligence.flow"
   }
  },
  "the-mind": {
-  "default": "composition",
+  "default": "mind",
   "modules": {
-   "composition": "hubofhubs.intelligence.mind.flow"
+   "mind": "hubofhubs.intelligence.mind.flow"
   }
  },
  "the-science": {
@@ -782,20 +782,20 @@
   }
  },
  "the-self": {
-  "default": "composition",
+  "default": "self",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
    "p": null,
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "composition": "hubofhubs.self.respond"
+   "self": "hubofhubs.self.respond"
   }
  },
  "the-subconscious": {
-  "default": "card_recall",
+  "default": "subconscious",
   "modules": {
-   "card_recall": "hubofhubs.intelligence.subconscious.card_recall"
+   "subconscious": "hubofhubs.intelligence.subconscious.card_recall"
   }
  },
  "the-tools": {

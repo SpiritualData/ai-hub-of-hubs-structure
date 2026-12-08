@@ -93,7 +93,7 @@ at the repository root.
 | Guidance, Rule gate (`guidance:rule_gate`) | none | none | none | none | no |
 | Hands, Declaration only (`hands:declaration_only`) | none | none | none | none | no |
 | Hands, Declared and used (`hands:declared_and_used`) | none | none | none | none | no |
-| Higher Mind, Objectives, memory and guidance for one request (`higher-mind:composition`) | none | none | none | none | no |
+| Higher Mind, Objectives, memory and guidance for one request (`higher-mind:higher_mind`) | none | none | none | none | no |
 | Intake Sources, Folder of queued requests (`intake-sources:folder_queue`) | none | none | none | none | no |
 | Internal Context, Declared sources, cards kept and built from files (`internal-context:composition`) | none | none | none | none | no |
 | Intuition, What was taken for similar requests (`intuition:co_taken`) | none | none | none | none | no |
@@ -158,17 +158,17 @@ at the repository root.
 | Terminal Experience, Polished session (full-screen terminal with the settled screen rules) (`terminal-session:polished_session`) | none | none | `textual` via extra `textual` | none | no |
 | Terminal Experience, Textual session (full-screen terminal) (`terminal-session:textual_session`) | none | none | `textual` via extra `textual` | none | no |
 | Body, The form and internal context of a system (`the-body:body`) | none | none | none | none | no |
-| Consciousness, Representative, priorities and feedback (`the-consciousness:composition`) | none | none | none | none | no |
-| Intelligence, One request through the long view, the target, the Mind and the checks (`the-intelligence:composition`) | none | none | none | none | no |
-| Mind, The four parts of the Mind in order (`the-mind:composition`) | none | none | none | none | no |
+| Consciousness, Representative, priorities and feedback (`the-consciousness:consciousness`) | none | none | none | none | no |
+| Intelligence, One request through the long view, the target, the Mind and the checks (`the-intelligence:intelligence`) | none | none | none | none | no |
+| Mind, The four parts of the Mind in order (`the-mind:mind`) | none | none | none | none | no |
 | Science, OpenAlex keyword search (`the-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, OpenAlex keywords, rule rewrite (`the-science:openalex_keywords`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, OpenAlex keywords, model rewrite (`the-science:openalex_keywords_model`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, OpenAlex semantic search (`the-science:openalex_semantic`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Science, Semantic and web paper search (`the-science:openalex_semantic_and_web`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`httpx` via extra `web`<br>`filelock` via extra `locks` (optional)<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
 | Science, Web research (`the-science:web_research`) | none | none | `httpx` via extra `web`<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
-| The Self, Responds through every container (`the-self:composition`) | none | none | none | none | no |
-| Subconscious, Cards drawn by relevance from a store (`the-subconscious:card_recall`) | none | none | none | none | no |
+| The Self, Responds through every container (`the-self:self`) | none | none | none | none | no |
+| Subconscious, Cards drawn by relevance from a store (`the-subconscious:subconscious`) | none | none | none | none | no |
 | Tools, Using the tools of the outside world (`the-tools:tools`) | none | none | none | none | no |
 | World, Awareness of the outside and interaction with it (`the-world:world`) | none | none | none | none | no |
 | Vendor Model Caller, Anthropic provider (`vendor-model-caller:anthropic`) | none | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |

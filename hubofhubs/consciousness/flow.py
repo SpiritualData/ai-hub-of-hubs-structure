@@ -13,7 +13,7 @@ from hubofhubs.self.steps import DONE, listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("the-consciousness", "composition")
+@implementation("the-consciousness", "consciousness")
 class ConsciousnessComposition:
     """Adapts the system to a person: the Representative carries the person's authority and preferences, Request Intake takes in what people ask,
     Prioritization turns what the person implies into priorities, Judgment Calls decides when to ask, and Feedback Learning proposes edits that

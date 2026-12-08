@@ -24,7 +24,7 @@ def most_important(long_view: Mapping[str, Any]) -> Optional[Mapping[str, Any]]:
     return next((r for r in rows if str(r.get("id")) == str(first)), rows[0] if rows else None)
 
 
-@implementation("the-intelligence", "composition")
+@implementation("the-intelligence", "intelligence")
 class IntelligenceComposition:
     """One request through Intelligence: Higher Mind gives the long view, Critical Thinking translates the request into a target with a budget,
     the Subconscious prepares information, the Mind plans, delegates and writes, and Critical Thinking checks the goal and the response quality.

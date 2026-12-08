@@ -23,7 +23,7 @@ from hubofhubs.intelligence.subconscious.relevant_solutions.network import netwo
 from hubofhubs.self.steps import DONE, listing, skipped, take
 
 
-@implementation("the-subconscious", "card_recall")
+@implementation("the-subconscious", "subconscious")
 class CardRecall:
     """Recall built from the hub's parts, read through Internal Context: the cards the selected Context Retriever picks from the kept cards come first,
     then the cards Internal Context finds by the query's words, each card once."""

@@ -5,7 +5,7 @@ import ast
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-from esoi import implementation, read_tree, split_ids
+from esoi import implementation, read_implementations, read_tree, split_ids
 
 import hubofhubs
 
@@ -39,7 +39,7 @@ class RecordedRole:
                  code: Optional[Mapping[str, str]] = None, folder: Optional[Path] = None):
         folder = folder or records_folder()
         self.solutions = {r["solution_id"]: r for r in (solutions if solutions is not None else read_tree(folder, "solutions.csv"))}
-        self.implementations = list(implementations if implementations is not None else read_tree(folder, "implementations.csv"))
+        self.implementations = list(implementations if implementations is not None else read_implementations(folder))
         self.code = code
 
     def source(self, filepath: str) -> str:

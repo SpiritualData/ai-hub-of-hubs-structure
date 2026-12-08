@@ -10,7 +10,7 @@ from hubofhubs.self.steps import listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("higher-mind", "composition")
+@implementation("higher-mind", "higher_mind")
 class HigherMindComposition:
     """The long view for one request: the objectives it serves, which of their solution milestones matter most to the person (Prioritization orders the milestones,
     never this flow), what is remembered, and the nudge for the Planner."""

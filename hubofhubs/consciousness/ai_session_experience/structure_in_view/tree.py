@@ -24,9 +24,9 @@ RUNNING_FIRST = ("running", "failed", "unmet", "stopped", "met", "not_started")
 
 def load_tables(root: Any, results: str = "") -> Dict[str, List[Mapping[str, str]]]:
     """The records under ``root`` as tables, read as one tree, with the recorded results (``results``, default ``esoi/results.csv`` under the root)."""
-    from esoi import read_tree
+    from esoi import read_implementations, read_tree
     base = Path(str(root))
-    tables: Dict[str, List[Mapping[str, str]]] = {name: list(read_tree(base, name + ".csv")) for name in TABLES}
+    tables: Dict[str, List[Mapping[str, str]]] = {name: list(read_implementations(base) if name == "implementations" else read_tree(base, name + ".csv")) for name in TABLES}
     path = Path(results) if results else base / "esoi" / "results.csv"
     tables["results"] = list(csv.DictReader(path.open(encoding="utf-8"))) if path.is_file() else []
     return tables

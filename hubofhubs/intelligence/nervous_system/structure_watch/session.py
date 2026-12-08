@@ -30,9 +30,9 @@ def recent_runs(base: Path, structure: Mapping[str, Any], count: int = 6) -> Lis
 
 
 def structure_of(root: Any, runs: Optional[List[Mapping[str, Any]]] = None, now: str = "") -> Mapping[str, Any]:
-    from esoi import read_tree
+    from esoi import read_implementations, read_tree
     base = Path(str(root))
-    tables = {name: list(read_tree(base, name + ".csv")) for name in TABLES}
+    tables = {name: list(read_implementations(base) if name == "implementations" else read_tree(base, name + ".csv")) for name in TABLES}
     path = base / "esoi" / "results.csv"
     results = list(csv.DictReader(path.open(encoding="utf-8"))) if path.is_file() else []
     out = {"intent": base.name, "tables": tables, "results": results, "runs": list(runs or ()), "now": now or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

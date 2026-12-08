@@ -38,7 +38,7 @@ def stop_line(thought: Mapping[str, Any], decision: Mapping[str, Any]) -> str:
     return f"stopped after {thought.get('attempts', 1)} attempt(s) without meeting the goal ({reason})" + (f"; {asked}" if asked else "")
 
 
-@implementation("the-self", "composition")
+@implementation("the-self", "self")
 class SelfComposition:
     """The Self responds as the whole. Its flow, in order: Consciousness represents the person, Body describes where the system's data lives,
     Intelligence processes the request with the Representative's authority (World's tools do the outside work from there), Role Understanding states what

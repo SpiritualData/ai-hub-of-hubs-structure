@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../esoi/README.md) > [How the AI processes information](../README.md) > The long view across requests
 
-This sub-intent arises as the implementation `higher-mind:composition` of its parent intent [`intelligence`](../README.md). Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
+This sub-intent is an implementation of the solution `higher-mind` of its parent intent [`intelligence`](../README.md). Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
 
 ## How the solutions fit together
 

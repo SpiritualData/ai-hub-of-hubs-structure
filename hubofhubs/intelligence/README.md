@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../esoi/README.md) > How the AI processes information
 
-This sub-intent arises as the implementation `the-intelligence:composition` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: Long-term memory, objectives and guidance, and what comes to mind unasked, are opportunities beyond the parts that answer one request. Turning a request into a measured target, and judging quality against a profile, can each be improved without changing how a single request is answered.
+This sub-intent is an implementation of the solution `the-intelligence` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: Long-term memory, objectives and guidance, and what comes to mind unasked, are opportunities beyond the parts that answer one request. Turning a request into a measured target, and judging quality against a profile, can each be improved without changing how a single request is answered.
 
 ## How the solutions fit together
 
@@ -37,9 +37,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | Critical Thinking | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
-| Subconscious | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Cards drawn by relevance from a store (`card_recall`) | Right context admitted, none from another scope |
-| Mind | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | The four parts of the Mind in order (`composition`) | Answer quality per dollar and per second |
-| Higher Mind | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | Objectives, memory and guidance for one request (`composition`) | The long view survives between requests |
+| Subconscious | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
+| Mind | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
+| Higher Mind | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | The long view across requests (`higher_mind`) | The long view survives between requests |
 | Nervous System | `nervous-system` | `hubofhubs.run("nervous-system", 'delete the old backup folder')` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
 | Proactivity | `proactivity` | `hubofhubs.run("proactivity", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
 | Structure Watch | `structure-watch` | `hubofhubs.run("structure-watch", ...)` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
@@ -132,9 +132,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | Critical Thinking | `critical-thinking` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
-| Subconscious | `the-subconscious` | Cards drawn by relevance from a store (`card_recall`) | Right context admitted, none from another scope |
-| Mind | `the-mind` | The four parts of the Mind in order (`composition`) | Answer quality per dollar and per second |
-| Higher Mind | `higher-mind` | Objectives, memory and guidance for one request (`composition`) | The long view survives between requests |
+| Subconscious | `the-subconscious` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
+| Mind | `the-mind` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
+| Higher Mind | `higher-mind` | The long view across requests (`higher_mind`) | The long view survives between requests |
 | Nervous System | `nervous-system` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
 | Proactivity | `proactivity` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
 | Structure Watch | `structure-watch` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
@@ -143,9 +143,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Implementation | Handle | Where | Sub-intent |
 |---|---|---|---|
-| Cards drawn by relevance from a store | `the-subconscious:card_recall` | [hubofhubs/intelligence/subconscious/card_recall.py](subconscious/card_recall.py) | [subconscious](subconscious/README.md) |
-| Objectives, memory and guidance for one request | `higher-mind:composition` | [hubofhubs/intelligence/higher_mind/flow.py](higher_mind/flow.py) | [higher_mind](higher_mind/README.md) |
-| The four parts of the Mind in order | `the-mind:composition` | [hubofhubs/intelligence/mind/flow.py](mind/flow.py) | [mind](mind/README.md) |
 | Consent gate | `nervous-system:consent_gate` | [hubofhubs/intelligence/nervous_system/consent_gate.py](nervous_system/consent_gate.py) |  |
 | Ranked risk report | `nervous-system:ranked_report` | [hubofhubs/intelligence/nervous_system/ranked_report.py](nervous_system/ranked_report.py) |  |
 | Calendar periods and events | `proactivity:calendar_and_events` | [hubofhubs/intelligence/proactivity/triggers.py](proactivity/triggers.py) |  |
@@ -156,6 +153,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Best tier call | `structure-watch:best_tier_call` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
 | Findings only | `structure-watch:findings_only` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
 | Holding a request to a measure | `critical-thinking:critical_thinking` | [hubofhubs/intelligence/critical_thinking/flow.py](critical_thinking/flow.py) | [critical_thinking](critical_thinking/README.md) |
+| The long view across requests | `higher-mind:higher_mind` | [hubofhubs/intelligence/higher_mind/flow.py](higher_mind/flow.py) | [higher_mind](higher_mind/README.md) |
+| What the Mind sees and does for one request | `the-mind:mind` | [hubofhubs/intelligence/mind/flow.py](mind/flow.py) | [mind](mind/README.md) |
+| Finding and preparing information for the Mind | `the-subconscious:subconscious` | [hubofhubs/intelligence/subconscious/card_recall.py](subconscious/card_recall.py) | [subconscious](subconscious/README.md) |
 
 ### Metrics
 

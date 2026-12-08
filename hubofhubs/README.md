@@ -29,7 +29,7 @@ Keep every part working as one whole for one request.
 - Out of scope: How information is processed, where the system's data lives, what the outside offers and what each person wants.
 - Delegates to: the-intelligence, the-body, the-world, the-consciousness
 - Entry call: `hubofhubs.run("the-self", ...)`
-- Selected implementation: Responds through every container (`composition`)
+- Selected implementation: The parts working as one whole (`self`)
 - Metric: The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install
 - Implemented by: [`hubofhubs/self/__init__.py`](self/__init__.py), [`hubofhubs/self/assembler/__init__.py`](self/assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](self/assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](self/assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](self/assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](self/assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](self/assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](self/assembler/resolution.py) and 34 more
 
@@ -69,7 +69,7 @@ Turn one request and what is known into a response that meets its goal.
 - Out of scope: Where the system's data lives, the tools of the outside, and what a person wants (the Representative carries that).
 - Delegates to: the-body, the-world, the-consciousness
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
-- Selected implementation: One request through the long view, the target, the Mind and the checks (`composition`)
+- Selected implementation: How the AI processes information (`intelligence`)
 - Metric: A request is answered from what bears on it
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 302 more
 
@@ -87,7 +87,7 @@ Keep the system aligned with the humans and policies it works for.
 - Out of scope: Raising the risk signal, judging response quality against a profile, and storing what the system remembers.
 - Delegates to: the-intelligence, the-body
 - Entry call: `hubofhubs.run("the-consciousness", '')`
-- Selected implementation: Representative, priorities and feedback (`composition`)
+- Selected implementation: Adapting to the humans the system works with (`consciousness`)
 - Metric: A representative asks when the person would want to be asked
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 183 more
 
@@ -176,9 +176,6 @@ flowchart LR
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Hand-wired general agent framework | `the-self:hand_wired_agent_framework` | A team picks a general agent framework (for example LangChain, LlamaIndex or the OpenAI Agents SDK) and writes its own glue for models, search, memory and tools, with each part chosen by taste and tried together by hand. | no code yet |  |
-| Responds through every container | `the-self:composition` | Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World. | [`hubofhubs/self/respond.py`](self/respond.py) | selected |
-| One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality. | [`hubofhubs/intelligence/flow.py`](intelligence/flow.py) | selected |
-| Representative, priorities and feedback | `the-consciousness:composition` | Represents a person, resolves priorities and learns from feedback. | [`hubofhubs/consciousness/flow.py`](consciousness/flow.py) | selected |
 
 ## Metrics
 

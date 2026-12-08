@@ -48,10 +48,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | World | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self | `the-self` | `hubofhubs.run("the-self", ...)` | Responds through every container (`composition`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| The Self | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
 | Body | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | One request through the long view, the target, the Mind and the checks (`composition`) | A request is answered from what bears on it |
-| Consciousness | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Representative, priorities and feedback (`composition`) | A representative asks when the person would want to be asked |
+| Intelligence | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ## Problems and ideals
 
@@ -124,20 +124,20 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | World | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self | `the-self` | Responds through every container (`composition`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| The Self | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
 | Body | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence | `the-intelligence` | One request through the long view, the target, the Mind and the checks (`composition`) | A request is answered from what bears on it |
-| Consciousness | `the-consciousness` | Representative, priorities and feedback (`composition`) | A representative asks when the person would want to be asked |
+| Intelligence | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ### Implementations
 
 | Implementation | Handle | Where | Sub-intent |
 |---|---|---|---|
 | Hand-wired general agent framework | `the-self:hand_wired_agent_framework` |  |  |
-| Responds through every container | `the-self:composition` | [hubofhubs/self/respond.py](../hubofhubs/self/respond.py) | [self](../hubofhubs/self/README.md) |
-| One request through the long view, the target, the Mind and the checks | `the-intelligence:composition` | [hubofhubs/intelligence/flow.py](../hubofhubs/intelligence/flow.py) | [intelligence](../hubofhubs/intelligence/README.md) |
-| Representative, priorities and feedback | `the-consciousness:composition` | [hubofhubs/consciousness/flow.py](../hubofhubs/consciousness/flow.py) | [consciousness](../hubofhubs/consciousness/README.md) |
 | The form and internal context of a system | `the-body:body` | [hubofhubs/body/flow.py](../hubofhubs/body/flow.py) | [body](../hubofhubs/body/README.md) |
+| Adapting to the humans the system works with | `the-consciousness:consciousness` | [hubofhubs/consciousness/flow.py](../hubofhubs/consciousness/flow.py) | [consciousness](../hubofhubs/consciousness/README.md) |
+| How the AI processes information | `the-intelligence:intelligence` | [hubofhubs/intelligence/flow.py](../hubofhubs/intelligence/flow.py) | [intelligence](../hubofhubs/intelligence/README.md) |
+| The parts working as one whole | `the-self:self` | [hubofhubs/self/respond.py](../hubofhubs/self/respond.py) | [self](../hubofhubs/self/README.md) |
 | Awareness of the outside and interaction with it | `the-world:world` | [hubofhubs/world/flow.py](../hubofhubs/world/flow.py) | [world](../hubofhubs/world/README.md) |
 
 ### Metrics

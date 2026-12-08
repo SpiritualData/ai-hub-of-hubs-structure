@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../esoi/README.md) > The parts working as one whole
 
-This sub-intent arises as the implementation `the-self:composition` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: An assembled system that checks itself, and parts that each state what they are for, are things a whole needs and rarely gets from its parts alone. Whoever builds on the hub gets them without writing the glue.
+This sub-intent is an implementation of the solution `the-self` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: An assembled system that checks itself, and parts that each state what they are for, are things a whole needs and rarely gets from its parts alone. Whoever builds on the hub gets them without writing the glue.
 
 ## How the solutions fit together
 

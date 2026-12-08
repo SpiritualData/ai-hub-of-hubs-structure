@@ -4,7 +4,7 @@
 
 Breadcrumb: [Top](../../../esoi/README.md) > [How the AI processes information](../README.md) > What the Mind sees and does for one request
 
-This sub-intent arises as the implementation `the-mind:composition` of its parent intent [`intelligence`](../README.md). Opportunities: What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
+This sub-intent is an implementation of the solution `the-mind` of its parent intent [`intelligence`](../README.md). Opportunities: What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
 
 ## How the solutions fit together
 

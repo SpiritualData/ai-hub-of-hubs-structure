@@ -25,7 +25,7 @@ def failed_pieces(results: Sequence[Mapping[str, Any]]) -> List[Mapping[str, Any
     return [r for r in results if r.get("refused") or r.get("error") or r.get("met") is False]
 
 
-@implementation("the-mind", "composition")
+@implementation("the-mind", "mind")
 class MindComposition:
     """The Mind for one request, in order: Context Intake, Resolve a Reference (each phrase the prepared context lists with its candidates), the Planner, Route a Request
     (what the plan asks of the system), Delegation and the Response Writer. A phrase that does not clearly name one candidate, and a request that cannot be acted on yet

@@ -126,7 +126,7 @@ class Absent:
 
 def test_a_piece_whose_risk_cannot_be_checked_is_not_handed_on():
     delegation = Delegation()
-    mind = hubofhubs.resolve("the-mind", "composition")(Intake(), Planner(), delegation, Writer(), Absent(), Judgment())
+    mind = hubofhubs.resolve("the-mind", "mind")(Intake(), Planner(), delegation, Writer(), Absent(), Judgment())
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
     assert [s["status"] for s in out["steps"] if s["solution"] == "nervous-system"] == ["pending", "pending"]
@@ -274,7 +274,7 @@ def test_a_failed_worker_is_never_met_and_a_refused_one_is_not_either():
 
 def test_a_piece_nobody_decided_on_is_not_handed_on_and_a_missing_judgment_is_never_proceed():
     delegation = Delegation()
-    mind = hubofhubs.resolve("the-mind", "composition")(Intake(), Planner(), delegation, Writer(), Watch(), Absent())
+    mind = hubofhubs.resolve("the-mind", "mind")(Intake(), Planner(), delegation, Writer(), Watch(), Absent())
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
     assert [r["refused"] for r in out["results"] if r.get("refused")] == ["no decision could be made", "no decision could be made"]
