@@ -1,6 +1,6 @@
 # AI Hub of Hubs Structure
 
-**AI builders have consistent interfaces for whatever the current best AI solutions are, to adapt only what is unique to their project.**
+Vision: **AI builders have consistent interfaces for whatever the current best AI solutions are, to adapt only what is unique to their project.**
 
 **Every day, the structure identifies the latest AI tools, code and models, measures each one as an alternative for the job (solution) it could do, and automatically uses the alternative that job's metric picks: a newcomer takes over when it wins clearly on the cases that decide, and a near tie keeps the cheaper one.**
 
