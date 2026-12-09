@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.8 (2026-12-09)
+
+Carries everything since 0.7.7 so consumers can pin one tag: Muscle Memory under Body (`DeclaredOperations`: the operations a system declares and the reply each supports, recalled for a request) and Neural Pathways under the Subconscious (`StrengthenedPaths`: the reads and tool calls similar earlier requests took and that met their goal, strengthened by repetition and fenced by scope tags), which quest-ai-runner 0.7.10 imports; sub-intents recorded as implementations of their parent solution (esoi record template 7).
+
 ## 0.7.7 (2026-12-04)
 
 Release run (2026-12-04): carries everything since 0.7.6 so consumers can pin one tag, including `judge_finished` and `SeverityPolicy` (Judgment Calls: whether a finished output needs a person, quest-backend imports them), the research turn budget, requested-figures judgments and blocked hosts for web results.
