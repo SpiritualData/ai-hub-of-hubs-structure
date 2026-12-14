@@ -16,7 +16,7 @@
 
 ### hub-of-hubs
 
-<!-- esoi-base: name=f1a9cc72 vision_statement=301d8c96 opportunities=6d698a1b solution_coherence=7730ad56 overall_solution_id=08cfa55d -->
+<!-- esoi-base: name=f1a9cc72 vision_statement=301d8c96 opportunities=6d698a1b solution_coherence=70acf76b overall_solution_id=08cfa55d -->
 
 **Name**: The best parts for AI intelligence, assembled and proven
 
@@ -24,7 +24,7 @@
 
 **Opportunities**: Any product that needs an AI grounded in a person's or a team's own goals can start from the assembled whole, and a production consumer is the hardest test of the assembly. A method that needs judgement gets its intelligence here once, for every project that uses the method.
 
-**Solution coherence**: The AI Hub of Hubs holds every AI call and every judgement an AI makes that more than one project could use, so whatever is built on it adds only what is its own. A product (an application with its own users and data) declares its data, its operations and its wording. A method (a way of working, such as a design framework) states the questions it wants judged and receives answers with who gave them. Five solutions make one working AI. Body fits the hub to a particular system from that system's own declarations. Consciousness keeps the AI aligned with the people it works for: who it acts for, what they would want to be asked, and what their corrections change. Intelligence turns one request and what is known into a response that meets its measure. World brings in what lies outside the system (models, tools and public science) and uses the best available of each. The Self runs every request through the other four in one declared flow: it asks Consciousness who the request is for, asks Body where the system's data lives, and hands the request to Intelligence, which draws on World. It then keeps the record of the run in Body, checks what the whole says it did against that record, and asks Consciousness to learn from the person's feedback.
+**Solution coherence**: The AI Hub of Hubs holds every AI call and every judgement an AI makes that more than one project could use, so whatever is built on it adds only what is its own. A product (an application with its own users and data) declares its data, its operations and its wording. A method (a way of working, such as a design framework) states the questions it wants judged and receives answers with who gave them. Five solutions make one working AI. Body fits the hub to a particular system from that system's own declarations. Consciousness keeps the AI aligned with the people it works for: who it acts for, what they would want to be asked, and what their corrections change. Intelligence turns one request and what is known into a response that meets its measure. World brings in what lies outside the system (models, tools and public science) and uses the best available of each. The Self runs every request through the other four in one declared flow. The Self first learns from Consciousness who the request is for. The Self then reads from Body where the system's data lives, and keeps the record of the run there. The Self hands the request to Intelligence, and The Self asks World for what lies outside the system when a response needs it. Last, The Self checks what the whole says it did against the record.
 
 **Overall solution id**: [the-self](../hubofhubs/SPECS.md#the-self) (The Self)
 

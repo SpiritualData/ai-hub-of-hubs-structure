@@ -9,6 +9,7 @@ from hubofhubs.consciousness.prioritization.interface import Prioritizing
 from hubofhubs.consciousness.representatives.interface import Representing
 from hubofhubs.consciousness.request_intake.interface import RequestIntaking
 from hubofhubs.consciousness.ai_session_experience.interface import SessionExperiencing
+from hubofhubs.consciousness.simulated_people.interface import Casting
 from hubofhubs.self.steps import DONE, listing, skipped, take
 from hubofhubs.self.steps import done
 
@@ -21,14 +22,22 @@ class ConsciousnessComposition:
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, representatives: Lazy[Representing], priorities: Lazy[Prioritizing], judgment: Lazy[JudgmentCalling],
-                 feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None):
+                 feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None,
+                 casting: Lazy[Casting] = None):
         self.representatives, self.priorities, self.judgment, self.feedback, self.esoi = representatives, priorities, judgment, feedback, esoi
-        self.intake, self.session = intake, session
+        self.intake, self.session, self.casting = intake, session, casting
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
         who = take(self.representatives, "representatives", representative=person, person=person)
         weighed = take(self.priorities, "prioritization", person=person)
         return {"person": person, "representative": done(who) or {"person": person}, "priorities": done(weighed), "steps": listing([who, weighed])}
+
+    def stand_in(self, role: str, population: Mapping[str, Any], count: int = 1, examples: Sequence[Mapping[str, Any]] = (),
+                 seed: int = 0) -> Mapping[str, Any]:
+        """The people a measurement needs when the real ones cannot be asked: a cast of ``count`` simulated people of ``role`` drawn from ``population``,
+        each a Representative declaration marked as simulated."""
+        cast = take(self.casting, "simulated-people", role=role, population=population, count=count, examples=examples, seed=seed)
+        return {"people": list(done(cast) or []), "steps": listing([cast])}
 
     def receive(self, person: str = "") -> Sequence[Mapping[str, Any]]:
         return list(done(take(self.intake, "request-intake", person=person)) or [])
