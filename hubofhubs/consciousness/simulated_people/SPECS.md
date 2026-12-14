@@ -125,7 +125,7 @@
 
 ### simulated-people:attribute_grid_cast
 
-<!-- esoi-base: solution_id=6c34e6bf name=e369595d description=f066d247 advantages=29a8bb15 disadvantages=95931529 artifacts=b608e088 -->
+<!-- esoi-base: solution_id=6c34e6bf name=e369595d description=f066d247 advantages=29a8bb15 disadvantages=95931529 artifacts=b608e088 uses_solution_ids=a154addd -->
 
 **Solution id**: [simulated-people](#simulated-people) (Simulated People)
 
@@ -140,7 +140,10 @@
 **Artifacts**:
 - [hubofhubs/consciousness/simulated_people/attribute_grid_cast.py](attribute_grid_cast.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids**:
+- [model-plumbing](../../world/SPECS.md#model-plumbing) (Model Plumbing)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ### simulated-people:free_cast
 

@@ -93,7 +93,7 @@
 
 ### metric-translation:milestone_tier
 
-<!-- esoi-base: solution_id=745f36ee name=6559f689 description=13442342 advantages=5ea2d30d disadvantages=0cdf45a3 artifacts=c8a067eb -->
+<!-- esoi-base: solution_id=745f36ee name=6559f689 description=13442342 advantages=5ea2d30d disadvantages=0cdf45a3 artifacts=c8a067eb uses_solution_ids=a154addd -->
 
 **Solution id**: [metric-translation](#metric-translation) (Metric Translation)
 
@@ -108,7 +108,10 @@
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/metric_translation/milestone_tier.py](milestone_tier.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids**:
+- [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
 

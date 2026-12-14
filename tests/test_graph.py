@@ -68,8 +68,8 @@ def test_external_seats_are_consumer_provided_and_have_no_default():
 def test_the_default_install_builds_every_seat_that_has_a_default_arm():
     system = assemble(AssemblyConfig(solutions=("card-store", "model-tier-chooser", "research-freshness-reader")))
     assert system.solutions() == ["card-store", "model-tier-chooser", "research-freshness-reader"]
-    with pytest.raises((AssemblyError, ValueError), match="web-search|the-science|context-assembler|file-editing|root="):
-        assemble(AssemblyConfig())      # the strict form refuses a selected arm whose need is unmet
+    with pytest.raises((AssemblyError, ValueError), match="has an unmet requirement|needs option"):      # the strict form refuses a selected arm whose need is unmet, whichever is reached first
+        assemble(AssemblyConfig())
     assert isinstance(system["card-store"], LocalCardStore)
 
 
@@ -93,7 +93,8 @@ def test_external_seats_fail_at_startup_unless_provided():
     with pytest.raises(AssemblyError, match="vendor-model-caller .multi_provider. needs option"):      # the selected router needs the consumer's providers
         assemble(AssemblyConfig(solutions=("vendor-model-caller",)))
     assert type(assemble(AssemblyConfig(solutions=("vendor-model-caller",), selections={"vendor-model-caller": "claude_cli"}))["vendor-model-caller"]).__name__ == "ClaudeCliProvider"   # a keyless arm needs only the claude executable, when a consumer picks it
-    assert "gemini" in assemble(AssemblyConfig(solutions=("web-search",))).reasons[0]   # a default arm is built lazily; its key is read when it searches
+    with pytest.raises(AssemblyError, match="web-search .gemini. has an unmet requirement"):      # the start is refused before any part is built, the default arm included
+        assemble(AssemblyConfig(solutions=("web-search",)))
 
 
 def test_sync_uses_check_passes_on_the_repository():
@@ -121,4 +122,5 @@ def test_know_the_world_is_a_seat_whose_arm_needs_a_search_backend():
     assert isinstance(arm, SEATS["the-science"]) and arm.describe() == "web search via toy"
     observation = arm.search("a question")
     assert observation.kind != "error" and "https://example.com/a" in observation.text
-    assert "gemini" in assemble(config)["the-science"].describe()   # with none provided the need falls to the hub's selected search arm
+    with pytest.raises(AssemblyError, match="web-search .gemini. has an unmet requirement"):      # with none provided the need falls to the hub's selected search arm, refused at startup
+        assemble(config)

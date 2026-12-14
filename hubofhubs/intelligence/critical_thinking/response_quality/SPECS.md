@@ -209,7 +209,7 @@
 
 ### response-quality:levelled_rating
 
-<!-- esoi-base: solution_id=8f52b97e name=07e7893b description=0fb740d2 advantages=7525e53e disadvantages=e8272e8e artifacts=6671cc1d -->
+<!-- esoi-base: solution_id=8f52b97e name=07e7893b description=0fb740d2 advantages=7525e53e disadvantages=e8272e8e artifacts=6671cc1d uses_solution_ids=a154addd -->
 
 **Solution id**: [response-quality](#response-quality) (Response Quality)
 
@@ -224,7 +224,10 @@
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py](levelled_rating.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids**:
+- [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
 

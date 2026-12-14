@@ -21,8 +21,9 @@ def restore_registry():
     yield
     for name in [m for m in sys.modules if m not in modules and m.split(".")[0] == "hubofhubs"]:
         sys.modules.pop(name)   # an arm module imported in a test declares itself again when the next test imports it
-    for key in [k for k in selection.REGISTRY if k not in before]:
-        selection.REGISTRY.pop(key)
+    for key in [k for k in selection.REGISTRY if k not in before and k[0] == "hubofhubs"]:
+        selection.REGISTRY.pop(key)   # only hubofhubs modules are popped from sys.modules above, so only its declarations are volatile; a
+        # library solution (scope "esoi") lazily imported for the first time inside a test stays imported and must stay declared too
     for key, (impls, replaced, interface, origin) in before.items():
         entry = selection.REGISTRY[key]
         entry.implementations, entry.replaced, entry.interface, entry.origin = dict(impls), set(replaced), interface, origin

@@ -18,9 +18,9 @@ NOT_IN_FOLDER = "is not in the folder"
 NO_SOURCE = "is in no source file"
 COULD_NOT_VERIFY = "could not be verified"
 ABSOLUTE_PATH = re.compile(r"(?<![\w.:/~-])/(?:[\w.@+-]+/)*[\w.@+-]+")
-# A block a sync tool pulls into a file and overwrites on every pull (``<!-- QAR:MANAGED:notes START -->`` ... ``END -->``): its text is the remote record's, not the
+# A block a sync tool pulls into a file and overwrites on every pull (``<!-- SYNC:MANAGED:notes START -->`` ... ``END -->``): its text is the remote record's, not the
 # session's, and the session cannot change it, so a figure or a file name inside it is no finding about what the session wrote.
-PULLED_BLOCK = re.compile(r"<!--\s*QAR:MANAGED:([\w-]+)\s+START\s*-->.*?<!--\s*QAR:MANAGED:\1\s+END\s*-->", re.S)
+PULLED_BLOCK = re.compile(r"<!--\s*SYNC:MANAGED:([\w-]+)\s+START\s*-->.*?<!--\s*SYNC:MANAGED:\1\s+END\s*-->", re.S)
 AGGREGATE_CUES = ("total", "sum ", "sums", "summed", "count", "number of", "overall", "average", "mean", "aggregate", "altogether", "combined", "computed", "calculated",
                   "all together", "in all", "across")
 ASKED_CUES = ("how many", "how much", "convert", "percent", "difference", "largest", "smallest", "most ", "least ", "per ", "rate", "latest", "current", "tally")

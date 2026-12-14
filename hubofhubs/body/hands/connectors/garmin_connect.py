@@ -116,7 +116,7 @@ def _token_from(text: str) -> str:
     raise GarminError("token exchange response had no access_token field")
 
 
-# --- normalization: what Quest records, not Garmin's raw shape ----------------------------------------------------------------
+# --- normalization: what the consumer records, not Garmin's raw shape ----------------------------------------------------------------
 
 def _seconds(value: Any) -> Optional[int]:
     return int(value) if isinstance(value, (int, float)) else None
@@ -155,7 +155,7 @@ def normalize_activity(item: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 def sleep_records(client: GarminPersonalClient, start: Any, end: Any) -> List[Dict[str, Any]]:
-    """Sleep for each night from start to end inclusive, one daily call per night (the single-day endpoint is the one used for Quest)."""
+    """Sleep for each night from start to end inclusive, one daily call per night (the single-day endpoint is the one used here)."""
     s, e = _day(start), _day(end)
     out: List[Dict[str, Any]] = []
     day = s

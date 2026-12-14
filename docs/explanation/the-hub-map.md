@@ -174,6 +174,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Research Freshness Reader | Learning | 0 | 0 | 0 | none | `research-freshness-reader` |
 | Consciousness | the hub | 0 | 0 | 0 | none | `the-consciousness` |
 | Representatives | Consciousness | 0 | 0 | 0 | none | `representatives` |
+| Simulated People | Consciousness | 0 | 0 | 0 | none | `simulated-people` |
 | Judgment Calls | Consciousness | 1 | 1 | 4 | 2026-10-30 | `judgment-calls` |
 | Feedback Learning | Consciousness | 0 | 0 | 0 | none | `feedback-learning` |
 | Prioritization | Consciousness | 0 | 0 | 0 | none | `prioritization` |

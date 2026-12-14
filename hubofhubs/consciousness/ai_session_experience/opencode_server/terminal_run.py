@@ -1,5 +1,5 @@
 """Running the full-screen client on the person's terminal and leaving its own closing text out of the scrollback. When the client exits it prints a "Continue  opencode -s <id>" box
-after it leaves the alternate screen; that is the client's own resume command, and the program that hosts the session has its own (``qar --resume <id>``), so the box would show a command that
+after it leaves the alternate screen; that is the client's own resume command, and the program that hosts the session has its own (``consumer-cli --resume <id>``), so the box would show a command that
 reopens the wrong thing. The client runs on a pseudo-terminal this module relays byte for byte (input, output, window size), except that once the client has left the alternate screen only its
 terminal-control sequences are passed on (the cursor and colours are restored) and the first printed text after them is dropped. Standard library only; with no terminal on this side the client
 simply runs as a child process."""

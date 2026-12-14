@@ -39,7 +39,37 @@ at the repository root.
 | Context Retriever, Learned reranker that can say nothing (`context-retriever:abstaining_learned`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Hybrid that prefers newer items (`context-retriever:abstaining_recency`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, BM25 over chunk text (`context-retriever:bm25_body`) | none | none | none | none | no |
+| Context Retriever, BM25 over chunk text that can say nothing (`context-retriever:bm25_body_silent`) | none | none | none | none | no |
+| Context Retriever, Silent BM25 with a cap of units per file (`context-retriever:bm25_body_silent_capped`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 shown without blank and comment lines (`context-retriever:bm25_body_silent_compact`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 that stops at a share of the best score (`context-retriever:bm25_body_silent_trimmed`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 with an outline tail on its own units (`context-retriever:bm25_capped_outline`) | none | none | none | none | no |
+| Context Retriever, Capped search that fills the room left with outlines (`context-retriever:bm25_capped_outline_fallback`) | none | none | none | none | no |
+| Context Retriever, Fallback outline search with a per-unit floor (`context-retriever:bm25_capped_outline_floor`) | none | none | none | none | no |
+| Context Retriever, Fallback outline search with a per-file floor (`context-retriever:bm25_capped_outline_floorfile`) | none | none | none | none | no |
+| Context Retriever, Floor outline search that stays silent in a corpus with no history (`context-retriever:bm25_capped_outline_floorgeneric`) | none | none | none | none | no |
+| Context Retriever, Fallback outline search with a floor per file kind (`context-retriever:bm25_capped_outline_floorkind`) | none | none | none | none | no |
+| Context Retriever, Fallback outline search with a floor and named files (`context-retriever:bm25_capped_outline_floorpath`) | none | none | none | none | no |
+| Context Retriever, Fallback outline search with a floor and rare named files (`context-retriever:bm25_capped_outline_floorpathrare`) | none | none | none | none | no |
+| Context Retriever, Rare named file floor search shown without blank and comment lines (`context-retriever:bm25_capped_outline_floorpathrare_compact`) | none | none | none | none | no |
+| Context Retriever, Rare named file floor search that keeps the files above the largest drop between file scores where no floor can be learned (`context-retriever:bm25_capped_outline_floorpathrare_filegap`) | none | none | none | none | no |
+| Context Retriever, Outline search with full units only near the leading file (`context-retriever:bm25_capped_outline_floorpathrare_focus`) | none | none | none | none | no |
+| Context Retriever, Rare named file floor search that stops at the largest score drop where no floor can be learned (`context-retriever:bm25_capped_outline_floorpathrare_gap`) | none | none | none | none | no |
+| Context Retriever, Rare named file floor search with a mean units per file cap where no cap can be learned (`context-retriever:bm25_capped_outline_floorpathrare_memcap`) | none | none | none | none | no |
+| Context Retriever, Rare named file floor search whose outline fill stops once the request words are shown (`context-retriever:bm25_capped_outline_floorpathrare_stop`) | none | none | none | none | no |
+| Context Retriever, Floor outline search that learns a silence floor from the corpus's own files (`context-retriever:bm25_capped_outline_floorself`) | none | none | none | none | no |
+| Context Retriever, Floor outline search that learns a silence floor from each file asking for the next (`context-retriever:bm25_capped_outline_floorturn`) | none | none | none | none | no |
+| Context Retriever, Capped search that outlines only files not yet shown (`context-retriever:bm25_capped_outline_newfile`) | none | none | none | none | no |
+| Context Retriever, Capped outline search that keeps each request word's first tail unit in full (`context-retriever:bm25_capped_outline_novel`) | none | none | none | none | no |
+| Context Retriever, Capped outline search that keeps the rarest request word's units in full (`context-retriever:bm25_capped_outline_rare`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 shown compacted and dedented (`context-retriever:bm25_compact_dedent`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 trimmed at a learned score share and shown compacted (`context-retriever:bm25_compact_trimmed`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 over contextual units (`context-retriever:bm25_contextual_capped`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 trimmed at a learned score share and shown dedented (`context-retriever:bm25_dedent_trimmed`) | none | none | none | none | no |
 | Context Retriever, BM25F over path, title and body (`context-retriever:bm25_fielded`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 with files ordered by summed evidence (`context-retriever:bm25_file_evidence`) | none | none | none | none | no |
+| Context Retriever, Compact dedented capped silent BM25 with an outline tail (`context-retriever:bm25_outline_tail`) | none | none | none | none | no |
+| Context Retriever, Capped silent BM25 that shows the unit covering most request words (`context-retriever:bm25_unit_coverage`) | none | none | none | none | no |
 | Context Retriever, BM25F over whole files (`context-retriever:bm25_whole_files`) | none | none | none | none | no |
 | Context Retriever, Dense bge-small vectors (`context-retriever:dense_bge_small`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Context Retriever, Local feature reranker (`context-retriever:feature_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
@@ -129,6 +159,8 @@ at the repository root.
 | Prioritization, Stated and carried fields (`prioritization:stated_fields`) | none | none | none | none | no |
 | Proactivity, Calendar periods and events (`proactivity:calendar_and_events`) | none | none | none | none | no |
 | Proactivity, Elapsed hours (`proactivity:elapsed_hours`) | none | none | none | none | no |
+| Proactivity, Incoming items standard (`proactivity:incoming_items_standard`) | none | none | none | none | no |
+| Proactivity, Standing instructions standard (`proactivity:standing_instructions_standard`) | none | none | none | none | no |
 | Proactivity, Standing work standard (`proactivity:standing_work_standard`) | none | none | none | none | no |
 | File Reading, Folder reader (`read-files:folder_reader`) | none | none | none | none | no |
 | Relevant Solutions, Records index (`relevant-solutions:records_index`) | none | none | none | none | no |

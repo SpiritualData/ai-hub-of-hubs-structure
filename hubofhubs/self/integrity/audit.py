@@ -43,7 +43,7 @@ class PromptsAsData:
 
         every = walk(run.get("steps") or ())
         for row in every:
-            if row.get("status") not in ("done", "pending", "skipped"):
+            if row.get("status") not in ("done", "pending", "skipped", "unavailable"):
                 found.append(f"step {row.get('solution', '?')} has no status")
             elif row["status"] != "done" and not row.get("reason"):
                 found.append(f"step {row.get('solution', '?')} is {row['status']} and does not say why")

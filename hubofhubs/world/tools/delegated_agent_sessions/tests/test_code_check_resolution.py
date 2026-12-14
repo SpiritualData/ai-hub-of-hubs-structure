@@ -87,8 +87,8 @@ def test_a_dot_folder_and_a_parent_relative_path_are_found(tmp_path):
 
 
 def test_a_pulled_block_is_not_the_sessions_text(tmp_path):
-    """A QAR managed block is overwritten from Quest on every pull and no session can edit it, so its names and figures are no finding; the same name outside it still is."""
-    pulled = "<!-- QAR:MANAGED:notes START -->\n- note: see .eas/workflows/e2e-android.yml, 4,321 runs\n<!-- QAR:MANAGED:notes END -->\n"
+    """A synced managed block is overwritten from the remote record on every pull and no session can edit it, so its names and figures are no finding; the same name outside it still is."""
+    pulled = "<!-- SYNC:MANAGED:notes START -->\n- note: see .eas/workflows/e2e-android.yml, 4,321 runs\n<!-- SYNC:MANAGED:notes END -->\n"
     root = make(tmp_path, {"SYNC.md": pulled})
     assert unsupported(root, ["SYNC.md"]) == []
     root = make(tmp_path, {"SYNC.md": pulled + "My line: see .eas/workflows/e2e-android.yml\n"})

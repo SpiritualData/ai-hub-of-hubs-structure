@@ -15,7 +15,7 @@ pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/a
 >>> records = pathlib.Path(hubofhubs.__file__).parent        # the hub's own records: the files Body declares as the system's data
 >>> system = hubofhubs.assemble(options={"internal-context": {"root": str(records)}}, environ={})   # no key, no network
 >>> result = system["the-self"].respond("Explain what Judgment Calls decides for a person")
->>> print("[file consciousness/judgment_calls/README.md]" in result.answer)   # the answer is built from the files the retriever picked
+>>> print("[file consciousness/judgment_calls/solutions.csv]" in result.answer)   # the answer is built from the files the retriever picked
 True
 ```
 

@@ -113,7 +113,7 @@
 
 ### feedback-learning:recognised_correction
 
-<!-- esoi-base: solution_id=8b266870 name=26a083be description=ae8c90f0 advantages=8e9c9a95 disadvantages=c6c1f627 artifacts=f8ea1c9a -->
+<!-- esoi-base: solution_id=8b266870 name=26a083be description=ae8c90f0 advantages=8e9c9a95 disadvantages=c6c1f627 artifacts=f8ea1c9a uses_solution_ids=a154addd -->
 
 **Solution id**: [feedback-learning](#feedback-learning) (Feedback Learning)
 
@@ -128,7 +128,10 @@
 **Artifacts**:
 - [hubofhubs/consciousness/feedback_learning/recognised_correction.py](recognised_correction.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids**:
+- [model-plumbing](../../world/SPECS.md#model-plumbing) (Model Plumbing)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
 
 ## Metrics
 

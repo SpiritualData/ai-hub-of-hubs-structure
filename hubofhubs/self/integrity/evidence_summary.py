@@ -333,7 +333,7 @@ HUB_TREE = (
     ("model-plumbing", "the-world"), ("model-tier-chooser", "model-plumbing"), ("vendor-model-caller", "model-plumbing"),
     ("learning", "the-world"), ("research-freshness-reader", "learning"),
     ("the-consciousness", ""),
-    ("representatives", "the-consciousness"), ("judgment-calls", "the-consciousness"), ("feedback-learning", "the-consciousness"),
+    ("representatives", "the-consciousness"), ("simulated-people", "the-consciousness"), ("judgment-calls", "the-consciousness"), ("feedback-learning", "the-consciousness"),
     ("prioritization", "the-consciousness"), ("request-intake", "the-consciousness"),
     ("ai-session-experience", "the-consciousness"), ("terminal-session", "ai-session-experience"), ("frontend-interface", "ai-session-experience"),
     ("structure-in-view", "ai-session-experience"),
