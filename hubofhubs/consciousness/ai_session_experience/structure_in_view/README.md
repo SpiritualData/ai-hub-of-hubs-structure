@@ -27,16 +27,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Agents arranged by solution, records read on request | `structure-in-view:event_tree` | Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric. | [`hubofhubs/consciousness/ai_session_experience/structure_in_view/tree.py`](tree.py) | selected |
+| Agents arranged by solution, records read on request | `structure-in-view:event_tree` | Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric. | [`tree.py`](tree.py) | selected |
 | Whole delegation tree from the records (not built) | `structure-in-view:records_overlay` | Would draw the full hierarchy of the solution being worked on from delegates_to, and mark the solutions an agent is on, so a person sees the part not started yet. | no code yet |  |
 
 ## Metrics
 
-- Right solution per sub-agent, detail only when opened (`metric-structure-in-view`): leader `event_tree`, 20 of 20 cases
+- Right solution per sub-agent, detail only when opened (`metric-structure-in-view`): The tree shows each sub-agent on the solution it works on in the right hierarchy, stays free of field detail until a solution is opened, then carries that solution's named fields and connections, and an unknown solution is handled. (leader `event_tree`, 20 of 20 cases)
 
 ## Problems
 
-- The person cannot see how structure is in the work (`hprob-the-person-cannot-see-how-structure-is-in-the-work`)
+- The person cannot see how structure is in the work (`hprob-the-person-cannot-see-how-structure-is-in-the-work`): When sub-agents work on specific solutions, the person cannot tell which solutions are being worked on, which sub-agent is on which, what each does, or what a solution is for and how it connects, so the structure that guides the work is invisible while it runs.
 
 ## Ideals
 
@@ -47,5 +47,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Working with the AI while it works](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

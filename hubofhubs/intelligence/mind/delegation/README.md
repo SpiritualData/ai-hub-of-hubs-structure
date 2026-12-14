@@ -26,15 +26,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Route to Tools and Science | `delegation:to_tools` | Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker. | [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py) | selected |
+| Route to Tools and Science | `delegation:to_tools` | Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker. | [`delegation.py`](delegation.py) | selected |
 
 ## Metrics
 
-- Handoffs keep authority, budget and cancellation (`metric-work-delegation`)
+- Handoffs keep authority, budget and cancellation (`metric-work-delegation`): A piece goes to its worker only with the authority, within the budget and while the request is not cancelled; otherwise it is refused with the reason, and a stop reaches the worker's own hook.
 
 ## Problems
 
-- Handoff loses authority and done standard (`hprob-handoff-loses-authority-and-done-standard`)
+- Handoff loses authority and done standard (`hprob-handoff-loses-authority-and-done-standard`): A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
 
 ## Ideals
 
@@ -45,5 +45,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../../README.md)
 - Intent: [What the Mind sees and does for one request](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

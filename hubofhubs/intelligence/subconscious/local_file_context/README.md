@@ -44,15 +44,15 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Folder view and card builder, called as they are selected | `local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`hubofhubs/intelligence/subconscious/local_file_context/flow.py`](flow.py) | selected |
+| Folder view and card builder, called as they are selected | `local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`flow.py`](flow.py) | selected |
 
 ## Metrics
 
-- A working folder is ready as context (`metric-local-file-context`)
+- A working folder is ready as context (`metric-local-file-context`): The cards built from a folder serve the questions asked about it, and the files shown first are the ones the work needs, with nothing risky read.
 
 ## Problems
 
-- Local files are not yet context (`hprob-local-files-are-not-yet-context`)
+- Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
 
 ## Ideals
 
@@ -65,5 +65,6 @@ flowchart LR
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](cards_from_files/README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/folder_view](folder_view/README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

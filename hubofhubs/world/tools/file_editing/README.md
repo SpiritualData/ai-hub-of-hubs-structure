@@ -29,20 +29,21 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| One-call file edit | `file-editing:fast_edit` | Lands a bounded file edit in one model call, using the context already gathered. | [`hubofhubs/world/tools/file_editing/fast_edit.py`](fast_edit.py) | selected |
+| One-call file edit | `file-editing:fast_edit` | Lands a bounded file edit in one model call, using the context already gathered. | [`fast_edit.py`](fast_edit.py) | selected |
 
 ## Metrics
 
-- Goal met by its own tests (`metric-file-editing`): leader `fast_edit`, 30 of 30 cases
+- Goal met by its own tests (`metric-file-editing`): A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness. (leader `fast_edit`, 30 of 30 cases)
 
 ## Problems
 
-- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`)
+- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Using the tools of the outside world](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

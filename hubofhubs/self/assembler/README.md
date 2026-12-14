@@ -26,15 +26,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| One-call assembly of the whole hub | `assembler:zero_config` | Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm. | [`hubofhubs/self/assembler/zero_config.py`](zero_config.py) | selected |
+| One-call assembly of the whole hub | `assembler:zero_config` | Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm. | [`zero_config.py`](zero_config.py) | selected |
 
 ## Metrics
 
-- Whole assembly (`metric-assembler`)
+- Whole assembly (`metric-assembler`): Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
 
 ## Problems
 
-- Assembly judged part by part (`hprob-assembly-judged-part-by-part`)
+- Assembly judged part by part (`hprob-assembly-judged-part-by-part`): An assembled system is mostly measured part by part, and whole-system checks are usually hand-run demos, so few teams have a repeatable, recorded way to see whether it behaves as one capable assistant: knowing what it may do, asking before anything irreversible and saying truthfully what it did.
 
 ## Ideals
 
@@ -45,5 +45,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../README.md)
 - Intent: [The parts working as one whole](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

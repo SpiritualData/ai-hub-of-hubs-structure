@@ -30,18 +30,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rule gate | `guidance:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py) | selected |
-| Overlap only | `guidance:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py) |  |
-| Always nudge | `guidance:always_nudge` | Points at the first objective with a next target on every request. | [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py) |  |
+| Rule gate | `guidance:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`nudging.py`](nudging.py) | selected |
+| Overlap only | `guidance:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`nudging.py`](nudging.py) |  |
+| Always nudge | `guidance:always_nudge` | Points at the first objective with a next target on every request. | [`nudging.py`](nudging.py) |  |
 
 ## Metrics
 
-- A nudge that helps the Planner (`metric-planner-guidance`): leader `rule_gate`, 24 of 24 cases
+- A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome. (leader `rule_gate`, 24 of 24 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [The long view across requests](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

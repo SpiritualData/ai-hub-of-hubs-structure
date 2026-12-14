@@ -29,18 +29,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Split and route by cues | `planner:cue_router` | Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed. | [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py) | selected |
-| One piece, no worker | `planner:one_piece` | The whole request as one piece with no worker. | [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py) |  |
-| Plan by a model | `planner:model_planner` | Asks one model call, through Model Plumbing, to break the request into pieces and name the worker category of each from a closed list, reading the request, the context view, the target, the guidance and what failed last time; a reply that is not a usable plan raises an error and is never repaired by guessing. | [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py) |  |
+| Split and route by cues | `planner:cue_router` | Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed. | [`planning.py`](planning.py) | selected |
+| One piece, no worker | `planner:one_piece` | The whole request as one piece with no worker. | [`planning.py`](planning.py) |  |
+| Plan by a model | `planner:model_planner` | Asks one model call, through Model Plumbing, to break the request into pieces and name the worker category of each from a closed list, reading the request, the context view, the target, the guidance and what failed last time; a reply that is not a usable plan raises an error and is never repaired by guessing. | [`model_planner.py`](model_planner.py) |  |
 
 ## Metrics
 
-- Requests routed to the right worker (`metric-request-planner`): leader `cue_router`, 67 of 105 cases
+- Requests routed to the right worker (`metric-request-planner`): Each request goes to the worker category the seat that owns that kind of request measures on (web search, Science, file editing, or none). (leader `cue_router`, 67 of 105 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [What the Mind sees and does for one request](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

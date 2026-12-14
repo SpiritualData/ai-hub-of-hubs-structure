@@ -30,18 +30,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| File recall | `long-term-memory:file_recall` | One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled. | [`hubofhubs/intelligence/higher_mind/long_term_memory/recall.py`](recall.py) | selected |
-| Card Store recall | `long-term-memory:card_store_recall` | Items kept as cards in the Card Store (the person as the tag, the time as the source) and found with the store's own search one keyword at a time, ranked and aged like File recall. | [`hubofhubs/intelligence/higher_mind/long_term_memory/recall.py`](recall.py) |  |
-| Recent window | `long-term-memory:recent_window` | The person's newest retained items whatever the request says, as a chat history window gives. | [`hubofhubs/intelligence/higher_mind/long_term_memory/recall.py`](recall.py) |  |
+| File recall | `long-term-memory:file_recall` | One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled. | [`recall.py`](recall.py) | selected |
+| Card Store recall | `long-term-memory:card_store_recall` | Items kept as cards in the Card Store (the person as the tag, the time as the source) and found with the store's own search one keyword at a time, ranked and aged like File recall. | [`recall.py`](recall.py) |  |
+| Recent window | `long-term-memory:recent_window` | The person's newest retained items whatever the request says, as a chat history window gives. | [`recall.py`](recall.py) |  |
 
 ## Metrics
 
-- A later request uses what an earlier one learned (`metric-long-term-memory`): leader `file_recall`, 24 of 25 cases
+- A later request uses what an earlier one learned (`metric-long-term-memory`): A later request can use what an earlier one learned. (leader `file_recall`, 24 of 25 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [The long view across requests](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

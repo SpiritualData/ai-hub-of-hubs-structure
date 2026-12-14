@@ -26,16 +26,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Merge into one labelled view | `context-intake:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`hubofhubs/intelligence/mind/context_intake/intake.py`](intake.py) | selected |
+| Merge into one labelled view | `context-intake:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`intake.py`](intake.py) | selected |
 
 ## Metrics
 
-- One view with every source named (`metric-context-intake`)
+- One view with every source named (`metric-context-intake`): What the Subconscious prepared and what the World brought are merged into one view that names where each line came from.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [What the Mind sees and does for one request](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

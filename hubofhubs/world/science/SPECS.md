@@ -1,0 +1,108 @@
+# Specifications of science
+
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Awareness of the outside and interaction with it](../SPECS.md#world)
+
+## Implementations
+
+### the-science:openalex
+
+<!-- esoi-base: solution_id=ba4f5e73 name=dad257ab description=20191627 advantages=db03e055 disadvantages=65b56dfe artifacts=43eeb9b4 -->
+
+**Solution id**: [the-science](../SPECS.md#the-science) (Science)
+
+**Name**: OpenAlex keyword search
+
+**Description**: Searches scholarly works in OpenAlex by keyword and looks up a DOI.
+
+**Advantages**: Open, citable scholarly data; no model cost.
+
+**Disadvantages**: A keyword query given a whole sentence finds little.
+
+**Artifacts**:
+- [hubofhubs/world/science/openalex.py](openalex.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### the-science:openalex_semantic
+
+<!-- esoi-base: solution_id=ba4f5e73 name=c587832f description=07888191 advantages=6189875a disadvantages=415ef6c1 artifacts=b69920fe -->
+
+**Solution id**: [the-science](../SPECS.md#the-science) (Science)
+
+**Name**: OpenAlex semantic search
+
+**Description**: Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings.
+
+**Advantages**: Suits full-sentence questions; we embed nothing.
+
+**Disadvantages**: Rate limited to one request a second; no run is recorded yet.
+
+**Artifacts**:
+- [hubofhubs/world/science/openalex_semantic.py](openalex_semantic.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### the-science:openalex_keywords
+
+<!-- esoi-base: solution_id=ba4f5e73 name=bb4b042b description=d3f40dd4 advantages=2693b790 disadvantages=d01ec64b artifacts=269f15b1 -->
+
+**Solution id**: [the-science](../SPECS.md#the-science) (Science)
+
+**Name**: OpenAlex keywords, rule rewrite
+
+**Description**: Cuts the question to a short keyword query by rule, then runs the keyword search.
+
+**Advantages**: No model cost.
+
+**Disadvantages**: A fixed rule cannot pick the topic words as well as a model might; no run is recorded yet.
+
+**Artifacts**:
+- [hubofhubs/world/science/openalex_keywords.py](openalex_keywords.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### the-science:openalex_keywords_model
+
+<!-- esoi-base: solution_id=ba4f5e73 name=46b318e6 description=80c9b364 advantages=2622ed9c disadvantages=c1f0c5da artifacts=269f15b1 uses_solution_ids=a154addd -->
+
+**Solution id**: [the-science](../SPECS.md#the-science) (Science)
+
+**Name**: OpenAlex keywords, model rewrite
+
+**Description**: Has a cheap model write the keyword query through the model-call seat, then runs the keyword search.
+
+**Advantages**: Picks topic words by meaning.
+
+**Disadvantages**: Costs a model call per question; no run is recorded yet.
+
+**Artifacts**:
+- [hubofhubs/world/science/openalex_keywords.py](openalex_keywords.py)
+
+**Uses solution ids**:
+- [model-plumbing](../SPECS.md#model-plumbing) (Model Plumbing)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+
+### the-science:openalex_semantic_and_web
+
+<!-- esoi-base: solution_id=ba4f5e73 name=be4beccc description=0e929006 advantages=6be3f79b disadvantages=fbb81199 artifacts=299a83a3 uses_solution_ids=c3242295 -->
+
+**Solution id**: [the-science](../SPECS.md#the-science) (Science)
+
+**Name**: Semantic and web paper search
+
+**Description**: Finds papers by meaning through OpenAlex and adds a web search for what the index lacks.
+
+**Advantages**: Reaches both the scholarly index and the open web for one question.
+
+**Disadvantages**: Two services to reach, and each adds its own delay and limits.
+
+**Artifacts**:
+- [hubofhubs/world/science/openalex_semantic_and_web.py](openalex_semantic_and_web.py)
+
+**Uses solution ids**:
+- [web-search](../tools/web_search/SPECS.md#web-search) (Web Search)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.

@@ -30,17 +30,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Names, whole folder, shared words (the harness as it was) | `folder-view:ported_baseline` | The selection the hub's work harness used before this solution: skip a fixed list of folder names, hidden folders and virtual environments; show the files the goal names, then the whole folder when it fits, then for a small folder a few files sharing words with the goal, and nothing unasked for a corpus of more than 200 files. | [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/ported_baseline.py`](ported_baseline.py) |  |
-| Folders judged by evidence, files ranked by what the work points at | `folder-view:evidence_ranked` | Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series. | [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/evidence_ranked.py`](evidence_ranked.py) | selected |
-| Evidence candidates, then one cheap model call | `folder-view:model_pick` | Takes the evidence arm's wider candidate list (up to 30 files with size and first heading) and asks one fast-tier model call to name the files the work needs; the files the goal names and the flagged ones stay as they were. | [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/model_pick.py`](model_pick.py) |  |
+| Names, whole folder, shared words (the harness as it was) | `folder-view:ported_baseline` | The selection the hub's work harness used before this solution: skip a fixed list of folder names, hidden folders and virtual environments; show the files the goal names, then the whole folder when it fits, then for a small folder a few files sharing words with the goal, and nothing unasked for a corpus of more than 200 files. | [`ported_baseline.py`](ported_baseline.py) |  |
+| Folders judged by evidence, files ranked by what the work points at | `folder-view:evidence_ranked` | Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series. | [`evidence_ranked.py`](evidence_ranked.py) | selected |
+| Evidence candidates, then one cheap model call | `folder-view:model_pick` | Takes the evidence arm's wider candidate list (up to 30 files with size and first heading) and asks one fast-tier model call to name the files the work needs; the files the goal names and the flagged ones stay as they were. | [`model_pick.py`](model_pick.py) |  |
 
 ## Metrics
 
-- Needed files shown within the budget, nothing risky or useless read, what was left out said (`metric-folder-view`): leader `evidence_ranked`, 39 of 41 cases
+- Needed files shown within the budget, nothing risky or useless read, what was left out said (`metric-folder-view`): The files a piece of work needs are among the first shown within a fixed budget, with little else; no file of a credentials, backup or private folder, and no dependency, build or cache file, is shown unasked; a file the goal names inside a risky folder comes back flagged and not shown; and the folders left out are listed. (leader `evidence_ranked`, 39 of 41 cases)
 
 ## Problems
 
-- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`)
+- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
 
 ## Ideals
 
@@ -51,5 +51,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs/intelligence/subconscious/local_file_context](../README.md)
 - Intent: [Finding and preparing information for the Mind](../../README.md)
 - Repository: [top README](../../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

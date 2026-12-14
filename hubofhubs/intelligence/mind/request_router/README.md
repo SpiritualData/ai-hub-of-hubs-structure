@@ -30,17 +30,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| One cheap classifier call | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) | selected |
-| Route read off the plan | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) |  |
-| Always information | `route-a-request:majority_floor` | Says information for every request. | [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py) |  |
+| One cheap classifier call | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`routing.py`](routing.py) | selected |
+| Route read off the plan | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`routing.py`](routing.py) |  |
+| Always information | `route-a-request:majority_floor` | Says information for every request. | [`routing.py`](routing.py) |  |
 
 ## Metrics
 
-- Requests routed to what they ask for (`metric-route-a-request`): leader `single_classifier`, 57 of 57 cases
+- Requests routed to what they ask for (`metric-route-a-request`): Each request goes to the route a reader says it asks for: information, act, draft or clarify. (leader `single_classifier`, 57 of 57 cases)
 
 ## Problems
 
-- The route of a request is decided in many places (`hprob-request-route-decided-in-many-places`)
+- The route of a request is decided in many places (`hprob-request-route-decided-in-many-places`): What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
 
 ## Ideals
 
@@ -51,5 +51,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../../README.md)
 - Intent: [What the Mind sees and does for one request](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

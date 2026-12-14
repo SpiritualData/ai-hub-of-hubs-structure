@@ -29,17 +29,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Role as the record states it | `role-understanding:recorded_role` | States a part's purpose, what it is not responsible for and who owns that, word for word from the part's own row, and says so when no record knows the part. | [`hubofhubs/self/role_understanding/roles.py`](roles.py) |  |
-| Role checked against the part's calls | `role-understanding:checked_role` | States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to. | [`hubofhubs/self/role_understanding/roles.py`](roles.py) | selected |
+| Role as the record states it | `role-understanding:recorded_role` | States a part's purpose, what it is not responsible for and who owns that, word for word from the part's own row, and says so when no record knows the part. | [`roles.py`](roles.py) |  |
+| Role checked against the part's calls | `role-understanding:checked_role` | States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to. | [`roles.py`](roles.py) | selected |
 
 ## Metrics
 
-- Roles stated as recorded and contradictions found (`metric-role-understanding`): leader `checked_role`, 13 of 13 cases
+- Roles stated as recorded and contradictions found (`metric-role-understanding`): A part's behaviour matches the role the whole gives it. (leader `checked_role`, 13 of 13 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
 - Intent: [The parts working as one whole](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -27,16 +27,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Plain JSON picture of the session | `frontend-interface:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`hubofhubs/consciousness/ai_session_experience/frontend_interface/wire.py`](wire.py) | selected |
+| Plain JSON picture of the session | `frontend-interface:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`wire.py`](wire.py) | selected |
 | Event deltas for a live stream (not built) | `frontend-interface:event_deltas` | Would send each event once as it happens with the change it makes to the picture, so a live page redraws only what changed. | no code yet |  |
 
 ## Metrics
 
-- Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks (`metric-frontend-interface`): leader `json_wire`, 28 of 28 cases
+- Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks (`metric-frontend-interface`): A separate frontend gets every event and control of a session, and the facts a person looks for (cost, helpers, changed files, steer acknowledgement, pending input), as plain data that names nothing of a terminal. (leader `json_wire`, 28 of 28 cases)
 
 ## Problems
 
-- A separate frontend cannot draw the AI session (`hprob-a-separate-frontend-cannot-draw-the-ai-session`)
+- A separate frontend cannot draw the AI session (`hprob-a-separate-frontend-cannot-draw-the-ai-session`): A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
 
 ## Ideals
 
@@ -47,5 +47,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Working with the AI while it works](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -28,17 +28,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Records index | `relevant-solutions:records_index` | The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges. | [`hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py`](records_index.py) | selected |
-| Records index, then a cheap model | `relevant-solutions:records_then_model` | The library's lexical arm gives three times as many candidate solutions as asked for, and one cheap model call through Model Plumbing picks among them from each candidate's name and purpose; each pick then gets its chain of parents and its dependents. | [`hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py`](records_then_model.py) |  |
+| Records index | `relevant-solutions:records_index` | The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges. | [`records_index.py`](records_index.py) | selected |
+| Records index, then a cheap model | `relevant-solutions:records_then_model` | The library's lexical arm gives three times as many candidate solutions as asked for, and one cheap model call through Model Plumbing picks among them from each candidate's name and purpose; each pick then gets its chain of parents and its dependents. | [`records_then_model.py`](records_then_model.py) |  |
 
 ## Metrics
 
-- Solutions needing consideration named, recall first (`metric-relevant-solutions`): leader `records_index`, 49 of 62 cases
+- Solutions needing consideration named, recall first (`metric-relevant-solutions`): Every solution a request needs considered is named, and few that do not, at what cost. (leader `records_index`, 49 of 62 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Finding and preparing information for the Mind](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

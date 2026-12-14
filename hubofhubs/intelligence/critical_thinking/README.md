@@ -40,14 +40,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Decision Check | `decision-check` | `hubofhubs.run("decision-check")` | Independent views, adjudicated on disagreement (`agreement_check`) | Decisions right within a call cap |
-| ESOI Application | `esoi-application` | `hubofhubs.run("esoi-application", {'change': {}})` | Record field edit (`record_field_edit`) | Edits change exactly the field proposed |
-| Goal Completion | `goal-completion` | `hubofhubs.run("goal-completion", ...)` | Independent review, then the stop rule (`independent_review`) | Goals judged met only when they are, and iteration stopped when it should be |
-| Metric Translation | `metric-translation` | `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})` | Goal record with default budget (`goal_record`) | A goal record with a target and a budget |
-| Metric Upkeep | `metric-upkeep` | `hubofhubs.run("metric-upkeep", ...)` | Record fields (`record_fields`) | Metric states and intermediates are right |
-| Response Quality | `response-quality` | `hubofhubs.run("response-quality", ...)` | Links held to their evidence (`evidence_check`) | Balanced score of a response against its quality profile |
-| Solution Passes | `solution-passes` | `hubofhubs.run("solution-passes", ...)` | Network passes (`network_passes`) | Record-held answers reached and followed, Work done right because each touched solution was considered, at a priced cost |
-| Structure in conversation | `structure-in-conversation` | `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})` | Structure move (`structure_move`) | Replies make the structure move their turn calls for |
+| Decision Check: Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found. | `decision-check` | `hubofhubs.run("decision-check")` | Independent views, adjudicated on disagreement (`agreement_check`) | Decisions right within a call cap |
+| ESOI Application: Take a proposed change, find the record and field it names, set the new value and say what changed, or refuse the change with the reason and leave every record as it was. | `esoi-application` | `hubofhubs.run("esoi-application", {'change': {}})` | Record field edit (`record_field_edit`) | Edits change exactly the field proposed |
+| Goal Completion: Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it. | `goal-completion` | `hubofhubs.run("goal-completion", ...)` | Independent review, then the stop rule (`independent_review`) | Goals judged met only when they are, and iteration stopped when it should be |
+| Metric Translation: Turn a request into a metric with a target value or improvement and a budget on the goal record, and roll the target of a sub-goal up to its parent objective, adjustable while the work runs. | `metric-translation` | `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})` | Goal record with default budget (`goal_record`) | A goal record with a target and a budget |
+| Metric Upkeep: Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person. | `metric-upkeep` | `hubofhubs.run("metric-upkeep", ...)` | Record fields (`record_fields`) | Metric states and intermediates are right |
+| Response Quality: Resolve the profile, judge each criterion, and report one balanced score per profile. | `response-quality` | `hubofhubs.run("response-quality", ...)` | Links held to their evidence (`evidence_check`) | Balanced score of a response against its quality profile |
+| Solution Passes: Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass. | `solution-passes` | `hubofhubs.run("solution-passes", ...)` | Network passes (`network_passes`) | Record-held answers reached and followed, Work done right because each touched solution was considered, at a priced cost |
+| Structure in conversation: Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces. | `structure-in-conversation` | `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})` | Structure move (`structure_move`) | Replies make the structure move their turn calls for |
 
 ## Problems and ideals
 
@@ -56,7 +56,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Goal not turned into a metric (`hprob-goal-not-turned-into-a-metric`): Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
 - Answer sent while the goal is unmet (`hprob-answer-sent-while-goal-unmet`): A draft that does not meet the goal condition is sent as final after one pass, or gives the work back to the person, although means that could meet it were never tried.
 - Solution skipped or judged broadly (`hprob-solution-skipped-or-judged-broadly`): Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
-- Reply ignores the structure held (`hprob-reply-ignores-the-structure-held`): A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone.
+- Reply ignores the structure held (`hprob-reply-ignores-the-structure-held`): A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
 - Cheap model decisions are unreliable (`hprob-cheap-model-decisions-unreliable`): A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
 - The same mistakes repeat (`hprob-same-mistakes-repeat`): A check makes the same kind of mistake again and again, though each one was found (an eval failure, a person's correction, a disagreement that was settled), because the lesson stays in a log and does not reach the prompt.
 - Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`): Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
@@ -73,37 +73,39 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Decisions right within a call cap (`metric-decision-check`): leader `agreement_check`, 20 of 21 cases
-- Edits change exactly the field proposed (`metric-esoi-application`): leader `record_field_edit`, 10 of 10 cases
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): leader `independent_review`, 92 of 92 cases
-- A goal record with a target and a budget (`metric-metric-translation`)
-- Metric states and intermediates are right (`metric-metric-upkeep`)
-- Balanced score of a response against its quality profile (`metric-response-quality`): leader `date_arithmetic`, 15 of 15 cases
-- Record-held answers reached and followed (`metric-solution-passes`): leader `network_passes`, 10 of 11 cases
-- Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): leader `network_passes`, 10 of 11 cases
-- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): leader `structure_move`, 36 of 36 cases
+- Decisions right within a call cap (`metric-decision-check`): A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.: leader `agreement_check`, 20 of 21 cases
+- Edits change exactly the field proposed (`metric-esoi-application`): A proposed edit to a spec or metric changes exactly the field it names, an addition is made once, an edit the records location holds for approval is reported as proposed, and an edit that cannot be applied changes nothing.: leader `record_field_edit`, 10 of 10 cases
+- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): An outcome is met only when it is present, complete as declared and holds every requirement of the done-standard; and iteration the person did not ask for goes on only while the expected gain toward the next milestone is worth its cost, stopping when the goal or milestone is met, at a person's, policy's or ceiling's bound, on a plateau, an oscillation or a regress, and asking when only a person can supply what is missing.: leader `independent_review`, 92 of 92 cases
+- A goal record with a target and a budget (`metric-metric-translation`): A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+- Metric states and intermediates are right (`metric-metric-upkeep`): A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.
+- Balanced score of a response against its quality profile (`metric-response-quality`): One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.: leader `date_arithmetic`, 15 of 15 cases
+- Record-held answers reached and followed (`metric-solution-passes`): Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it.: leader `network_passes`, 10 of 11 cases
+- Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): When a piece of work's right result depends on a record a solution's network holds, the work's output uses that record and reaches the right result; when the work concerns no solution, consideration adds nothing; and what that costs in time and model calls is priced in the same number.: leader `network_passes`, 10 of 11 cases
+- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): A reply carries the structure its turn calls for and no more: a plain turn stays plain, a turn that calls for structure shows the problem, ideal, solution, alternatives, metric and milestone from the records first and the draft for what is missing, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces.: leader `structure_move`, 36 of 36 cases
 
 ## Where to go next
 
 - Parent intent: [How the AI processes information](../README.md)
 - Repository: [top README](../../../README.md)
-- Records beside the code: [hubofhubs/intelligence/critical_thinking/decision_check](decision_check/README.md), [hubofhubs/intelligence/critical_thinking/esoi_application](esoi_application/README.md), [hubofhubs/intelligence/critical_thinking/goal_completion](goal_completion/README.md), [hubofhubs/intelligence/critical_thinking/metric_translation](metric_translation/README.md), [hubofhubs/intelligence/critical_thinking/metric_upkeep](metric_upkeep/README.md), [hubofhubs/intelligence/critical_thinking/response_quality](response_quality/README.md), [hubofhubs/intelligence/critical_thinking/solution_passes](solution_passes/README.md), [hubofhubs/intelligence/critical_thinking/structure_in_conversation](structure_in_conversation/README.md)
-- Records: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
+- Specifications beside the code: [hubofhubs/intelligence/critical_thinking/decision_check](decision_check/README.md), [hubofhubs/intelligence/critical_thinking/esoi_application](esoi_application/README.md), [hubofhubs/intelligence/critical_thinking/goal_completion](goal_completion/README.md), [hubofhubs/intelligence/critical_thinking/metric_translation](metric_translation/README.md), [hubofhubs/intelligence/critical_thinking/metric_upkeep](metric_upkeep/README.md), [hubofhubs/intelligence/critical_thinking/response_quality](response_quality/README.md), [hubofhubs/intelligence/critical_thinking/solution_passes](solution_passes/README.md), [hubofhubs/intelligence/critical_thinking/structure_in_conversation](structure_in_conversation/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 
 ---
 
-## The full record
+## The full specifications
 
 ### Problems
 
-- Goal not turned into a metric (`hprob-goal-not-turned-into-a-metric`)
-- Answer sent while the goal is unmet (`hprob-answer-sent-while-goal-unmet`)
-- Solution skipped or judged broadly (`hprob-solution-skipped-or-judged-broadly`)
-- Reply ignores the structure held (`hprob-reply-ignores-the-structure-held`)
-- Cheap model decisions are unreliable (`hprob-cheap-model-decisions-unreliable`)
-- The same mistakes repeat (`hprob-same-mistakes-repeat`)
-- Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`)
+- Goal not turned into a metric (`hprob-goal-not-turned-into-a-metric`): Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
+- Answer sent while the goal is unmet (`hprob-answer-sent-while-goal-unmet`): A draft that does not meet the goal condition is sent as final after one pass, or gives the work back to the person, although means that could meet it were never tried.
+- Solution skipped or judged broadly (`hprob-solution-skipped-or-judged-broadly`): Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
+- Reply ignores the structure held (`hprob-reply-ignores-the-structure-held`): A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
+- Cheap model decisions are unreliable (`hprob-cheap-model-decisions-unreliable`): A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
+- The same mistakes repeat (`hprob-same-mistakes-repeat`): A check makes the same kind of mistake again and again, though each one was found (an eval failure, a person's correction, a disagreement that was settled), because the lesson stays in a log and does not reach the prompt.
+- Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`): Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
 
 ### Ideals
 
@@ -119,14 +121,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Decision Check | `decision-check` | Independent views, adjudicated on disagreement (`agreement_check`) | Decisions right within a call cap |
-| ESOI Application | `esoi-application` | Record field edit (`record_field_edit`) | Edits change exactly the field proposed |
-| Goal Completion | `goal-completion` | Independent review, then the stop rule (`independent_review`) | Goals judged met only when they are, and iteration stopped when it should be |
-| Metric Translation | `metric-translation` | Goal record with default budget (`goal_record`) | A goal record with a target and a budget |
-| Metric Upkeep | `metric-upkeep` | Record fields (`record_fields`) | Metric states and intermediates are right |
-| Response Quality | `response-quality` | Links held to their evidence (`evidence_check`) | Balanced score of a response against its quality profile |
-| Solution Passes | `solution-passes` | Network passes (`network_passes`) | Record-held answers reached and followed, Work done right because each touched solution was considered, at a priced cost |
-| Structure in conversation | `structure-in-conversation` | Structure move (`structure_move`) | Replies make the structure move their turn calls for |
+| Decision Check: Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found. | `decision-check` | Independent views, adjudicated on disagreement (`agreement_check`) | Decisions right within a call cap |
+| ESOI Application: Take a proposed change, find the record and field it names, set the new value and say what changed, or refuse the change with the reason and leave every record as it was. | `esoi-application` | Record field edit (`record_field_edit`) | Edits change exactly the field proposed |
+| Goal Completion: Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it. | `goal-completion` | Independent review, then the stop rule (`independent_review`) | Goals judged met only when they are, and iteration stopped when it should be |
+| Metric Translation: Turn a request into a metric with a target value or improvement and a budget on the goal record, and roll the target of a sub-goal up to its parent objective, adjustable while the work runs. | `metric-translation` | Goal record with default budget (`goal_record`) | A goal record with a target and a budget |
+| Metric Upkeep: Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person. | `metric-upkeep` | Record fields (`record_fields`) | Metric states and intermediates are right |
+| Response Quality: Resolve the profile, judge each criterion, and report one balanced score per profile. | `response-quality` | Links held to their evidence (`evidence_check`) | Balanced score of a response against its quality profile |
+| Solution Passes: Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass. | `solution-passes` | Network passes (`network_passes`) | Record-held answers reached and followed, Work done right because each touched solution was considered, at a priced cost |
+| Structure in conversation: Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces. | `structure-in-conversation` | Structure move (`structure_move`) | Replies make the structure move their turn calls for |
 
 ### Implementations
 
@@ -156,15 +158,15 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Decisions right within a call cap (`metric-decision-check`): `esoi run decision_check --impl draft_as_given; esoi run decision_check --impl agreement_check --max-calls 100; esoi run decision_check --impl single_verify --max-calls 50`
-- Edits change exactly the field proposed (`metric-esoi-application`): `esoi run esoi_application --impl record_field_edit; esoi run esoi_application --impl append_to_description`
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): `esoi run goal_completion --impl evidence_standard; esoi run goal_completion --impl nonempty; esoi run goal_completion --impl pragmatic_stop; esoi run goal_completion --impl independent_review`
-- A goal record with a target and a budget (`metric-metric-translation`): `python3 -m pytest tests/test_orchestrate_parts.py`
-- Metric states and intermediates are right (`metric-metric-upkeep`): `none`
-- Balanced score of a response against its quality profile (`metric-response-quality`): `esoi run response_quality --impl evidence_check; esoi run response_quality --impl grounded_figures; esoi run response_quality --impl em_dash_free; esoi run response_quality --impl date_arithmetic`
-- Record-held answers reached and followed (`metric-solution-passes`): `esoi run solution_passes --impl network_passes`
-- Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): `esoi run solution_passes --impl network_passes`
-- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): `esoi run structure_in_conversation --impl none; esoi run structure_in_conversation --impl structure_move`
+- Decisions right within a call cap (`metric-decision-check`): A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.; `esoi run decision_check --impl draft_as_given; esoi run decision_check --impl agreement_check --max-calls 100; esoi run decision_check --impl single_verify --max-calls 50`
+- Edits change exactly the field proposed (`metric-esoi-application`): A proposed edit to a spec or metric changes exactly the field it names, an addition is made once, an edit the records location holds for approval is reported as proposed, and an edit that cannot be applied changes nothing.; `esoi run esoi_application --impl record_field_edit; esoi run esoi_application --impl append_to_description`
+- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): An outcome is met only when it is present, complete as declared and holds every requirement of the done-standard; and iteration the person did not ask for goes on only while the expected gain toward the next milestone is worth its cost, stopping when the goal or milestone is met, at a person's, policy's or ceiling's bound, on a plateau, an oscillation or a regress, and asking when only a person can supply what is missing.; `esoi run goal_completion --impl evidence_standard; esoi run goal_completion --impl nonempty; esoi run goal_completion --impl pragmatic_stop; esoi run goal_completion --impl independent_review`
+- A goal record with a target and a budget (`metric-metric-translation`): A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.; `python3 -m pytest tests/test_orchestrate_parts.py`
+- Metric states and intermediates are right (`metric-metric-upkeep`): A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.; `none`
+- Balanced score of a response against its quality profile (`metric-response-quality`): One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.; `esoi run response_quality --impl evidence_check; esoi run response_quality --impl grounded_figures; esoi run response_quality --impl em_dash_free; esoi run response_quality --impl date_arithmetic`
+- Record-held answers reached and followed (`metric-solution-passes`): Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it.; `esoi run solution_passes --impl network_passes`
+- Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): When a piece of work's right result depends on a record a solution's network holds, the work's output uses that record and reaches the right result; when the work concerns no solution, consideration adds nothing; and what that costs in time and model calls is priced in the same number.; `esoi run solution_passes --impl network_passes`
+- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): A reply carries the structure its turn calls for and no more: a plain turn stays plain, a turn that calls for structure shows the problem, ideal, solution, alternatives, metric and milestone from the records first and the draft for what is missing, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces.; `esoi run structure_in_conversation --impl none; esoi run structure_in_conversation --impl structure_move`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

@@ -1,0 +1,570 @@
+# Specifications of world
+
+**Awareness of the outside and interaction with it**
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/SPECS.md#hub-of-hubs)
+
+**Sub-intents**:
+- [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
+- [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
+
+## Intent
+
+### world
+
+<!-- esoi-base: name=a3df8f05 vision_statement=5b9ba22c implements=35b8feb3 opportunities=243c968f artifacts=383c0274 disadvantages=22854a53 advantages=87dc7173 description=69189797 solution_coherence=0151cf24 -->
+
+**Name**: Awareness of the outside and interaction with it
+
+**Vision statement**: The AI system optimally learns and interacts with the world outside of it.
+
+**Implements**: [the-world](../SPECS.md#the-world) (World)
+
+**Opportunities**: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
+
+**Artifacts**:
+- [hubofhubs/world/flow.py](flow.py)
+
+**Disadvantages**: Only the web search and papers are brought in today.
+
+**Advantages**: One call brings in sources and papers.
+
+**Description**: Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+
+**Solution coherence**: World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader.
+
+> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+
+## Problems
+
+### hprob-public-evals-relied-on-singly
+
+<!-- esoi-base: name=3deef385 description=c577bec8 who_has_it=011e3a32 significance=f5bdaf53 impediment=0445473d workarounds=ff24b1e3 solution_ids=e9325d7e ideal_ids=42bd65ff parent_problem_ids=64e5f6f4 -->
+
+**Name**: One public benchmark trusted alone
+
+**Description**: One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
+
+**Who has it**: Anyone choosing AI parts from published scores.
+
+**Significance**: A pick that rests on one score can be wrong for the job and still look certain.
+
+**Impediment**: Public numbers differ in task, date and method, and a stage built from one source cannot tell which differences matter.
+
+**Workarounds**: Leaderboards quoted whole, and figures a vendor reports about its own product.
+
+**Solution ids**:
+- [learning](learning/SPECS.md#learning) (Learning)
+- [assembler](../self/assembler/SPECS.md#assembler) (Assembler)
+
+**Ideal ids**:
+- [hideal-common-sense-metrics-with-sourced-stages](../body/SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
+
+**Parent problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-one-best-pick-ignores-circumstance
+
+<!-- esoi-base: name=27539906 description=c3b7d8d8 who_has_it=e2f009d5 significance=74dfdd51 impediment=028ac3b3 workarounds=5719f575 solution_ids=e9325d7e ideal_ids=d9b8770d parent_problem_ids=64e5f6f4 -->
+
+**Name**: Best pick ignores circumstance
+
+**Description**: A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
+
+**Who has it**: Teams that use the hub's default with a budget or latency limit that differs from the measured one.
+
+**Significance**: The default is right on average and wrong for a case that is common for the user.
+
+**Impediment**: Every circumstance multiplies the cases to run, and a variant of a part is easy to leave out of the comparison.
+
+**Workarounds**: One overall leaderboard per task, with the settings left to each user.
+
+**Solution ids**:
+- [learning](learning/SPECS.md#learning) (Learning)
+- [assembler](../self/assembler/SPECS.md#assembler) (Assembler)
+
+**Ideal ids**:
+- [hideal-best-in-circumstance-with-variants](../body/SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
+
+**Parent problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-harness-dear-and-slow-on-the-subscription
+
+<!-- esoi-base: name=42fe07ac description=42763db1 who_has_it=7c206500 significance=a405634a impediment=0142dee5 workarounds=9ca82e56 solution_ids=3e3ba836 ideal_ids=73ee30da parent_problem_ids=64e5f6f4 -->
+
+**Name**: Agent harness costly and slow on a subscription
+
+**Description**: An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
+
+**Who has it**: Teams that run agents on a Claude Code or similar subscription.
+
+**Significance**: Cost shows up as time and as the usage limit, so a dear harness stops other work.
+
+**Impediment**: Cost depends on the harness, the context handed to it, its use of sub-agents and the model together, so changing one at a time hides the effect of the others.
+
+**Workarounds**: Picking a harness by reputation, and trimming prompts by hand.
+
+**Solution ids**:
+- [file-editing](tools/file_editing/SPECS.md#file-editing) (File Editing)
+- [connected-system-operations](tools/connected_system_operations/SPECS.md#connected-system-operations) (Connected System Operations)
+- [delegated-agent-sessions](tools/delegated_agent_sessions/SPECS.md#delegated-agent-sessions) (Delegated Agent Sessions)
+- [the-mind](../intelligence/SPECS.md#the-mind) (Mind)
+- [model-tier-chooser](model_plumbing/model_tier_chooser/SPECS.md#model-tier-chooser) (Model Tier Chooser)
+
+**Ideal ids**:
+- [hideal-cheap-fast-harness-with-ideal-context](../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+
+**Parent problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-claims-without-checkable-sources
+
+<!-- esoi-base: name=8c084fc5 description=4e19d4aa who_has_it=c4f7a380 significance=1eadec04 impediment=95fbb9cd workarounds=3bd3e340 solution_ids=ba4f5e73 ideal_ids=38294d4e parent_problem_ids=64e5f6f4 -->
+
+**Name**: Claims without checkable sources
+
+**Description**: A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
+
+**Who has it**: Anyone who asks an AI a factual or research question.
+
+**Significance**: A claim that cannot be checked cannot be trusted.
+
+**Impediment**: Papers and data sit behind many different search interfaces, and relevance is judged case by case.
+
+**Workarounds**: Web search alone.
+
+**Solution ids**:
+- [the-science](#the-science) (Science)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Parent problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-the-outside-is-wired-into-each-part-by-hand
+
+<!-- esoi-base: name=7e6d6e15 description=2617dce3 who_has_it=0bf1914d significance=75371822 impediment=ecf8de5e workarounds=f7dbe612 solution_ids=55e57e7a ideal_ids=6577f985 -->
+
+**Name**: The outside is wired into each part by hand
+
+**Description**: Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
+
+**Who has it**: Anyone building on the hub, and every part that asks a model or uses a tool.
+
+**Significance**: Models, prices and tools change outside the system faster than any part is rewritten, so hand wiring turns each improvement into a project.
+
+**Impediment**: The measure that decides a good model or tool is external and changes with the outside, so no fixed wiring stays right.
+
+**Workarounds**: One vendor SDK called from every part, and per-product tool lists.
+
+**Solution ids**:
+- [model-plumbing](#model-plumbing) (Model Plumbing)
+- [the-tools](#the-tools) (Tools)
+
+**Ideal ids**:
+- [hideal-the-outside-is-adopted-by-measurement](#hideal-the-outside-is-adopted-by-measurement) (The best of the outside is in use)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids.
+
+### hprob-research-is-left-in-the-chat
+
+<!-- esoi-base: name=cac48daa description=2a528e65 who_has_it=27745ce5 significance=96cf79fe impediment=4cf537e3 workarounds=37fc1d18 solution_ids=edd95740 ideal_ids=6faded02 parent_problem_ids=727330a2 -->
+
+**Name**: Research that decides a part is left in the chat
+
+**Description**: A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+
+**Who has it**: Contributors and consumers who change a solution, an arm, a metric or a registry finding on what they looked up.
+
+**Significance**: A recommendation that cannot show its sources and gaps cannot be checked or refreshed, and the same search is repeated by the next person.
+
+**Impediment**: Looking things up is quick and the record of it is extra work at the moment the change feels done, so it is skipped unless the process asks for it.
+
+**Workarounds**: Notes in a commit message or a chat, and registry rows with a date but no record of how they were found.
+
+**Solution ids**:
+- [learning](learning/SPECS.md#learning) (Learning)
+
+**Ideal ids**:
+- [HI3](../SPECS.md#hi3) (Always current)
+
+**Parent problem ids**:
+- [HP3](../body/SPECS.md#hp3) (Picks go out of date)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+## Ideals
+
+### hideal-tools-chosen-by-category
+
+<!-- esoi-base: name=a780500a principle=6e999f89 state_description=a419609b hints_of_measurement=964420b8 problem_ids=c86910a7 solution_ids=6aacf1f6 parent_ideal_ids=f52f1be1 -->
+
+**Name**: The best tool for each kind of task
+
+**Principle**: For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+
+**State description**: The AI uses the best tool of each kind, and a better one replaces it as data.
+
+**Hints of measurement**: Integrations of a category are compared on the same cases.
+
+**Problem ids**:
+- [hprob-each-product-wires-its-own-tools](tools/SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
+- [hprob-each-system-operation-is-wired-by-hand](tools/connected_system_operations/SPECS.md#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)
+
+**Solution ids**:
+- [the-tools](#the-tools) (Tools)
+- [connected-system-operations](tools/connected_system_operations/SPECS.md#connected-system-operations) (Connected System Operations)
+
+**Parent ideal ids**:
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+
+### hideal-the-outside-is-adopted-by-measurement
+
+<!-- esoi-base: name=1dcc0da4 principle=bcd6f924 state_description=71701e7e hints_of_measurement=b0b38d83 problem_ids=abefcf00 -->
+
+**Name**: The best of the outside is in use
+
+**Principle**: A better model or tool outside the system is adopted because it measured better, with no part rewritten.
+
+**State description**: Every model and tool a part uses is the one that currently does the job best, and a better one takes its place when it appears.
+
+**Hints of measurement**: The number of parts changed when a new vendor or tool is adopted, and the score of the arm in use against its rivals.
+
+**Problem ids**:
+- [hprob-the-outside-is-wired-into-each-part-by-hand](#hprob-the-outside-is-wired-into-each-part-by-hand) (The outside is wired into each part by hand)
+
+> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids, Parent ideal ids.
+
+## Solutions
+
+> **Solutions of this intent at a glance** (generated)
+>
+> - [model-plumbing](#model-plumbing): Choose the measured model for the tier, ask it through the vendor caller and report the text. Chosen now: [Asking a model through one measured path](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
+> - [the-science](#the-science): Search the strongest sources available and return their findings as citable observations. Chosen now: [OpenAlex semantic search](science/SPECS.md#the-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
+> - [the-tools](#the-tools): Choose the best integration of each category by measurement, and keep the long tail as registry entries. Chosen now: [Using the tools of the outside world](tools/SPECS.md#tools) (it is the one selected).
+> - [learning](learning/SPECS.md#learning): Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. Chosen now: [Systematic review](learning/SPECS.md#learningsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
+> - [research-freshness-reader](learning/research_freshness_reader/SPECS.md#research-freshness-reader): Read the recorded research dates and report the days since each. Chosen now: [Registry date scan](learning/research_freshness_reader/SPECS.md#research-freshness-readerregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
+
+### model-plumbing
+
+<!-- esoi-base: name=84f7f436 description=7d5174ac purpose=057147f6 approach=2319f83d out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=9cf10c62 parameters=903ea500 inputs=788ce265 outputs=bb39f3a1 effects=f798d6d9 problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 usage_notes=f084625a interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 delegates_to=8a6ced94 milestones_sentence=fc38b265 -->
+
+> Chosen now: [Asking a model through one measured path](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
+
+**Name**: Model Plumbing
+
+**Description**: The one measured path every part uses to ask a model: the Model Tier Chooser picks the model for a tier and the Vendor Model Caller reaches the vendor and steps to the next provider when one fails. Its prompt standard (model_plumbing/prompt_spec.py) also holds the rules every prompt of a consumer shares: the no-em-dash rule, the American-spelling rule (English text only) and the rule for prompts that generate solutions (priority order, sub-intents only).
+
+**Purpose**: Give every part one measured path to a model, so cost and failover are chosen once, and spend the model calls of the goal record's budget.
+
+**Approach**: Choose the measured model for the tier, ask it through the vendor caller and report the text.
+
+**Out of scope**: What to ask the model (each part does that), writing the response (the Response Writer does that) and the language models themselves, which are the vendors'.
+
+**Measures of success**: Every part asks a model through one measured path.
+
+**Milestones**:
+- part-asks-model
+  - **Sentence**: Every part asks a model through one measured path (metric-model-plumbing).
+
+**Parameters**: None.
+
+**Inputs**: A prompt and a tier.
+
+**Outputs**: The model's answer to a prompt at a tier.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [hprob-every-part-picks-its-own-model](model_plumbing/SPECS.md#hprob-every-part-picks-its-own-model) (Every part picks its own model)
+- [hprob-the-outside-is-wired-into-each-part-by-hand](#hprob-the-outside-is-wired-into-each-part-by-hand) (The outside is wired into each part by hand)
+
+**Ideal ids**:
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Metric ids**:
+- [metric-model-plumbing](#metric-model-plumbing) (Model asked at the tier, within the budget)
+
+**Implementations**:
+- [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
+
+**Usage notes**: `hubofhubs.run("model-plumbing", {"prompt": ..., "tier": "cheap"})` asks the model measured best for the tier.
+
+**Interface name**: ModelPlumbing
+
+**Selected**: [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
+
+**Authoritative metric id**: [metric-model-plumbing](#metric-model-plumbing) (Model asked at the tier, within the budget)
+
+**Delegates to**:
+- [model-tier-chooser](model_plumbing/model_tier_chooser/SPECS.md#model-tier-chooser) (Model Tier Chooser)
+- [vendor-model-caller](model_plumbing/vendor_model_caller/SPECS.md#vendor-model-caller) (Vendor Model Caller)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+### the-science
+
+<!-- esoi-base: name=9d948c73 description=28f7a0ae purpose=a6bf1286 approach=8aa8aa2d out_of_scope=cc937b67 measures_of_success=380a139b milestones=899bdae2 parameters=c4db4907 inputs=caf379bf outputs=38c9cd20 effects=c5a5e6cb problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 usage_notes=0519a890 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df delegates_to=c3242295 milestones_sentence=4f1186c4 -->
+
+> Chosen now: [OpenAlex semantic search](science/SPECS.md#the-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
+
+**Name**: Science
+
+**Description**: Looks up what public research says and returns observations a reader can cite.
+
+**Purpose**: Bring in public science a reader can check.
+
+**Approach**: Search the strongest sources available and return their findings as citable observations.
+
+**Out of scope**: Searching the web in general (Web Search does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
+
+**Measures of success**: Claims supported by sources; evidence weighed.
+
+**Milestones**:
+- offline-stage-metric
+  - **Sentence**: The offline stage of metric-the-science has a counting result for at least two arms on the same cases.
+- staged-stage-metric
+  - **Sentence**: The staged stage of metric-the-science has a counting result for at least two arms on the same cases.
+- whole-stage-metric
+  - **Sentence**: The whole stage of metric-the-science has a counting result for at least two arms on the same cases.
+- selected-arm-cascade
+  - **Sentence**: The selected arm is the one the cascade of metric-the-science chooses (rule S33).
+
+**Parameters**: The web-search a search arm needs, an optional API key and contact address for the scholarly service, and a timeout.
+
+**Inputs**: One query or a list of queries with an optional result limit and a freshness flag; or a page address with an optional focus, part and full flag.
+
+**Outputs**: Observations of papers, with their sources.
+
+**Effects**: Makes network requests to the scholarly service or the web and keeps a short cache; counts calls against a daily limit when one is set.
+
+**Problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [hprob-claims-without-checkable-sources](#hprob-claims-without-checkable-sources) (Claims without checkable sources)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Metric ids**:
+- [metric-the-science](#metric-the-science) (Research question finds its paper)
+
+**Implementations**:
+- [openalex](science/SPECS.md#the-scienceopenalex) (OpenAlex keyword search)
+- [openalex_semantic](science/SPECS.md#the-scienceopenalex_semantic) (OpenAlex semantic search)
+- [openalex_keywords](science/SPECS.md#the-scienceopenalex_keywords) (OpenAlex keywords, rule rewrite)
+- [openalex_keywords_model](science/SPECS.md#the-scienceopenalex_keywords_model) (OpenAlex keywords, model rewrite)
+- [openalex_semantic_and_web](science/SPECS.md#the-scienceopenalex_semantic_and_web) (Semantic and web paper search)
+- [web_research](#the-scienceweb_research) (Web research)
+
+**Usage notes**: Pass a query and read the hits of the returned observation, each with a link a reader can check.
+
+**Interface name**: WorldKnowing
+
+**Selected**: [openalex_semantic](science/SPECS.md#the-scienceopenalex_semantic) (OpenAlex semantic search)
+
+**Authoritative metric id**: [metric-the-science](#metric-the-science) (Research question finds its paper)
+
+**Delegates to**:
+- [web-search](tools/web_search/SPECS.md#web-search) (Web Search)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+### the-tools
+
+<!-- esoi-base: name=ea93d6a2 description=167ebe91 purpose=981546b9 approach=338914a7 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=f72221b9 parameters=903ea500 inputs=5fb67b8e outputs=78dc0d24 effects=f798d6d9 problem_ids=c79e5a6b ideal_ids=218dc476 metric_ids=36dc7984 implementations=f9d35d43 usage_notes=9467c521 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 delegates_to=45a229d5 milestones_sentence=c8220c5a -->
+
+> Chosen now: [Using the tools of the outside world](tools/SPECS.md#tools) (it is the one selected).
+
+**Name**: Tools
+
+**Description**: What the AI can use or do outside the system, grouped by category. A category is a solution and its integrations are its implementations, and every implementation of a category does the same job. Web Search, File Reading, File Editing, Connected System Operations and Delegated Agent Sessions are the categories.
+
+**Purpose**: Let the AI use the best tool of each category (web search, reading files, editing files, connected systems, agent sessions) without a product wiring each one, refusing a category the Representative's authority does not allow and data outside its data scope.
+
+**Approach**: Choose the best integration of each category by measurement, and keep the long tail as registry entries.
+
+**Out of scope**: Which tool the system's own data uses (Internal Context declares that), judging whether a goal was met (Goal Completion does that) and the system's enduring integrations (Hands does that).
+
+**Measures of success**: The best integration of each category is chosen by measurement.
+
+**Milestones**:
+- best-integration-category
+  - **Sentence**: The best integration of each category is chosen by measurement (metric-the-tools).
+
+**Parameters**: None.
+
+**Inputs**: A category and a request.
+
+**Outputs**: The result of using a tool, by category.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [hprob-each-product-wires-its-own-tools](tools/SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
+- [hprob-the-outside-is-wired-into-each-part-by-hand](#hprob-the-outside-is-wired-into-each-part-by-hand) (The outside is wired into each part by hand)
+
+**Ideal ids**:
+- [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+
+**Metric ids**:
+- [metric-the-tools](#metric-the-tools) (The best integration of each category is chosen)
+- [metric-connection-config-share](tools/SPECS.md#metric-connection-config-share) (Share of connections that need no code)
+- [metric-integration-added-with-zero-code](tools/SPECS.md#metric-integration-added-with-zero-code) (Integration added with zero code)
+- [metric-integration-served-by-combined-hubs](tools/SPECS.md#metric-integration-served-by-combined-hubs) (Integration served by combined hubs)
+- [metric-integration-availability-lag](tools/SPECS.md#metric-integration-availability-lag) (Integration available within the weekly refresh)
+- [metric-integration-credential-isolation](tools/SPECS.md#metric-integration-credential-isolation) (Integration credentials stay with their user)
+
+**Implementations**:
+- [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
+
+**Usage notes**: `hubofhubs.run("the-tools", {"category": "web-search", "request": "latest Rust version"})` uses the tool of a category, refusing one the authority does not allow.
+
+**Interface name**: Tooling
+
+**Selected**: [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
+
+**Authoritative metric id**: [metric-the-tools](#metric-the-tools) (The best integration of each category is chosen)
+
+**Delegates to**:
+- [hands](../body/hands/SPECS.md#hands) (Hands)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+## Implementations
+
+### the-science:web_research
+
+<!-- esoi-base: solution_id=ba4f5e73 name=85087f84 description=3fb48f79 advantages=f9c63259 disadvantages=ffa1ac23 artifacts=7ad12b62 uses_solution_ids=c3242295 -->
+
+**Solution id**: [the-science](#the-science) (Science)
+
+**Name**: Web research
+
+**Description**: Snippet-first web search over the chosen search backend, plus a focused page fetch, returned as citable observations.
+
+**Advantages**: Cheap search results first and a page read only when needed.
+
+**Disadvantages**: Finds pages, not papers by meaning; weak on research-paper questions.
+
+**Artifacts**:
+- [hubofhubs/world/tools/web_search/research.py](tools/web_search/research.py)
+
+**Uses solution ids**:
+- [web-search](tools/web_search/SPECS.md#web-search) (Web Search)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+
+## Metrics
+
+### metric-model-plumbing
+
+<!-- esoi-base: name=e8bfcc15 purpose=6680653b record=650b4ea9 limitations=e0278147 cascading_conditionals=4a64665a cascading_conditionals_when=942dabb5 solution_ids=a154addd ideal_ids=f52f1be1 command=898ee60b parent_metric_ids=9a16955d -->
+
+**Name**: Model asked at the tier, within the budget
+
+**Purpose**: A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.
+
+**Record**: Thirty written tier cases against a recording provider (evaluation/model_call) and the budget cases of hubofhubs/world/model_plumbing/tests/test_models_via_provider.py.
+
+**Limitations**: Checks the call, not that the answer is any good.
+
+**Cascading conditionals**:
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **When**: hubofhubs/world/model_plumbing/tests/test_models_via_provider.py passes
+
+**Solution ids**:
+- [model-plumbing](#model-plumbing) (Model Plumbing)
+
+**Ideal ids**:
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+
+**Command**: esoi run model_call --impl model_plumbing
+
+**Parent metric ids**:
+- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
+
+### metric-the-science
+
+<!-- esoi-base: name=01110b2e purpose=8cf01a02 record=39129a93 limitations=cd249c3b cascading_conditionals=a3da01dc cascading_conditionals_when=fb22dcf1 solution_ids=ba4f5e73 ideal_ids=38294d4e command=48ef7005 parent_metric_ids=9a16955d -->
+
+**Name**: Research question finds its paper
+
+**Purpose**: The paper that answers a research question is among the observations an arm returns.
+
+**Record**: Cases passed over LitSearch questions, matched by exact title.
+
+**Limitations**: A title printed differently is missed, and a summary that names the paper is counted as found.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its description on the five questions of the scale before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: claims checked against fixed fake sources
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: a single real case runs end to end and is hand-read
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+  - **When**: a call budget is set and the spend is approved
+- whole [sample=full | real=yes | max-age-days=90]
+  - **When**: the staged sample did not decide
+
+**Solution ids**:
+- [the-science](#the-science) (Science)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Command**: esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model
+
+**Parent metric ids**:
+- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
+
+### metric-the-tools
+
+<!-- esoi-base: name=0e1dfdca purpose=6b06a643 record=31e1865e limitations=d5e8034b solution_ids=24b21775 ideal_ids=218dc476 parent_metric_ids=9a16955d -->
+
+**Name**: The best integration of each category is chosen
+
+**Purpose**: The best integration of each category is chosen by measurement.
+
+**Record**: The best integration of each category is chosen by measurement. Draft: no cases or runs exist yet.
+
+**Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Solution ids**:
+- [the-tools](#the-tools) (Tools)
+
+**Ideal ids**:
+- [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+
+**Parent metric ids**:
+- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.

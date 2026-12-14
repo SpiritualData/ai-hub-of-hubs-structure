@@ -29,17 +29,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Rolled-up hierarchy and word placement | `live-objectives:rolled_up` | Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top. | [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py) | selected |
-| Flat list | `live-objectives:flat_list` | Returns the objectives as listed with no roll-up (state and progress from each one's own criteria only) and places a request only under the first top-level objective that shares a word. | [`hubofhubs/intelligence/higher_mind/objectives/hierarchy.py`](hierarchy.py) |  |
+| Rolled-up hierarchy and word placement | `live-objectives:rolled_up` | Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top. | [`hierarchy.py`](hierarchy.py) | selected |
+| Flat list | `live-objectives:flat_list` | Returns the objectives as listed with no roll-up (state and progress from each one's own criteria only) and places a request only under the first top-level objective that shares a word. | [`hierarchy.py`](hierarchy.py) |  |
 
 ## Metrics
 
-- An objective persists until it is met (`metric-live-objectives`): leader `rolled_up`, 20 of 20 cases
+- An objective persists until it is met (`metric-live-objectives`): An objective persists and progress is checked against its done-standard. (leader `rolled_up`, 20 of 20 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [The long view across requests](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

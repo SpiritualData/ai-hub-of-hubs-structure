@@ -1,0 +1,704 @@
+# Specifications of intelligence
+
+**How the AI processes information**
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/SPECS.md#hub-of-hubs)
+
+**Sub-intents**:
+- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+- [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
+- [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
+- [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
+
+## Intent
+
+### intelligence
+
+<!-- esoi-base: name=ad3250d2 vision_statement=99d05ce4 implements=15cbd9bd opportunities=c2f60fda uses_solution_ids=e01f77aa artifacts=46c22f51 description=7120e5df advantages=5409d6ce disadvantages=3da9c4fc solution_coherence=7bcde49e -->
+
+**Name**: How the AI processes information
+
+**Vision statement**: AI requests are handled in the best way possible, given all relevant information.
+
+**Implements**: [the-intelligence](../SPECS.md#the-intelligence) (Intelligence)
+
+**Opportunities**: Long-term memory, objectives and guidance, and what comes to mind unasked, are opportunities beyond the parts that answer one request. Turning a request into a measured target, and judging quality against a profile, can each be improved without changing how a single request is answered.
+
+**Uses solution ids**:
+- [judgment-calls](../consciousness/judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
+- [prioritization](../consciousness/prioritization/SPECS.md#prioritization) (Prioritization)
+
+**Artifacts**:
+- [hubofhubs/intelligence/flow.py](flow.py)
+
+**Description**: Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+
+**Advantages**: Each way of processing information can be measured and replaced on its own.
+
+**Disadvantages**: A specification only: each second-level solution has its own implementations, and this one adds none.
+
+**Solution coherence**: Intelligence turns one request into a response. Higher Mind keeps the long view through Long-Term Memory, Objectives and Guidance, which gives an infrequent longer-term nudge. Subconscious finds and prepares information through Cards From Files, Context Retriever and Intuition, and, given the consumer's ESOI records, names the solutions the request concerns through Relevant Solutions, each with the prompt its records form. Critical Thinking gives each of those solutions its own pass through Solution Passes, turns the request into a target with a budget through Metric Translation, records it through ESOI Application, and holds the result to it through Goal Completion and Response Quality, each piece against its own solution's target. Mind takes the request in through Context Intake, breaks it into pieces through Planner, passes each piece to a worker through Delegation and writes the response through Response Writer. Mind asks for a signal before a risky piece from Nervous System, and for the decision for the person from Judgment Calls. An unmet goal sends the flow back to the planning step within the request's budget, and when the budget or the authority runs out the flow goes to Judgment Calls. Proactivity says what is due without being asked. Prioritization then says what matters first among the due work and the other work waiting, so the system acts unasked on the most important work first. The long view in Higher Mind learns from Prioritization which milestones matter most to the person.
+
+> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+
+## Problems
+
+### hprob-addon-guard-without-marginal-value
+
+<!-- esoi-base: name=160b98dd description=e54aa37e who_has_it=11490d8e significance=aa9e6628 impediment=0aaec95d workarounds=9e3975b4 solution_ids=6899e9d8 ideal_ids=edd24879 parent_problem_ids=65c534e6 -->
+
+**Name**: Guards without proven value
+
+**Description**: A guard or reviewer added around a model or harness is often kept because it seems careful, without evidence that it catches anything the model or harness would miss alone.
+
+**Who has it**: Teams that add safety and review layers to an AI that acts.
+
+**Significance**: Each layer costs money and time and can block ordinary work, so a guard that adds nothing makes the system worse.
+
+**Impediment**: The native checks of a model or harness change with every release, so a guard's gain has to be measured again on the same cases, with and without it.
+
+**Workarounds**: Layers added by judgment and kept by habit.
+
+**Solution ids**:
+- [nervous-system](nervous_system/SPECS.md#nervous-system) (Nervous System)
+- [critical-thinking](#critical-thinking) (Critical Thinking)
+
+**Ideal ids**:
+- [hideal-guards-earn-their-place](../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+
+**Parent problem ids**:
+- [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-answers-outrun-their-evidence
+
+<!-- esoi-base: name=7ae0798d description=52979436 who_has_it=77e76838 significance=2d8d277b impediment=b023d109 workarounds=93f2bf32 solution_ids=098c7765 ideal_ids=21d54253 parent_problem_ids=65c534e6 -->
+
+**Name**: Answers outrun their evidence
+
+**Description**: AI answers often claim more than the evidence behind them supports, and the reader cannot tell which claim is unsupported.
+
+**Who has it**: People who rely on an AI answer.
+
+**Significance**: A claim without support looks the same as a claim with it.
+
+**Impediment**: Support has to be checked claim by claim against sources the reader can open.
+
+**Workarounds**: Asking the model to cite, without checking the citation.
+
+**Solution ids**:
+- [critical-thinking](#critical-thinking) (Critical Thinking)
+- [response-quality](critical_thinking/response_quality/SPECS.md#response-quality) (Response Quality)
+
+**Ideal ids**:
+- [hideal-answers-stay-within-evidence](#hideal-answers-stay-within-evidence) (Answers stay within their evidence)
+
+**Parent problem ids**:
+- [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-the-mind-sees-too-little-or-too-much
+
+<!-- esoi-base: name=5cd69518 description=8c1d6e3e who_has_it=5a90a9f8 significance=b0d0dc06 impediment=4555f64b workarounds=817e462d solution_ids=258b8f09 ideal_ids=3a685fcd -->
+
+**Name**: The Mind sees too little or too much
+
+**Description**: What the planning and responding AI sees for a request is whatever was wired to it: earlier requests and goals are missing, the right information is not found, or too much of it is pasted in.
+
+**Who has it**: The person whose request is answered, and the team that has to debug an answer that missed something it should have known.
+
+**Significance**: An answer is only as good as the view it was written from, and a view that is too thin or too full costs quality and money on every request.
+
+**Impediment**: The long view, the finding and the planning have different measures and change for different reasons, so improving one by hand hides whether another got worse.
+
+**Workarounds**: Long prompts that carry everything, a vector store with one retrieval setting, and memory features tied to one product.
+
+**Solution ids**:
+- [higher-mind](#higher-mind) (Higher Mind)
+- [the-subconscious](#the-subconscious) (Subconscious)
+- [the-mind](#the-mind) (Mind)
+
+**Ideal ids**:
+- [hideal-the-mind-sees-what-the-request-needs](#hideal-the-mind-sees-what-the-request-needs) (The Mind sees what the request needs)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids.
+
+### hprob-risk-seen-flat-and-unlearned
+
+<!-- esoi-base: name=af8c6293 description=6ac9aa22 who_has_it=93b0ed56 significance=3103d445 impediment=550d98dc workarounds=0bdca586 solution_ids=8c247693 ideal_ids=00651294 parent_problem_ids=4a1b1ed9 -->
+
+**Name**: Risk seen flat and never learned
+
+**Description**: A risk check that reports one flat verdict ranks nothing: a step that pays, messages a stranger and uses a credential looks the same as one that does only one of them, and the same fixed rules rank risks the same way for every person and every year.
+
+**Who has it**: People who delegate steps with real effects to an AI, and the teams who build it.
+
+**Significance**: Attention is limited, so the risk that matters most has to come first and a risk already handled must stop shouting; a wrong order wastes the person's attention or lets the big risk wait behind a small one.
+
+**Impediment**: What matters most differs by person and changes with experience, while a new system has no history to learn from, so it needs a sound starting instinct and a way to learn from the person's corrections.
+
+**Workarounds**: One fixed list of steps that need approval, and one severity per step.
+
+**Solution ids**:
+- [nervous-system](nervous_system/SPECS.md#nervous-system) (Nervous System)
+
+**Ideal ids**:
+- [hideal-attention-follows-learned-risk](#hideal-attention-follows-learned-risk) (Attention follows learned risk)
+
+**Parent problem ids**:
+- [hprob-ai-asks-on-one-fixed-rule](../consciousness/SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+## Ideals
+
+### hideal-context-needed-and-little-else
+
+<!-- esoi-base: name=672e722f principle=0b65e6f7 state_description=63ebd1c2 hints_of_measurement=ebd79235 problem_ids=33d1a5dd solution_ids=6e970526 parent_ideal_ids=f52f1be1 -->
+
+**Name**: The context a task needs, and little else
+
+**Principle**: A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+
+**State description**: Asking for any piece of work puts the files it touches among the first things shown, the files next to them follow, the tokens spent on unrelated text stay low, and a thank-you or a general question gets no context at all.
+
+**Hints of measurement**: Recall of the needed files within a fixed token budget, graded nDCG, the share of tokens shown that belong to irrelevant files, the cost of the index and the time of a query, folded into one balanced number over file, topic, orientation and no-context requests.
+
+**Problem ids**:
+- [hprob-context-too-broad-or-missing](subconscious/SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-one-request-answered-from-too-much-or-too-little](../SPECS.md#hprob-one-request-answered-from-too-much-or-too-little) (Too much or too little context)
+
+**Solution ids**:
+- [the-intelligence](../SPECS.md#the-intelligence) (Intelligence)
+- [context-retriever](subconscious/context_retriever/SPECS.md#context-retriever) (Context Retriever)
+- [intuition](subconscious/intuition/SPECS.md#intuition) (Intuition)
+
+**Parent ideal ids**:
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+
+### hideal-one-intake-two-sources
+
+<!-- esoi-base: name=640bff00 principle=941ad830 state_description=6db18588 hints_of_measurement=fe68368c problem_ids=e4ec53e5 solution_ids=442c5a22 parent_ideal_ids=b53ec256 -->
+
+**Name**: Answers draw on inside and outside together
+
+**Principle**: Every request is answered from the best of what the system knows and what the outside offers, weighed together.
+
+**State description**: Each request sees what the two sources offer, ranked together and within a budget.
+
+**Hints of measurement**: A source is added or removed with no change to the Mind.
+
+**Problem ids**:
+- [hprob-mind-has-two-intakes-wired-by-hand](mind/SPECS.md#hprob-mind-has-two-intakes-wired-by-hand) (Two intakes wired by hand)
+
+**Solution ids**:
+- [context-intake](mind/context_intake/SPECS.md#context-intake) (Context Intake)
+
+**Parent ideal ids**:
+- [hideal-context-needed-and-little-else](#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+### hideal-answers-stay-within-evidence
+
+<!-- esoi-base: name=a072bd7a principle=2ba08964 state_description=4f89245a hints_of_measurement=ff192b46 problem_ids=3bf18f78 solution_ids=8f52b97e parent_ideal_ids=1293bc8f -->
+
+**Name**: Answers stay within their evidence
+
+**Principle**: Every claim in an answer is supported by evidence the reader can open, or is marked as unsupported.
+
+**State description**: A reader sees at once which claims hold.
+
+**Hints of measurement**: Each unsupported claim is reported.
+
+**Problem ids**:
+- [hprob-answers-outrun-their-evidence](#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
+
+**Solution ids**:
+- [response-quality](critical_thinking/response_quality/SPECS.md#response-quality) (Response Quality)
+
+**Parent ideal ids**:
+- [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
+
+### hideal-the-long-view-is-kept
+
+<!-- esoi-base: name=756e8209 principle=fcc7a096 state_description=266994a4 hints_of_measurement=f54b3b7e problem_ids=99de7ebb solution_ids=796941ae parent_ideal_ids=6faded02 -->
+
+**Name**: The long view is kept
+
+**Principle**: What happened, what stays true and what the AI is working toward survive from one request to the next.
+
+**State description**: A person never repeats themselves, and a goal is carried across many requests.
+
+**Hints of measurement**: A later request uses what an earlier one left.
+
+**Problem ids**:
+- [hprob-long-view-lost-between-requests](higher_mind/SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
+
+**Solution ids**:
+- [higher-mind](#higher-mind) (Higher Mind)
+- [guidance](higher_mind/guidance/SPECS.md#guidance) (Guidance)
+- [long-term-memory](higher_mind/long_term_memory/SPECS.md#long-term-memory) (Long-Term Memory)
+- [live-objectives](higher_mind/objectives/SPECS.md#live-objectives) (Objectives)
+
+**Parent ideal ids**:
+- [HI3](../SPECS.md#hi3) (Always current)
+
+### hideal-the-mind-sees-what-the-request-needs
+
+<!-- esoi-base: name=12be3d25 principle=08be148a state_description=6b3e79d4 hints_of_measurement=df13099d problem_ids=7d6eb4bd -->
+
+**Name**: The Mind sees what the request needs
+
+**Principle**: What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
+
+**State description**: Each request is answered with what bears on it in front of the Mind and little else, and what the Mind sees keeps getting better.
+
+**Hints of measurement**: Answer accuracy and cost per request with the view held fixed and the parts replaced one at a time.
+
+**Problem ids**:
+- [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
+
+> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids, Parent ideal ids.
+
+### hideal-attention-follows-learned-risk
+
+<!-- esoi-base: name=8933204b principle=741dcc7d state_description=91c1020d hints_of_measurement=6373099e problem_ids=5b6234e5 solution_ids=8c247693 parent_ideal_ids=f52f1be1 -->
+
+**Name**: Attention follows learned risk
+
+**Principle**: Rank the risks of a step by how much they matter, starting from what public sources say and learning from each person's corrections, and say where this departs from how a living nervous system avoids harm.
+
+**State description**: The risk that matters most to this person is always seen first, a risk already handled stops firing, a fast rule catches the obvious without a model call, and anyone can read what the part is expected to do and why it differs from the body it is named after.
+
+**Hints of measurement**: Cases with several risks in one step ranked in the order a person would choose; a handled risk not raised again in the same run; the ranking moving toward a person after their corrections; the written analogy matching the built behaviour.
+
+**Problem ids**:
+- [hprob-risk-seen-flat-and-unlearned](#hprob-risk-seen-flat-and-unlearned) (Risk seen flat and never learned)
+
+**Solution ids**:
+- [nervous-system](nervous_system/SPECS.md#nervous-system) (Nervous System)
+
+**Parent ideal ids**:
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+
+## Solutions
+
+> **Solutions of this intent at a glance** (generated)
+>
+> - [critical-thinking](#critical-thinking): Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
+> - [the-subconscious](#the-subconscious): Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
+> - [the-mind](#the-mind): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
+> - [higher-mind](#higher-mind): Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
+> - [nervous-system](nervous_system/SPECS.md#nervous-system): Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. Chosen now: [Consent gate](nervous_system/SPECS.md#nervous-systemconsent_gate) (it is the one selected and the metric determines it best, 38 of 60 cases).
+> - [proactivity](proactivity/SPECS.md#proactivity): Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours). Chosen now: [Calendar periods and events](proactivity/SPECS.md#proactivitycalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
+> - [structure-watch](nervous_system/structure_watch/SPECS.md#structure-watch): Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls. Chosen now: [Best tier call](nervous_system/structure_watch/SPECS.md#structure-watchbest_tier_call) (it is the one selected and the metric determines it best, 18 of 18 cases).
+
+### critical-thinking
+
+<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=36420e6a parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 usage_notes=198d9ffc interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
+
+> Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
+
+**Name**: Critical Thinking
+
+**Description**: Turns a request into a measurable target, and holds the result to it. ESOI Application applies proposed edits to the specs and metrics, Metric Translation turns a request into a metric with a target, Goal Completion says whether the goal was met, Response Quality judges the response against a quality profile, and, while a goal is unmet and untried read-only means remain, it keeps working within a budget before the response is sent.
+
+**Purpose**: Say what success means for a request and check that it was reached.
+
+**Approach**: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution.
+
+**Out of scope**: Planning and writing the response (the Mind does that), carrying out the means (the tools do that), keeping a person's preferences (Representatives do that) and deciding when to ask (Judgment Calls do that).
+
+**Measures of success**: Share of unsupported links in written answers that are reported, with no supported link reported.
+
+**Milestones**:
+- evidence-check-runs
+  - **Sentence**: The evidence check runs on written answers with and without supporting links.
+- second-arm-exists
+  - **Sentence**: A second arm exists beside it.
+- selected-arm-was
+  - **Sentence**: The selected arm was chosen by the seat's metric.
+
+**Parameters**: None.
+
+**Inputs**: A request, its response, the objective and the quality profile.
+
+**Outputs**: A target for a request, whether its goal was met, what was done while it was not, and how good the response is.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
+- [hprob-addon-guard-without-marginal-value](#hprob-addon-guard-without-marginal-value) (Guards without proven value)
+- [hprob-answers-outrun-their-evidence](#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
+- [hprob-answer-sent-while-goal-unmet](critical_thinking/SPECS.md#hprob-answer-sent-while-goal-unmet) (Answer sent while the goal is unmet)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+- [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
+- [hideal-guards-earn-their-place](../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+- [hideal-a-goal-is-pursued-until-met-or-honestly-reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
+
+**Metric ids**:
+- [metric-critical-thinking](#metric-critical-thinking) (Unmet goals pursued within their budget)
+
+**Implementations**:
+- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+
+**Usage notes**: Pass the answer and the evidence text: critique(answer, evidence).
+
+**Interface name**: CriticalThinking
+
+**Selected**: [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+
+**Authoritative metric id**: [metric-critical-thinking](#metric-critical-thinking) (Unmet goals pursued within their budget)
+
+**Delegates to**:
+- [the-mind](#the-mind) (Mind)
+- [representatives](../consciousness/representatives/SPECS.md#representatives) (Representatives)
+- [judgment-calls](../consciousness/judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
+- [planner](mind/planner/SPECS.md#planner) (Planner)
+- [the-tools](../world/SPECS.md#the-tools) (Tools)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+### the-subconscious
+
+<!-- esoi-base: name=c68a7a2d description=53d67ba1 purpose=c6393d26 approach=01073f02 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=f078acec parameters=903ea500 inputs=5567dabf outputs=0e10c451 effects=f798d6d9 problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f usage_notes=c061be89 interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c delegates_to=d3fa0edf milestones_sentence=4978e649 -->
+
+> Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
+
+**Name**: Subconscious
+
+**Description**: Finds and prepares information for the Mind. It reads the system's context only through Internal Context; Local File Context makes a working folder's files usable (Cards From Files builds the cards, Folder View chooses the files to show first), the Context Retriever picks the cards and file pieces a request needs within a token budget, and Intuition offers what comes to mind unasked.
+
+**Purpose**: Give the Mind the information a request needs and nothing from another person's scope: cards, file chunks and memory, found and prepared.
+
+**Approach**: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each.
+
+**Out of scope**: Retaining memories (Long-Term Memory does that), storing cards and run records (Internal Context does that) and bringing in the outside (World does that).
+
+**Measures of success**: Right context admitted, nothing from another scope.
+
+**Milestones**:
+- offline-stage-metric
+  - **Sentence**: The offline stage of metric-the-subconscious has a counting result for at least two arms on the same cases.
+- measured-stage-metric
+  - **Sentence**: The measured stage of metric-the-subconscious has a counting result for at least two arms on the same cases.
+- selected-arm-cascade
+  - **Sentence**: The selected arm is the one the cascade of metric-the-subconscious chooses (rule S33).
+
+**Parameters**: None.
+
+**Inputs**: A query, and optionally a folder's files and a token budget.
+
+**Outputs**: The cards, the file pieces and what Intuition offered for a request, with the step of each part.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
+- [hprob-mind-has-two-intakes-wired-by-hand](mind/SPECS.md#hprob-mind-has-two-intakes-wired-by-hand) (Two intakes wired by hand)
+- [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+- [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
+
+**Metric ids**:
+- [metric-the-subconscious](#metric-the-subconscious) (Right context admitted, none from another scope)
+
+**Implementations**:
+- [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
+
+**Usage notes**: `hubofhubs.run("the-subconscious", "rust release")` recalls the cards; `prepare` returns what the Mind is handed.
+
+**Interface name**: Remembering
+
+**Selected**: [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
+
+**Authoritative metric id**: [metric-the-subconscious](#metric-the-subconscious) (Right context admitted, none from another scope)
+
+**Delegates to**:
+- [cards-from-files](subconscious/local_file_context/cards_from_files/SPECS.md#cards-from-files) (Cards From Files)
+- [context-retriever](subconscious/context_retriever/SPECS.md#context-retriever) (Context Retriever)
+- [intuition](subconscious/intuition/SPECS.md#intuition) (Intuition)
+- [internal-context](../body/internal_context/SPECS.md#internal-context) (Internal Context)
+- [local-file-context](subconscious/local_file_context/SPECS.md#local-file-context) (Local File Context)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+### the-mind
+
+<!-- esoi-base: name=a765af77 description=2933cc9f purpose=431b0cfe approach=1543b2f8 out_of_scope=123173bf measures_of_success=272c1eb0 milestones=a5a6319b parameters=ee857f35 inputs=663a9e74 outputs=7025e8f8 effects=84afbeb3 problem_ids=4e64a39c ideal_ids=2219d7ab metric_ids=1660c6b4 implementations=1c48f631 usage_notes=100cee84 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 delegates_to=67f2228d milestones_sentence=5c524a3b -->
+
+> Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
+
+**Name**: Mind
+
+**Description**: What the planning and responding AI can see for one request and how it outputs plans, requests and communications. Context Intake takes in what the Subconscious and the World bring, the Planner breaks the request into pieces, Delegation hands each piece to the right worker only when that is necessary, and the Response Writer outputs the plan, request or communication.
+
+**Purpose**: Turn one request and its context into a plan and a response.
+
+**Approach**: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step.
+
+**Out of scope**: Finding the information (Subconscious and World do that), the long view across requests (Higher Mind), deciding whether the goal was met (Critical Thinking) and deciding when to ask a person (Judgment Calls).
+
+**Measures of success**: Answer quality per dollar and per second.
+
+**Milestones**:
+- offline-stage-metric
+  - **Sentence**: The offline stage of metric-the-mind has a counting result for at least two arms on the same cases.
+- staged-stage-metric
+  - **Sentence**: The staged stage of metric-the-mind has a counting result for at least two arms on the same cases.
+- selected-arm-cascade
+  - **Sentence**: The selected arm is the one the cascade of metric-the-mind chooses (rule S33).
+
+**Parameters**: A model-call seat and a tier-selection seat (built on first use, so a prompt with no tier never asks for it).
+
+**Inputs**: A request, its target, the Representative's authority and the guidance, when there is some.
+
+**Outputs**: A plan, request or communication for one request, with the step of every part of the Mind.
+
+**Effects**: One model call per request, which costs what the provider charges or draws on the operator's subscription.
+
+**Problem ids**:
+- [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [HP4](../SPECS.md#hp4) (Wired to one hub)
+- [hprob-harness-dear-and-slow-on-the-subscription](../world/SPECS.md#hprob-harness-dear-and-slow-on-the-subscription) (Agent harness costly and slow on a subscription)
+- [hprob-mind-has-two-intakes-wired-by-hand](mind/SPECS.md#hprob-mind-has-two-intakes-wired-by-hand) (Two intakes wired by hand)
+- [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+- [HI4](../SPECS.md#hi4) (Swappable parts)
+- [hideal-cheap-fast-harness-with-ideal-context](../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+
+**Metric ids**:
+- [metric-the-mind](#metric-the-mind) (Answer quality per dollar and per second)
+
+**Implementations**:
+- [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
+
+**Usage notes**: `hubofhubs.run("the-mind", {"request": ...})` plans, delegates and writes for one request.
+
+**Interface name**: Reasoning
+
+**Selected**: [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
+
+**Authoritative metric id**: [metric-the-mind](#metric-the-mind) (Answer quality per dollar and per second)
+
+**Delegates to**:
+- [the-subconscious](#the-subconscious) (Subconscious)
+- [the-world](../SPECS.md#the-world) (World)
+- [higher-mind](#higher-mind) (Higher Mind)
+- [critical-thinking](#critical-thinking) (Critical Thinking)
+- [judgment-calls](../consciousness/judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+### higher-mind
+
+<!-- esoi-base: name=d99bcd4a description=43a2002b purpose=78ddd574 approach=bf150695 out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=964b1754 parameters=903ea500 inputs=40caae0a outputs=9bd73e12 effects=f798d6d9 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 usage_notes=e292b1ad interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 delegates_to=60ad9822 milestones_sentence=f0d77e7b -->
+
+> Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
+
+**Name**: Higher Mind
+
+**Description**: The long view across requests: Long-Term Memory retains and recalls what happened, Objectives holds the live hierarchy of intents and goals, and Guidance gives the Planner an infrequent longer-term nudge.
+
+**Purpose**: Keep the AI working toward what matters beyond the request in front of it.
+
+**Approach**: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking.
+
+**Out of scope**: Finding the information a single request needs (Subconscious does that) and planning one request (the Mind does that).
+
+**Measures of success**: The long view survives from one request to the next.
+
+**Milestones**:
+- long-view-survives
+  - **Sentence**: The long view survives from one request to the next (metric-higher-mind).
+
+**Parameters**: None.
+
+**Inputs**: A request and the person.
+
+**Outputs**: What the AI remembers, what it is working toward and the nudge it should take.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [hprob-long-view-lost-between-requests](higher_mind/SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
+- [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
+
+**Ideal ids**:
+- [hideal-the-long-view-is-kept](#hideal-the-long-view-is-kept) (The long view is kept)
+
+**Metric ids**:
+- [metric-higher-mind](#metric-higher-mind) (The long view survives between requests)
+
+**Implementations**:
+- [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
+
+**Usage notes**: `hubofhubs.run("higher-mind", {"request": ...})` returns the objectives, the memory and the nudge for a request.
+
+**Interface name**: HigherMind
+
+**Selected**: [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
+
+**Authoritative metric id**: [metric-higher-mind](#metric-higher-mind) (The long view survives between requests)
+
+**Delegates to**:
+- [the-subconscious](#the-subconscious) (Subconscious)
+- [the-mind](#the-mind) (Mind)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+## Metrics
+
+### metric-critical-thinking
+
+<!-- esoi-base: name=bec4cc90 purpose=21c10610 record=c3c2e345 limitations=9146b99d cascading_conditionals=a3da01dc cascading_conditionals_when=8f5c50a8 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
+
+**Name**: Unmet goals pursued within their budget
+
+**Purpose**: An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.
+
+**Record**: Fifteen scripted cases (evaluation/critical_thinking/build_cases.py) with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write that is never offered or accepted, the replan cap and the wall cap respected, and a long job announced exactly once, inline or as the plan for a background follow-up. A private set of badly handled inputs can add one case per input when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository. One number: the share of cases whose summary equals the expected one. Later stages (acceptance cases on a live consumer) rise in fidelity and keep this number.
+
+**Limitations**: The first stage uses stubs for the check and the attempt, so it shows the decisions hold, not that a real model finds the missing part.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its description on the five questions of the scale before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: requests with known answers through a fake model
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: a single real case runs end to end and is hand-read
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+  - **When**: a call budget is set and the spend is approved
+- whole [sample=full | real=yes | max-age-days=90]
+  - **When**: the staged sample did not decide
+
+**Solution ids**:
+- [critical-thinking](#critical-thinking) (Critical Thinking)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+- [hideal-a-goal-is-pursued-until-met-or-honestly-reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
+
+**Command**: esoi run critical_thinking --impl critical_thinking
+
+**Parent metric ids**:
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
+
+### metric-the-mind
+
+<!-- esoi-base: name=f59bb8e9 purpose=272c1eb0 record=49d58ee1 limitations=0891ea72 cascading_conditionals=ce958635 cascading_conditionals_when=131027c0 solution_ids=4b1d91a8 ideal_ids=38294d4e parent_metric_ids=991da9df -->
+
+**Name**: Answer quality per dollar and per second
+
+**Purpose**: Answer quality per dollar and per second.
+
+**Record**: Answer quality per dollar and per second. Draft: no cases or runs exist yet.
+
+**Limitations**: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its description on the five questions of the scale before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: the registry and tier-selection tests pass
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: a single real case runs end to end and is hand-read
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+  - **When**: the tier default is being challenged and the spend is approved
+
+**Solution ids**:
+- [the-mind](#the-mind) (Mind)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Parent metric ids**:
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.
+
+### metric-the-subconscious
+
+<!-- esoi-base: name=a9b953b7 purpose=2f9be69f record=7116227d limitations=7aac2b68 cascading_conditionals=ceea1357 cascading_conditionals_when=afa344b7 solution_ids=f1229e8e ideal_ids=38294d4e parent_metric_ids=991da9df -->
+
+**Name**: Right context admitted, none from another scope
+
+**Purpose**: Right context admitted, nothing from another scope.
+
+**Record**: Right context admitted, nothing from another scope. Draft: no cases or runs exist yet.
+
+**Limitations**: It sees context admitted and context leaked on the written cases, not context that was never stored or a scope boundary the cases do not exercise.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its description on the five questions of the scale before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: the admit and exclude cases pass against fake stores
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: a single real case runs end to end and is hand-read
+- measured [real=yes | gate=competitive | max-age-days=90]
+  - **When**: a call budget is set and the spend is approved
+
+**Solution ids**:
+- [the-subconscious](#the-subconscious) (Subconscious)
+
+**Ideal ids**:
+- [HI1](../SPECS.md#hi1) (The best option for each case is in use)
+
+**Parent metric ids**:
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.
+
+### metric-higher-mind
+
+<!-- esoi-base: name=59a6c232 purpose=a66a83b4 record=5bbe7be5 limitations=d5e8034b solution_ids=eb6b1bb2 ideal_ids=870cd1cc parent_metric_ids=991da9df -->
+
+**Name**: The long view survives between requests
+
+**Purpose**: The long view survives from one request to the next.
+
+**Record**: The long view survives from one request to the next. Draft: no cases or runs exist yet.
+
+**Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Solution ids**:
+- [higher-mind](#higher-mind) (Higher Mind)
+
+**Ideal ids**:
+- [hideal-the-long-view-is-kept](#hideal-the-long-view-is-kept) (The long view is kept)
+
+**Parent metric ids**:
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.

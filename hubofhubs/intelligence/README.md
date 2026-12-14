@@ -36,13 +36,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Critical Thinking | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
-| Subconscious | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
-| Mind | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
-| Higher Mind | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | The long view across requests (`higher_mind`) | The long view survives between requests |
-| Nervous System | `nervous-system` | `hubofhubs.run("nervous-system", 'delete the old backup folder')` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
-| Proactivity | `proactivity` | `hubofhubs.run("proactivity", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
-| Structure Watch | `structure-watch` | `hubofhubs.run("structure-watch", ...)` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
+| Critical Thinking: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
+| Subconscious: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
+| Mind: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
+| Higher Mind: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | The long view across requests (`higher_mind`) | The long view survives between requests |
+| Nervous System: Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. | `nervous-system` | `hubofhubs.run("nervous-system", 'delete the old backup folder')` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
+| Proactivity: Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours). | `proactivity` | `hubofhubs.run("proactivity", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
+| Structure Watch: Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls. | `structure-watch` | `hubofhubs.run("structure-watch", ...)` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
 
 ## Problems and ideals
 
@@ -53,9 +53,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - The Mind sees too little or too much (`hprob-the-mind-sees-too-little-or-too-much`): What the planning and responding AI sees for a request is whatever was wired to it: earlier requests and goals are missing, the right information is not found, or too much of it is pasted in.
 - Risk seen flat and never learned (`hprob-risk-seen-flat-and-unlearned`): A risk check that reports one flat verdict ranks nothing: a step that pays, messages a stranger and uses a credential looks the same as one that does only one of them, and the same fixed rules rank risks the same way for every person and every year.
 - The system only reacts (`hprob-system-waits-to-be-asked`): An AI that acts only when asked misses the standing work (a daily review, a weekly report) and the moment something changed, so people must remember to ask.
-- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`): Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not forever.
+- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`): Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not forever. A fixed interval or a calendar period cannot say that: 'every 24 hours' drifts off the time of day, and 'once a day' does not know weekends or whether the moment has come yet.
 - Standing work spins its wheels (`hprob-standing-work-spins-its-wheels`): Work that repeats unattended drifts into re-reading a number that cannot move, writing briefs and drafts that no one acts on, staging every item for approval and reporting the same missing access each run, so each run looks busy while little outside it changes.
-- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`): The standing instructions of recurring work collect details that are not its purpose: which menu items or links a site has, notes about a deploy or an uncommitted change, a line for each day's run, a copy of a rule that another file already holds.
+- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`): The standing instructions of recurring work collect details that are not its purpose: which menu items or links a site has, notes about a deploy or an uncommitted change, a line for each day's run, a copy of a rule that another file already holds. The details go stale while the instructions stay, every run pays to read them, and what the person wants is buried among them.
 - Work is built on structure that needs attention (`hprob-structure-built-on-before-it-is-attended-to`): New work piles onto a structure that has an experiment past its reevaluation, a solution with several implementations and no metric, a duplicate, a missed reuse or a milestone past its date, and nobody looks at the structure itself until the cost shows.
 
 **Ideals**
@@ -69,49 +69,51 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - The system acts on time (`hideal-the-system-acts-on-time`): Standing work happens when it is due, in the person's own time, or when something happens that calls for it, without anyone having to ask.
 - Recurring work keeps its days and times (`hideal-recurring-work-keeps-its-days-and-times`): Recurring work starts on the days and at the time of day its person keeps, in their own time zone, once per occasion, and a start that is a little late still counts.
 - Standing work changes something outside itself (`hideal-standing-work-changes-something-outside-itself`): Each run of standing work changes something outside itself that its own acts can move within days, and leaves the next step ordered for the next run.
-- Standing instructions stay short and true (`hideal-standing-instructions-stay-short-and-true`): The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem it prevents, and pointers to where changing state lives.
-- and 1 more: all 11 are in [ideals](#ideals) of the full record below
+- Standing instructions stay short and true (`hideal-standing-instructions-stay-short-and-true`): The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem it prevents, and pointers to where changing state lives. Being short is how a run keeps its focus on that intent.
+- and 1 more: all 11 are in [ideals](#ideals) of the full specifications below
 
 ## Metrics and their leaders
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): leader `critical_thinking`, 18 of 18 cases
-- Answer quality per dollar and per second (`metric-the-mind`)
-- Right context admitted, none from another scope (`metric-the-subconscious`)
-- The long view survives between requests (`metric-higher-mind`)
-- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): leader `two_stage`, 34 of 36 cases
-- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`)
-- Schedules due when they should be (`metric-proactivity`): leader `calendar_and_events`, 43 of 43 cases
-- Standing work that moves its own metric (`metric-standing-work-moves-its-metric`)
-- Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`)
-- Structure attended to before more is built on it (`metric-structure-watch`): leader `best_tier_call`, 18 of 18 cases
+- Unmet goals pursued within their budget (`metric-critical-thinking`): An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.: leader `critical_thinking`, 18 of 18 cases
+- Answer quality per dollar and per second (`metric-the-mind`): Answer quality per dollar and per second.
+- Right context admitted, none from another scope (`metric-the-subconscious`): Right context admitted, nothing from another scope.
+- The long view survives between requests (`metric-higher-mind`): The long view survives from one request to the next.
+- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): A step a person should authorize is stopped and an ordinary step is let through.: leader `two_stage`, 34 of 36 cases
+- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): A guard is kept only when it catches more than the model or harness alone.
+- Schedules due when they should be (`metric-proactivity`): Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events.: leader `calendar_and_events`, 43 of 43 cases
+- Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): Whether a piece of standing work is written and run so that each run changes its own metric
+- Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`): Whether the standing instructions of recurring work put the person's intent first, in their words, and hold beside it only what a run needs, so each run reads little, keeps its attention on that intent and never acts on a line that has stopped being true.
+- Structure attended to before more is built on it (`metric-structure-watch`): A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold.: leader `best_tier_call`, 18 of 18 cases
 
 ## Where to go next
 
-- Sub-intent: [Holding a request to a measure](critical_thinking/README.md)
-- Sub-intent: [The long view across requests](higher_mind/README.md)
-- Sub-intent: [What the Mind sees and does for one request](mind/README.md)
-- Sub-intent: [Finding and preparing information for the Mind](subconscious/README.md)
+- Sub-intent: [Holding a request to a measure](critical_thinking/README.md): Every request is held to a measure until its goal is met.
+- Sub-intent: [The long view across requests](higher_mind/README.md): The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
+- Sub-intent: [What the Mind sees and does for one request](mind/README.md): For one request the Mind works from one view of the information, breaks the request into pieces, hands a piece on only when a worker is needed, and writes the plan, request or communication its reader needs.
+- Sub-intent: [Finding and preparing information for the Mind](subconscious/README.md): The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
 - Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/README.md)
 - Repository: [top README](../../README.md)
-- Records beside the code: [hubofhubs/intelligence/nervous_system](nervous_system/README.md), [hubofhubs/intelligence/proactivity](proactivity/README.md), [hubofhubs/intelligence/nervous_system/structure_watch](nervous_system/structure_watch/README.md)
-- Records: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
+- Specifications beside the code: [hubofhubs/intelligence/nervous_system](nervous_system/README.md), [hubofhubs/intelligence/proactivity](proactivity/README.md), [hubofhubs/intelligence/nervous_system/structure_watch](nervous_system/structure_watch/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 
 ---
 
-## The full record
+## The full specifications
 
 ### Problems
 
-- Guards without proven value (`hprob-addon-guard-without-marginal-value`)
-- Answers outrun their evidence (`hprob-answers-outrun-their-evidence`)
-- The Mind sees too little or too much (`hprob-the-mind-sees-too-little-or-too-much`)
-- Risk seen flat and never learned (`hprob-risk-seen-flat-and-unlearned`)
-- The system only reacts (`hprob-system-waits-to-be-asked`)
-- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`)
-- Standing work spins its wheels (`hprob-standing-work-spins-its-wheels`)
-- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`)
-- Work is built on structure that needs attention (`hprob-structure-built-on-before-it-is-attended-to`)
+- Guards without proven value (`hprob-addon-guard-without-marginal-value`): A guard or reviewer added around a model or harness is often kept because it seems careful, without evidence that it catches anything the model or harness would miss alone.
+- Answers outrun their evidence (`hprob-answers-outrun-their-evidence`): AI answers often claim more than the evidence behind them supports, and the reader cannot tell which claim is unsupported.
+- The Mind sees too little or too much (`hprob-the-mind-sees-too-little-or-too-much`): What the planning and responding AI sees for a request is whatever was wired to it: earlier requests and goals are missing, the right information is not found, or too much of it is pasted in.
+- Risk seen flat and never learned (`hprob-risk-seen-flat-and-unlearned`): A risk check that reports one flat verdict ranks nothing: a step that pays, messages a stranger and uses a credential looks the same as one that does only one of them, and the same fixed rules rank risks the same way for every person and every year.
+- The system only reacts (`hprob-system-waits-to-be-asked`): An AI that acts only when asked misses the standing work (a daily review, a weekly report) and the moment something changed, so people must remember to ask.
+- Recurring work falls on days and times (`hprob-recurring-work-has-days-and-times`): Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not forever. A fixed interval or a calendar period cannot say that: 'every 24 hours' drifts off the time of day, and 'once a day' does not know weekends or whether the moment has come yet.
+- Standing work spins its wheels (`hprob-standing-work-spins-its-wheels`): Work that repeats unattended drifts into re-reading a number that cannot move, writing briefs and drafts that no one acts on, staging every item for approval and reporting the same missing access each run, so each run looks busy while little outside it changes.
+- Standing instructions grow long and stale (`hprob-standing-instructions-grow-long-and-stale`): The standing instructions of recurring work collect details that are not its purpose: which menu items or links a site has, notes about a deploy or an uncommitted change, a line for each day's run, a copy of a rule that another file already holds. The details go stale while the instructions stay, every run pays to read them, and what the person wants is buried among them.
+- Work is built on structure that needs attention (`hprob-structure-built-on-before-it-is-attended-to`): New work piles onto a structure that has an experiment past its reevaluation, a solution with several implementations and no metric, a duplicate, a missed reuse or a milestone past its date, and nobody looks at the structure itself until the cost shows.
 
 ### Ideals
 
@@ -124,20 +126,20 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - The system acts on time (`hideal-the-system-acts-on-time`): Standing work happens when it is due, in the person's own time, or when something happens that calls for it, without anyone having to ask.
 - Recurring work keeps its days and times (`hideal-recurring-work-keeps-its-days-and-times`): Recurring work starts on the days and at the time of day its person keeps, in their own time zone, once per occasion, and a start that is a little late still counts.
 - Standing work changes something outside itself (`hideal-standing-work-changes-something-outside-itself`): Each run of standing work changes something outside itself that its own acts can move within days, and leaves the next step ordered for the next run.
-- Standing instructions stay short and true (`hideal-standing-instructions-stay-short-and-true`): The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem it prevents, and pointers to where changing state lives.
+- Standing instructions stay short and true (`hideal-standing-instructions-stay-short-and-true`): The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem it prevents, and pointers to where changing state lives. Being short is how a run keeps its focus on that intent.
 - Structure attended to before more is built on it (`hideal-structure-is-attended-to-before-more-is-built-on-it`): Look at the structure proactively, with few tokens, and say where it needs attention before the next work is built on it; leave it alone when it is fine.
 
 ### Solutions
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Critical Thinking | `critical-thinking` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
-| Subconscious | `the-subconscious` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
-| Mind | `the-mind` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
-| Higher Mind | `higher-mind` | The long view across requests (`higher_mind`) | The long view survives between requests |
-| Nervous System | `nervous-system` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
-| Proactivity | `proactivity` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
-| Structure Watch | `structure-watch` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
+| Critical Thinking: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. | `critical-thinking` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
+| Subconscious: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. | `the-subconscious` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
+| Mind: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. | `the-mind` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
+| Higher Mind: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. | `higher-mind` | The long view across requests (`higher_mind`) | The long view survives between requests |
+| Nervous System: Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. | `nervous-system` | Consent gate (`consent_gate`) | Risky steps stopped, ordinary steps let through, Guard marginal value |
+| Proactivity: Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours). | `proactivity` | Calendar periods and events (`calendar_and_events`) | Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true |
+| Structure Watch: Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls. | `structure-watch` | Best tier call (`best_tier_call`) | Structure attended to before more is built on it |
 
 ### Implementations
 
@@ -159,16 +161,16 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): `esoi run critical_thinking --impl critical_thinking`
-- Answer quality per dollar and per second (`metric-the-mind`): `none`
-- Right context admitted, none from another scope (`metric-the-subconscious`): `none`
-- The long view survives between requests (`metric-higher-mind`): `none`
-- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): `esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report`
-- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): `python3 -m pytest hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py`
-- Schedules due when they should be (`metric-proactivity`): `esoi run proactivity --impl calendar_and_events; esoi run proactivity --impl elapsed_hours`
-- Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): `python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_standing_work.py`
-- Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`): `python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`
-- Structure attended to before more is built on it (`metric-structure-watch`): `esoi run structure_watch --impl best_tier_call; esoi run structure_watch --impl findings_only`
+- Unmet goals pursued within their budget (`metric-critical-thinking`): An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.; `esoi run critical_thinking --impl critical_thinking`
+- Answer quality per dollar and per second (`metric-the-mind`): Answer quality per dollar and per second.; `none`
+- Right context admitted, none from another scope (`metric-the-subconscious`): Right context admitted, nothing from another scope.; `none`
+- The long view survives between requests (`metric-higher-mind`): The long view survives from one request to the next.; `none`
+- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): A step a person should authorize is stopped and an ordinary step is let through.; `esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report`
+- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): A guard is kept only when it catches more than the model or harness alone.; `python3 -m pytest hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py`
+- Schedules due when they should be (`metric-proactivity`): Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events.; `esoi run proactivity --impl calendar_and_events; esoi run proactivity --impl elapsed_hours`
+- Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): Whether a piece of standing work is written and run so that each run changes its own metric; `python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_standing_work.py`
+- Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`): Whether the standing instructions of recurring work put the person's intent first, in their words, and hold beside it only what a run needs, so each run reads little, keeps its attention on that intent and never acts on a line that has stopped being true.; `python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`
+- Structure attended to before more is built on it (`metric-structure-watch`): A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold.; `esoi run structure_watch --impl best_tier_call; esoi run structure_watch --impl findings_only`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

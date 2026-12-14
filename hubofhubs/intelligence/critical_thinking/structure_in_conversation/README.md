@@ -29,17 +29,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| No structure | `structure-in-conversation:none` | Makes no structure move whatever the turn: no block, no offer. The reply is the general answer alone. | [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py) |  |
-| Structure move | `structure-in-conversation:structure_move` | Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain. | [`hubofhubs/intelligence/critical_thinking/structure_in_conversation/moves.py`](moves.py) | selected |
+| No structure | `structure-in-conversation:none` | Makes no structure move whatever the turn: no block, no offer. The reply is the general answer alone. | [`moves.py`](moves.py) |  |
+| Structure move | `structure-in-conversation:structure_move` | Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain. | [`moves.py`](moves.py) | selected |
 
 ## Metrics
 
-- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): leader `structure_move`, 36 of 36 cases
+- Replies make the structure move their turn calls for (`metric-structure-in-conversation`): A reply carries the structure its turn calls for and no more: a plain turn stays plain, a turn that calls for structure shows the problem, ideal, solution, alternatives, metric and milestone from the records first and the draft for what is missing, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces. (leader `structure_move`, 36 of 36 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Holding a request to a measure](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

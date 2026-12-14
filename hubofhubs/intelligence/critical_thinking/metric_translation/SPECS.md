@@ -1,0 +1,120 @@
+# Specifications of metric_translation
+
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Holding a request to a measure](../SPECS.md#critical_thinking)
+
+## Solutions
+
+### metric-translation
+
+<!-- esoi-base: name=89558661 description=2ca6f27e purpose=969785a9 approach=9d98fc33 out_of_scope=0aa19608 measures_of_success=0889530d milestones=7ced6278 parameters=903ea500 inputs=6b0cd71a outputs=5305055a effects=f798d6d9 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=bbc2ae50 implementations=c5c12a3d usage_notes=6f4932b1 interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 delegates_to=c8501c90 milestones_sentence=7a81737f -->
+
+> Chosen now: [Goal record with default budget](#metric-translationgoal_record) (it is the one selected).
+
+**Name**: Metric Translation
+
+**Description**: Turns a request into a metric with a target value or an improvement, adjustable in real time, and applies the same step recursively to each sub-goal, rolling each up to its parent objective.
+
+**Purpose**: Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
+
+**Approach**: Turn a request into a metric with a target value or improvement and a budget on the goal record, and roll the target of a sub-goal up to its parent objective, adjustable while the work runs.
+
+**Out of scope**: Creating the specs (ESOI Application does that), keeping the objectives (Objectives does that) and checking the result (Goal Completion does that).
+
+**Measures of success**: A request is turned into a metric with a target value or improvement that a reviewer accepts.
+
+**Milestones**:
+- request-turned-into
+  - **Sentence**: A request is turned into a metric with a target value or improvement that a reviewer accepts (authoritative metric metric-metric-translation).
+
+**Parameters**: None.
+
+**Inputs**: A request, and the parent target when there is one.
+
+**Outputs**: A metric with a target value or improvement for a request or a sub-goal.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
+
+**Ideal ids**:
+- [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
+
+**Metric ids**:
+- [metric-metric-translation](#metric-metric-translation) (A goal record with a target and a budget)
+
+**Implementations**:
+- [goal_record](#metric-translationgoal_record) (Goal record with default budget)
+
+**Usage notes**: `hubofhubs.run("metric-translation", {"request": ...})` returns the target, its done-standard and its budget.
+
+**Interface name**: MetricTranslating
+
+**Selected**: [goal_record](#metric-translationgoal_record) (Goal record with default budget)
+
+**Authoritative metric id**: [metric-metric-translation](#metric-metric-translation) (A goal record with a target and a budget)
+
+**Delegates to**:
+- [esoi-application](../esoi_application/SPECS.md#esoi-application) (ESOI Application)
+- [live-objectives](../../higher_mind/objectives/SPECS.md#live-objectives) (Objectives)
+- [goal-completion](../goal_completion/SPECS.md#goal-completion) (Goal Completion)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+## Implementations
+
+### metric-translation:goal_record
+
+<!-- esoi-base: solution_id=745f36ee name=c7c417ef description=a5f18c43 advantages=e8467370 disadvantages=6b7a950d artifacts=664a7e8e -->
+
+**Solution id**: [metric-translation](#metric-translation) (Metric Translation)
+
+**Name**: Goal record with default budget
+
+**Description**: Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
+
+**Advantages**: Every request gets a target, a done-standard and a budget that cannot exceed its parent.
+
+**Disadvantages**: A rule, not a judgment of the right target for a request.
+
+**Artifacts**:
+- [hubofhubs/intelligence/critical_thinking/metric_translation/translation.py](translation.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+## Metrics
+
+### metric-metric-translation
+
+<!-- esoi-base: name=0cb44b1f purpose=6a034d57 record=00a4f022 limitations=e9af7e33 cascading_conditionals=4a64665a cascading_conditionals_when=bd11cc73 solution_ids=745f36ee ideal_ids=bd0f7f38 command=4be077bd parent_metric_ids=22b78ed3 -->
+
+**Name**: A goal record with a target and a budget
+
+**Purpose**: A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+
+**Record**: Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit.
+
+**Limitations**: A rule-based translation; whether the target is the right one for a request needs reviewed requests with their intended targets.
+
+**Cascading conditionals**:
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **When**: tests/test_orchestrate_parts.py passes
+
+**Solution ids**:
+- [metric-translation](#metric-translation) (Metric Translation)
+
+**Ideal ids**:
+- [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
+
+**Command**: python3 -m pytest tests/test_orchestrate_parts.py
+
+**Parent metric ids**:
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Unmet goals pursued within their budget)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.

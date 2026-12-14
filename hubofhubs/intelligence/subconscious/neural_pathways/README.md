@@ -29,16 +29,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| No pathway | `neural-pathways:no_pathway` | Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat. | [`hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py`](no_pathway.py) |  |
-| Strengthened paths | `neural-pathways:strengthened_paths` | A step similar earlier requests took gains similarity times a 14-day half-life fade when the request met its goal and loses half of that when it did not; identical steps merge, steps below a floor are pruned, and a step is offered only when at least two distinct similar requests that met their goal took it. A log entry whose scope tags share none with the turn's is ignored. | [`hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py`](strengthened_paths.py) | selected |
+| No pathway | `neural-pathways:no_pathway` | Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat. | [`no_pathway.py`](no_pathway.py) |  |
+| Strengthened paths | `neural-pathways:strengthened_paths` | A step similar earlier requests took gains similarity times a 14-day half-life fade when the request met its goal and loses half of that when it did not; identical steps merge, steps below a floor are pruned, and a step is offered only when at least two distinct similar requests that met their goal took it. A log entry whose scope tags share none with the turn's is ignored. | [`strengthened_paths.py`](strengthened_paths.py) | selected |
 
 ## Metrics
 
-- Offered steps are the steps the request needed (`metric-neural-pathways`): leader `strengthened_paths`, 28 of 28 cases
+- Offered steps are the steps the request needed (`metric-neural-pathways`): The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope. (leader `strengthened_paths`, 28 of 28 cases)
 
 ## Problems
 
-- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`)
+- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 
 ## Ideals
 
@@ -49,5 +49,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Finding and preparing information for the Mind](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

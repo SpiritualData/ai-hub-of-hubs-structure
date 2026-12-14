@@ -47,18 +47,18 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| World | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit tools and data sources through narrow interfaces and compare each candidate on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
+| The Self: Compose Integrity, Role Understanding and the Assembler, and call the other four containers in the order the flow says: Consciousness represents the person, Body declares where the data lives, Intelligence processes the request, Body keeps the run record and Integrity audits it. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Compose Internal Context, Intake Sources and Hands, and let a system declare what is its own: where its data lives, where its requests come from and which integrations it already depends on. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
+| Intelligence: Compose Mind, Higher Mind, Subconscious and Critical Thinking in the order the flow says, with Nervous System and Judgment Calls before a risky piece and Proactivity starting standing work. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness: Compose Representatives, Request Intake, Prioritization, Judgment Calls and Feedback Learning, on one signal contract with the Nervous System. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ## Problems and ideals
 
 **Problems**
 
 - Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
-- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together.
+- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
 - Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
 - Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
 - Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
@@ -76,39 +76,41 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Task pass rate and cost per passing task (`metric-the-world`)
-- The assembled whole answers a real request (`metric-the-self`): leader `whole_hub`, 0 of 6 cases
-- A system applies the hub to itself (`metric-the-body`)
-- A request is answered from what bears on it (`metric-the-intelligence`)
-- A representative asks when the person would want to be asked (`metric-the-consciousness`)
-- Integrated efficiency of the whole (`metric-integrated-efficiency`): leader `whole_hub`, 0 of 6 cases
-- The front door works on a plain install (`metric-plain-install`): leader `front_door`, 10 of 10 cases
+- Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
+- The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.: leader `whole_hub`, 0 of 6 cases
+- A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
+- A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.
+- A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.
+- Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them.: leader `whole_hub`, 0 of 6 cases
+- The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see.: leader `front_door`, 10 of 10 cases
 
 ## Where to go next
 
-- Sub-intent: [The form and internal context of a system](../hubofhubs/body/README.md)
-- Sub-intent: [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md)
-- Sub-intent: [How the AI processes information](../hubofhubs/intelligence/README.md)
-- Sub-intent: [The parts working as one whole](../hubofhubs/self/README.md)
-- Sub-intent: [Awareness of the outside and interaction with it](../hubofhubs/world/README.md)
+- Sub-intent: [The form and internal context of a system](../hubofhubs/body/README.md): The AI system fits the particular system it lives in.
+- Sub-intent: [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md): The AI system works in alignment with the humans it serves.
+- Sub-intent: [How the AI processes information](../hubofhubs/intelligence/README.md): AI requests are handled in the best way possible, given all relevant information.
+- Sub-intent: [The parts working as one whole](../hubofhubs/self/README.md): The parts of the AI system work together as one whole.
+- Sub-intent: [Awareness of the outside and interaction with it](../hubofhubs/world/README.md): The AI system optimally learns and interacts with the world outside of it.
 - Repository: [top README](../README.md)
-- Records beside the code: [hubofhubs](../hubofhubs/README.md)
-- Records: [intent.csv](intent.csv)
+- Specifications beside the code: [hubofhubs](../hubofhubs/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 
 ---
 
-## The full record
+## The full specifications
 
 ### Problems
 
-- Parts re-glued by every team (`HP1`)
-- Parts not compared on the job at hand (`HP2`)
-- Wired to one hub (`HP4`)
-- Parts not judged by what they add to the whole (`HP5`)
-- Form wired to one product (`hprob-system-form-wired-to-one-product`)
-- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`)
-- Every person treated alike (`hprob-ai-treats-every-person-alike`)
+- Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
+- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+- Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
+- Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+- Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
+- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
+- Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
 
 ### Ideals
 
@@ -123,11 +125,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| World | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit tools and data sources through narrow interfaces and compare each candidate on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
+| The Self: Compose Integrity, Role Understanding and the Assembler, and call the other four containers in the order the flow says: Consciousness represents the person, Body declares where the data lives, Intelligence processes the request, Body keeps the run record and Integrity audits it. | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Compose Internal Context, Intake Sources and Hands, and let a system declare what is its own: where its data lives, where its requests come from and which integrations it already depends on. | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
+| Intelligence: Compose Mind, Higher Mind, Subconscious and Critical Thinking in the order the flow says, with Nervous System and Judgment Calls before a risky piece and Proactivity starting standing work. | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness: Compose Representatives, Request Intake, Prioritization, Judgment Calls and Feedback Learning, on one signal contract with the Nervous System. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ### Implementations
 
@@ -142,13 +144,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Task pass rate and cost per passing task (`metric-the-world`): `none`
-- The assembled whole answers a real request (`metric-the-self`): `esoi run integrated_efficiency --impl whole_hub`
-- A system applies the hub to itself (`metric-the-body`): `none`
-- A request is answered from what bears on it (`metric-the-intelligence`): `none`
-- A representative asks when the person would want to be asked (`metric-the-consciousness`): `none`
-- Integrated efficiency of the whole (`metric-integrated-efficiency`): `esoi run integrated_efficiency --impl whole_hub`
-- The front door works on a plain install (`metric-plain-install`): `esoi run plain_install --impl front_door --max-calls 60; esoi run plain_install --impl real_login --max-calls 60`
+- Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.; `none`
+- The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.; `esoi run integrated_efficiency --impl whole_hub`
+- A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.; `none`
+- A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.; `none`
+- A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.; `none`
+- Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them.; `esoi run integrated_efficiency --impl whole_hub`
+- The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see.; `esoi run plain_install --impl front_door --max-calls 60; esoi run plain_install --impl real_login --max-calls 60`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

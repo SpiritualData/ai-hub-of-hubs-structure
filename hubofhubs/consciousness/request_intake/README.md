@@ -26,16 +26,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Every declared source | `request-intake:every_declared_source` | Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order. | [`hubofhubs/consciousness/request_intake/intake.py`](intake.py) | selected |
+| Every declared source | `request-intake:every_declared_source` | Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order. | [`intake.py`](intake.py) | selected |
 
 ## Metrics
 
-- Requests taken in once with their person (`metric-request-intake`)
+- Requests taken in once with their person (`metric-request-intake`): A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
 - Intent: [Adapting to the humans the system works with](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

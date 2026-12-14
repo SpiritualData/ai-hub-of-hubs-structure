@@ -29,22 +29,23 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Brave Search API | `web-search:brave` | Searches the Brave Search API through the generic JSON-API backend; the entry is data. | [`hubofhubs/world/tools/web_search/backends.py`](backends.py) |  |
-| Claude Code login search | `web-search:claude_login` | Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON. | [`hubofhubs/world/tools/web_search/claude_login.py`](claude_login.py) |  |
-| Gemini grounding | `web-search:gemini` | Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages. | [`hubofhubs/world/tools/web_search/gemini.py`](gemini.py) | selected |
-| Provider-native search | `web-search:provider` | Wraps any model provider object that exposes web_search(query, model, max_results). | [`hubofhubs/world/tools/web_search/backends.py`](backends.py) |  |
-| SearXNG metasearch | `web-search:searxng` | Searches a self-hosted SearXNG instance by base url. | [`hubofhubs/world/tools/web_search/backends.py`](backends.py) |  |
-| Serper Google search | `web-search:serper` | Searches the Serper API through the generic JSON-API backend; the entry is data. | [`hubofhubs/world/tools/web_search/backends.py`](backends.py) |  |
-| Tavily search API | `web-search:tavily` | Searches the Tavily API through the generic JSON-API backend; the entry is data. | [`hubofhubs/world/tools/web_search/backends.py`](backends.py) |  |
+| Brave Search API | `web-search:brave` | Searches the Brave Search API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  |
+| Claude Code login search | `web-search:claude_login` | Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON. | [`claude_login.py`](claude_login.py) |  |
+| Gemini grounding | `web-search:gemini` | Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages. | [`gemini.py`](gemini.py) | selected |
+| Provider-native search | `web-search:provider` | Wraps any model provider object that exposes web_search(query, model, max_results). | [`backends.py`](backends.py) |  |
+| SearXNG metasearch | `web-search:searxng` | Searches a self-hosted SearXNG instance by base url. | [`backends.py`](backends.py) |  |
+| Serper Google search | `web-search:serper` | Searches the Serper API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  |
+| Tavily search API | `web-search:tavily` | Searches the Tavily API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  |
 
 ## Metrics
 
-- Search finds the source (`metric-web-search`): leader `gemini`, 32 of 40 cases
+- Search finds the source (`metric-web-search`): A top-five search hit comes from a page or site that holds the answer to a factual question. (leader `gemini`, 32 of 40 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Using the tools of the outside world](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

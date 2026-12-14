@@ -1,0 +1,271 @@
+# Specifications of hands
+
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Part of intent: [The form and internal context of a system](../SPECS.md#body)
+
+## Problems
+
+### HP7
+
+<!-- esoi-base: name=bf174f78 description=1263cfc2 who_has_it=a761baeb significance=67c1e55d impediment=ecf0b305 workarounds=6eb219df solution_ids=45a229d5 ideal_ids=939b99c1 parent_problem_ids=1b618055 -->
+
+**Name**: App connections rebuilt by every product
+
+**Description**: Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
+
+**Who has it**: Teams whose users want their own apps connected to an AI.
+
+**Significance**: Users get the apps a team had time to wire, not the apps they use, and each connection is a new place for credentials to leak.
+
+**Impediment**: Each app has its own sign-in, scopes and tools, and a user's credentials must never reach another user's turns.
+
+**Workarounds**: Hand-written adapters per app; integration hubs that expose many apps as MCP tools but leave the connect screen, credential storage and consent to each product.
+
+**Solution ids**:
+- [hands](#hands) (Hands)
+
+**Ideal ids**:
+- [HI2](../../SPECS.md#hi2) (One-step assembly)
+- [HI4](../../SPECS.md#hi4) (Swappable parts)
+- [HI6](../../SPECS.md#hi6) (Generic and thin)
+
+**Parent problem ids**:
+- [HP1](../../SPECS.md#hp1) (Parts re-glued by every team)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-one-integration-needs-several-hubs
+
+<!-- esoi-base: name=0ea36179 description=427043df who_has_it=c7f2a7ec significance=dbc94bf1 impediment=0dc45944 workarounds=f34fca75 solution_ids=45a229d5 ideal_ids=c059520f parent_problem_ids=b24cc6ba -->
+
+**Name**: One integration needs several hubs
+
+**Description**: An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
+
+**Who has it**: Teams whose users connect their own apps to an AI.
+
+**Significance**: The user gets the part of the app one hub exposes, and every gap becomes new code in the product.
+
+**Impediment**: Each hub has its own sign-in, scopes and tools, so combining them means mapping which hub serves which action, and that mapping is usually written by hand.
+
+**Workarounds**: One integration hub per product, and hand-written adapters for what it misses.
+
+**Solution ids**:
+- [hands](#hands) (Hands)
+
+**Ideal ids**:
+- [hideal-hubs-combined-per-integration](#hideal-hubs-combined-per-integration) (Every connected app fully usable)
+
+**Parent problem ids**:
+- [HP7](#hp7) (App connections rebuilt by every product)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+### hprob-enduring-integrations-unused
+
+<!-- esoi-base: name=e2cd5ee9 description=6276bcb8 who_has_it=f4baac5e significance=19688bd7 impediment=0c2c120e workarounds=39c108b6 solution_ids=45a229d5 ideal_ids=86a18d75 parent_problem_ids=b24cc6ba -->
+
+**Name**: Enduring integrations unused
+
+**Description**: A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+
+**Who has it**: Teams that run AI inside an enterprise system.
+
+**Significance**: Duplicate tools and unguarded calls appear beside the ones the system already governs.
+
+**Impediment**: Each system declares its integrations in its own way.
+
+**Workarounds**: Hand-wired connections per product.
+
+**Solution ids**:
+- [hands](#hands) (Hands)
+
+**Ideal ids**:
+- [hideal-enduring-integrations-reach-the-ai](#hideal-enduring-integrations-reach-the-ai) (Enduring integrations reach the AI)
+
+**Parent problem ids**:
+- [HP7](#hp7) (App connections rebuilt by every product)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+
+## Ideals
+
+### hideal-hubs-combined-per-integration
+
+<!-- esoi-base: name=27ee88ae principle=9a40fbb9 state_description=de8bdb12 hints_of_measurement=73538626 problem_ids=88d98742 parent_ideal_ids=d27c0117 -->
+
+**Name**: Every connected app fully usable
+
+**Principle**: Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
+
+**State description**: A user connects an app once and the AI can use all of it, whichever hubs serve which actions behind the scenes.
+
+**Hints of measurement**: The share of an app's actions served through the catalog entry, and the code added per new app (target zero).
+
+**Problem ids**:
+- [hprob-one-integration-needs-several-hubs](#hprob-one-integration-needs-several-hubs) (One integration needs several hubs)
+
+**Parent ideal ids**:
+- [HI2](../../SPECS.md#hi2) (One-step assembly)
+
+> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids.
+
+### hideal-enduring-integrations-reach-the-ai
+
+<!-- esoi-base: name=2df70a87 principle=30200cf0 state_description=88bfe759 hints_of_measurement=56bc4124 problem_ids=1ae09139 solution_ids=45a229d5 parent_ideal_ids=f52f1be1 -->
+
+**Name**: Enduring integrations reach the AI
+
+**Principle**: The integrations a system already governs are accessible to the AI and used by it.
+
+**State description**: The AI uses the system's own registry and guardrails, and no parallel copy exists.
+
+**Hints of measurement**: The declared integrations are reachable and used.
+
+**Problem ids**:
+- [hprob-enduring-integrations-unused](#hprob-enduring-integrations-unused) (Enduring integrations unused)
+
+**Solution ids**:
+- [hands](#hands) (Hands)
+
+**Parent ideal ids**:
+- [HI4](../../SPECS.md#hi4) (Swappable parts)
+
+## Solutions
+
+### hands
+
+<!-- esoi-base: name=6b720477 description=937fbc1b purpose=609810a2 approach=1996314d out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=507d3c71 parameters=903ea500 inputs=d8504771 outputs=d525ebfd effects=db60b0a6 problem_ids=72cf4a45 ideal_ids=b01bb854 metric_ids=501525cb implementations=e97f68d0 usage_notes=5ec7a5ac interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb delegates_to=1376f3bd milestones_sentence=19cfb3a5 -->
+
+> Chosen now: [Declared and used](#handsdeclared_and_used) (it is the one selected and the metric determines it best, 8 of 8 cases).
+
+**Name**: Hands
+
+**Description**: Makes sure a system's enduring integrations, such as an enterprise system's own AI tool registry, its LLM platform and its guardrails, are appropriately accessible to the system and used by it. The language models and guardrails themselves come from World, and generic tool calling such as MCP belongs to World as well. Specified to expect adaptation to a particular system.
+
+**Purpose**: Make the integrations a system already depends on accessible to the AI and actually used.
+
+**Approach**: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
+
+**Out of scope**: Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
+
+**Measures of success**: Per-integration code changes (target 0); days from a hub listing an integration to a user connecting it; credential isolation checks all pass.
+
+**Milestones**:
+- declared-enterprise-integratio
+  - **Sentence**: A declared enterprise integration is reachable by the AI and used (metric-integration-added-with-zero-code).
+
+**Parameters**: None.
+
+**Inputs**: A system's declared integrations.
+
+**Outputs**: Which of the system's enduring integrations are accessible to the AI and which are used.
+
+**Effects**: Reads the declaration and run records it was handed; writes nothing and makes no call.
+
+**Problem ids**:
+- [HP7](#hp7) (App connections rebuilt by every product)
+- [hprob-enduring-integrations-unused](#hprob-enduring-integrations-unused) (Enduring integrations unused)
+- [HP2](../../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [hprob-one-integration-needs-several-hubs](#hprob-one-integration-needs-several-hubs) (One integration needs several hubs)
+
+**Ideal ids**:
+- [HI2](../../SPECS.md#hi2) (One-step assembly)
+- [hideal-enduring-integrations-reach-the-ai](#hideal-enduring-integrations-reach-the-ai) (Enduring integrations reach the AI)
+
+**Metric ids**:
+- [metric-hands-integrations-used](#metric-hands-integrations-used) (Declared integrations are reachable and used)
+
+**Implementations**:
+- [declared_and_used](#handsdeclared_and_used) (Declared and used)
+- [declaration_only](#handsdeclaration_only) (Declaration only)
+
+**Usage notes**: Construct with the system's declaration (`name`, `kind`, `system`, `tool`, optional `disabled`) and its run records (`used`: the names an AI run used); call `integrations(system)`.
+
+**Interface name**: Connecting
+
+**Selected**: [declared_and_used](#handsdeclared_and_used) (Declared and used)
+
+**Authoritative metric id**: [metric-hands-integrations-used](#metric-hands-integrations-used) (Declared integrations are reachable and used)
+
+**Delegates to**:
+- [the-tools](../../world/SPECS.md#the-tools) (Tools)
+- [model-plumbing](../../world/SPECS.md#model-plumbing) (Model Plumbing)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+## Implementations
+
+### hands:declaration_only
+
+<!-- esoi-base: solution_id=45a229d5 name=34a723ae description=924985db advantages=59392692 disadvantages=4ecd5839 artifacts=89c05b9a -->
+
+**Solution id**: [hands](#hands) (Hands)
+
+**Name**: Declaration only
+
+**Description**: Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a declared integration is idle or cut off.
+
+**Advantages**: Needs no run records.
+
+**Disadvantages**: Repeats the declaration, so a cut off or idle integration looks fine: the plain registry list the check has to beat.
+
+**Artifacts**:
+- [hubofhubs/body/hands/integrations.py](integrations.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### hands:declared_and_used
+
+<!-- esoi-base: solution_id=45a229d5 name=ad03c16b description=93b96f5e advantages=83b68325 disadvantages=80d5785e artifacts=89c05b9a -->
+
+**Solution id**: [hands](#hands) (Hands)
+
+**Name**: Declared and used
+
+**Description**: Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
+
+**Advantages**: Says for each declared integration whether the AI can reach it and whether recent runs used it, and marks the ones that are declared but idle.
+
+**Disadvantages**: Reads only the declaration and run records it is handed; it cannot see an integration the system never declared.
+
+**Artifacts**:
+- [hubofhubs/body/hands/integrations.py](integrations.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+## Metrics
+
+### metric-hands-integrations-used
+
+<!-- esoi-base: name=d73088e4 purpose=24fde409 record=583f871b limitations=6faf3be7 cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=45a229d5 ideal_ids=86a18d75 command=87c83798 parent_metric_ids=dc04f5fc -->
+
+**Name**: Declared integrations are reachable and used
+
+**Purpose**: Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.
+
+**Record**: Eight written cases (evaluation/hands/build_cases.py): a declaration and the run records of a period with the expected list: integrations that are used, declared but idle, cut off (no tool named or disabled), two systems in one declaration, a system that declares nothing and a run that names an integration nobody declared. One number: the share of cases whose list equals the expected list. A real system's own declaration and runs are not in this set.
+
+**Limitations**: The declarations and run records are written, not a real system's.
+
+**Cascading conditionals**:
+- free [sample=full | real=no | gate=competitive | tier=2]
+  - **When**: the arm and its rival were recorded on the same cases
+
+**Solution ids**:
+- [hands](#hands) (Hands)
+
+**Ideal ids**:
+- [hideal-enduring-integrations-reach-the-ai](#hideal-enduring-integrations-reach-the-ai) (Enduring integrations reach the AI)
+
+**Command**: esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only
+
+**Parent metric ids**:
+- [metric-the-body](../../SPECS.md#metric-the-body) (A system applies the hub to itself)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.

@@ -29,18 +29,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declaration only | `hands:declaration_only` | Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a declared integration is idle or cut off. | [`hubofhubs/body/hands/integrations.py`](integrations.py) |  |
-| Declared and used | `hands:declared_and_used` | Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten. | [`hubofhubs/body/hands/integrations.py`](integrations.py) | selected |
+| Declaration only | `hands:declaration_only` | Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a declared integration is idle or cut off. | [`integrations.py`](integrations.py) |  |
+| Declared and used | `hands:declared_and_used` | Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten. | [`integrations.py`](integrations.py) | selected |
 
 ## Metrics
 
-- Declared integrations are reachable and used (`metric-hands-integrations-used`): leader `declared_and_used`, 8 of 8 cases
+- Declared integrations are reachable and used (`metric-hands-integrations-used`): Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported. (leader `declared_and_used`, 8 of 8 cases)
 
 ## Problems
 
-- App connections rebuilt by every product (`HP7`)
-- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`)
-- Enduring integrations unused (`hprob-enduring-integrations-unused`)
+- App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
+- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
+- Enduring integrations unused (`hprob-enduring-integrations-unused`): A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
 
 ## Ideals
 
@@ -52,5 +52,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../README.md)
 - Intent: [The form and internal context of a system](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

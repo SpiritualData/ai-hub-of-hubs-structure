@@ -25,12 +25,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| AI Session Experience | `ai-session-experience` | `hubofhubs.run("ai-session-experience", ...)` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
-| Feedback Learning | `feedback-learning` | `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
-| Judgment Calls | `judgment-calls` | `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
-| Prioritization | `prioritization` | `hubofhubs.run("prioritization", ...)` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
-| Representatives | `representatives` | `hubofhubs.run("representatives", '')` | Declared authority (`declared_authority`) | One identity and authority per representative |
-| Request Intake | `request-intake` | `hubofhubs.run("request-intake", {'person': ''})` | Every declared source (`every_declared_source`) | Requests taken in once with their person |
+| AI Session Experience: Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away. | `ai-session-experience` | `hubofhubs.run("ai-session-experience", ...)` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
+| Feedback Learning: Record each piece of feedback against what it corrected and adjust the behaviour it concerns. | `feedback-learning` | `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
+| Judgment Calls: Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it. | `judgment-calls` | `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
+| Prioritization: Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most. | `prioritization` | `hubofhubs.run("prioritization", ...)` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
+| Representatives: Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it. | `representatives` | `hubofhubs.run("representatives", '')` | Declared authority (`declared_authority`) | One identity and authority per representative |
+| Request Intake: For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow. | `request-intake` | `hubofhubs.run("request-intake", {'person': ''})` | Every declared source (`every_declared_source`) | Requests taken in once with their person |
 
 ## Problems and ideals
 
@@ -60,36 +60,38 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Scripted sessions right on every surface, with the structure in view (`metric-ai-session-experience`)
-- A correction given once is followed afterwards (`metric-feedback-learning`): leader `scoped_record_edit`, 19 of 19 cases
-- Asked when a person should be asked (`metric-judgment-calls`): leader `severity_policy`, 72 of 72 cases
-- Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): leader `stated_fields`, 34 of 34 cases
-- One identity and authority per representative (`metric-representatives`)
-- Requests taken in once with their person (`metric-request-intake`)
+- Scripted sessions right on every surface, with the structure in view (`metric-ai-session-experience`): A person working with the AI while it works can watch, stop, resume, steer, approve and read the result on a terminal and through a separate frontend, and can see which solutions the work serves.
+- A correction given once is followed afterwards (`metric-feedback-learning`): A correction given once is followed afterwards.: leader `scoped_record_edit`, 19 of 19 cases
+- Asked when a person should be asked (`metric-judgment-calls`): Consent is kept for each person: for a risk signal or a stopped flow the decision is to ask when a person should authorize and to proceed otherwise, and a step that needs the person never proceeds without that decision.: leader `severity_policy`, 72 of 72 cases
+- Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): The three things that compete for a person's attention (the work the AI starts unasked, the asks it puts to the person and the person's solution milestones) come back in the order the rules a person states or the data carries give for each.: leader `stated_fields`, 34 of 34 cases
+- One identity and authority per representative (`metric-representatives`): A representative carries its own declared identity and authority, whether it stands for a person or is a character with no person, and never another's authority or data scope; its data scope is never wider than what the asker may open; one that declared nothing gets the least authority.
+- Requests taken in once with their person (`metric-request-intake`): A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.
 
 ## Where to go next
 
-- Sub-intent: [Working with the AI while it works](ai_session_experience/README.md)
+- Sub-intent: [Working with the AI while it works](ai_session_experience/README.md): A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
 - Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/README.md)
 - Repository: [top README](../../README.md)
-- Records beside the code: [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md)
-- Records: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
+- Specifications beside the code: [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
+- This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 
 ---
 
-## The full record
+## The full specifications
 
 ### Problems
 
-- Asking by one fixed rule (`hprob-ai-asks-on-one-fixed-rule`)
-- Feedback forgotten (`hprob-feedback-is-forgotten`)
-- Requests from unseen places (`hprob-requests-come-from-places-the-system-cannot-see`)
-- A person cannot work with the AI while it works (`hprob-a-person-cannot-work-with-the-ai-while-it-works`)
-- A representative forgets its own past (`hprob-a-representative-forgets-its-own-past`)
-- Priorities implied, not stated (`hprob-priorities-are-implied-not-stated`)
-- Asks reach a person in arrival order (`hprob-asks-arrive-in-arrival-order`)
-- A person's milestones are a flat list (`hprob-goals-are-a-flat-list`)
-- Unasked work starts in the order it became due (`hprob-unasked-work-starts-in-due-order`)
+- Asking by one fixed rule (`hprob-ai-asks-on-one-fixed-rule`): Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
+- Feedback forgotten (`hprob-feedback-is-forgotten`): In many assistants a correction changes the next reply but is not kept, so the person has to give it again.
+- Requests from unseen places (`hprob-requests-come-from-places-the-system-cannot-see`): People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
+- A person cannot work with the AI while it works (`hprob-a-person-cannot-work-with-the-ai-while-it-works`): While the AI works the person cannot see what it reads, changes and runs or which helper is acting, cannot stop it without losing the work, resume it, send a correction and see it taken up, or approve a risky step before it happens, and each surface and harness does this differently.
+- A representative forgets its own past (`hprob-a-representative-forgets-its-own-past`): An AI representative that works for several people across many projects keeps no history of its own (what it was asked, what it produced, which sources it used, how it was corrected), so each request meets a stranger; and what it does keep can reach an asker who may not see the project it came from.
+- Priorities implied, not stated (`hprob-priorities-are-implied-not-stated`): People often imply their priorities instead of stating them, so an AI weighs everything the same or guesses.
+- Asks reach a person in arrival order (`hprob-asks-arrive-in-arrival-order`): The questions, decisions and approvals an AI puts to a person reach them in the order they arrived, whatever each one unblocks, so the answer that would free five waiting tasks sits behind a question nothing waits on, and a person with many open asks is shown all of them at once.
+- A person's milestones are a flat list (`hprob-goals-are-a-flat-list`): The milestones of the solutions of a person's intents (what each solution is to reach next, with its target time and what it depends on) are held as a flat list, so the AI cannot tell which matters most to the person: a milestone others depend on, one with a near target time and one the person said they care most about look alike, and the AI orders its own work and its questions without knowing.
+- Unasked work starts in the order it became due (`hprob-unasked-work-starts-in-due-order`): The work the AI is about to start unasked is started in the order it became due, so a daily chore can run before the report the person is waiting for.
 
 ### Ideals
 
@@ -107,12 +109,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| AI Session Experience | `ai-session-experience` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
-| Feedback Learning | `feedback-learning` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
-| Judgment Calls | `judgment-calls` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
-| Prioritization | `prioritization` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
-| Representatives | `representatives` | Declared authority (`declared_authority`) | One identity and authority per representative |
-| Request Intake | `request-intake` | Every declared source (`every_declared_source`) | Requests taken in once with their person |
+| AI Session Experience: Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away. | `ai-session-experience` | Working with the AI while it works (`ai_session_experience`) | Scripted sessions right on every surface, with the structure in view |
+| Feedback Learning: Record each piece of feedback against what it corrected and adjust the behaviour it concerns. | `feedback-learning` | Scoped record edit (`scoped_record_edit`) | A correction given once is followed afterwards |
+| Judgment Calls: Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it. | `judgment-calls` | Per-person severity policy (`severity_policy`) | Asked when a person should be asked |
+| Prioritization: Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most. | `prioritization` | Stated and carried fields (`stated_fields`) | Work, asks and milestones in the order the stated rules give |
+| Representatives: Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it. | `representatives` | Declared authority (`declared_authority`) | One identity and authority per representative |
+| Request Intake: For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow. | `request-intake` | Every declared source (`every_declared_source`) | Requests taken in once with their person |
 
 ### Implementations
 
@@ -130,12 +132,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Scripted sessions right on every surface, with the structure in view (`metric-ai-session-experience`): `none`
-- A correction given once is followed afterwards (`metric-feedback-learning`): `esoi run feedback_learning --impl scoped_record_edit; esoi run feedback_learning --impl kept_note`
-- Asked when a person should be asked (`metric-judgment-calls`): `esoi run judgment_calls --impl severity_policy; esoi run judgment_calls --impl ask_every_time`
-- Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): `esoi run prioritization --impl stated_fields; esoi run prioritization --impl as_given`
-- One identity and authority per representative (`metric-representatives`): `python3 -m pytest hubofhubs/consciousness/tests/test_consciousness.py`
-- Requests taken in once with their person (`metric-request-intake`): `python3 -m pytest tests/test_intake.py`
+- Scripted sessions right on every surface, with the structure in view (`metric-ai-session-experience`): A person working with the AI while it works can watch, stop, resume, steer, approve and read the result on a terminal and through a separate frontend, and can see which solutions the work serves.; `none`
+- A correction given once is followed afterwards (`metric-feedback-learning`): A correction given once is followed afterwards.; `esoi run feedback_learning --impl scoped_record_edit; esoi run feedback_learning --impl kept_note`
+- Asked when a person should be asked (`metric-judgment-calls`): Consent is kept for each person: for a risk signal or a stopped flow the decision is to ask when a person should authorize and to proceed otherwise, and a step that needs the person never proceeds without that decision.; `esoi run judgment_calls --impl severity_policy; esoi run judgment_calls --impl ask_every_time`
+- Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): The three things that compete for a person's attention (the work the AI starts unasked, the asks it puts to the person and the person's solution milestones) come back in the order the rules a person states or the data carries give for each.; `esoi run prioritization --impl stated_fields; esoi run prioritization --impl as_given`
+- One identity and authority per representative (`metric-representatives`): A representative carries its own declared identity and authority, whether it stands for a person or is a character with no person, and never another's authority or data scope; its data scope is never wider than what the asker may open; one that declared nothing gets the least authority.; `python3 -m pytest hubofhubs/consciousness/tests/test_consciousness.py`
+- Requests taken in once with their person (`metric-request-intake`): A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.; `python3 -m pytest tests/test_intake.py`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

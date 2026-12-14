@@ -26,20 +26,21 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| One-call MCP write | `connected-system-operations:mcp_operations` | Picks at most one writable operation of an MCP server and its arguments in one model call and runs it. | [`hubofhubs/world/tools/connected_system_operations/mcp_operations.py`](mcp_operations.py) |  |
+| One-call MCP write | `connected-system-operations:mcp_operations` | Picks at most one writable operation of an MCP server and its arguments in one model call and runs it. | [`mcp_operations.py`](mcp_operations.py) |  |
 
 ## Metrics
 
-- The operation is carried out and nothing else (`metric-connected-system-operations`)
+- The operation is carried out and nothing else (`metric-connected-system-operations`): A called operation does what was asked and nothing else.
 
 ## Problems
 
-- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`)
+- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Using the tools of the outside world](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

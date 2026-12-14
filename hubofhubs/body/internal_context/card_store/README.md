@@ -28,16 +28,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Local card store | `card-store:local_card_store` | Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring. | [`hubofhubs/body/internal_context/card_store/cardstore.py`](cardstore.py) | selected |
+| Local card store | `card-store:local_card_store` | Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring. | [`cardstore.py`](cardstore.py) | selected |
 
 ## Metrics
 
-- Cards found again, none lost (`metric-card-store`): leader `local_card_store`, 35 of 35 cases
+- Cards found again, none lost (`metric-card-store`): A card that was added is found again by its words, and adding the same id twice loses nothing. (leader `local_card_store`, 35 of 35 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs/body/internal_context](../README.md)
 - Intent: [The form and internal context of a system](../../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

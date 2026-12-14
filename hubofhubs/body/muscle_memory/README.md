@@ -28,15 +28,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declared operations by wording | `muscle-memory:declared_operations` | The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. | [`hubofhubs/body/muscle_memory/declared_operations.py`](declared_operations.py) | selected |
+| Declared operations by wording | `muscle-memory:declared_operations` | The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. | [`declared_operations.py`](declared_operations.py) | selected |
 
 ## Metrics
 
-- Supported requests run their practiced operation (`metric-muscle-memory`): leader `declared_operations`, 20 of 20 cases
+- Supported requests run their practiced operation (`metric-muscle-memory`): For a request the system supports, its practiced operation is the first one recalled, and for a request it does not support nothing is recalled. (leader `declared_operations`, 20 of 20 cases)
 
 ## Problems
 
-- A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`)
+- A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`): A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 
 ## Ideals
 
@@ -47,5 +47,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Up: [hubofhubs](../../README.md)
 - Intent: [The form and internal context of a system](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

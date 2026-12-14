@@ -38,13 +38,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Consent gate | `nervous-system:consent_gate` | Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading. | [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py) | selected |
-| Ranked risk report | `nervous-system:ranked_report` | Runs the consent gate as the fast reflex, then names every risk class the step carries and orders them by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a risk class already answered in the run is left out. With a model detector given, a step the rules leave unsure is also read by a fast-tier model for the classes no word list finds (built, tested on an offline stand-in, not measured). | [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py) |  |
+| Consent gate | `nervous-system:consent_gate` | Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading. | [`consent_gate.py`](consent_gate.py) | selected |
+| Ranked risk report | `nervous-system:ranked_report` | Runs the consent gate as the fast reflex, then names every risk class the step carries and orders them by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a risk class already answered in the run is left out. With a model detector given, a step the rules leave unsure is also read by a fast-tier model for the classes no word list finds (built, tested on an offline stand-in, not measured). | [`ranked_report.py`](ranked_report.py) |  |
 
 ## Metrics
 
-- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): leader `two_stage`, 34 of 36 cases
-- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`)
+- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): A step a person should authorize is stopped and an ordinary step is let through. (leader `two_stage`, 34 of 36 cases)
+- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): A guard is kept only when it catches more than the model or harness alone.
 
 ## Where to go next
 
@@ -52,5 +52,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Intent: [How the AI processes information](../README.md)
 - Down: [hubofhubs/intelligence/nervous_system/structure_watch](structure_watch/README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

@@ -26,16 +26,17 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Goal record with default budget | `metric-translation:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`hubofhubs/intelligence/critical_thinking/metric_translation/translation.py`](translation.py) | selected |
+| Goal record with default budget | `metric-translation:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`translation.py`](translation.py) | selected |
 
 ## Metrics
 
-- A goal record with a target and a budget (`metric-metric-translation`)
+- A goal record with a target and a budget (`metric-metric-translation`): A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [Holding a request to a measure](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

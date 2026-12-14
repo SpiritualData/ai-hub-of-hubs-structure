@@ -1,0 +1,117 @@
+# Specifications of internal_context
+
+*Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
+
+**Go to**: [Overview of this folder](README.md) · Part of intent: [The form and internal context of a system](../SPECS.md#body)
+
+## Solutions
+
+### internal-context
+
+<!-- esoi-base: name=dde41799 description=58257a44 purpose=e971af2d approach=c7bca929 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=0212b8d6 parameters=903ea500 inputs=2cd289d3 outputs=2909914b effects=f798d6d9 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c usage_notes=4b5605e9 interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b delegates_to=2f8207f7 milestones_sentence=464c911e -->
+
+> Chosen now: [Declared sources, cards kept and built from files](#internal-contextcomposition) (it is the one selected).
+
+**Name**: Internal Context
+
+**Description**: Declares where the system's data lives and which World tool reads it. The default is local files at a folder the system names, read through File Reading. A system that keeps its data elsewhere declares that instead, with its own tool, through an adapter. The Subconscious reads the system's context only through here, and the run record goes to the run store, apart from the kept cards.
+
+**Purpose**: Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
+
+**Approach**: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
+
+**Out of scope**: Reading or writing files and operations (World tools do that), retaining or recalling memories (Long-Term Memory does that), choosing the context a request needs (Subconscious does that) and proposing cards from files (Cards From Files does that).
+
+**Measures of success**: An internal source is declared once and its context reaches the AI.
+
+**Milestones**:
+- internal-source-declared
+  - **Sentence**: An internal source is declared once and its context reaches the AI (metric-internal-context).
+
+**Parameters**: None.
+
+**Inputs**: A query.
+
+**Outputs**: The declared sources of the system's data, the cards that match a query, every readable item as text by id, and the run record id.
+
+**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+
+**Problem ids**:
+- [hprob-system-context-not-declared](../SPECS.md#hprob-system-context-not-declared) (System context not declared)
+
+**Ideal ids**:
+- [hideal-a-system-offers-its-own-context](../SPECS.md#hideal-a-system-offers-its-own-context) (A system offers its own context)
+
+**Metric ids**:
+- [metric-internal-context](#metric-internal-context) (An internal source reaches the AI through one declaration)
+
+**Implementations**:
+- [composition](#internal-contextcomposition) (Declared sources, cards kept and built from files)
+
+**Usage notes**: `hubofhubs.run("internal-context", "rust release")` returns the matching cards; `corpus` returns everything readable.
+
+**Interface name**: InternalContexting
+
+**Selected**: [composition](#internal-contextcomposition) (Declared sources, cards kept and built from files)
+
+**Authoritative metric id**: [metric-internal-context](#metric-internal-context) (An internal source reaches the AI through one declaration)
+
+**Delegates to**:
+- [read-files](../../world/tools/file_reading/SPECS.md#read-files) (File Reading)
+- [card-store](card_store/SPECS.md#card-store) (Card Store)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+
+## Implementations
+
+### internal-context:composition
+
+<!-- esoi-base: solution_id=4fe70674 name=e1c664e4 description=e6379b05 advantages=6402207c disadvantages=bb1a6ff4 artifacts=a5ebda44 uses_solution_ids=4c1f88ec -->
+
+**Solution id**: [internal-context](#internal-context) (Internal Context)
+
+**Name**: Declared sources, cards kept and built from files
+
+**Description**: Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
+
+**Advantages**: Defaults to local files at a standard location.
+
+**Disadvantages**: Only the local card store and card builders exist.
+
+**Artifacts**:
+- [hubofhubs/body/internal_context/flow.py](flow.py)
+
+**Uses solution ids**:
+- [card-store](card_store/SPECS.md#card-store) (Card Store)
+- [read-files](../../world/tools/file_reading/SPECS.md#read-files) (File Reading)
+
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+
+## Metrics
+
+### metric-internal-context
+
+<!-- esoi-base: name=623536ea purpose=cb5bd9ca record=0ef4ce45 limitations=d5e8034b solution_ids=4fe70674 ideal_ids=ab2a0581 parent_metric_ids=dc04f5fc -->
+
+**Name**: An internal source reaches the AI through one declaration
+
+**Purpose**: An internal source is declared once and its context reaches the AI.
+
+**Record**: An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
+
+**Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Solution ids**:
+- [internal-context](#internal-context) (Internal Context)
+
+**Ideal ids**:
+- [hideal-a-system-offers-its-own-context](../SPECS.md#hideal-a-system-offers-its-own-context) (A system offers its own context)
+
+**Parent metric ids**:
+- [metric-the-body](../../SPECS.md#metric-the-body) (A system applies the hub to itself)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.

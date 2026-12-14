@@ -41,11 +41,11 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Declared sources, cards kept and built from files | `internal-context:composition` | Reads a system's declared data through the Card Store and proposes cards through Cards From Files. | [`hubofhubs/body/internal_context/flow.py`](flow.py) | selected |
+| Declared sources, cards kept and built from files | `internal-context:composition` | Reads a system's declared data through the Card Store and proposes cards through Cards From Files. | [`flow.py`](flow.py) | selected |
 
 ## Metrics
 
-- An internal source reaches the AI through one declaration (`metric-internal-context`)
+- An internal source reaches the AI through one declaration (`metric-internal-context`): An internal source is declared once and its context reaches the AI.
 
 ## Where to go next
 
@@ -53,5 +53,6 @@ flowchart LR
 - Intent: [The form and internal context of a system](../README.md)
 - Down: [hubofhubs/body/internal_context/card_store](card_store/README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

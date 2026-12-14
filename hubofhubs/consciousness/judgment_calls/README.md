@@ -29,17 +29,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Ask about every risk | `judgment-calls:ask_every_time` | Asks, blocking, about any step that carries any risk, whoever the person is. | [`hubofhubs/consciousness/judgment_calls/judgment.py`](judgment.py) |  |
-| Per-person severity policy | `judgment-calls:severity_policy` | Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks). | [`hubofhubs/consciousness/judgment_calls/judgment.py`](judgment.py) | selected |
+| Ask about every risk | `judgment-calls:ask_every_time` | Asks, blocking, about any step that carries any risk, whoever the person is. | [`judgment.py`](judgment.py) |  |
+| Per-person severity policy | `judgment-calls:severity_policy` | Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks). | [`judgment.py`](judgment.py) | selected |
 
 ## Metrics
 
-- Asked when a person should be asked (`metric-judgment-calls`): leader `severity_policy`, 72 of 72 cases
+- Asked when a person should be asked (`metric-judgment-calls`): Consent is kept for each person: for a risk signal or a stopped flow the decision is to ask when a person should authorize and to proceed otherwise, and a step that needs the person never proceeds without that decision. (leader `severity_policy`, 72 of 72 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
 - Intent: [Adapting to the humans the system works with](../README.md)
 - Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

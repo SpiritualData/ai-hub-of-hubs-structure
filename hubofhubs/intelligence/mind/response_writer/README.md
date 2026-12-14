@@ -28,17 +28,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
-| Cited results | `response-writer:cited_results` | Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed. | [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py) | selected |
-| Model synthesis | `response-writer:model_synthesis` | One model call writes the reply from the results under the profile's criteria. | [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py) |  |
+| Cited results | `response-writer:cited_results` | Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed. | [`writer.py`](writer.py) | selected |
+| Model synthesis | `response-writer:model_synthesis` | One model call writes the reply from the results under the profile's criteria. | [`writer.py`](writer.py) |  |
 
 ## Metrics
 
-- Responses that say what the results hold (`metric-response-writer`): leader `cited_results`, 44 of 44 cases
+- Responses that say what the results hold (`metric-response-writer`): The response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done. (leader `cited_results`, 44 of 44 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
 - Intent: [What the Mind sees and does for one request](../README.md)
 - Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
 *Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*
