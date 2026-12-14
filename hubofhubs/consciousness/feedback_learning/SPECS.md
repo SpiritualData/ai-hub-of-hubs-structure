@@ -8,17 +8,17 @@
 
 ### feedback-learning
 
-<!-- esoi-base: name=afb1eb2e description=f115f3cc purpose=70d5e7c3 approach=c5684749 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=90f07652 effects=aa3c66e8 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 usage_notes=aeaa4f8e interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=e7b42a24 -->
+<!-- esoi-base: name=afb1eb2e description=2d60a0e0 purpose=70d5e7c3 approach=cf188ac0 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=dee74773 effects=33e72490 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 usage_notes=6e18a42d interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=ff97b6c9 -->
 
 > Chosen now: [Scoped record edit](#feedback-learningscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
 **Name**: Feedback Learning
 
-**Description**: A correction given once is followed afterwards, because it changes the specification that allowed the mistake and not the instructions of every task. What a person says or changes after AI work is read for whether it corrects that work. A correction becomes a rating of the specifications the work rested on, a proposed improvement to the one that allowed the mistake, and a knowledge item on the most relevant solution.
+**Description**: A correction given once is followed afterwards, because it changes the specification that allowed the mistake and not the instructions of every task. What a person says or changes after AI work is read for whether it corrects that work, and what is learned is kept where the next actor will read it.
 
 **Purpose**: Make what went wrong once change behaviour afterwards.
 
-**Approach**: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it, kept as knowledge where the next actor reads it.
+**Approach**: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it.
 
 **Out of scope**: Applying the edit (ESOI Application does that), deciding the profile the person prefers (Representatives own it) and the thresholds for asking (Judgment Calls owns them).
 
@@ -26,7 +26,7 @@
 
 **Milestones**:
 - correction-recognised-and-traced [metric=metric-feedback-learning@tier-2]
-  - **Sentence**: A correction in a person's own words is recognised, traced to the specification that allowed the mistake and proposed with its knowledge item, and a message that corrects nothing proposes nothing.
+  - **Sentence**: A set of scripted messages exists, some corrections and some not: each correction is recognised and traced to the specification that allowed the mistake, and a message that corrects nothing proposes nothing.
 - correction-followed-on-real-work [metric=metric-feedback-learning@tier-3]
   - **Sentence**: On one real piece of work, a correction a person gives once is followed the next time the same situation arises.
 
@@ -34,9 +34,9 @@
 
 **Inputs**: What a person said or changed, with the work it answers; or feedback already stated as a correction; or a turn reported as handled badly through structured signals.
 
-**Outputs**: Whether the message is a correction and what it corrects; a rating of each specification the work rested on; one proposed edit (kind, target, field, value, the person it is scoped to and why) with its knowledge item, or a proposed new case for a dataset of badly handled inputs; or the reason nothing is proposed.
+**Outputs**: Whether what the person said or changed is a correction, and if it is, the change proposed to the specification that allowed the mistake, with what was learned; otherwise nothing.
 
-**Effects**: Reads and writes nothing: it returns a proposal and leaves applying it to ESOI Application.
+**Effects**: None of its own: what it proposes is applied elsewhere.
 
 **Problem ids**:
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)
@@ -54,7 +54,7 @@
 - [kept_note](#feedback-learningkept_note) (Kept note)
 - [recognised_correction](#feedback-learningrecognised_correction) (Correction recognised and traced)
 
-**Usage notes**: Pass the person and feedback that names what it concerns (`about`), the `field` and the new value (`to`); `concerns` is `spec` (the default), `metric`, `quality_profile`, `risk_weights` (how much a kind of risk matters to the person: `field` is the risk class, `to` the weight) or `ask_policy` (when they want to be asked: `field` is `proceed_up_to`, `decline_from` (a severity) or `ask_to`, and `proceed_up_to:<risk class>` for one class). Feedback that names both passes `corrections`, a list of such parts, and gets one proposal each in `edits`.
+**Usage notes**: Hand it what a person said or changed together with the work it answers.
 
 **Interface name**: FeedbackLearning
 
@@ -162,7 +162,7 @@
 **Command**: esoi run feedback_learning --impl scoped_record_edit; esoi run feedback_learning --impl kept_note
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (A representative asks when the person would want to be asked)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

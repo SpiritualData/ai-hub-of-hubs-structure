@@ -139,7 +139,7 @@
 **Command**: esoi run judgment_calls --impl severity_policy; esoi run judgment_calls --impl ask_every_time
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (A representative asks when the person would want to be asked)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

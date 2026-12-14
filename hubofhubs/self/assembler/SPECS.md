@@ -183,7 +183,7 @@
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

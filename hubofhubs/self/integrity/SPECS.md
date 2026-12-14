@@ -37,7 +37,7 @@
 
 ### system-integrity
 
-<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=c8fb1e7a parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 usage_notes=c16aaec5 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
+<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 usage_notes=c16aaec5 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
 
 > Chosen now: [Audit of vendor wording, staleness and configuration](#system-integrityprompts_as_data) (it is the one selected).
 
@@ -54,7 +54,7 @@
 **Measures of success**: Consumer-specific strings found by scan (target 0).
 
 **Milestones**:
-- top-level-specifications-sound [metric=metric-specification-quality@tier-2]
+- top-level-specifications-sound [metric=metric-specification-quality@tier-2 | met=2026-12-14]
   - **Sentence**: Every specification of the top intent and of each of its five solutions is rated Sound or Full in all three areas by a rater that did not write it.
 - consumer-specific-strings [metric=metric-system-integrity@tier-2]
   - **Sentence**: Consumer-specific strings found by the scan: none (metric-system-integrity).
@@ -147,7 +147,7 @@
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

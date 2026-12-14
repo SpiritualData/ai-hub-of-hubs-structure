@@ -321,7 +321,7 @@
 **Command**: esoi run prioritization --impl stated_fields; esoi run prioritization --impl as_given
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (A representative asks when the person would want to be asked)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

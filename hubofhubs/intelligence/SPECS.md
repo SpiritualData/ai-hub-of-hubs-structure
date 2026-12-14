@@ -629,7 +629,7 @@
 **Command**: esoi run critical_thinking --impl critical_thinking
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -664,7 +664,7 @@
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -699,7 +699,7 @@
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -732,7 +732,7 @@
 - [hideal-the-long-view-is-kept](#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

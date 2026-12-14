@@ -397,7 +397,7 @@
 **Command**: esoi run proactivity --impl calendar_and_events; esoi run proactivity --impl elapsed_hours
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -432,7 +432,7 @@
 **Command**: python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_standing_work.py
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -469,7 +469,7 @@
 **Command**: python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

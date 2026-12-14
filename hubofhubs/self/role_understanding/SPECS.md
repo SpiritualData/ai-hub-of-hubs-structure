@@ -131,7 +131,7 @@
 **Command**: esoi run role_understanding --impl recorded_role; esoi run role_understanding --impl checked_role
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

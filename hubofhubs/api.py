@@ -64,7 +64,7 @@ NAMES = {
         "Practicing",
     ),
     "hubofhubs.body.muscle_memory.labeled_examples": (
-        "LabeledExamples", "examples_of",
+        "LabeledExamples", "confirm_by_model", "examples_of",
     ),
     "hubofhubs.body.muscle_memory.offers": (
         "available_operations", "offer_note",

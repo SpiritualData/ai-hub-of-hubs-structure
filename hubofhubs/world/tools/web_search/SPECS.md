@@ -247,7 +247,7 @@
 **Command**: esoi run search_backend --impl gemini; esoi run search_backend --impl provider; esoi run search_backend --impl searxng; esoi run search_backend --impl brave; esoi run search_backend --impl serper; esoi run search_backend --impl tavily
 
 **Parent metric ids**:
-- [metric-the-world](../../../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](../../../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
 - [metric-the-science](../../SPECS.md#metric-the-science) (Research question finds its paper)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.

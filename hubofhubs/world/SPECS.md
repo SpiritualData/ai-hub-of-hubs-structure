@@ -504,7 +504,7 @@
 **Command**: esoi run model_call --impl model_plumbing
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -543,7 +543,7 @@
 **Command**: esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -576,7 +576,7 @@
 - [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

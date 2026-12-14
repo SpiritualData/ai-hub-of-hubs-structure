@@ -251,7 +251,7 @@
 **Command**: esoi run focus_context --impl no_context; esoi run focus_context --impl filesystem_search; esoi run focus_context --impl configured_focus_context; esoi run focus_context --impl llm_judged_focus_context --max-calls 700 (FOCUS_CONTEXT_JUDGE=scripted for the model-free plumbing stage)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

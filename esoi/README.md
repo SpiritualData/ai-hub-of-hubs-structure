@@ -4,11 +4,11 @@
 
 Breadcrumb: Top
 
-Opportunities: Any product that needs an AI grounded in a person or team's own goals can start from the assembled whole instead of researching and gluing parts again; a production consumer is the hardest test of the assembly. A method that states judgements (a rating against criteria, a person simulated for a measurement, a milestone translated into a metric) gets its intelligence here once, for every project that uses the method.
+Opportunities: Any product that needs an AI grounded in a person's or a team's own goals can start from the assembled whole, and a production consumer is the hardest test of the assembly. A method that needs judgement gets its intelligence here once, for every project that uses the method.
 
 ## How the solutions fit together
 
-The AI Hub of Hubs holds every AI call and every judgement an AI makes that more than one project could use, so whatever is built on it adds only what is its own: a method states its questions, scales and checks and receives answers with who gave them, and a product declares its data, its operations and its wording. It gives anyone a working AI assembled from measured open-source parts. The Self is the whole that keeps its five kinds of part working as one. To respond to a request, The Self asks Consciousness for the person's authority and preferences, asks Body where the system's data lives, and passes the request to Intelligence, which draws tools, models and outside knowledge from World. The Self then keeps the run record in Body, has Integrity audit it, and asks Consciousness to learn from the person's feedback. When asked for its health, The Self reports on itself, and for the research it asks World how current it is.
+The AI Hub of Hubs holds every AI call and every judgement an AI makes that more than one project could use, so whatever is built on it adds only what is its own. A product (an application with its own users and data) declares its data, its operations and its wording. A method (a way of working, such as a design framework) states the questions it wants judged and receives answers with who gave them. Five solutions make one working AI. Body fits the hub to a particular system from that system's own declarations. Consciousness keeps the AI aligned with the people it works for: who it acts for, what they would want to be asked, and what their corrections change. Intelligence turns one request and what is known into a response that meets its measure. World brings in what lies outside the system (models, tools and public science) and uses the best available of each. The Self runs every request through the other four in one declared flow: it asks Consciousness who the request is for, asks Body where the system's data lives, and hands the request to Intelligence, which draws on World. It then keeps the record of the run in Body, checks what the whole says it did against that record, and asks Consciousness to learn from the person's feedback.
 
 ## Diagram
 
@@ -21,10 +21,10 @@ flowchart LR
     s2["Body<br/><i>the-body</i>"]
     s3["Intelligence<br/><i>the-intelligence</i>"]
     s4["Consciousness<br/><i>the-consciousness</i>"]
-    s0 -->|"Material from outside the system, with its sources, and the result of using an outside tool"| s1
-    s2 -->|"What a particular system declares about its own data and integrations"| s1
-    s3 -->|"A response to one request, with the step of every part that took part"| s1
-    s4 -->|"The person's Representative, and what the system learned from that person"| s1
+    s0 -->|"What the outside returned, with where it came from"| s1
+    s2 -->|"Where the system's data lives, where its requests arrive, what the AI may use there and what the system already practices"| s1
+    s3 -->|"A response that meets the measure of its request, or an honest account of what is left"| s1
+    s4 -->|"Who the system acts for and with what authority, the order of what awaits them, whether to ask them, and what their feedback changed"| s1
 ```
 
 ## Running experiments
@@ -47,11 +47,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self: Run each request through one declared flow of the parts, and hold what the whole says and did to its record. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Outside tasks passed for their cost |
+| The Self: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The whole answers as one, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system fits by declaration |
+| Intelligence: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | Requests meet their measure from what bears on them |
+| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | People asked as they would want |
 
 ## Problems and ideals
 
@@ -82,11 +82,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
-- The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.: leader `whole_hub`, 0 of 6 cases
-- A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
-- A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.
-- A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.
+- Outside tasks passed for their cost (`metric-the-world`): Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.
+- The whole answers as one (`metric-the-self`): Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed.: leader `whole_hub`, 0 of 6 cases
+- A system fits by declaration (`metric-the-body`): Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.
+- Requests meet their measure from what bears on them (`metric-the-intelligence`): Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.
+- People asked as they would want (`metric-the-consciousness`): Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.
 - Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them.: leader `whole_hub`, 0 of 6 cases
 - The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see.: leader `front_door`, 10 of 10 cases
 
@@ -137,11 +137,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self: Run each request through one declared flow of the parts, and hold what the whole says and did to its record. | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests. | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | Outside tasks passed for their cost |
+| The Self: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did. | `the-self` | The parts working as one whole (`self`) | The whole answers as one, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | The form and internal context of a system (`body`) | A system fits by declaration |
+| Intelligence: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request. | `the-intelligence` | How the AI processes information (`intelligence`) | Requests meet their measure from what bears on them |
+| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | People asked as they would want |
 
 ### Implementations
 
@@ -156,11 +156,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.; `none`
-- The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.; `esoi run integrated_efficiency --impl whole_hub`
-- A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.; `none`
-- A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.; `none`
-- A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.; `none`
+- Outside tasks passed for their cost (`metric-the-world`): Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.; `none`
+- The whole answers as one (`metric-the-self`): Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed.; `esoi run integrated_efficiency --impl whole_hub`
+- A system fits by declaration (`metric-the-body`): Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.; `none`
+- Requests meet their measure from what bears on them (`metric-the-intelligence`): Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.; `none`
+- People asked as they would want (`metric-the-consciousness`): Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.; `none`
 - Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them.; `esoi run integrated_efficiency --impl whole_hub`
 - The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see.; `esoi run plain_install --impl front_door --max-calls 60; esoi run plain_install --impl real_login --max-calls 60`
 

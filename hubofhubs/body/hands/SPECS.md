@@ -266,7 +266,7 @@
 **Command**: esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system applies the hub to itself)
+- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

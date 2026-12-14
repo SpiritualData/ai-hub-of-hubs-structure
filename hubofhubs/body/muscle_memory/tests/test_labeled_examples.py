@@ -83,3 +83,20 @@ def test_examples_of_carries_when_and_every_example_once_per_operation():
     assert {"operation": "events_on_day", "example": "what is on my schedule tomorrow"} in got
     assert sum(item["operation"] == "create_task" for item in got) == 3     # when + two examples
     assert examples_of([]) == []
+
+
+def test_a_confirmation_keeps_the_one_candidate_the_model_names_and_fails_closed():
+    from hubofhubs.body.muscle_memory.labeled_examples import LabeledExamples, confirm_by_model
+    operations = [{"name": "read_day", "when": "what is planned for a day", "examples": ["what is on today"]},
+                  {"name": "add_item", "when": "add an item to a day", "examples": ["add lunch at noon"]}]
+    hits = [{"operation": "read_day", "example": "what is on today", "score": 0.74}, {"operation": "add_item", "example": "add lunch at noon", "score": 0.73}]
+    def arm(reply):
+        return LabeledExamples(operations, search=lambda request, k: hits, confirm=confirm_by_model(lambda prompt: reply))
+    assert [row["name"] for row in arm('{"operation": "add_item", "confidence": 0.95}').recall("pencil in a walk", 3)] == ["add_item"]
+    assert arm('{"operation": "", "confidence": 0.99}').recall("tell me a story", 3) == []
+    assert arm('{"operation": "add_item", "confidence": 0.4}').recall("pencil in a walk", 3) == []          # not sure enough is none
+    assert arm('{"operation": "delete_everything", "confidence": 0.99}').recall("pencil in a walk", 3) == []  # not a candidate is none
+    assert arm("no json here").recall("pencil in a walk", 3) == []                                            # an unread reply confirms nothing
+    def boom(prompt):
+        raise RuntimeError("down")
+    assert LabeledExamples(operations, search=lambda request, k: hits, confirm=confirm_by_model(boom)).recall("pencil in a walk", 3) == []

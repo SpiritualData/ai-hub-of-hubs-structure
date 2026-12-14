@@ -28,6 +28,44 @@ def evidence_of(gathered: Iterable[Any], context_view: str, user_message: str) -
     return "\n".join(parts)
 
 
+#: A clock time: "15:00", "3:00 PM", "3 pm", and the first time of a range that shares the meridiem of its second ("3:00 to 4:00 PM").
+CLOCK = re.compile(r"(?<![\d:.])(\d{1,2})(?::([0-5]\d))?(?!\d)(?:\s*([ap])\.?m\b\.?)?", re.I)
+RANGE_JOIN = re.compile(r"^\s*(?:to|until|till|and|-|\u2013)\s*$", re.I)
+
+
+def clock_times(text: str) -> List[Tuple[int, int, int, bool]]:
+    """Every clock time in ``text`` as ``(start, end, minutes after midnight, whether its half of the day was stated)``. A time with a colon and no am or pm
+    is read as written on a 24-hour clock and marked unstated; a bare number with no colon counts only when am or pm follows it. The first time of a range
+    takes the am or pm of the second when it has none of its own ("3:00 to 4:00 PM")."""
+    found = []
+    for match in CLOCK.finditer(text or ""):
+        hour, minute, half = int(match.group(1)), match.group(2), (match.group(3) or "").lower()
+        if (minute is None and not half) or hour > 23 or (half and not 1 <= hour <= 12):
+            continue
+        found.append([match.start(), match.end(), hour, int(minute or 0), half])
+    for index in range(len(found) - 1):
+        here, after = found[index], found[index + 1]
+        if not here[4] and after[4] and here[2] <= 12 and RANGE_JOIN.match(text[here[1]:after[0]]):
+            same_half = here[2] == 12 or (after[2] != 12 and here[2] <= after[2])     # "12:00 to 1:00 PM" and "3:00 to 4:00 PM" share it; "11:00 to 1:00 PM" starts in the morning
+            here[4] = after[4] if same_half else ("a" if after[4] == "p" else "p")
+    out = []
+    for start, end, hour, minute, half in found:
+        hour24 = hour if not half else (hour % 12) + (12 if half == "p" else 0)
+        out.append((start, end, hour24 * 60 + minute, bool(half)))
+    return out
+
+
+def without_supported_clock_times(piece: str, evidence_minutes: set) -> str:
+    """``piece`` with each clock time removed that the evidence holds as the same moment of the day, however either one writes it (15:00 and 3:00 PM are one
+    moment), so its digits are not then read as figures the evidence lacks. A time the evidence does not hold stays and is judged as figures."""
+    out, last = [], 0
+    for start, end, minutes, stated in clock_times(piece):
+        if minutes in evidence_minutes:
+            out.append(piece[last:start])
+            last = end
+    return "".join(out) + piece[last:]
+
+
 def figures_of(text: str) -> List[str]:
     return FIGURE.findall(LIST_NUMBER.sub("", text or ""))
 
@@ -43,6 +81,7 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     """``(the reply without its unsupported sentences, the figures that were unsupported)``, even when nothing is left. Sentences are cut at line ends and sentence ends; a figure
     is supported when the same number occurs in the evidence as a whole number."""
     held = {figure_value(f) for f in FIGURE.findall(evidence or "")} | {figure_value(f) for f in re.findall(r"\d+", evidence or "")}
+    moments = {minutes for _, _, minutes, _ in clock_times(evidence or "")}
     kept: List[str] = []
     removed: List[str] = []
     for raw_line in str(text or "").split("\n"):
@@ -51,7 +90,7 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
         pieces = SENTENCE_END.split(line) if line.strip() else [line]
         survivors = []
         for piece in pieces:
-            bad = [f for f in figures_of(piece) if figure_value(f) not in held]
+            bad = [f for f in figures_of(without_supported_clock_times(piece, moments)) if figure_value(f) not in held]
             if bad:
                 removed.extend(bad)
             else:

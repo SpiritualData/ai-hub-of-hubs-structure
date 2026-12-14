@@ -79,25 +79,25 @@ project that uses both hands ESOI the callers this package exports.
 - Ideal, Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 - Solution, World (`the-world`): Bring in what is outside the system and let the AI act on it through the best available tool.
   - Approach: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
-  - Next milestone: Two implementations of an outside part are compared on the same scripted tasks with no model call. [metric-the-world@tier-2]
+  - Next milestone: The part in use and one alternative are compared on the same scripted tasks with no model call, and the tasks still pass when the part in use is made to fail. [metric-the-world@tier-2]
 - Solution, The Self (`the-self`): Keep every part working as one whole for one request.
-  - Approach: Run each request through one declared flow of the parts, and hold what the whole says and did to its record.
+  - Approach: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did.
   - Next milestone: On scripted requests with no model call, every part takes its step in the declared flow and the account of what was done matches the record of the run. [metric-the-self@tier-2]
   - Implementations: hand_wired_agent_framework
 - Solution, Body (`the-body`): Fit the hub to one particular system from that system's own declarations.
   - Approach: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
   - Next milestone: An invented system declares its data, request sources, integrations and practiced operations, and scripted requests are served through them with no code written for it. [metric-the-body@tier-2]
 - Solution, Intelligence (`the-intelligence`): Turn one request and what is known into a response that meets its goal.
-  - Approach: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests.
-  - Next milestone: Scripted requests are each given a measure and answered from only what bears on them, with no model call. [metric-the-intelligence@tier-2]
+  - Approach: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request.
+  - Next milestone: A set of scripted requests exists, and with no model call each is given a measure and answered from only what bears on it. [metric-the-intelligence@tier-2]
 - Solution, Consciousness (`the-consciousness`): Keep the system aligned with the humans and policies it works for.
   - Approach: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
   - Next milestone: For scripted people with different limits, each is asked exactly when they would want to be asked, and a correction each gives is followed afterwards. [metric-the-consciousness@tier-2]
-- Metric, Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
-- Metric, The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.
-- Metric, A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
-- Metric, A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.
-- Metric, A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.
+- Metric, Outside tasks passed for their cost (`metric-the-world`): Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.
+- Metric, The whole answers as one (`metric-the-self`): Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed.
+- Metric, A system fits by declaration (`metric-the-body`): Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.
+- Metric, Requests meet their measure from what bears on them (`metric-the-intelligence`): Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.
+- Metric, People asked as they would want (`metric-the-consciousness`): Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.
 - Metric, Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them.
 - Metric, The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see.
 
@@ -202,8 +202,8 @@ project that uses both hands ESOI the callers this package exports.
 
 ### `hubofhubs/consciousness/feedback_learning`
 - Solution, Feedback Learning (`feedback-learning`): Make what went wrong once change behaviour afterwards.
-  - Approach: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it, kept as knowledge where the next actor reads it.
-  - Next milestone: A correction in a person's own words is recognised, traced to the specification that allowed the mistake and proposed with its knowledge item, and a message that corrects nothing proposes nothing. [metric-feedback-learning@tier-2]
+  - Approach: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it.
+  - Next milestone: A set of scripted messages exists, some corrections and some not: each correction is recognised and traced to the specification that allowed the mistake, and a message that corrects nothing proposes nothing. [metric-feedback-learning@tier-2]
   - Implementations: kept_note, scoped_record_edit (selected), recognised_correction
 - Metric, A correction given once is followed afterwards (`metric-feedback-learning`): A correction given once is followed afterwards.
 
@@ -335,10 +335,10 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`): Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
 - Ideal, Quality is judged per profile (`hideal-quality-is-per-profile`): A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
 - Solution, Response Quality (`response-quality`): Judge a piece of work against the criteria that apply to it.
-  - Approach: Resolve the criteria and the perspective to judge from, judge each criterion on its own stated scale with a reason, and report one weighted score with who judged.
-  - Next milestone: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored (authoritative metric metric-response-quality). [metric-response-quality@tier-2]
+  - Approach: Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
+  - Next milestone: A set of scripted work with known faults exists, and with no model call the judge of each criterion reports exactly the faults that are there and none for work that is sound. [metric-response-quality@tier-2]
   - Implementations: evidence_check (selected), date_arithmetic, em_dash_free, grounded_figures, levelled_rating
-- Metric, Balanced score of a response against its quality profile (`metric-response-quality`): One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.
+- Metric, Judgements that land where the asker's own would (`metric-response-quality`): Ensures a judgement of a piece of work lands where the asker's own judgement would, on the asker's own criteria, so it can stand in for theirs.
 
 ### `hubofhubs/intelligence/critical_thinking/solution_passes`
 - Solution, Solution Passes (`solution-passes`): Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
@@ -556,7 +556,7 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, One product leaks into shared code (`HP6`): One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
 - Solution, Integrity (`system-integrity`): Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
   - Approach: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
-  - Next milestone: Every specification of the top intent and of each of its five solutions is rated Sound or Full in all three areas by a rater that did not write it. [metric-specification-quality@tier-2]
+  - Next milestone: Consumer-specific strings found by the scan: none (metric-system-integrity). [metric-system-integrity@tier-2]
   - Implementations: prompts_as_data (selected)
 - Metric, Consumer-specific strings found by scan (`metric-system-integrity`): Consumer-specific strings found by scan (target 0).
 - Metric, Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.

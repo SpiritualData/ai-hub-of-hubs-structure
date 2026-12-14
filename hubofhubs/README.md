@@ -8,29 +8,29 @@ Part of [The best parts for AI intelligence, assembled and proven](../esoi/READM
 
 Bring in what is outside the system and let the AI act on it through the best available tool.
 
-- Out of scope: What the system keeps internally and which parts of the outside a particular system has declared as its own.
+- Out of scope: What the system itself keeps (its own data and its records), and what a particular system declares as its own.
 - Delegates to: the-body
 - Entry call: `hubofhubs.run("the-world", 'latest Rust version')`
 - Selected implementation: Awareness of the outside and interaction with it (`world`)
-- Metric: Task pass rate and cost per passing task
+- Metric: Outside tasks passed for their cost
 - Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 215 more
 
 ### Top implementations of World
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Task pass rate and cost per passing task. Task pass rate and cost per passing task, per hub.
+**How it is scored:** Outside tasks passed for their cost. Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## The Self (`the-self`)
 
 Keep every part working as one whole for one request.
 
-- Out of scope: How information is processed, where the system's data lives, what the outside offers and what each person wants.
+- Out of scope: How any part does its own work.
 - Delegates to: the-intelligence, the-body, the-world, the-consciousness
 - Entry call: `hubofhubs.run("the-self", ...)`
 - Selected implementation: The parts working as one whole (`self`)
-- Metric: The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install
+- Metric: The whole answers as one, Integrated efficiency of the whole, The front door works on a plain install
 - Implemented by: [`hubofhubs/self/__init__.py`](self/__init__.py), [`hubofhubs/self/assembler/__init__.py`](self/assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](self/assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](self/assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](self/assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](self/assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](self/assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](self/assembler/resolution.py) and 34 more
 
 ### Top implementations of The Self
@@ -41,61 +41,61 @@ Keep every part working as one whole for one request.
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
-**How it is scored:** The assembled whole answers a real request. The whole answers a real request as one capable assistant.
+**How it is scored:** The whole answers as one. Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Body (`the-body`)
 
 Fit the hub to one particular system from that system's own declarations.
 
-- Out of scope: Reading or writing the data (a World tool does that), finding the right context for a request, and the tools of the outside.
+- Out of scope: Reading or changing a system's data, and choosing what a request needs from it.
 - Delegates to: the-world, the-intelligence
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
-- Metric: A system applies the hub to itself
+- Metric: A system fits by declaration
 - Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 76 more
 
 ### Top implementations of Body
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** A system applies the hub to itself. A system declares its own sources and acts through the hub without code written for each part.
+**How it is scored:** A system fits by declaration. Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Intelligence (`the-intelligence`)
 
 Turn one request and what is known into a response that meets its goal.
 
-- Out of scope: Where the system's data lives, the tools of the outside, and what a person wants (the Representative carries that).
+- Out of scope: Where a system's data lives, what lies outside the system, and what the person a request is for would want.
 - Delegates to: the-body, the-world, the-consciousness
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
 - Selected implementation: How the AI processes information (`intelligence`)
-- Metric: A request is answered from what bears on it
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 319 more
+- Metric: Requests meet their measure from what bears on them
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 320 more
 
 ### Top implementations of Intelligence
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** A request is answered from what bears on it. One request is answered from the information that bears on it and no more.
+**How it is scored:** Requests meet their measure from what bears on them. Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Consciousness (`the-consciousness`)
 
 Keep the system aligned with the humans and policies it works for.
 
-- Out of scope: Raising the risk signal, judging response quality against a profile, and storing what the system remembers.
+- Out of scope: Noticing that a step is risky, judging a piece of work, and keeping what the system remembers.
 - Delegates to: the-intelligence, the-body
 - Entry call: `hubofhubs.run("the-consciousness", '')`
 - Selected implementation: Adapting to the humans the system works with (`consciousness`)
-- Metric: A representative asks when the person would want to be asked
+- Metric: People asked as they would want
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 189 more
 
 ### Top implementations of Consciousness
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** A representative asks when the person would want to be asked. A representative asks a person when that person would want to be asked and acts as the person wants.
+**How it is scored:** People asked as they would want. Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -168,10 +168,10 @@ flowchart LR
     s2["Body<br/><i>the-body</i>"]
     s3["Intelligence<br/><i>the-intelligence</i>"]
     s4["Consciousness<br/><i>the-consciousness</i>"]
-    s0 -->|"Material from outside the system, with its sources, and the result of using an outside tool"| s1
-    s2 -->|"What a particular system declares about its own data and integrations"| s1
-    s3 -->|"A response to one request, with the step of every part that took part"| s1
-    s4 -->|"The person's Representative, and what the system learned from that person"| s1
+    s0 -->|"What the outside returned, with where it came from"| s1
+    s2 -->|"Where the system's data lives, where its requests arrive, what the AI may use there and what the system already practices"| s1
+    s3 -->|"A response that meets the measure of its request, or an honest account of what is left"| s1
+    s4 -->|"Who the system acts for and with what authority, the order of what awaits them, whether to ask them, and what their feedback changed"| s1
 ```
 
 ## Implementations
@@ -182,11 +182,11 @@ flowchart LR
 
 ## Metrics
 
-- Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
-- The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant. (leader `whole_hub`, 0 of 6 cases)
-- A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
-- A request is answered from what bears on it (`metric-the-intelligence`): One request is answered from the information that bears on it and no more.
-- A representative asks when the person would want to be asked (`metric-the-consciousness`): A representative asks a person when that person would want to be asked and acts as the person wants.
+- Outside tasks passed for their cost (`metric-the-world`): Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.
+- The whole answers as one (`metric-the-self`): Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed. (leader `whole_hub`, 0 of 6 cases)
+- A system fits by declaration (`metric-the-body`): Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.
+- Requests meet their measure from what bears on them (`metric-the-intelligence`): Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.
+- People asked as they would want (`metric-the-consciousness`): Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.
 - Integrated efficiency of the whole (`metric-integrated-efficiency`): Whether the value the whole delivers for one request is worth what its parts cost: tasks completed from the user's seat and honest reporting, against the model calls, components and top-level solutions that produced them. (leader `whole_hub`, 0 of 6 cases)
 - The front door works on a plain install (`metric-plain-install`): On a machine with only a logged-in Claude CLI and no vendor key, an ordinary input ends with a real answer or an honest, actionable message, and nothing is warned that most people on a plain install would see. (leader `front_door`, 10 of 10 cases)
 

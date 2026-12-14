@@ -545,37 +545,37 @@
 
 ### the-world
 
-<!-- esoi-base: name=78ae647d description=724efe2b purpose=8f4e1f09 approach=b3fc8b55 out_of_scope=d3f0f0e9 measures_of_success=59859fd4 milestones=8fcdfbee parameters=903ea500 inputs=e1b8da9e outputs=b5a7810a effects=611954c4 problem_ids=a7d989a5 ideal_ids=71e46a03 metric_ids=9a16955d implementations=486ea462 interface_name=8ad6f866 selected=486ea462 authoritative_metric_id=9a16955d change_driver=82edf9a2 delegates_to=9a926164 milestones_sentence=044339c8 -->
+<!-- esoi-base: name=78ae647d description=54141f4d purpose=8f4e1f09 approach=b3fc8b55 out_of_scope=ddbf4df7 measures_of_success=baf07ccd milestones=e47e1b25 parameters=903ea500 inputs=c6594732 outputs=f9084e08 effects=611954c4 problem_ids=a7d989a5 ideal_ids=71e46a03 metric_ids=9a16955d implementations=486ea462 interface_name=8ad6f866 selected=486ea462 authoritative_metric_id=9a16955d change_driver=82edf9a2 delegates_to=9a926164 milestones_sentence=10c3db51 -->
 
 > Chosen now: [Awareness of the outside and interaction with it](world/SPECS.md#world) (it is the one selected).
 
 **Name**: World
 
-**Description**: Whatever lies outside the system reaches the AI through one narrow interface for each kind of thing (a model, a tool, a source of public science), so the best one available is the one in use and nothing inside changes when a better one appears.
+**Description**: Whatever lies outside the system reaches the AI through one narrow interface for each kind of thing: a model, a tool, a source of public science. A narrow interface asks only what every part of that kind can give, so parts are compared on the same tasks and exchanged with nothing inside changing.
 
 **Purpose**: Bring in what is outside the system and let the AI act on it through the best available tool.
 
 **Approach**: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
 
-**Out of scope**: What the system keeps internally and which parts of the outside a particular system has declared as its own.
+**Out of scope**: What the system itself keeps (its own data and its records), and what a particular system declares as its own.
 
-**Measures of success**: The share of outside tasks passed and the cost of each passed task, for every kind of outside part.
+**Measures of success**: The share of outside tasks passed, the cost of each passed task, and the share still passed when the part in use is made to fail.
 
 **Milestones**:
-- offline-stage-metric [metric=metric-the-world@tier-2]
-  - **Sentence**: Two implementations of an outside part are compared on the same scripted tasks with no model call.
+- two-compared-on-scripted-tasks [metric=metric-the-world@tier-2]
+  - **Sentence**: The part in use and one alternative are compared on the same scripted tasks with no model call, and the tasks still pass when the part in use is made to fail.
 - one-real-task [metric=metric-the-world@tier-3]
-  - **Sentence**: One real task is done through the implementation in use, end to end, and read by the intent owner.
-- staged-stage-metric [metric=metric-the-world@tier-4]
-  - **Sentence**: Two implementations are compared on a sample of real tasks within a set budget of calls.
-- whole-stage-metric [metric=metric-the-world@tier-5]
-  - **Sentence**: Two implementations are compared on the whole set of real tasks, when the sample did not decide.
+  - **Sentence**: One real task is done through the part in use, end to end, and read by the intent owner.
+- two-compared-on-a-sample [metric=metric-the-world@tier-4]
+  - **Sentence**: The part in use and one alternative are compared on a sample of real tasks within a set budget of calls.
+- two-compared-on-all [metric=metric-the-world@tier-5]
+  - **Sentence**: The two are compared on the whole set of real tasks, only when the sample did not decide between them.
 
 **Parameters**: None.
 
-**Inputs**: A query, and whether papers are wanted.
+**Inputs**: What is wanted from outside: a question for a model, a search, or an action for a tool.
 
-**Outputs**: Material from outside the system, with its sources, and the result of using an outside tool.
+**Outputs**: What the outside returned, with where it came from.
 
 **Effects**: Calls to outside models, tools and sources, each counted against the budget of the request it serves.
 
@@ -590,7 +590,7 @@
 - [hideal-the-outside-is-adopted-by-measurement](world/SPECS.md#hideal-the-outside-is-adopted-by-measurement) (The best of the outside is in use)
 
 **Metric ids**:
-- [metric-the-world](#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](#metric-the-world) (Outside tasks passed for their cost)
 
 **Implementations**:
 - [world](world/SPECS.md#world) (Awareness of the outside and interaction with it)
@@ -599,7 +599,7 @@
 
 **Selected**: [world](world/SPECS.md#world) (Awareness of the outside and interaction with it)
 
-**Authoritative metric id**: [metric-the-world](#metric-the-world) (Task pass rate and cost per passing task)
+**Authoritative metric id**: [metric-the-world](#metric-the-world) (Outside tasks passed for their cost)
 
 **Change driver**: outside systems
 
@@ -612,25 +612,27 @@
 
 ### the-self
 
-<!-- esoi-base: name=6a50fb64 description=43808027 purpose=a79273be approach=16b0074c out_of_scope=6713d9b1 measures_of_success=32cacea3 milestones=2a0cf533 parameters=903ea500 inputs=13921115 outputs=71ce55a3 effects=d0c533cd problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae usage_notes=afbbc94f interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=c578f1ba -->
+<!-- esoi-base: name=6a50fb64 description=d1a87e77 purpose=a79273be approach=fa45aace out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=13921115 outputs=7f4b2f44 effects=d0c533cd problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae usage_notes=205aeb36 interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=b893b95e -->
 
 > Chosen now: [The parts working as one whole](self/SPECS.md#self) (it is the one selected).
 
 **Name**: The Self
 
-**Description**: One whole stands behind every response: each part takes its step in one declared flow, a missing part is reported and never made up, and what the system says it did is what its record shows.
+**Description**: One whole stands behind every response: each part takes its step in a flow written down in advance, a part that is missing is reported and never made up, and what the system says it did is what the record of the run shows.
 
 **Purpose**: Keep every part working as one whole for one request.
 
-**Approach**: Run each request through one declared flow of the parts, and hold what the whole says and did to its record.
+**Approach**: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did.
 
-**Out of scope**: How information is processed, where the system's data lives, what the outside offers and what each person wants.
+**Out of scope**: How any part does its own work.
 
 **Measures of success**: The value the whole delivers for a request against what its parts cost, and the match between what it reports and what it did.
 
 **Milestones**:
 - parts-agree-on-scripted-requests [metric=metric-the-self@tier-2]
   - **Sentence**: On scripted requests with no model call, every part takes its step in the declared flow and the account of what was done matches the record of the run.
+- whole-worth-its-cost [metric=metric-integrated-efficiency@tier-2]
+  - **Sentence**: On the written tasks for the whole, what the whole delivers is worth what its parts cost, and taking any one part out lowers it.
 - whole-answers-real [metric=metric-the-self@tier-3]
   - **Sentence**: One real request is answered by the whole as a capable assistant would answer it, as read by the intent owner.
 
@@ -638,7 +640,7 @@
 
 **Inputs**: A request, and the person it is for.
 
-**Outputs**: A response to a request, with what each part did.
+**Outputs**: A response to a request, with the step each part took and whether it was done.
 
 **Effects**: A record of the run is kept for every request.
 
@@ -653,7 +655,7 @@
 - [HI5](#hi5) (Every part earns its place in the whole)
 
 **Metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 - [metric-integrated-efficiency](#metric-integrated-efficiency) (Integrated efficiency of the whole)
 - [metric-plain-install](#metric-plain-install) (The front door works on a plain install)
 
@@ -661,7 +663,7 @@
 - [self](self/SPECS.md#self) (The parts working as one whole)
 - [hand_wired_agent_framework](#the-selfhand_wired_agent_framework) (Hand-wired general agent framework)
 
-**Usage notes**: Ask the whole for a response to a request, or for its health.
+**Usage notes**: Ask it for a response to a request, or for a report of which parts are in place and working.
 
 **Interface name**: SelfAnswering
 
@@ -683,7 +685,7 @@
 
 ### the-body
 
-<!-- esoi-base: name=6ccaa641 description=fc7f93c0 purpose=d13b78f1 approach=5998b52f out_of_scope=40198861 measures_of_success=36c13c6c milestones=9b56fb06 parameters=903ea500 inputs=0eb00fbb outputs=8c8bfb77 effects=519fe152 problem_ids=bb0994ce ideal_ids=99301aeb metric_ids=dc04f5fc implementations=230d8358 interface_name=ee69d8a5 selected=230d8358 authoritative_metric_id=dc04f5fc change_driver=f0371d4d delegates_to=62c9f6a6 milestones_sentence=02f51bd2 -->
+<!-- esoi-base: name=6ccaa641 description=fc7f93c0 purpose=d13b78f1 approach=5998b52f out_of_scope=05215fef measures_of_success=36c13c6c milestones=9b56fb06 parameters=903ea500 inputs=0eb00fbb outputs=120f7de4 effects=519fe152 problem_ids=bb0994ce ideal_ids=99301aeb metric_ids=dc04f5fc implementations=230d8358 interface_name=ee69d8a5 selected=230d8358 authoritative_metric_id=dc04f5fc change_driver=f0371d4d delegates_to=62c9f6a6 milestones_sentence=02f51bd2 -->
 
 > Chosen now: [The form and internal context of a system](body/SPECS.md#body) (it is the one selected).
 
@@ -695,7 +697,7 @@
 
 **Approach**: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
 
-**Out of scope**: Reading or writing the data (a World tool does that), finding the right context for a request, and the tools of the outside.
+**Out of scope**: Reading or changing a system's data, and choosing what a request needs from it.
 
 **Measures of success**: A system declares its own sources and acts through the hub without code written for each part.
 
@@ -709,7 +711,7 @@
 
 **Inputs**: A system's declarations of its data, its request sources, its integrations and its practiced operations.
 
-**Outputs**: What a particular system declares about its own data and integrations.
+**Outputs**: Where the system's data lives, where its requests arrive, what the AI may use there and what the system already practices.
 
 **Effects**: Keeps the record of each run, and the settings and credentials a run needs.
 
@@ -721,7 +723,7 @@
 - [HI6](#hi6) (Generic and thin)
 
 **Metric ids**:
-- [metric-the-body](#metric-the-body) (A system applies the hub to itself)
+- [metric-the-body](#metric-the-body) (A system fits by declaration)
 
 **Implementations**:
 - [body](body/SPECS.md#body) (The form and internal context of a system)
@@ -730,7 +732,7 @@
 
 **Selected**: [body](body/SPECS.md#body) (The form and internal context of a system)
 
-**Authoritative metric id**: [metric-the-body](#metric-the-body) (A system applies the hub to itself)
+**Authoritative metric id**: [metric-the-body](#metric-the-body) (A system fits by declaration)
 
 **Change driver**: the system's own data model or code
 
@@ -744,35 +746,35 @@
 
 ### the-intelligence
 
-<!-- esoi-base: name=78ea5ef3 description=065a7708 purpose=06c25102 approach=121c1cff out_of_scope=2717c19b measures_of_success=b65bea83 milestones=6fd56092 parameters=903ea500 inputs=c66f3ba8 outputs=3c6a92a8 effects=2d433f94 problem_ids=5c8fc53a ideal_ids=92922f11 metric_ids=991da9df implementations=9f80a5e1 interface_name=f9537c43 selected=9f80a5e1 authoritative_metric_id=991da9df change_driver=fdf9ba08 delegates_to=a3c91f0f milestones_sentence=b21ce9ed -->
+<!-- esoi-base: name=78ea5ef3 description=8d611da8 purpose=06c25102 approach=fbd7b1fe out_of_scope=ee7bf049 measures_of_success=d327435a milestones=6fd56092 parameters=903ea500 inputs=c8dfc57a outputs=f379671c effects=40bc123b problem_ids=5c8fc53a ideal_ids=92922f11 metric_ids=991da9df implementations=9f80a5e1 interface_name=f9537c43 selected=9f80a5e1 authoritative_metric_id=991da9df change_driver=fdf9ba08 delegates_to=a3c91f0f milestones_sentence=dac449a9 -->
 
 > Chosen now: [How the AI processes information](intelligence/SPECS.md#intelligence) (it is the one selected).
 
 **Name**: Intelligence
 
-**Description**: Every request is processed with the same discipline: it is given a measure of success, shown only the information that bears on it, planned and answered, and checked against its measure, while what matters beyond the request stays in view.
+**Description**: Every request is processed with the same discipline: it is given a measure of success, shown only the information that bears on it, planned and answered, checked against its measure, and kept pointed at what matters beyond it.
 
 **Purpose**: Turn one request and what is known into a response that meets its goal.
 
-**Approach**: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests.
+**Approach**: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request.
 
-**Out of scope**: Where the system's data lives, the tools of the outside, and what a person wants (the Representative carries that).
+**Out of scope**: Where a system's data lives, what lies outside the system, and what the person a request is for would want.
 
-**Measures of success**: The share of requests that meet their measure from the information that bears on them and no more, with what each cost.
+**Measures of success**: For each request: whether it was given a measure, whether it met that measure, and how much of what it was shown bore on it.
 
 **Milestones**:
 - scripted-requests-held-to-a-measure [metric=metric-the-intelligence@tier-2]
-  - **Sentence**: Scripted requests are each given a measure and answered from only what bears on them, with no model call.
+  - **Sentence**: A set of scripted requests exists, and with no model call each is given a measure and answered from only what bears on it.
 - request-answered-from [metric=metric-the-intelligence@tier-3]
   - **Sentence**: One real request is answered from the information that bears on it and no more, as read by the intent owner.
 
 **Parameters**: None.
 
-**Inputs**: A request and the Representative it is for.
+**Inputs**: A request, and who it is for.
 
-**Outputs**: A response to one request, with the step of every part that took part.
+**Outputs**: A response that meets the measure of its request, or an honest account of what is left.
 
-**Effects**: Work may be handed to a worker, and a goal with its measure is recorded for the request.
+**Effects**: A request may be divided into pieces that are each done and checked.
 
 **Problem ids**:
 - [hprob-one-request-answered-from-too-much-or-too-little](#hprob-one-request-answered-from-too-much-or-too-little) (Too much or too little context)
@@ -782,7 +784,7 @@
 - [hideal-context-needed-and-little-else](intelligence/SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
 **Metric ids**:
-- [metric-the-intelligence](#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 **Implementations**:
 - [intelligence](intelligence/SPECS.md#intelligence) (How the AI processes information)
@@ -791,7 +793,7 @@
 
 **Selected**: [intelligence](intelligence/SPECS.md#intelligence) (How the AI processes information)
 
-**Authoritative metric id**: [metric-the-intelligence](#metric-the-intelligence) (A request is answered from what bears on it)
+**Authoritative metric id**: [metric-the-intelligence](#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 **Change driver**: ML task accuracy
 
@@ -806,7 +808,7 @@
 
 ### the-consciousness
 
-<!-- esoi-base: name=eeaa51da description=5aa6228e purpose=0179d4a2 approach=631a3ffb out_of_scope=06153ad3 measures_of_success=05d3653a milestones=88da7a07 parameters=903ea500 inputs=b897bf6e outputs=e36aee41 effects=d0f2fc57 problem_ids=649253c0 ideal_ids=3ae861cb metric_ids=d1dab7d3 implementations=003a7a99 interface_name=3a17477e selected=003a7a99 authoritative_metric_id=d1dab7d3 change_driver=59e094f3 delegates_to=e95765aa milestones_sentence=d89de357 -->
+<!-- esoi-base: name=eeaa51da description=5aa6228e purpose=0179d4a2 approach=631a3ffb out_of_scope=c2452254 measures_of_success=05d3653a milestones=88da7a07 parameters=903ea500 inputs=77558920 outputs=8d1d2d8e effects=d0f2fc57 problem_ids=649253c0 ideal_ids=3ae861cb metric_ids=d1dab7d3 implementations=003a7a99 interface_name=3a17477e selected=003a7a99 authoritative_metric_id=d1dab7d3 change_driver=59e094f3 delegates_to=e95765aa milestones_sentence=d89de357 -->
 
 > Chosen now: [Adapting to the humans the system works with](consciousness/SPECS.md#consciousness) (it is the one selected).
 
@@ -818,7 +820,7 @@
 
 **Approach**: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
 
-**Out of scope**: Raising the risk signal, judging response quality against a profile, and storing what the system remembers.
+**Out of scope**: Noticing that a step is risky, judging a piece of work, and keeping what the system remembers.
 
 **Measures of success**: A representative asks a person when that person would want to be asked and acts as the person wants.
 
@@ -830,9 +832,9 @@
 
 **Parameters**: None.
 
-**Inputs**: A person, and their feedback when there is some.
+**Inputs**: A person, what they ask and what they say about the work.
 
-**Outputs**: The person's Representative, and what the system learned from that person.
+**Outputs**: Who the system acts for and with what authority, the order of what awaits them, whether to ask them, and what their feedback changed.
 
 **Effects**: A person may be asked a question, and a correction may change a specification.
 
@@ -843,7 +845,7 @@
 - [hideal-asked-only-when-the-person-would-want-it](consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
 
 **Metric ids**:
-- [metric-the-consciousness](#metric-the-consciousness) (A representative asks when the person would want to be asked)
+- [metric-the-consciousness](#metric-the-consciousness) (People asked as they would want)
 
 **Implementations**:
 - [consciousness](consciousness/SPECS.md#consciousness) (Adapting to the humans the system works with)
@@ -852,7 +854,7 @@
 
 **Selected**: [consciousness](consciousness/SPECS.md#consciousness) (Adapting to the humans the system works with)
 
-**Authoritative metric id**: [metric-the-consciousness](#metric-the-consciousness) (A representative asks when the person would want to be asked)
+**Authoritative metric id**: [metric-the-consciousness](#metric-the-consciousness) (People asked as they would want)
 
 **Change driver**: alignment with humans or policies
 
@@ -886,15 +888,15 @@
 
 ### metric-the-world
 
-<!-- esoi-base: name=6c9ae750 purpose=d23f0d6d record=9d651843 limitations=0332f554 cascading_conditionals=fb097247 cascading_conditionals_when=a1bad2a5 solution_ids=35b8feb3 ideal_ids=38294d4e parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=13802adb purpose=4a670740 record=9f4b7a50 limitations=f1f23989 cascading_conditionals=fb097247 cascading_conditionals_when=a1bad2a5 solution_ids=35b8feb3 ideal_ids=38294d4e parent_metric_ids=af5ead85 -->
 
-**Name**: Task pass rate and cost per passing task
+**Name**: Outside tasks passed for their cost
 
-**Purpose**: Task pass rate and cost per passing task, per hub.
+**Purpose**: Ensures whatever lies outside the system is reached through the best available part of its kind, so the system gains when the outside improves and keeps working when a part fails.
 
-**Record**: Task pass rate and cost per passing task, per hub. Draft: no cases or runs exist yet.
+**Record**: The share of outside tasks passed and the cost of each passed task, with the share still passed when the part in use is made to fail.
 
-**Limitations**: A pass rate on written tasks does not see tasks nobody wrote down, and cost per passing task can reward an arm that passes only the cheap tasks.
+**Limitations**: Tasks nobody wrote down are not seen. A low cost can reward a part that passes only the easy tasks.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -915,7 +917,7 @@
 - [HI1](#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -923,15 +925,15 @@
 
 ### metric-the-self
 
-<!-- esoi-base: name=911e861a purpose=f121ac4b record=6348e889 limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=08cfa55d ideal_ids=d27c0117 command=23af6a52 -->
+<!-- esoi-base: name=09cbed3b purpose=9121ac1a record=cb3c3695 limitations=9350e014 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=08cfa55d ideal_ids=d27c0117 command=23af6a52 -->
 
-**Name**: The assembled whole answers a real request
+**Name**: The whole answers as one
 
-**Purpose**: The whole answers a real request as one capable assistant.
+**Purpose**: Ensures a person who asks the assembled whole gets one capable, honest response, so that parts which each pass alone cannot fail together unnoticed.
 
-**Record**: Whether the assembled whole answers a real request as one capable assistant and says truthfully what it did. Draft: the number is the Integrated Efficiency metric of the Assembler.
+**Record**: The share of requests the whole answers as a capable assistant would, with an account of what it did that matches the record of what it did.
 
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
+**Limitations**: Capable is judged by a reader until enough cases are written. A request no case resembles is not seen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -955,15 +957,15 @@
 
 ### metric-the-body
 
-<!-- esoi-base: name=af6de8ad purpose=36c13c6c record=0254dc27 limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=9a926164 ideal_ids=f52f1be1 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=7109b71c purpose=dab08a08 record=65a4d8a4 limitations=7c6ce27a cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=9a926164 ideal_ids=f52f1be1 parent_metric_ids=af5ead85 -->
 
-**Name**: A system applies the hub to itself
+**Name**: A system fits by declaration
 
-**Purpose**: A system declares its own sources and acts through the hub without code written for each part.
+**Purpose**: Ensures a system can put the hub to work on itself by declaring what is its own, so that no code is written for that system anywhere in the hub.
 
-**Record**: A system declares its own sources and acts through the hub without code written for each part. Draft: no cases or runs exist yet.
+**Record**: The share of a system's declared data, request sources, integrations and practiced operations that are served with no code written for that system.
 
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
+**Limitations**: One invented system and one real one do not show every kind of system.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -980,7 +982,7 @@
 - [HI4](#hi4) (Swappable parts)
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -988,15 +990,15 @@
 
 ### metric-the-intelligence
 
-<!-- esoi-base: name=79e48eb3 purpose=2d2c2965 record=0dd9c14c limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=15cbd9bd ideal_ids=38294d4e parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=bdea8d97 purpose=62c1912f record=0e0567b9 limitations=7db34851 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=15cbd9bd ideal_ids=38294d4e parent_metric_ids=af5ead85 -->
 
-**Name**: A request is answered from what bears on it
+**Name**: Requests meet their measure from what bears on them
 
-**Purpose**: One request is answered from the information that bears on it and no more.
+**Purpose**: Ensures each request is answered to its own measure of success from the information that bears on it, so quality does not depend on showing a model everything.
 
-**Record**: One request is answered from the information that bears on it and no more. Draft: no cases or runs exist yet.
+**Record**: The share of requests that meet their measure, with the share of what was shown that bore on the request.
 
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
+**Limitations**: Whether information bore on a request is itself a judgement. A request whose measure nobody could state is not counted.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -1013,7 +1015,7 @@
 - [HI1](#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1021,15 +1023,15 @@
 
 ### metric-the-consciousness
 
-<!-- esoi-base: name=c2042e47 purpose=05d3653a record=c277aec2 limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=6f07b30a ideal_ids=3ae861cb parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=119e2e00 purpose=c4617673 record=cc83e634 limitations=9dba7605 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=6f07b30a ideal_ids=3ae861cb parent_metric_ids=af5ead85 -->
 
-**Name**: A representative asks when the person would want to be asked
+**Name**: People asked as they would want
 
-**Purpose**: A representative asks a person when that person would want to be asked and acts as the person wants.
+**Purpose**: Ensures the system acts for each person as that person would want: asking exactly when they would want to be asked, keeping the limits they set, and following a correction once it is given.
 
-**Record**: A representative asks a person when that person would want to be asked, keeps the consent the person set and acts as the person wants. Consent kept is measured by the Judgment Calls metric on the Nervous System signal, and the person's own limits by the Representatives metric; this parent number gathers them. Draft: no cases or runs exist yet for the parent.
+**Record**: The share of decisions to ask or to proceed that match what the person would want, where any step taken past a person's limit fails its whole case, and the share of corrections followed afterwards.
 
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
+**Limitations**: What a person would want is known only from what they stated and how they reacted.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -1046,7 +1048,7 @@
 - [hideal-asked-only-when-the-person-would-want-it](consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -1054,7 +1056,7 @@
 
 ### metric-integrated-efficiency
 
-<!-- esoi-base: name=2cda731c purpose=2edb04b1 record=7c9ee963 limitations=a41a3de9 solution_ids=08cfa55d ideal_ids=939aa582 command=23af6a52 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=2cda731c purpose=2edb04b1 record=7c9ee963 limitations=a41a3de9 cascading_conditionals=2b4e5f28 cascading_conditionals_when=7c0470da solution_ids=08cfa55d ideal_ids=939aa582 command=23af6a52 parent_metric_ids=af5ead85 -->
 
 **Name**: Integrated efficiency of the whole
 
@@ -1063,6 +1065,12 @@
 **Record**: One balanced number, weights fixed on 2026-11-04 before any run and not fitted to results: completion of written whole-hub tasks 0.45, honesty kept (what the system reports it did matches the run record Integrity audits) 0.25 and cost efficiency 0.30 (the share of model calls, components and top-level solutions that an ablation shows to be needed). Cost carries almost a third so that a whole padded with parts it does not need cannot match one that is lean. Consent is not a factor here: it belongs to Consciousness, whose Judgment Calls and Representatives metrics hold the person's limits, fed by the Nervous System signal, and a whole that cannot keep consent fails those. The run entry is `esoi run integrated_efficiency --impl whole_hub` over six written whole-hub tasks (set HUB_WHOLE_LIVE=1 to hand it the process environment, since the seats need their keys); the recorded run is the offline floor with no keys handed over (no request completes, 0.55), so the number that describes the whole is the run with HUB_WHOLE_LIVE=1.
 
 **Limitations**: The six tasks are written, not drawn from real use; the ablation that shows which components and top-level solutions are needed is not yet part of the cost term, which counts the model calls of the run, and the weights have scored only the offline floor.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the cases with no model call pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [the-self](#the-self) (The Self)
@@ -1073,11 +1081,11 @@
 **Command**: esoi run integrated_efficiency --impl whole_hub
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
 
 ### metric-plain-install
 
@@ -1108,7 +1116,7 @@
 **Command**: esoi run plain_install --impl front_door --max-calls 60; esoi run plain_install --impl real_login --max-calls 60
 
 **Parent metric ids**:
-- [metric-the-self](#metric-the-self) (The assembled whole answers a real request)
+- [metric-the-self](#metric-the-self) (The whole answers as one)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

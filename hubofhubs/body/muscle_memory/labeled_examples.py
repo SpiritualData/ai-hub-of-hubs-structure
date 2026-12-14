@@ -1,6 +1,10 @@
-"""Muscle Memory arm: the operations a consumer declares, ranked for a request by the nearest labeled example in meaning, through a vector search the
-consumer supplies. This repo imports no vector library and makes no model call; the search itself is the consumer's own store.
+"""Muscle Memory arm: the operations a consumer declares, found for a request by the nearest labeled example in meaning, through a vector search the
+consumer supplies, and confirmed by a model. Closeness in meaning finds candidates and cannot say whether a request is supported at all (an unrelated
+request is about as close to some example as a loose paraphrase is), so nearness only proposes and a model decides: ``confirm`` is handed the request and
+the candidates with what each is for, and names the one the request asks for, or none. With no ``confirm`` the candidates are returned as they rank, for a
+caller whose own planner decides. This repo imports no vector library; the search is the consumer's own store.
 """
+import json
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation
@@ -11,6 +15,34 @@ from hubofhubs.body.muscle_memory.declared_operations import CARRIED
 FLOOR = 0.3
 #: ``recall`` asks ``search`` for this many times the limit, so a worse-ranked example of a different operation still has room to surface before the cut.
 SEARCH_MULTIPLE = 4
+
+
+#: Below this stated confidence a confirmation counts as none.
+CONFIDENCE = 0.8
+CONFIRM_PROMPT = """A person made a request. Below are operations a system supports, each with what it is for. Decide whether the request asks for
+exactly one of them. Most requests ask for none: a general question, a chat, or anything the operations are not for is none.
+
+Request: {request}
+
+Operations:
+{operations}
+
+Reply with JSON only, no markdown, and use no em dashes: {{"operation": "<the name of the one operation the request asks for, or an empty string>", "confidence": <0 to 1>}}"""
+
+
+def confirm_by_model(ask: Callable[[str], str], confidence: float = CONFIDENCE) -> Callable[[str, Sequence[Mapping[str, Any]]], str]:
+    """A ``confirm`` for ``LabeledExamples``: one model call (``ask``, a fast tier is enough) names the candidate the request asks for, or ``""``. A reply
+    that cannot be read, a name that is not a candidate, or a confidence below ``confidence`` is none: it fails closed."""
+    def confirm(request: str, candidates: Sequence[Mapping[str, Any]]) -> str:
+        lines = "\n".join(f"- {candidate.get('name', '')}: {candidate.get('when', '')}" for candidate in candidates)
+        try:
+            raw = str(ask(CONFIRM_PROMPT.format(request=request, operations=lines)) or "")
+            data = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
+            name, sure = str(data.get("operation") or ""), float(data.get("confidence") or 0)
+        except Exception:  # noqa: BLE001 -- a supporting step never fails a turn, and an unread reply confirms nothing
+            return ""
+        return name if sure >= confidence and any(name == candidate.get("name") for candidate in candidates) else ""
+    return confirm
 
 
 def examples_of(operations: Sequence[Mapping[str, Any]]) -> List[Dict[str, str]]:
@@ -33,14 +65,16 @@ class LabeledExamples:
     0..1, higher is closer). ``recall`` asks ``search`` for ``limit * SEARCH_MULTIPLE`` hits, keeps each operation's best example, drops hits below
     ``floor`` and operations not in the ``operations`` this arm was constructed with, and returns the same result shape as ``DeclaredOperations`` (``name``,
     ``when``, ``examples``, ``call``, ``parameters``, ``response``, ``read_only``, ``score``, ``why``), with ``why`` naming the matched example. No
-    ``search`` given, or one that raises, recalls nothing: a supporting step never fails a turn."""
+    ``search`` given, or one that raises, recalls nothing: a supporting step never fails a turn. ``confirm(request, candidates)`` (see
+    ``confirm_by_model``) names the one candidate the request asks for, or ``""``: with it, ``recall`` returns that one operation or nothing."""
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, operations: Sequence[Mapping[str, Any]] = (), search: Optional[Callable[[str, int], Sequence[Mapping[str, Any]]]] = None,
-                 floor: float = FLOOR):
+                 floor: float = FLOOR, confirm: Optional[Callable[[str, Sequence[Mapping[str, Any]]], str]] = None):
         self.declared = [dict(operation) for operation in operations]
         self.search = search
         self.floor = floor
+        self.confirm = confirm
 
     def operations(self) -> Sequence[Mapping[str, Any]]:
         return [{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED} for operation in self.declared]
@@ -67,4 +101,10 @@ class LabeledExamples:
             operation = by_name[item["name"]]
             out.append({**{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED},
                         "score": round(item["score"], 4), "why": f'nearest in meaning to the labeled example "{item["example"]}"'})
-        return out
+        if self.confirm is None or not out:
+            return out
+        try:
+            chosen = self.confirm(request, out)
+        except Exception:  # noqa: BLE001 -- a supporting step never fails a turn
+            return []
+        return [dict(row, why=row["why"] + ", confirmed by a model") for row in out if row["name"] == chosen][:1]

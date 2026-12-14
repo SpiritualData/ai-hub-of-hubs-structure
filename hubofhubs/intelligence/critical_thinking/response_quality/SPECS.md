@@ -60,35 +60,35 @@
 
 ### response-quality
 
-<!-- esoi-base: name=d76061a6 description=959abd06 purpose=65b267d0 approach=a53f47e9 out_of_scope=80bb344c measures_of_success=64bba9ff milestones=e0d244a5 parameters=903ea500 inputs=5c5ef9dd outputs=f3d7edac effects=f798d6d9 problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c usage_notes=234fea75 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=2a8003d3 -->
+<!-- esoi-base: name=d76061a6 description=313e15da purpose=65b267d0 approach=88918557 out_of_scope=80bb344c measures_of_success=52b4d500 milestones=e0d244a5 parameters=903ea500 inputs=350c24fa outputs=c0677158 effects=7d9e2234 problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c usage_notes=8dd6d998 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=bba2edb6 -->
 
 > Chosen now: [Links held to their evidence](#response-qualityevidence_check) (it is the one selected). [Day counts that match the calendar](#response-qualitydate_arithmetic) is a challenger at free.
 
 **Name**: Response Quality
 
-**Description**: Whatever is to be judged is judged by the asker's own criteria, never by a standard built into the judge: a person's quality profile for a reply, a metric's own questions and scale for a rating. Every judgement comes with a reason for each criterion and says who judged and from whose perspective, so it can be trusted, compared and overridden.
+**Description**: Whatever is to be judged is judged by the asker's own criteria, never by a standard built into the judge: a person's own standard for a reply, or a metric's own questions and scale for a rating. Every judgement gives its reasons and names who judged and from whose perspective.
 
 **Purpose**: Judge a piece of work against the criteria that apply to it.
 
-**Approach**: Resolve the criteria and the perspective to judge from, judge each criterion on its own stated scale with a reason, and report one weighted score with who judged.
+**Approach**: Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
 
 **Out of scope**: Deciding what the criteria should be, and whether a goal was met.
 
-**Measures of success**: One balanced score for each quality profile, with the weights and targets fixed before any method is scored; and a rating on a stated scale that lands where the intent owner's own rating lands.
+**Measures of success**: How often a judgement lands where the asker's own would, and how often a fault that is there is found while sound work is left alone.
 
 **Milestones**:
 - balanced-score-quality [metric=metric-response-quality@tier-2]
-  - **Sentence**: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored (authoritative metric metric-response-quality).
+  - **Sentence**: A set of scripted work with known faults exists, and with no model call the judge of each criterion reports exactly the faults that are there and none for work that is sound.
 - rating-lands-with-owner [metric=metric-response-quality@tier-3]
-  - **Sentence**: A blind rating of one real specification on its metric's own scale lands within one level of the intent owner's rating on every question.
+  - **Sentence**: Then, on one real specification, a blind rating on its metric's own scale lands within one level of the intent owner's rating on every question.
 
 **Parameters**: None.
 
-**Inputs**: The work, the evidence or context behind it, the criteria (a quality profile, or questions with weights and a scale whose levels are described), and the Representative whose perspective the judge takes.
+**Inputs**: The work, the evidence or context behind it, the criteria (each with its weight and a scale whose levels say what they mean), and the person whose perspective the judge takes.
 
-**Outputs**: For a quality profile: the findings against each criterion (an empty list means the work held). For a scale with levels: a level and a one-sentence reason for each question, the weighted score, whether it passes, and who judged.
+**Outputs**: A level and a one-sentence reason for each criterion, the weighted score, whether it passes, and who judged. For a criterion that can only hold or fail: the faults found, and the work with those faults mended where they can be.
 
-**Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
+**Effects**: None beyond the judgement it returns.
 
 **Problem ids**:
 - [hprob-answers-outrun-their-evidence](../../SPECS.md#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
@@ -101,7 +101,7 @@
 - [hideal-shared-measured-judgement](../../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-response-quality](#metric-response-quality) (Balanced score of a response against its quality profile)
+- [metric-response-quality](#metric-response-quality) (Judgements that land where the asker's own would)
 
 **Implementations**:
 - [evidence_check](#response-qualityevidence_check) (Links held to their evidence)
@@ -110,13 +110,13 @@
 - [grounded_figures](#response-qualitygrounded_figures) (Figures held to their evidence)
 - [levelled_rating](#response-qualitylevelled_rating) (Rating on a stated scale)
 
-**Usage notes**: A consumer that wants a repair and not only a verdict calls the repair of the criterion concerned.
+**Usage notes**: Give the same criteria to every piece of work that is to be compared, and ask for a rater who did not write the work when the judgement must be objective.
 
 **Interface name**: ResponseJudging
 
 **Selected**: [evidence_check](#response-qualityevidence_check) (Links held to their evidence)
 
-**Authoritative metric id**: [metric-response-quality](#metric-response-quality) (Balanced score of a response against its quality profile)
+**Authoritative metric id**: [metric-response-quality](#metric-response-quality) (Judgements that land where the asker's own would)
 
 **Delegates to**:
 - [representatives](../../../consciousness/representatives/SPECS.md#representatives) (Representatives)
@@ -233,11 +233,11 @@
 
 ### metric-response-quality
 
-<!-- esoi-base: name=1c7dd223 purpose=4d752d18 record=b4846f03 limitations=45cdfce4 cascading_conditionals=835af2bc cascading_conditionals_when=01364918 solution_ids=8f52b97e ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: name=0f822014 purpose=d056d8f6 record=b4846f03 limitations=45cdfce4 cascading_conditionals=835af2bc cascading_conditionals_when=01364918 solution_ids=8f52b97e ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
 
-**Name**: Balanced score of a response against its quality profile
+**Name**: Judgements that land where the asker's own would
 
-**Purpose**: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.
+**Purpose**: Ensures a judgement of a piece of work lands where the asker's own judgement would, on the asker's own criteria, so it can stand in for theirs.
 
 **Record**: A quality profile is a named set of criteria with weights and target values. A profile change is a new version of the metric, so scores under different profiles are never mixed. The leaderboard compares response-quality methods under each profile, the default profile first. The default profile draws on public response-quality recommendations and evaluations (see the Response Quality area of the registry). First stage: fifteen invented, neutral responses with the evidence text they are held to (evaluation/response_quality/build_cases.py), in four families (figure, dash, date, link) plus a clean one; each arm must report exactly the findings the rule of the case gives and nothing for the rules it does not judge. The weights and budgets are fixed in esoi.toml before any arm is scored.
 

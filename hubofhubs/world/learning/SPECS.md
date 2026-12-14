@@ -189,7 +189,7 @@
 **Command**: esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research
 
 **Parent metric ids**:
-- [metric-the-world](../../SPECS.md#metric-the-world) (Task pass rate and cost per passing task)
+- [metric-the-world](../../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

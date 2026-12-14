@@ -153,7 +153,7 @@
 **Command**: esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (A request is answered from what bears on it)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
