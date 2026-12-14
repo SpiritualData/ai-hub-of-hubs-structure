@@ -42,8 +42,10 @@ def structure_of(root: Any, runs: Optional[List[Mapping[str, Any]]] = None, now:
 
 
 def solutions_of_files(structure: Mapping[str, Any], files: List[str]) -> List[str]:
-    """The solutions whose implementations are in the changed files (by the ``filepath`` of the implementation records)."""
-    return sorted({str(r.get("solution_id")) for r in structure["tables"]["implementations"] if any(str(r.get("filepath") or "") == f or f.endswith(str(r.get("filepath") or "~")) for f in files)})
+    """The solutions whose implementations are in the changed files (by the code reference of the implementation specifications' ``artifacts``)."""
+    from esoi.structure.intent_registry.artifacts import code_reference
+    return sorted({str(r.get("solution_id")) for r in structure["tables"]["implementations"]
+                   if any(code_reference(r.get("artifacts", "")) == f or f.endswith(code_reference(r.get("artifacts", "")) or "~") for f in files)})
 
 
 def lines_of(result: Mapping[str, Any]) -> List[str]:

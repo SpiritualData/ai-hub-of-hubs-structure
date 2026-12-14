@@ -1,7 +1,7 @@
 """Record the executed-line share of the hub's own code, per implementation id.
 
 Dev-only (needs `coverage`). Runs the scoped tests, then maps each module to the implementation
-whose `filepath` it is; modules no record names are grouped under "unassigned". Writes
+whose `artifacts` code reference it is; modules no specification names are grouped under "unassigned". Writes
 docs/reference/baseline.json. `--check` compares against the stored file and fails on a drop beyond the
 tolerance. The key is the implementation id, so a module move does not break the baseline.
 """
@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 from esoi import read_tree
+from esoi.structure.intent_registry.artifacts import code_reference
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "reference" / "baseline.json"
@@ -45,7 +46,9 @@ def measure() -> dict:
         cov.load()
         owner = {}
         for row in read_tree(ROOT / "esoi", "implementations.csv"):
-            owner[(ROOT / row["filepath"]).resolve()] = row["implementation_id"]
+            reference = code_reference(row.get("artifacts", ""))
+            if reference:
+                owner[(ROOT / reference).resolve()] = row["implementation_id"]
         totals: dict = {}
         for name in cov.get_data().measured_files():
             path = Path(name).resolve()

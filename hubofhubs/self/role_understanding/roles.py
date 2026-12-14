@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation, read_implementations, read_tree, split_ids
+from esoi.structure.intent_registry.artifacts import code_reference
 
 import hubofhubs
 
@@ -68,7 +69,7 @@ class CheckedRole(RecordedRole):
         found += [{"code": SELF_OWNER, "detail": part_id}] if part_id in role["delegates_to"] else []
         mine = [r for r in self.implementations if r.get("solution_id") == part_id]
         allowed = set(role["delegates_to"]) | {use for r in mine for use in split_ids(r.get("uses_solution_ids", ""))}
-        called = [target for r in mine for target in calls_in(self.source(r.get("filepath", "")))]
+        called = [target for r in mine for target in calls_in(self.source(code_reference(r.get("artifacts", ""))))]
         found += [{"code": UNDECLARED_CALL, "detail": target} for target in dict.fromkeys(called) if target not in allowed and target != part_id]
         return found
 

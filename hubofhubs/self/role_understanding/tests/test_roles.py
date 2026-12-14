@@ -23,7 +23,7 @@ def test_calls_are_the_literal_ids_of_take_calls():
 
 
 def test_the_checked_arm_reports_a_call_the_role_does_not_cover_and_an_owner_that_is_no_solution():
-    implementations = [{"solution_id": "p", "uses_solution_ids": "q", "filepath": "p.py"}]
+    implementations = [{"solution_id": "p", "uses_solution_ids": "q", "artifacts": "p.py"}]
     arm = CheckedRole(solutions=ROWS, implementations=implementations, code={"p.py": 'take(a, "q")\ntake(a, "r")'})
     assert arm.state_role("p")["contradictions"] == [{"code": "undeclared-call", "detail": "r"}]
     bad = CheckedRole(solutions=[dict(ROWS[0], delegates_to="ghost")], implementations=[], code={})

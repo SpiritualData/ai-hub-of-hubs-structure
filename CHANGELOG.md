@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+Pins esoi at commit `2cfbed758829859c22b1ed9224179b8799fb226c` (40 commits past v0.15.0), which renames "record" to
+"specification"/"spec" wherever one filled-in template is meant. Follows the rename in the few places this repo named
+the old module or attribute (`esoi.structure.intent_registry.records` is now `specs`) and reads implementation
+artifacts through the library's own `artifacts.code_reference` instead of the retired `filepath` column.
+
 ## 0.7.9 (2026-12-14)
 
 Pins esoi v0.15.0 (the tag that ships `intent_registry.one_liner`), so hubofhubs, quest-ai-runner 0.7.11, conceptai and quest-backend install one esoi tag. No code change.

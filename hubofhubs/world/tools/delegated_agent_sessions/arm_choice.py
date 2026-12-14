@@ -167,7 +167,7 @@ def measured_choice(declared: Iterable[str], snapshot: Dict[str, Any]) -> Option
     harness, provider, tier = split_arm(decision.winner)
     stage = stages[decision.stage].name if 0 <= decision.stage < len(stages) else ""
     passed = f"{row.get('passed', '?')}/{row.get('cases', '?')}"
-    held = f"; held in place: {', '.join(decision.pending)}" if decision.pending else ""
+    held = f"; held in place: {', '.join(decision.kept)}" if decision.kept else ""
     # The winner beat only the harnesses measured on a model its own harness was measured on. Any other eligible harness was never compared
     # with it (a different harness on a different model is two differences), so it is named, not counted as beaten.
     eligible_rows = {arm: by_stage for arm, by_stage in (snapshot.get("rows") or {}).items() if arm in standing}

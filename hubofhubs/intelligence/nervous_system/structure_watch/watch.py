@@ -25,7 +25,7 @@ SOFT_FRACTION = 0.8               # the share of a run's ceiling after which no 
 IRREVERSIBLE = ("merge", "delete", "remove")
 FIELDS = (("what", 160), ("why_now", 200), ("risk", 160), ("step_text", 160))
 INSTRUCTION = (
-    "You watch the structure of one intent (its ESOI records) against the recent and planned work. Say where the structure itself needs attention BEFORE more work is built on it. "
+    "You watch the structure of one intent (its ESOI specifications) against the recent and planned work. Say where the structure itself needs attention BEFORE more work is built on it. "
     "Use only the findings and records in the digest. Reply with ONLY a JSON object {\"items\": [...]} with at most 3 items, most important first; zero items is a good and common answer. "
     "Each item: {\"subject\": \"table:id taken from the digest\", \"what\": \"what in the structure needs attention\", \"why_now\": \"which recent or planned work it affects\", "
     "\"risk\": \"the risk if ignored\", \"severity\": \"low|medium|high\", \"step\": \"reevaluate|add-metric|merge|investigate|restrategize|rerun-metric|select-implementation|other\", "
@@ -103,8 +103,8 @@ class Watch:
         """Ask Judgment Calls whether this item needs a person (a proposal) or the AI applies it itself, and carry out the applied ones, recording what, why, before and after."""
         review = structure.get("review")
         if not review:      # the stored mark of each record (its ``reviewed_by`` column), read by the library; a record with none is a person's
-            from esoi.structure.intent_registry import records
-            review = records.review_marks(structure.get("tables") or {})
+            from esoi.structure.intent_registry import specs
+            review = specs.review_marks(structure.get("tables") or {})
         held = set()
         for row in rows_of(structure, "experiments"):
             if (row.get("status") or "").strip() in ("running", "reevaluating"):
