@@ -7,6 +7,18 @@ Pins esoi at commit `2cfbed758829859c22b1ed9224179b8799fb226c` (40 commits past 
 the old module or attribute (`esoi.structure.intent_registry.records` is now `specs`) and reads implementation
 artifacts through the library's own `artifacts.code_reference` instead of the retired `filepath` column.
 
+What this release adds: rating on a stated scale (Response Quality) with the adapters that hand ESOI its callers
+(`structure_callers`) and `scripts/review_specifications.py`; Representatives carry background and feedback; the new
+solution Simulated People; a correction recognised and traced (Feedback Learning); edits written through the library
+with their author (ESOI Application); milestone sentence to metric and tier (Metric Translation); objectives from the
+next unmet milestone; Muscle Memory by nearest labeled example with `available_operations` and `offer_note`; the
+pathway log port, file log and read-ahead of Neural Pathways (`PathwayLog`, `FilePathwayLog`, `read_ahead`, `run_ahead`,
+`entry_for`, `record_later`); specifications on template 10 with `esoi/network.md`.
+
+**Release order.** This version needs an esoi release that contains the commit above. Release esoi first, pin its tag
+here in place of the commit, then release this package, then every consumer in one pass: each consumer must move its
+esoi pin and its own uses of the renamed module (`intent_registry.records` to `specs`) in the same change.
+
 ## 0.7.9 (2026-12-14)
 
 Pins esoi v0.15.0 (the tag that ships `intent_registry.one_liner`), so hubofhubs, quest-ai-runner 0.7.11, conceptai and quest-backend install one esoi tag. No code change.
