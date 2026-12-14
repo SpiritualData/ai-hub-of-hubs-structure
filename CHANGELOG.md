@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.9 (2026-12-14)
+
+Pins esoi v0.15.0 (the tag that ships `intent_registry.one_liner`), so hubofhubs, quest-ai-runner 0.7.11, conceptai and quest-backend install one esoi tag. No code change.
+
 ## 0.7.8 (2026-12-09)
 
 Carries everything since 0.7.7 so consumers can pin one tag: Muscle Memory under Body (`DeclaredOperations`: the operations a system declares and the reply each supports, recalled for a request) and Neural Pathways under the Subconscious (`StrengthenedPaths`: the reads and tool calls similar earlier requests took and that met their goal, strengthened by repetition and fenced by scope tags), which quest-ai-runner 0.7.10 imports; sub-intents recorded as implementations of their parent solution (esoi record template 7).
