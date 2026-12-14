@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=9aec2b96 description=a69e4682 purpose=9e28e3e1 approach=7ce8ec29 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=02cc2702 parameters=903ea500 inputs=924400b2 outputs=2c593a0e effects=523e6250 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce usage_notes=48443c5f interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=7f4cc691 -->
+<!-- esoi-base: name=9aec2b96 description=a69e4682 purpose=9e28e3e1 approach=7ce8ec29 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=d55972d4 parameters=903ea500 inputs=924400b2 outputs=2c593a0e effects=523e6250 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce usage_notes=48443c5f interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=7f4cc691 -->
 
 > Chosen now: [One cheap classifier call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
@@ -77,7 +77,7 @@
 **Measures of success**: The share of requests routed to the route a reader says they ask for.
 
 **Milestones**:
-- route-matches-reader
+- route-matches-reader [metric=metric-route-a-request@tier-5]
   - **Sentence**: The route matches a reader's label on the labelled request set (authoritative metric metric-route-a-request).
 
 **Parameters**: None.
@@ -187,7 +187,7 @@
 
 ### metric-route-a-request
 
-<!-- esoi-base: name=d62f6fd7 purpose=aff3975e record=02ad785b limitations=dedaf316 cascading_conditionals=4fabf92b cascading_conditionals_when=eeef9659 solution_ids=961e9dfe ideal_ids=9e3d2474 command=74353992 parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: name=d62f6fd7 purpose=aff3975e record=02ad785b limitations=dedaf316 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=961e9dfe ideal_ids=9e3d2474 command=74353992 parent_metric_ids=1660c6b4 -->
 
 **Name**: Requests routed to what they ask for
 
@@ -204,9 +204,9 @@
   - **When**: the model-free arms and their rivals were recorded on the same cases
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end through the paid arm and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:

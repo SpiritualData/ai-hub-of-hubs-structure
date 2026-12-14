@@ -8,7 +8,7 @@
 
 ### intuition
 
-<!-- esoi-base: name=680274b2 description=143e0a34 purpose=3c8a1491 approach=f6af2c45 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=c9939bd6 parameters=903ea500 inputs=96efffc8 outputs=b1dbd990 effects=ac2bf7ed problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 usage_notes=e0417045 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 delegates_to=4fe70674 milestones_sentence=d7a7ecb3 -->
+<!-- esoi-base: name=680274b2 description=143e0a34 purpose=3c8a1491 approach=f6af2c45 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=faf672b4 parameters=903ea500 inputs=96efffc8 outputs=b1dbd990 effects=ac2bf7ed problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 usage_notes=e0417045 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 delegates_to=4fe70674 milestones_sentence=d7a7ecb3 -->
 
 > Chosen now: [What was taken for similar requests](#intuitionco_taken) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: An offered item is useful often enough that it is kept.
 
 **Milestones**:
-- offered-item-useful
+- offered-item-useful [metric=metric-intuition@tier-3]
   - **Sentence**: An offered item is useful often enough that it is kept (metric-intuition).
 
 **Parameters**: None.
@@ -115,7 +115,7 @@
 
 ### metric-intuition
 
-<!-- esoi-base: name=ae8bad86 purpose=031cd504 record=caae3bee limitations=1904b378 cascading_conditionals=85236c6b cascading_conditionals_when=b0fc2b15 solution_ids=207dcab2 ideal_ids=b53ec256 command=d9eb8ba8 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=ae8bad86 purpose=031cd504 record=caae3bee limitations=1904b378 cascading_conditionals=40a0b819 cascading_conditionals_when=b0fc2b15 solution_ids=207dcab2 ideal_ids=b53ec256 command=d9eb8ba8 parent_metric_ids=991da9df -->
 
 **Name**: Unasked items are taken and useful
 
@@ -128,7 +128,7 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arms that call no model were recorded on the same cases
-- paid [sample=sample:10 | real=yes | gate=competitive]
+- paid [sample=sample:10 | real=yes | gate=competitive | tier=3]
   - **When**: a model arm beat the best free arm on the free stage and a person authorized the run
 
 **Solution ids**:

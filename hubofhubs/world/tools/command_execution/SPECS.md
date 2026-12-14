@@ -8,7 +8,7 @@
 
 ### command-execution
 
-<!-- esoi-base: name=6d8352f8 description=e169ee67 purpose=6d96ae57 approach=d7bbcd0e out_of_scope=51be9739 measures_of_success=44ea9246 milestones=6b95e0e4 knowledge=116a3ba9 tags=611b99f6 parameters=8e694005 inputs=1fff298a outputs=f9c514ec effects=d9d298f1 problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=71336d5b usage_notes=94bf542a interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
+<!-- esoi-base: name=6d8352f8 description=e169ee67 purpose=6d96ae57 approach=d7bbcd0e out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=8e694005 inputs=1fff298a outputs=f9c514ec effects=d9d298f1 problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=71336d5b usage_notes=94bf542a interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
 
 > Chosen now: [Bubblewrap wrapper](#command-executionbubblewrap_wrapper) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Every scripted case passes with no model call.
 
 **Milestones**:
-- scripted-case-passes
+- scripted-case-passes [metric=metric-command-execution@tier-2]
   - **Sentence**: Every scripted case passes: commands run, the floor refuses what it must, a write outside the folder is contained and a scratch folder lasts the session (authoritative metric metric-command-execution).
 
 **Knowledge**: The refusal floor scans a command's words, so a program that opens a path itself passes it (the module text says so); a bubblewrap sandbox enforces the boundary with the disk read-only outside the folder. Anthropic's sandbox runtime (Apache-2.0, beta research preview, filesystem and network restrictions without a container) and Codex CLI's sandbox modes are researched (registry area command_sandbox) and not built. A real lane run lost files between commands until the scratch folder was bound at /tmp for the whole session.

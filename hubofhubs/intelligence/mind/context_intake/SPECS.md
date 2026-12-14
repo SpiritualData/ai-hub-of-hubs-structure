@@ -8,7 +8,7 @@
 
 ### context-intake
 
-<!-- esoi-base: name=1c6d3b46 description=6acc06fa purpose=fd2a3fe5 approach=1257f20f out_of_scope=5fda0507 measures_of_success=24ac4676 milestones=f1e332ac parameters=903ea500 inputs=6c4a5276 outputs=ec5a9f8e effects=f798d6d9 problem_ids=e4ec53e5 ideal_ids=9bec5fe6 metric_ids=fb670f20 implementations=a6c132ab usage_notes=b37534b5 interface_name=f56ea490 selected=a6c132ab authoritative_metric_id=fb670f20 delegates_to=65483b65 milestones_sentence=9e726f37 -->
+<!-- esoi-base: name=1c6d3b46 description=6acc06fa purpose=fd2a3fe5 approach=1257f20f out_of_scope=5fda0507 measures_of_success=24ac4676 milestones=0aad3131 parameters=903ea500 inputs=6c4a5276 outputs=ec5a9f8e effects=f798d6d9 problem_ids=e4ec53e5 ideal_ids=54b0b62d metric_ids=fb670f20 implementations=a6c132ab usage_notes=b37534b5 interface_name=f56ea490 selected=a6c132ab authoritative_metric_id=fb670f20 delegates_to=65483b65 milestones_sentence=9e726f37 -->
 
 > Chosen now: [Merge into one labelled view](#context-intakeone_view) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: The Planner receives one view whatever the source of the information.
 
 **Milestones**:
-- planner-receives-view
+- planner-receives-view [metric=metric-context-intake@tier-2]
   - **Sentence**: The Planner receives one view whatever the source of the information (authoritative metric metric-context-intake).
 
 **Parameters**: None.
@@ -41,6 +41,7 @@
 
 **Ideal ids**:
 - [hideal-one-intake-two-sources](../../SPECS.md#hideal-one-intake-two-sources) (Answers draw on inside and outside together)
+- [hideal-the-mind-sees-what-the-request-needs](../../SPECS.md#hideal-the-mind-sees-what-the-request-needs) (The Mind sees what the request needs)
 
 **Metric ids**:
 - [metric-context-intake](#metric-context-intake) (One view with every source named)

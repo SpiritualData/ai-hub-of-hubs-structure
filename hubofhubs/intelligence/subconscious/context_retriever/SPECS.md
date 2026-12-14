@@ -8,7 +8,7 @@
 
 ### context-retriever
 
-<!-- esoi-base: name=f1396ceb description=fd5afaf0 purpose=ebb597ab approach=28705f68 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=f668ac9d knowledge=2299d394 parameters=803ffc5e inputs=fe7cbdee outputs=aa304675 effects=d3049433 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=b419afd7 usage_notes=0bee7a02 interface_name=1dc0f16a selected=09b8bea3 authoritative_metric_id=700b532d delegates_to=207dcab2 milestones_sentence=3606f4f3 -->
+<!-- esoi-base: name=f1396ceb description=fd5afaf0 purpose=ebb597ab approach=28705f68 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=2299d394 parameters=803ffc5e inputs=fe7cbdee outputs=aa304675 effects=d3049433 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=b419afd7 usage_notes=0bee7a02 interface_name=1dc0f16a selected=09b8bea3 authoritative_metric_id=700b532d delegates_to=207dcab2 milestones_sentence=3606f4f3 -->
 
 > Chosen now: [Silent BM25 with a cap of units per file](#context-retrieverbm25_body_silent_capped) (it is the one selected). [Rare named file floor search with a mean units per file cap where no cap can...](#context-retrieverbm25_capped_outline_floorpathrare_memcap) is a challenger at model.
 
@@ -25,7 +25,7 @@
 **Measures of success**: The balanced score of metric-context-retriever, which counts the recall of needed files within the budget, graded nDCG, the noise tokens shown, the size of the index, cost and time.
 
 **Milestones**:
-- lexical-latent-dense
+- lexical-latent-dense [metric=metric-context-retriever@tier-3]
   - **Sentence**: Lexical, latent, dense, fused, reranked, learned and abstaining arms recorded on one number over file, topic, orientation and no-context requests; a model reranker prepared for a recorded cassette.
 
 **Knowledge**:
@@ -1056,7 +1056,7 @@
 
 ### metric-context-retriever
 
-<!-- esoi-base: name=ac790582 purpose=099f1df3 record=9c7c4d8e limitations=01ddcabb cascading_conditionals=73cb4bc9 cascading_conditionals_when=496d8de4 solution_ids=6362c6e4 ideal_ids=b53ec256 command=effb0f0b parent_metric_ids=013f242c -->
+<!-- esoi-base: name=ac790582 purpose=099f1df3 record=9c7c4d8e limitations=01ddcabb cascading_conditionals=e197152e cascading_conditionals_when=496d8de4 solution_ids=6362c6e4 ideal_ids=b53ec256 command=effb0f0b parent_metric_ids=013f242c -->
 
 **Name**: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
 
@@ -1071,7 +1071,7 @@
   - **When**: a new alternative is described: rate it on the five questions of the scale before it is built
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the pinned datasets load and match the sha256 of their pin files, and the arm and the arms it is compared with were recorded on the same case set
-- model [sample=full | real=yes]
+- model [sample=full | real=yes | tier=3]
   - **When**: a model reranker beat the best free arm on the free stage: its calls are recorded to a cassette and replayed, paid only for the first full recording
 
 **Solution ids**:

@@ -8,7 +8,7 @@
 
 ### planner
 
-<!-- esoi-base: name=38581d18 description=74e28510 purpose=fcaebb2b approach=e358c8bf out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=d7321cf3 parameters=903ea500 inputs=ea3bf573 outputs=06475a0f effects=f798d6d9 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac usage_notes=1de72971 interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 delegates_to=78cddffa milestones_sentence=55ba183b -->
+<!-- esoi-base: name=38581d18 description=74e28510 purpose=fcaebb2b approach=e358c8bf out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 parameters=903ea500 inputs=ea3bf573 outputs=06475a0f effects=f798d6d9 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac usage_notes=1de72971 interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 delegates_to=78cddffa milestones_sentence=55ba183b -->
 
 > Chosen now: [Split and route by cues](#plannercue_router) (it is the one selected and the metric determines it best, 67 of 105 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Each piece of a request has a sub-goal that can be done and checked.
 
 **Milestones**:
-- piece-request-has
+- piece-request-has [metric=metric-request-planner@tier-2]
   - **Sentence**: Each piece of a request has a sub-goal that can be done and checked (authoritative metric metric-request-planner).
 
 **Parameters**: None.

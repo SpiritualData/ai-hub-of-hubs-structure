@@ -12,3 +12,6 @@ class MetricTranslating(typing.Protocol):
     to those targets and no metric is invented."""
 
     def translate(self, request: str, parent: Optional[Mapping[str, Any]] = None, solutions: Sequence[Mapping[str, Any]] = ()) -> Mapping[str, Any]: ...
+
+    def translate_milestone(self, sentence: str, metrics: Sequence[Mapping[str, Any]], containing: Optional[Mapping[str, Any]] = None,
+                             ask: Optional[typing.Callable[[str], str]] = None) -> Mapping[str, Any]: ...

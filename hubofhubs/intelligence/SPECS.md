@@ -65,7 +65,7 @@
 - [critical-thinking](#critical-thinking) (Critical Thinking)
 
 **Ideal ids**:
-- [hideal-guards-earn-their-place](../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+- [hideal-guards-earn-their-place](#hideal-guards-earn-their-place) (Guards earn their place)
 
 **Parent problem ids**:
 - [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
@@ -247,7 +247,7 @@
 
 ### hideal-the-mind-sees-what-the-request-needs
 
-<!-- esoi-base: name=12be3d25 principle=08be148a state_description=6b3e79d4 hints_of_measurement=df13099d problem_ids=7d6eb4bd -->
+<!-- esoi-base: name=12be3d25 principle=08be148a state_description=6b3e79d4 hints_of_measurement=df13099d problem_ids=7d6eb4bd solution_ids=39b0ac74 -->
 
 **Name**: The Mind sees what the request needs
 
@@ -260,7 +260,11 @@
 **Problem ids**:
 - [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
 
-> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids, Parent ideal ids.
+**Solution ids**:
+- [the-mind](#the-mind) (Mind)
+- [context-intake](mind/context_intake/SPECS.md#context-intake) (Context Intake)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ### hideal-attention-follows-learned-risk
 
@@ -283,6 +287,28 @@
 **Parent ideal ids**:
 - [HI4](../SPECS.md#hi4) (Swappable parts)
 
+### hideal-guards-earn-their-place
+
+<!-- esoi-base: name=7f053ccb principle=6c549dca state_description=33e56c7d hints_of_measurement=1ec7418d problem_ids=5429c869 solution_ids=60a1b155 parent_ideal_ids=1293bc8f -->
+
+**Name**: Guards earn their place
+
+**Principle**: A guard is kept only when it catches something the model or harness would miss.
+
+**State description**: Every guard has a recorded gain over the native checks, and a guard with no gain is removed.
+
+**Hints of measurement**: Catches per case with the guard minus without it, beside its cost and delay.
+
+**Problem ids**:
+- [hprob-addon-guard-without-marginal-value](#hprob-addon-guard-without-marginal-value) (Guards without proven value)
+
+**Solution ids**:
+- [critical-thinking](#critical-thinking) (Critical Thinking)
+- [nervous-system](nervous_system/SPECS.md#nervous-system) (Nervous System)
+
+**Parent ideal ids**:
+- [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
+
 ## Solutions
 
 > **Solutions of this intent at a glance** (generated)
@@ -297,7 +323,7 @@
 
 ### critical-thinking
 
-<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=36420e6a parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 usage_notes=198d9ffc interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
+<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 usage_notes=198d9ffc interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
 
 > Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -314,11 +340,11 @@
 **Measures of success**: Share of unsupported links in written answers that are reported, with no supported link reported.
 
 **Milestones**:
-- evidence-check-runs
+- evidence-check-runs [metric=metric-critical-thinking@tier-5]
   - **Sentence**: The evidence check runs on written answers with and without supporting links.
-- second-arm-exists
+- second-arm-exists [metric=metric-critical-thinking@tier-5]
   - **Sentence**: A second arm exists beside it.
-- selected-arm-was
+- selected-arm-was [metric=metric-critical-thinking@tier-5]
   - **Sentence**: The selected arm was chosen by the seat's metric.
 
 **Parameters**: None.
@@ -339,7 +365,7 @@
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 - [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
-- [hideal-guards-earn-their-place](../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+- [hideal-guards-earn-their-place](#hideal-guards-earn-their-place) (Guards earn their place)
 - [hideal-a-goal-is-pursued-until-met-or-honestly-reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
 
 **Metric ids**:
@@ -369,7 +395,7 @@
 
 ### the-subconscious
 
-<!-- esoi-base: name=c68a7a2d description=53d67ba1 purpose=c6393d26 approach=01073f02 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=f078acec parameters=903ea500 inputs=5567dabf outputs=0e10c451 effects=f798d6d9 problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f usage_notes=c061be89 interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c delegates_to=d3fa0edf milestones_sentence=4978e649 -->
+<!-- esoi-base: name=c68a7a2d description=53d67ba1 purpose=c6393d26 approach=01073f02 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=b74ea5ec parameters=903ea500 inputs=5567dabf outputs=0e10c451 effects=f798d6d9 problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f usage_notes=c061be89 interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c delegates_to=d3fa0edf milestones_sentence=4978e649 -->
 
 > Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
 
@@ -386,11 +412,11 @@
 **Measures of success**: Right context admitted, nothing from another scope.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-the-subconscious@tier-2]
   - **Sentence**: The offline stage of metric-the-subconscious has a counting result for at least two arms on the same cases.
-- measured-stage-metric
+- measured-stage-metric [metric=metric-the-subconscious@tier-4]
   - **Sentence**: The measured stage of metric-the-subconscious has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-the-subconscious@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-the-subconscious chooses (rule S33).
 
 **Parameters**: None.
@@ -438,7 +464,7 @@
 
 ### the-mind
 
-<!-- esoi-base: name=a765af77 description=2933cc9f purpose=431b0cfe approach=1543b2f8 out_of_scope=123173bf measures_of_success=272c1eb0 milestones=a5a6319b parameters=ee857f35 inputs=663a9e74 outputs=7025e8f8 effects=84afbeb3 problem_ids=4e64a39c ideal_ids=2219d7ab metric_ids=1660c6b4 implementations=1c48f631 usage_notes=100cee84 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 delegates_to=67f2228d milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=a765af77 description=2933cc9f purpose=431b0cfe approach=1543b2f8 out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 parameters=ee857f35 inputs=663a9e74 outputs=7025e8f8 effects=84afbeb3 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=1c48f631 usage_notes=100cee84 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 delegates_to=67f2228d milestones_sentence=5c524a3b -->
 
 > Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
 
@@ -455,11 +481,11 @@
 **Measures of success**: Answer quality per dollar and per second.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-the-mind@tier-2]
   - **Sentence**: The offline stage of metric-the-mind has a counting result for at least two arms on the same cases.
-- staged-stage-metric
+- staged-stage-metric [metric=metric-the-mind@tier-4]
   - **Sentence**: The staged stage of metric-the-mind has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-the-mind@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-the-mind chooses (rule S33).
 
 **Parameters**: A model-call seat and a tier-selection seat (built on first use, so a prompt with no tier never asks for it).
@@ -480,7 +506,8 @@
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 - [HI4](../SPECS.md#hi4) (Swappable parts)
-- [hideal-cheap-fast-harness-with-ideal-context](../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-cheap-fast-harness-with-ideal-context](../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-the-mind-sees-what-the-request-needs](#hideal-the-mind-sees-what-the-request-needs) (The Mind sees what the request needs)
 
 **Metric ids**:
 - [metric-the-mind](#metric-the-mind) (Answer quality per dollar and per second)
@@ -509,7 +536,7 @@
 
 ### higher-mind
 
-<!-- esoi-base: name=d99bcd4a description=43a2002b purpose=78ddd574 approach=bf150695 out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=964b1754 parameters=903ea500 inputs=40caae0a outputs=9bd73e12 effects=f798d6d9 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 usage_notes=e292b1ad interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 delegates_to=60ad9822 milestones_sentence=f0d77e7b -->
+<!-- esoi-base: name=d99bcd4a description=43a2002b purpose=78ddd574 approach=bf150695 out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=4579413a parameters=903ea500 inputs=40caae0a outputs=9bd73e12 effects=f798d6d9 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 usage_notes=e292b1ad interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 delegates_to=60ad9822 milestones_sentence=f0d77e7b -->
 
 > Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
 
@@ -526,7 +553,7 @@
 **Measures of success**: The long view survives from one request to the next.
 
 **Milestones**:
-- long-view-survives
+- long-view-survives [metric=metric-higher-mind@tier-3]
   - **Sentence**: The long view survives from one request to the next (metric-higher-mind).
 
 **Parameters**: None.
@@ -570,7 +597,7 @@
 
 ### metric-critical-thinking
 
-<!-- esoi-base: name=bec4cc90 purpose=21c10610 record=c3c2e345 limitations=9146b99d cascading_conditionals=a3da01dc cascading_conditionals_when=8f5c50a8 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
+<!-- esoi-base: name=bec4cc90 purpose=21c10610 record=c3c2e345 limitations=9146b99d cascading_conditionals=fb097247 cascading_conditionals_when=8f5c50a8 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
 
 **Name**: Unmet goals pursued within their budget
 
@@ -587,9 +614,9 @@
   - **When**: requests with known answers through a fake model
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:
@@ -610,7 +637,7 @@
 
 ### metric-the-mind
 
-<!-- esoi-base: name=f59bb8e9 purpose=272c1eb0 record=49d58ee1 limitations=0891ea72 cascading_conditionals=ce958635 cascading_conditionals_when=131027c0 solution_ids=4b1d91a8 ideal_ids=38294d4e parent_metric_ids=991da9df -->
+<!-- esoi-base: name=f59bb8e9 purpose=272c1eb0 record=49d58ee1 limitations=0891ea72 cascading_conditionals=7b435ca3 cascading_conditionals_when=131027c0 solution_ids=4b1d91a8 ideal_ids=38294d4e parent_metric_ids=991da9df -->
 
 **Name**: Answer quality per dollar and per second
 
@@ -627,7 +654,7 @@
   - **When**: the registry and tier-selection tests pass
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: the tier default is being challenged and the spend is approved
 
 **Solution ids**:
@@ -645,7 +672,7 @@
 
 ### metric-the-subconscious
 
-<!-- esoi-base: name=a9b953b7 purpose=2f9be69f record=7116227d limitations=7aac2b68 cascading_conditionals=ceea1357 cascading_conditionals_when=afa344b7 solution_ids=f1229e8e ideal_ids=38294d4e parent_metric_ids=991da9df -->
+<!-- esoi-base: name=a9b953b7 purpose=2f9be69f record=7116227d limitations=7aac2b68 cascading_conditionals=f83242bc cascading_conditionals_when=afa344b7 solution_ids=f1229e8e ideal_ids=38294d4e parent_metric_ids=991da9df -->
 
 **Name**: Right context admitted, none from another scope
 
@@ -662,7 +689,7 @@
   - **When**: the admit and exclude cases pass against fake stores
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- measured [real=yes | gate=competitive | max-age-days=90]
+- measured [real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
 
 **Solution ids**:
@@ -680,7 +707,7 @@
 
 ### metric-higher-mind
 
-<!-- esoi-base: name=59a6c232 purpose=a66a83b4 record=5bbe7be5 limitations=d5e8034b solution_ids=eb6b1bb2 ideal_ids=870cd1cc parent_metric_ids=991da9df -->
+<!-- esoi-base: name=59a6c232 purpose=a66a83b4 record=5bbe7be5 limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=eb6b1bb2 ideal_ids=870cd1cc parent_metric_ids=991da9df -->
 
 **Name**: The long view survives between requests
 
@@ -689,6 +716,14 @@
 **Record**: The long view survives from one request to the next. Draft: no cases or runs exist yet.
 
 **Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: the arm exists: scripted cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the offline cases pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [higher-mind](#higher-mind) (Higher Mind)
@@ -701,4 +736,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.

@@ -37,14 +37,13 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | `hubofhubs.run("hands", '')` | Declared and used (`declared_and_used`) | Declared integrations are reachable and used |
 | Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})` | Folder of queued requests (`folder_queue`) | Requests read from a declared source, once |
 | Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | `hubofhubs.run("internal-context", 'rust release')` | Declared sources, cards kept and built from files (`composition`) | An internal source reaches the AI through one declaration |
-| Muscle Memory: The system declares each operation with the requests it serves, the exact call a consumer makes, its parameters, what its reply contains and whether it only reads; for a request, offer the declared operations closest in wording, best first, or none when nothing is close. Every arm answers the same call and only offers candidates. | `muscle-memory` | `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})` | Declared operations by wording (`declared_operations`) | Supported requests run their practiced operation |
+| Muscle Memory: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning. | `muscle-memory` | `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})` | Declared operations by wording (`declared_operations`) | Supported requests run their practiced operation |
 | Card Store: Store each card under its id and search by every word of the query. | `card-store` | `hubofhubs.run("card-store", 'rust release')` | Local card store (`local_card_store`) | Cards found again, none lost |
 
 ## Problems and ideals
 
 **Problems**
 
-- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 - System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
 - App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
 - One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
@@ -53,11 +52,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 **Ideals**
 
-- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
-- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
-- Guards earn their place (`hideal-guards-earn-their-place`): A guard is kept only when it catches something the model or harness would miss.
-- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 - A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
 - Every connected app fully usable (`hideal-hubs-combined-per-integration`): Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - Enduring integrations reach the AI (`hideal-enduring-integrations-reach-the-ai`): The integrations a system already governs are accessible to the AI and used by it.
@@ -87,7 +81,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Problems
 
-- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 - System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
 - App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
 - One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
@@ -96,11 +89,6 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Ideals
 
-- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
-- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
-- Guards earn their place (`hideal-guards-earn-their-place`): A guard is kept only when it catches something the model or harness would miss.
-- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 - A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
 - Every connected app fully usable (`hideal-hubs-combined-per-integration`): Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - Enduring integrations reach the AI (`hideal-enduring-integrations-reach-the-ai`): The integrations a system already governs are accessible to the AI and used by it.
@@ -113,7 +101,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | Declared and used (`declared_and_used`) | Declared integrations are reachable and used |
 | Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | Folder of queued requests (`folder_queue`) | Requests read from a declared source, once |
 | Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | Declared sources, cards kept and built from files (`composition`) | An internal source reaches the AI through one declaration |
-| Muscle Memory: The system declares each operation with the requests it serves, the exact call a consumer makes, its parameters, what its reply contains and whether it only reads; for a request, offer the declared operations closest in wording, best first, or none when nothing is close. Every arm answers the same call and only offers candidates. | `muscle-memory` | Declared operations by wording (`declared_operations`) | Supported requests run their practiced operation |
+| Muscle Memory: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning. | `muscle-memory` | Declared operations by wording (`declared_operations`) | Supported requests run their practiced operation |
 | Card Store: Store each card under its id and search by every word of the query. | `card-store` | Local card store (`local_card_store`) | Cards found again, none lost |
 
 ### Implementations
@@ -125,6 +113,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Folder of queued requests | `intake-sources:folder_queue` | [hubofhubs/body/intake_sources/queue.py](intake_sources/queue.py) |  |
 | Declared sources, cards kept and built from files | `internal-context:composition` | [hubofhubs/body/internal_context/flow.py](internal_context/flow.py) |  |
 | Declared operations by wording | `muscle-memory:declared_operations` | [hubofhubs/body/muscle_memory/declared_operations.py](muscle_memory/declared_operations.py) |  |
+| Nearest labeled examples | `muscle-memory:labeled_examples` | [hubofhubs/body/muscle_memory/labeled_examples.py](muscle_memory/labeled_examples.py) |  |
 | Local card store | `card-store:local_card_store` | [hubofhubs/body/internal_context/card_store/cardstore.py](internal_context/card_store/cardstore.py) |  |
 
 ### Metrics

@@ -29,7 +29,7 @@
 - [HI3](../../../SPECS.md#hi3) (Always current)
 
 **Parent problem ids**:
-- [HP3](../../../body/SPECS.md#hp3) (Picks go out of date)
+- [HP3](../../../SPECS.md#hp3) (Picks go out of date)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
 
@@ -37,7 +37,7 @@
 
 ### research-freshness-reader
 
-<!-- esoi-base: name=73a32341 description=64323689 purpose=42e0408b approach=7a139a88 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=ca9e392d parameters=a8a38039 inputs=0b64294f outputs=8b51287c effects=903ea500 problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 usage_notes=7894080d interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
+<!-- esoi-base: name=73a32341 description=64323689 purpose=42e0408b approach=7a139a88 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=910e48d0 parameters=a8a38039 inputs=0b64294f outputs=8b51287c effects=903ea500 problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 usage_notes=7894080d interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
 
 > Chosen now: [Registry date scan](#research-freshness-readerregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
 
@@ -54,7 +54,7 @@
 **Measures of success**: Every area's research age is read correctly.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-research-freshness-reader@tier-2]
   - **Sentence**: The offline stage of metric-research-freshness-reader has a counting result for the arm.
 
 **Parameters**: clock: optional, so a test can fix the date.
@@ -66,7 +66,7 @@
 **Effects**: None.
 
 **Problem ids**:
-- [HP3](../../../body/SPECS.md#hp3) (Picks go out of date)
+- [HP3](../../../SPECS.md#hp3) (Picks go out of date)
 - [hprob-research-dates-are-read-by-hand](#hprob-research-dates-are-read-by-hand) (Research dates read by hand)
 
 **Ideal ids**:

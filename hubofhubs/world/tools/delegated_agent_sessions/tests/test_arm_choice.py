@@ -40,7 +40,9 @@ def test_a_later_stage_wins_over_a_better_earlier_one():
     rows = {CLAUDE_FAST: {"2": row(CLAUDE_FAST, 1, 1, 0.99, "sample:1")},
             CLAUDE_BEST: {"2": row(CLAUDE_BEST, 1, 1, 0.97, "sample:1"), "3": row(CLAUDE_BEST, 6, 6, 0.90, "sample:6")}}
     got = arm_choice.choose_agent_arm(["anthropic"], snapshot=snapshot(rows), priors=[], ideas=[])
-    assert got.arm == CLAUDE_FAST and "held in place" in got.reason   # it beat the leader at the shared earlier stage and is not yet run later
+    assert got.arm == CLAUDE_BEST and "held in place" not in got.reason   # an arm that only leads at an earlier tier never wins by that
+    got = arm_choice.choose_agent_arm(["anthropic"], snapshot=snapshot(rows), priors=[], ideas=[], in_use=CLAUDE_FAST)
+    assert got.arm == CLAUDE_FAST and "held in place" in got.reason   # the arm in use is kept until it too is measured at the latest tier
 
 
 def test_public_prior_then_idea_when_nothing_eligible_is_measured():

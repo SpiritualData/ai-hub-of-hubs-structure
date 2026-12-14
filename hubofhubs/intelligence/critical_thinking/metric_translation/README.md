@@ -1,6 +1,6 @@
 # Metric Translation
 
-**Purpose:** Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
+**Purpose:** Make what success means explicit and measurable, for a request or for a milestone.
 
 Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure](../README.md) > Metric Translation
 
@@ -13,7 +13,7 @@ Part of [Holding a request to a measure](../README.md)
 - Entry call: `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
 - Selected implementation: Goal record with default budget (`goal_record`)
 - Metric: A goal record with a target and a budget
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 307 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 319 more
 
 ### Top implementations of Metric Translation
 
@@ -27,6 +27,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected |
 |---|---|---|---|---|
 | Goal record with default budget | `metric-translation:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`translation.py`](translation.py) | selected |
+| Milestone sentence to metric and tier | `metric-translation:milestone_tier` | A model reads a milestone's sentence in the owner's words, the metrics of its solution with what each tier measures, and the milestone of the containing solution, and names the metric and tier that would show the milestone met and a target time, or says that no metric measures it yet. | [`milestone_tier.py`](milestone_tier.py) |  |
 
 ## Metrics
 

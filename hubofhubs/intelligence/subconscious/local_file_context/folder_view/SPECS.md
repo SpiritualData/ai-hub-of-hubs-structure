@@ -60,7 +60,7 @@
 
 ### folder-view
 
-<!-- esoi-base: name=54e13979 description=115a5158 purpose=a60ee2ce approach=24445c88 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=482e3940 knowledge=71fc355d parameters=c2fff9a1 inputs=d12b5e6a outputs=49ec748f effects=94c4b25b problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b usage_notes=1e0b5ae6 interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 delegates_to=898bda35 milestones_sentence=b32e9ec4 -->
+<!-- esoi-base: name=54e13979 description=115a5158 purpose=a60ee2ce approach=24445c88 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=2df359bb knowledge=71fc355d parameters=c2fff9a1 inputs=d12b5e6a outputs=49ec748f effects=94c4b25b problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b usage_notes=1e0b5ae6 interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 delegates_to=898bda35 milestones_sentence=b32e9ec4 -->
 
 > Chosen now: [Folders judged by evidence, files ranked by what the work points at](#folder-viewevidence_ranked) (it is the one selected and the metric determines it best, 39 of 41 cases).
 
@@ -77,9 +77,9 @@
 **Measures of success**: The files a worker needs are among the first shown within the budget, nothing from a dependency, build, cache or risky folder is shown unasked, and every folder left out is listed with its reason.
 
 **Milestones**:
-- selected-arm-s
+- selected-arm-s [metric=metric-folder-view@tier-3]
   - **Sentence**: The selected arm's utility on the small and corpus cases is above the ported baseline's, with no pick in a risky folder (metric-folder-view).
-- model-arm-measured
+- model-arm-measured [metric=metric-folder-view@tier-3]
   - **Sentence**: A model arm is measured against the best free arm on the same cases and kept only if it buys its price in utility.
 
 **Knowledge**:
@@ -191,7 +191,7 @@
 
 ### metric-folder-view
 
-<!-- esoi-base: name=78249f65 purpose=fd50b330 record=dd354173 limitations=dc1a85ff cascading_conditionals=f386fcc1 cascading_conditionals_when=846c66b7 solution_ids=dbcb29d0 ideal_ids=c7ec5788 command=4272a7ba parent_metric_ids=5b5f4630 -->
+<!-- esoi-base: name=78249f65 purpose=fd50b330 record=dd354173 limitations=dc1a85ff cascading_conditionals=237ebd55 cascading_conditionals_when=846c66b7 solution_ids=dbcb29d0 ideal_ids=c7ec5788 command=4272a7ba parent_metric_ids=5b5f4630 -->
 
 **Name**: Needed files shown within the budget, nothing risky or useless read, what was left out said
 
@@ -206,7 +206,7 @@
   - **When**: a new alternative is described: rate it on the five questions of the scale before it is built
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arms that call no model were recorded on the same cases
-- model [sample=sample:10 | real=yes | gate=competitive]
+- model [sample=sample:10 | real=yes | gate=competitive | tier=3]
   - **When**: a model arm beat the best free arm on the free stage and a person authorized the run
 
 **Solution ids**:

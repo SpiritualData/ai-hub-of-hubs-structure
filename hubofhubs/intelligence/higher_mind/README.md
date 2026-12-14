@@ -75,6 +75,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Recent window | `long-term-memory:recent_window` | [hubofhubs/intelligence/higher_mind/long_term_memory/recall.py](long_term_memory/recall.py) |  |
 | Rolled-up hierarchy and word placement | `live-objectives:rolled_up` | [hubofhubs/intelligence/higher_mind/objectives/hierarchy.py](objectives/hierarchy.py) |  |
 | Flat list | `live-objectives:flat_list` | [hubofhubs/intelligence/higher_mind/objectives/hierarchy.py](objectives/hierarchy.py) |  |
+| Next unmet milestone | `live-objectives:next_milestone` | [hubofhubs/intelligence/higher_mind/objectives/next_milestone.py](objectives/next_milestone.py) |  |
 
 ### Metrics
 

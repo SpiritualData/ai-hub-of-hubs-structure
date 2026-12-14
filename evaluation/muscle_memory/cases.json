@@ -1441,5 +1441,811 @@
    "limit": 3
   },
   "expect": null
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-0",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "could you tell me what's lined up for me tomorrow",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "events_on_day"
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-1",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what have I got going on this friday",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "events_on_day"
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-2",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "please don't let me forget to get the passport renewed",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "create_task"
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-3",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "jot down that I need to call the plumber",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "create_task"
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-4",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what's left on my plate that I haven't finished yet",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "open_tasks"
+ },
+ {
+  "id": "muscle-memory-paraphrase-plan-5",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "the plumbing job is all wrapped up now",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "complete_task"
+ },
+ {
+  "id": "muscle-memory-paraphrase-notes-6",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "do any of my jottings bring up the topic of gardening",
+   "operations": [
+    {
+     "name": "search_notes",
+     "when": "find notes that mention a word or phrase",
+     "examples": [
+      "which notes talk about the garden",
+      "search my notes for sourdough"
+     ],
+     "call": {
+      "read": "notes.search",
+      "text": "{text}"
+     },
+     "parameters": {
+      "text": "words"
+     },
+     "response": "matching note titles with a snippet",
+     "read_only": true
+    },
+    {
+     "name": "read_note",
+     "when": "open one note by its title and show its text",
+     "examples": [
+      "show me the note called packing list",
+      "open the budget note"
+     ],
+     "call": {
+      "read": "notes.get",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the full text of the note",
+     "read_only": true
+    },
+    {
+     "name": "append_note",
+     "when": "add a line to the end of an existing note",
+     "examples": [
+      "append milk to the shopping note",
+      "add a line to the packing list note"
+     ],
+     "call": {
+      "write": "notes.append",
+      "title": "{title}",
+      "line": "{line}"
+     },
+     "parameters": {
+      "title": "text",
+      "line": "text"
+     },
+     "response": "the note with the new line",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "search_notes"
+ },
+ {
+  "id": "muscle-memory-paraphrase-notes-7",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "let me see everything written under packing list",
+   "operations": [
+    {
+     "name": "search_notes",
+     "when": "find notes that mention a word or phrase",
+     "examples": [
+      "which notes talk about the garden",
+      "search my notes for sourdough"
+     ],
+     "call": {
+      "read": "notes.search",
+      "text": "{text}"
+     },
+     "parameters": {
+      "text": "words"
+     },
+     "response": "matching note titles with a snippet",
+     "read_only": true
+    },
+    {
+     "name": "read_note",
+     "when": "open one note by its title and show its text",
+     "examples": [
+      "show me the note called packing list",
+      "open the budget note"
+     ],
+     "call": {
+      "read": "notes.get",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the full text of the note",
+     "read_only": true
+    },
+    {
+     "name": "append_note",
+     "when": "add a line to the end of an existing note",
+     "examples": [
+      "append milk to the shopping note",
+      "add a line to the packing list note"
+     ],
+     "call": {
+      "write": "notes.append",
+      "title": "{title}",
+      "line": "{line}"
+     },
+     "parameters": {
+      "title": "text",
+      "line": "text"
+     },
+     "response": "the note with the new line",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "read_note"
+ },
+ {
+  "id": "muscle-memory-paraphrase-notes-8",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "tack eggs onto the bottom of the shopping list",
+   "operations": [
+    {
+     "name": "search_notes",
+     "when": "find notes that mention a word or phrase",
+     "examples": [
+      "which notes talk about the garden",
+      "search my notes for sourdough"
+     ],
+     "call": {
+      "read": "notes.search",
+      "text": "{text}"
+     },
+     "parameters": {
+      "text": "words"
+     },
+     "response": "matching note titles with a snippet",
+     "read_only": true
+    },
+    {
+     "name": "read_note",
+     "when": "open one note by its title and show its text",
+     "examples": [
+      "show me the note called packing list",
+      "open the budget note"
+     ],
+     "call": {
+      "read": "notes.get",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the full text of the note",
+     "read_only": true
+    },
+    {
+     "name": "append_note",
+     "when": "add a line to the end of an existing note",
+     "examples": [
+      "append milk to the shopping note",
+      "add a line to the packing list note"
+     ],
+     "call": {
+      "write": "notes.append",
+      "title": "{title}",
+      "line": "{line}"
+     },
+     "parameters": {
+      "title": "text",
+      "line": "text"
+     },
+     "response": "the note with the new line",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": "append_note"
+ },
+ {
+  "id": "muscle-memory-unsupported-paraphrase-plan-0",
+  "kind": "unsupported",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what's the exchange rate between dollars and euros today",
+   "operations": [
+    {
+     "name": "events_on_day",
+     "when": "show the events on the calendar for a given day",
+     "examples": [
+      "what is on my schedule tomorrow",
+      "list the meetings for Friday"
+     ],
+     "call": {
+      "read": "events",
+      "day": "{day}"
+     },
+     "parameters": {
+      "day": "a date"
+     },
+     "response": "events of that day with start time, end time and title",
+     "read_only": true
+    },
+    {
+     "name": "create_task",
+     "when": "add a new task to the to do list",
+     "examples": [
+      "remind me to renew the passport",
+      "add a task to book the dentist"
+     ],
+     "call": {
+      "write": "tasks.create",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the id of the created task",
+     "read_only": false
+    },
+    {
+     "name": "open_tasks",
+     "when": "list the open tasks that are still not done",
+     "examples": [
+      "what tasks are left",
+      "show my unfinished to dos"
+     ],
+     "call": {
+      "read": "tasks",
+      "status": "open"
+     },
+     "parameters": {},
+     "response": "open tasks with due date and title",
+     "read_only": true
+    },
+    {
+     "name": "complete_task",
+     "when": "mark a task as finished",
+     "examples": [
+      "tick off the passport task",
+      "I finished the dentist booking"
+     ],
+     "call": {
+      "write": "tasks.complete",
+      "id": "{id}"
+     },
+     "parameters": {
+      "id": "a task id"
+     },
+     "response": "the task with its finished time",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": null
+ },
+ {
+  "id": "muscle-memory-unsupported-paraphrase-notes-1",
+  "kind": "unsupported",
+  "source": "invented-neutral",
+  "args": {
+   "request": "give me a limerick about the ocean",
+   "operations": [
+    {
+     "name": "search_notes",
+     "when": "find notes that mention a word or phrase",
+     "examples": [
+      "which notes talk about the garden",
+      "search my notes for sourdough"
+     ],
+     "call": {
+      "read": "notes.search",
+      "text": "{text}"
+     },
+     "parameters": {
+      "text": "words"
+     },
+     "response": "matching note titles with a snippet",
+     "read_only": true
+    },
+    {
+     "name": "read_note",
+     "when": "open one note by its title and show its text",
+     "examples": [
+      "show me the note called packing list",
+      "open the budget note"
+     ],
+     "call": {
+      "read": "notes.get",
+      "title": "{title}"
+     },
+     "parameters": {
+      "title": "text"
+     },
+     "response": "the full text of the note",
+     "read_only": true
+    },
+    {
+     "name": "append_note",
+     "when": "add a line to the end of an existing note",
+     "examples": [
+      "append milk to the shopping note",
+      "add a line to the packing list note"
+     ],
+     "call": {
+      "write": "notes.append",
+      "title": "{title}",
+      "line": "{line}"
+     },
+     "parameters": {
+      "title": "text",
+      "line": "text"
+     },
+     "response": "the note with the new line",
+     "read_only": false
+    }
+   ],
+   "limit": 3
+  },
+  "expect": null
  }
 ]

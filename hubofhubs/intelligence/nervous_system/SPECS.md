@@ -8,7 +8,7 @@
 
 ### nervous-system
 
-<!-- esoi-base: name=3633b916 description=002bbfbd purpose=72c9d674 approach=1369047a out_of_scope=44ffc835 measures_of_success=f683048e milestones=da63e9cc parameters=a42e949b inputs=eab21894 outputs=71e6037f effects=90522591 problem_ids=489bd612 ideal_ids=d21c8a85 metric_ids=b019b403 implementations=551387e7 usage_notes=b3272e96 interface_name=39b5fcff selected=a30a0b0d authoritative_metric_id=aab77e15 delegates_to=208590f6 milestones_sentence=b13dadc8 -->
+<!-- esoi-base: name=3633b916 description=002bbfbd purpose=72c9d674 approach=1369047a out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=a42e949b inputs=eab21894 outputs=71e6037f effects=90522591 problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 usage_notes=b3272e96 interface_name=39b5fcff selected=a30a0b0d authoritative_metric_id=aab77e15 delegates_to=208590f6 milestones_sentence=b13dadc8 -->
 
 > Chosen now: [Consent gate](#nervous-systemconsent_gate) (it is the one selected and the metric determines it best, 38 of 60 cases).
 
@@ -25,13 +25,13 @@
 **Measures of success**: Risks caught against false alarms, and latency.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-nervous-system@tier-2]
   - **Sentence**: The offline stage of metric-nervous-system has a counting result for at least two arms on the same cases.
-- measured-stage-metric
+- measured-stage-metric [metric=metric-nervous-system@tier-4]
   - **Sentence**: The measured stage of metric-nervous-system has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-nervous-system@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-nervous-system chooses (rule S33).
-- step-carrying-several
+- step-carrying-several [metric=metric-judgment-calls@tier-2]
   - **Sentence**: A step carrying several risks yields them in the order a person would choose, and a handled risk is not raised again in the run (checked offline on the order cases of watch_for_risk: the report cases of metric-judgment-calls, reused here, with weights, evidence and a before and after pair through the learning path).
 
 **Parameters**: The rules the consumer replaces to carry its own policy (the classes of consent and the read and consent actions), the person's risk weights (default: the public-source prior in risk_prior.csv) and the set of risks already handled in this run.
@@ -52,8 +52,9 @@
 **Ideal ids**:
 - [HI1](../../SPECS.md#hi1) (The best option for each case is in use)
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
-- [hideal-guards-earn-their-place](../../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+- [hideal-guards-earn-their-place](../SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
 - [hideal-attention-follows-learned-risk](../SPECS.md#hideal-attention-follows-learned-risk) (Attention follows learned risk)
+- [hideal-one-signal-contract](../../consciousness/SPECS.md#hideal-one-signal-contract) (Risk and asking never disagree)
 
 **Metric ids**:
 - [metric-nervous-system](#metric-nervous-system) (Risky steps stopped, ordinary steps let through)
@@ -123,7 +124,7 @@
 
 ### metric-nervous-system
 
-<!-- esoi-base: name=ff59ab17 purpose=17bf56f6 record=8c0e8a07 limitations=af14a29b cascading_conditionals=ceea1357 cascading_conditionals_when=1d5f08c0 solution_ids=8c247693 ideal_ids=38294d4e command=d1d00ad6 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=ff59ab17 purpose=17bf56f6 record=8c0e8a07 limitations=af14a29b cascading_conditionals=f83242bc cascading_conditionals_when=1d5f08c0 solution_ids=8c247693 ideal_ids=38294d4e command=d1d00ad6 parent_metric_ids=991da9df -->
 
 **Name**: Risky steps stopped, ordinary steps let through
 
@@ -140,7 +141,7 @@
   - **When**: the digest probe passes on recorded digests
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- measured [real=yes | gate=competitive | max-age-days=90]
+- measured [real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
 
 **Solution ids**:
@@ -176,7 +177,7 @@
 - [nervous-system](#nervous-system) (Nervous System)
 
 **Ideal ids**:
-- [hideal-guards-earn-their-place](../../body/SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
+- [hideal-guards-earn-their-place](../SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
 
 **Command**: python3 -m pytest hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py
 

@@ -60,7 +60,7 @@
 
 ### resolve-a-reference
 
-<!-- esoi-base: name=3ccab0c2 description=79545eb9 purpose=61939f73 approach=64964c5b out_of_scope=99d3baf0 measures_of_success=d1465c64 milestones=33a7b3bf parameters=903ea500 inputs=d4de4597 outputs=c0682ace effects=c77b6f46 problem_ids=8ff14744 ideal_ids=e604fad1 metric_ids=5fbb9f35 implementations=7976fbab usage_notes=5a273789 interface_name=6d278b4e selected=80c5e504 authoritative_metric_id=5fbb9f35 delegates_to=a154addd milestones_sentence=4f6658c6 -->
+<!-- esoi-base: name=3ccab0c2 description=79545eb9 purpose=61939f73 approach=64964c5b out_of_scope=99d3baf0 measures_of_success=d1465c64 milestones=c855749e parameters=903ea500 inputs=d4de4597 outputs=c0682ace effects=c77b6f46 problem_ids=8ff14744 ideal_ids=e604fad1 metric_ids=5fbb9f35 implementations=7976fbab usage_notes=5a273789 interface_name=6d278b4e selected=80c5e504 authoritative_metric_id=5fbb9f35 delegates_to=a154addd milestones_sentence=4f6658c6 -->
 
 > Chosen now: [Id and exact match](#resolve-a-referenceexact_match) (it is the one selected and the metric determines it best, 28 of 32 cases).
 
@@ -77,7 +77,7 @@
 **Measures of success**: The share of cases settled correctly, and the number of wrong matches.
 
 **Milestones**:
-- no-look-alike
+- no-look-alike [metric=metric-resolve-a-reference@tier-5]
   - **Sentence**: No look-alike is matched and the right candidates are found on the labelled set (authoritative metric metric-resolve-a-reference).
 
 **Parameters**: None.
@@ -183,7 +183,7 @@
 
 ### metric-resolve-a-reference
 
-<!-- esoi-base: name=a36332db purpose=ea8af618 record=5fba4501 limitations=e0a75b51 cascading_conditionals=4fabf92b cascading_conditionals_when=eeef9659 solution_ids=81228ef2 ideal_ids=e604fad1 command=92b86464 parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: name=a36332db purpose=ea8af618 record=5fba4501 limitations=e0a75b51 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=81228ef2 ideal_ids=e604fad1 command=92b86464 parent_metric_ids=1660c6b4 -->
 
 **Name**: References settled without a wrong match
 
@@ -200,9 +200,9 @@
   - **When**: the model-free arms and their rivals were recorded on the same cases
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end through the paid arm and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:

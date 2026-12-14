@@ -8,7 +8,7 @@
 
 ### vendor-model-caller
 
-<!-- esoi-base: name=9ae99b4f description=cd74ce59 purpose=7d84df1e approach=6984cb1a out_of_scope=0690c05a measures_of_success=9400e9ad milestones=288bbd47 knowledge=e0fc73f2 tags=3c462384 parameters=a675793f inputs=70ca67b0 outputs=e45a5e92 effects=c89e0eee problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a usage_notes=5dae1445 interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 delegates_to=1c19c9d0 milestones_sentence=a9586ae6 -->
+<!-- esoi-base: name=9ae99b4f description=cd74ce59 purpose=7d84df1e approach=6984cb1a out_of_scope=0690c05a measures_of_success=9400e9ad milestones=79d03847 knowledge=e0fc73f2 tags=3c462384 parameters=a675793f inputs=70ca67b0 outputs=e45a5e92 effects=c89e0eee problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a usage_notes=5dae1445 interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 delegates_to=1c19c9d0 milestones_sentence=a9586ae6 -->
 
 > Chosen now: [Multi-provider router](#vendor-model-callermulti_provider) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: A call is answered when the primary provider fails, and a failure that is not the provider's is raised. Vendor answer quality is measured on model-tier-chooser (metric-vendor-answers).
 
 **Milestones**:
-- arms-main-vendors
+- arms-main-vendors [metric=metric-vendor-model-caller@tier-2]
   - **Sentence**: Arms for the main vendors and the Claude Code program, a router that fails over, and recorded failover and answer checks.
 
 **Knowledge**:

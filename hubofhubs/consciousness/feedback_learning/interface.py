@@ -1,6 +1,6 @@
 """The interface of FeedbackLearning: a Protocol declared with ``@solution``. Importing this module runs nothing."""
 import typing
-from typing import Any, Mapping, Optional, runtime_checkable
+from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
@@ -11,3 +11,6 @@ class FeedbackLearning(typing.Protocol):
     Application to apply."""
 
     def learn(self, person: str = "", feedback: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]: ...
+
+    def recognise(self, message: str, work: str, person: str = "", specifications: Sequence[Mapping[str, Any]] = (),
+                  ask: Optional[typing.Callable[[str], str]] = None) -> Mapping[str, Any]: ...

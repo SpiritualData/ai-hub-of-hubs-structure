@@ -9,7 +9,7 @@ id stands for that person) or be a ``character`` with no person. Standard librar
 A representative also holds its person's ``risk_weights`` (``{risk class: weight}``, how much each kind of risk matters to them), which the Mind hands to the Nervous System to order its report. They are held the way
 the quality profile is: a declaration may carry them, and when the representative is given the ``records`` ESOI Application edits (any object whose ``read()`` gives ``{table: {record id: row}}``) the row
 ``risk-weights-<person>`` of its ``risk_weights`` table is read as well and wins, so a correction applied to the records is what the next request carries. No weights is an empty mapping: the public-source prior applies."""
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 from esoi import implementation
 
@@ -37,6 +37,26 @@ class DeclaredAuthority:
     def __init__(self, declarations: Optional[Mapping[str, Mapping[str, Any]]] = None, records: Any = None):
         self.declarations = dict(declarations or {})
         self.records = records       # where applied corrections live (``read()`` gives the tables); None: only the declarations speak
+
+    def background_of(self, declared: Optional[Mapping[str, Any]], representative: str) -> str:
+        """The one-sentence description of this representative: the declaration's, then the records' own ``background-<representative>`` row
+        over it, scoped to this representative's id alone, never another's."""
+        text = str((declared or {}).get("background") or "")
+        row = ((self.records.read("") if self.records is not None else {}).get("background") or {}).get("background-" + representative) if representative else None
+        if isinstance(row, Mapping) and row.get("text"):
+            return str(row["text"])
+        if isinstance(row, str) and row.strip():
+            return row
+        return text
+
+    def feedback_of(self, declared: Optional[Mapping[str, Any]], representative: str) -> List[str]:
+        """The person's earlier feedback on this one representative: the declaration's list, then the records' own ``feedback-<representative>``
+        row added to it, scoped to this representative's id alone so one representative never carries another's feedback."""
+        base = [str(f) for f in (declared or {}).get("feedback") or () if str(f or "").strip()]
+        row = ((self.records.read("") if self.records is not None else {}).get("feedback") or {}).get("feedback-" + representative) if representative else None
+        items = row.get("items") if isinstance(row, Mapping) else row
+        extra = [str(f) for f in items or () if str(f or "").strip()] if isinstance(items, (list, tuple)) else []
+        return list(dict.fromkeys(base + extra))
 
     def risk_weights(self, declared: Optional[Mapping[str, Any]], stands_for: str) -> Dict[str, float]:
         """The person's ``{class: weight}``: the declaration's, then the applied record ``risk-weights-<person>`` over it; a value that is not a number is skipped."""
@@ -69,4 +89,5 @@ class DeclaredAuthority:
         authority["data_scope"] = scope
         return {"representative": representative, "name": str((declared or {}).get("name") or representative), "default": False, "person": stands_for, "authority": authority,
                 "preferences": dict((declared or {}).get("preferences") or {}), "quality_profile": (declared or {}).get("quality_profile"),
-                "risk_weights": self.risk_weights(declared, stands_for)}
+                "risk_weights": self.risk_weights(declared, stands_for),
+                "background": self.background_of(declared, representative), "feedback": self.feedback_of(declared, representative)}

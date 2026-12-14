@@ -8,7 +8,7 @@
 
 ### role-understanding
 
-<!-- esoi-base: name=2db48e76 description=1c0779c6 purpose=ea4342e9 approach=e452b8b4 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=82acf5fa parameters=903ea500 inputs=23ab19db outputs=025a36bf effects=df3132ce problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f usage_notes=a782e37c interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 delegates_to=1ca89e86 milestones_sentence=fb3c5062 -->
+<!-- esoi-base: name=2db48e76 description=1c0779c6 purpose=ea4342e9 approach=e452b8b4 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=3bed7480 parameters=903ea500 inputs=23ab19db outputs=025a36bf effects=df3132ce problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f usage_notes=a782e37c interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 delegates_to=1ca89e86 milestones_sentence=fb3c5062 -->
 
 > Chosen now: [Role checked against the part's calls](#role-understandingchecked_role) (it is the one selected and the metric determines it best, 13 of 13 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: A part's behaviour matches the role the whole gives it.
 
 **Milestones**:
-- part-s-behaviour
+- part-s-behaviour [metric=metric-role-understanding@tier-2]
   - **Sentence**: A part's behaviour matches the role the whole gives it (metric-role-understanding).
 
 **Parameters**: None.

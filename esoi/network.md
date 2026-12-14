@@ -79,20 +79,20 @@ project that uses both hands ESOI the callers this package exports.
 - Ideal, Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 - Solution, World (`the-world`): Bring in what is outside the system and let the AI act on it through the best available tool.
   - Approach: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
-  - Next milestone: The offline stage of metric-the-world has a counting result for at least two arms on the same cases. [metric-the-world@tier-2]
+  - Next milestone: Two implementations of an outside part are compared on the same scripted tasks with no model call. [metric-the-world@tier-2]
 - Solution, The Self (`the-self`): Keep every part working as one whole for one request.
   - Approach: Run each request through one declared flow of the parts, and hold what the whole says and did to its record.
-  - Next milestone: The whole answers a real request as one capable assistant (metric-the-self). [metric-the-self@tier-3]
+  - Next milestone: On scripted requests with no model call, every part takes its step in the declared flow and the account of what was done matches the record of the run. [metric-the-self@tier-2]
   - Implementations: hand_wired_agent_framework
 - Solution, Body (`the-body`): Fit the hub to one particular system from that system's own declarations.
   - Approach: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
-  - Next milestone: A system declares its own sources and acts through the hub without code written for each part (metric-the-body). [metric-the-body@tier-3]
+  - Next milestone: An invented system declares its data, request sources, integrations and practiced operations, and scripted requests are served through them with no code written for it. [metric-the-body@tier-2]
 - Solution, Intelligence (`the-intelligence`): Turn one request and what is known into a response that meets its goal.
   - Approach: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests.
-  - Next milestone: One request is answered from the information that bears on it and no more (metric-the-intelligence). [metric-the-intelligence@tier-3]
+  - Next milestone: Scripted requests are each given a measure and answered from only what bears on them, with no model call. [metric-the-intelligence@tier-2]
 - Solution, Consciousness (`the-consciousness`): Keep the system aligned with the humans and policies it works for.
   - Approach: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
-  - Next milestone: A representative asks a person when that person would want to be asked and acts as the person wants (metric-the-consciousness). [metric-the-consciousness@tier-3]
+  - Next milestone: For scripted people with different limits, each is asked exactly when they would want to be asked, and a correction each gives is followed afterwards. [metric-the-consciousness@tier-2]
 - Metric, Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
 - Metric, The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.
 - Metric, A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
@@ -211,7 +211,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Judgment Calls (`judgment-calls`): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
   - Approach: Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds.
   - Next milestone: The decision matches what the person would have chosen (metric-judgment-calls). [metric-judgment-calls@tier-2]
-  - Implementations: ask_every_time, severity_policy (selected)
+  - Implementations: ask_every_time (baseline), severity_policy (selected)
 - Metric, Asked when a person should be asked (`metric-judgment-calls`): Consent is kept for each person: for a risk signal or a stopped flow the decision is to ask when a person should authorize and to proceed otherwise, and a step that needs the person never proceeds without that decision.
 
 ### `hubofhubs/consciousness/prioritization`
@@ -225,7 +225,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Prioritization (`prioritization`): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
   - Approach: Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry.
   - Next milestone: The weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization). [metric-human-prioritization@tier-2]
-  - Implementations: stated_fields (selected), as_given
+  - Implementations: stated_fields (selected), as_given (baseline)
 - Metric, Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): The three things that compete for a person's attention (the work the AI starts unasked, the asks it puts to the person and the person's solution milestones) come back in the order the rules a person states or the data carries give for each.
 
 ### `hubofhubs/consciousness/representatives`
@@ -243,7 +243,7 @@ project that uses both hands ESOI the callers this package exports.
 - Metric, Requests taken in once with their person (`metric-request-intake`): A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.
 
 ### `hubofhubs/consciousness/simulated_people`
-- Problem, Measurements that need people are not run (`hprob-measurement-waits-for-people`): A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so the tiers that would show whether work serves people stay empty.
+- Problem, Measurements that need people are not run (`hprob-measurement-waits-for-people`): A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
 - Ideal, Present people (`hideal-present-people`): A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
 - Solution, Simulated People (`simulated-people`): Stand in for the people a measurement needs when the real ones cannot be asked.
   - Approach: Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own.
@@ -300,7 +300,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Decision Check (`decision-check`): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
   - Approach: Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found.
   - Next milestone: On the labelled cases the agreement check makes no more wrong decisions than the draft as given, within its call cap (authoritative metric metric-decision-check). [metric-decision-check@tier-5]
-  - Implementations: agreement_check (selected), majority_vote, agreement_with_known_mistakes, single_verify, draft_as_given
+  - Implementations: agreement_check (selected), majority_vote, agreement_with_known_mistakes, single_verify, draft_as_given (baseline)
 - Metric, Decisions right within a call cap (`metric-decision-check`): A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.
 
 ### `hubofhubs/intelligence/critical_thinking/esoi_application`
@@ -363,7 +363,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Guidance (`guidance`): Keep the Planner pointed at the longer-term outcome without taking over the request.
   - Approach: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
   - Next milestone: A nudge is infrequent and moves the Planner toward the longer-term outcome (authoritative metric metric-planner-guidance). [metric-planner-guidance@tier-2]
-  - Implementations: rule_gate (selected), overlap_only, always_nudge
+  - Implementations: rule_gate (selected), overlap_only, always_nudge (baseline)
 - Metric, A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome.
 
 ### `hubofhubs/intelligence/higher_mind/long_term_memory`
@@ -485,7 +485,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Focus Context (`focus-context`): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
   - Approach: Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen.
   - Next milestone: The selected arm puts the needed notes in the brief on the invented cases with no note outside the scope shown, above the arm that searches by the request's words (metric-focus-context). [metric-focus-context@tier-3]
-  - Implementations: no_context, filesystem_search, configured_focus_context, llm_judged_focus_context (selected), ranked_window_focus_context
+  - Implementations: no_context (baseline), filesystem_search, configured_focus_context, llm_judged_focus_context (selected), ranked_window_focus_context
 - Metric, The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing.
 
 ### `hubofhubs/intelligence/subconscious/intuition`
@@ -528,7 +528,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Neural Pathways (`neural-pathways`): Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
   - Approach: Learn from a log of earlier requests which steps repeatedly served an answer, offer them for a similar request, and say which may run ahead because they change nothing.
   - Next milestone: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways). [metric-neural-pathways@tier-2]
-  - Implementations: no_pathway, strengthened_paths (selected)
+  - Implementations: no_pathway (baseline), strengthened_paths (selected)
 - Metric, Offered steps are the steps the request needed (`metric-neural-pathways`): The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
 
 ### `hubofhubs/intelligence/subconscious/relevant_solutions`
@@ -556,10 +556,11 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, One product leaks into shared code (`HP6`): One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
 - Solution, Integrity (`system-integrity`): Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
   - Approach: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
-  - Next milestone: Consumer-specific strings found by the scan: none (metric-system-integrity). [metric-system-integrity@tier-2]
+  - Next milestone: Every specification of the top intent and of each of its five solutions is rated Sound or Full in all three areas by a rater that did not write it. [metric-specification-quality@tier-2]
   - Implementations: prompts_as_data (selected)
 - Metric, Consumer-specific strings found by scan (`metric-system-integrity`): Consumer-specific strings found by scan (target 0).
 - Metric, Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+- Metric, Specification quality (`metric-specification-quality`): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 
 ### `hubofhubs/self/role_understanding`
 - Solution, Role Understanding (`role-understanding`): Give every part a role in the whole that the part and the Assembler can both read.

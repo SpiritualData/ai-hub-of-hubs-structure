@@ -8,7 +8,7 @@
 
 ### esoi-application
 
-<!-- esoi-base: name=eabd5794 description=362ae60e purpose=b634687c approach=78f8f0cd out_of_scope=9aa43358 measures_of_success=483f544a milestones=b2281474 parameters=903ea500 inputs=ad7a99ed outputs=9898ae72 effects=a69ea06c problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=14ff016c implementations=c1fd3e07 usage_notes=666ac492 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c delegates_to=5e205189 milestones_sentence=c93db730 -->
+<!-- esoi-base: name=eabd5794 description=362ae60e purpose=ef78550f approach=ed104934 out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 parameters=903ea500 inputs=ad7a99ed outputs=9898ae72 effects=a69ea06c problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=14ff016c implementations=c1fd3e07 usage_notes=666ac492 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c delegates_to=5e205189 milestones_sentence=ca1b22da -->
 
 > Chosen now: [Record field edit](#esoi-applicationrecord_field_edit) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -16,16 +16,18 @@
 
 **Description**: Applies a proposed change to the specs and metrics of the system, as an edit to one field of one record and never as a longer prompt, so what a request needs becomes a measured specification.
 
-**Purpose**: Apply a proposed edit to the system's own specs and metrics exactly as proposed: an AI is the author of the specs, and the edit is applied directly unless Judgment Calls decides to ask.
+**Purpose**: Carry a proposed change into the system's own specifications exactly as proposed.
 
-**Approach**: Take a proposed change, find the record and field it names, set the new value and say what changed, or refuse the change with the reason and leave every record as it was.
+**Approach**: Find the specification and field a change names, write it through the structure's own writer as the author it came from, and say what changed or why it was refused.
 
 **Out of scope**: Choosing the metric for a request (Metric Translation does that), proposing edits from feedback (Feedback Learning does that) and deciding whether anyone is asked first (Judgment Calls does that).
 
 **Measures of success**: A proposed edit changes exactly the field it names, and a refused one changes nothing.
 
 **Milestones**:
-- proposed-edit-changes
+- writes-as-its-author [metric=metric-esoi-application@tier-2]
+  - **Sentence**: An edit is written through the structure's own writer with its author named, a field a person wrote is refused unless that person replaces it, and a milestone's latest work is rewritten whole.
+- proposed-edit-changes [metric=metric-esoi-application@tier-2]
   - **Sentence**: A proposed edit changes exactly the field it names, and an edit that cannot be applied is refused and changes nothing (metric-esoi-application).
 
 **Parameters**: None.

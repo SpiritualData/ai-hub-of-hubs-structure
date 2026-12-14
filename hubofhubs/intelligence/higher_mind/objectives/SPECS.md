@@ -8,7 +8,7 @@
 
 ### live-objectives
 
-<!-- esoi-base: name=eba92953 description=86e65b3e purpose=9cc5f949 approach=7dab17b6 out_of_scope=9ce46e02 measures_of_success=80000293 milestones=887769e5 parameters=903ea500 inputs=20197570 outputs=ffb1fe72 effects=adec2a7d problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=065fcdc8 usage_notes=c220fb10 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 delegates_to=1def193c milestones_sentence=13aa9744 -->
+<!-- esoi-base: name=eba92953 description=86e65b3e purpose=9cc5f949 approach=7dab17b6 out_of_scope=9ce46e02 measures_of_success=80000293 milestones=ed102fa8 parameters=903ea500 inputs=20197570 outputs=ffb1fe72 effects=adec2a7d problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=313b2645 usage_notes=c220fb10 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 delegates_to=1def193c milestones_sentence=befb06ae -->
 
 > Chosen now: [Rolled-up hierarchy and word placement](#live-objectivesrolled_up) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -25,7 +25,9 @@
 **Measures of success**: An objective persists and progress is checked against its done-standard.
 
 **Milestones**:
-- objective-persists-progress
+- starts-from-next-milestone [metric=metric-live-objectives@tier-2]
+  - **Sentence**: A run with no other instruction starts from the next unmet milestone of its containing solution and ends by rewriting that milestone's latest work.
+- objective-persists-progress [metric=metric-live-objectives@tier-2]
   - **Sentence**: An objective persists and progress is checked against its done-standard (metric-live-objectives).
 
 **Parameters**: None.
@@ -48,6 +50,7 @@
 **Implementations**:
 - [rolled_up](#live-objectivesrolled_up) (Rolled-up hierarchy and word placement)
 - [flat_list](#live-objectivesflat_list) (Flat list)
+- [next_milestone](#live-objectivesnext_milestone) (Next unmet milestone)
 
 **Usage notes**: `hubofhubs.run("live-objectives", {"objectives": [...]})` returns the hierarchy with each objective's state and progress; the `place` call puts a request under the objective it serves. In a person's words it is asked for as: keep track of my goals and milestones over weeks, work that runs for days and must survive restarts, where a long-running goal stands; durable job and workflow engines compete here.
 
@@ -103,6 +106,25 @@
 
 **Artifacts**:
 - [hubofhubs/intelligence/higher_mind/objectives/hierarchy.py](hierarchy.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### live-objectives:next_milestone
+
+<!-- esoi-base: solution_id=bd8c3ed6 name=50861d96 description=81e84a39 advantages=6979c658 disadvantages=c576fa41 artifacts=aab6d234 -->
+
+**Solution id**: [live-objectives](#live-objectives) (Objectives)
+
+**Name**: Next unmet milestone
+
+**Description**: Reads the chain from the next unmet milestone of the containing solution down through its sub-intents, each with its latest work and latest artifacts, and gives it as the objectives a run starts from.
+
+**Advantages**: A run knows what to do next and what was done last from the structure itself, in a note of fixed size, so no run gathers that context again.
+
+**Disadvantages**: Only as good as the milestones: one with no metric and tier, or stale latest work, points the run the wrong way.
+
+**Artifacts**:
+- [hubofhubs/intelligence/higher_mind/objectives/next_milestone.py](next_milestone.py)
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

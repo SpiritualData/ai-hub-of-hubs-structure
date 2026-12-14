@@ -60,9 +60,9 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=be2f199e purpose=5f1278a4 approach=25608b08 out_of_scope=f45ddfef measures_of_success=62a633a4 milestones=5878c769 parameters=53afd562 inputs=1ea8c788 outputs=0af66f50 effects=d7cd93b4 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=be1437e0 usage_notes=5ba3be73 interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=887e23c8 milestones_sentence=c6170639 -->
+<!-- esoi-base: name=bd166263 description=be2f199e purpose=5f1278a4 approach=5927ff19 out_of_scope=f45ddfef measures_of_success=62a633a4 milestones=9451b485 parameters=53afd562 inputs=1ea8c788 outputs=0af66f50 effects=d7cd93b4 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=9fc81b3b usage_notes=5ba3be73 interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=887e23c8 milestones_sentence=917fa4bb -->
 
-> Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and the metric determines it best, 20 of 20 cases).
+> Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
 **Name**: Muscle Memory
 
@@ -70,15 +70,19 @@
 
 **Purpose**: Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
-**Approach**: The system declares each operation with the requests it serves, the exact call a consumer makes, its parameters, what its reply contains and whether it only reads; for a request, offer the declared operations closest in wording, best first, or none when nothing is close. Every arm answers the same call and only offers candidates.
+**Approach**: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning.
 
 **Out of scope**: Running an operation (the consumer or a tool does that), deciding whether to use a candidate (the Mind does that, never a keyword rule), making the system's integrations reachable (Hands does that), saying where data lives (Internal Context does that), saying where requests come from (Intake Sources does that) and calling a tool in general (Tools does that). Justification against each sibling: Hands keeps enduring integrations accessible and used but does not say which operation serves which request or what reply it supports; Internal Context declares where the data lives, not what can be done with it; Intake Sources declares where requests arrive, not which operation answers one; Tools calls any tool in general and does not know the system's own common operations or their supported replies.
 
 **Measures of success**: The correct operation is recalled first for the requests the system supports, and nothing is recalled for those it does not.
 
 **Milestones**:
-- right-declared-operation
+- right-declared-operation [metric=metric-muscle-memory@tier-2]
   - **Sentence**: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory).
+- examples-recall-unlike-wording [metric=metric-muscle-memory@tier-2]
+  - **Sentence**: Requests worded unlike any declaration recall their practiced operation through labeled examples, compared with the wording arm on the same cases.
+- one-real-store [metric=metric-muscle-memory@tier-3]
+  - **Sentence**: One real request recalls its practiced operation from a system's own hosted vector store, end to end.
 
 **Parameters**: The system's declared operations (name, when, examples, call, parameters, response, read_only), a request and a limit.
 
@@ -99,6 +103,7 @@
 
 **Implementations**:
 - [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
+- [labeled_examples](#muscle-memorylabeled_examples) (Nearest labeled examples)
 
 **Usage notes**: `hubofhubs.run("muscle-memory", {"request": "what is on my schedule tomorrow?"})` returns the recalled operations; a consumer constructs the arm with its own declared operations. Body's describe also lists the practiced operations. A recalled operation is a candidate for the Mind or the planner, never a command.
 
@@ -139,11 +144,30 @@
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
+### muscle-memory:labeled_examples
+
+<!-- esoi-base: solution_id=c817b631 name=507a7f5f description=5c02a6b9 advantages=830060c7 disadvantages=49126155 artifacts=bf29fd91 -->
+
+**Solution id**: [muscle-memory](#muscle-memory) (Muscle Memory)
+
+**Name**: Nearest labeled examples
+
+**Description**: Recalls the operations whose labeled example requests lie nearest the request by meaning, through a vector search the system supplies, with the best example of each operation deciding its rank.
+
+**Advantages**: A request worded unlike any declaration still finds its operation, and a new phrasing is taught by adding one labeled example.
+
+**Disadvantages**: Needs an embedding and a vector store from the system. An example labeled wrongly recalls the wrong operation.
+
+**Artifacts**:
+- [hubofhubs/body/muscle_memory/labeled_examples.py](labeled_examples.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### metric-muscle-memory
 
-<!-- esoi-base: name=59c6064c purpose=5387ea06 record=34318c06 limitations=fe6bd3cf cascading_conditionals=d0d53fab cascading_conditionals_when=b5f1fe58 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=59c6064c purpose=5387ea06 record=34318c06 limitations=fe6bd3cf cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
 
 **Name**: Supported requests run their practiced operation
 
@@ -156,6 +180,8 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arms that call no model were recorded on the same cases
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the cases without a model call pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [muscle-memory](#muscle-memory) (Muscle Memory)

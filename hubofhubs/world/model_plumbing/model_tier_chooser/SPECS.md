@@ -8,7 +8,7 @@
 
 ### model-tier-chooser
 
-<!-- esoi-base: name=1d9fc529 description=9496718e purpose=4ca0fd70 approach=612181c7 out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=ca9e392d parameters=333c2f9e inputs=14ab4b6b outputs=38f1deee effects=903ea500 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=c26c4a70 usage_notes=7894080d interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 delegates_to=9f13165c milestones_sentence=32657b1a -->
+<!-- esoi-base: name=1d9fc529 description=9496718e purpose=4ca0fd70 approach=612181c7 out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 parameters=333c2f9e inputs=14ab4b6b outputs=38f1deee effects=903ea500 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=c26c4a70 usage_notes=7894080d interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 delegates_to=9f13165c milestones_sentence=32657b1a -->
 
 > Chosen now: [Tier metric selector](#model-tier-choosertier_selector) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: The chosen model per tier is the top of that tier's public metric, with its score breakdown, runner-up and evidence mark (direct or proxy). Every per-call row of the role-tier table names the public evaluations, the two tiers' scores, the gap against the threshold, the date and whether the evidence is direct or proxy; every deep-run row names the recorded pass rates and the bar; none says unmeasured. A deep run's tier choice comes with its source (current request, standing guidance, default, escalation) and, for an escalation or a sub-agent ask, the reason recorded with the run (tier_reason).
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-model-tier-chooser@tier-2]
   - **Sentence**: The offline stage of metric-model-tier-chooser has a counting result for the arm.
 
 **Parameters**: bars: optional keyword arguments that set the quality bars.
@@ -45,7 +45,7 @@
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
-- [hideal-cheap-fast-harness-with-ideal-context](../../../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-cheap-fast-harness-with-ideal-context](../../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Metric ids**:
 - [metric-model-tier-chooser](#metric-model-tier-chooser) (Tier default by the tier's own public metric)
@@ -102,7 +102,7 @@
 
 ### metric-model-tier-chooser
 
-<!-- esoi-base: name=9b55a962 purpose=c1a87d48 record=f9970edf limitations=f5bb21bb cascading_conditionals=ce958635 cascading_conditionals_when=131027c0 solution_ids=1c19c9d0 ideal_ids=0af7042a command=cc705358 parent_metric_ids=10771f41 -->
+<!-- esoi-base: name=9b55a962 purpose=c1a87d48 record=f9970edf limitations=f5bb21bb cascading_conditionals=7b435ca3 cascading_conditionals_when=131027c0 solution_ids=1c19c9d0 ideal_ids=0af7042a command=cc705358 parent_metric_ids=10771f41 -->
 
 **Name**: Tier default by the tier's own public metric
 
@@ -119,7 +119,7 @@
   - **When**: the registry and tier-selection tests pass
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: the tier default is being challenged and the spend is approved
 
 **Solution ids**:
@@ -140,7 +140,7 @@
 
 ### metric-tier-passing-work-per-cost
 
-<!-- esoi-base: name=5ab9b240 purpose=e8125b82 record=b4a31b13 limitations=db83decf cascading_conditionals=ceea1357 cascading_conditionals_when=4c848bbd solution_ids=1c19c9d0 ideal_ids=0af7042a command=7b7f07ed parent_metric_ids=7b948126 -->
+<!-- esoi-base: name=5ab9b240 purpose=e8125b82 record=b4a31b13 limitations=db83decf cascading_conditionals=f83242bc cascading_conditionals_when=4c848bbd solution_ids=1c19c9d0 ideal_ids=0af7042a command=7b7f07ed parent_metric_ids=7b948126 -->
 
 **Name**: Tier passing work per cost
 
@@ -157,7 +157,7 @@
   - **When**: hubofhubs/world/tests/test_tiers.py passes
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- measured [real=yes | gate=competitive | max-age-days=90]
+- measured [real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: the held arm and the candidate are both measured on the shared cases and every price row has a current checked_on
 
 **Solution ids**:
@@ -178,7 +178,7 @@
 
 ### metric-model-quality
 
-<!-- esoi-base: name=811b9813 purpose=6c8dfa83 record=a8dae5c5 limitations=3dbb505c cascading_conditionals=89ffbe7b cascading_conditionals_when=b171f192 solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=60e50bcb parent_metric_ids=7b948126 -->
+<!-- esoi-base: name=811b9813 purpose=6c8dfa83 record=a8dae5c5 limitations=3dbb505c cascading_conditionals=03d423a3 cascading_conditionals_when=b171f192 solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=60e50bcb parent_metric_ids=7b948126 -->
 
 **Name**: Model quality on hard maths
 
@@ -195,9 +195,9 @@
   - **When**: the scorer passes the reference answer of every case and fails the no-answer floor; no model, no cost
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a model answers one problem end to end and is hand-read
-- sample [sample=sample:3 | real=yes | gate=competitive]
+- sample [sample=sample:3 | real=yes | gate=competitive | tier=4]
   - **When**: the one passed
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the three passed and the spend is approved
 
 **Solution ids**:
@@ -217,7 +217,7 @@
 
 ### metric-vendor-answers
 
-<!-- esoi-base: name=faf439d8 purpose=e50aab9e record=d6981a75 limitations=4d34cec9 cascading_conditionals=1f1d0762 cascading_conditionals_when=65429591 solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=6404411c parent_metric_ids=7b948126 -->
+<!-- esoi-base: name=faf439d8 purpose=e50aab9e record=d6981a75 limitations=4d34cec9 cascading_conditionals=d6ab4e80 cascading_conditionals_when=65429591 solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=6404411c parent_metric_ids=7b948126 -->
 
 **Name**: Vendor arms answer
 
@@ -234,9 +234,9 @@
   - **When**: the scorer passes the reference answer of every case and fails the no-answer floor; no model, no cost
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a vendor key or subscription is available: one problem answers end to end and is hand-read
-- sample [sample=sample:10 | real=yes | min-pass-rate=0.8]
+- sample [sample=sample:10 | real=yes | min-pass-rate=0.8 | tier=4]
   - **When**: the one passed
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the ten passed and the spend is approved; the vendors are evidence for the tier choice and are not ranked
 
 **Solution ids**:
@@ -399,7 +399,7 @@
 
 ### metric-fast-roles-pool
 
-<!-- esoi-base: name=da4a06c2 purpose=70709fa5 record=76145a73 limitations=089cb010 cascading_conditionals=9dd25439 cascading_conditionals_when=ff216eaf solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=0a8c7463 parent_metric_ids=7b948126 -->
+<!-- esoi-base: name=da4a06c2 purpose=70709fa5 record=76145a73 limitations=089cb010 cascading_conditionals=d55e6942 cascading_conditionals_when=ff216eaf solution_ids=1c19c9d0 ideal_ids=f52f1be1 command=0a8c7463 parent_metric_ids=7b948126 -->
 
 **Name**: Fast roles pooled cases
 
@@ -416,7 +416,7 @@
   - **When**: the pool loads and the no-answer baseline scores below the floor of the evidence arm alone; no model, no cost
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a tier's model answers one pooled case end to end and it is hand-read
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=4]
   - **When**: the sample passed and the spend is approved
 
 **Solution ids**:

@@ -60,7 +60,7 @@
 
 ### frontend-interface
 
-<!-- esoi-base: name=a4a1555a description=2d318acc purpose=aac9f07e approach=40ca4b27 out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=b9c48769 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=9a4856e4 outputs=687c41a5 effects=75801f78 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b usage_notes=7e49ccb0 interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a delegates_to=140bedbf milestones_sentence=b5b072af -->
+<!-- esoi-base: name=a4a1555a description=2d318acc purpose=aac9f07e approach=40ca4b27 out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=7968c149 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=9a4856e4 outputs=687c41a5 effects=75801f78 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b usage_notes=7e49ccb0 interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a delegates_to=140bedbf milestones_sentence=b5b072af -->
 
 > Chosen now: [Plain JSON picture of the session](#frontend-interfacejson_wire) (it is the one selected and the metric determines it best, 28 of 28 cases).
 
@@ -77,7 +77,7 @@
 **Measures of success**: Share of scripted cases right: each event and control kind round-trips to a plain JSON form, each run fact is present, and no terminal-specific text appears.
 
 **Milestones**:
-- event-control-kind
+- event-control-kind [metric=metric-frontend-interface@tier-4]
   - **Sentence**: Every event and control kind crosses to plain data and back, the run facts a frontend needs are in the picture, and nothing specific to a terminal leaks (authoritative metric metric-frontend-interface).
 
 **Knowledge**: Placement against siblings: the contract and its adapters stay in AI Session Experience; this child is what a remote UI consumes, so it owns the plain-data form of the run (cost, helpers, changed files, steer acknowledgement, pending input), which the terminal child holds only as text. Extend before adding: it could have been a metric stage of Terminal Experience, but a frontend has different alternatives (a snapshot, a delta stream) and fails differently (a leaked escape code, a lost steer acknowledgement), so it has its own metric and arms.
@@ -161,7 +161,7 @@
 
 ### metric-frontend-interface
 
-<!-- esoi-base: name=a1310aa8 purpose=e4e1a25d record=025ca7d7 limitations=459a5f2c cascading_conditionals=f8d50073 cascading_conditionals_when=d47318c4 solution_ids=6c00bc9b ideal_ids=dcc6becf command=c5895169 parent_metric_ids=f9f40583 -->
+<!-- esoi-base: name=a1310aa8 purpose=e4e1a25d record=025ca7d7 limitations=459a5f2c cascading_conditionals=d4756a61 cascading_conditionals_when=d47318c4 solution_ids=6c00bc9b ideal_ids=dcc6becf command=c5895169 parent_metric_ids=f9f40583 -->
 
 **Name**: Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks
 
@@ -178,7 +178,7 @@
   - **When**: the free contract-coverage cases pass
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a real frontend draws a real session from this data and a person reads it
-- free [sample=full | real=no | gate=all-pass]
+- free [sample=full | real=no | gate=all-pass | tier=4]
   - **When**: the arm was recorded on the same cases
 
 **Solution ids**:

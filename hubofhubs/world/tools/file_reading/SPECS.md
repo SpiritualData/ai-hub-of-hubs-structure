@@ -8,7 +8,7 @@
 
 ### read-files
 
-<!-- esoi-base: name=0aa7047e description=29f0c03a purpose=ae7880f7 approach=1113c411 out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=39e2c94e parameters=903ea500 inputs=37188192 outputs=5c9aa054 effects=f44ec15e problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 usage_notes=35a1090b interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 delegates_to=4fe70674 milestones_sentence=a43a464f -->
+<!-- esoi-base: name=0aa7047e description=29f0c03a purpose=ae7880f7 approach=1113c411 out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=37188192 outputs=5c9aa054 effects=f44ec15e problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 usage_notes=35a1090b interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 delegates_to=4fe70674 milestones_sentence=a43a464f -->
 
 > Chosen now: [Folder reader](#read-filesfolder_reader) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Read the files a task or a card builder needs, without leaving the folder it was given.
 
 **Milestones**:
-- read-files-task
+- read-files-task [metric=metric-read-files@tier-2]
   - **Sentence**: Read the files a task or a card builder needs, without leaving the folder it was given. (authoritative metric metric-read-files).
 
 **Parameters**: None.

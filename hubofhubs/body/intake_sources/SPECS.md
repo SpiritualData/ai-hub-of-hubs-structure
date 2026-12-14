@@ -8,7 +8,7 @@
 
 ### intake-sources
 
-<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=a10cd87b parameters=903ea500 inputs=38c424fc outputs=b80f6c64 effects=dc26ea6c problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e usage_notes=af72a355 interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
+<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d parameters=903ea500 inputs=38c424fc outputs=b80f6c64 effects=dc26ea6c problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e usage_notes=af72a355 interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
 
 > Chosen now: [Folder of queued requests](#intake-sourcesfolder_queue) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Let a system say where its requests come from and read them, without the hub being written for that system.
 
 **Milestones**:
-- let-system-say
+- let-system-say [metric=metric-intake-sources@tier-2]
   - **Sentence**: Let a system say where its requests come from and read them, without the hub being written for that system. (authoritative metric metric-intake-sources).
 
 **Parameters**: None.

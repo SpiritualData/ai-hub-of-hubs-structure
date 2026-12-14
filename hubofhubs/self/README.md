@@ -23,7 +23,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
 | Assembler: Resolve each seat's selected arm and its needs, build what can be built and report what is still pending. | `assembler` | `hubofhubs.run("assembler", {})` | One-call assembly of the whole hub (`zero_config`) | Whole assembly |
-| Integrity: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step. | `system-integrity` | `hubofhubs.run("system-integrity", ['examplevendor'])` | Audit of vendor wording, staleness and configuration (`prompts_as_data`) | Consumer-specific strings found by scan, Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Integrity: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step. | `system-integrity` | `hubofhubs.run("system-integrity", ['examplevendor'])` | Audit of vendor wording, staleness and configuration (`prompts_as_data`) | Consumer-specific strings found by scan, Intents whose solutions one paragraph and one diagram explain as the code builds them, Specification quality |
 | Role Understanding: State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states. | `role-understanding` | `hubofhubs.run("role-understanding", 'assembler')` | Role checked against the part's calls (`checked_role`) | Roles stated as recorded and contradictions found |
 
 ## Problems and ideals
@@ -44,6 +44,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Whole assembly (`metric-assembler`): Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
 - Consumer-specific strings found by scan (`metric-system-integrity`): Consumer-specific strings found by scan (target 0).
 - Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+- Specification quality (`metric-specification-quality`): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
 - Roles stated as recorded and contradictions found (`metric-role-understanding`): A part's behaviour matches the role the whole gives it.: leader `checked_role`, 13 of 13 cases
 
 ## Where to go next
@@ -75,7 +76,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
 | Assembler: Resolve each seat's selected arm and its needs, build what can be built and report what is still pending. | `assembler` | One-call assembly of the whole hub (`zero_config`) | Whole assembly |
-| Integrity: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step. | `system-integrity` | Audit of vendor wording, staleness and configuration (`prompts_as_data`) | Consumer-specific strings found by scan, Intents whose solutions one paragraph and one diagram explain as the code builds them |
+| Integrity: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step. | `system-integrity` | Audit of vendor wording, staleness and configuration (`prompts_as_data`) | Consumer-specific strings found by scan, Intents whose solutions one paragraph and one diagram explain as the code builds them, Specification quality |
 | Role Understanding: State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states. | `role-understanding` | Role checked against the part's calls (`checked_role`) | Roles stated as recorded and contradictions found |
 
 ### Implementations
@@ -92,6 +93,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Whole assembly (`metric-assembler`): Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.; `none`
 - Consumer-specific strings found by scan (`metric-system-integrity`): Consumer-specific strings found by scan (target 0).; `none`
 - Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.; `python3 -m esoi.structure.structure_check.coherence --gate`
+- Specification quality (`metric-specification-quality`): Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.; `none`
 - Roles stated as recorded and contradictions found (`metric-role-understanding`): A part's behaviour matches the role the whole gives it.; `esoi run role_understanding --impl recorded_role; esoi run role_understanding --impl checked_role`
 
 

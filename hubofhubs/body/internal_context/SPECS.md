@@ -8,7 +8,7 @@
 
 ### internal-context
 
-<!-- esoi-base: name=dde41799 description=58257a44 purpose=e971af2d approach=c7bca929 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=0212b8d6 parameters=903ea500 inputs=2cd289d3 outputs=2909914b effects=f798d6d9 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c usage_notes=4b5605e9 interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b delegates_to=2f8207f7 milestones_sentence=464c911e -->
+<!-- esoi-base: name=dde41799 description=58257a44 purpose=e971af2d approach=c7bca929 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=5cf1cb18 parameters=903ea500 inputs=2cd289d3 outputs=2909914b effects=f798d6d9 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c usage_notes=4b5605e9 interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b delegates_to=2f8207f7 milestones_sentence=464c911e -->
 
 > Chosen now: [Declared sources, cards kept and built from files](#internal-contextcomposition) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: An internal source is declared once and its context reaches the AI.
 
 **Milestones**:
-- internal-source-declared
+- internal-source-declared [metric=metric-internal-context@tier-3]
   - **Sentence**: An internal source is declared once and its context reaches the AI (metric-internal-context).
 
 **Parameters**: None.
@@ -93,7 +93,7 @@
 
 ### metric-internal-context
 
-<!-- esoi-base: name=623536ea purpose=cb5bd9ca record=0ef4ce45 limitations=d5e8034b solution_ids=4fe70674 ideal_ids=ab2a0581 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=623536ea purpose=cb5bd9ca record=0ef4ce45 limitations=d5e8034b cascading_conditionals=b138bf67 solution_ids=4fe70674 ideal_ids=ab2a0581 parent_metric_ids=dc04f5fc -->
 
 **Name**: An internal source reaches the AI through one declaration
 
@@ -102,6 +102,11 @@
 **Record**: An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
 
 **Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+- offline [real=no | gate=all-pass | tier=2]
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
 
 **Solution ids**:
 - [internal-context](#internal-context) (Internal Context)
@@ -114,4 +119,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.

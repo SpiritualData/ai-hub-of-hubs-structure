@@ -1,0 +1,85 @@
+"""Muscle Memory: recall by nearest labeled example, through a search the consumer supplies."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from hubofhubs.api import LabeledExamples, Practicing, examples_of  # noqa: E402
+
+OPERATIONS = [
+    {"name": "events_on_day", "when": "show the events on the calendar for a given day", "examples": ["what is on my schedule tomorrow"],
+     "call": {"read": "events", "day": "{day}"}, "parameters": {"day": "a date"}, "response": "events with start time and title", "read_only": True},
+    {"name": "create_task", "when": "add a new task to the to do list", "examples": ["remind me to renew the passport", "add a task to book the dentist"],
+     "call": {"write": "tasks.create"}, "parameters": {"title": "text"}, "response": "the id of the created task", "read_only": False},
+]
+
+
+def fixed_search(hits):
+    def search(request, k):
+        return hits
+    return search
+
+
+def test_the_arm_satisfies_the_interface():
+    assert isinstance(LabeledExamples(OPERATIONS, search=fixed_search([])), Practicing)
+
+
+def test_with_no_search_recall_is_empty_and_never_raises():
+    assert LabeledExamples(OPERATIONS).recall("anything") == []
+
+
+def test_a_search_that_raises_recalls_nothing():
+    def broken(request, k):
+        raise RuntimeError("store unreachable")
+
+    assert LabeledExamples(OPERATIONS, search=broken).recall("anything") == []
+
+
+def test_the_nearest_example_wins_with_its_declared_fields_and_a_why_naming_the_example():
+    hits = [{"operation": "events_on_day", "example": "what's on my schedule tomorrow", "score": 0.9}]
+    got = LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("what's happening tomorrow")
+    assert len(got) == 1 and got[0]["name"] == "events_on_day" and got[0]["read_only"] is True
+    assert got[0]["why"] == 'nearest in meaning to the labeled example "what\'s on my schedule tomorrow"'
+    assert set(got[0]) == {"name", "when", "call", "parameters", "response", "read_only", "score", "why"}
+
+
+def test_a_hit_below_the_floor_is_dropped():
+    hits = [{"operation": "events_on_day", "example": "what is on my schedule tomorrow", "score": 0.1}]
+    assert LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("anything") == []
+    assert len(LabeledExamples(OPERATIONS, search=fixed_search(hits), floor=0.05).recall("anything")) == 1
+
+
+def test_a_hit_for_an_operation_not_in_the_declaration_is_dropped():
+    hits = [{"operation": "unknown_operation", "example": "do a thing", "score": 0.95}]
+    assert LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("anything") == []
+
+
+def test_only_the_best_example_of_each_operation_is_kept_and_the_limit_bounds_the_list():
+    hits = [{"operation": "create_task", "example": "remind me to renew the passport", "score": 0.4},
+            {"operation": "create_task", "example": "add a task to book the dentist", "score": 0.85},
+            {"operation": "events_on_day", "example": "what is on my schedule tomorrow", "score": 0.6}]
+    got = LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("anything")
+    assert [item["name"] for item in got] == ["create_task", "events_on_day"]
+    assert got[0]["why"].endswith('"add a task to book the dentist"')
+    assert len(LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("anything", limit=1)) == 1
+    assert LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("anything", limit=0) == []
+
+
+def test_the_arm_never_runs_an_operation_or_changes_the_declaration():
+    calls = []
+    declared = [dict(OPERATIONS[0], run=lambda: calls.append(1))]
+    hits = [{"operation": "events_on_day", "example": "what is on my schedule tomorrow", "score": 0.9}]
+    LabeledExamples(declared, search=fixed_search(hits)).recall("tomorrow's schedule")
+    assert calls == [] and "run" in declared[0]
+
+
+def test_operations_lists_the_whole_catalog():
+    assert [o["name"] for o in LabeledExamples(OPERATIONS).operations()] == ["events_on_day", "create_task"]
+    assert LabeledExamples().operations() == []
+
+
+def test_examples_of_carries_when_and_every_example_once_per_operation():
+    got = examples_of(OPERATIONS)
+    assert {"operation": "events_on_day", "example": "show the events on the calendar for a given day"} in got
+    assert {"operation": "events_on_day", "example": "what is on my schedule tomorrow"} in got
+    assert sum(item["operation"] == "create_task" for item in got) == 3     # when + two examples
+    assert examples_of([]) == []

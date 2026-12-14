@@ -37,7 +37,7 @@
 
 ### connected-system-operations
 
-<!-- esoi-base: name=01f6b3b6 description=c03a9f76 purpose=b60cf88a approach=1bbafed2 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=edcbb33a tags=51262688 parameters=f33c6944 inputs=71996958 outputs=b5d2d283 effects=1e99a5d0 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 usage_notes=193d920c interface_name=d9382d5d authoritative_metric_id=d1d4915a delegates_to=f00aa833 milestones_sentence=2789a435 -->
+<!-- esoi-base: name=01f6b3b6 description=c03a9f76 purpose=b60cf88a approach=1bbafed2 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=f33c6944 inputs=71996958 outputs=b5d2d283 effects=1e99a5d0 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 usage_notes=193d920c interface_name=d9382d5d authoritative_metric_id=d1d4915a delegates_to=f00aa833 milestones_sentence=2789a435 -->
 
 > No implementation is selected yet.
 
@@ -54,7 +54,7 @@
 **Measures of success**: A called operation does what was asked and nothing else.
 
 **Milestones**:
-- called-operation-does
+- called-operation-does [metric=metric-connected-system-operations@tier-3]
   - **Sentence**: A called operation does what was asked and nothing else (authoritative metric metric-connected-system-operations).
 
 **Tags**: consumer-provided
@@ -123,7 +123,7 @@
 
 ### metric-connected-system-operations
 
-<!-- esoi-base: name=397fb192 purpose=07865934 record=4da7edee limitations=d5e8034b solution_ids=f059c7d4 ideal_ids=218dc476 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: name=397fb192 purpose=07865934 record=4da7edee limitations=d5e8034b cascading_conditionals=b138bf67 solution_ids=f059c7d4 ideal_ids=218dc476 parent_metric_ids=dccdef10 -->
 
 **Name**: The operation is carried out and nothing else
 
@@ -132,6 +132,11 @@
 **Record**: Draft: no cases or runs exist yet.
 
 **Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+- offline [real=no | gate=all-pass | tier=2]
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
 
 **Solution ids**:
 - [connected-system-operations](#connected-system-operations) (Connected System Operations)
@@ -144,4 +149,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.

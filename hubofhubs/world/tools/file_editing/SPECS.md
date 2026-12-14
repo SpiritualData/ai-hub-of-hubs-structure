@@ -37,7 +37,7 @@
 
 ### file-editing
 
-<!-- esoi-base: name=c8cf16c6 description=67be3465 purpose=785d3b6d approach=1c6ffb42 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=c3900637 parameters=f33c6944 inputs=40436d6b outputs=e9dcddff effects=1e99a5d0 problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ea9c8f2c usage_notes=8f6dbd32 interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a delegates_to=30101b91 milestones_sentence=0a51a4fc -->
+<!-- esoi-base: name=c8cf16c6 description=67be3465 purpose=785d3b6d approach=1c6ffb42 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=f33c6944 inputs=40436d6b outputs=e9dcddff effects=1e99a5d0 problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ea9c8f2c usage_notes=8f6dbd32 interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a delegates_to=30101b91 milestones_sentence=0a51a4fc -->
 
 > Chosen now: [One-call file edit](#file-editingfast_edit) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -54,7 +54,7 @@
 **Measures of success**: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness.
 
 **Milestones**:
-- coding-goal-counts
+- coding-goal-counts [metric=metric-file-editing@tier-5]
   - **Sentence**: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-file-editing).
 
 **Parameters**: model, max_turns, run_id and context_preamble, all optional; the writer the arm may use is a constructor argument.
@@ -126,7 +126,7 @@
 
 ### metric-file-editing
 
-<!-- esoi-base: name=f0321547 purpose=ca1aba54 record=ac9423fd limitations=34391fb3 cascading_conditionals=4f9b7ae6 cascading_conditionals_when=22ba423a solution_ids=9c299107 ideal_ids=38294d4e command=ce2f0d65 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: name=f0321547 purpose=ca1aba54 record=ac9423fd limitations=34391fb3 cascading_conditionals=652c1745 cascading_conditionals_when=22ba423a solution_ids=9c299107 ideal_ids=38294d4e command=ce2f0d65 parent_metric_ids=dccdef10 -->
 
 **Name**: Goal met by its own tests
 
@@ -145,9 +145,9 @@
   - **When**: graded public evidence for the arms exists at grade C or better
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:

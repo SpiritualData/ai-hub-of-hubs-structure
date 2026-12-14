@@ -93,7 +93,7 @@
 
 ### hideal-hubs-combined-per-integration
 
-<!-- esoi-base: name=27ee88ae principle=9a40fbb9 state_description=de8bdb12 hints_of_measurement=73538626 problem_ids=88d98742 parent_ideal_ids=d27c0117 -->
+<!-- esoi-base: name=27ee88ae principle=9a40fbb9 state_description=de8bdb12 hints_of_measurement=73538626 problem_ids=88d98742 solution_ids=45a229d5 parent_ideal_ids=d27c0117 -->
 
 **Name**: Every connected app fully usable
 
@@ -106,10 +106,11 @@
 **Problem ids**:
 - [hprob-one-integration-needs-several-hubs](#hprob-one-integration-needs-several-hubs) (One integration needs several hubs)
 
+**Solution ids**:
+- [hands](#hands) (Hands)
+
 **Parent ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
-
-> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids.
 
 ### hideal-enduring-integrations-reach-the-ai
 
@@ -136,7 +137,7 @@
 
 ### hands
 
-<!-- esoi-base: name=6b720477 description=937fbc1b purpose=609810a2 approach=1996314d out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=507d3c71 parameters=903ea500 inputs=d8504771 outputs=d525ebfd effects=db60b0a6 problem_ids=72cf4a45 ideal_ids=b01bb854 metric_ids=501525cb implementations=e97f68d0 usage_notes=5ec7a5ac interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb delegates_to=1376f3bd milestones_sentence=19cfb3a5 -->
+<!-- esoi-base: name=6b720477 description=937fbc1b purpose=609810a2 approach=1996314d out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=d8504771 outputs=d525ebfd effects=db60b0a6 problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 usage_notes=5ec7a5ac interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb delegates_to=1376f3bd milestones_sentence=19cfb3a5 -->
 
 > Chosen now: [Declared and used](#handsdeclared_and_used) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -153,7 +154,7 @@
 **Measures of success**: Per-integration code changes (target 0); days from a hub listing an integration to a user connecting it; credential isolation checks all pass.
 
 **Milestones**:
-- declared-enterprise-integratio
+- declared-enterprise-integratio [metric=metric-integration-added-with-zero-code@tier-2]
   - **Sentence**: A declared enterprise integration is reachable by the AI and used (metric-integration-added-with-zero-code).
 
 **Parameters**: None.
@@ -173,6 +174,7 @@
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [hideal-enduring-integrations-reach-the-ai](#hideal-enduring-integrations-reach-the-ai) (Enduring integrations reach the AI)
+- [hideal-hubs-combined-per-integration](#hideal-hubs-combined-per-integration) (Every connected app fully usable)
 
 **Metric ids**:
 - [metric-hands-integrations-used](#metric-hands-integrations-used) (Declared integrations are reachable and used)

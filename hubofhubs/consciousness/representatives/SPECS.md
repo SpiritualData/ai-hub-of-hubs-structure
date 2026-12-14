@@ -8,13 +8,13 @@
 
 ### representatives
 
-<!-- esoi-base: name=adf62c91 description=1b1ca466 purpose=fe38ce02 approach=7ab4220e out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=352fe44b parameters=903ea500 inputs=f8f14bcc outputs=c5553ae1 effects=f798d6d9 problem_ids=be4adb07 ideal_ids=965eb8e0 metric_ids=0da8c35c implementations=0f30a744 usage_notes=744660f9 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c delegates_to=1edc87a7 milestones_sentence=47022bc7 -->
+<!-- esoi-base: name=adf62c91 description=2fdd2eab purpose=fe38ce02 approach=7ab4220e out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=44c88c63 parameters=903ea500 inputs=f8f14bcc outputs=e3834a07 effects=f798d6d9 problem_ids=0da382c3 ideal_ids=12c137d8 metric_ids=0da8c35c implementations=0f30a744 usage_notes=744660f9 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c delegates_to=1edc87a7 milestones_sentence=7d650a32 -->
 
 > Chosen now: [Declared authority](#representativesdeclared_authority) (it is the one selected).
 
 **Name**: Representatives
 
-**Description**: One continuous identity for each AI representative, whether it stands for a real person or is a character of its own: who it is, the authority it holds and whose data it may read, carried into every request and its sub-goals.
+**Description**: One continuous identity for each AI representative, whether it stands for a real person or is a character of its own: who it is, its background, the authority it holds, whose data it may read and the feedback its person has given, carried into every request, every sub-goal and every judgement made on that person's behalf.
 
 **Purpose**: Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 
@@ -25,14 +25,16 @@
 **Measures of success**: A representative carries its own identity and authority, with or without a person behind it.
 
 **Milestones**:
-- representative-carries-its
+- carries-background-and-feedback [metric=metric-representatives@tier-2]
+  - **Sentence**: A representative hands its background and its person's earlier feedback to any part that judges or acts on that person's behalf, and none of another's.
+- representative-carries-its [metric=metric-representatives@tier-2]
   - **Sentence**: A representative carries its own identity and authority, never another's, with or without a person behind it (metric-representatives).
 
 **Parameters**: None.
 
 **Inputs**: A representative id, and the person asking when there is one.
 
-**Outputs**: The representative's identity, authority, data scope and preferences for the request.
+**Outputs**: The representative's identity, background, authority, data scope, preferences and the feedback its person has given, for the request.
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
@@ -41,10 +43,12 @@
 - [hprob-ai-asks-on-one-fixed-rule](../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)
 - [hprob-a-representative-forgets-its-own-past](../SPECS.md#hprob-a-representative-forgets-its-own-past) (A representative forgets its own past)
+- [hprob-judgement-built-into-each-method-and-product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
 
 **Ideal ids**:
 - [hideal-asked-only-when-the-person-would-want-it](../SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
 - [hideal-a-representative-is-one-continuous-self](../SPECS.md#hideal-a-representative-is-one-continuous-self) (One continuous representative)
+- [hideal-shared-measured-judgement](../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
 - [metric-representatives](#metric-representatives) (One identity and authority per representative)

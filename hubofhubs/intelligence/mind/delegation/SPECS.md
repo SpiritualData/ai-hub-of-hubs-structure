@@ -60,7 +60,7 @@
 
 ### delegation
 
-<!-- esoi-base: name=a6d910ba description=4e580e22 purpose=af7139aa approach=38e9d9e6 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=64c92138 parameters=903ea500 inputs=ed29ddc7 outputs=b11005e6 effects=f798d6d9 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 usage_notes=87f08ee3 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c delegates_to=7cf75720 milestones_sentence=d964d35d -->
+<!-- esoi-base: name=a6d910ba description=4e580e22 purpose=af7139aa approach=38e9d9e6 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=08b65230 parameters=903ea500 inputs=ed29ddc7 outputs=b11005e6 effects=f798d6d9 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 usage_notes=87f08ee3 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c delegates_to=7cf75720 milestones_sentence=d964d35d -->
 
 > Chosen now: [Route to Tools and Science](#delegationto_tools) (it is the one selected).
 
@@ -77,7 +77,7 @@
 **Measures of success**: Each handoff names the authority it carries and a done-standard, and work is handed on only when necessary.
 
 **Milestones**:
-- handoff-names-authority
+- handoff-names-authority [metric=metric-work-delegation@tier-2]
   - **Sentence**: Each handoff names the authority it carries and a done-standard, and work is handed on only when necessary (authoritative metric metric-work-delegation).
 
 **Parameters**: None.

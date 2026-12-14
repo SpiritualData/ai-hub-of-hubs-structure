@@ -1,8 +1,20 @@
 """Feedback Learning proposes one scoped edit for feedback that names its target, and ESOI Application applies it through the Consciousness flow."""
+import json
+
 from hubofhubs.consciousness.feedback_learning.propose import KeptNote, ScopedRecordEdit
+from hubofhubs.consciousness.feedback_learning.recognised_correction import RecognisedCorrection
 from hubofhubs.consciousness.flow import ConsciousnessComposition
 from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit
+
+SPECS = [{"id": "sol-a", "kind": "solution", "name": "Solution A", "text": "Answers plainly."}]
+
+
+def canned(responses):
+    """A scripted ``ask``: the first call sees ``Person's message`` in its prompt and gets ``responses[0]``; any later call gets ``responses[1]``."""
+    def ask(prompt):
+        return json.dumps(responses[0] if "Person's message" in prompt else responses[1])
+    return ask
 
 FEEDBACK = {"text": "too long", "about": "profile-p1", "field": "concision", "to": "short", "concerns": "quality_profile"}
 
@@ -74,3 +86,61 @@ def test_an_ask_policy_proposal_is_applied_to_the_persons_policy_and_judgment_ca
     mail = {"severity": "high", "reason": "sends", "risk_class": "sending"}
     assert SeverityPolicy({"p1": row}).decide(mail, "p1")["decision"] == "proceed"          # mail to the team is no longer asked about
     assert SeverityPolicy({"p1": row}).decide(dict(mail, risk_class="payment"), "p1")["decision"] == "ask"       # another class still is
+
+
+def test_an_unreadable_reply_or_a_low_confidence_reply_proposes_nothing():
+    arm = RecognisedCorrection(None)
+    assert arm.recognise("x", "y", ask=lambda p: "not json")["is_correction"] is False
+    low = canned([{"is_correction": True, "correction": "say less", "confidence": 0.4}, {}])
+    out = arm.recognise("too long", "a long answer", ask=low)
+    assert out["is_correction"] is False and out["edit"] is None
+
+
+def test_a_message_the_model_says_corrects_nothing_proposes_nothing():
+    arm = RecognisedCorrection(None)
+    reply = canned([{"is_correction": False, "correction": "", "confidence": 0.9}, {}])
+    out = arm.recognise("thanks", "an answer", ask=reply)
+    assert out == {"is_correction": False, "correction": "", "edit": None, "knowledge": None, "ratings": [], "person": ""}
+
+
+def test_a_correction_with_no_specifications_is_recognised_but_proposes_no_edit():
+    arm = RecognisedCorrection(None)
+    reply = canned([{"is_correction": True, "correction": "say less", "confidence": 0.9}, {}])
+    out = arm.recognise("too long", "a long answer", person="p1", ask=reply)
+    assert out["is_correction"] is True and out["correction"] == "say less" and out["edit"] is None and out["knowledge"] is None
+
+
+def test_a_correction_with_specifications_names_the_one_that_allowed_the_mistake_and_a_knowledge_item():
+    arm = RecognisedCorrection(None)
+    reply = canned([{"is_correction": True, "correction": "say less", "confidence": 0.9},
+                    {"specification_id": "sol-a", "field": "approach", "value": "Be concise.", "knowledge": "Readers want brevity."}])
+    out = arm.recognise("too long", "a long answer", person="p1", specifications=SPECS, ask=reply)
+    assert out["edit"] == {"kind": "spec_edit", "target": "sol-a", "field": "approach", "value": "Be concise.", "scope": "p1", "reason": "say less"}
+    assert out["knowledge"] == {"claim": "Readers want brevity.", "kind": "correction", "source": "p1", "solution_ids": ["sol-a"]}
+    assert out["ratings"] == []
+
+
+def test_a_specification_id_outside_the_list_given_proposes_no_edit():
+    arm = RecognisedCorrection(None)
+    reply = canned([{"is_correction": True, "correction": "say less", "confidence": 0.9},
+                    {"specification_id": "sol-nope", "field": "approach", "value": "Be concise."}])
+    out = arm.recognise("too long", "a long answer", specifications=SPECS, ask=reply)
+    assert out["edit"] is None
+
+
+def test_a_scale_given_by_the_caller_produces_ratings_and_none_given_produces_none():
+    arm = RecognisedCorrection(None)
+    reply = canned([{"is_correction": True, "correction": "say less", "confidence": 0.9},
+                    {"specification_id": "sol-a", "field": "approach", "value": "Be concise.", "knowledge": "k",
+                     "ratings": [{"specification_id": "sol-a", "rating": "trial"}]}])
+    out = arm.recognise("too long", "a long answer", specifications=SPECS, scale=["trial", "tier-2"], ask=reply)
+    assert out["ratings"] == [{"specification_id": "sol-a", "rating": "trial"}]
+    no_scale = arm.recognise("too long", "a long answer", specifications=SPECS, ask=reply)
+    assert no_scale["ratings"] == []
+
+
+def test_a_blank_message_is_not_a_correction_and_makes_no_call():
+    arm = RecognisedCorrection(None)
+    calls = []
+    out = arm.recognise("  ", "an answer", ask=lambda p: calls.append(p) or "{}")
+    assert out["is_correction"] is False and calls == []

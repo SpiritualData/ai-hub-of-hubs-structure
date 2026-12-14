@@ -11,6 +11,7 @@ EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile
             "implementation_edit": "implementations"}
 ADDING = ("record_add", "milestone_add")
 ADDABLE = ("problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
+WORK_EDIT = "milestone_work"
 EM_DASH = "—"
 
 
@@ -67,8 +68,11 @@ class RecordFieldEdit:
         edit = dict(change.get("edit") or change)
         subject = str(change.get("subject") or edit.get("subject") or "")
         kind = str(edit.get("kind") or "")
+        by, replace_human = str(edit.get("by") or "ai"), bool(edit.get("replace_human", False))
         if kind in ADDING:
             return self.add(subject, kind, edit)
+        if kind == WORK_EDIT:
+            return self.work(subject, edit, by)
         table = EDITABLE.get(kind)
         if table is None:
             return refused("the change kind " + repr(edit.get("kind")) + " is not an edit to a spec, a metric or a quality profile")
@@ -85,8 +89,20 @@ class RecordFieldEdit:
             return refused("the new value is empty")
         if EM_DASH in str(value):
             return refused("the new value carries an em dash")
-        answer = self.source.apply({"op": "set", "subject": subject, "table": table, "target": str(edit["target"]), "field": field, "value": value})
+        answer = self.source.apply({"op": "set", "subject": subject, "table": table, "target": str(edit["target"]), "field": field, "value": value,
+                                     "by": by, "replace_human": replace_human})
         return report(answer, {"table": table, "target": str(edit["target"]), "field": field, "after": value})
+
+    def work(self, subject: str, edit: Mapping[str, Any], by: str) -> Dict[str, Any]:
+        """A ``milestone_work`` edit: rewrites a milestone's latest work and artifacts whole; neither needs ``replace_human``."""
+        target = str(edit.get("target") or "")
+        if "#" not in target:
+            return refused("a milestone_work edit names its target as <solution id>#<milestone key>, not " + repr(target))
+        work = edit.get("work")
+        if work is not None and not str(work).strip():
+            return refused("the new latest work is empty")
+        answer = self.source.apply({"op": "milestone_work", "subject": subject, "target": target, "work": work, "artifacts": edit.get("artifacts"), "by": by})
+        return report(answer, {"table": "milestone_work", "target": target, "field": "latest_work", "after": work})
 
     def add(self, subject: str, kind: str, edit: Mapping[str, Any]) -> Mapping[str, Any]:
         """Ensure-one: the record (or milestone) named by ``key`` exists afterwards, created if it was not there and left alone if it was."""

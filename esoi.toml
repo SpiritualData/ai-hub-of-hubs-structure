@@ -513,6 +513,12 @@ component = "solution_relevance"
 share = 0.50
 
 # muscle-memory: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
+[balance.simulated_people]
+# The offline stage checks the spread of a cast with no model call: accuracy leads, and a case is worth at most a tenth of a cent and a second (the library's default weights, fixed before any arm was scored).
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
 [balance.muscle_memory]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001

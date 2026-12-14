@@ -152,7 +152,9 @@ def missing_same_model_runs(rows: Dict[str, Dict[Any, Dict[str, Any]]]) -> List[
             for i, a in enumerate(names) for b in names[i + 1:] if not models[a] & models[b]]
 
 
-def measured_choice(declared: Iterable[str], snapshot: Dict[str, Any]) -> Optional[ArmChoice]:
+def measured_choice(declared: Iterable[str], snapshot: Dict[str, Any], in_use: str = "") -> Optional[ArmChoice]:
+    """The eligible arm the cascade chooses. ``in_use`` is the arm running now (else the snapshot's ``in_use``): it is kept until it too is measured at the
+    latest tier run, and an arm that only leads at an earlier tier never wins by that."""
     from esoi.optimization.leaderboard import cascade_stages
     from esoi.optimization.leaderboard.stage_standings import Standing, decide
     stages, problems = cascade_stages.parse(snapshot.get("cascade", ""))
@@ -160,7 +162,7 @@ def measured_choice(declared: Iterable[str], snapshot: Dict[str, Any]) -> Option
         return None
     standing = {arm: Standing(arm, rows={int(i): row for i, row in by_stage.items()})
                 for arm, by_stage in (snapshot.get("rows") or {}).items() if eligible(arm, declared)}
-    decision = decide(stages, {a: s for a, s in standing.items() if s.rows})
+    decision = decide(stages, {a: s for a, s in standing.items() if s.rows}, incumbent=in_use or str(snapshot.get("in_use") or ""))
     if not decision.winner:
         return None
     row = standing[decision.winner].rows.get(decision.stage) or max(standing[decision.winner].rows.items())[1]
@@ -239,7 +241,8 @@ def stage_choice(declared: Iterable[str], stages: Dict[str, Any]) -> Optional[Ar
 
 
 def choose_agent_arm(declared: Iterable[str], *, difficulty: str = "", snapshot: Optional[Dict[str, Any]] = None,
-                     priors: Optional[List[Dict[str, str]]] = None, ideas: Optional[List[Dict[str, str]]] = None) -> Optional[ArmChoice]:
+                     priors: Optional[List[Dict[str, str]]] = None, ideas: Optional[List[Dict[str, str]]] = None,
+                     in_use: str = "") -> Optional[ArmChoice]:
     """The arm for a consumer holding credentials for ``declared`` providers, or None when it can run no arm. ``difficulty`` names a kind
     of work measured on its own metric (``KINDS``, e.g. ``"hard"``): its best measured eligible arm is chosen when there is one, else the
     choice for ordinary work."""
@@ -250,12 +253,12 @@ def choose_agent_arm(declared: Iterable[str], *, difficulty: str = "", snapshot:
         return staged
     kind = (snapshot.get("kinds") or {}).get((difficulty or "").strip().lower())
     if kind:
-        chosen = measured_choice(declared, kind)
+        chosen = measured_choice(declared, kind, in_use)
         if chosen is not None:
             chosen.reason = f"for {difficulty} work: {chosen.reason}"
             chosen.kind = difficulty.strip().lower()
             return chosen
-    return (measured_choice(declared, snapshot)
+    return (measured_choice(declared, snapshot, in_use)
             or prior_choice(declared, read_rows(PRIORS) if priors is None else priors, snapshot.get("balance"))
             or idea_choice(declared, read_rows(IDEAS) if ideas is None else ideas))
 

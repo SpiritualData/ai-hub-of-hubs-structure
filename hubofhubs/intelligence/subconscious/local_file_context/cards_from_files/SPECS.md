@@ -26,7 +26,7 @@
 - [cards-from-files](#cards-from-files) (Cards From Files)
 
 **Ideal ids**:
-- [hideal-cards-proportionate-and-current](../../../../body/SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
+- [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
 
 **Parent problem ids**:
 - [HP2](../../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -37,7 +37,7 @@
 
 ### cards-from-files
 
-<!-- esoi-base: name=933c1d5a description=0063a6fd purpose=78107884 approach=f3162d44 out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=1e847f38 knowledge=a6febe79 parameters=a2e3c319 inputs=7366cfd3 outputs=5c5e50b2 effects=2b6961be problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 usage_notes=f97ce4a9 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 delegates_to=4c1f88ec milestones_sentence=062187c9 -->
+<!-- esoi-base: name=933c1d5a description=0063a6fd purpose=78107884 approach=f3162d44 out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=a6febe79 parameters=a2e3c319 inputs=7366cfd3 outputs=5c5e50b2 effects=2b6961be problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 usage_notes=f97ce4a9 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 delegates_to=4c1f88ec milestones_sentence=062187c9 -->
 
 > Chosen now: [Import graph topic cards](#cards-from-filesimport_graph_topic_cards) (it is the one selected and the metric determines it best, 112 of 252 cases).
 
@@ -54,7 +54,7 @@
 **Measures of success**: The files a piece of work needed are inside the first cards the fixed selector picks, with little noise and with files of more than one folder bundled when the task spans them, from a store of at most 0.25 cards per file, at a price per build a team would pay.
 
 **Milestones**:
-- selected-builder-s
+- selected-builder-s [metric=metric-cards-from-files@tier-5]
   - **Sentence**: The selected builder's balanced score on the mixed pinned cases is at least that of every free topic builder, with a store far below one card per file (metric-cards-from-files).
 
 **Knowledge**:
@@ -75,7 +75,7 @@
 - [hprob-files-without-cards](#hprob-files-without-cards) (Files without cards)
 
 **Ideal ids**:
-- [hideal-cards-proportionate-and-current](../../../../body/SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
+- [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
 
 **Metric ids**:
 - [metric-cards-from-files](#metric-cards-from-files) (Balanced score of a builder's cards on file-finding, topic and orientation ca...)
@@ -247,7 +247,7 @@
 
 ### metric-cards-from-files
 
-<!-- esoi-base: name=4e9367a2 purpose=9c4cdd9b record=fec09144 limitations=8fe5d8bb cascading_conditionals=c0903f7c cascading_conditionals_when=2a28385d solution_ids=4871c0da ideal_ids=3b2d9513 command=e272d93e parent_metric_ids=5c0b922b -->
+<!-- esoi-base: name=4e9367a2 purpose=9c4cdd9b record=fec09144 limitations=8fe5d8bb cascading_conditionals=b7e9d1e2 cascading_conditionals_when=2a28385d solution_ids=4871c0da ideal_ids=3b2d9513 command=e272d93e parent_metric_ids=5c0b922b -->
 
 **Name**: Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size
 
@@ -264,16 +264,16 @@
   - **When**: the builders that call no model, and the replay of the saved paid build, build cards for the pinned corpus and the fixed selector ranks every case of the mix: seconds, and the stage to iterate in
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a builder that calls a model beat the best free arm on the free stage: it builds cards for the pinned corpus, with a cassette of its model calls where the harness offers one, and the cards and the ranking of one case are read by hand
-- sample [sample=sample:10 | real=yes | gate=competitive]
+- sample [sample=sample:10 | real=yes | gate=competitive | tier=4]
   - **When**: the one-case stage passed: the same build ranks a sample of cases spread over the areas of the code
-- whole [sample=full | real=yes | gate=competitive]
+- whole [sample=full | real=yes | gate=competitive | tier=5]
   - **When**: one full paid run, only for a variant that beat the best free arm on the sample, compared on the same number with every other builder
 
 **Solution ids**:
 - [cards-from-files](#cards-from-files) (Cards From Files)
 
 **Ideal ids**:
-- [hideal-cards-proportionate-and-current](../../../../body/SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
+- [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
 
 **Command**: esoi run cards_from_files --impl llm_topic_cards; esoi run cards_from_files --impl topic_cards_replay; esoi run cards_from_files --impl cochange_topic_cards; esoi run cards_from_files --impl import_graph_topic_cards; esoi run cards_from_files --impl file_plus_topic_cards; esoi run cards_from_files --impl per_file_symbols; esoi run cards_from_files --impl graphify_files
 

@@ -8,7 +8,7 @@
 
 ### guidance
 
-<!-- esoi-base: name=10af9928 description=7b10c02f purpose=51286321 approach=33d981bd out_of_scope=44f3099e measures_of_success=923040ac milestones=93e47643 parameters=903ea500 inputs=bd1eea11 outputs=475a61f0 effects=f798d6d9 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 usage_notes=b35e9780 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be delegates_to=819d3d74 milestones_sentence=fbc5ba0c -->
+<!-- esoi-base: name=10af9928 description=7b10c02f purpose=51286321 approach=33d981bd out_of_scope=44f3099e measures_of_success=923040ac milestones=4cdae450 parameters=903ea500 inputs=bd1eea11 outputs=475a61f0 effects=f798d6d9 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 usage_notes=b35e9780 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be delegates_to=819d3d74 milestones_sentence=fbc5ba0c -->
 
 > Chosen now: [Rule gate](#guidancerule_gate) (it is the one selected and the metric determines it best, 24 of 24 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: A nudge is infrequent and moves the Planner toward the longer-term outcome.
 
 **Milestones**:
-- nudge-infrequent-moves
+- nudge-infrequent-moves [metric=metric-planner-guidance@tier-2]
   - **Sentence**: A nudge is infrequent and moves the Planner toward the longer-term outcome (authoritative metric metric-planner-guidance).
 
 **Parameters**: None.
@@ -86,7 +86,7 @@
 **Artifacts**:
 - [hubofhubs/intelligence/higher_mind/guidance/nudging.py](nudging.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
 
 ### guidance:overlap_only
 
@@ -105,11 +105,13 @@
 **Artifacts**:
 - [hubofhubs/intelligence/higher_mind/guidance/nudging.py](nudging.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+## Baselines
 
 ### guidance:always_nudge
 
-<!-- esoi-base: solution_id=f8aac527 name=5c51e1af description=c27b3b88 advantages=c49e8b91 disadvantages=b2b403c5 artifacts=a9e61eb2 -->
+<!-- esoi-base: solution_id=f8aac527 name=5c51e1af description=c27b3b88 advantages=c49e8b91 disadvantages=b2b403c5 artifacts=a9e61eb2 baseline=4ac5034a -->
 
 **Solution id**: [guidance](#guidance) (Guidance)
 
@@ -123,6 +125,8 @@
 
 **Artifacts**:
 - [hubofhubs/intelligence/higher_mind/guidance/nudging.py](nudging.py)
+
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

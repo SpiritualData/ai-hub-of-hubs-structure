@@ -8,7 +8,7 @@
 
 ### learning
 
-<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=17eed53d knowledge=c0a3fac5 parameters=1c5fbd4e inputs=4052ae6e outputs=6f104c9b effects=240c690f problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b usage_notes=64247582 interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
+<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=c0a3fac5 parameters=1c5fbd4e inputs=4052ae6e outputs=6f104c9b effects=240c690f problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b usage_notes=64247582 interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
 
 > Chosen now: [Systematic review](#learningsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 
@@ -25,11 +25,11 @@
 **Measures of success**: Every investigation record has the parts its size requires; every item is graded by the rule; every candidate has a decision; every finding is applied or marked not applied; research is inside its revisit date.
 
 **Milestones**:
-- seat-s-last
+- seat-s-last [metric=metric-learning@tier-4]
   - **Sentence**: Every seat's last_researched is inside the 90-day refresh window (metric-learning).
-- investigation-record-review
+- investigation-record-review [metric=metric-learning@tier-4]
   - **Sentence**: An investigation record (a review) has every part of its size, counted exclusions with reasons, grades by the rule, unknowns stated, a decision for each candidate and a revisit date (metric-learning, stage offline).
-- real-quick-review
+- real-quick-review [metric=metric-learning@tier-4]
   - **Sentence**: A real quick review on the subscription fast tier returns such a record (stage one).
 
 **Knowledge**:
@@ -45,15 +45,15 @@
 **Effects**: Searches through Web Search and The Science and, with use_model, makes at most two fast tier model calls; writes nothing (investigation_store.store writes the record beside the registry).
 
 **Problem ids**:
-- [HP3](../../body/SPECS.md#hp3) (Picks go out of date)
+- [HP3](../../SPECS.md#hp3) (Picks go out of date)
 - [hprob-public-evals-relied-on-singly](../SPECS.md#hprob-public-evals-relied-on-singly) (One public benchmark trusted alone)
 - [hprob-one-best-pick-ignores-circumstance](../SPECS.md#hprob-one-best-pick-ignores-circumstance) (Best pick ignores circumstance)
 - [hprob-research-is-left-in-the-chat](../SPECS.md#hprob-research-is-left-in-the-chat) (Research that decides a part is left in the chat)
 
 **Ideal ids**:
 - [HI3](../../SPECS.md#hi3) (Always current)
-- [hideal-common-sense-metrics-with-sourced-stages](../../body/SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
-- [hideal-best-in-circumstance-with-variants](../../body/SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
+- [hideal-common-sense-metrics-with-sourced-stages](../../SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
+- [hideal-best-in-circumstance-with-variants](../../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 
 **Metric ids**:
 - [metric-learning](#metric-learning) (Research kept current and done as a review)
@@ -162,7 +162,7 @@
 
 ### metric-learning
 
-<!-- esoi-base: name=44d5ea18 purpose=776c407d record=3e98a213 limitations=2507c229 cascading_conditionals=ee69402e cascading_conditionals_when=0542e0c2 solution_ids=edd95740 ideal_ids=6faded02 command=c5f413a9 parent_metric_ids=9a16955d -->
+<!-- esoi-base: name=44d5ea18 purpose=776c407d record=3e98a213 limitations=2507c229 cascading_conditionals=3de98323 cascading_conditionals_when=0542e0c2 solution_ids=edd95740 ideal_ids=6faded02 command=c5f413a9 parent_metric_ids=9a16955d -->
 
 **Name**: Research kept current and done as a review
 
@@ -177,7 +177,7 @@
   - **When**: scripted fake search results, no model and no network
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: one real quick review on the subscription fast tier is hand-read
-- small [sample=sample:3 | real=yes | gate=competitive | max-age-days=90]
+- small [sample=sample:3 | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
 
 **Solution ids**:
@@ -213,7 +213,7 @@
 - [learning](#learning) (Learning)
 
 **Ideal ids**:
-- [hideal-common-sense-metrics-with-sourced-stages](../../body/SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
+- [hideal-common-sense-metrics-with-sourced-stages](../../SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
 
 **Command**: python3 -m pytest tests/test_public_benchmarks.py
 
@@ -242,7 +242,7 @@
 - [learning](#learning) (Learning)
 
 **Ideal ids**:
-- [hideal-best-in-circumstance-with-variants](../../body/SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
+- [hideal-best-in-circumstance-with-variants](../../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 
 **Command**: python3 -m pytest hubofhubs/world/tests/test_tiers.py
 

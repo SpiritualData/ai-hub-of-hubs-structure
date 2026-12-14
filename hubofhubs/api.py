@@ -63,6 +63,12 @@ NAMES = {
     "hubofhubs.body.muscle_memory.interface": (
         "Practicing",
     ),
+    "hubofhubs.body.muscle_memory.labeled_examples": (
+        "LabeledExamples", "examples_of",
+    ),
+    "hubofhubs.body.muscle_memory.offers": (
+        "available_operations", "offer_note",
+    ),
     "hubofhubs.body.intake_sources.interface": (
         "IntakeSourcing",
     ),
@@ -205,6 +211,12 @@ NAMES = {
     "hubofhubs.consciousness.representatives.stop_limits": (
         "resolve_stop_limits",
     ),
+    "hubofhubs.consciousness.simulated_people.interface": (
+        "Casting",
+    ),
+    "hubofhubs.consciousness.simulated_people.attribute_grid_cast": (
+        "AttributeGridCast", "spread", "coverage",
+    ),
     "hubofhubs.consciousness.request_intake.interface": (
         "RequestIntaking",
     ),
@@ -238,6 +250,9 @@ NAMES = {
     ),
     "hubofhubs.consciousness.feedback_learning.propose": (
         "ScopedRecordEdit", "SIGNALS",
+    ),
+    "hubofhubs.consciousness.feedback_learning.recognised_correction": (
+        "RecognisedCorrection",
     ),
     "hubofhubs.consciousness.ai_session_experience.terminal_experience.asks": (
         "error_block", "is_for_viewer",
@@ -404,6 +419,9 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.flow": (
         "CriticalThinkingComposition",
     ),
+    "hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier": (
+        "MilestoneTier", "metric_tiers",
+    ),
     "hubofhubs.intelligence.critical_thinking.metric_translation.interface": (
         "MetricTranslating",
     ),
@@ -431,6 +449,12 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.response_quality.link_guard": (
         "DEAD", "LinkGuard", "LinkPolicy", "OK", "UNKNOWN", "build_link_guard", "evidence_text", "normalize_url_for_match",
     ),
+    "hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating": (
+        "LevelledRating",
+    ),
+    "hubofhubs.intelligence.critical_thinking.response_quality.structure_callers": (
+        "ask_callable", "model_provider", "rate_specification", "scale_mapping", "search_judge",
+    ),
     "hubofhubs.intelligence.higher_mind.guidance.interface": (
         "Guiding",
     ),
@@ -442,6 +466,9 @@ NAMES = {
     ),
     "hubofhubs.intelligence.higher_mind.long_term_memory.recall": (
         "CardStoreRecall", "FileRecall", "RecentWindow",
+    ),
+    "hubofhubs.intelligence.higher_mind.objectives.next_milestone": (
+        "NextMilestone",
     ),
     "hubofhubs.intelligence.higher_mind.objectives.interface": (
         "Objectives",
@@ -662,13 +689,19 @@ NAMES = {
         "NearestCards",
     ),
     "hubofhubs.intelligence.subconscious.neural_pathways.interface": (
-        "Pathing",
+        "Pathing", "PathwayLog",
+    ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.file_pathway_log": (
+        "FilePathwayLog",
     ),
     "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway": (
         "NoPathway",
     ),
     "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths": (
         "StrengthenedPaths",
+    ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.turn_support": (
+        "entry_for", "read_ahead", "record_later", "run_ahead",
     ),
     "hubofhubs.self.assembler.interface": (
         "WholeAssembling",

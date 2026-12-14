@@ -60,41 +60,45 @@
 
 ### response-quality
 
-<!-- esoi-base: name=d76061a6 description=1455e73d purpose=b4207618 approach=1d57d0ea out_of_scope=41c55e50 measures_of_success=4d752d18 milestones=801e8280 parameters=903ea500 inputs=50355a23 outputs=fc96a17f effects=f798d6d9 problem_ids=a11e7c0d ideal_ids=e1634683 metric_ids=0694b7d1 implementations=fe0f76f3 usage_notes=269031dd interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=d26ac28f -->
+<!-- esoi-base: name=d76061a6 description=959abd06 purpose=65b267d0 approach=a53f47e9 out_of_scope=80bb344c measures_of_success=64bba9ff milestones=e0d244a5 parameters=903ea500 inputs=5c5ef9dd outputs=f3d7edac effects=f798d6d9 problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c usage_notes=234fea75 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=2a8003d3 -->
 
 > Chosen now: [Links held to their evidence](#response-qualityevidence_check) (it is the one selected). [Day counts that match the calendar](#response-qualitydate_arithmetic) is a challenger at free.
 
 **Name**: Response Quality
 
-**Description**: Judges a response against a quality profile: a named set of criteria with weights and target values. The profile is resolved for each request from the Representative, Guidance and Prioritization, and falls back to a default profile. Each arm judges one criterion and can also repair: links held to the evidence, figures held to the evidence, no em dash, and day counts that match the calendar.
+**Description**: Whatever is to be judged is judged by the asker's own criteria, never by a standard built into the judge: a person's quality profile for a reply, a metric's own questions and scale for a rating. Every judgement comes with a reason for each criterion and says who judged and from whose perspective, so it can be trusted, compared and overridden.
 
-**Purpose**: Judge a response against the quality profile that applies to this request.
+**Purpose**: Judge a piece of work against the criteria that apply to it.
 
-**Approach**: Resolve the profile, judge each criterion, and report one balanced score per profile.
+**Approach**: Resolve the criteria and the perspective to judge from, judge each criterion on its own stated scale with a reason, and report one weighted score with who judged.
 
-**Out of scope**: A person's own profile (Representatives own that), context-specific criteria (Guidance owns those), translating implied priorities into weights (Prioritization owns that), updating a profile from feedback (Feedback Learning owns that) and whether the goal was met (Goal Completion).
+**Out of scope**: Deciding what the criteria should be, and whether a goal was met.
 
-**Measures of success**: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.
+**Measures of success**: One balanced score for each quality profile, with the weights and targets fixed before any method is scored; and a rating on a stated scale that lands where the intent owner's own rating lands.
 
 **Milestones**:
-- balanced-score-quality
+- balanced-score-quality [metric=metric-response-quality@tier-2]
   - **Sentence**: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored (authoritative metric metric-response-quality).
+- rating-lands-with-owner [metric=metric-response-quality@tier-3]
+  - **Sentence**: A blind rating of one real specification on its metric's own scale lands within one level of the intent owner's rating on every question.
 
 **Parameters**: None.
 
-**Inputs**: A response, the evidence behind it and the resolved quality profile (the default profile when none is given).
+**Inputs**: The work, the evidence or context behind it, the criteria (a quality profile, or questions with weights and a scale whose levels are described), and the Representative whose perspective the judge takes.
 
-**Outputs**: The findings against each criterion of the profile; an empty list means the response held.
+**Outputs**: For a quality profile: the findings against each criterion (an empty list means the work held). For a scale with levels: a level and a one-sentence reason for each question, the weighted score, whether it passes, and who judged.
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Problem ids**:
 - [hprob-answers-outrun-their-evidence](../../SPECS.md#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
 - [hprob-one-quality-standard-for-everyone](#hprob-one-quality-standard-for-everyone) (Quality judged by one fixed standard)
+- [hprob-judgement-built-into-each-method-and-product](../../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
 
 **Ideal ids**:
 - [hideal-answers-stay-within-evidence](../../SPECS.md#hideal-answers-stay-within-evidence) (Answers stay within their evidence)
 - [hideal-quality-is-per-profile](#hideal-quality-is-per-profile) (Quality is judged per profile)
+- [hideal-shared-measured-judgement](../../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
 - [metric-response-quality](#metric-response-quality) (Balanced score of a response against its quality profile)
@@ -104,8 +108,9 @@
 - [date_arithmetic](#response-qualitydate_arithmetic) (Day counts that match the calendar)
 - [em_dash_free](#response-qualityem_dash_free) (No em dash)
 - [grounded_figures](#response-qualitygrounded_figures) (Figures held to their evidence)
+- [levelled_rating](#response-qualitylevelled_rating) (Rating on a stated scale)
 
-**Usage notes**: Each arm judges one criterion; the other criteria of the default profile have no arm yet. A consumer that wants a repair rather than a verdict imports the arm's functions by name from hubofhubs.api (remove_em_dashes, strip_unsupported, evidence_of, day_count_errors, relativize).
+**Usage notes**: A consumer that wants a repair and not only a verdict calls the repair of the criterion concerned.
 
 **Interface name**: ResponseJudging
 
@@ -202,11 +207,30 @@
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
+### response-quality:levelled_rating
+
+<!-- esoi-base: solution_id=8f52b97e name=07e7893b description=0fb740d2 advantages=7525e53e disadvantages=e8272e8e artifacts=6671cc1d -->
+
+**Solution id**: [response-quality](#response-quality) (Response Quality)
+
+**Name**: Rating on a stated scale
+
+**Description**: A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback.
+
+**Advantages**: Serves the idea, review and trial tiers of any metric in the metric's own words, so a rating means what the metric says it means. A rater that did not write the work can be asked for, which a writer rating its own work cannot give.
+
+**Disadvantages**: One model call for each rating. A rater that has seen the work or its author's reasoning is lenient.
+
+**Artifacts**:
+- [hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py](levelled_rating.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### metric-response-quality
 
-<!-- esoi-base: name=1c7dd223 purpose=4d752d18 record=b4846f03 limitations=45cdfce4 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=8f52b97e ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: name=1c7dd223 purpose=4d752d18 record=b4846f03 limitations=45cdfce4 cascading_conditionals=835af2bc cascading_conditionals_when=01364918 solution_ids=8f52b97e ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
 
 **Name**: Balanced score of a response against its quality profile
 
@@ -219,6 +243,8 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arm and its rivals were recorded on the same cases
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the cases without a model call pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [response-quality](#response-quality) (Response Quality)

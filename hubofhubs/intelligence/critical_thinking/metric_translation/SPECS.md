@@ -8,7 +8,7 @@
 
 ### metric-translation
 
-<!-- esoi-base: name=89558661 description=2ca6f27e purpose=969785a9 approach=9d98fc33 out_of_scope=0aa19608 measures_of_success=0889530d milestones=7ced6278 parameters=903ea500 inputs=6b0cd71a outputs=5305055a effects=f798d6d9 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=bbc2ae50 implementations=c5c12a3d usage_notes=6f4932b1 interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 delegates_to=c8501c90 milestones_sentence=7a81737f -->
+<!-- esoi-base: name=89558661 description=2ca6f27e purpose=c6d81ae9 approach=784108d4 out_of_scope=0aa19608 measures_of_success=0889530d milestones=0ead7be5 parameters=903ea500 inputs=6b0cd71a outputs=5305055a effects=f798d6d9 problem_ids=883c7c44 ideal_ids=f9bd618a metric_ids=bbc2ae50 implementations=a74ef9fe usage_notes=6f4932b1 interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 delegates_to=c8501c90 milestones_sentence=59bf0e51 -->
 
 > Chosen now: [Goal record with default budget](#metric-translationgoal_record) (it is the one selected).
 
@@ -16,16 +16,18 @@
 
 **Description**: Turns a request into a metric with a target value or an improvement, adjustable in real time, and applies the same step recursively to each sub-goal, rolling each up to its parent objective.
 
-**Purpose**: Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
+**Purpose**: Make what success means explicit and measurable, for a request or for a milestone.
 
-**Approach**: Turn a request into a metric with a target value or improvement and a budget on the goal record, and roll the target of a sub-goal up to its parent objective, adjustable while the work runs.
+**Approach**: Turn a statement of success into what would show it: for a request, a goal record with a metric, a target and a budget under its parent's; for a milestone, the tier of the metric that would show it met and a target time its containing milestone allows.
 
 **Out of scope**: Creating the specs (ESOI Application does that), keeping the objectives (Objectives does that) and checking the result (Goal Completion does that).
 
 **Measures of success**: A request is turned into a metric with a target value or improvement that a reviewer accepts.
 
 **Milestones**:
-- request-turned-into
+- milestone-translated [metric=metric-metric-translation@tier-2]
+  - **Sentence**: A milestone written in the owner's words is given the metric and tier that would show it met, and one that no metric measures is reported so.
+- request-turned-into [metric=metric-metric-translation@tier-2]
   - **Sentence**: A request is turned into a metric with a target value or improvement that a reviewer accepts (authoritative metric metric-metric-translation).
 
 **Parameters**: None.
@@ -38,15 +40,18 @@
 
 **Problem ids**:
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
+- [hprob-judgement-built-into-each-method-and-product](../../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
 
 **Ideal ids**:
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
+- [hideal-shared-measured-judgement](../../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
 - [metric-metric-translation](#metric-metric-translation) (A goal record with a target and a budget)
 
 **Implementations**:
 - [goal_record](#metric-translationgoal_record) (Goal record with default budget)
+- [milestone_tier](#metric-translationmilestone_tier) (Milestone sentence to metric and tier)
 
 **Usage notes**: `hubofhubs.run("metric-translation", {"request": ...})` returns the target, its done-standard and its budget.
 
@@ -83,6 +88,25 @@
 
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/metric_translation/translation.py](translation.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### metric-translation:milestone_tier
+
+<!-- esoi-base: solution_id=745f36ee name=6559f689 description=13442342 advantages=5ea2d30d disadvantages=0cdf45a3 artifacts=c8a067eb -->
+
+**Solution id**: [metric-translation](#metric-translation) (Metric Translation)
+
+**Name**: Milestone sentence to metric and tier
+
+**Description**: A model reads a milestone's sentence in the owner's words, the metrics of its solution with what each tier measures, and the milestone of the containing solution, and names the metric and tier that would show the milestone met and a target time, or says that no metric measures it yet.
+
+**Advantages**: An owner writes priorities in plain words and each one still counts toward a measurement, so the next thing to measure is always known.
+
+**Disadvantages**: One model call for each milestone. A milestone no metric measures needs a metric before it can be translated.
+
+**Artifacts**:
+- [hubofhubs/intelligence/critical_thinking/metric_translation/milestone_tier.py](milestone_tier.py)
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

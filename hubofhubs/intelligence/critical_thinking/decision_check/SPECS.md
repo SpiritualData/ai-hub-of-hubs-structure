@@ -108,7 +108,7 @@
 
 ### decision-check
 
-<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=539da47f knowledge=f0e8d662 parameters=0237fcbb inputs=cf186d69 outputs=004be0a6 effects=a3e92baf problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e usage_notes=5abcaaaa interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
+<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=f0e8d662 parameters=0237fcbb inputs=cf186d69 outputs=004be0a6 effects=a3e92baf problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e usage_notes=5abcaaaa interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
 
 > Chosen now: [Independent views, adjudicated on disagreement](#decision-checkagreement_check) (it is the one selected and the metric determines it best, 20 of 21 cases).
 
@@ -125,9 +125,9 @@
 **Measures of success**: The share of decisions right, the wrong decisions, the model calls per decision and the share of decisions the views agreed on.
 
 **Milestones**:
-- labelled-cases-agreement
+- labelled-cases-agreement [metric=metric-decision-check@tier-5]
   - **Sentence**: On the labelled cases the agreement check makes no more wrong decisions than the draft as given, within its call cap (authoritative metric metric-decision-check).
-- known-mistake-line
+- known-mistake-line [metric=metric-decision-check@tier-5]
   - **Sentence**: A known-mistake line is adopted only when this metric rises on held-out cases.
 
 **Knowledge**:
@@ -198,7 +198,7 @@
 **Uses solution ids**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
 
 ### decision-check:majority_vote
 
@@ -220,7 +220,7 @@
 **Uses solution ids**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
 
 ### decision-check:agreement_with_known_mistakes
 
@@ -242,7 +242,7 @@
 **Uses solution ids**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
 
 ### decision-check:single_verify
 
@@ -264,11 +264,13 @@
 **Uses solution ids**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
 
-> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent, Baseline.
+
+## Baselines
 
 ### decision-check:draft_as_given
 
-<!-- esoi-base: solution_id=73a7d628 name=98760123 description=e6c77870 advantages=aae50a1c disadvantages=10651538 artifacts=ab34ad6a -->
+<!-- esoi-base: solution_id=73a7d628 name=98760123 description=e6c77870 advantages=aae50a1c disadvantages=10651538 artifacts=ab34ad6a baseline=4ac5034a -->
 
 **Solution id**: [decision-check](#decision-check) (Decision Check)
 
@@ -283,13 +285,15 @@
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/decision_check/agreement.py](agreement.py)
 
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
+
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 
 ### metric-decision-check
 
-<!-- esoi-base: name=1f2bf93f purpose=aebea006 record=c969d127 limitations=00720fdc cascading_conditionals=4fabf92b cascading_conditionals_when=0bd92eaa solution_ids=73a7d628 ideal_ids=453a46e1 command=b6c8a8cc parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: name=1f2bf93f purpose=aebea006 record=c969d127 limitations=00720fdc cascading_conditionals=9d63bfe0 cascading_conditionals_when=0bd92eaa solution_ids=73a7d628 ideal_ids=453a46e1 command=b6c8a8cc parent_metric_ids=22b78ed3 -->
 
 **Name**: Decisions right within a call cap
 
@@ -306,9 +310,9 @@
   - **When**: the model-free floor was recorded on the cases
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end through a model-calling arm and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:

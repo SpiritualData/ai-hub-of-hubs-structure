@@ -106,6 +106,7 @@
    "response-writer": "hubofhubs",
    "role-understanding": "hubofhubs",
    "route-a-request": "hubofhubs",
+   "simulated-people": "hubofhubs",
    "solution-passes": "hubofhubs",
    "structure-in-conversation": "hubofhubs",
    "structure-in-view": "hubofhubs",
@@ -306,6 +307,7 @@
   },
   "modules": {
    "kept_note": "hubofhubs.consciousness.feedback_learning.propose",
+   "recognised_correction": "hubofhubs.consciousness.feedback_learning.recognised_correction",
    "scoped_record_edit": "hubofhubs.consciousness.feedback_learning.propose"
   }
  },
@@ -463,6 +465,7 @@
   },
   "modules": {
    "flat_list": "hubofhubs.intelligence.higher_mind.objectives.hierarchy",
+   "next_milestone": "hubofhubs.intelligence.higher_mind.objectives.next_milestone",
    "rolled_up": "hubofhubs.intelligence.higher_mind.objectives.hierarchy"
   }
  },
@@ -488,7 +491,8 @@
  "metric-translation": {
   "default": "goal_record",
   "modules": {
-   "goal_record": "hubofhubs.intelligence.critical_thinking.metric_translation.translation"
+   "goal_record": "hubofhubs.intelligence.critical_thinking.metric_translation.translation",
+   "milestone_tier": "hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier"
   }
  },
  "metric-upkeep": {
@@ -527,7 +531,8 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "declared_operations": "hubofhubs.body.muscle_memory.declared_operations"
+   "declared_operations": "hubofhubs.body.muscle_memory.declared_operations",
+   "labeled_examples": "hubofhubs.body.muscle_memory.labeled_examples"
   }
  },
  "nervous-system": {
@@ -657,7 +662,8 @@
    "date_arithmetic": "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic",
    "em_dash_free": "hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free",
    "evidence_check": "hubofhubs.intelligence.critical_thinking.response_quality.evidence_check",
-   "grounded_figures": "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding"
+   "grounded_figures": "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding",
+   "levelled_rating": "hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating"
   }
  },
  "response-writer": {
@@ -695,6 +701,12 @@
    "majority_floor": "hubofhubs.intelligence.mind.request_router.routing",
    "plan_derived": "hubofhubs.intelligence.mind.request_router.routing",
    "single_classifier": "hubofhubs.intelligence.mind.request_router.routing"
+  }
+ },
+ "simulated-people": {
+  "default": "attribute_grid_cast",
+  "modules": {
+   "attribute_grid_cast": "hubofhubs.consciousness.simulated_people.attribute_grid_cast"
   }
  },
  "solution-passes": {

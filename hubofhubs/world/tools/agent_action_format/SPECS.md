@@ -8,7 +8,7 @@
 
 ### agent-action-format
 
-<!-- esoi-base: name=f59382e0 description=80b5f17f purpose=a3e90e41 approach=5c02c246 out_of_scope=2ae6a3ed measures_of_success=334e103e milestones=d3df820f knowledge=79ebdb53 tags=5a941c38 parameters=787eeda0 inputs=77dcf1c0 outputs=f79bbf79 effects=7e6e9715 problem_ids=a306c817 ideal_ids=38294d4e metric_ids=930f202a implementations=b859dc40 usage_notes=bacf4371 interface_name=f82aca05 selected=09526e20 authoritative_metric_id=930f202a delegates_to=8905fe93 milestones_sentence=07d7b346 -->
+<!-- esoi-base: name=f59382e0 description=80b5f17f purpose=a3e90e41 approach=5c02c246 out_of_scope=2ae6a3ed measures_of_success=334e103e milestones=ba0e25a1 knowledge=79ebdb53 tags=5a941c38 parameters=787eeda0 inputs=77dcf1c0 outputs=f79bbf79 effects=7e6e9715 problem_ids=a306c817 ideal_ids=38294d4e metric_ids=930f202a implementations=b859dc40 usage_notes=bacf4371 interface_name=f82aca05 selected=09526e20 authoritative_metric_id=930f202a delegates_to=8905fe93 milestones_sentence=07d7b346 -->
 
 > Chosen now: [Either format](#agent-action-formatany_format) (it is the one selected and the metric determines it best, 15 of 15 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Every scripted reply, in every format, leaves the effect it states.
 
 **Milestones**:
-- scripted-reply-executed
+- scripted-reply-executed [metric=metric-agent-action-format@tier-3]
   - **Sentence**: Every scripted reply is executed with its intended effect in each format a model of a supported family emits (authoritative metric metric-agent-action-format).
 
 **Knowledge**: Anthropic documents its bash and text editor tools as client tools whose schema is built into the model, and says models tend to perform better with formats that match their training data (2025-09-11). Aider's own benchmark moved GPT-4 Turbo from 20 to 61 percent by changing only the edit format. A real lane run of the hub loop failed four times in part because the model wrote function-call markup instead of the text protocol, which the parser then ignored. OpenAI apply_patch (V4A) and Gemini CLI tools are researched and not built (registry area agent_action_format).
@@ -153,7 +153,7 @@
 
 ### metric-agent-action-format
 
-<!-- esoi-base: name=4d7f0bac purpose=19580b81 record=59ea5d94 limitations=3312f8f9 cascading_conditionals=8ed12646 cascading_conditionals_when=d6ff3761 solution_ids=fb0cd7ab ideal_ids=38294d4e command=aadcb1f2 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: name=4d7f0bac purpose=19580b81 record=59ea5d94 limitations=3312f8f9 cascading_conditionals=0f0629c6 cascading_conditionals_when=d6ff3761 solution_ids=fb0cd7ab ideal_ids=38294d4e command=aadcb1f2 parent_metric_ids=dccdef10 -->
 
 **Name**: Scripted actions executed as intended, per format
 
@@ -166,7 +166,7 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: hubofhubs/world/tools/agent_action_format/tests/test_agent_action_format.py passes
-- paid [real=yes]
+- paid [real=yes | tier=3]
   - **When**: tasks completed per arm on the same model are recorded in metric-delegated-agent-sessions and the format is the only difference between two arms
 
 **Solution ids**:

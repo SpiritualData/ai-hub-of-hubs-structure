@@ -204,7 +204,7 @@
 
 ### proactivity
 
-<!-- esoi-base: name=8526c706 description=b72aee90 purpose=bfc7d296 approach=e52c06ce out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=a5681302 parameters=903ea500 inputs=cb466727 outputs=81584795 effects=635ff77a problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 usage_notes=72542dcf interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 delegates_to=6cc82be0 milestones_sentence=e36ec83a -->
+<!-- esoi-base: name=8526c706 description=b72aee90 purpose=bfc7d296 approach=e52c06ce out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=fbe3843d parameters=903ea500 inputs=cb466727 outputs=81584795 effects=635ff77a problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 usage_notes=72542dcf interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 delegates_to=6cc82be0 milestones_sentence=e36ec83a -->
 
 > Chosen now: [Calendar periods and events](#proactivitycalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -221,7 +221,7 @@
 **Measures of success**: Let the system start its standing work when it is due, without being asked.
 
 **Milestones**:
-- let-system-start
+- let-system-start [metric=metric-proactivity@tier-2]
   - **Sentence**: Let the system start its standing work when it is due, without being asked. (authoritative metric metric-proactivity).
 
 **Parameters**: None.
@@ -405,7 +405,7 @@
 
 ### metric-standing-work-moves-its-metric
 
-<!-- esoi-base: name=d22faac0 purpose=733f2049 record=afea6e5a limitations=bca4abb7 cascading_conditionals=9b93dea6 cascading_conditionals_when=c43068b9 solution_ids=de30c929 ideal_ids=0e0d4ba7 command=c415fa80 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=d22faac0 purpose=733f2049 record=afea6e5a limitations=bca4abb7 cascading_conditionals=c930080f cascading_conditionals_when=c43068b9 solution_ids=de30c929 ideal_ids=0e0d4ba7 command=c415fa80 parent_metric_ids=991da9df -->
 
 **Name**: Standing work that moves its own metric
 
@@ -416,11 +416,11 @@
 **Limitations**: A run can move a count without moving the outcome, so the outcome is read beside it.
 
 **Cascading conditionals**:
-- instructions [sample=full | real=no | gate=all-pass]
+- instructions [sample=full | real=no | gate=all-pass | tier=1]
   - **When**: rate the standing instructions against the nine points of the standing work standard, one point each, 0 to 9, no run needed; proceed at 6 or more
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: one real run: its metric after differs from before through the run's own acts
-- recent [sample=sample:7 | real=yes | gate=competitive]
+- recent [sample=sample:7 | real=yes | gate=competitive | tier=4]
   - **When**: the share of the last 7 real runs whose metric moved, target five of seven
 
 **Solution ids**:
@@ -440,7 +440,7 @@
 
 ### metric-standing-instructions-stay-short-and-true
 
-<!-- esoi-base: name=371be3a4 purpose=ae019e79 record=a88f6381 limitations=49aed958 cascading_conditionals=40f96027 cascading_conditionals_when=28238738 solution_ids=de30c929 ideal_ids=e461e810 command=fcbc7ac1 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=371be3a4 purpose=ae019e79 record=a88f6381 limitations=49aed958 cascading_conditionals=17d85733 cascading_conditionals_when=28238738 solution_ids=de30c929 ideal_ids=e461e810 command=fcbc7ac1 parent_metric_ids=991da9df -->
 
 **Name**: Standing instructions stay short and true
 
@@ -451,13 +451,13 @@
 **Limitations**: Size is only a proxy for burden, and a short text can still be wrong, which is why the gates and the run metric are read beside it. Most of a text can be rules the person stated, which no edit may drop (quotation marks mark them, and instructions_lint.py reports their characters as quoted_characters). When quoted words are most of a text, its size score can stay low while every line the writer controls is needed, and the next step is to move the quoted rules a run needs only sometimes into the specification or index, where selection brings them in, not to trim more; arms of one text keep the same human words, so the factor still ranks them fairly, but its absolute value is not a grade of the writer. The reader factors depend on a reader, so two readers are used and the lower score kept. A rule's problem is judged from the text, not from the history that produced it.
 
 **Cascading conditionals**:
-- counted [sample=full | real=no | gate=all-pass]
+- counted [sample=full | real=no | gate=all-pass | tier=1]
   - **When**: size, log-like lines, addresses and em dash counted by instructions_lint.py, and the running text compared with its source file; pass with no em dash and the running text equal to the source
-- read [sample=full | real=no | gate=all-pass]
+- read [sample=full | real=no | gate=all-pass | tier=2]
   - **When**: two readers who did not write the text score factors 2 to 5 against the text and the files it points to and check the other two gates; the lower score is kept; proceed at 0.7 or more with every gate met
-- run [sample=sample:1 | real=yes | gate=all-pass]
+- run [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: the next real run after the change moves its own metric no less than the run before it
-- recent [sample=sample:7 | real=yes | gate=competitive]
+- recent [sample=sample:7 | real=yes | gate=competitive | tier=4]
   - **When**: the share of the last 7 real runs whose metric moved does not fall below its level before the change
 
 **Solution ids**:

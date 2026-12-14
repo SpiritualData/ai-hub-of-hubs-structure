@@ -46,14 +46,14 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Body (`the-body`)
 
-Let the hub apply to one particular system by declaring where its data lives, where its requests come from and which of its integrations the AI may use, and keep the run record, the configuration, the environment variables, the secrets and the stored authentication the tools need.
+Fit the hub to one particular system from that system's own declarations.
 
 - Out of scope: Reading or writing the data (a World tool does that), finding the right context for a request, and the tools of the outside.
 - Delegates to: the-world, the-intelligence
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system applies the hub to itself
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 72 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 76 more
 
 ### Top implementations of Body
 
@@ -71,7 +71,7 @@ Turn one request and what is known into a response that meets its goal.
 - Entry call: `hubofhubs.run("the-intelligence", ...)`
 - Selected implementation: How the AI processes information (`intelligence`)
 - Metric: A request is answered from what bears on it
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 307 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 319 more
 
 ### Top implementations of Intelligence
 
@@ -89,7 +89,7 @@ Keep the system aligned with the humans and policies it works for.
 - Entry call: `hubofhubs.run("the-consciousness", '')`
 - Selected implementation: Adapting to the humans the system works with (`consciousness`)
 - Metric: A representative asks when the person would want to be asked
-- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 183 more
+- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 189 more
 
 ### Top implementations of Consciousness
 
@@ -109,11 +109,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Intake Sources](body/intake_sources/README.md) (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
 - [Internal Context](body/internal_context/README.md) (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
 - [Muscle Memory](body/muscle_memory/README.md) (solution with implementations): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
-- [Feedback Learning](consciousness/feedback_learning/README.md) (solution with implementations): Make what went wrong once change behaviour afterwards: propose edits to specs, metrics and the datasets that measure them, which ESOI Application applies directly unless Judgment Calls decides to ask.
+- [Feedback Learning](consciousness/feedback_learning/README.md) (solution with implementations): Make what went wrong once change behaviour afterwards.
 - [Judgment Calls](consciousness/judgment_calls/README.md) (solution with implementations): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 - [Prioritization](consciousness/prioritization/README.md) (solution with implementations): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
 - [Representatives](consciousness/representatives/README.md) (solution with implementations): Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 - [Request Intake](consciousness/request_intake/README.md) (solution with implementations): Take in every request a person makes, once, from wherever the system listens.
+- [Simulated People](consciousness/simulated_people/README.md) (solution with implementations): Stand in for the people a measurement needs when the real ones cannot be asked.
 - [Nervous System](intelligence/nervous_system/README.md) (solution with implementations and parts below it): Send the top risk signals, most important first, before irreversible or person-owned steps, without slowing ordinary work and without routing.
 - [Proactivity](intelligence/proactivity/README.md) (solution with implementations): Let the system start its standing work when it is due, without being asked.
 - [Assembler](self/assembler/README.md) (solution with implementations): Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
@@ -124,11 +125,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Structure In View](consciousness/ai_session_experience/structure_in_view/README.md) (solution with implementations): Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 - [Terminal Experience](consciousness/ai_session_experience/terminal_experience/README.md) (solution with implementations): Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
 - [Decision Check](intelligence/critical_thinking/decision_check/README.md) (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
-- [ESOI Application](intelligence/critical_thinking/esoi_application/README.md) (solution with implementations): Apply a proposed edit to the system's own specs and metrics exactly as proposed: an AI is the author of the specs, and the edit is applied directly unless Judgment Calls decides to ask.
+- [ESOI Application](intelligence/critical_thinking/esoi_application/README.md) (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
 - [Goal Completion](intelligence/critical_thinking/goal_completion/README.md) (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
-- [Metric Translation](intelligence/critical_thinking/metric_translation/README.md) (solution with implementations): Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
+- [Metric Translation](intelligence/critical_thinking/metric_translation/README.md) (solution with implementations): Make what success means explicit and measurable, for a request or for a milestone.
 - [Metric Upkeep](intelligence/critical_thinking/metric_upkeep/README.md) (solution with implementations): Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
-- [Response Quality](intelligence/critical_thinking/response_quality/README.md) (solution with implementations): Judge a response against the quality profile that applies to this request.
+- [Response Quality](intelligence/critical_thinking/response_quality/README.md) (solution with implementations): Judge a piece of work against the criteria that apply to it.
 - [Solution Passes](intelligence/critical_thinking/solution_passes/README.md) (solution with implementations): Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 - [Structure in conversation](intelligence/critical_thinking/structure_in_conversation/README.md) (solution with implementations): Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
 - [Guidance](intelligence/higher_mind/guidance/README.md) (solution with implementations): Keep the Planner pointed at the longer-term outcome without taking over the request.
@@ -198,6 +199,8 @@ flowchart LR
 - Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
 - Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
 - Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 
 ## Ideals
 
@@ -207,6 +210,10 @@ flowchart LR
 - Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
+- Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 
 ## Where to go next
 
@@ -220,6 +227,7 @@ flowchart LR
 - Down: [hubofhubs/consciousness/prioritization](consciousness/prioritization/README.md)
 - Down: [hubofhubs/consciousness/representatives](consciousness/representatives/README.md)
 - Down: [hubofhubs/consciousness/request_intake](consciousness/request_intake/README.md)
+- Down: [hubofhubs/consciousness/simulated_people](consciousness/simulated_people/README.md)
 - Down: [hubofhubs/intelligence/nervous_system](intelligence/nervous_system/README.md)
 - Down: [hubofhubs/intelligence/proactivity](intelligence/proactivity/README.md)
 - Down: [hubofhubs/self/assembler](self/assembler/README.md)

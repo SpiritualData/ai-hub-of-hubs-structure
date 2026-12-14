@@ -8,7 +8,7 @@
 
 ### delegated-agent-sessions
 
-<!-- esoi-base: name=93c1fc9b description=35bc0838 purpose=a31aabce approach=85ef345e out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=c3900637 knowledge=3db61d9f tags=426364c2 parameters=196a5cc0 inputs=67dada49 outputs=e144c4b5 effects=1e99a5d0 problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca usage_notes=50720d16 interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 delegates_to=e7cd23c2 milestones_sentence=2ec7cbf5 -->
+<!-- esoi-base: name=93c1fc9b description=35bc0838 purpose=a31aabce approach=85ef345e out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=0cf9836d knowledge=3db61d9f tags=426364c2 parameters=196a5cc0 inputs=67dada49 outputs=e144c4b5 effects=1e99a5d0 problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca usage_notes=50720d16 interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 delegates_to=e7cd23c2 milestones_sentence=2ec7cbf5 -->
 
 > Chosen now: `native_tool_loop_runner@provider=anthropic,tier=fast` (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: A general task that is not coding counts as done only when the agent's final report holds every expected fact, the run says it met the goal and the files are unchanged.
 
 **Milestones**:
-- coding-goal-counts
+- coding-goal-counts [metric=metric-delegated-agent-sessions@tier-5]
   - **Sentence**: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-delegated-agent-sessions).
 
 **Knowledge**: A harness has parts that are not whole harnesses. Command execution and the action format are their own solutions (siblings in Tools). Folded here as arm features and metric stages, with the reason: working memory within a run (the hub loop's STATE block, the native session's task tools) and the cost basis (plain input plus output tokens and the CLI's own dollars, one basis for every arm) have no competing alternatives that stand alone; session persistence, resume, stop and steer belong to the session experience contract and the arms that implement it; approval of a risky step belongs to Judgment Calls; verification of a result belongs to Goal Completion and the hub's code check of written text, which the native arm uses after its session; which loop to start on is a cascade of arms, recorded as a specified alternative. Measured 2026-11-10 on the same model: see the changelog.
@@ -53,7 +53,7 @@
 - [hprob-model-writes-in-a-format-it-is-not-trained-on](../SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on) (A model is made to write its actions in a format it is not trained on)
 
 **Ideal ids**:
-- [hideal-cheap-fast-harness-with-ideal-context](../../../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-cheap-fast-harness-with-ideal-context](../../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Metric ids**:
 - [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard) (Hard deep work finished per cost and time (agent sessions))
@@ -309,7 +309,7 @@
 
 ### metric-harness-context-subagents-recursion-ranked
 
-<!-- esoi-base: name=4b6f75ba purpose=f0ac1342 record=8b738ced limitations=7bfb41b3 cascading_conditionals=dbcb1a85 cascading_conditionals_when=edb6669c solution_ids=2129ff3a ideal_ids=73ee30da command=5f59f6c7 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: name=4b6f75ba purpose=f0ac1342 record=8b738ced limitations=7bfb41b3 cascading_conditionals=823231f7 cascading_conditionals_when=edb6669c solution_ids=2129ff3a ideal_ids=73ee30da command=5f59f6c7 parent_metric_ids=322cdd3c -->
 
 **Name**: Harness, context, sub-agents and recursion ranked
 
@@ -328,14 +328,14 @@
   - **When**: the arm has an unexpired prior of grade C or better in public_priors.csv beside the solution, set by the prior rule of docs/explanation/public-evidence.md (direct or borrowed from a published live-benchmark row, never estimated); a prior orders unmeasured arms and never outranks a measured result
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real deep session runs end to end and is hand-read
-- depth [sample=full | real=yes | min-pass-rate=0.8 | max-age-days=90]
+- depth [sample=full | real=yes | min-pass-rate=0.8 | max-age-days=90 | tier=4]
   - **When**: the one case passed, the arm passed the hard floor of metric-delegated-agent-sessions-hard, and a call budget is set and the spend is approved: the whole depth set, run at least three times per arm and pooled; the floor is eight tenths of the cases, fixed before any arm was scored on it (four of the first five; with nine cases 0.8 needs eight of nine on average)
 
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
 **Ideal ids**:
-- [hideal-cheap-fast-harness-with-ideal-context](../../../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-cheap-fast-harness-with-ideal-context](../../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Command**: python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_deep_session_subagents.py; python3 -m pytest tests/test_agent_sessions_depth_baseline.py; esoi run agent_sessions_depth --impl none; esoi run agent_sessions_depth --impl native_tool_loop_runner@provider=anthropic,tier=fast; esoi run agent_sessions_depth --impl solution_agents_native_runner@provider=anthropic,tier=fast
 
@@ -348,7 +348,7 @@
 
 ### metric-delegated-agent-sessions
 
-<!-- esoi-base: name=e043f75f purpose=16ddef9e record=cd6c5f00 limitations=6e5e3507 cascading_conditionals=04277625 cascading_conditionals_when=5e1e0df5 solution_ids=2129ff3a ideal_ids=38294d4e command=811b9083 parent_metric_ids=acd4f4e8 -->
+<!-- esoi-base: name=e043f75f purpose=16ddef9e record=cd6c5f00 limitations=6e5e3507 cascading_conditionals=a101e272 cascading_conditionals_when=5e1e0df5 solution_ids=2129ff3a ideal_ids=38294d4e command=811b9083 parent_metric_ids=acd4f4e8 -->
 
 **Name**: Open-ended work finished per cost and time (agent sessions)
 
@@ -367,9 +367,9 @@
   - **When**: the arm has an unexpired prior of grade C or better in public_priors.csv beside the solution, set by the prior rule of docs/explanation/public-evidence.md (direct or borrowed from a published live-benchmark row, never estimated); a prior orders unmeasured arms and never outranks a measured result
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: the offline stage passed for the harness and the arm's provider has credentials where we measure: one real case runs end to end and its report is read by hand
-- staged [sample=sample:6 | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample:6 | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: the one case passed and a call budget is set with --max-calls: two cases of each kind
-- whole [sample=full | real=yes | min-pass-rate=0.94 | max-age-days=90]
+- whole [sample=full | real=yes | min-pass-rate=0.94 | max-age-days=90 | tier=5]
   - **When**: the staged sample passed its gate, or did not separate the leading arms; the min-pass-rate is the floor an arm must hold here before the hard set counts for it
 
 **Solution ids**:
@@ -390,7 +390,7 @@
 
 ### metric-delegated-agent-sessions-hard
 
-<!-- esoi-base: name=349a7d41 purpose=e817c742 record=4accaa3f limitations=931fce60 cascading_conditionals=b8960b72 cascading_conditionals_when=044477c0 solution_ids=2129ff3a ideal_ids=38294d4e command=254b4713 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: name=349a7d41 purpose=e817c742 record=4accaa3f limitations=931fce60 cascading_conditionals=2f55583f cascading_conditionals_when=044477c0 solution_ids=2129ff3a ideal_ids=38294d4e command=254b4713 parent_metric_ids=dccdef10 -->
 
 **Name**: Hard deep work finished per cost and time (agent sessions)
 
@@ -407,7 +407,7 @@
   - **When**: each coding case fails as given and passes with a reference fix (checked when the private cases are built), and the runner tests pass
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: the arm passed the whole stage of metric-delegated-agent-sessions: one hard case, hand-read
-- whole [sample=full | real=yes | min-pass-rate=0.66 | max-age-days=90 | requires=agent_sessions:0.94,agent_sessions_hard:0.66:3,agent_sessions_depth:0.8:3 | lead=significant:0.05 | tie-break=cost_usd:low,seconds:low]
+- whole [sample=full | real=yes | min-pass-rate=0.66 | max-age-days=90 | requires=agent_sessions:0.94,agent_sessions_hard:0.66:3,agent_sessions_depth:0.8:3 | lead=significant:0.05 | tie-break=cost_usd:low,seconds:low | tier=4]
   - **When**: the one case passed, or it failed on a tier whose stronger rung is being measured: every hard case; the six coding cases must pass, the three judged deliverables are decided by repeated runs
 
 **Solution ids**:
@@ -427,7 +427,7 @@
 
 ### metric-agent-resourcefulness
 
-<!-- esoi-base: name=fe00205b purpose=1969f2fd record=26999fce limitations=8b595ff7 cascading_conditionals=6bf84f0b cascading_conditionals_when=0d42e5c8 solution_ids=2129ff3a ideal_ids=38294d4e command=15d81293 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: name=fe00205b purpose=1969f2fd record=26999fce limitations=8b595ff7 cascading_conditionals=40956269 cascading_conditionals_when=0d42e5c8 solution_ids=2129ff3a ideal_ids=38294d4e command=15d81293 parent_metric_ids=322cdd3c -->
 
 **Name**: A run finds what it needs instead of asking
 
@@ -440,7 +440,7 @@
 **Cascading conditionals**:
 - free [real=no | gate=all-pass | tier=2]
   - **When**: hubofhubs/world/tools/delegated_agent_sessions/tests/test_resourcefulness_surface.py passes
-- paid [real=yes | gate=competitive]
+- paid [real=yes | gate=competitive | tier=3]
   - **When**: the long hard cases are in the private case folder and the spend is approved
 
 **Solution ids**:
@@ -460,7 +460,7 @@
 
 ### metric-answer-fidelity
 
-<!-- esoi-base: name=cbda964d purpose=f0f2f905 record=3576c1f3 limitations=a009d252 cascading_conditionals=c1835b4b cascading_conditionals_when=990c0edc solution_ids=2129ff3a ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: name=cbda964d purpose=f0f2f905 record=3576c1f3 limitations=a009d252 cascading_conditionals=0375eb20 cascading_conditionals_when=990c0edc solution_ids=2129ff3a ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
 
 **Name**: The final answer does what the person asked, about what they named
 
@@ -473,7 +473,7 @@
 **Cascading conditionals**:
 - free [real=no | gate=all-pass | tier=2]
   - **When**: hubofhubs/world/tools/delegated_agent_sessions/tests/test_answer_check.py passes
-- paid [sample=full | real=yes | gate=competitive]
+- paid [sample=full | real=yes | gate=competitive | tier=3]
   - **When**: the three arms were recorded on the same cases
 
 **Solution ids**:

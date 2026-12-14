@@ -4,11 +4,11 @@
 
 Breadcrumb: Top
 
-Opportunities: Any product that needs an AI grounded in a person or team's own goals can start from the assembled whole instead of researching and gluing parts again; a production consumer is the hardest test of the assembly.
+Opportunities: Any product that needs an AI grounded in a person or team's own goals can start from the assembled whole instead of researching and gluing parts again; a production consumer is the hardest test of the assembly. A method that states judgements (a rating against criteria, a person simulated for a measurement, a milestone translated into a metric) gets its intelligence here once, for every project that uses the method.
 
 ## How the solutions fit together
 
-The AI Hub of Hubs gives anyone a working AI assembled from measured open-source parts, and The Self is the whole that keeps its five kinds of part working as one. To respond to a request, The Self asks Consciousness for the person's authority and preferences, asks Body where the system's data lives, and passes the request to Intelligence, which draws tools, models and outside knowledge from World. The Self then keeps the run record in Body, has Integrity audit it, and asks Consciousness to learn from the person's feedback. When asked for its health, The Self reports on itself, and for the research it asks World how current it is.
+The AI Hub of Hubs holds every AI call and every judgement an AI makes that more than one project could use, so whatever is built on it adds only what is its own: a method states its questions, scales and checks and receives answers with who gave them, and a product declares its data, its operations and its wording. It gives anyone a working AI assembled from measured open-source parts. The Self is the whole that keeps its five kinds of part working as one. To respond to a request, The Self asks Consciousness for the person's authority and preferences, asks Body where the system's data lives, and passes the request to Intelligence, which draws tools, models and outside knowledge from World. The Self then keeps the run record in Body, has Integrity audit it, and asks Consciousness to learn from the person's feedback. When asked for its health, The Self reports on itself, and for the research it asks World how current it is.
 
 ## Diagram
 
@@ -47,11 +47,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| World: Admit tools and data sources through narrow interfaces and compare each candidate on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self: Compose Integrity, Role Understanding and the Assembler, and call the other four containers in the order the flow says: Consciousness represents the person, Body declares where the data lives, Intelligence processes the request, Body keeps the run record and Integrity audits it. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body: Compose Internal Context, Intake Sources and Hands, and let a system declare what is its own: where its data lives, where its requests come from and which integrations it already depends on. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence: Compose Mind, Higher Mind, Subconscious and Critical Thinking in the order the flow says, with Nervous System and Judgment Calls before a risky piece and Proactivity starting standing work. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness: Compose Representatives, Request Intake, Prioritization, Judgment Calls and Feedback Learning, on one signal contract with the Nervous System. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
+| The Self: Run each request through one declared flow of the parts, and hold what the whole says and did to its record. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | A system applies the hub to itself |
+| Intelligence: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ## Problems and ideals
 
@@ -64,6 +64,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
 - Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
 - Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 
 **Ideals**
 
@@ -73,6 +75,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
+- Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 
 ## Metrics and their leaders
 
@@ -111,6 +117,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
 - Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
 - Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 
 ### Ideals
 
@@ -120,16 +128,20 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
+- Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 
 ### Solutions
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| World: Admit tools and data sources through narrow interfaces and compare each candidate on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
-| The Self: Compose Integrity, Role Understanding and the Assembler, and call the other four containers in the order the flow says: Consciousness represents the person, Body declares where the data lives, Intelligence processes the request, Body keeps the run record and Integrity audits it. | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
-| Body: Compose Internal Context, Intake Sources and Hands, and let a system declare what is its own: where its data lives, where its requests come from and which integrations it already depends on. | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
-| Intelligence: Compose Mind, Higher Mind, Subconscious and Critical Thinking in the order the flow says, with Nervous System and Judgment Calls before a risky piece and Proactivity starting standing work. | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
-| Consciousness: Compose Representatives, Request Intake, Prioritization, Judgment Calls and Feedback Learning, on one signal contract with the Nervous System. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
+| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | Task pass rate and cost per passing task |
+| The Self: Run each request through one declared flow of the parts, and hold what the whole says and did to its record. | `the-self` | The parts working as one whole (`self`) | The assembled whole answers a real request, Integrated efficiency of the whole, The front door works on a plain install |
+| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | The form and internal context of a system (`body`) | A system applies the hub to itself |
+| Intelligence: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests. | `the-intelligence` | How the AI processes information (`intelligence`) | A request is answered from what bears on it |
+| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | A representative asks when the person would want to be asked |
 
 ### Implementations
 

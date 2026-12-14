@@ -60,7 +60,7 @@
 
 ### focus-context
 
-<!-- esoi-base: name=e5004b87 description=62983b20 purpose=44c8ba2d approach=d13207e6 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=b5349bdc parameters=94ea937f inputs=6214e182 outputs=ab43a8dc effects=94f424c0 problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb usage_notes=55179008 interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d delegates_to=6362c6e4 milestones_sentence=59c63e58 -->
+<!-- esoi-base: name=e5004b87 description=62983b20 purpose=44c8ba2d approach=d13207e6 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=7a18c15c parameters=94ea937f inputs=6214e182 outputs=ab43a8dc effects=94f424c0 problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb usage_notes=55179008 interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d delegates_to=6362c6e4 milestones_sentence=59c63e58 -->
 
 > Chosen now: [Candidates ranked by words, relevance judged by the fast tier](#focus-contextllm_judged_focus_context) (it is the one selected). [Window and status first, rare words, then representatives](#focus-contextranked_window_focus_context) is a challenger at free.
 
@@ -77,9 +77,9 @@
 **Measures of success**: The needed notes of the person's focus are in the brief, little else is, nothing outside the scope is, and the person sees one line saying which notes were used.
 
 **Milestones**:
-- selected-arm-puts
+- selected-arm-puts [metric=metric-focus-context@tier-3]
   - **Sentence**: The selected arm puts the needed notes in the brief on the invented cases with no note outside the scope shown, above the arm that searches by the request's words (metric-focus-context).
-- real-fast-tier
+- real-fast-tier [metric=metric-focus-context@tier-3]
   - **Sentence**: A real fast-tier run of the terminal answers from the focus's notes (recorded as a finding of the metric).
 
 **Parameters**: The request, the notes (id, title, text, affinity_tags, scope_tags, overview, timestamp), the focus, a note limit, a token budget and the scope tags the request may read.
@@ -123,25 +123,6 @@
 
 ## Implementations
 
-### focus-context:no_context
-
-<!-- esoi-base: solution_id=289c0602 name=64eea352 description=42a355d6 advantages=b0e271b7 disadvantages=affd9c34 artifacts=a18f7787 -->
-
-**Solution id**: [focus-context](#focus-context) (Focus Context)
-
-**Name**: Nothing gathered
-
-**Description**: The session starts with the goal alone; a helper searches the files for the request's words on its own (the session as it was).
-
-**Advantages**: Free; nothing to configure; nothing can be wrong.
-
-**Disadvantages**: Never uses the notes the person saved; a request with no distinctive word ("my practice") is answered from whatever files share a word.
-
-**Artifacts**:
-- [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
-
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
-
 ### focus-context:filesystem_search
 
 <!-- esoi-base: solution_id=289c0602 name=96ab3e75 description=2bac941f advantages=c58d3d2d disadvantages=e04c7648 artifacts=a18f7787 -->
@@ -159,7 +140,7 @@
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
 
 ### focus-context:configured_focus_context
 
@@ -178,7 +159,7 @@
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
 
 ### focus-context:llm_judged_focus_context
 
@@ -197,7 +178,7 @@
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
 
 ### focus-context:ranked_window_focus_context
 
@@ -216,13 +197,36 @@
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
 
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+## Baselines
+
+### focus-context:no_context
+
+<!-- esoi-base: solution_id=289c0602 name=64eea352 description=42a355d6 advantages=b0e271b7 disadvantages=affd9c34 artifacts=a18f7787 baseline=4ac5034a -->
+
+**Solution id**: [focus-context](#focus-context) (Focus Context)
+
+**Name**: Nothing gathered
+
+**Description**: The session starts with the goal alone; a helper searches the files for the request's words on its own (the session as it was).
+
+**Advantages**: Free; nothing to configure; nothing can be wrong.
+
+**Disadvantages**: Never uses the notes the person saved; a request with no distinctive word ("my practice") is answered from whatever files share a word.
+
+**Artifacts**:
+- [hubofhubs/intelligence/subconscious/focus_context/arms.py](arms.py)
+
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
+
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 
 ### metric-focus-context
 
-<!-- esoi-base: name=ef3c3e89 purpose=d76baf74 record=27b5e3a0 limitations=4da66709 cascading_conditionals=9c8307c9 cascading_conditionals_when=981f5c57 solution_ids=289c0602 ideal_ids=5d7a92dd command=69f7c481 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=ef3c3e89 purpose=d76baf74 record=27b5e3a0 limitations=4da66709 cascading_conditionals=16a6f6db cascading_conditionals_when=981f5c57 solution_ids=289c0602 ideal_ids=5d7a92dd command=69f7c481 parent_metric_ids=991da9df -->
 
 **Name**: The person's own notes reach the brief, little else, nothing outside the scope
 
@@ -235,7 +239,7 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arms that call no model were recorded on the same cases
-- real [sample=sample:1 | real=yes | gate=competitive]
+- real [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **When**: a person authorized one fast-tier run of the terminal
 
 **Solution ids**:

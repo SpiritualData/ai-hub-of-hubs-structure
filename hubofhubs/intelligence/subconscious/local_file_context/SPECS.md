@@ -56,11 +56,32 @@
 **Parent ideal ids**:
 - [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
+### hideal-cards-proportionate-and-current
+
+<!-- esoi-base: name=ca0dac76 principle=9afd488b state_description=d82138fb hints_of_measurement=311b7ef6 problem_ids=1b94ac86 solution_ids=4871c0da parent_ideal_ids=38294d4e -->
+
+**Name**: Proportionate, current cards
+
+**Principle**: A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
+
+**State description**: Asking about any part of a folder finds a card that names the right files, the store stays about the size of the folder's topics, and no card describes code that is gone.
+
+**Hints of measurement**: The file a task needs is among the first files of the cards a fixed selector picks; cards per folder stay level across rebuilds; an edited file's cards are reported stale.
+
+**Problem ids**:
+- [hprob-files-without-cards](cards_from_files/SPECS.md#hprob-files-without-cards) (Files without cards)
+
+**Solution ids**:
+- [cards-from-files](cards_from_files/SPECS.md#cards-from-files) (Cards From Files)
+
+**Parent ideal ids**:
+- [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
+
 ## Solutions
 
 ### local-file-context
 
-<!-- esoi-base: name=2a4cb62d description=038ef96a purpose=b6efa194 approach=408fdbda out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=2b42cad0 knowledge=47208115 tags=f0e4caf3 parameters=903ea500 inputs=f74929c3 outputs=a4572290 effects=f44ec15e problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c usage_notes=778ceabc interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 delegates_to=0122c3fe milestones_sentence=642bc85e -->
+<!-- esoi-base: name=2a4cb62d description=038ef96a purpose=b6efa194 approach=408fdbda out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=b6afafa3 knowledge=47208115 tags=f0e4caf3 parameters=903ea500 inputs=f74929c3 outputs=a4572290 effects=f44ec15e problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c usage_notes=778ceabc interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 delegates_to=0122c3fe milestones_sentence=642bc85e -->
 
 > Chosen now: [Folder view and card builder, called as they are selected](#local-file-contextcomposition) (it is the one selected).
 
@@ -77,7 +98,7 @@
 **Measures of success**: The metrics of its parts: the balanced score of the card builders and the utility of the folder view.
 
 **Milestones**:
-- part-reaches-its
+- part-reaches-its [metric=metric-local-file-context@tier-2]
   - **Sentence**: Each part reaches its own milestone: the selected builder of Cards From Files and the selected arm of Folder View are the ones their metrics choose (authoritative metric metric-local-file-context, read from the metrics of its two parts).
 
 **Knowledge**: Placement against siblings: Context Retriever picks from material already read and cards already kept, Intuition offers what occurs unasked, Relevant Solutions names ESOI solutions; only these two parts start from a folder of files. Cards From Files and Folder View are separate solutions with their own arms and metrics, so they stay children and are not merged. Folder Judgment (the marker table and its rules, judgment.py and markers.py) has no alternative of its own: all three Folder View arms use it as helper code, so it stays a part of Folder View.

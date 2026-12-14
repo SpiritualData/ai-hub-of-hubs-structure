@@ -8,39 +8,43 @@
 
 ### feedback-learning
 
-<!-- esoi-base: name=afb1eb2e description=10e1818a purpose=4886cca5 approach=58d32774 out_of_scope=1fc1f09a measures_of_success=b6fa97a8 milestones=dd894b26 parameters=903ea500 inputs=a8c4a877 outputs=0351f8df effects=aa3c66e8 problem_ids=e4ce123d ideal_ids=992f096e metric_ids=7da834f6 implementations=6d7c670a usage_notes=aeaa4f8e interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=0cf2c4c4 -->
+<!-- esoi-base: name=afb1eb2e description=f115f3cc purpose=70d5e7c3 approach=c5684749 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=90f07652 effects=aa3c66e8 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 usage_notes=aeaa4f8e interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=e7b42a24 -->
 
 > Chosen now: [Scoped record edit](#feedback-learningscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
 **Name**: Feedback Learning
 
-**Description**: Applies a person's feedback to the specs and metrics, not to the instructions of every task, so a correction given once is followed afterwards. It proposes quality profile, risk weight and ask policy changes, which ESOI Application applies as spec and metric edits.
+**Description**: A correction given once is followed afterwards, because it changes the specification that allowed the mistake and not the instructions of every task. What a person says or changes after AI work is read for whether it corrects that work. A correction becomes a rating of the specifications the work rested on, a proposed improvement to the one that allowed the mistake, and a knowledge item on the most relevant solution.
 
-**Purpose**: Make what went wrong once change behaviour afterwards: propose edits to specs, metrics and the datasets that measure them, which ESOI Application applies directly unless Judgment Calls decides to ask.
+**Purpose**: Make what went wrong once change behaviour afterwards.
 
-**Approach**: Record each piece of feedback against what it corrected and adjust the behaviour it concerns.
+**Approach**: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it, kept as knowledge where the next actor reads it.
 
 **Out of scope**: Applying the edit (ESOI Application does that), deciding the profile the person prefers (Representatives own it) and the thresholds for asking (Judgment Calls owns them).
 
-**Measures of success**: A correction given once is followed afterwards.
+**Measures of success**: A correction given once is followed afterwards, and a message that corrects nothing changes nothing.
 
 **Milestones**:
-- correction-given-once
-  - **Sentence**: A correction given once is followed afterwards (metric-feedback-learning).
+- correction-recognised-and-traced [metric=metric-feedback-learning@tier-2]
+  - **Sentence**: A correction in a person's own words is recognised, traced to the specification that allowed the mistake and proposed with its knowledge item, and a message that corrects nothing proposes nothing.
+- correction-followed-on-real-work [metric=metric-feedback-learning@tier-3]
+  - **Sentence**: On one real piece of work, a correction a person gives once is followed the next time the same situation arises.
 
 **Parameters**: None.
 
-**Inputs**: A person's feedback, or a turn reported as handled badly through structured signals.
+**Inputs**: What a person said or changed, with the work it answers; or feedback already stated as a correction; or a turn reported as handled badly through structured signals.
 
-**Outputs**: One proposed edit (kind, target, field, value, the person it is scoped to and why; a person's weight for one risk class is one such edit) or a proposed new case for a dataset of badly handled inputs, or the reason none can be proposed.
+**Outputs**: Whether the message is a correction and what it corrects; a rating of each specification the work rested on; one proposed edit (kind, target, field, value, the person it is scoped to and why) with its knowledge item, or a proposed new case for a dataset of badly handled inputs; or the reason nothing is proposed.
 
 **Effects**: Reads and writes nothing: it returns a proposal and leaves applying it to ESOI Application.
 
 **Problem ids**:
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)
+- [hprob-judgement-built-into-each-method-and-product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
 
 **Ideal ids**:
 - [hideal-feedback-changes-behaviour](../SPECS.md#hideal-feedback-changes-behaviour) (Feedback changes behaviour)
+- [hideal-shared-measured-judgement](../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
 - [metric-feedback-learning](#metric-feedback-learning) (A correction given once is followed afterwards)
@@ -48,6 +52,7 @@
 **Implementations**:
 - [scoped_record_edit](#feedback-learningscoped_record_edit) (Scoped record edit)
 - [kept_note](#feedback-learningkept_note) (Kept note)
+- [recognised_correction](#feedback-learningrecognised_correction) (Correction recognised and traced)
 
 **Usage notes**: Pass the person and feedback that names what it concerns (`about`), the `field` and the new value (`to`); `concerns` is `spec` (the default), `metric`, `quality_profile`, `risk_weights` (how much a kind of risk matters to the person: `field` is the risk class, `to` the weight) or `ask_policy` (when they want to be asked: `field` is `proceed_up_to`, `decline_from` (a severity) or `ask_to`, and `proceed_up_to:<risk class>` for one class). Feedback that names both passes `corrections`, a list of such parts, and gets one proposal each in `edits`.
 
@@ -106,11 +111,30 @@
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
+### feedback-learning:recognised_correction
+
+<!-- esoi-base: solution_id=8b266870 name=26a083be description=ae8c90f0 advantages=8e9c9a95 disadvantages=c6c1f627 artifacts=f8ea1c9a -->
+
+**Solution id**: [feedback-learning](#feedback-learning) (Feedback Learning)
+
+**Name**: Correction recognised and traced
+
+**Description**: A fast model decides whether a person's message or edit corrects the work it answers and states the correction in one sentence. Relevant Solutions names the specifications the work rested on, and the proposal names the one that allowed the mistake, the improvement to it and the knowledge item to keep.
+
+**Advantages**: A person corrects in their own words, once, with no form to fill in, and the learning lands where the next actor reads it.
+
+**Disadvantages**: Model calls for each message that follows AI work. A message wrongly read as a correction proposes an edit nobody wanted.
+
+**Artifacts**:
+- [hubofhubs/consciousness/feedback_learning/recognised_correction.py](recognised_correction.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### metric-feedback-learning
 
-<!-- esoi-base: name=a7356271 purpose=b6fa97a8 record=576c3e15 limitations=0bea25bd cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=8b266870 ideal_ids=992f096e command=4307ad4c parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: name=a7356271 purpose=b6fa97a8 record=576c3e15 limitations=0bea25bd cascading_conditionals=835af2bc cascading_conditionals_when=ebe69654 solution_ids=8b266870 ideal_ids=992f096e command=4307ad4c parent_metric_ids=d1dab7d3 -->
 
 **Name**: A correction given once is followed afterwards
 
@@ -123,6 +147,8 @@
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arm and its rival were recorded on the same cases
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the cases with no model call pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [feedback-learning](#feedback-learning) (Feedback Learning)

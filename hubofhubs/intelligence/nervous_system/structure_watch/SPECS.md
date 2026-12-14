@@ -60,7 +60,7 @@
 
 ### structure-watch
 
-<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=3688d112 parameters=90b2d7f8 inputs=7588d94d outputs=27aa8510 effects=78668f35 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb usage_notes=6728c39f interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
+<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90b2d7f8 inputs=7588d94d outputs=27aa8510 effects=78668f35 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb usage_notes=6728c39f interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
 
 > Chosen now: [Best tier call](#structure-watchbest_tier_call) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -77,7 +77,7 @@
 **Measures of success**: Planted problems raised, clean structures silent, no call on an unchanged digest, repeats not raised again unless worse, and the caps held.
 
 **Milestones**:
-- planted-structural-problems
+- planted-structural-problems [metric=metric-structure-watch@tier-3]
   - **Sentence**: The planted structural problems are raised and routed, clean structures stay silent, an unchanged digest makes no call and the caps hold (authoritative metric metric-structure-watch).
 
 **Parameters**: The role structure-watch of the tier table is the only role that runs on the best tier unasked. Input cap 3000 tokens, output cap 500, three items.

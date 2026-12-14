@@ -1,5 +1,10 @@
 """ESOI Application edits exactly the field named and a refused change leaves the records as they were."""
+from esoi.understanding.the_standard.scaffold import init as scaffold_init
+
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit, TableRecords
+from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
+
+SOLUTION = "greet-a-person"
 
 RECORDS = {"solutions": {"s": {"purpose": "old", "description": "d"}}}
 
@@ -39,3 +44,65 @@ def test_a_location_of_the_consumer_is_used_and_a_held_edit_is_proposed_not_appl
     out = arm.apply({"edit": {"kind": "spec_edit", "target": "s", "field": "purpose", "value": "new"}})
     assert out["applied"] is False and out["proposed"] is True and out["decision"] == "d1" and "waiting for approval" in out["reason"]
     assert arm.read("anything")["solutions"]["s"]["purpose"] == "old"
+
+
+def repo(tmp_path):
+    scaffold_init(tmp_path, "demo", say=lambda *a: None)
+    return RepoRecords(tmp_path)
+
+
+def test_an_ai_edit_lands_with_its_author(tmp_path):
+    source = repo(tmp_path)
+    out = RecordFieldEdit(source=source).apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "Greet one person warmly."}})
+    assert out["applied"] is True and out["before"] == "Greet one person by name in plain text."
+    assert source.read()["solutions"][SOLUTION]["purpose"] == "Greet one person warmly."
+
+
+def test_a_field_a_person_wrote_is_refused_to_an_ai_write(tmp_path):
+    source = repo(tmp_path)
+    arm = RecordFieldEdit(source=source)
+    assert arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "Owner's own wording.", "by": "person"}})["applied"] is True
+    refused = arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "An AI tries to change it."}})
+    assert refused["applied"] is False and "person" in refused["reason"]
+    assert source.read()["solutions"][SOLUTION]["purpose"] == "Owner's own wording."
+
+
+def test_a_persons_replacement_lands_and_an_ai_may_replace_it_with_replace_human(tmp_path):
+    source = repo(tmp_path)
+    arm = RecordFieldEdit(source=source)
+    arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "Owner's first wording.", "by": "person"}})
+    second = arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "Owner's second wording.", "by": "person", "replace_human": True}})
+    assert second["applied"] is True and source.read()["solutions"][SOLUTION]["purpose"] == "Owner's second wording."
+    overridden = arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "An AI replaces it anyway.", "by": "ai", "replace_human": True}})
+    assert overridden["applied"] is True and source.read()["solutions"][SOLUTION]["purpose"] == "An AI replaces it anyway."
+
+
+def test_a_milestones_latest_work_is_rewritten_whole(tmp_path):
+    source = repo(tmp_path)
+    arm = RecordFieldEdit(source=source)
+    mid = SOLUTION + "#structured-test"
+    first = arm.apply({"edit": {"kind": "milestone_work", "target": mid, "work": "Wrote the first draft.", "artifacts": "demo/greet.py", "by": "ai"}})
+    assert first["applied"] is True
+    from esoi.structure.intent_registry import milestone_work, rowedit
+    found = rowedit.locate(source.config(), SOLUTION)
+    assert milestone_work.of(found.folder, mid).latest_work == "Wrote the first draft."
+    second = arm.apply({"edit": {"kind": "milestone_work", "target": mid, "work": "Finished the review.", "by": "person"}})
+    assert second["applied"] is True
+    after = milestone_work.of(found.folder, mid)
+    assert after.latest_work == "Finished the review." and after.latest_artifacts == "demo/greet.py" and after.by == "person"   # rewritten whole; an untouched field keeps what was there
+
+
+def test_a_milestone_work_edit_with_no_hash_is_refused(tmp_path):
+    arm = RecordFieldEdit(source=repo(tmp_path))
+    out = arm.apply({"edit": {"kind": "milestone_work", "target": SOLUTION, "work": "x"}})
+    assert out["applied"] is False and "solution id" in out["reason"]
+
+
+def test_a_knowledge_item_still_lands(tmp_path):
+    source = repo(tmp_path)
+    arm = RecordFieldEdit(source=source)
+    add = {"kind": "record_add", "table": "knowledge", "key": "k1",
+           "fields": {"claim": "Names render best without a title.", "kind": "lesson", "source": "person:p1, 2026-01-01: \"drop the title\"", "solution_ids": SOLUTION}}
+    out = arm.apply({"edit": add})
+    assert out["applied"] is True and out["created"] is True
+    assert list(source.read()["knowledge"]) and source.read()["knowledge"][next(iter(source.read()["knowledge"]))]["claim"] == "Names render best without a title."

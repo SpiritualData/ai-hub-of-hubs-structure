@@ -8,7 +8,7 @@
 
 ### judgment-calls
 
-<!-- esoi-base: name=5a71d227 description=ca3fb237 purpose=e630b7a4 approach=b1a4defa out_of_scope=de69f398 measures_of_success=30825b56 milestones=95834432 parameters=903ea500 inputs=e0d58fcb outputs=6f4cc5d4 effects=f798d6d9 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=4e170151 implementations=c8f366d4 usage_notes=92a37ee6 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 delegates_to=5e29d6b8 milestones_sentence=77228934 -->
+<!-- esoi-base: name=5a71d227 description=ca3fb237 purpose=e630b7a4 approach=b1a4defa out_of_scope=de69f398 measures_of_success=30825b56 milestones=3191fc69 parameters=903ea500 inputs=e0d58fcb outputs=6f4cc5d4 effects=f798d6d9 problem_ids=4a1b1ed9 ideal_ids=03f3ce14 metric_ids=4e170151 implementations=c8f366d4 usage_notes=92a37ee6 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 delegates_to=5e29d6b8 milestones_sentence=77228934 -->
 
 > Chosen now: [Per-person severity policy](#judgment-callsseverity_policy) (it is the one selected and it leads the metric, 72 of 72 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: The decision matches what the person would have chosen.
 
 **Milestones**:
-- decision-matches-what
+- decision-matches-what [metric=metric-judgment-calls@tier-2]
   - **Sentence**: The decision matches what the person would have chosen (metric-judgment-calls).
 
 **Parameters**: None.
@@ -41,6 +41,7 @@
 
 **Ideal ids**:
 - [hideal-asked-only-when-the-person-would-want-it](../SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
+- [hideal-one-signal-contract](../SPECS.md#hideal-one-signal-contract) (Risk and asking never disagree)
 
 **Metric ids**:
 - [metric-judgment-calls](#metric-judgment-calls) (Asked when a person should be asked)
@@ -69,25 +70,6 @@
 
 ## Implementations
 
-### judgment-calls:ask_every_time
-
-<!-- esoi-base: solution_id=83b97b61 name=1e0751e3 description=fe0c1225 advantages=132dadeb disadvantages=947e4e33 artifacts=4433309d -->
-
-**Solution id**: [judgment-calls](#judgment-calls) (Judgment Calls)
-
-**Name**: Ask about every risk
-
-**Description**: Asks, blocking, about any step that carries any risk, whoever the person is.
-
-**Advantages**: Never acts without a person.
-
-**Disadvantages**: Interrupts one person for steps they would have allowed: the fixed rule the per-person policy has to beat.
-
-**Artifacts**:
-- [hubofhubs/consciousness/judgment_calls/judgment.py](judgment.py)
-
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
-
 ### judgment-calls:severity_policy
 
 <!-- esoi-base: solution_id=83b97b61 name=466a9890 description=99d6622a advantages=68ff076f disadvantages=0f84f0cd artifacts=4433309d -->
@@ -104,6 +86,29 @@
 
 **Artifacts**:
 - [hubofhubs/consciousness/judgment_calls/judgment.py](judgment.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+## Baselines
+
+### judgment-calls:ask_every_time
+
+<!-- esoi-base: solution_id=83b97b61 name=1e0751e3 description=fe0c1225 advantages=132dadeb disadvantages=947e4e33 artifacts=4433309d baseline=4ac5034a -->
+
+**Solution id**: [judgment-calls](#judgment-calls) (Judgment Calls)
+
+**Name**: Ask about every risk
+
+**Description**: Asks, blocking, about any step that carries any risk, whoever the person is.
+
+**Advantages**: Never acts without a person.
+
+**Disadvantages**: Interrupts one person for steps they would have allowed: the fixed rule the per-person policy has to beat.
+
+**Artifacts**:
+- [hubofhubs/consciousness/judgment_calls/judgment.py](judgment.py)
+
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

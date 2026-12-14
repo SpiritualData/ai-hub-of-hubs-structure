@@ -8,7 +8,7 @@
 
 ### metric-upkeep
 
-<!-- esoi-base: name=b29e9a09 description=ea648a6c purpose=35b10e66 approach=71939809 out_of_scope=acf8449a measures_of_success=c0b95263 milestones=ee866fa1 parameters=903ea500 inputs=56df7720 outputs=13576b42 effects=e7816a36 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa usage_notes=a28fd0d6 interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b delegates_to=363b33dd milestones_sentence=10b3ea1e -->
+<!-- esoi-base: name=b29e9a09 description=ea648a6c purpose=35b10e66 approach=71939809 out_of_scope=acf8449a measures_of_success=c0b95263 milestones=9c2802d7 parameters=903ea500 inputs=56df7720 outputs=13576b42 effects=e7816a36 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa usage_notes=a28fd0d6 interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b delegates_to=363b33dd milestones_sentence=10b3ea1e -->
 
 > Chosen now: [Record fields](#metric-upkeeprecord_fields) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: States match the record fields, a reading is recorded once, and an intermediate metric is added once and only when the check agrees.
 
 **Milestones**:
-- metric-s-state
+- metric-s-state [metric=metric-metric-upkeep@tier-2]
   - **Sentence**: A metric's state is decided from its fields alone and an intermediate metric is added once, only after the check agrees it tracks the parent (metric-metric-upkeep).
 
 **Parameters**: None.

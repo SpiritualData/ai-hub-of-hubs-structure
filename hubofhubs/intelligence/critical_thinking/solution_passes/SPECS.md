@@ -8,7 +8,7 @@
 
 ### solution-passes
 
-<!-- esoi-base: name=6bf20a89 description=ac13d39c purpose=649de89e approach=2921e22d out_of_scope=41a68323 measures_of_success=8ec80b4c milestones=6d0e426d knowledge=8f6963ba parameters=69749b3b inputs=adb433f0 outputs=4543fd5a effects=6d83822f problem_ids=79f5c2f6 ideal_ids=46e4c6e7 metric_ids=fe0e3ba0 implementations=a6c31e57 usage_notes=4da8c888 interface_name=1e4a444f selected=a6c31e57 authoritative_metric_id=470a1561 delegates_to=a154addd milestones_sentence=f51148b1 -->
+<!-- esoi-base: name=6bf20a89 description=ac13d39c purpose=649de89e approach=2921e22d out_of_scope=41a68323 measures_of_success=8ec80b4c milestones=60e88d06 knowledge=8f6963ba parameters=69749b3b inputs=adb433f0 outputs=4543fd5a effects=6d83822f problem_ids=79f5c2f6 ideal_ids=46e4c6e7 metric_ids=fe0e3ba0 implementations=a6c31e57 usage_notes=4da8c888 interface_name=1e4a444f selected=a6c31e57 authoritative_metric_id=470a1561 delegates_to=a154addd milestones_sentence=f51148b1 -->
 
 > Chosen now: [Network passes](#solution-passesnetwork_passes) (it is the one selected and it leads the metric, 10 of 11 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Each case's deciding record reaches the right pass, and the pass's verdict follows it.
 
 **Milestones**:
-- flow-cases-record
+- flow-cases-record [metric=metric-solution-passes@tier-2]
   - **Sentence**: On the flow cases, the record that decides each case reaches the pass of a considered solution (free stage) and the cheap pass cites it and reaches the right verdict (one real case, then all) (metric-solution-passes).
 
 **Knowledge**:
@@ -96,7 +96,7 @@
 
 ### metric-solution-passes
 
-<!-- esoi-base: name=5a6ce8cf purpose=20564f4d record=bd5b02da limitations=7f4537e3 cascading_conditionals=f8d486fe cascading_conditionals_when=d106beb4 solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: name=5a6ce8cf purpose=20564f4d record=bd5b02da limitations=7f4537e3 cascading_conditionals=6b307775 cascading_conditionals_when=d106beb4 solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=22b78ed3 -->
 
 **Name**: Record-held answers reached and followed
 
@@ -111,7 +111,7 @@
   - **When**: a change to the arm, the briefs or the records
 - one [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **When**: the free stage passes every case: one case with the cheap tier
-- all [sample=full | real=yes | gate=competitive]
+- all [sample=full | real=yes | gate=competitive | tier=4]
   - **When**: the one case passes: every case with the cheap tier
 
 **Solution ids**:
@@ -131,7 +131,7 @@
 
 ### metric-solution-passes-work-outcome
 
-<!-- esoi-base: name=0d9ef4a5 purpose=88101803 record=b9a01f6f limitations=8d2c532e cascading_conditionals=f8d486fe cascading_conditionals_when=2a5d852f solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=470a1561 -->
+<!-- esoi-base: name=0d9ef4a5 purpose=88101803 record=b9a01f6f limitations=8d2c532e cascading_conditionals=6b307775 cascading_conditionals_when=2a5d852f solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=470a1561 -->
 
 **Name**: Work done right because each touched solution was considered, at a priced cost
 
@@ -146,7 +146,7 @@
   - **When**: a change to the arm, the briefs or the records: the deciding record reaches the work's brief and nothing reaches it on abstain cases
 - one [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **When**: the free stage passes: one work case with the cheap tier
-- all [sample=full | real=yes | gate=competitive]
+- all [sample=full | real=yes | gate=competitive | tier=4]
   - **When**: the one case passes: every work and abstain case with the cheap tier
 
 **Solution ids**:

@@ -184,7 +184,7 @@
 
 ### prioritization
 
-<!-- esoi-base: name=72efe095 description=ac2a0ec9 purpose=08802dad approach=095910e8 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=1bb103b4 parameters=903ea500 inputs=1d09c810 outputs=cdb7ccba effects=bb7ba506 problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 usage_notes=b71ce4cd interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d delegates_to=6342c674 milestones_sentence=9c69d91b -->
+<!-- esoi-base: name=72efe095 description=ac2a0ec9 purpose=08802dad approach=095910e8 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=903ea500 inputs=1d09c810 outputs=cdb7ccba effects=bb7ba506 problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 usage_notes=b71ce4cd interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d delegates_to=6342c674 milestones_sentence=9c69d91b -->
 
 > Chosen now: [Stated and carried fields](#prioritizationstated_fields) (it is the one selected and it leads the metric, 34 of 34 cases).
 
@@ -201,7 +201,7 @@
 **Measures of success**: Work, asks and goals each come back in the order the person would give; the weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization).
 
 **Milestones**:
-- weights-system-derives
+- weights-system-derives [metric=metric-human-prioritization@tier-2]
   - **Sentence**: The weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization).
 
 **Parameters**: None.
@@ -269,11 +269,13 @@
 **Artifacts**:
 - [hubofhubs/consciousness/prioritization/ordering.py](ordering.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+## Baselines
 
 ### prioritization:as_given
 
-<!-- esoi-base: solution_id=c7dbbdcb name=ad1f7fbd description=f203920e advantages=c49e8b91 disadvantages=5c90d6db artifacts=a1db8f37 -->
+<!-- esoi-base: solution_id=c7dbbdcb name=ad1f7fbd description=f203920e advantages=c49e8b91 disadvantages=5c90d6db artifacts=a1db8f37 baseline=4ac5034a -->
 
 **Solution id**: [prioritization](#prioritization) (Prioritization)
 
@@ -287,6 +289,8 @@
 
 **Artifacts**:
 - [hubofhubs/consciousness/prioritization/ordering.py](ordering.py)
+
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

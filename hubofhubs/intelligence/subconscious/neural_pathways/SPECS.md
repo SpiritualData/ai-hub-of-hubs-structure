@@ -60,7 +60,7 @@
 
 ### neural-pathways
 
-<!-- esoi-base: name=9002fade description=0a246881 purpose=d31fc718 approach=303ef304 out_of_scope=2beb7ae5 measures_of_success=a4ea2e83 milestones=08701253 parameters=103ebe42 inputs=eac7631e outputs=101c31c8 effects=cf6a37a1 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=68d33b9e usage_notes=646b6820 interface_name=d7707a07 selected=0f71235b authoritative_metric_id=fe32fdd7 delegates_to=74071af3 milestones_sentence=104f0c0f -->
+<!-- esoi-base: name=9002fade description=0a246881 purpose=d31fc718 approach=a3e12ff7 out_of_scope=2beb7ae5 measures_of_success=a4ea2e83 milestones=d9db73bc parameters=103ebe42 inputs=eac7631e outputs=101c31c8 effects=cf6a37a1 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=68d33b9e usage_notes=646b6820 interface_name=d7707a07 selected=0f71235b authoritative_metric_id=fe32fdd7 delegates_to=74071af3 milestones_sentence=1e88f731 -->
 
 > Chosen now: [Strengthened paths](#neural-pathwaysstrengthened_paths) (it is the one selected and the metric determines it best, 28 of 28 cases).
 
@@ -70,15 +70,17 @@
 
 **Purpose**: Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
 
-**Approach**: Keep no store of its own: the consumer passes in its log of earlier requests (the steps each took, whether its answer met its goal, how long ago, and optionally scope tags); for a request, each similar earlier request adds to its steps when it met its goal and takes away when it did not, identical steps are merged, a step needs repetition (at least two similar requests that met their goal) and strength above a floor, and the steps are offered best first, reads before tool calls at equal strength.
+**Approach**: Learn from a log of earlier requests which steps repeatedly served an answer, offer them for a similar request, and say which may run ahead because they change nothing.
 
 **Out of scope**: Running the steps (the consumer runs reads through its own read executor, and a mutating tool call is never run by this part, only offered), storing the log (the consumer passes it in), offering items such as cards (Intuition does that), answering a query with cards and file units (Context Retriever does that), declaring operations (Muscle Memory does that) and deciding whether to use a step (the Mind does that). Justification against each sibling: Intuition offers items for a request, this part offers steps to take; Context Retriever answers a query with cards and file units, this part says which reads and tool calls were usually made; Focus Context picks the notes of a named focus, this part has no focus; Local File Context makes the files of a working folder usable, this part reads no file; Relevant Solutions names the solutions a request concerns, this part names steps. Outside the Subconscious, Learning is the hub's own research upkeep, and Muscle Memory declares operations where this part learns them.
 
 **Measures of success**: The offered steps match the steps a held-out request actually needed (precision and recall), and nothing from failed, faded, single, dissimilar or out-of-scope runs is offered.
 
 **Milestones**:
-- steps-offered-steps
+- steps-offered-steps [metric=metric-neural-pathways@tier-2]
   - **Sentence**: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways).
+- log-and-read-ahead [metric=metric-neural-pathways@tier-2]
+  - **Sentence**: The log of earlier requests and the choice of steps safe to run ahead are held here, proven on scripted logs with a file store.
 
 **Parameters**: The log of earlier requests (request, steps with kind, name and args, met, age_days, scope_tags), the tags of this turn, a request and a limit.
 
@@ -120,25 +122,6 @@
 
 ## Implementations
 
-### neural-pathways:no_pathway
-
-<!-- esoi-base: solution_id=507c4b23 name=6003ea1d description=5d3ad332 advantages=b0b660d0 disadvantages=6a5b0f82 artifacts=3e84d855 -->
-
-**Solution id**: [neural-pathways](#neural-pathways) (Neural Pathways)
-
-**Name**: No pathway
-
-**Description**: Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat.
-
-**Advantages**: Free, nothing to keep, never offers a wrong step.
-
-**Disadvantages**: Saves no planning round and gives no hint of the usual tool calls.
-
-**Artifacts**:
-- [hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py](no_pathway.py)
-
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
-
 ### neural-pathways:strengthened_paths
 
 <!-- esoi-base: solution_id=507c4b23 name=85657e41 description=aeb4f646 advantages=e47ec558 disadvantages=b8046d21 artifacts=d989dbe1 -->
@@ -155,6 +138,29 @@
 
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py](strengthened_paths.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+## Baselines
+
+### neural-pathways:no_pathway
+
+<!-- esoi-base: solution_id=507c4b23 name=6003ea1d description=5d3ad332 advantages=b0b660d0 disadvantages=6a5b0f82 artifacts=3e84d855 baseline=4ac5034a -->
+
+**Solution id**: [neural-pathways](#neural-pathways) (Neural Pathways)
+
+**Name**: No pathway
+
+**Description**: Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat.
+
+**Advantages**: Free, nothing to keep, never offers a wrong step.
+
+**Disadvantages**: Saves no planning round and gives no hint of the usual tool calls.
+
+**Artifacts**:
+- [hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py](no_pathway.py)
+
+**Baseline**: 2026-12-14: A comparison that does not carry out the approach of its solution, kept to measure against.
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

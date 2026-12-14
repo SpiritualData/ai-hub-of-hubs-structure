@@ -8,7 +8,7 @@
 
 ### response-writer
 
-<!-- esoi-base: name=23a93ca8 description=65c63081 purpose=96164448 approach=5d1fc65a out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=e6136139 parameters=903ea500 inputs=5025e395 outputs=5c021bcf effects=f798d6d9 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b usage_notes=cb0d58a8 interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 delegates_to=065d56cd milestones_sentence=2f8def73 -->
+<!-- esoi-base: name=23a93ca8 description=65c63081 purpose=96164448 approach=5d1fc65a out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b parameters=903ea500 inputs=5025e395 outputs=5c021bcf effects=f798d6d9 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b usage_notes=cb0d58a8 interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 delegates_to=065d56cd milestones_sentence=2f8def73 -->
 
 > Chosen now: [Cited results](#response-writercited_results) (it is the one selected and the metric determines it best, 44 of 44 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: The written plan, request or communication meets the quality profile that applies.
 
 **Milestones**:
-- written-plan-request
+- written-plan-request [metric=metric-response-writer@tier-2]
   - **Sentence**: The written plan, request or communication meets the quality profile that applies (authoritative metric metric-response-writer).
 
 **Parameters**: None.

@@ -1,6 +1,6 @@
 # Response Quality
 
-**Purpose:** Judge a response against the quality profile that applies to this request.
+**Purpose:** Judge a piece of work against the criteria that apply to it.
 
 Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure](../README.md) > Response Quality
 
@@ -8,12 +8,12 @@ Part of [Holding a request to a measure](../README.md)
 
 ## Response Quality (`response-quality`)
 
-- Out of scope: A person's own profile (Representatives own that), context-specific criteria (Guidance owns those), translating implied priorities into weights (Prioritization owns that), updating a profile from feedback (Feedback Learning owns that) and whether the goal was met (Goal Completion).
+- Out of scope: Deciding what the criteria should be, and whether a goal was met.
 - Delegates to: representatives, guidance, prioritization, feedback-learning, goal-completion
 - Entry call: `hubofhubs.run("response-quality", ...)`
 - Selected implementation: Links held to their evidence (`evidence_check`)
 - Metric: Balanced score of a response against its quality profile
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 307 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 319 more
 
 ### Top implementations of Response Quality
 
@@ -38,6 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Day counts that match the calendar | `response-quality:date_arithmetic` | Checks each 'N days from today' and each 'N days before/after an event (date)' against the dates the text itself states and the turn's own today. | [`date_arithmetic.py`](date_arithmetic.py) |  |
 | No em dash | `response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  |
 | Figures held to their evidence | `response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  |
+| Rating on a stated scale | `response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  |
 
 ## Metrics
 

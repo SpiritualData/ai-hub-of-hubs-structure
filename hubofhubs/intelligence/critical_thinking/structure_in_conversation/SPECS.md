@@ -8,7 +8,7 @@
 
 ### structure-in-conversation
 
-<!-- esoi-base: name=ba39cdb1 description=c100852f purpose=db9acd71 approach=7d10dea7 out_of_scope=012de72d measures_of_success=364658a8 milestones=7b1448b8 parameters=903ea500 inputs=96c1d15f outputs=39cb4e13 effects=29ea3481 problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 usage_notes=61fefb9d interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 delegates_to=7708051d milestones_sentence=bdf048c8 -->
+<!-- esoi-base: name=ba39cdb1 description=c100852f purpose=db9acd71 approach=7d10dea7 out_of_scope=012de72d measures_of_success=364658a8 milestones=9c2ad6b6 parameters=903ea500 inputs=96c1d15f outputs=39cb4e13 effects=29ea3481 problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 usage_notes=61fefb9d interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 delegates_to=7708051d milestones_sentence=bdf048c8 -->
 
 > Chosen now: [Structure move](#structure-in-conversationstructure_move) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: A reply makes the structure move its turn calls for and no other, reuses what is held and offers at most one way to keep what is missing.
 
 **Milestones**:
-- turns-labelled-move
+- turns-labelled-move [metric=metric-structure-in-conversation@tier-2]
   - **Sentence**: Turns labelled with the move they call for get that move's structure from the records first, a plain turn gets none, no duplicate is added, a value is only ever one the records hold and at most one offer is made (metric-structure-in-conversation).
 
 **Parameters**: None.

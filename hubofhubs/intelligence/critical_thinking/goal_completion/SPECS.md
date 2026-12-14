@@ -8,7 +8,7 @@
 
 ### goal-completion
 
-<!-- esoi-base: name=3f742d21 description=8fb14c32 purpose=83327949 approach=50504a6c out_of_scope=a69d901d measures_of_success=84b58157 milestones=805259b4 parameters=903ea500 inputs=9f950d86 outputs=f2c4f09e effects=f798d6d9 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=a996467e implementations=1013e8ce usage_notes=5cee8c4b interface_name=618eb8c8 selected=67b4c467 authoritative_metric_id=a996467e delegates_to=e6389f02 milestones_sentence=fc800579 -->
+<!-- esoi-base: name=3f742d21 description=8fb14c32 purpose=83327949 approach=50504a6c out_of_scope=a69d901d measures_of_success=84b58157 milestones=9ba89e2f parameters=903ea500 inputs=9f950d86 outputs=f2c4f09e effects=f798d6d9 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=a996467e implementations=1013e8ce usage_notes=5cee8c4b interface_name=618eb8c8 selected=67b4c467 authoritative_metric_id=a996467e delegates_to=e6389f02 milestones_sentence=fc800579 -->
 
 > Chosen now: [Independent review, then the stop rule](#goal-completionindependent_review) (it is the one selected and the metric determines it best, 92 of 92 cases).
 
@@ -25,9 +25,9 @@
 **Measures of success**: The verdict on whether a goal was met matches the verdict of a reviewer, and the stop decision on an iteration history matches the right one.
 
 **Milestones**:
-- verdict-whether-goal
+- verdict-whether-goal [metric=metric-goal-completion@tier-2]
   - **Sentence**: The verdict on whether a goal was met matches the verdict of a reviewer (authoritative metric metric-goal-completion).
-- decision-whether-iterate
+- decision-whether-iterate [metric=metric-goal-completion@tier-2]
   - **Sentence**: The decision on whether to iterate again matches the right decision of scripted histories, with over-iteration, premature stopping and wrong asks each scored (authoritative metric metric-goal-completion).
 
 **Parameters**: None.

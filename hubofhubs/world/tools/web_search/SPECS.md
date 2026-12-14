@@ -8,7 +8,7 @@
 
 ### web-search
 
-<!-- esoi-base: name=d04fc7d7 description=d561a153 purpose=1eb0cb5f approach=86f61304 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=4306d93b tags=3c462384 parameters=0719ecb2 inputs=eb478c32 outputs=91f4e496 effects=6ae308bb problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=a9cbbe29 usage_notes=8153a9ac interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 delegates_to=ba4f5e73 milestones_sentence=6dd71765 -->
+<!-- esoi-base: name=d04fc7d7 description=d561a153 purpose=1eb0cb5f approach=86f61304 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=0719ecb2 inputs=eb478c32 outputs=91f4e496 effects=6ae308bb problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=a9cbbe29 usage_notes=8153a9ac interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 delegates_to=ba4f5e73 milestones_sentence=6dd71765 -->
 
 > Chosen now: [Gemini grounding](#web-searchgemini) (it is the one selected and the metric determines it best, 32 of 40 cases).
 
@@ -25,11 +25,11 @@
 **Measures of success**: Result rows with a title, a link and a snippet for a query.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-web-search@tier-2]
   - **Sentence**: The offline stage of metric-web-search has a counting result for at least two arms on the same cases.
-- live-stage-metric
+- live-stage-metric [metric=metric-web-search@tier-4]
   - **Sentence**: The live stage of metric-web-search has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-web-search@tier-5]
   - **Sentence**: The selected arm is the one the cascade of metric-web-search chooses (rule S33).
 
 **Tags**: external
@@ -216,7 +216,7 @@
 
 ### metric-web-search
 
-<!-- esoi-base: name=a6c24f99 purpose=eb136869 record=527c54e4 limitations=49fe8118 cascading_conditionals=468c80f2 cascading_conditionals_when=0ae5813e solution_ids=c3242295 ideal_ids=f52f1be1 command=3bb7ea36 parent_metric_ids=e8d06384 -->
+<!-- esoi-base: name=a6c24f99 purpose=eb136869 record=527c54e4 limitations=49fe8118 cascading_conditionals=b3a71d4b cascading_conditionals_when=0ae5813e solution_ids=c3242295 ideal_ids=f52f1be1 command=3bb7ea36 parent_metric_ids=e8d06384 -->
 
 **Name**: Search finds the source
 
@@ -233,9 +233,9 @@
   - **When**: recorded responses go through each backend adapter
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- live [sample=sample | gate=competitive | max-age-days=90]
+- live [sample=sample | gate=competitive | max-age-days=90 | tier=4]
   - **When**: network access is allowed and the provider's terms permit the queries
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the live sample did not decide
 
 **Solution ids**:

@@ -59,7 +59,7 @@
 - [assembler](../self/assembler/SPECS.md#assembler) (Assembler)
 
 **Ideal ids**:
-- [hideal-common-sense-metrics-with-sourced-stages](../body/SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
+- [hideal-common-sense-metrics-with-sourced-stages](../SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
 
 **Parent problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -87,7 +87,7 @@
 - [assembler](../self/assembler/SPECS.md#assembler) (Assembler)
 
 **Ideal ids**:
-- [hideal-best-in-circumstance-with-variants](../body/SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
+- [hideal-best-in-circumstance-with-variants](../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 
 **Parent problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -118,7 +118,7 @@
 - [model-tier-chooser](model_plumbing/model_tier_chooser/SPECS.md#model-tier-chooser) (Model Tier Chooser)
 
 **Ideal ids**:
-- [hideal-cheap-fast-harness-with-ideal-context](../body/SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
+- [hideal-cheap-fast-harness-with-ideal-context](../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Parent problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -200,7 +200,7 @@
 - [HI3](../SPECS.md#hi3) (Always current)
 
 **Parent problem ids**:
-- [HP3](../body/SPECS.md#hp3) (Picks go out of date)
+- [HP3](../SPECS.md#hp3) (Picks go out of date)
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
 
@@ -231,7 +231,7 @@
 
 ### hideal-the-outside-is-adopted-by-measurement
 
-<!-- esoi-base: name=1dcc0da4 principle=bcd6f924 state_description=71701e7e hints_of_measurement=b0b38d83 problem_ids=abefcf00 -->
+<!-- esoi-base: name=1dcc0da4 principle=bcd6f924 state_description=71701e7e hints_of_measurement=b0b38d83 problem_ids=abefcf00 solution_ids=0e080f75 -->
 
 **Name**: The best of the outside is in use
 
@@ -244,7 +244,11 @@
 **Problem ids**:
 - [hprob-the-outside-is-wired-into-each-part-by-hand](#hprob-the-outside-is-wired-into-each-part-by-hand) (The outside is wired into each part by hand)
 
-> Not filled in (add a line such as `**Solution ids**: text` to fill one): Solution ids, Parent ideal ids.
+**Solution ids**:
+- [the-world](../SPECS.md#the-world) (World)
+- [the-tools](#the-tools) (Tools)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
 
 ## Solutions
 
@@ -258,7 +262,7 @@
 
 ### model-plumbing
 
-<!-- esoi-base: name=84f7f436 description=7d5174ac purpose=057147f6 approach=2319f83d out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=9cf10c62 parameters=903ea500 inputs=788ce265 outputs=bb39f3a1 effects=f798d6d9 problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 usage_notes=f084625a interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 delegates_to=8a6ced94 milestones_sentence=fc38b265 -->
+<!-- esoi-base: name=84f7f436 description=7d5174ac purpose=057147f6 approach=2319f83d out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=ac965803 parameters=903ea500 inputs=788ce265 outputs=bb39f3a1 effects=f798d6d9 problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 usage_notes=f084625a interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 delegates_to=8a6ced94 milestones_sentence=fc38b265 -->
 
 > Chosen now: [Asking a model through one measured path](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -275,7 +279,7 @@
 **Measures of success**: Every part asks a model through one measured path.
 
 **Milestones**:
-- part-asks-model
+- part-asks-model [metric=metric-model-plumbing@tier-2]
   - **Sentence**: Every part asks a model through one measured path (metric-model-plumbing).
 
 **Parameters**: None.
@@ -318,7 +322,7 @@
 
 ### the-science
 
-<!-- esoi-base: name=9d948c73 description=28f7a0ae purpose=a6bf1286 approach=8aa8aa2d out_of_scope=cc937b67 measures_of_success=380a139b milestones=899bdae2 parameters=c4db4907 inputs=caf379bf outputs=38c9cd20 effects=c5a5e6cb problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 usage_notes=0519a890 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df delegates_to=c3242295 milestones_sentence=4f1186c4 -->
+<!-- esoi-base: name=9d948c73 description=28f7a0ae purpose=a6bf1286 approach=8aa8aa2d out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=c4db4907 inputs=caf379bf outputs=38c9cd20 effects=c5a5e6cb problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 usage_notes=0519a890 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df delegates_to=c3242295 milestones_sentence=4f1186c4 -->
 
 > Chosen now: [OpenAlex semantic search](science/SPECS.md#the-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
 
@@ -335,13 +339,13 @@
 **Measures of success**: Claims supported by sources; evidence weighed.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-the-science@tier-2]
   - **Sentence**: The offline stage of metric-the-science has a counting result for at least two arms on the same cases.
-- staged-stage-metric
+- staged-stage-metric [metric=metric-the-science@tier-4]
   - **Sentence**: The staged stage of metric-the-science has a counting result for at least two arms on the same cases.
-- whole-stage-metric
+- whole-stage-metric [metric=metric-the-science@tier-5]
   - **Sentence**: The whole stage of metric-the-science has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-the-science@tier-5]
   - **Sentence**: The selected arm is the one the cascade of metric-the-science chooses (rule S33).
 
 **Parameters**: The web-search a search arm needs, an optional API key and contact address for the scholarly service, and a timeout.
@@ -387,7 +391,7 @@
 
 ### the-tools
 
-<!-- esoi-base: name=ea93d6a2 description=167ebe91 purpose=981546b9 approach=338914a7 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=f72221b9 parameters=903ea500 inputs=5fb67b8e outputs=78dc0d24 effects=f798d6d9 problem_ids=c79e5a6b ideal_ids=218dc476 metric_ids=36dc7984 implementations=f9d35d43 usage_notes=9467c521 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 delegates_to=45a229d5 milestones_sentence=c8220c5a -->
+<!-- esoi-base: name=ea93d6a2 description=167ebe91 purpose=981546b9 approach=338914a7 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=13d9c4d0 parameters=903ea500 inputs=5fb67b8e outputs=78dc0d24 effects=f798d6d9 problem_ids=c79e5a6b ideal_ids=dccfc1db metric_ids=36dc7984 implementations=f9d35d43 usage_notes=9467c521 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 delegates_to=45a229d5 milestones_sentence=c8220c5a -->
 
 > Chosen now: [Using the tools of the outside world](tools/SPECS.md#tools) (it is the one selected).
 
@@ -404,7 +408,7 @@
 **Measures of success**: The best integration of each category is chosen by measurement.
 
 **Milestones**:
-- best-integration-category
+- best-integration-category [metric=metric-the-tools@tier-3]
   - **Sentence**: The best integration of each category is chosen by measurement (metric-the-tools).
 
 **Parameters**: None.
@@ -421,6 +425,7 @@
 
 **Ideal ids**:
 - [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+- [hideal-the-outside-is-adopted-by-measurement](#hideal-the-outside-is-adopted-by-measurement) (The best of the outside is in use)
 
 **Metric ids**:
 - [metric-the-tools](#metric-the-tools) (The best integration of each category is chosen)
@@ -507,7 +512,7 @@
 
 ### metric-the-science
 
-<!-- esoi-base: name=01110b2e purpose=8cf01a02 record=39129a93 limitations=cd249c3b cascading_conditionals=a3da01dc cascading_conditionals_when=fb22dcf1 solution_ids=ba4f5e73 ideal_ids=38294d4e command=48ef7005 parent_metric_ids=9a16955d -->
+<!-- esoi-base: name=01110b2e purpose=8cf01a02 record=39129a93 limitations=cd249c3b cascading_conditionals=fb097247 cascading_conditionals_when=fb22dcf1 solution_ids=ba4f5e73 ideal_ids=38294d4e command=48ef7005 parent_metric_ids=9a16955d -->
 
 **Name**: Research question finds its paper
 
@@ -524,9 +529,9 @@
   - **When**: claims checked against fixed fake sources
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- staged [sample=sample | real=yes | gate=competitive | max-age-days=90]
+- staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90]
+- whole [sample=full | real=yes | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
 
 **Solution ids**:
@@ -546,7 +551,7 @@
 
 ### metric-the-tools
 
-<!-- esoi-base: name=0e1dfdca purpose=6b06a643 record=31e1865e limitations=d5e8034b solution_ids=24b21775 ideal_ids=218dc476 parent_metric_ids=9a16955d -->
+<!-- esoi-base: name=0e1dfdca purpose=6b06a643 record=31e1865e limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=24b21775 ideal_ids=218dc476 parent_metric_ids=9a16955d -->
 
 **Name**: The best integration of each category is chosen
 
@@ -555,6 +560,14 @@
 **Record**: The best integration of each category is chosen by measurement. Draft: no cases or runs exist yet.
 
 **Limitations**: A draft: it names what to measure, and no cases are written yet.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: the arm exists: scripted cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the offline cases pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [the-tools](#the-tools) (Tools)
@@ -567,4 +580,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Cascading conditionals**: text` to fill one): Cascading conditionals, Expiration, Command.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.

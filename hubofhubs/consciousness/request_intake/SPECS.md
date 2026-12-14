@@ -8,7 +8,7 @@
 
 ### request-intake
 
-<!-- esoi-base: name=10e48e9b description=76a38d10 purpose=be0c59b9 approach=74145c86 out_of_scope=0fee5c74 measures_of_success=be0c59b9 milestones=a3b91aba parameters=903ea500 inputs=1f219c52 outputs=a4944b0d effects=16868b29 problem_ids=a905396d ideal_ids=a608b415 metric_ids=38e899fe implementations=94cdba25 usage_notes=605d4f64 interface_name=591a3bd1 selected=94cdba25 authoritative_metric_id=38e899fe delegates_to=2910783c milestones_sentence=c35be28a -->
+<!-- esoi-base: name=10e48e9b description=76a38d10 purpose=be0c59b9 approach=74145c86 out_of_scope=0fee5c74 measures_of_success=be0c59b9 milestones=8466ecc6 parameters=903ea500 inputs=1f219c52 outputs=a4944b0d effects=16868b29 problem_ids=a905396d ideal_ids=a608b415 metric_ids=38e899fe implementations=94cdba25 usage_notes=605d4f64 interface_name=591a3bd1 selected=94cdba25 authoritative_metric_id=38e899fe delegates_to=2910783c milestones_sentence=c35be28a -->
 
 > Chosen now: [Every declared source](#request-intakeevery_declared_source) (it is the one selected).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Take in every request a person makes, once, from wherever the system listens.
 
 **Milestones**:
-- take-request-person
+- take-request-person [metric=metric-request-intake@tier-2]
   - **Sentence**: Take in every request a person makes, once, from wherever the system listens. (authoritative metric metric-request-intake).
 
 **Parameters**: None.

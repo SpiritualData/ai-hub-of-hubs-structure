@@ -8,7 +8,7 @@
 
 ### relevant-solutions
 
-<!-- esoi-base: name=25b2b64e description=ff26a3d6 purpose=0f15b31c approach=ddd4da8d out_of_scope=2fa7df51 measures_of_success=e2b501db milestones=62de6bbe knowledge=691f3b26 parameters=da3cc941 inputs=d8f2f1d1 outputs=1a962fb0 effects=94c3f4d5 problem_ids=9afa141c ideal_ids=46e4c6e7 metric_ids=98c0066b implementations=ec83b735 usage_notes=9a8857d9 interface_name=757c5169 selected=d24dd5f9 authoritative_metric_id=98c0066b milestones_sentence=a91327c6 -->
+<!-- esoi-base: name=25b2b64e description=ff26a3d6 purpose=0f15b31c approach=ddd4da8d out_of_scope=2fa7df51 measures_of_success=e2b501db milestones=eb45fc91 knowledge=691f3b26 parameters=da3cc941 inputs=d8f2f1d1 outputs=1a962fb0 effects=94c3f4d5 problem_ids=9afa141c ideal_ids=46e4c6e7 metric_ids=98c0066b implementations=ec83b735 usage_notes=9a8857d9 interface_name=757c5169 selected=d24dd5f9 authoritative_metric_id=98c0066b milestones_sentence=a91327c6 -->
 
 > Chosen now: [Records index](#relevant-solutionsrecords_index) (it is the one selected and it leads the metric, 49 of 62 cases).
 
@@ -25,9 +25,9 @@
 **Measures of success**: Every solution that needed its own consideration is named on most cases, with at least a quarter of those named needed.
 
 **Milestones**:
-- recall-solutions-needed
+- recall-solutions-needed [metric=metric-relevant-solutions@tier-4]
   - **Sentence**: Recall of the solutions that needed consideration on the hub's relevance cases at the precision floor (metric-relevant-solutions).
-- cheap-model-classifier
+- cheap-model-classifier [metric=metric-relevant-solutions@tier-4]
   - **Sentence**: A cheap model classifier arm measured on a staged sample.
 
 **Knowledge**:
@@ -115,7 +115,7 @@
 
 ### metric-relevant-solutions
 
-<!-- esoi-base: name=8d0d99b4 purpose=5673ce75 record=5205b50f limitations=1901c832 cascading_conditionals=1b8d155e cascading_conditionals_when=a8a00845 solution_ids=e9228bcc ideal_ids=46e4c6e7 command=74c831e5 parent_metric_ids=013f242c -->
+<!-- esoi-base: name=8d0d99b4 purpose=5673ce75 record=5205b50f limitations=1901c832 cascading_conditionals=14b40b05 cascading_conditionals_when=a8a00845 solution_ids=e9228bcc ideal_ids=46e4c6e7 command=74c831e5 parent_metric_ids=013f242c -->
 
 **Name**: Solutions needing consideration named, recall first
 
@@ -130,7 +130,7 @@
   - **When**: a change to the arm or the records index
 - one [sample=sample:1 | real=yes | gate=competitive | tier=3]
   - **When**: a cheap model classifier arm exists
-- sample [sample=sample:10 | real=yes | gate=competitive]
+- sample [sample=sample:10 | real=yes | gate=competitive | tier=4]
   - **When**: the model arm passed its one case
 
 **Solution ids**:

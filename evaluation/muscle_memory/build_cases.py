@@ -47,6 +47,25 @@ UNSUPPORTED = [
     ("notes", "convert miles into kilometres"), ("notes", "explain how vaccines work"), ("notes", "recommend a movie for tonight"),
 ]
 
+# Requests worded unlike the operation's own `when` text (no content word shared with it) but a paraphrase, in different words, of one of its labeled
+# `examples`: a request the TF-IDF wording arm can miss, that a meaning-based (labeled-example) search is meant to still find.
+PARAPHRASE = [
+    ("plan", "could you tell me what's lined up for me tomorrow", "events_on_day"),
+    ("plan", "what have I got going on this friday", "events_on_day"),
+    ("plan", "please don't let me forget to get the passport renewed", "create_task"),
+    ("plan", "jot down that I need to call the plumber", "create_task"),
+    ("plan", "what's left on my plate that I haven't finished yet", "open_tasks"),
+    ("plan", "the plumbing job is all wrapped up now", "complete_task"),
+    ("notes", "do any of my jottings bring up the topic of gardening", "search_notes"),
+    ("notes", "let me see everything written under packing list", "read_note"),
+    ("notes", "tack eggs onto the bottom of the shopping list", "append_note"),
+]
+# Unsupported requests worded unlike anything in either catalog, kept separate from UNSUPPORTED so this new group can be read on its own.
+UNSUPPORTED_PARAPHRASE = [
+    ("plan", "what's the exchange rate between dollars and euros today"),
+    ("notes", "give me a limerick about the ocean"),
+]
+
 
 def main():
     catalogs = {"plan": PLAN, "notes": NOTES}
@@ -56,6 +75,12 @@ def main():
                       "args": {"request": request, "operations": catalogs[system], "limit": 3}, "expect": name})
     for n, (system, request) in enumerate(UNSUPPORTED):
         cases.append({"id": f"muscle-memory-unsupported-{system}-{n}", "kind": "unsupported", "source": SOURCE,
+                      "args": {"request": request, "operations": catalogs[system], "limit": 3}, "expect": None})
+    for n, (system, request, name) in enumerate(PARAPHRASE):
+        cases.append({"id": f"muscle-memory-paraphrase-{system}-{n}", "kind": "paraphrase", "source": SOURCE,
+                      "args": {"request": request, "operations": catalogs[system], "limit": 3}, "expect": name})
+    for n, (system, request) in enumerate(UNSUPPORTED_PARAPHRASE):
+        cases.append({"id": f"muscle-memory-unsupported-paraphrase-{system}-{n}", "kind": "unsupported", "source": SOURCE,
                       "args": {"request": request, "operations": catalogs[system], "limit": 3}, "expect": None})
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")

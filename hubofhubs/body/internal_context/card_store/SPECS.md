@@ -8,7 +8,7 @@
 
 ### card-store
 
-<!-- esoi-base: name=3706b57f description=028f8553 purpose=04b69f34 approach=0568a8cc out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=bd7bae4b parameters=8e7ad187 inputs=f018d0b4 outputs=33756a37 effects=66200b63 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c usage_notes=2fed33c8 interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 delegates_to=cb154c6e milestones_sentence=365c0bd0 -->
+<!-- esoi-base: name=3706b57f description=028f8553 purpose=04b69f34 approach=0568a8cc out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=ec6d07ab parameters=8e7ad187 inputs=f018d0b4 outputs=33756a37 effects=66200b63 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c usage_notes=2fed33c8 interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 delegates_to=cb154c6e milestones_sentence=365c0bd0 -->
 
 > Chosen now: [Local card store](#card-storelocal_card_store) (it is the one selected and the metric determines it best, 35 of 35 cases).
 
@@ -25,7 +25,7 @@
 **Measures of success**: Cards found again by words; nothing lost on a second add of the same id.
 
 **Milestones**:
-- case-passes-cards
+- case-passes-cards [metric=metric-card-store@tier-2]
   - **Sentence**: Every case passes: cards found again by words, nothing lost on a repeated add (metric-card-store).
 
 **Parameters**: The store location (in memory or one SQLite file).

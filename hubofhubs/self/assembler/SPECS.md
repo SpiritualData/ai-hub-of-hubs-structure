@@ -60,7 +60,7 @@
 
 ### assembler
 
-<!-- esoi-base: name=8ae5ed28 description=dd38cc8d purpose=9161cfe7 approach=beeec07e out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=9b3ee707 parameters=903ea500 inputs=1da02d70 outputs=c713a5c8 effects=f798d6d9 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 usage_notes=feba1654 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 delegates_to=80b67de9 milestones_sentence=2d1411f8 -->
+<!-- esoi-base: name=8ae5ed28 description=dd38cc8d purpose=9161cfe7 approach=beeec07e out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=8102c12b parameters=903ea500 inputs=1da02d70 outputs=c713a5c8 effects=f798d6d9 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 usage_notes=feba1654 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 delegates_to=80b67de9 milestones_sentence=2d1411f8 -->
 
 > Chosen now: [One-call assembly of the whole hub](#assemblerzero_config) (it is the one selected).
 
@@ -77,11 +77,11 @@
 **Measures of success**: End-to-end pass rate on a production consumer.
 
 **Milestones**:
-- offline-stage-metric
+- offline-stage-metric [metric=metric-assembler@tier-2]
   - **Sentence**: The offline stage of metric-assembler has a counting result for at least two arms on the same cases.
-- production-stage-metric
+- production-stage-metric [metric=metric-assembler@tier-4]
   - **Sentence**: The production stage of metric-assembler has a counting result for at least two arms on the same cases.
-- selected-arm-cascade
+- selected-arm-cascade [metric=metric-assembler@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-assembler chooses (rule S33).
 
 **Parameters**: None.
@@ -98,7 +98,7 @@
 - [hprob-assembly-judged-part-by-part](#hprob-assembly-judged-part-by-part) (Assembly judged part by part)
 - [hprob-public-evals-relied-on-singly](../../world/SPECS.md#hprob-public-evals-relied-on-singly) (One public benchmark trusted alone)
 - [hprob-one-best-pick-ignores-circumstance](../../world/SPECS.md#hprob-one-best-pick-ignores-circumstance) (Best pick ignores circumstance)
-- [HP3](../../body/SPECS.md#hp3) (Picks go out of date)
+- [HP3](../../SPECS.md#hp3) (Picks go out of date)
 - [HP4](../../SPECS.md#hp4) (Wired to one hub)
 - [hprob-mind-has-two-intakes-wired-by-hand](../../intelligence/mind/SPECS.md#hprob-mind-has-two-intakes-wired-by-hand) (Two intakes wired by hand)
 
@@ -106,8 +106,8 @@
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
 - [hideal-capable-from-the-users-seat](#hideal-capable-from-the-users-seat) (Capable from the user's seat)
-- [hideal-common-sense-metrics-with-sourced-stages](../../body/SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
-- [hideal-best-in-circumstance-with-variants](../../body/SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
+- [hideal-common-sense-metrics-with-sourced-stages](../../SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
+- [hideal-best-in-circumstance-with-variants](../../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 - [HI3](../../SPECS.md#hi3) (Always current)
 
 **Metric ids**:
@@ -156,7 +156,7 @@
 
 ### metric-assembler
 
-<!-- esoi-base: name=cd728644 purpose=20956bce record=2afa8a30 limitations=eeaf821b cascading_conditionals=3c88609e cascading_conditionals_when=6c53c184 solution_ids=1ca89e86 ideal_ids=d27c0117 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: name=cd728644 purpose=20956bce record=2afa8a30 limitations=eeaf821b cascading_conditionals=49bdc9a8 cascading_conditionals_when=6c53c184 solution_ids=1ca89e86 ideal_ids=d27c0117 parent_metric_ids=af5ead85 -->
 
 **Name**: Whole assembly
 
@@ -173,7 +173,7 @@
   - **When**: import-boundary, registry and status tests with fake arms
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
   - **When**: a single real case runs end to end and is hand-read
-- production [sample=sample | real=yes | max-age-days=90]
+- production [sample=sample | real=yes | max-age-days=90 | tier=4]
   - **When**: the production consumer's owner approved the run and each seat under test has a recorded result
 
 **Solution ids**:

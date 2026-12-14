@@ -72,6 +72,7 @@ at the repository root.
 | ESOI Application, Append to description (`esoi-application:append_to_description`) | none | none | none | none | no |
 | ESOI Application, Record field edit (`esoi-application:record_field_edit`) | none | none | none | none | no |
 | Feedback Learning, Kept note (`feedback-learning:kept_note`) | none | none | none | none | no |
+| Feedback Learning, Correction recognised and traced (`feedback-learning:recognised_correction`) | none | none | none | none | no |
 | Feedback Learning, Scoped record edit (`feedback-learning:scoped_record_edit`) | none | none | none | none | no |
 | File Editing, One-call file edit (`file-editing:fast_edit`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
 | Focus Context, The configured focus first (`focus-context:configured_focus_context`) | none | none | none | none | no |
@@ -104,16 +105,19 @@ at the repository root.
 | Learning, Stale areas and one search (`learning:registry_research`) | none | none | none | none | no |
 | Learning, Systematic review (`learning:systematic_review`) | none | none | none | none | no |
 | Objectives, Flat list (`live-objectives:flat_list`) | none | none | none | none | no |
+| Objectives, Next unmet milestone (`live-objectives:next_milestone`) | none | none | none | none | no |
 | Objectives, Rolled-up hierarchy and word placement (`live-objectives:rolled_up`) | none | none | none | none | no |
 | Local File Context, Folder view and card builder, called as they are selected (`local-file-context:composition`) | none | none | none | none | no |
 | Long-Term Memory, Card Store recall (`long-term-memory:card_store_recall`) | none | none | none | none | no |
 | Long-Term Memory, File recall (`long-term-memory:file_recall`) | none | none | none | none | no |
 | Long-Term Memory, Recent window (`long-term-memory:recent_window`) | none | none | none | none | no |
 | Metric Translation, Goal record with default budget (`metric-translation:goal_record`) | none | none | none | none | no |
+| Metric Translation, Milestone sentence to metric and tier (`metric-translation:milestone_tier`) | none | none | none | none | no |
 | Metric Upkeep, Record fields (`metric-upkeep:record_fields`) | none | none | none | none | no |
 | Model Plumbing, Asking a model through one measured path (`model-plumbing:model_plumbing`) | none | none | none | none | no |
 | Model Tier Chooser, Tier metric selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
 | Muscle Memory, Declared operations by wording (`muscle-memory:declared_operations`) | none | none | none | none | no |
+| Muscle Memory, Nearest labeled examples (`muscle-memory:labeled_examples`) | none | none | none | none | no |
 | Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |
 | Nervous System, Ranked risk report (`nervous-system:ranked_report`) | none | none | none | none | no |
 | Neural Pathways, No pathway (`neural-pathways:no_pathway`) | none | none | none | none | no |
@@ -139,6 +143,7 @@ at the repository root.
 | Response Quality, No em dash (`response-quality:em_dash_free`) | none | none | none | none | no |
 | Response Quality, Links held to their evidence (`response-quality:evidence_check`) | none | none | none | none | no |
 | Response Quality, Figures held to their evidence (`response-quality:grounded_figures`) | none | none | none | none | no |
+| Response Quality, Rating on a stated scale (`response-quality:levelled_rating`) | none | none | none | none | no |
 | Response Writer, Cited results (`response-writer:cited_results`) | none | none | none | none | no |
 | Response Writer, Model synthesis (`response-writer:model_synthesis`) | none | none | none | none | no |
 | Role Understanding, Role checked against the part's calls (`role-understanding:checked_role`) | none | none | none | none | no |
@@ -146,6 +151,7 @@ at the repository root.
 | Route a Request, Always information (`route-a-request:majority_floor`) | none | none | none | none | no |
 | Route a Request, Route read off the plan (`route-a-request:plan_derived`) | none | none | none | none | no |
 | Route a Request, One cheap classifier call (`route-a-request:single_classifier`) | none | none | none | none | no |
+| Simulated People, Cast spread over stated differences (`simulated-people:attribute_grid_cast`) | none | none | none | none | no |
 | Solution Passes, Network passes (`solution-passes:network_passes`) | none | none | none | none | no |
 | Structure in conversation, No structure (`structure-in-conversation:none`) | none | none | none | none | no |
 | Structure in conversation, Structure move (`structure-in-conversation:structure_move`) | none | none | none | none | no |

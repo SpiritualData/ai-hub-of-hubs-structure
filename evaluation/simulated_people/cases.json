@@ -1,0 +1,490 @@
+[
+ {
+  "id": "simulated-people-recipe-site-readers-1",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "reader of a recipe site",
+   "population": {
+    "description": "people who read a recipe website looking for something to cook",
+    "differences": {
+     "cooking_level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 1,
+   "seed": 0
+  }
+ },
+ {
+  "id": "simulated-people-recipe-site-readers-5",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "reader of a recipe site",
+   "population": {
+    "description": "people who read a recipe website looking for something to cook",
+    "differences": {
+     "cooking_level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 5,
+   "seed": 1
+  }
+ },
+ {
+  "id": "simulated-people-recipe-site-readers-30",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "reader of a recipe site",
+   "population": {
+    "description": "people who read a recipe website looking for something to cook",
+    "differences": {
+     "cooking_level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 30,
+   "seed": 2
+  }
+ },
+ {
+  "id": "simulated-people-recipe-site-readers-9",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "reader of a recipe site",
+   "population": {
+    "description": "people who read a recipe website looking for something to cook",
+    "differences": {
+     "cooking_level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 9,
+   "seed": 3
+  }
+ },
+ {
+  "id": "simulated-people-notes-app-newcomers-1",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "newcomer to a notes app",
+   "population": {
+    "description": "people trying a notes app for the first time",
+    "differences": {
+     "habit": [
+      "list maker",
+      "free writer"
+     ],
+     "goal": [
+      "personal notes",
+      "work notes"
+     ]
+    }
+   },
+   "count": 1,
+   "seed": 4
+  }
+ },
+ {
+  "id": "simulated-people-notes-app-newcomers-5",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "newcomer to a notes app",
+   "population": {
+    "description": "people trying a notes app for the first time",
+    "differences": {
+     "habit": [
+      "list maker",
+      "free writer"
+     ],
+     "goal": [
+      "personal notes",
+      "work notes"
+     ]
+    }
+   },
+   "count": 5,
+   "seed": 5
+  }
+ },
+ {
+  "id": "simulated-people-notes-app-newcomers-30",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "newcomer to a notes app",
+   "population": {
+    "description": "people trying a notes app for the first time",
+    "differences": {
+     "habit": [
+      "list maker",
+      "free writer"
+     ],
+     "goal": [
+      "personal notes",
+      "work notes"
+     ]
+    }
+   },
+   "count": 30,
+   "seed": 6
+  }
+ },
+ {
+  "id": "simulated-people-notes-app-newcomers-7",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "newcomer to a notes app",
+   "population": {
+    "description": "people trying a notes app for the first time",
+    "differences": {
+     "habit": [
+      "list maker",
+      "free writer"
+     ],
+     "goal": [
+      "personal notes",
+      "work notes"
+     ]
+    }
+   },
+   "count": 7,
+   "seed": 7
+  }
+ },
+ {
+  "id": "simulated-people-small-project-owners-1",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "owner of a small project",
+   "population": {
+    "description": "people who own a small side project they run in their spare time",
+    "differences": {
+     "team_size": [
+      "solo",
+      "small team"
+     ],
+     "stage": [
+      "idea",
+      "building",
+      "launched"
+     ]
+    }
+   },
+   "count": 1,
+   "seed": 8
+  }
+ },
+ {
+  "id": "simulated-people-small-project-owners-5",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "owner of a small project",
+   "population": {
+    "description": "people who own a small side project they run in their spare time",
+    "differences": {
+     "team_size": [
+      "solo",
+      "small team"
+     ],
+     "stage": [
+      "idea",
+      "building",
+      "launched"
+     ]
+    }
+   },
+   "count": 5,
+   "seed": 9
+  }
+ },
+ {
+  "id": "simulated-people-small-project-owners-30",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "owner of a small project",
+   "population": {
+    "description": "people who own a small side project they run in their spare time",
+    "differences": {
+     "team_size": [
+      "solo",
+      "small team"
+     ],
+     "stage": [
+      "idea",
+      "building",
+      "launched"
+     ]
+    }
+   },
+   "count": 30,
+   "seed": 10
+  }
+ },
+ {
+  "id": "simulated-people-small-project-owners-9",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "owner of a small project",
+   "population": {
+    "description": "people who own a small side project they run in their spare time",
+    "differences": {
+     "team_size": [
+      "solo",
+      "small team"
+     ],
+     "stage": [
+      "idea",
+      "building",
+      "launched"
+     ]
+    }
+   },
+   "count": 9,
+   "seed": 11
+  }
+ },
+ {
+  "id": "simulated-people-forum-delegates-1",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "delegate acting on someone else's specifications",
+   "population": {
+    "description": "people handed another person's written specification to act on in a forum",
+    "differences": {
+     "familiarity": [
+      "new to the topic",
+      "regular",
+      "moderator"
+     ],
+     "purpose": [
+      "asking",
+      "answering"
+     ]
+    }
+   },
+   "count": 1,
+   "seed": 12
+  }
+ },
+ {
+  "id": "simulated-people-forum-delegates-5",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "delegate acting on someone else's specifications",
+   "population": {
+    "description": "people handed another person's written specification to act on in a forum",
+    "differences": {
+     "familiarity": [
+      "new to the topic",
+      "regular",
+      "moderator"
+     ],
+     "purpose": [
+      "asking",
+      "answering"
+     ]
+    }
+   },
+   "count": 5,
+   "seed": 13
+  }
+ },
+ {
+  "id": "simulated-people-forum-delegates-30",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "delegate acting on someone else's specifications",
+   "population": {
+    "description": "people handed another person's written specification to act on in a forum",
+    "differences": {
+     "familiarity": [
+      "new to the topic",
+      "regular",
+      "moderator"
+     ],
+     "purpose": [
+      "asking",
+      "answering"
+     ]
+    }
+   },
+   "count": 30,
+   "seed": 14
+  }
+ },
+ {
+  "id": "simulated-people-forum-delegates-9",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "delegate acting on someone else's specifications",
+   "population": {
+    "description": "people handed another person's written specification to act on in a forum",
+    "differences": {
+     "familiarity": [
+      "new to the topic",
+      "regular",
+      "moderator"
+     ],
+     "purpose": [
+      "asking",
+      "answering"
+     ]
+    }
+   },
+   "count": 9,
+   "seed": 15
+  }
+ },
+ {
+  "id": "simulated-people-budget-app-users-1",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "user of a household budgeting app",
+   "population": {
+    "description": "people who track a household budget",
+    "differences": {
+     "income_pattern": [
+      "steady",
+      "variable"
+     ],
+     "planning_style": [
+      "detailed",
+      "loose"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 1,
+   "seed": 16
+  }
+ },
+ {
+  "id": "simulated-people-budget-app-users-5",
+  "kind": "within_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "user of a household budgeting app",
+   "population": {
+    "description": "people who track a household budget",
+    "differences": {
+     "income_pattern": [
+      "steady",
+      "variable"
+     ],
+     "planning_style": [
+      "detailed",
+      "loose"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 5,
+   "seed": 17
+  }
+ },
+ {
+  "id": "simulated-people-budget-app-users-30",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "user of a household budgeting app",
+   "population": {
+    "description": "people who track a household budget",
+    "differences": {
+     "income_pattern": [
+      "steady",
+      "variable"
+     ],
+     "planning_style": [
+      "detailed",
+      "loose"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 30,
+   "seed": 18
+  }
+ },
+ {
+  "id": "simulated-people-budget-app-users-11",
+  "kind": "beyond_grid",
+  "source": "invented-neutral",
+  "args": {
+   "role": "user of a household budgeting app",
+   "population": {
+    "description": "people who track a household budget",
+    "differences": {
+     "income_pattern": [
+      "steady",
+      "variable"
+     ],
+     "planning_style": [
+      "detailed",
+      "loose"
+     ],
+     "device": [
+      "phone",
+      "laptop"
+     ]
+    }
+   },
+   "count": 11,
+   "seed": 19
+  }
+ }
+]

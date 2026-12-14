@@ -37,7 +37,7 @@
 
 ### system-integrity
 
-<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=b7481775 parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=0f5ae3cf implementations=c99b0d91 usage_notes=c16aaec5 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=856969fd -->
+<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=c8fb1e7a parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 usage_notes=c16aaec5 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
 
 > Chosen now: [Audit of vendor wording, staleness and configuration](#system-integrityprompts_as_data) (it is the one selected).
 
@@ -54,7 +54,9 @@
 **Measures of success**: Consumer-specific strings found by scan (target 0).
 
 **Milestones**:
-- consumer-specific-strings
+- top-level-specifications-sound [metric=metric-specification-quality@tier-2]
+  - **Sentence**: Every specification of the top intent and of each of its five solutions is rated Sound or Full in all three areas by a rater that did not write it.
+- consumer-specific-strings [metric=metric-system-integrity@tier-2]
   - **Sentence**: Consumer-specific strings found by the scan: none (metric-system-integrity).
 
 **Parameters**: None.
@@ -76,6 +78,7 @@
 **Metric ids**:
 - [metric-system-integrity](#metric-system-integrity) (Consumer-specific strings found by scan)
 - [metric-solution-coherence](#metric-solution-coherence) (Intents whose solutions one paragraph and one diagram explain as the code bui...)
+- [metric-specification-quality](#metric-specification-quality) (Specification quality)
 
 **Implementations**:
 - [prompts_as_data](#system-integrityprompts_as_data) (Audit of vendor wording, staleness and configuration)
@@ -180,3 +183,41 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
 > Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
+
+### metric-specification-quality
+
+<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 expiration=a42bf60b solution_ids=8509050a -->
+
+**Name**: Specification quality
+
+**Purpose**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+
+**Record**: The weighted average of the three ratings (half precision, half efficiency and clarity).
+
+**Limitations**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
+
+**Cascading conditionals**:
+- self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
+  - **Instruction**: The writer rates the specification on the specification quality scale, with no blind rater. A whole intent is rated the same way, as all the specifications directly in the intent container; this is the most important measurement.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Each time a specification is written or changed.
+- review [kind=idea | scale=specification-quality | tier=2 | by=either]
+  - **Instruction**: A rater that did not write the specification rates it blind on the same scale, representing the intent owner's perspective: The rater is given the intent owner's previous feedback, which the knowledge of the relevant solutions holds, and context about the intent owner where possible.
+  - **Pass**: Sound or Full in all three areas.
+  - **When**: Only when improving the specification is the current task, or the specification is worth it as a foundation for other work expected.
+- trial [sample=full | real=yes | gate=all-pass | tier=3 | by=either]
+  - **Instruction**: For the set of specifications being measured, a delegate intent owner is told to apply their understanding of them. The intent owner (AI or human) rates how well it matches how they would apply the specifications. Every correction improves the specification that allowed the mistake before it is applied to the work, so the specifications continually improve.
+  - **Rating**: On the metric's scale, how closely a delegate intent owner's application of the specifications matches how the intent owner would apply them. Full: The owner would change nothing. Sound: The owner would change only what is unlikely to affect the outcome. Partial: The owner corrects something likely to affect the outcome. Slight: The owner corrects most of it. Absent: The delegate acted against what the owner meant. The human intent owner's rating most often comes implicitly: Each correction they give to a delegate's work on the intent is translated into a rating of the specifications that work rested on. Where there is no human feedback, an AI intent owner rates instead, from the parent intent's perspective; the highest intent's perspective has the highest priority, and AI can simulate it. A human's rating overrides an AI's.
+  - **Pass**: Sound or Full.
+  - **When**: Whenever a delegate works from the specifications. No separate run is needed: The work is the trial.
+- confirmation [sample=full | real=yes | tier=final | by=human]
+  - **Instruction**: Human intent owner ratings with optional feedback, or direct confirmation, in which case their words or the prompt they were given is used to translate the confirmation into the rating values. The human or a project-specific policy may also define a non-human intent owner delegate for confirmation.
+
+**Expiration**: Per specification, when the language of its fields is changed.
+
+**Solution ids**:
+- [system-integrity](#system-integrity) (Integrity)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Ideal ids**: text` to fill one): Ideal ids, Command, Parent metric ids.

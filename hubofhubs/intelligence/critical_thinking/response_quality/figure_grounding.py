@@ -83,3 +83,8 @@ class GroundedFigures:
 
     def repair(self, response: str, evidence: str = "") -> str:
         return strip_unsupported(response, evidence)[0]
+
+    def rate(self, work: str, questions: Any, scale: Any, context: str = "", perspective: Optional[Any] = None,
+             blind: bool = True, ask: Optional[Any] = None) -> Any:
+        """No rater in this arm: a deterministic criterion check gives a level no stated scale, so it fails closed rather than guess one."""
+        return {"ratings": [], "passes": False, "unreadable": "no rater in this arm"}
