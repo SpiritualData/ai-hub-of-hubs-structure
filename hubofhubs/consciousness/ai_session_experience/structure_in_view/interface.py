@@ -9,7 +9,7 @@ from esoi import solution
 @runtime_checkable
 class StructureViewing(typing.Protocol):
     """Shows how ESOI is involved in what the AI is doing, as plain data any interface can draw. ``events`` are the session's events (objects or their
-    ``to_dict`` form); ``agent-started`` and ``agent-ended`` carry the solution a sub-agent works on. ``records`` is the ESOI records root (or the tables read
+    ``to_dict`` form); ``agent-started`` and ``agent-ended`` carry the solution a sub-agent works on. ``records`` is the ESOI specifications root (or the tables read
     from it) the solutions are looked up in; without it a solution is shown by its id and marked unknown. The result is ``{"tree": [...], "unplaced": [...],
     "unknown": [...], "expanded": [...]}``: a tree of solution nodes (id, name, state, the agents on it, their latest activity, the children), collapsed
     by default. A solution id in ``expanded`` (or ``"*"`` for all) also carries ``detail``: its fields (purpose, approach, metric and its latest value,

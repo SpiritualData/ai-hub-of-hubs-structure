@@ -2,7 +2,7 @@
 
 Role: ``native_tool_loop_runner`` prepares every run the same way (a plan, files in view up to 60000 characters, the outline, a code check that resumes the
 session for any finding). The recorded sessions of the hard set showed that the frame itself is small on most cases (1.7 to 5.8 thousand characters), that the
-turns after the first replay the whole context, and that two cases failed on how the work was handed back (a file written inside a records folder when the goal
+turns after the first replay the whole context, and that two cases failed on how the work was handed back (a file written inside a specifications folder when the goal
 named it without one; a sentence of a cited document with no citation). This arm keeps the same session, tools, ceilings, stop decision and outside-folder report
 and changes four things, each decided by counts of the folder and the goal, never by words in them:
 

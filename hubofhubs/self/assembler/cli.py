@@ -162,7 +162,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     work.add_argument("--permission", default="acceptEdits", choices=("acceptEdits", "skip"), help="acceptEdits: files may be read and changed, commands are refused and listed; skip: no permission checks")
     work.add_argument("--solution", default="", help="the solution this work serves (shown in the header; helpers are placed under it)")
     work.add_argument("--milestone", default="", help="the milestone it serves")
-    work.add_argument("--records", default="", help="the ESOI records the structure view reads (default: this folder when it has esoi.toml)")
+    work.add_argument("--records", default="", help="the ESOI specifications the structure view reads (default: this folder when it has esoi.toml)")
     work.add_argument("--as", dest="person", default="", metavar="NAME", help="act for this representative (its authority and stop limits apply; /as switches)")
     work.add_argument("--terminal", default="", help="the screen: live_session, textual_session, polished_session, adopted_session (the interface of an existing terminal agent, vendored), acp_client_session (an installed ACP client such as Toad draws it) or line_repl (default: the hub's selected one; the best-measured arm that can run stands in when one's library or program is missing, with the reason shown)")
     work.add_argument("--setting-sources", default="project", help="which of the Claude CLI's setting sources a session loads: project (default: this folder's own, never your user-level settings and hooks), or a list such as user,project")

@@ -6,7 +6,7 @@ Role: a worker that makes a set of units (one script per video, one entry per op
 the next run on the same work should not repeat the last run's failures. ``unmet_by_unit`` turns the check's verdicts into the requirement each unit fails (a
 count alone tells the next run nothing); ``keep_better`` lets a rewrite of a unit replace it only when it meets strictly more requirements (the same
 "never keep a lower score" rule as ``solution_passes.depth.build_out``, counted in requirements met because that is what the check returns per unit);
-``solution_frame`` is the labelled lines that put the worker inside the solution's own records instead of only its rubric. The check itself (``meets``)
+``solution_frame`` is the labelled lines that put the worker inside the solution's own specifications instead of only its rubric. The check itself (``meets``)
 is the caller's: a stub in a test, a separate scoring call in a deployment.
 """
 from __future__ import annotations

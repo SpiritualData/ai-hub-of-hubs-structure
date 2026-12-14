@@ -5,7 +5,7 @@ from esoi import solution
 
 
 class RecordsSource(typing.Protocol):
-    """Where the ESOI records live: the one place a consumer says whether its records are tables in memory (the default), a files tree or the rows of a
+    """Where the ESOI specifications live: the one place a consumer says whether its specifications are tables in memory (the default), a files tree or the rows of a
     service. ``read`` returns the subject's records as ``{table: {record id: {column: value}}}`` (tables: ``problems``, ``ideals``, ``solutions``,
     ``implementations``, ``metrics``, ``profiles``); ``apply`` carries out one normalized edit and answers ``{"status": ...}`` with ``applied``,
     ``unchanged`` (an ensure-one that found the record already there), ``proposed`` (held until a person approves, with the ``decision`` it waits on)

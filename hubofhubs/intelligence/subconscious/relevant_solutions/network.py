@@ -1,4 +1,4 @@
-"""A consumer's ESOI records as one network: which solutions a text concerns, the scope above each, what relies on each, and each solution's
+"""A consumer's ESOI specifications as one network: which solutions a text concerns, the scope above each, what relies on each, and each solution's
 generated prompt with its knowledge items apart from its stable part.
 
 Everything here is the esoi library's solution consideration (its classifier over the specification index, its prompt formed from a

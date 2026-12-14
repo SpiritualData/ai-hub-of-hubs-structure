@@ -80,7 +80,7 @@ class IntelligenceComposition:
         briefs = (done(prepared) or {}).get("solutions") or {}
         considered_step = (support(self.critical, "critical-thinking", method="consider", request=request, briefs=briefs, own_passes=own_passes, ask=ask)
                            if briefs.get("solutions") else skipped("critical-thinking", "the request concerns no solution of the consumer's records"
-                                                                   if records is not None else "no ESOI records were given"))
+                                                                   if records is not None else "no ESOI specifications were given"))
         considered = {**dict(done(considered_step) or {}), "prompts": {b["solution_id"]: b.get("prompt", "") for b in briefs.get("solutions") or []}}
         own_targets = [{**dict(f.get("target") or {}), "solution_id": f["solution_id"], "name": f.get("name", "")}
                        for f in considered.get("findings") or [] if f.get("applies") is not False]

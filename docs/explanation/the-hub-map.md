@@ -13,7 +13,7 @@ the Body holds the system's own internal context, and the World is everything ou
 Each container is named for the kind of change that moves its metrics, and each is a solution whose implementation composes its parts. Every
 solution states its role: what it is responsible for, what it is not, and which sibling owns that.
 
-- **The Self** keeps the parts working as one whole. Integrity keeps the hub generic, with claims that match evidence and records that match code,
+- **The Self** keeps the parts working as one whole. Integrity keeps the hub generic, with claims that match evidence and specifications that match code,
   and audits what the system says about itself and what it did against the run record. Role Understanding says what each part is for. The
   Assembler builds the whole from configuration in one call. Its metric is Integrated Efficiency: is the system's total value justified by the
   cost of its components, found by taking out LLM calls, components and top-level solutions one at a time. It weighs completion, honest reporting
@@ -109,7 +109,7 @@ flowchart TB
 
 ## The parts
 
-The table below is generated from the records. Names lead, each part says what it is inside, and the id is the handle a call uses.
+The table below is generated from the specifications. Names lead, each part says what it is inside, and the id is the handle a call uses.
 
 <!-- seats:start -->
 | Part | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |

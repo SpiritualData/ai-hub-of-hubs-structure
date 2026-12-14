@@ -101,7 +101,7 @@ class FolderKnowledge:
     def add(self, solution_ids: Sequence[str], claim: str, source: str, knowledge_id: str, investigation_id: str, kind: str = "evidence", recorded: str = "") -> Mapping[str, Any]:
         folder = self.folder_of(solution_ids[0]) if solution_ids else None
         if folder is None:
-            return {"status": "proposed", "reason": "the solution has no records folder here, so the item waits for a person"}
+            return {"status": "proposed", "reason": "the solution has no specifications folder here, so the item waits for a person"}
         path = folder / "knowledge.csv"
         with investigation_store.locked(folder):
             held = list(csv.DictReader(open(path, newline=""))) if path.exists() else []

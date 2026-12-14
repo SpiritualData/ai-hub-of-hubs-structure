@@ -76,7 +76,7 @@ and asks before quitting, status lines fit 80 columns, no em dashes on screen.
 
 ## 3. The seat and its arms (esoi)
 
-Proposed records, wording unconfirmed and for the owner to approve (the hub's rule: an AI adds ids, links and commands, not prose).
+Proposed specifications, wording unconfirmed and for the owner to approve (the hub's rule: an AI adds ids, links and commands, not prose).
 
 - **Problem:** every consumer re-builds a terminal for AI runs, and each gets streaming, folding, asks and replay slightly
   differently, so the AIs that manage it have no stable text contract.
@@ -230,7 +230,7 @@ cases.
 |---|---|---|---|
 | 0 (smallest first slice) | `Block` types, the pure renderers for the 18 event types, the plain text and NDJSON writers, `ahohs term replay LOG --json` and `--text`, and the JSON envelope with exit codes for `ahohs assemble`. Three recorded logs. No UI framework. | stage 1 and stage 4 pass on the three logs; free | small, stdlib only |
 | 1 | `ahohs run` over `hubofhubs.run` (built); `ahohs select/lock/requirements/check` delegating to esoi; ask esoi for `--json` on `select` and `check` | the contract tests; a second AI-side script runs them | small |
-| 2 | Seat, metric and records proposed to the owner; build `plain_stream` and `repl_prompt_toolkit_rich`; scripted pty and SSH tests | stage 1 and 2 for both | medium |
+| 2 | Seat, metric and specifications proposed to the owner; build `plain_stream` and `repl_prompt_toolkit_rich`; scripted pty and SSH tests | stage 1 and 2 for both | medium |
 | 3 | Lift QAR's generic modules into `textual_generalized` behind `TerminalProfile`; QAR switches with re-exports | QAR's own terminal tests pass unchanged; stage 1 to 3 | medium |
 | 4 | `acp_wrap` against one agent that speaks ACP; map ACP session updates and permission requests to blocks | stage 1 and 2; only if phase 2 and 3 leave a gap an existing harness fills | medium |
 | 5 | Run the cascade, record results, select by metric, label significance | `esoi cascade` output | recorded runs |

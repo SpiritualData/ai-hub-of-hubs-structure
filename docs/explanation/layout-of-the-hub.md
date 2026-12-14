@@ -1,7 +1,7 @@
 # Where each part of the hub lives
 
 The top of `hubofhubs/` shows five folders and the registry. Everything else sits beneath the solution it implements, next to the
-records that describe it.
+specifications that describe it.
 
 ```
 hubofhubs/
@@ -16,10 +16,10 @@ hubofhubs/
 
 ## The rule
 
-A container folder holds one folder for each of its second-level solutions. A solution's folder holds its records
+A container folder holds one folder for each of its second-level solutions. A solution's folder holds its specifications
 (`solutions.csv`, `implementations.csv`, `metrics.csv`, and `problems.csv` and `ideals.csv` where it has its own), the generated
-`README.md`, its `interface.py` (the Protocol the solution declares), and the code of its arms, beside the records that name them in
-`filepath`. A solution with parts of its own has a folder for each part, and when those parts need their own paragraph and diagram
+`README.md`, its `interface.py` (the Protocol the solution declares), and the code of its arms, beside the specifications that name them in
+`artifacts`. A solution with parts of its own has a folder for each part, and when those parts need their own paragraph and diagram
 the solution's folder is a sub-intent with an `intent.csv`.
 
 - Four of Intelligence's solutions are sub-intents: `mind/`, `higher_mind/`, `subconscious/`, `critical_thinking/`. Two of World's
@@ -55,6 +55,6 @@ the solution's folder is a sub-intent with an `intent.csv`.
 
 ## Why it is shaped this way
 
-Records beside code (`esoi records place --apply`) put each record in the folder of the code its row names, so moving code moves its
+Specifications beside code (`esoi specs place --apply`) put each specification in the folder of the code its row names, so moving code moves its
 specification with it. The sub-intent mechanism of `esoi.toml` (`[records] beside_code`, `arm_folders`) lists the nested folders.
 A reader who opens a solution's folder finds what it is for, how it is measured and what runs it, in one place.

@@ -1,4 +1,4 @@
-"""Structure In View arm ``event_tree``: pure functions over a session's events and the ESOI records, returning plain data.
+"""Structure In View arm ``event_tree``: pure functions over a session's events and the ESOI specifications, returning plain data.
 
 The tree follows the agents of the session. An agent works on a solution (``agent-started`` carries it), so the solution of an agent sits under the solution
 of its nearest ancestor agent that has one; the run's own solution (``run-started``) is the root. Each solution node says its state, the agents on it and

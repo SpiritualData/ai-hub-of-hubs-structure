@@ -46,7 +46,7 @@ never replaces our own first-stage result.
 ## From public evidence to a prior per arm
 
 Every solution's `public` cascade stage follows this rule. A solution whose arms are worth ordering before we measure them
-keeps a `public_priors.csv` beside its records: one row per arm, with the columns `arm_id`, `harness` (the implementation),
+keeps a `public_priors.csv` beside its specifications: one row per arm, with the columns `arm_id`, `harness` (the implementation),
 the arm's parameters (for example `provider` and `tier`), `prior`, `grade`, `basis_evidence_ids`, `measure_first`, `reason`,
 `date_checked` and `expires`. Delegated Agent Sessions is the first
 (`hubofhubs/world/tools/delegated_agent_sessions/public_priors.csv`).

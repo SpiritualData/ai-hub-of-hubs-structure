@@ -1,6 +1,6 @@
 """Solution workers: the hub's own sub-agents, arranged as the hierarchy of the solutions being worked on, with no model call of its own.
 
-Role: work is specified as solutions, each with its own records, a metric and milestones, and a solution delegates to child solutions
+Role: work is specified as solutions, each with its own specifications, a metric and milestones, and a solution delegates to child solutions
 (``delegates_to``). Handing a task to ad hoc sub-agents with ad hoc briefs loses that structure. ``work_solution`` follows it instead: one worker
 per solution, each briefed only with its own solution's frame and the one line its parent hands down (the parent's frame and the siblings' output
 never reach it, which is the isolation), each with its own done-standard (the solution's next milestone not yet met) checked by something other
@@ -80,7 +80,7 @@ class Counter:
 
 
 def delegates_of(records: Any) -> Callable[[str, str], List[str]]:
-    """A ``children`` callable from the hub's own records: the ids a solution row names in ``delegates_to`` (``none`` and ids the records do not know
+    """A ``children`` callable from the hub's own specifications: the ids a solution row names in ``delegates_to`` (``none`` and ids the specifications do not know
     left out), whatever the task; a consumer that filters by relevance supplies its own. ``records`` is a records root or a network."""
     from esoi import split_ids
     from hubofhubs.intelligence.subconscious.relevant_solutions.network import network_of
@@ -92,7 +92,7 @@ def delegates_of(records: Any) -> Callable[[str, str], List[str]]:
 
 
 def records_frame(records: Any) -> Callable[[str], Dict[str, Any]]:
-    """A ``frame`` callable from the hub's own records: the solution's ``name``, ``approach`` (its purpose when it has none) and its next milestone not
+    """A ``frame`` callable from the hub's own specifications: the solution's ``name``, ``approach`` (its purpose when it has none) and its next milestone not
     yet met as ``milestone`` ("" when every milestone is met). ``records`` is a records root or a network."""
     from esoi.structure.intent_registry.fields import parse_milestones
     from hubofhubs.intelligence.subconscious.relevant_solutions.network import network_of

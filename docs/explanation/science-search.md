@@ -1,7 +1,7 @@
 # Scholarly search: the OpenAlex arm of the the-science seat
 
 Status 2026-10-30: built and tested offline, **not selected** (no measurement yet), not measured against the baseline.
-Descriptive wording in the records stays the owner's; the implementation row reads "unconfirmed: for Joshua to confirm."
+Descriptive wording in the specifications stays the owner's; the implementation row reads "unconfirmed: for Joshua to confirm."
 
 ## What it is
 

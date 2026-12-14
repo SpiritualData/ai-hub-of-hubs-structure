@@ -1,4 +1,4 @@
-"""What the hub says about itself: its five parts and what each is for, read from Role Understanding (the hub's own records), so a question about the hub
+"""What the hub says about itself: its five parts and what each is for, read from Role Understanding (the hub's own specifications), so a question about the hub
 ("what can you do?") is answered from what the hub holds and never from a web search. A part whose record is not packaged (an installed copy carries
 no records) is described by the first sentence of its interface. Standard library plus the hub and ``esoi``."""
 from typing import Any, List

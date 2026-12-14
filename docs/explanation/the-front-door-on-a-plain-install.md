@@ -43,7 +43,7 @@ saying.
 
 ## 5. A question about the hub is not searched
 
-"What can you do?" is answered from the hub's own records (Role Understanding, through the Delegation arm), with no web search and no model call.
+"What can you do?" is answered from the hub's own specifications (Role Understanding, through the Delegation arm), with no web search and no model call.
 A file named in the request is read in the folder the work runs in; a change to it asks for a go-ahead and says how to give one (`ahohs work`).
 
 ## The measure

@@ -10,11 +10,11 @@ applies it to the hub. The code below is run by `tests/test_adopt_the_hub_how_to
 
 Ask of each job: would a stranger's use of the hub need this?
 
-- Yes: **adopt** it. Your records hold only the reference, your arms and your metrics.
-- It needs your application's data: **specialize** it. Your record states what your data adds and points at the hub's solution.
-- Only your application has it: **own** it, with full records as usual.
+- Yes: **adopt** it. Your specifications hold only the reference, your arms and your metrics.
+- It needs your application's data: **specialize** it. Your specification states what your data adds and points at the hub's solution.
+- Only your application has it: **own** it, with full specifications as usual.
 
-An own solution that turns out to be general is proposed back to the hub as a solution record with its problems and ideals. Once the hub has it, your record
+An own solution that turns out to be general is proposed back to the hub as a solution specification with its problems and ideals. Once the hub has it, your specification
 becomes an adopted one and your code moves in as an arm.
 
 ## 2. Declare the hub and the adoption
@@ -49,7 +49,7 @@ It prints the one adoption finding: `note-search` names a hub solution that does
 
 ## 3. Pass your Binding, call parts by id or typed handle
 
-Your application hands the hub a `Binding` (its name, its repository, its seats, where its records are, which implementation names its code declares) and the
+Your application hands the hub a `Binding` (its name, its repository, its seats, where its specifications are, which implementation names its code declares) and the
 hub never imports you. Everything you call comes from `hubofhubs.api`; never import a path inside the hub, because parts move.
 
 ```python
@@ -59,7 +59,7 @@ print("clean_share" in numbers)
 print(hubofhubs.run("prioritization", {"candidates": [{"id": "n1"}]})["ordered"][0]["id"])     # by id; the typed handle is hubofhubs.run(Prioritizing)
 ```
 
-It prints `True` and then `n1`: the score of your integration is read from your records and code, and the part answers with the arm the hub's metric selected.
+It prints `True` and then `n1`: the score of your integration is read from your specifications and code, and the part answers with the arm the hub's metric selected.
 
 Prioritization orders three things for a person, named by `subject`: your work (`work`, the default), the asks you put to them (`asks`, with a `batch_limit` for how many
 to show at once; the rest come back in `held` with their place) and their goals (`goals`, which are solution milestones). Each reads the fields your data carries, and a

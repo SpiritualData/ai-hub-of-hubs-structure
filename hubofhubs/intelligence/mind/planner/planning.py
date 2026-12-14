@@ -10,7 +10,7 @@ from esoi import implementation
 SEARCH, EDIT, SCIENCE, ABOUT, READ = "web-search", "file-editing", "the-science", "role-understanding", "read-files"
 STEP = re.compile(r"(?:^|\n)\s*(?:\d+[.)]|[-*])\s+(.+)")
 SEQUENCE = re.compile(r"\s*(?:;|\bthen\b|\band then\b)\s*", re.I)
-# A question about the hub itself is answered from the hub's own records (Role Understanding), never searched for on the web.
+# A question about the hub itself is answered from the hub's own specifications (Role Understanding), never searched for on the web.
 ABOUT_CUES = re.compile(r"\b(what (?:can|do|would) you (?:do|help)|what are you|who are you|what are your (?:capabilities|abilities|skills|features)|how do you work|"
                         r"what (?:can|does) (?:this|the hub|it) (?:do|hub)|what is (?:this|the hub|hub of hubs)|tell me about yourself|introduce yourself)\b|^\s*help\s*[?!.]*\s*$", re.I)
 # A file named in the request (a name with a common text extension) is in the folder the work runs in: it is read there, never searched for on the web.

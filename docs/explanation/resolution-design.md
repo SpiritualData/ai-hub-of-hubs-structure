@@ -5,7 +5,7 @@
 binds one `Assembler` to scope `hubofhubs`. Where this page says `needs.py`, `graph.py` or `assembly.py`, read `esoi.runtime.assemble_by_name.assemble`.
 What stays here is the seats, the arms, the registry and the scorer.
 
-Descriptive wording in the ESOI records stays the owner's: any new prose reads "unconfirmed: for the owner to confirm".
+Descriptive wording in the ESOI specifications stays the owner's: any new prose reads "unconfirmed: for the owner to confirm".
 The hub (package, import name and distribution name `hubofhubs`; the name was unclaimed on PyPI when checked on 2026-10-29, and the
 GitHub repository keeps the name `ai-hub-of-hubs-structure`) holds real executing code: seats as
 Protocols, arms in per-library extras, and the assembly that wires them. Its core imports stay the standard library, the package and `esoi`; third-party libraries are imported lazily inside the arm that needs them,
@@ -18,8 +18,8 @@ and get the implementation that holds it, loaded lazily, installed only if neede
 **Seats are Protocols.** Each seat is a Protocol class decorated `@solution(id)`; seats are Protocol classes only, so
 importing one runs nothing. An implementation is a class or function decorated `@implementation`.
 
-**Needs come from constructor parameters.** No new record field. An implementation's constructor parameters typed with
-a seat Protocol ARE its needs. The existing `uses_solution_ids` column is generalised: a check (an `esoi records sync`
+**Needs come from constructor parameters.** No new specification field. An implementation's constructor parameters typed with
+a seat Protocol ARE its needs. The existing `uses_solution_ids` column is generalised: a check (an `esoi specs sync`
 style command or a hub test) writes it from those parameters and validates it on every run.
 
 **`hubofhubs.assemble(config, provided={...})`** builds objects in dependency order. For each seat a consumer-provided
@@ -44,7 +44,7 @@ a metric selects an arm or the consumer provides an object. `assemble(environ=ma
 **Availability.** When the selected arm of a solution cannot run on this machine (a library, a key in the given mapping, a program on its path), the best-measured arm that can stands in, in the order of `hubofhubs/arm_order.json`; the stand-in is a detail of the result, never a message (`docs/explanation/the-front-door-on-a-plain-install.md`).
 
 **Cascade (QAR's, unchanged).** Explicit name, then the consumer's selections, then the hub default (`selected` in the
-records, or the packaged snapshot in an installed copy). A name that a layer supplies but is unknown is an error, never a
+specifications, or the packaged snapshot in an installed copy). A name that a layer supplies but is unknown is an error, never a
 fall-through. Consumers register into scope `hubofhubs` under names they own; the hub wrapper refuses `replace` of a
 hub-declared name. Selections live on the consumer's assemble object, never process-wide, so two consumers in one
 process do not see each other.
@@ -62,12 +62,12 @@ module must equal its declared extra, and the extras list is generated from it. 
 **Names only.** Config values, database rows and environment carry NAMES, validated against
 `^[a-z0-9][a-z0-9_-]*$` and accepted only if in `names()`. Anything containing `:` or `.` is rejected before `esoi`
 sees it. Import targets come only from (a) a `register` call in consumer code (trusted) and (b) the hub's own packaged
-records and snapshot, where the module must start with `hubofhubs.` and its file must lie inside the
+specifications and snapshot, where the module must start with `hubofhubs.` and its file must lie inside the
 installed `hubofhubs` directory (`Assembler.safe_module` decides that from the file's position, importing nothing).
 
 **Plain `esoi.selection` reads more than the environment**: `ESOI_ROOT` and `ESOI_SNAPSHOT`, the working directory, an upward
 walk for `esoi.toml`, swallowed load errors, `sys.path` appends. The hub does not use it for assembly. `esoi.Assembler`
-takes an explicit records folder or the packaged snapshot (the hub passes none: it uses its snapshot), does no upward walk,
+takes an explicit specifications folder or the packaged snapshot (the hub passes none: it uses its snapshot), does no upward walk,
 consults no deployment table, `override()` or process environment, raises load errors and leaves `sys.path` alone. Its
 `selection_environ` field is the only environment `esoi` is given. The tests are the library's (`tests/test_assemble.py`:
 the hostile parent `esoi.toml`, `sys.path` unchanged, hostile names, look-alike modules).
@@ -78,23 +78,23 @@ Sources: the repo-utils sections and GAP entries of the evolvable-structure skil
 
 | # | Risk or oddity | Hub answer |
 |---|---|---|
-| R1 | Filesystem walk at import: wrappers attached per folder, so import cost and behaviour depend on what is on disk | Registry comes from declarations and record rows. Importing the package reads no directory. Records are read on first resolve, once. Test: inert import (section 4) |
-| R2 | Git-root dependence: lookups depend on where the repository is | The hub's own code never asks where the repo is. Plain `esoi.selection` reads cwd, `ESOI_ROOT`/`ESOI_SNAPSHOT` and walks up for `esoi.toml`; `esoi.Assembler` does not (section 2). The hub reads its packaged snapshot, and `tests/test_no_environment.py` asserts the snapshot equals the records; the library's `test_r2_r4_a_hostile_parent_esoi_toml_is_never_read_and_sys_path_is_unchanged` resolves from a directory holding a hostile `esoi.toml` |
+| R1 | Filesystem walk at import: wrappers attached per folder, so import cost and behaviour depend on what is on disk | Registry comes from declarations and specification rows. Importing the package reads no directory. Specifications are read on first resolve, once. Test: inert import (section 4) |
+| R2 | Git-root dependence: lookups depend on where the repository is | The hub's own code never asks where the repo is. Plain `esoi.selection` reads cwd, `ESOI_ROOT`/`ESOI_SNAPSHOT` and walks up for `esoi.toml`; `esoi.Assembler` does not (section 2). The hub reads its packaged snapshot, and `tests/test_no_environment.py` asserts the snapshot equals the specifications; the library's `test_r2_r4_a_hostile_parent_esoi_toml_is_never_read_and_sys_path_is_unchanged` resolves from a directory holding a hostile `esoi.toml` |
 | R3 | First match by folder name wins silently | Keys are scope + solution id + name. the selection registry's `add` raises on a second declaration with a different object, but `register(..., replace=True)` can replace, so `Assembler.register` refuses `replace` of any name the package declares, and a `selection.register(..., replace=True)` made behind it is refused when the arm is loaded; consumers use their own names. Tests: `tests/test_resolution.py`, and the library's `test_r3_nothing_routes_around_shadowing` |
 | R4 | `sys.modules` wrapper magic changes identity, `isinstance` and tracebacks | No `sys.modules` edits. Resolve returns the real object |
 | R5 | Env-var reload switch with truthiness trap (`"0"` turns it on) | Core modules read no environment: settings are config fields, and only the entry functions (`assemble`, `run`, `needs`) read the process environment, in one place (`resolution.process_environment`), when no `environ` is given. `esoi.selection` does read `ESOI_SELECT_*`, `ESOI_ROOT` and `ESOI_SNAPSHOT`, so passing `environ` from a config field (default `{}`) is the control, and a test proves an environment variable does not change a result. A scan for `os.environ` in the hub is secondary |
 | R6 | Install-time bootstrap in `setup.py` writes files and installs packages | `pyproject.toml` only, declarative. Test: the build runs no hub code |
-| R7 | Textual rename replaces substrings | Renames are record edits plus a checked symbol rename. `esoi check` fails a dangling id. No alias after a rename (section 4) |
+| R7 | Textual rename replaces substrings | Renames are specification edits plus a checked symbol rename. `esoi check` fails a dangling id. No alias after a rename (section 4) |
 | R8 | Documented but not implemented behaviour | Each documented behaviour has a named test. Metric selection is build time (`esoi select`), and the docs say so |
 | R9 | Registry forked by copying | One registry (`esoi.selection`), consumed as a dependency, never copied |
 | R10 | Name and metadata drift | One test: package name, import name, changelog heading and `esoi.toml` package agree |
 | R11 | Dependency pruning by text scan misses dynamic names | Extras per arm, generated from a per-arm import check (section 1). A missing extra at run time raises an error naming the extra |
-| R12 | Swallowed errors | The hub adds no retry or swallow wrappers, and its own errors name the solution, scope and layer. `esoi.runtime.assemble_by_name.assemble` raises `AssemblyError` for an unreadable snapshot or records, an arm that cannot be imported and a default that cannot be chosen (library tests `test_r12_errors_are_raised_not_swallowed`) |
+| R12 | Swallowed errors | The hub adds no retry or swallow wrappers, and its own errors name the solution, scope and layer. `esoi.runtime.assemble_by_name.assemble` raises `AssemblyError` for an unreadable snapshot or specifications, an arm that cannot be imported and a default that cannot be chosen (library tests `test_r12_errors_are_raised_not_swallowed`) |
 | R13 | Everything public is a CLI command; install runs arbitrary files | Public API is an explicit `__all__`. CLI is a fixed table: `call` limited to declared interfaces, `check`. No command installs or executes arbitrary files |
 | R14 | Kind decided by path | Kind is declared: a Protocol for the seat, a class or function for the arm. Conformance is checked once, in tests |
 | R15 | Version from an env var, private pinned zips | Version is a literal in `pyproject.toml`; dependencies pinned there |
 | R16 | Old Python matrix | Supported versions stated and run in CI |
-| R17 | Template leftovers and stubs go uncaught | Parse and import check over every module; `esoi check` fails a record whose file declares nothing under that name; any cache has a test that a second identical call hits |
+| R17 | Template leftovers and stubs go uncaught | Parse and import check over every module; `esoi check` fails a specification whose file declares nothing under that name; any cache has a test that a second identical call hits |
 | R18 | Experiment configuration not reproducible from a file | Selection is data (config fields); the reason line is logged with every run |
 
 ## 4. Adoption checklist
@@ -126,7 +126,7 @@ Each step ends with its tests and one local commit by explicit path; nothing is 
 1. **Baseline by implementation id**: `scripts/baseline.py` writes `docs/reference/baseline.json` (executed-line share per
    implementation id, not per module path); `--check` fails on a drop. Done.
 2. **Import-boundary allowlist test**: `tests/test_import_boundary.py`. Done.
-3. **Rename to `hubofhubs`, no alias**: package, import name, distribution, esoi scope, docs, tests, records. Done in the hub;
+3. **Rename to `hubofhubs`, no alias**: package, import name, distribution, esoi scope, docs, tests, specifications. Done in the hub;
    the consumer's imports of the hub change in its own repository (a later task, owned by its agent).
 4. **No environment reads**, plus the hostile-directory and vendored-copy tests (R2, R5). Done: `tests/test_no_environment.py`.
    The hole that was left with `esoi` (a hostile `esoi.toml` in a parent folder found by its upward walk) is closed by
@@ -153,7 +153,7 @@ Each step ends with its tests and one local commit by explicit path; nothing is 
    by name through its own seat and takes an optional `resolver` callable, so a consumer that owns its selection passes its own
    and the hub never imports it; (4) third-party libraries are imported inside functions and listed as per-library extras
    (`tests/test_import_boundary.py` enforces both); (5) the consumer keeps a thin module at the old path: a re-export, or a
-   subclass that declares the consumer's own `@implementation` row and restores any environment default; (6) the hub records
+   subclass that declares the consumer's own `@implementation` row and restores any environment default; (6) the hub specifications
    get ids, paths and `unconfirmed: for the owner to confirm.` text, and `selected` stays empty until a metric result chooses.
    Not moved: the Tavily retrieval adapter (a duplicate of the `tavily` arm plus the research adapter; a deletion candidate in
    the consumer), and the consumer's one-call research constructor. `WebResearchAdapter` is library code, not yet a seat arm:

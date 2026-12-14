@@ -75,7 +75,7 @@ TOP_SOLUTION = "the-self"      # the hub's overall solution: the whole that acts
 
 
 def solution_dir(solution_id: str) -> Optional[Path]:
-    """The folder whose ``solutions.csv`` holds ``solution_id`` (the hub's own records, wherever the caller's store is)."""
+    """The folder whose ``solutions.csv`` holds ``solution_id`` (the hub's own specifications, wherever the caller's store is)."""
     for path in files(None, "solutions.csv"):
         if any(r.get("solution_id") == solution_id for r in read_csv(path)):
             return path.parent

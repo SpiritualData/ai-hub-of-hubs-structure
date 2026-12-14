@@ -28,7 +28,7 @@ def implementation_pairs(records_dir) -> frozenset:
 
 
 def solution_facts(records_dir, solution_id):
-    """(authoritative metric id, implementation count, known) for a solution, from the consumer's ESOI records."""
+    """(authoritative metric id, implementation count, known) for a solution, from the consumer's ESOI specifications."""
     solutions = {r["solution_id"]: r for r in read_tree(records_dir, "solutions.csv")}
     count = sum(1 for _, sid in implementation_pairs(records_dir) if sid == solution_id)
     row = solutions.get(solution_id)

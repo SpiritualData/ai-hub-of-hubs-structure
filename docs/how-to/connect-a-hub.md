@@ -44,7 +44,7 @@ binds that area's seat. A connection that is only prepared (`wired` no) does not
 ## What the scorer measures
 
 Given a `Binding` (the consumer's root, which of its solutions fill which seat and which areas its arms cover, its core code folder,
-its ESOI records, and probes keyed by seat or area), `hubofhubs.evaluate` answers eight checks. Three are per AREA: registered, fresh
+its ESOI specifications, and probes keyed by seat or area), `hubofhubs.evaluate` answers eight checks. Three are per AREA: registered, fresh
 (within 90 days) and no_reinvented. Five are per SEAT, with the seat's solutions as the seam: by_config (at least half the wired hub
 connections of the seat's areas need no code), seam (one registry in code), selectable (a seam solution has an authoritative metric and two
 or more implementations), core_clean (no vendor-specific branch in core, by the static rule in `scan.py`, with the seat's vendor terms)
