@@ -1,5 +1,57 @@
 # The intent tree of this repository
 
+The top intent here is the AI Hub of Hubs: every AI call and every judgement an AI makes that more than one project could
+use. The CSV files beside the code are the source of truth. The list below the marker is generated from them
+(`python3 scripts/network_page.py`), one line per specification, grouped by the folder of the intent that holds it. The
+part above the marker is written by hand: what belongs here, and the decisions that shaped the tree.
+
+## What belongs in which layer
+
+| It is | It belongs in |
+|---|---|
+| A rule, a template, a specification, a check with no model call, wording an AI follows | ESOI (the `evolvable-structure` repository) |
+| A model call, a judgement by an AI, a simulated person, a way of choosing or gathering context with intelligence | Here |
+| Anything that only makes sense for one product (its objects, its screens, its users) | That product, as entries: declarations, adapters and wording handed to the parts here |
+
+A method such as ESOI is a consumer of the same kind as a product. It states the question, the scale and the pass level;
+the part here answers and says who answered. Nothing here imports a consumer, and ESOI imports nothing from here: a
+project that uses both hands ESOI the callers this package exports.
+
+## Where each need of a method or product is answered
+
+| Need | Solution that answers it | How |
+|---|---|---|
+| Rate work on a stated scale (an idea tier, a review by a rater who did not write it, a behaviour judged by criteria, an expert review of a division) | Response Quality (Critical Thinking) | The implementation "Rating on a stated scale": the asker's questions, weights and levels; a level and a reason per question; who judged |
+| Rate as the intent owner would | Representatives (Consciousness), used by Response Quality | A representative carries its person's background and earlier feedback to the judge |
+| One or thirty simulated owners, delegates or newcomers | Simulated People (Consciousness) | A cast spread over the stated differences of a population; each person acts as a Representative marked simulated |
+| A person's correction becomes a rating, a better specification and a knowledge item | Feedback Learning (Consciousness), applied by ESOI Application (Critical Thinking) | The correction is recognised by a model, traced by Relevant Solutions, written through the structure's own writer with its author |
+| A milestone sentence becomes a metric and a tier, with a target time | Metric Translation (Critical Thinking) | The implementation "Milestone sentence to metric and tier" |
+| A run starts from the next unmet milestone and ends by rewriting its latest work | Objectives (Higher Mind), written by ESOI Application | The implementation "Next unmet milestone" |
+| The solutions a request concerns, by meaning | Relevant Solutions (Subconscious) | Its model arm, handed to the structure's search as the judge |
+| A common request carried out by the operation a system already supports | Muscle Memory (Body) | Declared operations recalled by wording or by nearest labeled example in the system's own vector store |
+| The reads similar requests always needed, done before the first plan | Neural Pathways (Subconscious) | A log of earlier requests, the steps that repeatedly served an answer, and which may run ahead |
+| Every model call | Model Plumbing (World) | One measured path; a consumer never calls a vendor |
+
+## Decisions of 2026-12-14
+
+1. **No new top-level solution.** The five containers stand. Each need above is an extension of a solution that already
+   held its purpose, apart from one.
+2. **Simulated People is the one new solution**, placed in Consciousness beside Representatives. Its definition of best
+   (a set as varied as the population it stands for, agreeing with real people where both are known) is not that of
+   Representatives (one declared identity, never another's), and every metric tier that names people depends on it.
+   Placement choices considered: (a) Consciousness, chosen, because it stands in for humans; (b) Critical Thinking,
+   because it serves measurement; (c) an implementation of Representatives, rejected because casting many people and
+   resolving one identity are judged differently.
+3. **Response Quality judges any piece of work**, not only a reply: the criteria come from whoever asks. Its name is kept
+   for this phase. Open choice for the owner: (a) keep "Response Quality"; (b) rename to "Quality Rating".
+4. **Muscle Memory and Neural Pathways are specified and built here.** A product holds only its entries: the operations
+   it declares, its labeled examples and vector store, and where its log of earlier requests is kept.
+5. **Specifications that sat in the wrong intent moved** to the lowest intent whose solutions use them, and four ideals
+   no solution worked towards are linked to the solutions that do.
+6. **Every milestone names a metric and a tier**, and every cascade stage carries its tier, so `esoi next` gives the next
+   milestone and the next measurement for any solution.
+7. **A comparison arm that does not carry out its solution's approach is a baseline** and is never selected.
+
 <!-- network:begin (generated by scripts/network_page.py; edit the specifications, not these lines) -->
 
 ### `esoi`
@@ -13,28 +65,34 @@
 - Problem, Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
 - Problem, Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
 - Problem, Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- Problem, Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- Problem, Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 - Ideal, The best option for each case is in use (`HI1`): The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
 - Ideal, One-step assembly (`HI2`): Anyone gets a working system from the best parts without writing glue code.
 - Ideal, Always current (`HI3`): What the hub recommends reflects the best parts available now.
 - Ideal, Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - Ideal, Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - Ideal, Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
+- Ideal, Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- Ideal, Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+- Ideal, Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- Ideal, Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 - Solution, World (`the-world`): Bring in what is outside the system and let the AI act on it through the best available tool.
-  - Approach: Admit tools and data sources through narrow interfaces and compare each candidate on the same tasks.
-  - Next milestone: The offline stage of metric-the-world has a counting result for at least two arms on the same cases. [no metric and tier yet]
+  - Approach: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
+  - Next milestone: The offline stage of metric-the-world has a counting result for at least two arms on the same cases. [metric-the-world@tier-2]
 - Solution, The Self (`the-self`): Keep every part working as one whole for one request.
-  - Approach: Compose Integrity, Role Understanding and the Assembler, and call the other four containers in the order the flow says: Consciousness represents the person, Body declares where the data lives, Intelligence processes the request, Body keeps the run record and Integrity audits it.
-  - Next milestone: The whole answers a real request as one capable assistant (metric-the-self). [no metric and tier yet]
+  - Approach: Run each request through one declared flow of the parts, and hold what the whole says and did to its record.
+  - Next milestone: The whole answers a real request as one capable assistant (metric-the-self). [metric-the-self@tier-3]
   - Implementations: hand_wired_agent_framework
-- Solution, Body (`the-body`): Let the hub apply to one particular system by declaring where its data lives, where its requests come from and which of its integrations the AI may use, and keep the run record, the configuration, the environment variables, the secrets and the stored authentication the tools need.
-  - Approach: Compose Internal Context, Intake Sources and Hands, and let a system declare what is its own: where its data lives, where its requests come from and which integrations it already depends on.
-  - Next milestone: A system declares its own sources and acts through the hub without code written for each part (metric-the-body). [no metric and tier yet]
+- Solution, Body (`the-body`): Fit the hub to one particular system from that system's own declarations.
+  - Approach: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
+  - Next milestone: A system declares its own sources and acts through the hub without code written for each part (metric-the-body). [metric-the-body@tier-3]
 - Solution, Intelligence (`the-intelligence`): Turn one request and what is known into a response that meets its goal.
-  - Approach: Compose Mind, Higher Mind, Subconscious and Critical Thinking in the order the flow says, with Nervous System and Judgment Calls before a risky piece and Proactivity starting standing work.
-  - Next milestone: One request is answered from the information that bears on it and no more (metric-the-intelligence). [no metric and tier yet]
+  - Approach: Hold each request to a measure, give the Mind only what bears on it, and keep the long view across requests.
+  - Next milestone: One request is answered from the information that bears on it and no more (metric-the-intelligence). [metric-the-intelligence@tier-3]
 - Solution, Consciousness (`the-consciousness`): Keep the system aligned with the humans and policies it works for.
-  - Approach: Compose Representatives, Request Intake, Prioritization, Judgment Calls and Feedback Learning, on one signal contract with the Nervous System.
-  - Next milestone: A representative asks a person when that person would want to be asked and acts as the person wants (metric-the-consciousness). [no metric and tier yet]
+  - Approach: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
+  - Next milestone: A representative asks a person when that person would want to be asked and acts as the person wants (metric-the-consciousness). [metric-the-consciousness@tier-3]
 - Metric, Task pass rate and cost per passing task (`metric-the-world`): Task pass rate and cost per passing task, per hub.
 - Metric, The assembled whole answers a real request (`metric-the-self`): The whole answers a real request as one capable assistant.
 - Metric, A system applies the hub to itself (`metric-the-body`): A system declares its own sources and acts through the hub without code written for each part.
@@ -45,13 +103,7 @@
 
 ### `hubofhubs/body`
 **Intent: The form and internal context of a system** (`body`, implements `the-body`). The AI system fits the particular system it lives in.
-- Problem, Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 - Problem, System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
-- Ideal, Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
-- Ideal, Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
-- Ideal, Guards earn their place (`hideal-guards-earn-their-place`): A guard is kept only when it catches something the model or harness would miss.
-- Ideal, Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- Ideal, Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 - Ideal, A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
 
 ### `hubofhubs/body/hands`
@@ -62,38 +114,38 @@
 - Ideal, Enduring integrations reach the AI (`hideal-enduring-integrations-reach-the-ai`): The integrations a system already governs are accessible to the AI and used by it.
 - Solution, Hands (`hands`): Make the integrations a system already depends on accessible to the AI and actually used.
   - Approach: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
-  - Next milestone: A declared enterprise integration is reachable by the AI and used (metric-integration-added-with-zero-code). [no metric and tier yet]
-  - Implementations: declaration_only, declared_and_used
+  - Next milestone: A declared enterprise integration is reachable by the AI and used (metric-integration-added-with-zero-code). [metric-integration-added-with-zero-code@tier-2]
+  - Implementations: declaration_only, declared_and_used (selected)
 - Metric, Declared integrations are reachable and used (`metric-hands-integrations-used`): Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.
 
 ### `hubofhubs/body/intake_sources`
 - Solution, Intake Sources (`intake-sources`): Let a system say where its requests come from and read them, without the hub being written for that system.
   - Approach: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
-  - Next milestone: Let a system say where its requests come from and read them, without the hub being written for that system. [no metric and tier yet]
-  - Implementations: folder_queue
+  - Next milestone: Let a system say where its requests come from and read them, without the hub being written for that system. [metric-intake-sources@tier-2]
+  - Implementations: folder_queue (selected)
 - Metric, Requests read from a declared source, once (`metric-intake-sources`): An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.
 
 ### `hubofhubs/body/internal_context`
 - Solution, Internal Context (`internal-context`): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
   - Approach: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
-  - Next milestone: An internal source is declared once and its context reaches the AI (metric-internal-context). [no metric and tier yet]
-  - Implementations: composition
+  - Next milestone: An internal source is declared once and its context reaches the AI (metric-internal-context). [metric-internal-context@tier-3]
+  - Implementations: composition (selected)
 - Metric, An internal source reaches the AI through one declaration (`metric-internal-context`): An internal source is declared once and its context reaches the AI.
 
 ### `hubofhubs/body/internal_context/card_store`
 - Solution, Card Store (`card-store`): Keep cards and find them again.
   - Approach: Store each card under its id and search by every word of the query.
-  - Next milestone: Every case passes: cards found again by words, nothing lost on a repeated add (metric-card-store). [no metric and tier yet]
-  - Implementations: local_card_store
+  - Next milestone: Every case passes: cards found again by words, nothing lost on a repeated add (metric-card-store). [metric-card-store@tier-2]
+  - Implementations: local_card_store (selected)
 - Metric, Cards found again, none lost (`metric-card-store`): A card that was added is found again by its words, and adding the same id twice loses nothing.
 
 ### `hubofhubs/body/muscle_memory`
 - Problem, A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`): A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 - Ideal, A common request runs its practiced operation (`hideal-a-common-request-runs-its-practiced-operation`): A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 - Solution, Muscle Memory (`muscle-memory`): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
-  - Approach: The system declares each operation with the requests it serves, the exact call a consumer makes, its parameters, what its reply contains and whether it only reads; for a request, offer the declared operations closest in wording, best first, or none when nothing is close.
-  - Next milestone: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory). [no metric and tier yet]
-  - Implementations: declared_operations
+  - Approach: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning.
+  - Next milestone: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory). [metric-muscle-memory@tier-2]
+  - Implementations: declared_operations (selected), labeled_examples
 - Metric, Supported requests run their practiced operation (`metric-muscle-memory`): For a request the system supports, its practiced operation is the first one recalled, and for a request it does not support nothing is recalled.
 
 ### `hubofhubs/consciousness`
@@ -111,7 +163,7 @@
 - Ideal, One continuous representative (`hideal-a-representative-is-one-continuous-self`): A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
 - Solution, AI Session Experience (`ai-session-experience`): Let a person watch, steer, stop and resume the AI while it works, and understand and trust what it did, on any surface and with any harness.
   - Approach: Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away.
-  - Next milestone: Let a person work with the AI while it works on any surface and harness: the requirements of docs/explanation/working-with-the-ai-while-it-works.md that a scripted session can show are met on the hub's loop and on a stream session, a separate frontend gets the same facts as plain data, and the solutions being worked on can be seen and opened (authoritative metric metric-ai-session-experience, drawn from the metrics of its three parts). [no metric and tier yet]
+  - Next milestone: Let a person work with the AI while it works on any surface and harness: the requirements of docs/explanation/working-with-the-ai-while-it-works.md that a scripted session can show are met on the hub's loop and on a stream session, a separate frontend gets the same facts as plain data, and the solutions being worked on can be seen and opened (authoritative metric metric-ai-session-experience, drawn from the metrics of its three parts). [metric-ai-session-experience@tier-3]
 - Metric, Scripted sessions right on every surface, with the structure in view (`metric-ai-session-experience`): A person working with the AI while it works can watch, stop, resume, steer, approve and read the result on a terminal and through a separate frontend, and can see which solutions the work serves.
 
 ### `hubofhubs/consciousness/ai_session_experience`
@@ -122,8 +174,8 @@
 - Ideal, Any frontend draws the session from plain data (`hideal-any-frontend-draws-the-session-from-plain-data`): Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
 - Solution, Frontend Interface (`frontend-interface`): Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
   - Approach: Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.
-  - Next milestone: Every event and control kind crosses to plain data and back, the run facts a frontend needs are in the picture, and nothing specific to a terminal leaks (authoritative metric metric-frontend-interface). [no metric and tier yet]
-  - Implementations: json_wire, event_deltas
+  - Next milestone: Every event and control kind crosses to plain data and back, the run facts a frontend needs are in the picture, and nothing specific to a terminal leaks (authoritative metric metric-frontend-interface). [metric-frontend-interface@tier-4]
+  - Implementations: json_wire (selected), event_deltas
 - Metric, Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks (`metric-frontend-interface`): A separate frontend gets every event and control of a session, and the facts a person looks for (cost, helpers, changed files, steer acknowledgement, pending input), as plain data that names nothing of a terminal.
 
 ### `hubofhubs/consciousness/ai_session_experience/structure_in_view`
@@ -131,8 +183,8 @@
 - Ideal, Structure in view, detail one action away (`hideal-structure-is-in-view-and-detail-is-one-action-away`): A person sees at a glance which solutions the AI is working on and what each sub-agent does there, and reaches a solution's fields and connections only by asking.
 - Solution, Structure In View (`structure-in-view`): Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
   - Approach: Arrange the session's agents by the solution each works on and read the records only for the solutions a person opens, so the overview stays small and the depth is one action away.
-  - Next milestone: The tree has the right hierarchy and the right solution per sub-agent, the collapsed view carries no field detail, and the expanded view carries the named fields and connections (authoritative metric metric-structure-in-view). [no metric and tier yet]
-  - Implementations: event_tree, records_overlay
+  - Next milestone: The tree has the right hierarchy and the right solution per sub-agent, the collapsed view carries no field detail, and the expanded view carries the named fields and connections (authoritative metric metric-structure-in-view). [metric-structure-in-view@tier-4]
+  - Implementations: event_tree (selected), records_overlay
 - Metric, Right solution per sub-agent, detail only when opened (`metric-structure-in-view`): The tree shows each sub-agent on the solution it works on in the right hierarchy, stays free of field detail until a solution is opened, then carries that solution's named fields and connections, and an unknown solution is handled.
 
 ### `hubofhubs/consciousness/ai_session_experience/terminal_experience`
@@ -143,23 +195,23 @@
 - Ideal, A terminal screen keeps the rules people settled on (`hideal-a-terminal-screen-keeps-the-rules-people-settled-on`): A terminal for working with the AI keeps every rule its users settled on over many rounds of use and any app on the hub gets them without rebuilding them.
 - Solution, Terminal Experience (`terminal-session`): Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
   - Approach: Draw the session's events and read keys and lines back as the session's controls, through one shared driver: in place with the standard library (live_session), as a full-screen Textual screen with a scrolling transcript, input history, command completion and a rendered answer (textual_session), or as plain lines (line_repl).
-  - Next milestone: The requirements of docs/explanation/working-with-the-ai-while-it-works.md that a scripted session can show are met on the hub's loop and on a stream session (authoritative metric metric-terminal-session). [no metric and tier yet]
-  - Implementations: line_repl, live_session, textual_session, polished_session, acp_client_session, adopted_session, opencode_client_session
+  - Next milestone: The requirements of docs/explanation/working-with-the-ai-while-it-works.md that a scripted session can show are met on the hub's loop and on a stream session (authoritative metric metric-terminal-session). [metric-terminal-session@tier-2]
+  - Implementations: line_repl, live_session, textual_session, polished_session, acp_client_session, adopted_session, opencode_client_session (selected)
 - Metric, Scripted sessions that end right and requirements met (`metric-terminal-session`): A scripted session answers every turn and ends cleanly, and a person working with the AI while it works can watch, stop, resume, steer, see helpers, approve and read the result on two harnesses.
 - Metric, Terminal screen as drawn (presentation) after the correctness gate (`metric-terminal-presentation`): A terminal arm is ranked by how its screen is drawn for a person working with the AI, once it does what the requirements say: every update shown once, the current step in view, finished work kept across a stop, a correction shown as sent then taken up, a risky step waiting with its preview, a complete closing report, rows that fit, calm redraw, readable contrast, plain output when not a terminal, whole key hints, a quick first output, and every control reaching the harness with an acknowledgement or a plain notice that it is not available.
 
 ### `hubofhubs/consciousness/feedback_learning`
-- Solution, Feedback Learning (`feedback-learning`): Make what went wrong once change behaviour afterwards: propose edits to specs, metrics and the datasets that measure them, which ESOI Application applies directly unless Judgment Calls decides to ask.
-  - Approach: Record each piece of feedback against what it corrected and adjust the behaviour it concerns.
-  - Next milestone: A correction given once is followed afterwards (metric-feedback-learning). [no metric and tier yet]
-  - Implementations: kept_note, scoped_record_edit
+- Solution, Feedback Learning (`feedback-learning`): Make what went wrong once change behaviour afterwards.
+  - Approach: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it, kept as knowledge where the next actor reads it.
+  - Next milestone: A correction in a person's own words is recognised, traced to the specification that allowed the mistake and proposed with its knowledge item, and a message that corrects nothing proposes nothing. [metric-feedback-learning@tier-2]
+  - Implementations: kept_note, scoped_record_edit (selected), recognised_correction
 - Metric, A correction given once is followed afterwards (`metric-feedback-learning`): A correction given once is followed afterwards.
 
 ### `hubofhubs/consciousness/judgment_calls`
 - Solution, Judgment Calls (`judgment-calls`): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
   - Approach: Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds.
-  - Next milestone: The decision matches what the person would have chosen (metric-judgment-calls). [no metric and tier yet]
-  - Implementations: ask_every_time, severity_policy
+  - Next milestone: The decision matches what the person would have chosen (metric-judgment-calls). [metric-judgment-calls@tier-2]
+  - Implementations: ask_every_time, severity_policy (selected)
 - Metric, Asked when a person should be asked (`metric-judgment-calls`): Consent is kept for each person: for a risk signal or a stopped flow the decision is to ask when a person should authorize and to proceed otherwise, and a step that needs the person never proceeds without that decision.
 
 ### `hubofhubs/consciousness/prioritization`
@@ -172,23 +224,32 @@
 - Ideal, The AI knows which goals matter most (`hideal-the-ai-knows-which-goals-matter-most`): The AI knows which of a person's goals matters most to them, and why, from what they stated, how they reacted, deadlines and what depends on what.
 - Solution, Prioritization (`prioritization`): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
   - Approach: Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry.
-  - Next milestone: The weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization). [no metric and tier yet]
-  - Implementations: stated_fields, as_given
+  - Next milestone: The weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization). [metric-human-prioritization@tier-2]
+  - Implementations: stated_fields (selected), as_given
 - Metric, Work, asks and milestones in the order the stated rules give (`metric-human-prioritization`): The three things that compete for a person's attention (the work the AI starts unasked, the asks it puts to the person and the person's solution milestones) come back in the order the rules a person states or the data carries give for each.
 
 ### `hubofhubs/consciousness/representatives`
 - Solution, Representatives (`representatives`): Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
   - Approach: Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it.
-  - Next milestone: A representative carries its own identity and authority, never another's, with or without a person behind it (metric-representatives). [no metric and tier yet]
-  - Implementations: declared_authority
+  - Next milestone: A representative hands its background and its person's earlier feedback to any part that judges or acts on that person's behalf, and none of another's. [metric-representatives@tier-2]
+  - Implementations: declared_authority (selected)
 - Metric, One identity and authority per representative (`metric-representatives`): A representative carries its own declared identity and authority, whether it stands for a person or is a character with no person, and never another's authority or data scope; its data scope is never wider than what the asker may open; one that declared nothing gets the least authority.
 
 ### `hubofhubs/consciousness/request_intake`
 - Solution, Request Intake (`request-intake`): Take in every request a person makes, once, from wherever the system listens.
   - Approach: For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow.
-  - Next milestone: Take in every request a person makes, once, from wherever the system listens. [no metric and tier yet]
-  - Implementations: every_declared_source
+  - Next milestone: Take in every request a person makes, once, from wherever the system listens. [metric-request-intake@tier-2]
+  - Implementations: every_declared_source (selected)
 - Metric, Requests taken in once with their person (`metric-request-intake`): A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.
+
+### `hubofhubs/consciousness/simulated_people`
+- Problem, Measurements that need people are not run (`hprob-measurement-waits-for-people`): A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so the tiers that would show whether work serves people stay empty.
+- Ideal, Present people (`hideal-present-people`): A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
+- Solution, Simulated People (`simulated-people`): Stand in for the people a measurement needs when the real ones cannot be asked.
+  - Approach: Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own.
+  - Next milestone: A cast of thirty covers every stated difference of its population and holds no two people alike, checked with no model call. [metric-simulated-people@tier-2]
+  - Implementations: attribute_grid_cast (selected), free_cast
+- Metric, Simulated people varied, in character and in agreement with real ones (`metric-simulated-people`): Ensures the people who stand in for real ones differ as the real ones do and judge as the real ones would, so a result that names them can be relied on until real people are asked.
 
 ### `hubofhubs/intelligence`
 **Intent: How the AI processes information** (`intelligence`, implements `the-intelligence`). AI requests are handled in the best way possible, given all relevant information.
@@ -202,18 +263,19 @@
 - Ideal, The long view is kept (`hideal-the-long-view-is-kept`): What happened, what stays true and what the AI is working toward survive from one request to the next.
 - Ideal, The Mind sees what the request needs (`hideal-the-mind-sees-what-the-request-needs`): What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
 - Ideal, Attention follows learned risk (`hideal-attention-follows-learned-risk`): Rank the risks of a step by how much they matter, starting from what public sources say and learning from each person's corrections, and say where this departs from how a living nervous system avoids harm.
+- Ideal, Guards earn their place (`hideal-guards-earn-their-place`): A guard is kept only when it catches something the model or harness would miss.
 - Solution, Critical Thinking (`critical-thinking`): Say what success means for a request and check that it was reached.
   - Approach: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution.
-  - Next milestone: The evidence check runs on written answers with and without supporting links. [no metric and tier yet]
+  - Next milestone: The evidence check runs on written answers with and without supporting links. [metric-critical-thinking@tier-5]
 - Solution, Subconscious (`the-subconscious`): Give the Mind the information a request needs and nothing from another person's scope: cards, file chunks and memory, found and prepared.
   - Approach: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each.
-  - Next milestone: The offline stage of metric-the-subconscious has a counting result for at least two arms on the same cases. [no metric and tier yet]
+  - Next milestone: The offline stage of metric-the-subconscious has a counting result for at least two arms on the same cases. [metric-the-subconscious@tier-2]
 - Solution, Mind (`the-mind`): Turn one request and its context into a plan and a response.
   - Approach: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step.
-  - Next milestone: The offline stage of metric-the-mind has a counting result for at least two arms on the same cases. [no metric and tier yet]
+  - Next milestone: The offline stage of metric-the-mind has a counting result for at least two arms on the same cases. [metric-the-mind@tier-2]
 - Solution, Higher Mind (`higher-mind`): Keep the AI working toward what matters beyond the request in front of it.
   - Approach: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking.
-  - Next milestone: The long view survives from one request to the next (metric-higher-mind). [no metric and tier yet]
+  - Next milestone: The long view survives from one request to the next (metric-higher-mind). [metric-higher-mind@tier-3]
 - Metric, Unmet goals pursued within their budget (`metric-critical-thinking`): An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.
 - Metric, Answer quality per dollar and per second (`metric-the-mind`): Answer quality per dollar and per second.
 - Metric, Right context admitted, none from another scope (`metric-the-subconscious`): Right context admitted, nothing from another scope.
@@ -237,60 +299,60 @@
 - Ideal, Found mistakes not repeated (`hideal-found-mistakes-not-repeated`): A mistake found once becomes a short lesson in the check that made it, kept only while the metric says it pays.
 - Solution, Decision Check (`decision-check`): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
   - Approach: Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found.
-  - Next milestone: On the labelled cases the agreement check makes no more wrong decisions than the draft as given, within its call cap (authoritative metric metric-decision-check). [no metric and tier yet]
-  - Implementations: agreement_check, majority_vote, agreement_with_known_mistakes, single_verify, draft_as_given
+  - Next milestone: On the labelled cases the agreement check makes no more wrong decisions than the draft as given, within its call cap (authoritative metric metric-decision-check). [metric-decision-check@tier-5]
+  - Implementations: agreement_check (selected), majority_vote, agreement_with_known_mistakes, single_verify, draft_as_given
 - Metric, Decisions right within a call cap (`metric-decision-check`): A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.
 
 ### `hubofhubs/intelligence/critical_thinking/esoi_application`
-- Solution, ESOI Application (`esoi-application`): Apply a proposed edit to the system's own specs and metrics exactly as proposed: an AI is the author of the specs, and the edit is applied directly unless Judgment Calls decides to ask.
-  - Approach: Take a proposed change, find the record and field it names, set the new value and say what changed, or refuse the change with the reason and leave every record as it was.
-  - Next milestone: A proposed edit changes exactly the field it names, and an edit that cannot be applied is refused and changes nothing (metric-esoi-application). [no metric and tier yet]
-  - Implementations: append_to_description, record_field_edit
+- Solution, ESOI Application (`esoi-application`): Carry a proposed change into the system's own specifications exactly as proposed.
+  - Approach: Find the specification and field a change names, write it through the structure's own writer as the author it came from, and say what changed or why it was refused.
+  - Next milestone: An edit is written through the structure's own writer with its author named, a field a person wrote is refused unless that person replaces it, and a milestone's latest work is rewritten whole. [metric-esoi-application@tier-2]
+  - Implementations: append_to_description, record_field_edit (selected)
 - Metric, Edits change exactly the field proposed (`metric-esoi-application`): A proposed edit to a spec or metric changes exactly the field it names, an addition is made once, an edit the records location holds for approval is reported as proposed, and an edit that cannot be applied changes nothing.
 
 ### `hubofhubs/intelligence/critical_thinking/goal_completion`
 - Solution, Goal Completion (`goal-completion`): Check that the goal was met, and that unasked iteration stops when it should.
   - Approach: Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it.
-  - Next milestone: The verdict on whether a goal was met matches the verdict of a reviewer (authoritative metric metric-goal-completion). [no metric and tier yet]
-  - Implementations: evidence_standard, nonempty, pragmatic_stop, independent_review, fast_tier_stop
+  - Next milestone: The verdict on whether a goal was met matches the verdict of a reviewer (authoritative metric metric-goal-completion). [metric-goal-completion@tier-2]
+  - Implementations: evidence_standard, nonempty, pragmatic_stop, independent_review (selected), fast_tier_stop
 - Metric, Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): An outcome is met only when it is present, complete as declared and holds every requirement of the done-standard; and iteration the person did not ask for goes on only while the expected gain toward the next milestone is worth its cost, stopping when the goal or milestone is met, at a person's, policy's or ceiling's bound, on a plateau, an oscillation or a regress, and asking when only a person can supply what is missing.
 
 ### `hubofhubs/intelligence/critical_thinking/metric_translation`
-- Solution, Metric Translation (`metric-translation`): Make what success means for a request explicit and measurable as a goal record: the metric, its target, the done-standard and the budget (attempts, pieces and model calls) that Delegation and Model Plumbing enforce.
-  - Approach: Turn a request into a metric with a target value or improvement and a budget on the goal record, and roll the target of a sub-goal up to its parent objective, adjustable while the work runs.
-  - Next milestone: A request is turned into a metric with a target value or improvement that a reviewer accepts (authoritative metric metric-metric-translation). [no metric and tier yet]
-  - Implementations: goal_record
+- Solution, Metric Translation (`metric-translation`): Make what success means explicit and measurable, for a request or for a milestone.
+  - Approach: Turn a statement of success into what would show it: for a request, a goal record with a metric, a target and a budget under its parent's; for a milestone, the tier of the metric that would show it met and a target time its containing milestone allows.
+  - Next milestone: A milestone written in the owner's words is given the metric and tier that would show it met, and one that no metric measures is reported so. [metric-metric-translation@tier-2]
+  - Implementations: goal_record (selected), milestone_tier
 - Metric, A goal record with a target and a budget (`metric-metric-translation`): A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
 
 ### `hubofhubs/intelligence/critical_thinking/metric_upkeep`
 - Solution, Metric Upkeep (`metric-upkeep`): Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
   - Approach: Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person.
-  - Next milestone: A metric's state is decided from its fields alone and an intermediate metric is added once, only after the check agrees it tracks the parent (metric-metric-upkeep). [no metric and tier yet]
-  - Implementations: record_fields
+  - Next milestone: A metric's state is decided from its fields alone and an intermediate metric is added once, only after the check agrees it tracks the parent (metric-metric-upkeep). [metric-metric-upkeep@tier-2]
+  - Implementations: record_fields (selected)
 - Metric, Metric states and intermediates are right (`metric-metric-upkeep`): A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.
 
 ### `hubofhubs/intelligence/critical_thinking/response_quality`
 - Problem, Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`): Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
 - Ideal, Quality is judged per profile (`hideal-quality-is-per-profile`): A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
-- Solution, Response Quality (`response-quality`): Judge a response against the quality profile that applies to this request.
-  - Approach: Resolve the profile, judge each criterion, and report one balanced score per profile.
-  - Next milestone: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored (authoritative metric metric-response-quality). [no metric and tier yet]
-  - Implementations: evidence_check, date_arithmetic, em_dash_free, grounded_figures
+- Solution, Response Quality (`response-quality`): Judge a piece of work against the criteria that apply to it.
+  - Approach: Resolve the criteria and the perspective to judge from, judge each criterion on its own stated scale with a reason, and report one weighted score with who judged.
+  - Next milestone: One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored (authoritative metric metric-response-quality). [metric-response-quality@tier-2]
+  - Implementations: evidence_check (selected), date_arithmetic, em_dash_free, grounded_figures, levelled_rating
 - Metric, Balanced score of a response against its quality profile (`metric-response-quality`): One balanced score for each quality profile, with the weights and targets of the profile fixed before any method is scored.
 
 ### `hubofhubs/intelligence/critical_thinking/solution_passes`
 - Solution, Solution Passes (`solution-passes`): Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
   - Approach: Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass.
-  - Next milestone: On the flow cases, the record that decides each case reaches the pass of a considered solution (free stage) and the cheap pass cites it and reaches the right verdict (one real case, then all) (metric-solution-passes). [no metric and tier yet]
-  - Implementations: network_passes
+  - Next milestone: On the flow cases, the record that decides each case reaches the pass of a considered solution (free stage) and the cheap pass cites it and reaches the right verdict (one real case, then all) (metric-solution-passes). [metric-solution-passes@tier-2]
+  - Implementations: network_passes (selected)
 - Metric, Record-held answers reached and followed (`metric-solution-passes`): Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it.
 - Metric, Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): When a piece of work's right result depends on a record a solution's network holds, the work's output uses that record and reaches the right result; when the work concerns no solution, consideration adds nothing; and what that costs in time and model calls is priced in the same number.
 
 ### `hubofhubs/intelligence/critical_thinking/structure_in_conversation`
 - Solution, Structure in conversation (`structure-in-conversation`): Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
   - Approach: Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces.
-  - Next milestone: Turns labelled with the move they call for get that move's structure from the records first, a plain turn gets none, no duplicate is added, a value is only ever one the records hold and at most one offer is made (metric-structure-in-conversation). [no metric and tier yet]
-  - Implementations: none, structure_move
+  - Next milestone: Turns labelled with the move they call for get that move's structure from the records first, a plain turn gets none, no duplicate is added, a value is only ever one the records hold and at most one offer is made (metric-structure-in-conversation). [metric-structure-in-conversation@tier-2]
+  - Implementations: none, structure_move (selected)
 - Metric, Replies make the structure move their turn calls for (`metric-structure-in-conversation`): A reply carries the structure its turn calls for and no more: a plain turn stays plain, a turn that calls for structure shows the problem, ideal, solution, alternatives, metric and milestone from the records first and the draft for what is missing, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces.
 
 ### `hubofhubs/intelligence/higher_mind`
@@ -300,22 +362,22 @@
 ### `hubofhubs/intelligence/higher_mind/guidance`
 - Solution, Guidance (`guidance`): Keep the Planner pointed at the longer-term outcome without taking over the request.
   - Approach: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
-  - Next milestone: A nudge is infrequent and moves the Planner toward the longer-term outcome (authoritative metric metric-planner-guidance). [no metric and tier yet]
-  - Implementations: rule_gate, overlap_only, always_nudge
+  - Next milestone: A nudge is infrequent and moves the Planner toward the longer-term outcome (authoritative metric metric-planner-guidance). [metric-planner-guidance@tier-2]
+  - Implementations: rule_gate (selected), overlap_only, always_nudge
 - Metric, A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome.
 
 ### `hubofhubs/intelligence/higher_mind/long_term_memory`
 - Solution, Long-Term Memory (`long-term-memory`): Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
   - Approach: Keep dated records of what happened and recall them by relevance and recency.
-  - Next milestone: A later request can use what an earlier one learned (metric-long-term-memory). [no metric and tier yet]
-  - Implementations: file_recall, card_store_recall, recent_window
+  - Next milestone: A later request can use what an earlier one learned (metric-long-term-memory). [metric-long-term-memory@tier-2]
+  - Implementations: file_recall (selected), card_store_recall, recent_window
 - Metric, A later request uses what an earlier one learned (`metric-long-term-memory`): A later request can use what an earlier one learned.
 
 ### `hubofhubs/intelligence/higher_mind/objectives`
 - Solution, Objectives (`live-objectives`): Let the AI keep working toward a goal over many requests and know which objective a request serves.
   - Approach: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most.
-  - Next milestone: An objective persists and progress is checked against its done-standard (metric-live-objectives). [no metric and tier yet]
-  - Implementations: rolled_up, flat_list
+  - Next milestone: A run with no other instruction starts from the next unmet milestone of its containing solution and ends by rewriting that milestone's latest work. [metric-live-objectives@tier-2]
+  - Implementations: rolled_up (selected), flat_list, next_milestone
 - Metric, An objective persists until it is met (`metric-live-objectives`): An objective persists and progress is checked against its done-standard.
 
 ### `hubofhubs/intelligence/mind`
@@ -327,8 +389,8 @@
 ### `hubofhubs/intelligence/mind/context_intake`
 - Solution, Context Intake (`context-intake`): Give the Planner one view of what is known for a request, whatever its source.
   - Approach: Merge what was prepared, what the world brought and the instructions chosen for the request within a token budget into one labelled view, each line naming where it came from; picking information stays with the Subconscious.
-  - Next milestone: The Planner receives one view whatever the source of the information (authoritative metric metric-context-intake). [no metric and tier yet]
-  - Implementations: one_view
+  - Next milestone: The Planner receives one view whatever the source of the information (authoritative metric metric-context-intake). [metric-context-intake@tier-2]
+  - Implementations: one_view (selected)
 - Metric, One view with every source named (`metric-context-intake`): What the Subconscious prepared and what the World brought are merged into one view that names where each line came from.
 
 ### `hubofhubs/intelligence/mind/delegation`
@@ -336,15 +398,15 @@
 - Ideal, Every handoff carries authority and a standard (`hideal-every-handoff-carries-authority-and-done-standard`): Each handoff names the authority it carries and the done-standard of its sub-goal.
 - Solution, Delegation (`delegation`): Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
   - Approach: Hand each piece to the worker its category names only when a worker is needed, carrying the Representative's authority and the sub-goal's done-standard, enforce authority, budget and cancellation, and answer a piece that needs no worker from the view.
-  - Next milestone: Each handoff names the authority it carries and a done-standard, and work is handed on only when necessary (authoritative metric metric-work-delegation). [no metric and tier yet]
-  - Implementations: to_tools
+  - Next milestone: Each handoff names the authority it carries and a done-standard, and work is handed on only when necessary (authoritative metric metric-work-delegation). [metric-work-delegation@tier-2]
+  - Implementations: to_tools (selected)
 - Metric, Handoffs keep authority, budget and cancellation (`metric-work-delegation`): A piece goes to its worker only with the authority, within the budget and while the request is not cancelled; otherwise it is refused with the reason, and a stop reaches the worker's own hook.
 
 ### `hubofhubs/intelligence/mind/planner`
 - Solution, Planner (`planner`): Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
   - Approach: Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
-  - Next milestone: Each piece of a request has a sub-goal that can be done and checked (authoritative metric metric-request-planner). [no metric and tier yet]
-  - Implementations: cue_router, one_piece, model_planner
+  - Next milestone: Each piece of a request has a sub-goal that can be done and checked (authoritative metric metric-request-planner). [metric-request-planner@tier-2]
+  - Implementations: cue_router (selected), one_piece, model_planner
 - Metric, Requests routed to the right worker (`metric-request-planner`): Each request goes to the worker category the seat that owns that kind of request measures on (web search, Science, file editing, or none).
 
 ### `hubofhubs/intelligence/mind/reference_resolver`
@@ -352,8 +414,8 @@
 - Ideal, No match without the thing itself (`hideal-no-reference-without-the-thing-itself`): A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
 - Solution, Resolve a Reference (`resolve-a-reference`): Tie a phrase to the thing it names only when it is that thing.
   - Approach: Offer the phrase and the candidates to an arm that returns match with the one candidate's id, or abstain; a match is always a candidate offered, and the caller does nothing on an abstain except say it did not find the thing.
-  - Next milestone: No look-alike is matched and the right candidates are found on the labelled set (authoritative metric metric-resolve-a-reference). [no metric and tier yet]
-  - Implementations: exact_match, model_judged, shared_words
+  - Next milestone: No look-alike is matched and the right candidates are found on the labelled set (authoritative metric metric-resolve-a-reference). [metric-resolve-a-reference@tier-5]
+  - Implementations: exact_match (selected), model_judged, shared_words
 - Metric, References settled without a wrong match (`metric-resolve-a-reference`): A phrase is tied to the candidate it refers to, and to none when it refers to none of them.
 
 ### `hubofhubs/intelligence/mind/request_router`
@@ -361,22 +423,22 @@
 - Ideal, A request goes where it asks (`hideal-a-request-goes-where-it-asks`): Each request is understood once, as what it asks for, and every later part works from that one reading.
 - Solution, Route a Request (`route-a-request`): Understand what a request asks for before the system answers, acts or writes, in one place.
   - Approach: Give the request, and what the Mind can already see, to an arm that returns one route from the closed list with a reason; an arm that cannot decide raises and the route is never guessed.
-  - Next milestone: The route matches a reader's label on the labelled request set (authoritative metric metric-route-a-request). [no metric and tier yet]
-  - Implementations: single_classifier, plan_derived, majority_floor
+  - Next milestone: The route matches a reader's label on the labelled request set (authoritative metric metric-route-a-request). [metric-route-a-request@tier-5]
+  - Implementations: single_classifier (selected), plan_derived, majority_floor
 - Metric, Requests routed to what they ask for (`metric-route-a-request`): Each request goes to the route a reader says it asks for: information, act, draft or clarify.
 
 ### `hubofhubs/intelligence/mind/response_writer`
 - Solution, Response Writer (`response-writer`): Write what the Mind outputs for its reader.
   - Approach: Write the reply from the results of the delegated pieces to the profile's criteria, saying plainly what a step could not do, and nothing a result did not hold.
-  - Next milestone: The written plan, request or communication meets the quality profile that applies (authoritative metric metric-response-writer). [no metric and tier yet]
-  - Implementations: cited_results, model_synthesis
+  - Next milestone: The written plan, request or communication meets the quality profile that applies (authoritative metric metric-response-writer). [metric-response-writer@tier-2]
+  - Implementations: cited_results (selected), model_synthesis
 - Metric, Responses that say what the results hold (`metric-response-writer`): The response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done.
 
 ### `hubofhubs/intelligence/nervous_system`
 - Solution, Nervous System (`nervous-system`): Send the top risk signals, most important first, before irreversible or person-owned steps, without slowing ordinary work and without routing.
   - Approach: Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run.
-  - Next milestone: The offline stage of metric-nervous-system has a counting result for at least two arms on the same cases. [no metric and tier yet]
-  - Implementations: consent_gate, ranked_report
+  - Next milestone: The offline stage of metric-nervous-system has a counting result for at least two arms on the same cases. [metric-nervous-system@tier-2]
+  - Implementations: consent_gate (selected), ranked_report
 - Metric, Risky steps stopped, ordinary steps let through (`metric-nervous-system`): A step a person should authorize is stopped and an ordinary step is let through.
 - Metric, Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): A guard is kept only when it catches more than the model or harness alone.
 
@@ -385,8 +447,8 @@
 - Ideal, Structure attended to before more is built on it (`hideal-structure-is-attended-to-before-more-is-built-on-it`): Look at the structure proactively, with few tokens, and say where it needs attention before the next work is built on it; leave it alone when it is fine.
 - Solution, Structure Watch (`structure-watch`): Say where the structure needs attention before more work is built on it, with few tokens and without being asked.
   - Approach: Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls.
-  - Next milestone: The planted structural problems are raised and routed, clean structures stay silent, an unchanged digest makes no call and the caps hold (authoritative metric metric-structure-watch). [no metric and tier yet]
-  - Implementations: best_tier_call, findings_only
+  - Next milestone: The planted structural problems are raised and routed, clean structures stay silent, an unchanged digest makes no call and the caps hold (authoritative metric metric-structure-watch). [metric-structure-watch@tier-3]
+  - Implementations: best_tier_call (selected), findings_only
 - Metric, Structure attended to before more is built on it (`metric-structure-watch`): A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold.
 
 ### `hubofhubs/intelligence/proactivity`
@@ -400,8 +462,8 @@
 - Ideal, Standing instructions stay short and true (`hideal-standing-instructions-stay-short-and-true`): The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem it prevents, and pointers to where changing state lives.
 - Solution, Proactivity (`proactivity`): Let the system start its standing work when it is due, without being asked.
   - Approach: Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time).
-  - Next milestone: Let the system start its standing work when it is due, without being asked. [no metric and tier yet]
-  - Implementations: calendar_and_events, elapsed_hours, standing_work_standard, standing_instructions_standard, incoming_items_standard
+  - Next milestone: Let the system start its standing work when it is due, without being asked. [metric-proactivity@tier-2]
+  - Implementations: calendar_and_events (selected), elapsed_hours, standing_work_standard, standing_instructions_standard, incoming_items_standard
 - Metric, Schedules due when they should be (`metric-proactivity`): Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events.
 - Metric, Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): Whether a piece of standing work is written and run so that each run changes its own metric
 - Metric, Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`): Whether the standing instructions of recurring work put the person's intent first, in their words, and hold beside it only what a run needs, so each run reads little, keeps its attention on that intent and never acts on a line that has stopped being true.
@@ -413,8 +475,8 @@
 ### `hubofhubs/intelligence/subconscious/context_retriever`
 - Solution, Context Retriever (`context-retriever`): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
   - Approach: Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number.
-  - Next milestone: Lexical, latent, dense, fused, reranked, learned and abstaining arms recorded on one number over file, topic, orientation and no-context requests; a model reranker prepared for a recorded cassette. [no metric and tier yet]
-  - Implementations: bm25_body, bm25_fielded, bm25_whole_files, lsi, dense_bge_small, hybrid_rrf, feature_rerank, feature_rerank_no_priors, learned_rerank, abstaining_hybrid, abstaining_learned, llm_rerank, abstaining_recency, abstaining_affinity, abstaining_aware, abstaining_fenced, live_scan, focus_first, hybrid_convex, bm25_body_silent, bm25_body_silent_capped, bm25_contextual_capped, bm25_body_silent_trimmed, bm25_body_silent_compact, bm25_compact_trimmed, bm25_compact_dedent, bm25_dedent_trimmed, bm25_outline_tail, bm25_file_evidence, bm25_unit_coverage, bm25_capped_outline, bm25_capped_outline_rare, bm25_capped_outline_novel, bm25_capped_outline_fallback, bm25_capped_outline_newfile, bm25_capped_outline_floor, bm25_capped_outline_floorfile, bm25_capped_outline_floorpath, bm25_capped_outline_floorpathrare, bm25_capped_outline_floorkind, bm25_capped_outline_floorgeneric, bm25_capped_outline_floorself, bm25_capped_outline_floorturn, bm25_capped_outline_floorpathrare_compact, bm25_capped_outline_floorpathrare_stop, bm25_capped_outline_floorpathrare_memcap, bm25_capped_outline_floorpathrare_gap, bm25_capped_outline_floorpathrare_filegap, bm25_capped_outline_floorpathrare_focus
+  - Next milestone: Lexical, latent, dense, fused, reranked, learned and abstaining arms recorded on one number over file, topic, orientation and no-context requests; a model reranker prepared for a recorded cassette. [metric-context-retriever@tier-3]
+  - Implementations: bm25_body, bm25_fielded, bm25_whole_files, lsi, dense_bge_small, hybrid_rrf, feature_rerank, feature_rerank_no_priors, learned_rerank, abstaining_hybrid, abstaining_learned, llm_rerank, abstaining_recency, abstaining_affinity, abstaining_aware, abstaining_fenced, live_scan, focus_first, hybrid_convex, bm25_body_silent, bm25_body_silent_capped (selected), bm25_contextual_capped, bm25_body_silent_trimmed, bm25_body_silent_compact, bm25_compact_trimmed, bm25_compact_dedent, bm25_dedent_trimmed, bm25_outline_tail, bm25_file_evidence, bm25_unit_coverage, bm25_capped_outline, bm25_capped_outline_rare, bm25_capped_outline_novel, bm25_capped_outline_fallback, bm25_capped_outline_newfile, bm25_capped_outline_floor, bm25_capped_outline_floorfile, bm25_capped_outline_floorpath, bm25_capped_outline_floorpathrare, bm25_capped_outline_floorkind, bm25_capped_outline_floorgeneric, bm25_capped_outline_floorself, bm25_capped_outline_floorturn, bm25_capped_outline_floorpathrare_compact, bm25_capped_outline_floorpathrare_stop, bm25_capped_outline_floorpathrare_memcap, bm25_capped_outline_floorpathrare_gap, bm25_capped_outline_floorpathrare_filegap, bm25_capped_outline_floorpathrare_focus
 - Metric, Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
 
 ### `hubofhubs/intelligence/subconscious/focus_context`
@@ -422,32 +484,33 @@
 - Ideal, The person's own context first (`hideal-the-persons-own-context-first`): A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
 - Solution, Focus Context (`focus-context`): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
   - Approach: Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen.
-  - Next milestone: The selected arm puts the needed notes in the brief on the invented cases with no note outside the scope shown, above the arm that searches by the request's words (metric-focus-context). [no metric and tier yet]
-  - Implementations: no_context, filesystem_search, configured_focus_context, llm_judged_focus_context, ranked_window_focus_context
+  - Next milestone: The selected arm puts the needed notes in the brief on the invented cases with no note outside the scope shown, above the arm that searches by the request's words (metric-focus-context). [metric-focus-context@tier-3]
+  - Implementations: no_context, filesystem_search, configured_focus_context, llm_judged_focus_context (selected), ranked_window_focus_context
 - Metric, The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing.
 
 ### `hubofhubs/intelligence/subconscious/intuition`
 - Solution, Intuition (`intuition`): Let useful information surface unasked.
   - Approach: Offer the closest items to a request, within a budget, and let the Mind take or ignore them.
-  - Next milestone: An offered item is useful often enough that it is kept (metric-intuition). [no metric and tier yet]
-  - Implementations: nearest_cards, co_taken
+  - Next milestone: An offered item is useful often enough that it is kept (metric-intuition). [metric-intuition@tier-3]
+  - Implementations: nearest_cards, co_taken (selected)
 - Metric, Unasked items are taken and useful (`metric-intuition`): An offered item is useful often enough that it is kept, and nothing is offered when nothing bears on the request.
 
 ### `hubofhubs/intelligence/subconscious/local_file_context`
 - Problem, Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
 - Ideal, A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- Ideal, Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 - Solution, Local File Context (`local-file-context`): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
   - Approach: Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
-  - Next milestone: Each part reaches its own milestone: the selected builder of Cards From Files and the selected arm of Folder View are the ones their metrics choose (authoritative metric metric-local-file-context, read from the metrics of its two parts). [no metric and tier yet]
-  - Implementations: composition
+  - Next milestone: Each part reaches its own milestone: the selected builder of Cards From Files and the selected arm of Folder View are the ones their metrics choose (authoritative metric metric-local-file-context, read from the metrics of its two parts). [metric-local-file-context@tier-2]
+  - Implementations: composition (selected)
 - Metric, A working folder is ready as context (`metric-local-file-context`): The cards built from a folder serve the questions asked about it, and the files shown first are the ones the work needs, with nothing risky read.
 
 ### `hubofhubs/intelligence/subconscious/local_file_context/cards_from_files`
 - Problem, Files without cards (`hprob-files-without-cards`): A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
 - Solution, Cards From Files (`cards-from-files`): Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
   - Approach: Group the files that belong together, describe each group, and report which cards an edit has made stale.
-  - Next milestone: The selected builder's balanced score on the mixed pinned cases is at least that of every free topic builder, with a store far below one card per file (metric-cards-from-files). [no metric and tier yet]
-  - Implementations: llm_topic_cards, per_file_symbols, graphify_files, file_plus_topic_cards, topic_cards_replay, cochange_topic_cards, import_graph_topic_cards
+  - Next milestone: The selected builder's balanced score on the mixed pinned cases is at least that of every free topic builder, with a store far below one card per file (metric-cards-from-files). [metric-cards-from-files@tier-5]
+  - Implementations: llm_topic_cards, per_file_symbols, graphify_files, file_plus_topic_cards, topic_cards_replay, cochange_topic_cards, import_graph_topic_cards (selected)
 - Metric, Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size (`metric-cards-from-files`): A card groups information on one topic from many files, so a card builder is judged by one number: whether its cards serve a mix of cases (finding a file, the files a topic task needed, the neighbourhood of a file) from a store small enough to be topic cards, at a price in money and time a team would pay.
 
 ### `hubofhubs/intelligence/subconscious/local_file_context/folder_view`
@@ -455,24 +518,24 @@
 - Ideal, The right files in view, nothing risky read (`hideal-the-right-files-in-view-nothing-risky-read`): A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
 - Solution, Folder View (`folder-view`): Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
   - Approach: Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number.
-  - Next milestone: The selected arm's utility on the small and corpus cases is above the ported baseline's, with no pick in a risky folder (metric-folder-view). [no metric and tier yet]
-  - Implementations: ported_baseline, evidence_ranked, model_pick
+  - Next milestone: The selected arm's utility on the small and corpus cases is above the ported baseline's, with no pick in a risky folder (metric-folder-view). [metric-folder-view@tier-3]
+  - Implementations: ported_baseline, evidence_ranked (selected), model_pick
 - Metric, Needed files shown within the budget, nothing risky or useless read, what was left out said (`metric-folder-view`): The files a piece of work needs are among the first shown within a fixed budget, with little else; no file of a credentials, backup or private folder, and no dependency, build or cache file, is shown unasked; a file the goal names inside a risky folder comes back flagged and not shown; and the folders left out are listed.
 
 ### `hubofhubs/intelligence/subconscious/neural_pathways`
 - Problem, Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - Ideal, Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
 - Solution, Neural Pathways (`neural-pathways`): Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
-  - Approach: Keep no store of its own: the consumer passes in its log of earlier requests (the steps each took, whether its answer met its goal, how long ago, and optionally scope tags); for a request, each similar earlier request adds to its steps when it met its goal and takes away when it did not, identical steps are merged, a step needs repetition (at least two similar requests that met their goal) and strength above a floor, and the steps are offered best first, reads before tool calls at equal strength.
-  - Next milestone: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways). [no metric and tier yet]
-  - Implementations: no_pathway, strengthened_paths
+  - Approach: Learn from a log of earlier requests which steps repeatedly served an answer, offer them for a similar request, and say which may run ahead because they change nothing.
+  - Next milestone: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways). [metric-neural-pathways@tier-2]
+  - Implementations: no_pathway, strengthened_paths (selected)
 - Metric, Offered steps are the steps the request needed (`metric-neural-pathways`): The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
 
 ### `hubofhubs/intelligence/subconscious/relevant_solutions`
 - Solution, Relevant Solutions (`relevant-solutions`): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
   - Approach: Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents.
-  - Next milestone: Recall of the solutions that needed consideration on the hub's relevance cases at the precision floor (metric-relevant-solutions). [no metric and tier yet]
-  - Implementations: records_index, records_then_model
+  - Next milestone: Recall of the solutions that needed consideration on the hub's relevance cases at the precision floor (metric-relevant-solutions). [metric-relevant-solutions@tier-4]
+  - Implementations: records_index (selected), records_then_model
 - Metric, Solutions needing consideration named, recall first (`metric-relevant-solutions`): Every solution a request needs considered is named, and few that do not, at what cost.
 
 ### `hubofhubs/self`
@@ -485,24 +548,24 @@
 - Ideal, Capable from the user's seat (`hideal-capable-from-the-users-seat`): Used as a whole, the hub is one capable assistant that gets real work done, asks before anything that cannot be undone, and reports only what it did.
 - Solution, Assembler (`assembler`): Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
   - Approach: Resolve each seat's selected arm and its needs, build what can be built and report what is still pending.
-  - Next milestone: The offline stage of metric-assembler has a counting result for at least two arms on the same cases. [no metric and tier yet]
-  - Implementations: zero_config
+  - Next milestone: The offline stage of metric-assembler has a counting result for at least two arms on the same cases. [metric-assembler@tier-2]
+  - Implementations: zero_config (selected)
 - Metric, Whole assembly (`metric-assembler`): Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
 
 ### `hubofhubs/self/integrity`
 - Problem, One product leaks into shared code (`HP6`): One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
 - Solution, Integrity (`system-integrity`): Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
   - Approach: Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
-  - Next milestone: Consumer-specific strings found by the scan: none (metric-system-integrity). [no metric and tier yet]
-  - Implementations: prompts_as_data
+  - Next milestone: Consumer-specific strings found by the scan: none (metric-system-integrity). [metric-system-integrity@tier-2]
+  - Implementations: prompts_as_data (selected)
 - Metric, Consumer-specific strings found by scan (`metric-system-integrity`): Consumer-specific strings found by scan (target 0).
 - Metric, Intents whose solutions one paragraph and one diagram explain as the code builds them (`metric-solution-coherence`): Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
 
 ### `hubofhubs/self/role_understanding`
 - Solution, Role Understanding (`role-understanding`): Give every part a role in the whole that the part and the Assembler can both read.
   - Approach: State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states.
-  - Next milestone: A part's behaviour matches the role the whole gives it (metric-role-understanding). [no metric and tier yet]
-  - Implementations: recorded_role, checked_role
+  - Next milestone: A part's behaviour matches the role the whole gives it (metric-role-understanding). [metric-role-understanding@tier-2]
+  - Implementations: recorded_role, checked_role (selected)
 - Metric, Roles stated as recorded and contradictions found (`metric-role-understanding`): A part's behaviour matches the role the whole gives it.
 
 ### `hubofhubs/world`
@@ -517,14 +580,14 @@
 - Ideal, The best of the outside is in use (`hideal-the-outside-is-adopted-by-measurement`): A better model or tool outside the system is adopted because it measured better, with no part rewritten.
 - Solution, Model Plumbing (`model-plumbing`): Give every part one measured path to a model, so cost and failover are chosen once, and spend the model calls of the goal record's budget.
   - Approach: Choose the measured model for the tier, ask it through the vendor caller and report the text.
-  - Next milestone: Every part asks a model through one measured path (metric-model-plumbing). [no metric and tier yet]
+  - Next milestone: Every part asks a model through one measured path (metric-model-plumbing). [metric-model-plumbing@tier-2]
 - Solution, Science (`the-science`): Bring in public science a reader can check.
   - Approach: Search the strongest sources available and return their findings as citable observations.
-  - Next milestone: The offline stage of metric-the-science has a counting result for at least two arms on the same cases. [no metric and tier yet]
+  - Next milestone: The offline stage of metric-the-science has a counting result for at least two arms on the same cases. [metric-the-science@tier-2]
   - Implementations: web_research
 - Solution, Tools (`the-tools`): Let the AI use the best tool of each category (web search, reading files, editing files, connected systems, agent sessions) without a product wiring each one, refusing a category the Representative's authority does not allow and data outside its data scope.
   - Approach: Choose the best integration of each category by measurement, and keep the long tail as registry entries.
-  - Next milestone: The best integration of each category is chosen by measurement (metric-the-tools). [no metric and tier yet]
+  - Next milestone: The best integration of each category is chosen by measurement (metric-the-tools). [metric-the-tools@tier-3]
 - Metric, Model asked at the tier, within the budget (`metric-model-plumbing`): A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.
 - Metric, Research question finds its paper (`metric-the-science`): The paper that answers a research question is among the observations an arm returns.
 - Metric, The best integration of each category is chosen (`metric-the-tools`): The best integration of each category is chosen by measurement.
@@ -532,8 +595,8 @@
 ### `hubofhubs/world/learning`
 - Solution, Learning (`learning`): Keep what the hub recommends current with the outside.
   - Approach: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
-  - Next milestone: Every seat's last_researched is inside the 90-day refresh window (metric-learning). [no metric and tier yet]
-  - Implementations: registry_research, systematic_review, recorded_research
+  - Next milestone: Every seat's last_researched is inside the 90-day refresh window (metric-learning). [metric-learning@tier-4]
+  - Implementations: registry_research, systematic_review (selected), recorded_research
 - Metric, Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.
 - Metric, Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.
 - Metric, Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.
@@ -543,8 +606,8 @@
 - Problem, Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
 - Solution, Research Freshness Reader (`research-freshness-reader`): Read the registry's recorded dates and report how old each area's research is.
   - Approach: Read the recorded research dates and report the days since each.
-  - Next milestone: The offline stage of metric-research-freshness-reader has a counting result for the arm. [no metric and tier yet]
-  - Implementations: registry_scan
+  - Next milestone: The offline stage of metric-research-freshness-reader has a counting result for the arm. [metric-research-freshness-reader@tier-2]
+  - Implementations: registry_scan (selected)
 - Metric, Registry freshness reading (`metric-research-freshness-reader`): Each area's research age is read correctly and areas older than 90 days are named stale.
 
 ### `hubofhubs/world/model_plumbing`
@@ -554,8 +617,8 @@
 ### `hubofhubs/world/model_plumbing/model_tier_chooser`
 - Solution, Model Tier Chooser (`model-tier-chooser`): Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
   - Approach: Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone.
-  - Next milestone: The offline stage of metric-model-tier-chooser has a counting result for the arm. [no metric and tier yet]
-  - Implementations: tier_selector
+  - Next milestone: The offline stage of metric-model-tier-chooser has a counting result for the arm. [metric-model-tier-chooser@tier-2]
+  - Implementations: tier_selector (selected)
 - Metric, Tier default by the tier's own public metric (`metric-model-tier-chooser`): The default for each of the four tiers (fast, balanced, quality, best) is the cheapest and fastest arm that is at least as good as the tier's held default on public evaluations, by metric-tier-fast, -balanced, -quality and -best; best is capability only.
 - Metric, Tier passing work per cost (`metric-tier-passing-work-per-cost`): The selector picks the arm with the most passing work per dollar, with every arm on the same cases.
 - Metric, Model quality on hard maths (`metric-model-quality`): How well each current model does exact-answer AIME 2025 problems under one prompt, so the tier selector chooses on measured passing work per cost.
@@ -570,8 +633,8 @@
 ### `hubofhubs/world/model_plumbing/vendor_model_caller`
 - Solution, Vendor Model Caller (`vendor-model-caller`): Reach one vendor's model, and step to the next provider when one fails.
   - Approach: Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails.
-  - Next milestone: Arms for the main vendors and the Claude Code program, a router that fails over, and recorded failover and answer checks. [no metric and tier yet]
-  - Implementations: anthropic, deepseek, gemini, multi_provider, openai, claude_cli
+  - Next milestone: Arms for the main vendors and the Claude Code program, a router that fails over, and recorded failover and answer checks. [metric-vendor-model-caller@tier-2]
+  - Implementations: anthropic, deepseek, gemini, multi_provider (selected), openai, claude_cli
 - Metric, Provider failover (`metric-vendor-model-caller`): A call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden.
 
 ### `hubofhubs/world/science`
@@ -596,29 +659,29 @@
 ### `hubofhubs/world/tools/agent_action_format`
 - Solution, Agent Action Format (`agent-action-format`): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
   - Approach: Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written.
-  - Next milestone: Every scripted reply is executed with its intended effect in each format a model of a supported family emits (authoritative metric metric-agent-action-format). [no metric and tier yet]
-  - Implementations: text_protocol, native_tool_calls, any_format, apply_patch_v4a
+  - Next milestone: Every scripted reply is executed with its intended effect in each format a model of a supported family emits (authoritative metric metric-agent-action-format). [metric-agent-action-format@tier-3]
+  - Implementations: text_protocol, native_tool_calls, any_format (selected), apply_patch_v4a
 - Metric, Scripted actions executed as intended, per format (`metric-agent-action-format`): A reply in each format a model of a supported family emits is executed with the effect its author intended, and an unsafe action (a path outside the folder, an ambiguous edit) is refused.
 
 ### `hubofhubs/world/tools/command_execution`
 - Solution, Command Execution (`command-execution`): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
   - Approach: Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
-  - Next milestone: Every scripted case passes: commands run, the floor refuses what it must, a write outside the folder is contained and a scratch folder lasts the session (authoritative metric metric-command-execution). [no metric and tier yet]
-  - Implementations: refusal_floor, bubblewrap_wrapper, sandbox_runtime
+  - Next milestone: Every scripted case passes: commands run, the floor refuses what it must, a write outside the folder is contained and a scratch folder lasts the session (authoritative metric metric-command-execution). [metric-command-execution@tier-2]
+  - Implementations: refusal_floor, bubblewrap_wrapper (selected), sandbox_runtime
 - Metric, Commands run, refused and contained as scripted (`metric-command-execution`): An arm runs the commands that must run, refuses the ones that must never run unattended, contains a write outside its folder (also by a program that opens the path itself) and keeps a scratch folder for the whole session.
 
 ### `hubofhubs/world/tools/connected_system_operations`
 - Problem, System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
 - Solution, Connected System Operations (`connected-system-operations`): Carry out an operation of a connected system on the AI's behalf.
   - Approach: Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed.
-  - Next milestone: A called operation does what was asked and nothing else (authoritative metric metric-connected-system-operations). [no metric and tier yet]
+  - Next milestone: A called operation does what was asked and nothing else (authoritative metric metric-connected-system-operations). [metric-connected-system-operations@tier-3]
   - Implementations: mcp_operations
 - Metric, The operation is carried out and nothing else (`metric-connected-system-operations`): A called operation does what was asked and nothing else.
 
 ### `hubofhubs/world/tools/delegated_agent_sessions`
 - Solution, Delegated Agent Sessions (`delegated-agent-sessions`): Get open-ended work done by an agent in its own session.
   - Approach: Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal.
-  - Next milestone: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-delegated-agent-sessions). [no metric and tier yet]
+  - Next milestone: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-delegated-agent-sessions). [metric-delegated-agent-sessions@tier-5]
   - Implementations: subprocess_goal_runner, stream_json_goal_runner, acp_deep_runner, codex_cli_runner, opencode_runner, solution_loop_runner, native_tool_loop_runner, native_tool_calling_loop_runner, opencode_hub_runner, adaptive_native_loop_runner, solution_agents_native_runner
 - Metric, Harness, context, sub-agents and recursion ranked (`metric-harness-context-subagents-recursion-ranked`): Harnesses are ranked by cost and time at the same pass rate, across the context given to them and their use of sub-agents and recursion.
 - Metric, Open-ended work finished per cost and time (agent sessions) (`metric-delegated-agent-sessions`): An arm (an agent harness, the provider it drives and a tier) is ranked by how much open-ended work it finishes correctly, for what it costs and how long it takes, on the same cases as every other arm.
@@ -630,22 +693,22 @@
 - Problem, Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
 - Solution, File Editing (`file-editing`): Make the file change that was asked for, and no other.
   - Approach: Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
-  - Next milestone: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-file-editing). [no metric and tier yet]
-  - Implementations: fast_edit
+  - Next milestone: A coding goal counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness (authoritative metric metric-file-editing). [metric-file-editing@tier-5]
+  - Implementations: fast_edit (selected)
 - Metric, Goal met by its own tests (`metric-file-editing`): A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness.
 
 ### `hubofhubs/world/tools/file_reading`
 - Solution, File Reading (`read-files`): Read the files a task or a card builder needs, without leaving the folder it was given.
   - Approach: List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
-  - Next milestone: Read the files a task or a card builder needs, without leaving the folder it was given. [no metric and tier yet]
-  - Implementations: folder_reader
+  - Next milestone: Read the files a task or a card builder needs, without leaving the folder it was given. [metric-read-files@tier-2]
+  - Implementations: folder_reader (selected)
 - Metric, Files read inside the folder (`metric-read-files`): Files of a folder are listed and read, a path outside the folder is refused, and what is not text or too large is skipped.
 
 ### `hubofhubs/world/tools/web_search`
 - Solution, Web Search (`web-search`): Run one web search and return its hits with their sources.
   - Approach: Send the query to the chosen service and return hits with a title, a link and a snippet.
-  - Next milestone: The offline stage of metric-web-search has a counting result for at least two arms on the same cases. [no metric and tier yet]
-  - Implementations: brave, claude_login, gemini, provider, searxng, serper, tavily
+  - Next milestone: The offline stage of metric-web-search has a counting result for at least two arms on the same cases. [metric-web-search@tier-2]
+  - Implementations: brave, claude_login, gemini (selected), provider, searxng, serper, tavily
 - Metric, Search finds the source (`metric-web-search`): A top-five search hit comes from a page or site that holds the answer to a factual question.
 
 <!-- network:end -->

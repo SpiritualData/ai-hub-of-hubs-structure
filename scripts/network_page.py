@@ -91,7 +91,10 @@ def folder_lines(folder: Path, root: Path) -> List[str]:
         if milestone:
             lines.append(f"  - Next milestone: {milestone}")
         if arms.get(solution["solution_id"]):
-            lines.append(f"  - Implementations: {', '.join(arms.pop(solution['solution_id']))}")
+            chosen = (solution.get("selected") or "").strip()
+            labels = [label + (" (selected)" if chosen and label.split(" ")[0] == chosen and "(selected)" not in label else "")
+                      for label in arms.pop(solution["solution_id"])]
+            lines.append(f"  - Implementations: {', '.join(labels)}")
     for solution_id, labels in arms.items():
         lines.append(f"- Implementations of `{solution_id}`: {', '.join(labels)}")
     for metric in rows(folder / "metrics.csv"):
