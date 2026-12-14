@@ -114,6 +114,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Declared sources, cards kept and built from files | `internal-context:composition` | [hubofhubs/body/internal_context/flow.py](internal_context/flow.py) |  |
 | Declared operations by wording | `muscle-memory:declared_operations` | [hubofhubs/body/muscle_memory/declared_operations.py](muscle_memory/declared_operations.py) |  |
 | Nearest labeled examples | `muscle-memory:labeled_examples` | [hubofhubs/body/muscle_memory/labeled_examples.py](muscle_memory/labeled_examples.py) |  |
+| Candidates confirmed by a model | `muscle-memory:confirmed_recall` | [hubofhubs/body/muscle_memory/confirmed_recall.py](muscle_memory/confirmed_recall.py) |  |
 | Local card store | `card-store:local_card_store` | [hubofhubs/body/internal_context/card_store/cardstore.py](internal_context/card_store/cardstore.py) |  |
 
 ### Metrics

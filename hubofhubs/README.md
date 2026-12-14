@@ -53,7 +53,7 @@ Fit the hub to one particular system from that system's own declarations.
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system fits by declaration
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 76 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 78 more
 
 ### Top implementations of Body
 

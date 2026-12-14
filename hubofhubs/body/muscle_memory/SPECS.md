@@ -60,7 +60,7 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=be2f199e purpose=5f1278a4 approach=5927ff19 out_of_scope=f45ddfef measures_of_success=62a633a4 milestones=9451b485 parameters=53afd562 inputs=1ea8c788 outputs=0af66f50 effects=d7cd93b4 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=9fc81b3b usage_notes=5ba3be73 interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=887e23c8 milestones_sentence=917fa4bb -->
+<!-- esoi-base: name=bd166263 description=be2f199e purpose=5f1278a4 approach=5927ff19 out_of_scope=f45ddfef measures_of_success=62a633a4 milestones=9451b485 parameters=53afd562 inputs=1ea8c788 outputs=0af66f50 effects=d7cd93b4 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=ccdacdcf usage_notes=5ba3be73 interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=887e23c8 milestones_sentence=917fa4bb -->
 
 > Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -104,6 +104,7 @@
 **Implementations**:
 - [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
 - [labeled_examples](#muscle-memorylabeled_examples) (Nearest labeled examples)
+- [confirmed_recall](#muscle-memoryconfirmed_recall) (Candidates confirmed by a model)
 
 **Usage notes**: `hubofhubs.run("muscle-memory", {"request": "what is on my schedule tomorrow?"})` returns the recalled operations; a consumer constructs the arm with its own declared operations. Body's describe also lists the practiced operations. A recalled operation is a candidate for the Mind or the planner, never a command.
 
@@ -160,6 +161,25 @@
 
 **Artifacts**:
 - [hubofhubs/body/muscle_memory/labeled_examples.py](labeled_examples.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### muscle-memory:confirmed_recall
+
+<!-- esoi-base: solution_id=c817b631 name=3366290d description=3f4e8ced advantages=88273605 disadvantages=bc9cd866 artifacts=268ca72e -->
+
+**Solution id**: [muscle-memory](#muscle-memory) (Muscle Memory)
+
+**Name**: Candidates confirmed by a model
+
+**Description**: Every way of recalling proposes candidates (shared wording, nearness to a labeled example), and one fast model call names the candidate the request asks for, or none.
+
+**Advantages**: A request worded unlike any declaration reaches its operation, and a request the system does not support reaches none, because meaning is judged by a model and not by shared words or nearness.
+
+**Disadvantages**: One model call on each request that has a candidate.
+
+**Artifacts**:
+- [hubofhubs/body/muscle_memory/confirmed_recall.py](confirmed_recall.py)
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 

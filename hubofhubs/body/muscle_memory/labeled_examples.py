@@ -17,6 +17,8 @@ FLOOR = 0.3
 SEARCH_MULTIPLE = 4
 
 
+#: How many of an operation's declared example requests the model is shown.
+EXAMPLES_SHOWN = 4
 #: Below this stated confidence a confirmation counts as none.
 CONFIDENCE = 0.8
 CONFIRM_PROMPT = """A person made a request. Below are operations a system supports, each with what it is for. Decide whether the request asks for
@@ -30,11 +32,17 @@ Operations:
 Reply with JSON only, no markdown, and use no em dashes: {{"operation": "<the name of the one operation the request asks for, or an empty string>", "confidence": <0 to 1>}}"""
 
 
+def candidate_line(candidate: Mapping[str, Any]) -> str:
+    """One candidate as the model reads it: its name, what it is for, and a few of the requests its declaration says it serves."""
+    examples = "; ".join(f'"{example}"' for example in list(candidate.get("examples") or ())[:EXAMPLES_SHOWN])
+    return f"- {candidate.get('name', '')}: {candidate.get('when', '')}" + (f" (requests it serves, for example: {examples})" if examples else "")
+
+
 def confirm_by_model(ask: Callable[[str], str], confidence: float = CONFIDENCE) -> Callable[[str, Sequence[Mapping[str, Any]]], str]:
     """A ``confirm`` for ``LabeledExamples``: one model call (``ask``, a fast tier is enough) names the candidate the request asks for, or ``""``. A reply
     that cannot be read, a name that is not a candidate, or a confidence below ``confidence`` is none: it fails closed."""
     def confirm(request: str, candidates: Sequence[Mapping[str, Any]]) -> str:
-        lines = "\n".join(f"- {candidate.get('name', '')}: {candidate.get('when', '')}" for candidate in candidates)
+        lines = "\n".join(candidate_line(candidate) for candidate in candidates)
         try:
             raw = str(ask(CONFIRM_PROMPT.format(request=request, operations=lines)) or "")
             data = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
@@ -104,7 +112,7 @@ class LabeledExamples:
         if self.confirm is None or not out:
             return out
         try:
-            chosen = self.confirm(request, out)
+            chosen = self.confirm(request, [dict(row, examples=list(by_name[row["name"]].get("examples") or ())) for row in out])
         except Exception:  # noqa: BLE001 -- a supporting step never fails a turn
             return []
         return [dict(row, why=row["why"] + ", confirmed by a model") for row in out if row["name"] == chosen][:1]

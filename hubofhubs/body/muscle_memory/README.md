@@ -13,7 +13,7 @@ Part of [The form and internal context of a system](../README.md)
 - Entry call: `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
 - Selected implementation: Declared operations by wording (`declared_operations`)
 - Metric: Supported requests run their practiced operation
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/filemodes.py`](../filemodes.py), [`hubofhubs/body/flow.py`](../flow.py), [`hubofhubs/body/hands/__init__.py`](../hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](../hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](../hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](../hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](../hands/integrations.py) and 76 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/filemodes.py`](../filemodes.py), [`hubofhubs/body/flow.py`](../flow.py), [`hubofhubs/body/hands/__init__.py`](../hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](../hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](../hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](../hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](../hands/integrations.py) and 78 more
 
 ### Top implementations of Muscle Memory
 
@@ -30,6 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|
 | Declared operations by wording | `muscle-memory:declared_operations` | The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. | [`declared_operations.py`](declared_operations.py) | selected |
 | Nearest labeled examples | `muscle-memory:labeled_examples` | Recalls the operations whose labeled example requests lie nearest the request by meaning, through a vector search the system supplies, with the best example of each operation deciding its rank. | [`labeled_examples.py`](labeled_examples.py) |  |
+| Candidates confirmed by a model | `muscle-memory:confirmed_recall` | Every way of recalling proposes candidates (shared wording, nearness to a labeled example), and one fast model call names the candidate the request asks for, or none. | [`confirmed_recall.py`](confirmed_recall.py) |  |
 
 ## Metrics
 

@@ -146,6 +146,7 @@ at the repository root.
 | Metric Upkeep, Record fields (`metric-upkeep:record_fields`) | none | none | none | none | no |
 | Model Plumbing, Asking a model through one measured path (`model-plumbing:model_plumbing`) | none | none | none | none | no |
 | Model Tier Chooser, Tier metric selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
+| Muscle Memory, Candidates confirmed by a model (`muscle-memory:confirmed_recall`) | none | none | none | none | no |
 | Muscle Memory, Declared operations by wording (`muscle-memory:declared_operations`) | none | none | none | none | no |
 | Muscle Memory, Nearest labeled examples (`muscle-memory:labeled_examples`) | none | none | none | none | no |
 | Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |

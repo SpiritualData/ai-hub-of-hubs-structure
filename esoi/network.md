@@ -145,7 +145,7 @@ project that uses both hands ESOI the callers this package exports.
 - Solution, Muscle Memory (`muscle-memory`): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
   - Approach: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning.
   - Next milestone: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory). [metric-muscle-memory@tier-2]
-  - Implementations: declared_operations (selected), labeled_examples
+  - Implementations: declared_operations (selected), labeled_examples, confirmed_recall
 - Metric, Supported requests run their practiced operation (`metric-muscle-memory`): For a request the system supports, its practiced operation is the first one recalled, and for a request it does not support nothing is recalled.
 
 ### `hubofhubs/consciousness`

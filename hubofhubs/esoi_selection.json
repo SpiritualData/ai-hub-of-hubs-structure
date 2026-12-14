@@ -561,6 +561,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
+   "confirmed_recall": "hubofhubs.body.muscle_memory.confirmed_recall",
    "declared_operations": "hubofhubs.body.muscle_memory.declared_operations",
    "labeled_examples": "hubofhubs.body.muscle_memory.labeled_examples"
   }

@@ -66,6 +66,9 @@ NAMES = {
     "hubofhubs.body.muscle_memory.labeled_examples": (
         "LabeledExamples", "confirm_by_model", "examples_of",
     ),
+    "hubofhubs.body.muscle_memory.confirmed_recall": (
+        "ConfirmedRecall",
+    ),
     "hubofhubs.body.muscle_memory.offers": (
         "available_operations", "offer_note",
     ),
