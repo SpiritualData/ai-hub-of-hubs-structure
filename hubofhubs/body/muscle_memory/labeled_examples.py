@@ -9,12 +9,11 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 
+from hubofhubs.body.example_matching.voted_examples import VotedExamples
 from hubofhubs.body.muscle_memory.declared_operations import CARRIED
 
 #: A hit whose closeness (0..1, higher is closer) is below this is unrelated and is never offered.
 FLOOR = 0.3
-#: ``recall`` asks ``search`` for this many times the limit, so a worse-ranked example of a different operation still has room to surface before the cut.
-SEARCH_MULTIPLE = 4
 
 
 #: How many of an operation's declared example requests the model is shown.
@@ -67,11 +66,25 @@ def examples_of(operations: Sequence[Mapping[str, Any]]) -> List[Dict[str, str]]
     return out
 
 
+def examples_as_labels(examples: Sequence[Mapping[str, str]]) -> List[Dict[str, str]]:
+    """``examples_of`` rows (``operation``, ``example``) as the ``label``/``example`` rows Example Matching ranks."""
+    return [{"label": str(item.get("operation", "")), "example": str(item.get("example", ""))} for item in examples]
+
+
+def labelled_search(search: Callable[[str, int], Sequence[Mapping[str, Any]]]) -> Callable[[str, int], List[Dict[str, Any]]]:
+    """The consumer's ``search`` (hits as ``operation``, ``example``, ``score``) as the ``label`` hits Example Matching reads."""
+    def labelled(request: str, k: int) -> List[Dict[str, Any]]:
+        return [{"label": str(hit.get("operation", "")), "example": str(hit.get("example", "")), "score": float(hit.get("score", 0.0))}
+                for hit in search(request, k) or ()]
+    return labelled
+
+
 @implementation("muscle-memory", "labeled_examples")
 class LabeledExamples:
     """``search(request, k)`` is supplied by the consumer (its own vector store) and returns hits as ``{"operation", "example", "score"}`` (``score`` in
-    0..1, higher is closer). ``recall`` asks ``search`` for ``limit * SEARCH_MULTIPLE`` hits, keeps each operation's best example, drops hits below
-    ``floor`` and operations not in the ``operations`` this arm was constructed with, and returns the same result shape as ``DeclaredOperations`` (``name``,
+    0..1, higher is closer). ``recall`` ranks through Example Matching's selected arm (``VotedExamples``: an operation ranks by the mean of its best three
+    examples, so one lucky near-copy cannot lift an operation its other examples do not support), which asks ``search`` for four times the limit in hits,
+    drops operations not in the ``operations`` this arm was constructed with and operations ranking below ``floor``, and returns the same result shape as ``DeclaredOperations`` (``name``,
     ``when``, ``examples``, ``call``, ``parameters``, ``response``, ``read_only``, ``score``, ``why``), with ``why`` naming the matched example. No
     ``search`` given, or one that raises, recalls nothing: a supporting step never fails a turn. ``confirm(request, candidates)`` (see
     ``confirm_by_model``) names the one candidate the request asks for, or ``""``: with it, ``recall`` returns that one operation or nothing."""
@@ -90,25 +103,13 @@ class LabeledExamples:
     def recall(self, request: str, limit: int = 3) -> Sequence[Mapping[str, Any]]:
         if self.search is None:
             return []
-        try:
-            hits = self.search(request, max(limit, 0) * SEARCH_MULTIPLE)
-        except Exception:  # noqa: BLE001 -- a supporting step never fails a turn
-            return []
+        voted = VotedExamples(examples_as_labels(examples_of(self.declared)), search=labelled_search(self.search), floor=self.floor)
         by_name = {str(operation.get("name", "")): operation for operation in self.declared}
-        best: Dict[str, Dict[str, Any]] = {}
-        for hit in hits or ():
-            name = str(hit.get("operation", ""))
-            score = float(hit.get("score", 0.0))
-            if name not in by_name or score < self.floor:
-                continue
-            if name not in best or score > best[name]["score"]:
-                best[name] = {"name": name, "example": str(hit.get("example", "")), "score": score}
-        ranked = sorted(best.values(), key=lambda item: (-item["score"], item["name"]))[:max(limit, 0)]
         out: List[Dict[str, Any]] = []
-        for item in ranked:
-            operation = by_name[item["name"]]
+        for row in voted.nearest(request, max(limit, 0)):
+            operation = by_name[row["label"]]
             out.append({**{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED},
-                        "score": round(item["score"], 4), "why": f'nearest in meaning to the labeled example "{item["example"]}"'})
+                        "score": row["score"], "why": f'nearest in meaning to the labeled example "{row["example"]}"'})
         if self.confirm is None or not out:
             return out
         try:

@@ -101,3 +101,19 @@ def test_a_confirmation_keeps_the_one_candidate_the_model_names_and_fails_closed
     def boom(prompt):
         raise RuntimeError("down")
     assert LabeledExamples(operations, search=lambda request, k: hits, confirm=confirm_by_model(boom)).recall("pencil in a walk", 3) == []
+
+
+def test_recall_ranks_through_voted_examples_so_one_lucky_example_does_not_win():
+    from hubofhubs.api import VotedExamples
+    operations = [{"name": "steady", "when": "a steady operation", "examples": ["one", "two", "three"]},
+                  {"name": "lucky", "when": "a lucky operation", "examples": ["four", "five", "six"]}]
+    hits = [{"operation": "lucky", "example": "four", "score": 0.9}, {"operation": "lucky", "example": "five", "score": 0.2},
+            {"operation": "lucky", "example": "six", "score": 0.2},
+            {"operation": "steady", "example": "one", "score": 0.7}, {"operation": "steady", "example": "two", "score": 0.7},
+            {"operation": "steady", "example": "three", "score": 0.7}]
+    got = LabeledExamples(operations, search=fixed_search(hits)).recall("anything", 2)
+    assert [row["name"] for row in got] == ["steady", "lucky"]          # a single best example would have ranked lucky first
+    voted = VotedExamples([{"label": h["operation"], "example": h["example"]} for h in hits],
+                          search=lambda request, k: [{"label": h["operation"], "example": h["example"], "score": h["score"]} for h in hits])
+    assert [row["label"] for row in voted.nearest("anything", 2)] == [row["name"] for row in got]
+    assert [row["score"] for row in got] == [row["score"] for row in voted.nearest("anything", 2)]
