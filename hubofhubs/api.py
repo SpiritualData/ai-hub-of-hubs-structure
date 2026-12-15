@@ -75,6 +75,9 @@ NAMES = {
     "hubofhubs.body.muscle_memory.carried_out": (
         "carry_out", "learned_example", "unlearned",
     ),
+    "hubofhubs.body.muscle_memory.operation_records": (
+        "operation_record", "practiced_view", "run_proposed", "correct_operation", "undo_operation", "follow_up_operations", "cancel_record",
+    ),
     "hubofhubs.body.example_matching.interface": (
         "Matching",
     ),

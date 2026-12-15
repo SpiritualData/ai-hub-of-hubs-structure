@@ -137,6 +137,16 @@ def test_whole_request_false_never_runs_anything():
     assert done == []
 
 
+def test_a_request_beyond_the_operation_hands_back_the_arguments_it_filled():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.95, "whole_request": false, '
+                           '"calls": [{"call": "get_day", "arguments": {"day": "tomorrow"}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on tomorrow and do any of the items overlap", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False and out["candidate"] == "read_day"
+    assert out["calls"] == [{"call": "get_day", "arguments": {"day": "tomorrow"}}]
+    assert done == []
+
+
 def test_nothing_runs_when_confirmation_is_absent():
     run_step, done = scripted_run_step()
     out = carry_out("what is on my schedule", Candidates([READ_DAY]), None, run_step)
