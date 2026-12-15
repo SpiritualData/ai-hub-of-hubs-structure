@@ -117,3 +117,16 @@ def test_recall_ranks_through_voted_examples_so_one_lucky_example_does_not_win()
                           search=lambda request, k: [{"label": h["operation"], "example": h["example"], "score": h["score"]} for h in hits])
     assert [row["label"] for row in voted.nearest("anything", 2)] == [row["name"] for row in got]
     assert [row["score"] for row in got] == [row["score"] for row in voted.nearest("anything", 2)]
+
+
+def test_the_ranking_arm_is_a_constructor_argument_and_the_default_is_the_voted_arm():
+    from hubofhubs.api import NearestExample
+    operations = [{"name": "steady", "when": "a steady operation", "examples": ["one", "two", "three"]},
+                  {"name": "lucky", "when": "a lucky operation", "examples": ["four", "five", "six"]}]
+    hits = [{"operation": "lucky", "example": "four", "score": 0.9}, {"operation": "lucky", "example": "five", "score": 0.2},
+            {"operation": "lucky", "example": "six", "score": 0.2},
+            {"operation": "steady", "example": "one", "score": 0.7}, {"operation": "steady", "example": "two", "score": 0.7},
+            {"operation": "steady", "example": "three", "score": 0.7}]
+    assert [r["name"] for r in LabeledExamples(operations, search=fixed_search(hits)).recall("anything", 2)] == ["steady", "lucky"]
+    nearest = LabeledExamples(operations, search=fixed_search(hits), ranking=NearestExample).recall("anything", 2)
+    assert [r["name"] for r in nearest] == ["lucky", "steady"] and nearest[0]["score"] == 0.9      # the single best example ranks the operation

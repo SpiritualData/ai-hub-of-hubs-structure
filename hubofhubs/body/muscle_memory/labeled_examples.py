@@ -82,8 +82,9 @@ def labelled_search(search: Callable[[str, int], Sequence[Mapping[str, Any]]]) -
 @implementation("muscle-memory", "labeled_examples")
 class LabeledExamples:
     """``search(request, k)`` is supplied by the consumer (its own vector store) and returns hits as ``{"operation", "example", "score"}`` (``score`` in
-    0..1, higher is closer). ``recall`` ranks through Example Matching's selected arm (``VotedExamples``: an operation ranks by the mean of its best three
-    examples, so one lucky near-copy cannot lift an operation its other examples do not support), which asks ``search`` for four times the limit in hits,
+    0..1, higher is closer). ``recall`` ranks through an Example Matching arm, ``ranking`` (default ``VotedExamples``, the selected arm: an operation ranks by the mean of its best
+    three examples, so one lucky near-copy cannot lift an operation its other examples do not support; a consumer whose own measure favours another arm,
+    such as ``NearestExample``, passes that class), which asks ``search`` for four times the limit in hits,
     drops operations not in the ``operations`` this arm was constructed with and operations ranking below ``floor``, and returns the same result shape as ``DeclaredOperations`` (``name``,
     ``when``, ``examples``, ``call``, ``parameters``, ``response``, ``read_only``, ``score``, ``why``), with ``why`` naming the matched example. No
     ``search`` given, or one that raises, recalls nothing: a supporting step never fails a turn. ``confirm(request, candidates)`` (see
@@ -91,11 +92,13 @@ class LabeledExamples:
     REQUIRES = ()     # the seats it is handed
 
     def __init__(self, operations: Sequence[Mapping[str, Any]] = (), search: Optional[Callable[[str, int], Sequence[Mapping[str, Any]]]] = None,
-                 floor: float = FLOOR, confirm: Optional[Callable[[str, Sequence[Mapping[str, Any]]], str]] = None):
+                 floor: float = FLOOR, confirm: Optional[Callable[[str, Sequence[Mapping[str, Any]]], str]] = None,
+                 ranking: Callable[..., Any] = VotedExamples):
         self.declared = [dict(operation) for operation in operations]
         self.search = search
         self.floor = floor
         self.confirm = confirm
+        self.ranking = ranking
 
     def operations(self) -> Sequence[Mapping[str, Any]]:
         return [{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED} for operation in self.declared]
@@ -103,7 +106,7 @@ class LabeledExamples:
     def recall(self, request: str, limit: int = 3) -> Sequence[Mapping[str, Any]]:
         if self.search is None:
             return []
-        voted = VotedExamples(examples_as_labels(examples_of(self.declared)), search=labelled_search(self.search), floor=self.floor)
+        voted = self.ranking(examples_as_labels(examples_of(self.declared)), search=labelled_search(self.search), floor=self.floor)
         by_name = {str(operation.get("name", "")): operation for operation in self.declared}
         out: List[Dict[str, Any]] = []
         for row in voted.nearest(request, max(limit, 0)):
