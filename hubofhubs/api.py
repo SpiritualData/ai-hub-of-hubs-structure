@@ -585,10 +585,11 @@ NAMES = {
         "ExactMatch", "ModelJudged", "ReferenceNotSettled", "SharedWords",
     ),
     "hubofhubs.intelligence.mind.request_router.interface": (
-        "ROUTES", "RequestRouting",
+        "PATHS", "PATH_ROUTE", "ROUTES", "RequestRouting",
     ),
     "hubofhubs.intelligence.mind.request_router.routing": (
-        "MajorityFloor", "PlanDerived", "RouteError", "SingleClassifier", "parse_route", "route_from_report",
+        "ExamplesClassifier", "LabelledPaths", "MajorityFloor", "NearestVote", "PATH_PROMPT", "PATH_TABLE", "PlanDerived", "RouteError", "SingleClassifier",
+        "parse_path", "parse_route", "path_card", "route_from_report",
     ),
     "hubofhubs.intelligence.mind.response_writer.answer": (
         "AnswerKit", "AnsweringMixin",

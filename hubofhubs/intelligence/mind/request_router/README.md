@@ -33,6 +33,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | One cheap classifier call | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`routing.py`](routing.py) | selected |
 | Route read off the plan | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`routing.py`](routing.py) |  |
 | Always information | `route-a-request:majority_floor` | Says information for every request. | [`routing.py`](routing.py) |  |
+| One call with the nearest labelled requests | `route-a-request:examples_classifier` | One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the labelled requests nearest in meaning (recalled by embedding through Example Matching's embedded search); the path is decided once and no other judge decides it after. | [`routing.py`](routing.py) |  |
+| Vote of the nearest labelled requests | `route-a-request:nearest_vote` | No model call: the paths of the labelled requests nearest in meaning vote, each by its closeness. | [`routing.py`](routing.py) |  |
 
 ## Metrics
 

@@ -124,6 +124,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | One cheap classifier call | `route-a-request:single_classifier` | [hubofhubs/intelligence/mind/request_router/routing.py](request_router/routing.py) |  |
 | Route read off the plan | `route-a-request:plan_derived` | [hubofhubs/intelligence/mind/request_router/routing.py](request_router/routing.py) |  |
 | Always information | `route-a-request:majority_floor` | [hubofhubs/intelligence/mind/request_router/routing.py](request_router/routing.py) |  |
+| One call with the nearest labelled requests | `route-a-request:examples_classifier` | [hubofhubs/intelligence/mind/request_router/routing.py](request_router/routing.py) |  |
+| Vote of the nearest labelled requests | `route-a-request:nearest_vote` | [hubofhubs/intelligence/mind/request_router/routing.py](request_router/routing.py) |  |
 | Cited results | `response-writer:cited_results` | [hubofhubs/intelligence/mind/response_writer/writer.py](response_writer/writer.py) |  |
 | Model synthesis | `response-writer:model_synthesis` | [hubofhubs/intelligence/mind/response_writer/writer.py](response_writer/writer.py) |  |
 

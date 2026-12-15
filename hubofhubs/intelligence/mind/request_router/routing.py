@@ -5,14 +5,15 @@
 needs a worker that changes something, whether the deliverable is text for the reply and whether it needs more from the person, and ``route_from_report``
 turns that report into the route by structure alone. ``majority_floor`` always says ``information``: the bound the others have to beat. Standard library plus the hub and ``esoi``."""
 import json
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 from esoi import Lazy
 
 from hubofhubs.intelligence.mind.planner.interface import Planning
 from hubofhubs.intelligence.mind.planner.schema import normalize_choice
-from hubofhubs.intelligence.mind.request_router.interface import ROUTES
+from hubofhubs.body.example_matching.embedded_search import embedded_search
+from hubofhubs.intelligence.mind.request_router.interface import PATH_ROUTE, PATHS, ROUTES
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 #: The workers of the Planner whose work changes something outside the reply; the others only read.
@@ -105,3 +106,114 @@ class MajorityFloor:
 
     def route(self, request: str, context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
         return {"route": "information", "reason": "the floor answers every request the same way"}
+
+
+#: What each path means, as the path-choosing arm tells its model. A consumer may pass its own table.
+PATH_TABLE = """no_action: an acknowledgement, thanks, or a message that does not ask the assistant for anything (news, context, what the person will do themselves, a message written to another person).
+direct_reply: answerable from the conversation itself or general knowledge, or text written in the reply. No read of the person's data, no search.
+quick_operation: one everyday operation on the person's own data (add, change, complete, move or remove an item), or one plain read.
+account_read: the answer needs the person's own data combined or analysed across several reads.
+quest_docs: a question about how the product works or how to do something in it.
+web_search: needs current or public information from the web.
+external_environment: truly needs a machine: files or code, long multi-step work, a document built from many sources, browsing with a signed-in session, sending from a server.
+ask_first: an essential detail is missing and guessing would be worse than one short question.
+decline: something the assistant should not or cannot do; it says so plainly and offers what it can.
+Two paths that both fully serve a request are both fine; pick the likelier."""
+
+PATH_PROMPT = """You choose the cheapest path that fully serves a request sent to an assistant. Reply with JSON only, no other text: {{"path": "<one of: {paths}>", "reason": "<at most eight words>"}}. Do not use em dashes.
+
+Paths:
+{table}
+
+Labelled earlier requests of the same kind (the path a careful reader chose for each):
+
+{examples}
+
+Now choose the path for this request.
+
+{request}
+"""
+
+
+def path_card(request: str, context: Optional[Mapping[str, Any]] = None, path: str = "") -> str:
+    """A request as a card: where it came from (``facts``), the message before it (``before``), the request and, for a labelled example, its path."""
+    ctx = context or {}
+    lines = []
+    if str(ctx.get("facts") or "").strip():
+        lines.append(f"Place: {str(ctx['facts']).strip()}")
+    if str(ctx.get("before") or "").strip():
+        lines.append(f"Earlier message: {str(ctx['before']).strip()[:250]}")
+    lines.append(f"Message: {request[:500]}")
+    if path:
+        lines.append(f"Path: {path}")
+    return "\n".join(lines)
+
+
+def route_of_path(path: str, reason: str) -> Dict[str, str]:
+    """The answer of a path-choosing arm: the ``path``, the coarse ``route`` it implies and the ``reason``."""
+    return {"path": path, "route": PATH_ROUTE[path], "reason": reason}
+
+
+def parse_path(raw: str) -> Dict[str, str]:
+    """The path and reason in a model's JSON reply (fences allowed); a reply that is not JSON or names a path outside ``PATHS`` raises ``RouteError``."""
+    text = str(raw or "").strip()
+    if text.startswith("```"):
+        text = text.strip("`").split("\n", 1)[-1].rsplit("```", 1)[0] if "\n" in text else text.strip("`")
+    try:
+        data = json.loads(text)
+    except ValueError as error:
+        raise RouteError(f"the reply is not JSON: {error}") from error
+    path = normalize_choice(data.get("path") if isinstance(data, dict) else None, PATHS)
+    if path is None:
+        raise RouteError(f"the reply names no path from the list: {data!r}")
+    return route_of_path(path, str(data.get("reason") or "").strip())
+
+
+class LabelledPaths:
+    """The labelled requests a consumer supplies (each ``{"label": <a path>, "example": <the request>, "context": <optional card text>}``) and the ``k`` nearest to a request, found by meaning
+    through the hub's embedded search over the consumer's ``embed`` (texts to vectors). The request itself is left out when it is also an example. Nothing is read from the environment."""
+
+    def __init__(self, examples: Sequence[Mapping[str, Any]], embed: Callable[[List[str]], Sequence[Sequence[float]]]):
+        rows = [e for e in examples if str(e.get("label") or "") in PATHS and str(e.get("example") or "").strip()]
+        self.rows = rows
+        self.shown = {str(e["example"]): str(e.get("context") or "") for e in rows}
+        self.search = embedded_search(rows, embed)
+
+    def nearest(self, request: str, k: int) -> List[Dict[str, Any]]:
+        return list(self.search(request, k, leave_out=(request,)))
+
+
+@implementation("route-a-request", "nearest_vote")
+class NearestVote:
+    """No model call: the paths of the ``k`` labelled requests nearest in meaning vote, each by its closeness. Raises ``RouteError`` when nothing is labelled or nothing is near."""
+    REQUIRES = ()     # the consumer's labelled requests and embedder are handed in
+
+    def __init__(self, labelled: LabelledPaths, k: int = 8):
+        self.labelled, self.k = labelled, k
+
+    def route(self, request: str, context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
+        hits = self.labelled.nearest(request, self.k)
+        if not hits:
+            raise RouteError("no labelled request is near enough to vote")
+        score: Dict[str, float] = {}
+        for hit in hits:
+            score[hit["label"]] = score.get(hit["label"], 0.0) + float(hit["score"])
+        best = max(sorted(score), key=lambda label: score[label])
+        return route_of_path(best, f"{len(hits)} nearest labelled requests voted")
+
+
+@implementation("route-a-request", "examples_classifier")
+class ExamplesClassifier:
+    """One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the ``k`` labelled requests nearest in meaning. The path
+    is decided once, here, and no other judge decides it after. A reply outside the list raises ``RouteError``."""
+    REQUIRES = ()     # the model comes through Model Plumbing; the labelled requests and embedder are handed in
+    PAID = True
+
+    def __init__(self, plumbing: Lazy[ModelPlumbing], labelled: LabelledPaths, k: int = 8, tier: str = "cheap", table: str = PATH_TABLE):
+        self.plumbing, self.labelled, self.k, self.tier, self.table = plumbing, labelled, k, tier, table
+
+    def route(self, request: str, context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
+        near = self.labelled.nearest(request, self.k)
+        cards = "\n\n".join(f"{self.labelled.shown.get(h['example']) or path_card(h['example'])}\nPath: {h['label']}" for h in reversed(near)) or "(none)"
+        prompt = PATH_PROMPT.format(paths=", ".join(PATHS), table=self.table, examples=cards, request=path_card(request, context))
+        return parse_path(self.plumbing.ask(prompt, self.tier))

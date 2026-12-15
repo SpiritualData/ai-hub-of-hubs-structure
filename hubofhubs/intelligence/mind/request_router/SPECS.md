@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=9aec2b96 description=4e01832e purpose=9e28e3e1 approach=e81c99f1 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1bb7a5c4 parameters=903ea500 inputs=924400b2 outputs=9597f906 effects=523e6250 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=ae194c16 -->
+<!-- esoi-base: name=9aec2b96 description=4e01832e purpose=9e28e3e1 approach=e81c99f1 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1bb7a5c4 parameters=903ea500 inputs=924400b2 outputs=9597f906 effects=523e6250 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=ae194c16 -->
 
 > Chosen now: [One cheap classifier call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
@@ -109,6 +109,8 @@
 - [single_classifier](#route-a-requestsingle_classifier) (One cheap classifier call)
 - [plan_derived](#route-a-requestplan_derived) (Route read off the plan)
 - [majority_floor](#route-a-requestmajority_floor) (Always information)
+- [examples_classifier](#route-a-requestexamples_classifier) (One call with the nearest labelled requests)
+- [nearest_vote](#route-a-requestnearest_vote) (Vote of the nearest labelled requests)
 
 **Interface name**: RequestRouting
 
@@ -183,6 +185,44 @@
 **Advantages**: Free and instant.
 
 **Disadvantages**: Routes every request that wants work or text to a plain answer: the bound the others have to beat.
+
+**Artifacts**:
+- [hubofhubs/intelligence/mind/request_router/routing.py](routing.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### route-a-request:examples_classifier
+
+<!-- esoi-base: solution_id=961e9dfe name=f4c11251 description=561647a9 advantages=1c7e7b94 disadvantages=24c0d501 artifacts=11448619 -->
+
+**Solution id**: [route-a-request](#route-a-request) (Route a Request)
+
+**Name [human]**: One call with the nearest labelled requests
+
+**Description [human]**: One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the labelled requests nearest in meaning (recalled by embedding through Example Matching's embedded search); the path is decided once and no other judge decides it after.
+
+**Advantages [human]**: Replaces a chain of judges that each decided a part of the path; learns from labelled requests of the same kind instead of more wording; one call.
+
+**Disadvantages [human]**: Needs a labelled request set the consumer supplies and an embedder; the labels are one reader's judgment.
+
+**Artifacts**:
+- [hubofhubs/intelligence/mind/request_router/routing.py](routing.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### route-a-request:nearest_vote
+
+<!-- esoi-base: solution_id=961e9dfe name=a8bfed66 description=6ea83b3b advantages=99319b28 disadvantages=edc270cf artifacts=11448619 -->
+
+**Solution id**: [route-a-request](#route-a-request) (Route a Request)
+
+**Name [human]**: Vote of the nearest labelled requests
+
+**Description [human]**: No model call: the paths of the labelled requests nearest in meaning vote, each by its closeness.
+
+**Advantages [human]**: Free apart from the embedding, instant, and the floor the model arm has to beat.
+
+**Disadvantages [human]**: Cannot tell two requests apart that are close in meaning but differ in what they ask; weaker where a path has few examples.
 
 **Artifacts**:
 - [hubofhubs/intelligence/mind/request_router/routing.py](routing.py)

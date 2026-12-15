@@ -70,3 +70,47 @@ def test_a_consumer_planner_report_can_say_draft():
 
 def test_the_floor_always_says_information():
     assert MajorityFloor().route("anything")["route"] == "information"
+
+
+# --- the path arms: labelled requests recalled by meaning, one decision ---------------------------------------------------------------------------------------------------------------
+from hubofhubs.intelligence.mind.request_router.interface import PATH_ROUTE, PATHS  # noqa: E402
+from hubofhubs.intelligence.mind.request_router.routing import ExamplesClassifier, LabelledPaths, NearestVote, parse_path  # noqa: E402
+
+WORDS = ["alpha", "beta", "gamma"]
+EXAMPLES = [{"label": "quick_operation", "example": "alpha alpha one", "context": "Message: alpha alpha one"},
+            {"label": "quick_operation", "example": "alpha alpha two"},
+            {"label": "web_search", "example": "beta beta one"},
+            {"label": "ask_first", "example": "gamma gamma one"}, {"label": "not_a_path", "example": "alpha ignored"}]
+
+
+def embed(texts):
+    return [[float(t.count(w)) for w in WORDS] for t in texts]
+
+
+def test_every_path_implies_one_route_and_the_labelled_requests_ignore_unknown_labels():
+    assert set(PATH_ROUTE) == set(PATHS) and set(PATH_ROUTE.values()) <= {"information", "act", "draft", "clarify"}
+    assert len(LabelledPaths(EXAMPLES, embed).rows) == 4
+
+
+def test_the_nearest_vote_makes_no_model_call_and_leaves_the_request_itself_out():
+    vote = NearestVote(LabelledPaths(EXAMPLES, embed), k=3)
+    assert vote.route("alpha alpha three")["path"] == "quick_operation"
+    assert vote.route("alpha alpha one")["path"] == "quick_operation"
+    with pytest.raises(RouteError):
+        NearestVote(LabelledPaths([], embed)).route("alpha")
+
+
+def test_the_examples_classifier_asks_once_with_the_nearest_labelled_requests_the_facts_and_the_table():
+    plumbing = Plumbing('{"path": "web_search", "reason": "needs the web"}')
+    arm = ExamplesClassifier(plumbing, LabelledPaths(EXAMPLES, embed), k=2)
+    answer = arm.route("beta beta three", {"facts": "a shared team chat", "before": "an earlier line"})
+    assert answer == {"path": "web_search", "route": "information", "reason": "needs the web"}
+    prompt, tier = plumbing.asked[0]
+    assert len(plumbing.asked) == 1 and "Path: web_search" in prompt and "Place: a shared team chat" in prompt and "Earlier message: an earlier line" in prompt
+    assert "no_action:" in prompt and "em dashes" in prompt and tier == "cheap"
+
+
+@pytest.mark.parametrize("reply", ["nope", '{"path": "deep"}', '{"route": "act"}', ""])
+def test_a_reply_that_names_no_path_raises(reply):
+    with pytest.raises(RouteError):
+        parse_path(reply)
