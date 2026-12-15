@@ -9,7 +9,7 @@
 
 ### body
 
-<!-- esoi-base: name=ce747159 vision_statement=f5becc4b implements=9a926164 opportunities=11a4a121 artifacts=080c313f disadvantages=3da9c4fc advantages=78f6ce55 description=e75707ab solution_coherence=391d5b4e -->
+<!-- esoi-base: name=ce747159 vision_statement=f5becc4b implements=9a926164 opportunities=11a4a121 artifacts=080c313f disadvantages=3da9c4fc advantages=78f6ce55 description=e75707ab solution_coherence=2e4e0da1 -->
 
 **Name**: The form and internal context of a system
 
@@ -28,7 +28,7 @@
 
 **Description**: Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
 
-**Solution coherence**: Body is the form of the system and the context that belongs to it, and it lets anyone apply the hub to their own system by declaring where the data lives, where requests come from and which enduring integrations the AI may use. Internal Context declares where the system's data lives, whether each source belongs to the system or to a person, and which outside tool reads it, keeps what the system knows in Card Store and keeps the run record. Intake Sources declares where the requests come from. Hands makes sure that the system's own AI tool registry, LLM platform and guardrails are accessible to the AI and used by it. Muscle Memory declares the common operations the system supports and the response each one supports, so a common request is carried out by its practiced operation instead of being planned or coded from scratch; it only offers candidates, and running one and choosing to use one belong to others.
+**Solution coherence**: Body is the form of the system and the context that belongs to it, and it lets anyone apply the hub to their own system by declaring where the data lives, where requests come from and which enduring integrations the AI may use. Internal Context declares where the system's data lives, whether each source belongs to the system or to a person, and which outside tool reads it, keeps what the system knows in Card Store and keeps the run record. Intake Sources declares where the requests come from. Hands makes sure that the system's own AI tool registry, LLM platform and guardrails are accessible to the AI and used by it. Muscle Memory declares the common operations the system supports with the reply each one supports, and carries out a request that a model confirms is one of them, directly and in seconds, leaving every other request to the Mind. Example Matching finds, by nearness in meaning to labeled example requests, the few candidates that Muscle Memory puts to that confirmation, and it measures how often the right one is among them.
 
 > Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
 

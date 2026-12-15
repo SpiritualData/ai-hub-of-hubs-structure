@@ -116,6 +116,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | decision_check | single_verify | 21 | 95.2% (77.3% to 99.2%), 20/21 | $0 | 2.8 (median) | identical to single_verify on all 21 cases | none recorded |
 | esoi_application | record_field_edit (selected) | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0 (median) | selected | none recorded |
 | esoi_application | append_to_description | 10 | 0.0% (0.0% to 27.8%), 0/10 | no passing case | 0 (median) | ahead of append_to_description (two-sided McNemar p=0.00195) | none recorded |
+| example_matching | voted_examples (selected) | 96 | 97.9% (92.7% to 99.4%), 94/96 | 1.05 model calls (no price) | 0.1 (median) | selected | none recorded |
+| example_matching | example_matching.broken.shared_characters:build | 96 | 82.3% (73.5% to 88.6%), 79/96 | $0 | 0 (median) | ahead of example_matching.broken.shared_characters:build (two-sided McNemar p=0.000122) | none recorded |
+| example_matching | nearest_example | 96 | 94.8% (88.4% to 97.8%), 91/96 | 1.09 model calls (no price) | 0.1 (median) | ahead of nearest_example, not significant (two-sided McNemar p=0.25) | none recorded |
 | fast_roles_pool | tier_arm@tier=fast (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0.000385 | 2.25 (median) | selected | none recorded |
 | fast_roles_pool | tier_arm@candidate=1,tier=fast | 112 | 94.6% (88.8% to 97.5%), 106/112 | $0.001076 | 1.9 (median) | ahead of tier_arm@candidate=1,tier=fast, not significant (two-sided McNemar p=1) | none recorded |
 | fast_roles_pool | tier_arm@candidate=2,tier=fast | 112 | 94.6% (88.8% to 97.5%), 106/112 | $0.00147 | 1.6 (median) | ahead of tier_arm@candidate=2,tier=fast, not significant (two-sided McNemar p=1) | none recorded |

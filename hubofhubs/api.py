@@ -75,6 +75,24 @@ NAMES = {
     "hubofhubs.body.muscle_memory.carried_out": (
         "carry_out", "learned_example", "unlearned",
     ),
+    "hubofhubs.body.example_matching.interface": (
+        "Matching",
+    ),
+    "hubofhubs.body.example_matching.nearest_example": (
+        "NearestExample",
+    ),
+    "hubofhubs.body.example_matching.voted_examples": (
+        "VotedExamples",
+    ),
+    "hubofhubs.body.example_matching.embedded_search": (
+        "embedded_search",
+    ),
+    "hubofhubs.body.example_matching.matching_report": (
+        "matching_report", "copies_of",
+    ),
+    "hubofhubs.body.example_matching.example_set": (
+        "label_requests", "neutral_wordings", "example_plan",
+    ),
     "hubofhubs.body.intake_sources.interface": (
         "IntakeSourcing",
     ),

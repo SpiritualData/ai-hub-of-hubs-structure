@@ -529,3 +529,9 @@ seconds_per_case = 1
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
+
+# example-matching: the real arms embed about 100 short texts (well under a cent); the baseline is free. Fixed before any arm was scored, like muscle_memory.
+[balance.example_matching]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1

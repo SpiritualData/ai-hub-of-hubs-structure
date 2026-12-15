@@ -114,6 +114,15 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
 - Ideal, A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
 
+### `hubofhubs/body/example_matching`
+- Problem, A request is matched to examples with nothing measured (`hprob-request-matched-to-examples-unmeasured`): A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
+- Ideal, Dependable candidates (`hideal-dependable-candidates`): The label a request asks for is among the few candidates nearest it in meaning.
+- Solution, Example Matching (`example-matching`): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
+  - Approach: Embed a request the same way as the labeled examples, rank each label by its nearest examples, and hold the example set to a measured share of fresh requests whose label is among the candidates.
+  - Next milestone: On invented requests over three catalogs, none copied from an example, the right label is among the first three candidates for at least nine in ten, with a real embedder. [metric-example-matching@tier-3]
+  - Implementations: nearest_example, voted_examples (selected)
+- Metric, Right label among the candidates (`metric-example-matching`): Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.
+
 ### `hubofhubs/body/hands`
 - Problem, App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
 - Problem, One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
@@ -151,10 +160,10 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`): A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 - Ideal, A common request runs its practiced operation (`hideal-a-common-request-runs-its-practiced-operation`): A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 - Solution, Muscle Memory (`muscle-memory`): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
-  - Approach: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning.
-  - Next milestone: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory). [metric-muscle-memory@tier-2]
-  - Implementations: declared_operations (selected), labeled_examples, confirmed_recall
-- Metric, Supported requests run their practiced operation (`metric-muscle-memory`): For a request the system supports, its practiced operation is the first one recalled, and for a request it does not support nothing is recalled.
+  - Approach: Declare each operation a system practices with the requests it serves, its steps and its reply; confirm with one model call which operation a request asks for and what it needs, carry it out directly, and leave everything else to the Mind.
+  - Next milestone: With no model call, a request worded as an operation is declared recalls that operation, and an unsupported request recalls nothing. [metric-muscle-memory@tier-2]
+  - Implementations: declared_operations (selected), labeled_examples, confirmed_recall, carried_out
+- Metric, Practiced requests carried out directly, rightly and fast (`metric-muscle-memory`): Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
 
 ### `hubofhubs/consciousness`
 **Intent: Adapting to the humans the system works with** (`consciousness`, implements `the-consciousness`). The AI system works in alignment with the humans it serves.

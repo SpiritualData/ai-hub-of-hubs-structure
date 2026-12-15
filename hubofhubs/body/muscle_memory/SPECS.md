@@ -60,37 +60,39 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=be2f199e purpose=5f1278a4 approach=5927ff19 out_of_scope=f45ddfef measures_of_success=62a633a4 milestones=9451b485 parameters=53afd562 inputs=1ea8c788 outputs=0af66f50 effects=d7cd93b4 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=ccdacdcf usage_notes=5ba3be73 interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=887e23c8 milestones_sentence=917fa4bb -->
+<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=53afd562 inputs=44835eca outputs=b0422df1 effects=bcefdcbc problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab usage_notes=7d74249e interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
 
 > Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
 **Name**: Muscle Memory
 
-**Description**: The common operations a system supports and the response each one supports, declared once, so a common request is carried out by its practiced operation instead of being planned or coded from scratch. A practiced movement runs without deliberation and the conscious mind only picks the goal; here the system declares the movement and the Mind still chooses whether to use it.
+**Description**: A request a system handles every day is carried out by the operation the system already practices for it, in seconds and with one or two small model calls, without the planning, reading and checking a new request needs. Everything else goes to the Mind unchanged, so everyday requests are fast and the Mind is kept for what is new.
 
 **Purpose**: Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
-**Approach**: Declare each operation a system supports with the requests it serves, the exact call and the reply it gives, recall the ones a request fits, and offer them before any planning.
+**Approach**: Declare each operation a system practices with the requests it serves, its steps and its reply; confirm with one model call which operation a request asks for and what it needs, carry it out directly, and leave everything else to the Mind.
 
-**Out of scope**: Running an operation (the consumer or a tool does that), deciding whether to use a candidate (the Mind does that, never a keyword rule), making the system's integrations reachable (Hands does that), saying where data lives (Internal Context does that), saying where requests come from (Intake Sources does that) and calling a tool in general (Tools does that). Justification against each sibling: Hands keeps enduring integrations accessible and used but does not say which operation serves which request or what reply it supports; Internal Context declares where the data lives, not what can be done with it; Intake Sources declares where requests arrive, not which operation answers one; Tools calls any tool in general and does not know the system's own common operations or their supported replies.
+**Out of scope**: Running a step (the system's own governed path does that, with its consent and guards), anything a request asks beyond one practiced operation (the Mind does that), and saying where a system's data lives or where its requests arrive.
 
-**Measures of success**: The correct operation is recalled first for the requests the system supports, and nothing is recalled for those it does not.
+**Measures of success**: No operation carried out that the request did not ask for; the share of supported requests carried out directly; and the seconds and model calls each one takes.
 
 **Milestones**:
-- right-declared-operation [metric=metric-muscle-memory@tier-2]
-  - **Sentence**: The right declared operation is recalled first for a supported request and nothing is recalled for an unsupported one (metric-muscle-memory).
-- examples-recall-unlike-wording [metric=metric-muscle-memory@tier-2]
-  - **Sentence**: Requests worded unlike any declaration recall their practiced operation through labeled examples, compared with the wording arm on the same cases.
-- one-real-store [metric=metric-muscle-memory@tier-3]
-  - **Sentence**: One real request recalls its practiced operation from a system's own hosted vector store, end to end.
+- supported-requests-practiced-operation [metric=metric-muscle-memory@tier-2]
+  - **Sentence**: With no model call, a request worded as an operation is declared recalls that operation, and an unsupported request recalls nothing.
+- carried-out-directly [metric=metric-muscle-memory@tier-2]
+  - **Sentence**: On scripted requests, a supported request is carried out with one model call for a read and two for a write that needs a choice, and nothing runs for a request that is unsupported, incomplete or asks for more.
+- seconds-on-a-real-system [metric=metric-muscle-memory@tier-3]
+  - **Sentence**: On one real system, adding an item, reading the current items, reading a day and moving an item each finish within seconds and a handful of model calls, with no wrong action.
+- learned-from-use [metric=metric-muscle-memory@tier-3]
+  - **Sentence**: A request the Mind carried out with exactly the steps of one practiced operation is carried out directly the next time it is asked, and a correction undoes that.
 
 **Parameters**: The system's declared operations (name, when, examples, call, parameters, response, read_only), a request and a limit.
 
-**Inputs**: A request in words and the operations the system declared.
+**Inputs**: A request, the operations a system declares, a way to find the labeled examples nearest a request, and the system's own way of running a step.
 
-**Outputs**: Operations best first: name, when, call, parameters, response, read_only, score and why it was recalled; an empty list means no declared operation is close enough.
+**Outputs**: The operation carried out with its reply and what each step did; or that the request is not one practiced operation, with the candidate when there was one.
 
-**Effects**: Reads only the declaration it is given; writes nothing, runs nothing and makes no model call.
+**Effects**: The steps of a confirmed operation are run through the system's own governed path. One or two small model calls.
 
 **Problem ids**:
 - [hprob-common-request-replanned-each-time](#hprob-common-request-replanned-each-time) (A common request is planned from scratch each time)
@@ -99,26 +101,28 @@
 - [hideal-a-common-request-runs-its-practiced-operation](#hideal-a-common-request-runs-its-practiced-operation) (A common request runs its practiced operation)
 
 **Metric ids**:
-- [metric-muscle-memory](#metric-muscle-memory) (Supported requests run their practiced operation)
+- [metric-muscle-memory](#metric-muscle-memory) (Practiced requests carried out directly, rightly and fast)
 
 **Implementations**:
 - [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
 - [labeled_examples](#muscle-memorylabeled_examples) (Nearest labeled examples)
 - [confirmed_recall](#muscle-memoryconfirmed_recall) (Candidates confirmed by a model)
+- [carried_out](#muscle-memorycarried_out) (Confirmed operation carried out directly)
 
-**Usage notes**: `hubofhubs.run("muscle-memory", {"request": "what is on my schedule tomorrow?"})` returns the recalled operations; a consumer constructs the arm with its own declared operations. Body's describe also lists the practiced operations. A recalled operation is a candidate for the Mind or the planner, never a command.
+**Usage notes**: A step that needs the person's consent is never run directly: the request goes to the Mind, where the person is asked.
 
 **Interface name**: Practicing
 
 **Selected**: [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
 
-**Authoritative metric id**: [metric-muscle-memory](#metric-muscle-memory) (Supported requests run their practiced operation)
+**Authoritative metric id**: [metric-muscle-memory](#metric-muscle-memory) (Practiced requests carried out directly, rightly and fast)
 
 **Delegates to**:
 - [hands](../hands/SPECS.md#hands) (Hands)
 - [internal-context](../internal_context/SPECS.md#internal-context) (Internal Context)
 - [intake-sources](../intake_sources/SPECS.md#intake-sources) (Intake Sources)
 - [the-tools](../../world/SPECS.md#the-tools) (Tools)
+- [example-matching](../example_matching/SPECS.md#example-matching) (Example Matching)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -183,19 +187,38 @@
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
+### muscle-memory:carried_out
+
+<!-- esoi-base: solution_id=c817b631 name=c5f62f61 description=f7afe386 advantages=0b96ba4c disadvantages=8c791c1b artifacts=090da517 -->
+
+**Solution id**: [muscle-memory](#muscle-memory) (Muscle Memory)
+
+**Name**: Confirmed operation carried out directly
+
+**Description**: One model call confirms which candidate operation the request asks for and fills what its first steps need; each step then runs through the system's own governed path, a second small call fills any step that depends on what the first steps returned, and the reply is the one the operation declares.
+
+**Advantages**: An everyday request finishes in one or two small model calls with no planning. Anything unreadable, unsure, incomplete or beyond one operation runs nothing and goes to the Mind.
+
+**Disadvantages**: Only as good as the candidates it is handed and the steps a system declares. A request that needs judgement between steps is not for it.
+
+**Artifacts**:
+- [hubofhubs/body/muscle_memory/carried_out.py](carried_out.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### metric-muscle-memory
 
-<!-- esoi-base: name=59c6064c purpose=5387ea06 record=34318c06 limitations=fe6bd3cf cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=640e7ef3 limitations=18be9000 cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
 
-**Name**: Supported requests run their practiced operation
+**Name**: Practiced requests carried out directly, rightly and fast
 
-**Purpose**: For a request the system supports, its practiced operation is the first one recalled, and for a request it does not support nothing is recalled.
+**Purpose**: Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
 
-**Record**: Twenty invented neutral cases (evaluation/muscle_memory/build_cases.py, source tag invented-neutral) on two made-up systems, a calendar-and-tasks app and a notes app, each with a declared catalog: fourteen supported requests (a rewording of what one operation serves; the case passes when that operation is recalled first) and six unsupported ones (the case passes when nothing is recalled). One number: the share of cases passed; details carry the share passed per kind. No consumer's own operations are in this set.
+**Record**: On the same labelled requests: the count of operations carried out that the request did not ask for (none is the bar), the share of supported requests carried out directly, and the seconds and model calls of each.
 
-**Limitations**: Invented catalogs and wordings: a real consumer's catalog and the way its users phrase requests would test the floor harder; the number is accuracy only and the balance in esoi.toml records that both arms are free and local.
+**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]

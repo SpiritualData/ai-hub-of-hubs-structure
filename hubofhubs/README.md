@@ -53,7 +53,7 @@ Fit the hub to one particular system from that system's own declarations.
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system fits by declaration
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/filemodes.py`](body/filemodes.py), [`hubofhubs/body/flow.py`](body/flow.py), [`hubofhubs/body/hands/__init__.py`](body/hands/__init__.py), [`hubofhubs/body/hands/connectors/__init__.py`](body/hands/connectors/__init__.py), [`hubofhubs/body/hands/connectors/garmin_connect.py`](body/hands/connectors/garmin_connect.py), [`hubofhubs/body/hands/connectors/tests/test_garmin_connect.py`](body/hands/connectors/tests/test_garmin_connect.py), [`hubofhubs/body/hands/integrations.py`](body/hands/integrations.py) and 78 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/example_matching/__init__.py`](body/example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](body/example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](body/example_matching/example_set.py), [`hubofhubs/body/example_matching/interface.py`](body/example_matching/interface.py), [`hubofhubs/body/example_matching/matching_report.py`](body/example_matching/matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](body/example_matching/nearest_example.py), [`hubofhubs/body/example_matching/tests/test_example_matching.py`](body/example_matching/tests/test_example_matching.py) and 88 more
 
 ### Top implementations of Body
 
@@ -105,6 +105,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [How the AI processes information](intelligence/README.md) (sub-intent): AI requests are handled in the best way possible, given all relevant information.
 - [The parts working as one whole](self/README.md) (sub-intent): The parts of the AI system work together as one whole.
 - [Awareness of the outside and interaction with it](world/README.md) (sub-intent): The AI system optimally learns and interacts with the world outside of it.
+- [Example Matching](body/example_matching/README.md) (solution with implementations): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 - [Hands](body/hands/README.md) (solution with implementations): Make the integrations a system already depends on accessible to the AI and actually used.
 - [Intake Sources](body/intake_sources/README.md) (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
 - [Internal Context](body/internal_context/README.md) (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
@@ -218,6 +219,7 @@ flowchart LR
 ## Where to go next
 
 - Intent: [The best parts for AI intelligence, assembled and proven](../esoi/README.md)
+- Down: [hubofhubs/body/example_matching](body/example_matching/README.md)
 - Down: [hubofhubs/body/hands](body/hands/README.md)
 - Down: [hubofhubs/body/intake_sources](body/intake_sources/README.md)
 - Down: [hubofhubs/body/internal_context](body/internal_context/README.md)
