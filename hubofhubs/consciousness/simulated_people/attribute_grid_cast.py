@@ -29,13 +29,16 @@ TIER = "balanced"
 MAX_WORKERS = 6
 MAX_EXAMPLES = 3
 REQUIRED_FIELDS = ("name", "background", "intent", "deciding")
+#: The first letter each person of a cast is given for their name, in order, so names differ with no second call.
+INITIALS = "AMTBNRCJSDLEKGHPFVIOWYZ"
 FENCE = re.compile(r"^```(?:json)?\s*|\s*```$")
 PERSON_PROMPT = """You are inventing one fictional character for a simulated measurement. This person is not real and must never claim to be.
 Role: {role}
 Population: {description}
 This person's own traits, every one of which must hold and show through consistently: {traits}
 {examples}
-Write this person so they differ from a generic persona for the role: give them an invented first name only (plainly fictional), a
+Write this person so they differ from a generic persona for the role: give them an invented first name only (plainly fictional,
+beginning with the letter {initial}, so that no two people of one cast share a name), a
 background of two or three sentences, their intent here, and the way they decide. Use no em dashes anywhere in your reply.
 Reply with strict JSON only, no markdown fence, in this shape:
 {{"name": "<invented first name>", "background": "<two or three sentences>", "intent": "<what this person wants here>", "deciding": "<how this person decides>"}}"""
@@ -157,7 +160,7 @@ class AttributeGridCast:
 
     def write_person(self, role: str, description: str, cell: Mapping[str, str], examples: Sequence[Any], index: int) -> Dict[str, Any]:
         prompt = PERSON_PROMPT.format(role=role, description=description or "no description given", traits=traits_line(cell),
-                                       examples=examples_block(rotated(examples, index)))
+                                       examples=examples_block(rotated(examples, index)), initial=INITIALS[index % len(INITIALS)])
         for _attempt in range(2):
             data = parse_json(self.model_ask(prompt))
             if valid_fields(data):

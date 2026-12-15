@@ -121,7 +121,7 @@ class RecognisedCorrection:
             return {"edit": None, "knowledge": None, "ratings": ratings}
         edit = {"kind": "spec_edit", "target": spec_id, "field": field, "value": value, "scope": person, "reason": correction}
         knowledge = str(data.get("knowledge") or "").strip()
-        item = ({"claim": knowledge, "kind": "correction", "source": person or "a person", "solution_ids": sorted(ids)} if knowledge else None)
+        item = ({"claim": knowledge, "kind": "correction", "source": person or "a person", "solution_ids": [spec_id]} if knowledge else None)     # kept on the one specification the mistake was traced to, never on every one that was read
         return {"edit": edit, "knowledge": item, "ratings": ratings}
 
     def read_ratings(self, raw: Any, ids: Any, scale: Sequence[str]) -> List[Dict[str, str]]:

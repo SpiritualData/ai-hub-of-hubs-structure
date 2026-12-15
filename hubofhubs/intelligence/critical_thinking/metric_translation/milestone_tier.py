@@ -50,6 +50,10 @@ def none_found(reason: str) -> Dict[str, Any]:
     return {"metric_id": "", "unresolved": reason}
 
 
+#: The word a model may put before a tier it names.
+TIER_WORD = re.compile(r"^tier[\s:-]*", re.I)
+
+
 @implementation("metric-translation", "milestone_tier")
 class MilestoneTier:
     """A model reads the milestone's sentence, the metrics of its solution and the containing milestone's target, and names the metric, tier and target
@@ -81,7 +85,7 @@ class MilestoneTier:
         metric = by_id.get(metric_id)
         if metric is None:
             return none_found(f"{metric_id!r} is not one of the metrics given")
-        tier = str(data.get("tier") or "").strip()
+        tier = TIER_WORD.sub("", str(data.get("tier") if data.get("tier") is not None else "").strip()).strip()     # "tier 3" and "tier-3" name tier 3
         tier_names = {str(t.get("tier")) for t in metric.get("tiers") or ()}
         if tier not in tier_names:
             return none_found(f"tier {tier!r} is not one of {metric_id}'s tiers")

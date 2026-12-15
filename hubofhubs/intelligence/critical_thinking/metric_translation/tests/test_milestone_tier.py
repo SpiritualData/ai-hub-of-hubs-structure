@@ -74,3 +74,13 @@ def test_metric_tiers_of_an_unknown_solution_is_empty(tmp_path):
     scaffold_init(tmp_path, "demo", say=lambda *a: None)
     from esoi.structure.intent_registry import config as config_module
     assert metric_tiers(config_module.load(tmp_path), "no-such-solution") == []
+
+
+def test_a_tier_named_with_the_word_tier_is_the_same_tier():
+    """Found on a real run: the model answered "tier 3" for a metric whose tiers are listed as 2 and 3."""
+    from hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier import MilestoneTier
+    metrics = [{"id": "metric-a", "name": "A", "purpose": "p", "tiers": [{"tier": "2", "stage": "offline", "meaning": "no model"},
+                                                                         {"tier": "3", "stage": "one", "meaning": "one real case"}]}]
+    for said in ("tier 3", "tier-3", "Tier: 3", 3):
+        reply = '{"metric_id": "metric-a", "tier": %s, "target": "", "why": "one real case"}' % (said if isinstance(said, int) else '"%s"' % said)
+        assert MilestoneTier(None).translate_milestone("One real case passes.", metrics, ask=lambda prompt: reply)["tier"] == "3"
