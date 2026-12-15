@@ -37,11 +37,19 @@ Reply: {reply}
 What the person said about it: {said}
 What the turn did: {trace}
 
-Solutions:
+{scope}Solutions:
 {listed}
 
-{rules} Which ONE listed solution most likely allowed the mistake? Name only an id from the list; use "" when you cannot tell. Shape:
+{rules} Which ONE listed solution most likely allowed the mistake? Name only an id from the list. Reason from the request, the reply, what the person said and
+what the turn did: a listed approach that plausibly explains the mistake is an answer. Use "" only when no listed approach could be responsible (the reply was
+fine, or the cause lies outside every listed approach). "sure" is how likely you think your answer is right: 0.6 or more when an approach plausibly explains
+it, under 0.4 only when you are guessing. Shape:
 {{"solution_id": "<id or empty>", "why": "<one sentence, no names or private details>", "sure": <0 to 1>}}"""
+
+CHILD_SCOPE = """The mistake is already placed in {parent}: {approach}
+Choose the part that most likely allowed it. Answer "" (stay with {parent}) only when none of the parts below could be responsible.
+
+"""
 
 NEUTRAL_ASK = """A request an AI product handled badly, and the solution that allowed it.
 
@@ -64,7 +72,7 @@ def build_mistake(kind: str, request: str = "", reply: str = "", said: str = "",
         return None
     if kind in ("stated_feedback", "next_message") and not clip(said):
         return None
-    steps = [clip(step) for step in (trace or ()) if clip(step)][:10]
+    steps = [clip(step) for step in (trace or ()) if clip(step)][:12]
     return {"kind": kind, "request": clip(request), "reply": clip(reply), "said": clip(said), "trace": steps, "at": str(at or "")}
 
 
@@ -75,27 +83,31 @@ def listed(solutions: Sequence[Mapping[str, Any]]) -> str:
     return "\n".join(f"- {s['id']}: {s['approach']}" for s in solutions)
 
 
-def shown(solutions: Iterable[Mapping[str, Any]], cap: int = SOLUTIONS_SHOWN) -> List[Dict[str, str]]:
-    """The first ``cap`` solutions that have an id, as ``{"id", "approach"}`` (the approach may come as ``approach``, ``text`` or ``name``)."""
-    out: List[Dict[str, str]] = []
+def normalised(solutions: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    """Every solution that has an id, once, as ``{"id", "approach", "parent", "on_trace"}`` (the approach may come as ``approach``, ``text`` or ``name``;
+    ``parent`` is the id of the solution it belongs to, ``""`` at the top)."""
+    out: List[Dict[str, Any]] = []
     for solution in solutions or ():
         sid = str(solution.get("id") or solution.get("solution_id") or "").strip() if isinstance(solution, Mapping) else ""
         if sid and all(sid != seen["id"] for seen in out):
-            out.append({"id": sid, "approach": clip(solution.get("approach") or solution.get("text") or solution.get("name") or sid)})
-    return out[:max(cap, 0)]
+            out.append({"id": sid, "approach": clip(solution.get("approach") or solution.get("text") or solution.get("name") or sid),
+                        "parent": str(solution.get("parent") or "").strip(), "on_trace": bool(solution.get("on_trace"))})
+    return out
 
 
-def attribute(mistake: Optional[Mapping[str, Any]], solutions: Sequence[Mapping[str, Any]], ask: Callable[[str], str]) -> Dict[str, Any]:
-    """ONE model call (the caller's fast tier) naming which of the given ``solutions`` (``{"id", "approach"}``: pass the ones on the trace and the product's
-    top-level ones, never a whole collection) most likely allowed the mistake. Returns ``{"solution_id", "why", "sure"}``; ``solution_id`` is ``""`` when
-    the mistake is empty, no solution is given, the model cannot tell, names one that was not offered, is not sure enough or its reply is unreadable."""
+def shown(solutions: Iterable[Mapping[str, Any]], cap: int = SOLUTIONS_SHOWN) -> List[Dict[str, Any]]:
+    """The first ``cap`` solutions that have an id (see ``normalised``)."""
+    return normalised(solutions)[:max(cap, 0)]
+
+
+def ask_once(mistake: Mapping[str, Any], offered: Sequence[Mapping[str, Any]], ask: Callable[[str], str], scope: str = "") -> Dict[str, Any]:
+    """One model call over ``offered`` (at most ``SOLUTIONS_SHOWN``). ``solution_id`` is ``""`` for an unreadable reply, an id that was not offered, a model that
+    cannot tell or one that is not sure enough."""
     none = {"solution_id": "", "why": "", "sure": 0.0}
-    offered = shown(solutions)
-    if not mistake or not offered:
-        return none
+    offered = list(offered)[:SOLUTIONS_SHOWN]
     prompt = ATTRIBUTE_ASK.format(kind=mistake.get("kind", ""), request=mistake.get("request", ""), reply=mistake.get("reply", "") or "(none)",
                                   said=mistake.get("said", "") or "(nothing)", trace="; ".join(mistake.get("trace") or ()) or "(not recorded)",
-                                  listed=listed(offered), rules=RULES)
+                                  scope=scope, listed=listed(offered), rules=RULES)
     try:
         data = parse_json(ask(prompt))
     except Exception:  # noqa: BLE001 -- a failed call attributes nothing, never a crash
@@ -104,6 +116,36 @@ def attribute(mistake: Optional[Mapping[str, Any]], solutions: Sequence[Mapping[
     if sid not in {s["id"] for s in offered} or sure < CONFIDENCE_FLOOR:
         return none
     return {"solution_id": sid, "why": clip(data.get("why")).replace(EM_DASH, ","), "sure": min(sure, 1.0)}
+
+
+def attribute(mistake: Optional[Mapping[str, Any]], solutions: Sequence[Mapping[str, Any]], ask: Callable[[str], str]) -> Dict[str, Any]:
+    """Which of the given ``solutions`` (``{"id", "approach"}``, optionally ``"parent"`` and ``"on_trace"``) most likely allowed the mistake. Returns
+    ``{"solution_id", "why", "sure"}``; ``solution_id`` is ``""`` when the mistake is empty, no solution is given, the model cannot tell, names one that was not
+    offered, is not sure enough or its reply is unreadable ("cannot tell" is a real answer).
+
+    Without ``parent`` this is ONE model call over the first ``SOLUTIONS_SHOWN`` solutions. When solutions carry ``parent`` it works down the hierarchy in at most
+    two calls, each showing at most ``SOLUTIONS_SHOWN``: the first picks among the top-level solutions and any named on the trace (``on_trace``, or its id
+    appearing in the trace); the second picks among the parts of the one chosen, or stays with it, and is skipped when it has fewer than two parts."""
+    none = {"solution_id": "", "why": "", "sure": 0.0}
+    everything = normalised(solutions)
+    if not mistake or not everything:
+        return none
+    if not any(s["parent"] for s in everything):
+        return ask_once(mistake, everything, ask)
+    ids = {s["id"] for s in everything}
+    text = " ".join(str(step) for step in mistake.get("trace") or ()).lower()
+    named = [s for s in everything if s["on_trace"] or s["id"].lower() in text]
+    top = [s for s in everything if not s["parent"] or s["parent"] not in ids]
+    first_offer = named + [s for s in top if s not in named]
+    first = ask_once(mistake, first_offer, ask)
+    if not first["solution_id"]:
+        return none
+    parts = [s for s in everything if s["parent"] == first["solution_id"]]
+    if len(parts) < 2:
+        return first
+    chosen = next(s for s in everything if s["id"] == first["solution_id"])
+    second = ask_once(mistake, parts, ask, CHILD_SCOPE.format(parent=chosen["id"], approach=chosen["approach"]))
+    return second if second["solution_id"] else first
 
 
 def carries_private(text: Any, private_terms: Iterable[str] = ()) -> bool:

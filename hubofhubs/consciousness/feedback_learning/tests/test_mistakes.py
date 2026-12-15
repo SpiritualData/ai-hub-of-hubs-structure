@@ -79,3 +79,41 @@ def test_outlets_follow_the_solution_and_kind_and_knowledge_needs_a_recurring_le
     twice = outlets({"solution_id": "sol-a", "kind": "corrected", "lessons": ["Ask which list only when two exist."] * 2})
     assert twice[-1]["outlet"] == "knowledge" and twice[-1]["edit"]["target"] == "sol-a" and twice[-1]["edit"]["field"] == "knowledge"
     assert outlets({"solution_id": "", "kind": "corrected"}) == []
+
+
+TREE = [{"id": "top-a", "approach": "Area A.", "parent": ""}, {"id": "top-b", "approach": "Area B.", "parent": ""},
+        {"id": "a-one", "approach": "First part of A.", "parent": "top-a"}, {"id": "a-two", "approach": "Second part of A.", "parent": "top-a"},
+        {"id": "b-only", "approach": "The only part of B.", "parent": "top-b"}, {"id": "deep", "approach": "Part of a-one.", "parent": "a-one"}]
+
+
+def scripted_levels(*answers):
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return json.dumps(answers[len(prompts) - 1])
+    return ask, prompts
+
+
+def test_attribution_works_down_a_hierarchy_in_two_calls_each_showing_only_its_level():
+    ask, prompts = scripted_levels({"solution_id": "top-a", "why": "area", "sure": 0.8}, {"solution_id": "a-two", "why": "part", "sure": 0.7})
+    assert attribute(MISTAKE, TREE, ask)["solution_id"] == "a-two" and len(prompts) == 2
+    assert "- top-b:" in prompts[0] and "- a-one:" not in prompts[0]
+    assert "- a-one:" in prompts[1] and "- a-two:" in prompts[1] and "- top-b:" not in prompts[1] and "already placed in top-a" in prompts[1]
+
+
+def test_the_second_call_is_skipped_for_few_parts_and_a_second_that_cannot_tell_keeps_the_first_answer():
+    ask, prompts = scripted_levels({"solution_id": "top-b", "why": "area", "sure": 0.8})
+    assert attribute(MISTAKE, TREE, ask)["solution_id"] == "top-b" and len(prompts) == 1
+    ask, prompts = scripted_levels({"solution_id": "top-a", "why": "area", "sure": 0.8}, {"solution_id": "", "why": "", "sure": 0.9})
+    assert attribute(MISTAKE, TREE, ask)["solution_id"] == "top-a" and len(prompts) == 2
+    ask, prompts = scripted_levels({"solution_id": "", "why": "", "sure": 0.9})
+    assert attribute(MISTAKE, TREE, ask)["solution_id"] == "" and len(prompts) == 1
+
+
+def test_a_solution_named_on_the_trace_is_offered_at_the_first_level_whatever_its_depth():
+    ask, prompts = scripted_levels({"solution_id": "deep", "why": "it ran", "sure": 0.9})
+    traced = dict(MISTAKE, trace=["solution deep ran"])
+    assert attribute(traced, TREE, ask)["solution_id"] == "deep" and "- deep:" in prompts[0]
+    ask, prompts = scripted_levels({"solution_id": "a-one", "why": "x", "sure": 0.9})
+    assert attribute(MISTAKE, TREE, ask)["solution_id"] == "" and "- deep:" not in prompts[0]      # a-one is not at the top: not offered
