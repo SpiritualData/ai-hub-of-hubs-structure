@@ -51,6 +51,9 @@ class CheckBinding:
     hedge_after_seconds: float = 0.0
     #: For a reply: the question it answers. What is left after a removal is held to it (a sentence pointing back to a removed one is rewritten or removed).
     question: str = ""
+    #: For a reply: the findings of a view the consumer already holds (view id to the rows ``{"span", "quote"}`` that view would have answered, read from one call that judged
+    #: every view together). Such a view is not asked; its rows enter at the step its own answer would have, so the confirmations and the repair that follow are unchanged.
+    findings: Mapping[str, Sequence[Mapping[str, Any]]] = field(default_factory=dict)
 
 
 def as_binding(value: Any) -> CheckBinding:
@@ -235,6 +238,37 @@ Evidence:
 {known}
 Only a part of the kind the task is about can fail it; a part of any other kind does not fail it and is not listed. A part that the evidence supports does not fail. List each part of the reply that fails the task, copied exactly as written in the reply. If nothing fails, list none.
 Reply with JSON only: {{"findings": [{{"span": "<words copied exactly from the reply>", "quote": "<words copied exactly from the evidence that contradict it, or empty>"}}]}}. Do not use em dashes."""
+
+MERGED_FINDINGS_RULE = """For each task below, use ONLY the evidence given under that task. Each task is a separate checker of the reply: answer each as if it were the only one.
+Only a part of the kind a task is about can fail that task; a part of any other kind does not fail it and is not listed. A part that the task's evidence supports does not fail. For each task, list each part of the reply that fails it, copied exactly as written in the reply. If nothing fails a task, list none for it."""
+
+
+def merged_findings_block(views: Sequence[View]) -> str:
+    """The prompt text that asks every view of a reply check in one call: the rule that holds for each, then each view's task and its own evidence. The reply is not repeated here; the caller shows it once."""
+    parts = [MERGED_FINDINGS_RULE]
+    for view in views:
+        parts.append(f"=== TASK [{view.id}] ===\nTask: {view.instruction}\nEvidence for this task:\n{view.evidence}")
+    return "\n\n".join(parts)
+
+
+def read_merged_findings(data: Any, views: Sequence[View]) -> Optional[Dict[str, List[Dict[str, str]]]]:
+    """The findings of every view from the object one merged call answered with (``{view id: [{"span", "quote"}, ...]}``), or None unless it names every view with a list of rows
+    that each carry a text span: a reply that is missing a view, or reads another way, is not trusted and the views are asked one by one."""
+    if not isinstance(data, Mapping):
+        return None
+    out: Dict[str, List[Dict[str, str]]] = {}
+    for view in views:
+        rows = data.get(view.id)
+        if not isinstance(rows, list):
+            return None
+        kept = []
+        for row in rows:
+            if not isinstance(row, Mapping) or not isinstance(row.get("span"), str):
+                return None
+            kept.append({"span": row["span"], "quote": str(row.get("quote") or "")})
+        out[view.id] = kept
+    return out
+
 
 CONFIRM_PROMPT = """Use ONLY the evidence below.
 Task: {instruction}

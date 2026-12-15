@@ -325,7 +325,7 @@ NAMES = {
         "AgreementCheck", "AgreementWithKnownMistakes", "DraftAsGiven", "MajorityVote", "SingleVerify", "UNCONFIRMED_REPLY",
     ),
     "hubofhubs.intelligence.critical_thinking.decision_check.checks": (
-        "CheckBinding", "View", "Vote", "as_binding",
+        "CheckBinding", "View", "Vote", "as_binding", "merged_findings_block", "read_merged_findings",
     ),
     "hubofhubs.intelligence.critical_thinking.decision_check.interface": (
         "DecisionChecking", "OUTCOMES",
@@ -357,7 +357,7 @@ NAMES = {
         "measure", "parse_coverage", "render_continue_plan", "render_coverage_line", "render_requirements", "rubric_coverage",
     ),
     "hubofhubs.intelligence.critical_thinking.goal_completion.critical_data": (
-        "declare", "judge_answer", "reason_unread", "unread", "unread_sources",
+        "ANSWER_JUDGE_PROMPT", "declare", "judge_answer", "reason_unread", "unread", "unread_sources",
     ),
     "hubofhubs.intelligence.critical_thinking.goal_completion.requested_figures": (
         "figures_prompt", "figures_verdict", "parse_figures_judgment", "sum_figure_rows",
@@ -468,7 +468,7 @@ NAMES = {
         "clean_value", "remove_em_dashes",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding": (
-        "evidence_of", "strip_unsupported",
+        "clock_times", "evidence_of", "strip_unsupported",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.interface": (
         "ResponseJudging",
@@ -794,7 +794,7 @@ NAMES = {
         "rates",
     ),
     "hubofhubs.world.model_plumbing.scope": (
-        "ScopedThreadPoolExecutor",
+        "ScopedThreadPoolExecutor", "bound_usage_scope",
     ),
     "hubofhubs.world.model_plumbing.signature_probe": (
         "accepted_fields", "accepted_keywords", "filter_keywords",

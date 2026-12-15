@@ -160,24 +160,31 @@ class Arm:
                 prompt = REPAIR_PROMPT.format(instruction=view.instruction, sentence=sentence_of(draft, f["span"]), span=f["span"], evidence=evidence)
                 pool.submit(("repair", i), prompt)
 
+            def take_findings(view: View, rows: Any) -> None:
+                """A view's answer (its own call, or the rows a merged call gave it) entering the check: each span that is in the reply goes to confirmation."""
+                nonlocal raised
+                mine = []
+                for r in rows if isinstance(rows, list) else ():
+                    if not isinstance(r, dict):
+                        continue
+                    raised += 1
+                    span = str(r.get("span") or "")
+                    if span and span in draft and span not in {g["span"] for g in grounded}:
+                        mine.append(len(grounded))
+                        grounded.append({"view": view.id, "span": span, "quote": str(r.get("quote") or "")})
+                if mine:
+                    confirm(view, mine, FIRST_CONFIRMATIONS)
+
             for view in views:
+                if view.id in b.findings:
+                    take_findings(view, [dict(row) for row in b.findings[view.id]])       # read from one call that judged every view: not asked again
+                    continue
                 prompt = FINDINGS_PROMPT.format(instruction=view.instruction, draft=draft, evidence=view.evidence, known=known_block(shown.known.get(view.id, ()), b.token_cap))
                 pool.submit(("view", view), prompt)
             while pool.busy():
                 for (stage, what), raw in pool.next_answers():
                     if stage == "view":
-                        rows = parse_json(raw).get("findings") if raw is not None else None
-                        mine = []
-                        for r in rows if isinstance(rows, list) else ():
-                            if not isinstance(r, dict):
-                                continue
-                            raised += 1
-                            span = str(r.get("span") or "")
-                            if span and span in draft and span not in {g["span"] for g in grounded}:
-                                mine.append(len(grounded))
-                                grounded.append({"view": what.id, "span": span, "quote": str(r.get("quote") or "")})
-                        if mine:
-                            confirm(what, mine, FIRST_CONFIRMATIONS)
+                        take_findings(what, parse_json(raw).get("findings") if raw is not None else None)
                     elif stage == "confirm":
                         read = read_verdicts(raw, len(what)) if raw is not None else {}
                         split: List[int] = []

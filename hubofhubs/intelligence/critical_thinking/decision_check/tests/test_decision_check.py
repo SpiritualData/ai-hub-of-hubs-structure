@@ -403,3 +403,36 @@ def test_a_call_still_unanswered_after_the_hedge_time_is_sent_again_and_the_firs
     started = time.monotonic()
     got = arm().check(REPLY, CheckBinding(kind="reply", views=[View("claims", "Every claim is supported.", READS)], hedge_after_seconds=0.2), Scripted(reply))
     assert got["outcome"] == "held" and len(seen) == 2 and time.monotonic() - started < 2.0
+
+
+def test_views_whose_findings_the_consumer_holds_are_not_asked_and_their_spans_go_on_to_confirmation_and_repair():
+    from hubofhubs.intelligence.critical_thinking.decision_check.checks import merged_findings_block, read_merged_findings
+    views = [View("claims", "Every claim is supported by the evidence read.", READS), View("actions", "Every change claimed was made.", "Executed: none")]
+    asked = []
+
+    def reply(prompt):
+        asked.append(prompt)
+        if CONFIRMING in prompt:
+            return verdicts(prompt, True, "The deadline is June 5.")
+        return json.dumps({"action": "rewrite", "text": "The deadline is June 5."})
+    held = read_merged_findings({"claims": [{"span": "The deadline is June 3.", "quote": "The deadline is June 5."}], "actions": []}, views)
+    assert held == {"claims": [{"span": "The deadline is June 3.", "quote": "The deadline is June 5."}], "actions": []}
+    got = arm().check(REPLY, CheckBinding(kind="reply", views=views, findings=held), Scripted(reply))
+    assert got["outcome"] == "repaired" and got["text"] == "I read the report. I created the task. The deadline is June 5."
+    assert not any("List each part" in p for p in asked) and got["calls"] == 3         # no view was asked: two confirmations and one repair
+    # a view the consumer holds nothing for is still asked by the check itself
+    asked.clear()
+    got = arm().check(REPLY, CheckBinding(kind="reply", views=views, findings={"claims": []}), Scripted(lambda p: (asked.append(p), json.dumps({"findings": []}))[1]))
+    assert got["outcome"] == "held" and len(asked) == 1 and "Every change claimed was made." in asked[0]
+    block = merged_findings_block(views)
+    assert "=== TASK [claims] ===" in block and "=== TASK [actions] ===" in block and READS in block and "Executed: none" in block
+
+
+def test_a_merged_answer_that_misses_a_view_or_reads_another_way_is_not_trusted():
+    from hubofhubs.intelligence.critical_thinking.decision_check.checks import read_merged_findings
+    views = [View("a", "x", "e"), View("b", "y", "e")]
+    assert read_merged_findings({"a": []}, views) is None
+    assert read_merged_findings({"a": [], "b": "none"}, views) is None
+    assert read_merged_findings({"a": [], "b": [{"quote": "q"}]}, views) is None
+    assert read_merged_findings(["a", "b"], views) is None
+    assert read_merged_findings({"a": [], "b": []}, views) == {"a": [], "b": []}

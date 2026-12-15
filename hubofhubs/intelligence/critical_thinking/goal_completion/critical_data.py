@@ -67,7 +67,7 @@ These sources are available:
 For each source: is the SUBJECT of what the person asked the very thing the source holds (not a neighbouring topic, not something the answer might mention in passing)? List only those.
 Reply with JSON only: {{"about": [<ids, possibly none>]}}. Never use em dashes."""
 
-JUDGE_PROMPT = """A person asked for this (the request as understood): {request}
+ANSWER_JUDGE_PROMPT = """A person asked for this (the request as understood): {request}
 
 The reply written for them:
 {answer}
@@ -120,7 +120,7 @@ def judge_answer(request: str, answer: str, ask: Any) -> Dict[str, Any]:
     if not str(answer or "").strip() or not str(request or "").strip():
         return {"answers_request": None, "missing": ""}
     try:
-        said = parsed(ask(JUDGE_PROMPT.format(request=str(request).strip()[:1500], answer=str(answer).strip()[:3000])))
+        said = parsed(ask(ANSWER_JUDGE_PROMPT.format(request=str(request).strip()[:1500], answer=str(answer).strip()[:3000])))
     except Exception:  # noqa: BLE001
         return {"answers_request": None, "missing": ""}
     flag = said.get("answers_request")
