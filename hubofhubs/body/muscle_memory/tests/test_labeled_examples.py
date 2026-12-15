@@ -39,7 +39,7 @@ def test_the_nearest_example_wins_with_its_declared_fields_and_a_why_naming_the_
     got = LabeledExamples(OPERATIONS, search=fixed_search(hits)).recall("what's happening tomorrow")
     assert len(got) == 1 and got[0]["name"] == "events_on_day" and got[0]["read_only"] is True
     assert got[0]["why"] == 'nearest in meaning to the labeled example "what\'s on my schedule tomorrow"'
-    assert set(got[0]) == {"name", "when", "call", "parameters", "response", "read_only", "steps", "repeat", "reply", "lead",
+    assert set(got[0]) == {"name", "when", "call", "parameters", "response", "read_only", "steps", "repeat", "reply", "lead", "template",
                            "examples", "score", "why"}
 
 
