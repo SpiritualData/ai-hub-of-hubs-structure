@@ -60,31 +60,35 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=9aec2b96 description=a69e4682 purpose=9e28e3e1 approach=7ce8ec29 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=d55972d4 parameters=903ea500 inputs=924400b2 outputs=2c593a0e effects=523e6250 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=7f4cc691 -->
+<!-- esoi-base: name=9aec2b96 description=4e01832e purpose=9e28e3e1 approach=e81c99f1 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1bb7a5c4 parameters=903ea500 inputs=924400b2 outputs=9597f906 effects=523e6250 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=ae194c16 -->
 
 > Chosen now: [One cheap classifier call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
 **Name**: Route a Request
 
-**Description**: Decides once what a request asks of the system: to be told something (information), to have something done or changed (act), to have text written and handed back in the reply (draft), or that it cannot be acted on yet (clarify). The arms are one cheap classifier call, the route read off the plan the Planner made, and an always-information floor.
+**Description**: Decides once which way a request is served: the cheapest path that fully serves it (no action, a direct reply, one practiced operation, a read of the person's own data, the product's documentation, a web search, an external environment, one question first, or a decline), and from it the coarse route (information, act, draft or clarify). The arms are one cheap classifier call, the route read off the plan the Planner made, labelled requests of the same kind recalled by Example Matching, and an always-information floor.
 
 **Purpose**: Understand what a request asks for before the system answers, acts or writes, in one place.
 
-**Approach**: Give the request, and what the Mind can already see, to an arm that returns one route from the closed list with a reason; an arm that cannot decide raises and the route is never guessed.
+**Approach**: Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
 
 **Out of scope**: Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 
 **Measures of success**: The share of requests routed to the route a reader says they ask for.
 
 **Milestones**:
+- real-requests-served-the-cheapest-way [metric=metric-route-a-request@tier-5]
+  - **Sentence**: On a deployment's real requests tagged by what should have happened (kept private to that deployment), the path matches the tag for 95 percent, every earlier production mistake included, in seconds for everyday requests.
 - route-matches-reader [metric=metric-route-a-request@tier-5]
   - **Sentence**: The route matches a reader's label on the labelled request set (authoritative metric metric-route-a-request).
+
+**Knowledge**: Prompt edits to the separate judges a turn passed through (a task detector, a reach judge, the planner) moved the path on one hundred tagged real requests only within run noise (57 to 63 across runs of the same code). | Wrong paths were about a fifth of real production failures; missing context, slowness, wrong writes, wording and untrue account facts were the rest, so the path alone cannot be a phase's measure of the whole turn. | Labelled examples recalled by meaning already choose practiced operations well (Example Matching), so the path is tried as the same kind of recall before more wording.
 
 **Parameters**: None.
 
 **Inputs**: A request and, optionally, the view of what the Mind can already see.
 
-**Outputs**: The route (information, act, draft or clarify) and a one sentence reason.
+**Outputs**: The path (no_action, direct_reply, quick_operation, account_read, quest_docs, web_search, external_environment, ask_first or decline), the coarse route it implies (information, act, draft or clarify) and a one sentence reason.
 
 **Effects**: Reads and writes nothing itself; the classifier arm makes one model call through Model Plumbing.
 
@@ -118,7 +122,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Change driver.
 
 ## Implementations
 
