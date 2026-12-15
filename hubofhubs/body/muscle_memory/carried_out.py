@@ -73,7 +73,9 @@ Reply with JSON only, no markdown, and use no em dashes: {{"beyond": "<in a few 
 
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
 Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
-out any code or identifier.
+out any code or identifier. Say only what the steps below found: never say that something is absent, empty, none or not
+recorded unless a step below read that very thing and showed it so, and when the request asks for something no step read,
+say that it was not read.
 
 Request: {request}
 
