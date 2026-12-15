@@ -8,7 +8,7 @@
 
 ### context-retriever
 
-<!-- esoi-base: name=f1396ceb description=fd5afaf0 purpose=ebb597ab approach=28705f68 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=2299d394 parameters=803ffc5e inputs=fe7cbdee outputs=aa304675 effects=d3049433 usage_notes=0bee7a02 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=b419afd7 interface_name=1dc0f16a selected=09b8bea3 authoritative_metric_id=700b532d delegates_to=207dcab2 milestones_sentence=3606f4f3 -->
+<!-- esoi-base: name=f1396ceb description=fd5afaf0 purpose=ebb597ab approach=28705f68 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=2299d394 parameters=b8e220c3 inputs=f2531077 outputs=aa304675 effects=d3049433 usage_notes=0bee7a02 application_question=16cc6058 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=b419afd7 interface_name=1dc0f16a selected=09b8bea3 authoritative_metric_id=700b532d delegates_to=207dcab2 milestones_sentence=3606f4f3 -->
 
 > Chosen now: [Silent BM25 with a cap of units per file](#context-retrieverbm25_body_silent_capped) (it is the one selected). [Rare named file floor search with a mean units per file cap where no cap can...](#context-retrieverbm25_capped_outline_floorpathrare_memcap) is a challenger at model.
 
@@ -33,15 +33,17 @@
 - code retrieval gains from structure (names, imports, co-change). *(best guess; the solution's knowledge field of context-retriever, migrated 2026-11-08)* <!-- k-context-retriever-2 -->
 - a consumer's own labelled history is the best training data and stays with the consumer. *(best guess; the solution's knowledge field of context-retriever, migrated 2026-11-08)* <!-- k-context-retriever-3 -->
 
-**Parameters**: The budget in tokens, the corpus (a mapping of path to text) and an optional history of past changes; each arm's own settings are constructor arguments.
+**Parameters**: The budget in tokens (4000 when none is given); each arm's own settings are constructor arguments.
 
-**Inputs**: A request in words, and the files to retrieve from the first time.
+**Inputs**: A request in words, the corpus to retrieve from (a mapping of path to text) the first time, and optionally a history of past changes.
 
 **Outputs**: Hits: unit id, file, first line, score, tokens and text, best first; an empty list means no context is needed.
 
 **Effects**: Reads the corpus it is given and keeps an index and a vector cache in the folder it is given; no network, and no model unless the arm is a model reranker.
 
 **Usage notes**: `hubofhubs.run("context-retriever", {"query": "where is the retry delay computed?", "files": {"net.py": "def retry_delay(attempt): ..."}})` returns the hits.
+
+**Application question**: What are you trying to find, where should it look, and how much text can be read?
 
 **Problem ids**:
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
@@ -114,7 +116,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

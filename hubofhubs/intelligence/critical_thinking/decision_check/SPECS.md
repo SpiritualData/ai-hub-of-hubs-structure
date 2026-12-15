@@ -108,7 +108,7 @@
 
 ### decision-check
 
-<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=f0e8d662 parameters=0237fcbb inputs=cf186d69 outputs=004be0a6 effects=a3e92baf usage_notes=5abcaaaa problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
+<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=f0e8d662 parameters=7ffb663b inputs=9164bfc8 outputs=004be0a6 effects=a3e92baf usage_notes=5abcaaaa application_question=14996fb2 problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
 
 > Chosen now: [Independent views, adjudicated on disagreement](#decision-checkagreement_check) (it is the one selected and the metric determines it best, 20 of 21 cases).
 
@@ -134,15 +134,17 @@
 - A single verify call shown all the evidence did not help placement. *(best guess; the solution's knowledge field of decision-check, migrated 2026-11-08)* <!-- k-decision-check-1 -->
 - independent views that each see one kind of evidence, with a cheap adjudication only on disagreement, are the alternative measured here. *(best guess; the solution's knowledge field of decision-check, migrated 2026-11-08)* <!-- k-decision-check-2 -->
 
-**Parameters**: binding (kind, options, views, votes, known, max_calls, parallel); optionally the model call to use.
+**Parameters**: The most model calls the checks may use (6 when none is given), how many run at once (4 when none is given), how many tokens of known mistakes each check sees (300 when none is given), and optionally the model call to use.
 
-**Inputs**: A draft (an option id or a reply text) and a CheckBinding the consumer fills: the options, and for each view an instruction and the evidence slice it alone sees.
+**Inputs**: A draft (an option id or a reply text), whether it is a pick among options or a reply to repair, the options for a pick, and for each view an instruction and the evidence slice it alone sees.
 
 **Outputs**: The outcome, the pick or the repaired text, the calls used against the cap, the agreement and the reason, with every view and finding.
 
 **Effects**: Reads and writes nothing itself; each model-calling arm makes its calls through Model Plumbing at the cheap tier, or through the call the caller hands in.
 
 **Usage notes**: `hubofhubs.run("decision-check", {"draft": ..., "binding": {...}})`. The learning loop (`Mistake`, `MistakeLog`, `distill`, `LineBook`, `adopt`, `retire`) is imported from hubofhubs.api and run offline by the consumer on its own records; its lines go back in through `binding.known`.
+
+**Application question**: What decision is being checked, what are its options, and how many checks is it worth?
 
 **Problem ids**:
 - [hprob-cheap-model-decisions-unreliable](#hprob-cheap-model-decisions-unreliable) (Cheap model decisions are unreliable)
@@ -174,7 +176,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

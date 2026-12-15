@@ -8,7 +8,7 @@
 
 ### request-intake
 
-<!-- esoi-base: name=10e48e9b description=76a38d10 purpose=be0c59b9 approach=74145c86 out_of_scope=0fee5c74 measures_of_success=be0c59b9 milestones=8466ecc6 parameters=903ea500 inputs=1f219c52 outputs=a4944b0d effects=16868b29 usage_notes=605d4f64 problem_ids=a905396d ideal_ids=a608b415 metric_ids=38e899fe implementations=94cdba25 interface_name=591a3bd1 selected=94cdba25 authoritative_metric_id=38e899fe delegates_to=2910783c milestones_sentence=c35be28a -->
+<!-- esoi-base: name=10e48e9b description=76a38d10 purpose=be0c59b9 approach=74145c86 out_of_scope=0fee5c74 measures_of_success=be0c59b9 milestones=8466ecc6 parameters=903ea500 inputs=1f219c52 outputs=a4944b0d effects=16868b29 usage_notes=605d4f64 application_question=f4928400 problem_ids=a905396d ideal_ids=a608b415 metric_ids=38e899fe implementations=94cdba25 interface_name=591a3bd1 selected=94cdba25 authoritative_metric_id=38e899fe delegates_to=2910783c milestones_sentence=c35be28a -->
 
 > Chosen now: [Every declared source](#request-intakeevery_declared_source) (it is the one selected).
 
@@ -38,6 +38,8 @@
 
 **Usage notes**: `hubofhubs.run("request-intake", {"person": ""})` returns the waiting requests.
 
+**Application question**: Where do people make requests to your system, and whose requests do you want read?
+
 **Problem ids**:
 - [hprob-requests-come-from-places-the-system-cannot-see](../SPECS.md#hprob-requests-come-from-places-the-system-cannot-see) (Requests from unseen places)
 
@@ -62,7 +64,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

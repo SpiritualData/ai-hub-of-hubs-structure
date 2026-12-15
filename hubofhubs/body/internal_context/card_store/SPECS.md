@@ -8,7 +8,7 @@
 
 ### card-store
 
-<!-- esoi-base: name=3706b57f description=028f8553 purpose=04b69f34 approach=0568a8cc out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=ec6d07ab parameters=8e7ad187 inputs=f018d0b4 outputs=33756a37 effects=66200b63 usage_notes=2fed33c8 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 delegates_to=cb154c6e milestones_sentence=365c0bd0 -->
+<!-- esoi-base: name=3706b57f description=028f8553 purpose=04b69f34 approach=0568a8cc out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=ec6d07ab parameters=bf9dd576 inputs=7e9af608 outputs=33756a37 effects=66200b63 usage_notes=2fed33c8 application_question=4b729f43 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 delegates_to=cb154c6e milestones_sentence=365c0bd0 -->
 
 > Chosen now: [Local card store](#card-storelocal_card_store) (it is the one selected and the metric determines it best, 35 of 35 cases).
 
@@ -28,15 +28,17 @@
 - case-passes-cards [metric=metric-card-store@tier-2]
   - **Sentence**: Every case passes: cards found again by words, nothing lost on a repeated add (metric-card-store).
 
-**Parameters**: The store location (in memory or one SQLite file).
+**Parameters**: The store location (in memory or one SQLite file), and how many cards a search returns (10 when none is given).
 
-**Inputs**: A card to add, a card id, and a query with an optional tag and a result limit.
+**Inputs**: A card to add, a card id, and a query with an optional tag.
 
 **Outputs**: The id of an added card, a card or nothing for an id, the cards matching a query or a tag, whether a delete removed one, and the count.
 
 **Effects**: Writes and deletes cards in the store (a SQLite file when one is named); reads nothing else.
 
 **Usage notes**: Default arm is local SQLite, in memory or one file. In a person's words it is asked for as: where cards are kept and found again, cards that are stale or out of date after files changed, refresh or replace what is kept, too many or duplicate cards.
+
+**Application question**: Where should your cards be kept, and what do you want to save or look up in them?
 
 **Problem ids**:
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -64,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

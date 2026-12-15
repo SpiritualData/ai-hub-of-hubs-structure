@@ -60,7 +60,7 @@
 
 ### focus-context
 
-<!-- esoi-base: name=e5004b87 description=62983b20 purpose=44c8ba2d approach=d13207e6 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=7a18c15c parameters=94ea937f inputs=6214e182 outputs=ab43a8dc effects=94f424c0 usage_notes=55179008 problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d delegates_to=6362c6e4 milestones_sentence=59c63e58 -->
+<!-- esoi-base: name=e5004b87 description=62983b20 purpose=44c8ba2d approach=d13207e6 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=7a18c15c parameters=227a9c4c inputs=4ba610ab outputs=ab43a8dc effects=94f424c0 usage_notes=55179008 application_question=1a81039b problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d delegates_to=6362c6e4 milestones_sentence=59c63e58 -->
 
 > Chosen now: [Candidates ranked by words, relevance judged by the fast tier](#focus-contextllm_judged_focus_context) (it is the one selected). [Window and status first, rare words, then representatives](#focus-contextranked_window_focus_context) is a challenger at free.
 
@@ -82,15 +82,17 @@
 - real-fast-tier [metric=metric-focus-context@tier-3]
   - **Sentence**: A real fast-tier run of the terminal answers from the focus's notes (recorded as a finding of the metric).
 
-**Parameters**: The request, the notes (id, title, text, affinity_tags, scope_tags, overview, timestamp), the focus, a note limit, a token budget and the scope tags the request may read.
+**Parameters**: How many notes are shown (5 when none is given) and the token budget for the brief (1500 when none is given).
 
-**Inputs**: A request, notes read from the person's sources, a focus and a scope.
+**Inputs**: A request, notes read from the person's sources, a focus (none when none is given) and the scope tags the request may read.
 
 **Outputs**: A FocusContext: the notes to show best first, the brief text for the harness and the one on-screen line ("Using 4 saved notes about <focus>").
 
 **Effects**: Reads the sources the person configured (a folder, a program the person named, a consumer's provider function) when the terminal gathers; the arms themselves read nothing and write nothing.
 
 **Usage notes**: `ahohs work` reads the person's context file (`--context FILE`, `AHOHS_CONTEXT`, else `~/.config/ahohs/context.toml`; no file, no change) and wraps its harness so every run starts from the notes of the focus. The file's keys are documented in `hubofhubs/intelligence/subconscious/focus_context/settings.py`. A consumer passes `context_provider` (a function from a focus to notes) to the work command.
+
+**Application question**: What are you focused on, and what notes of yours may be read for it?
 
 **Problem ids**:
 - [hprob-work-starts-without-the-persons-own-context](#hprob-work-starts-without-the-persons-own-context) (Work starts without the person's own context)
@@ -119,7 +121,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -8,7 +8,7 @@
 
 ### goal-completion
 
-<!-- esoi-base: name=3f742d21 description=8fb14c32 purpose=83327949 approach=50504a6c out_of_scope=a69d901d measures_of_success=84b58157 milestones=9ba89e2f parameters=903ea500 inputs=9f950d86 outputs=f2c4f09e effects=f798d6d9 usage_notes=5cee8c4b problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=a996467e implementations=1013e8ce interface_name=618eb8c8 selected=67b4c467 authoritative_metric_id=a996467e delegates_to=e6389f02 milestones_sentence=fc800579 -->
+<!-- esoi-base: name=3f742d21 description=8fb14c32 purpose=83327949 approach=50504a6c out_of_scope=a69d901d measures_of_success=84b58157 milestones=9ba89e2f parameters=903ea500 inputs=9f950d86 outputs=f2c4f09e effects=f798d6d9 usage_notes=5cee8c4b application_question=5c8f5416 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=a996467e implementations=1013e8ce interface_name=618eb8c8 selected=67b4c467 authoritative_metric_id=a996467e delegates_to=e6389f02 milestones_sentence=fc800579 -->
 
 > Chosen now: [Independent review, then the stop rule](#goal-completionindependent_review) (it is the one selected and the metric determines it best, 92 of 92 cases).
 
@@ -39,6 +39,8 @@
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Usage notes**: `hubofhubs.run("goal-completion", {"goal": ..., "done_standard": ..., "outcome": ...})` returns met and the reason; a worker that failed or was refused is never met. `decide_stop` takes the history and is reached through the Critical Thinking composition (`decide_stop`) or, by the delegation code, through the selected arm resolved by name; the person's stated limits, the policy and the authority are plain inputs resolved from Consciousness (`resolve_stop_limits`), and a person can always stop. Only hub-initiated iteration is judged: a person's own session runs until a ceiling they can raise.
+
+**Application question**: What goal are you working toward, and what must the outcome show for it to count as met?
 
 **Problem ids**:
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
@@ -72,7 +74,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

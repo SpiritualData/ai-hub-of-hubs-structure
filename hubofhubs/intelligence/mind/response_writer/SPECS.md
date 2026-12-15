@@ -8,7 +8,7 @@
 
 ### response-writer
 
-<!-- esoi-base: name=23a93ca8 description=65c63081 purpose=96164448 approach=5d1fc65a out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b parameters=903ea500 inputs=5025e395 outputs=5c021bcf effects=f798d6d9 usage_notes=cb0d58a8 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 delegates_to=065d56cd milestones_sentence=2f8def73 -->
+<!-- esoi-base: name=23a93ca8 description=65c63081 purpose=96164448 approach=5d1fc65a out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b parameters=903ea500 inputs=5025e395 outputs=5c021bcf effects=f798d6d9 usage_notes=cb0d58a8 application_question=21b93008 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 delegates_to=065d56cd milestones_sentence=2f8def73 -->
 
 > Chosen now: [Cited results](#response-writercited_results) (it is the one selected and the metric determines it best, 44 of 44 cases).
 
@@ -38,6 +38,8 @@
 
 **Usage notes**: `hubofhubs.run("response-writer", {"results": [], "profile": None})` returns the written text.
 
+**Application question**: Who will read the answer, and how should it sound to them?
+
 **Problem ids**:
 - [hprob-one-prompt-carries-every-instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction) (One prompt carries every instruction)
 
@@ -63,7 +65,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

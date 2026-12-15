@@ -8,7 +8,7 @@
 
 ### delegated-agent-sessions
 
-<!-- esoi-base: name=93c1fc9b description=35bc0838 purpose=a31aabce approach=85ef345e out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=0cf9836d knowledge=3db61d9f tags=426364c2 parameters=196a5cc0 inputs=67dada49 outputs=e144c4b5 effects=1e99a5d0 usage_notes=50720d16 problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 delegates_to=e7cd23c2 milestones_sentence=2ec7cbf5 -->
+<!-- esoi-base: name=93c1fc9b description=35bc0838 purpose=a31aabce approach=85ef345e out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=0cf9836d knowledge=3db61d9f tags=426364c2 parameters=196a5cc0 inputs=67dada49 outputs=e144c4b5 effects=1e99a5d0 usage_notes=50720d16 application_question=0fa1a87f problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 delegates_to=e7cd23c2 milestones_sentence=2ec7cbf5 -->
 
 > Chosen now: `native_tool_loop_runner@provider=anthropic,tier=fast` (it is the one selected).
 
@@ -41,6 +41,8 @@
 **Effects**: Changes files or calls a write operation inside the writer the consumer grants; nothing changes when the arm declines.
 
 **Usage notes**: Call hubofhubs.run('delegated-agent-sessions', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides. To pick the arm for a consumer, call choose_agent_arm(providers) from hubofhubs.api with the providers it holds credentials for (anthropic, openai, gemini, deepseek); it returns the best eligible arm at the latest cascade stage reached, else the best eligible arm by public prior or idea rating, with the reason.
+
+**Application question**: What open-ended work should an agent take on, and what should its report show?
 
 **Problem ids**:
 - [hprob-harness-dear-and-slow-on-the-subscription](../../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription) (Agent harness costly and slow on a subscription)
@@ -92,7 +94,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

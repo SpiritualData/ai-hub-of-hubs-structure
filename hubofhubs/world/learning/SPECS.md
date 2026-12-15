@@ -8,7 +8,7 @@
 
 ### learning
 
-<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=c0a3fac5 parameters=1c5fbd4e inputs=4052ae6e outputs=6f104c9b effects=240c690f usage_notes=64247582 problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
+<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=c0a3fac5 parameters=07f4321a inputs=d1bcbec4 outputs=6f104c9b effects=240c690f usage_notes=64247582 application_question=dd9c67ba problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
 
 > Chosen now: [Systematic review](#learningsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 
@@ -36,15 +36,17 @@
 - evolvable-structure/docs/guides/measure-per-circumstance.md *(best guess; the solution's knowledge field of learning, migrated 2026-11-08)* <!-- k-the-learning-1 -->
 - A knowledge search done as a small systematic review (question, method fixed beforehand, counted screening, graded items, a decision per candidate, what it changed, a revisit date) can be reproduced and checked, where an unrecorded search cannot. *(best guess; the ESOI library's knowledge search standard (docs/reference/knowledge-search-standard.md), 2026-11-10)* <!-- k-the-learning-2 -->
 
-**Parameters**: question, decision, weight (a size, or reversible_days, reaches, selects, dependency, outward, new_solution), links (kind:id), criteria (include_terms, exclude_terms, since, licence_allow, candidate_hosts), candidates, queries, intent_id, experiment_id, refresh_days, investigation_id, use_model.
+**Parameters**: How heavy the decision is (a size, or reversible_days, reaches, selects, dependency, outward, new_solution), the criteria for what to keep (include_terms, exclude_terms, since, licence_allow, candidate_hosts), how many days before research counts as stale (refresh_days; the registry's default when none is given), whether a model screens the results (use_model; no when none is given), whether earlier investigations are reused (yes when none is given) and today's date.
 
-**Inputs**: A research question and the decision it informs for a review; an ISO date for what is stale or due.
+**Inputs**: A research question and the decision it informs, with any links, candidates and queries already known and the solution, intent or experiment it concerns; or an ISO date for what is stale or due.
 
 **Outputs**: An investigation record (investigation, items, applied, protocol, queries, screened_out, gaps), or the areas whose research is stale, or the list of what learning is due.
 
 **Effects**: Searches through Web Search and The Science and, with use_model, makes at most two fast tier model calls; writes nothing (investigation_store.store writes the record beside the registry).
 
 **Usage notes**: `hubofhubs.run('learning', '2026-11-03')` lists the stale areas as of that day. Through the assembled system: `system['learning'].review(question, decision, weight='quick')` returns the investigation record; `system['learning'].due_investigations('2026-11-10')` returns what learning is due, most overdue first (kind investigation, experiment or registry-area, each with the request to run); `system['learning'].standing_schedule(last_run)` is the weekly refresh as a schedule for Proactivity. An investigation is written without editing the CSV files by `ahohs investigation record FILE.json` (or `hubofhubs.api.record_investigation`, which fills the cells left out, refuses a record with gaps and calls `investigation_store.store(record)`) beside the registry (files `investigations.csv` and `investigation_items.csv`; the older `research` names are still read). `python -m hubofhubs.world.learning.research_log research <solution_id>` lists what was researched for a solution.
+
+**Application question**: What do you need to find out, what decision will it inform, and how much rides on it?
 
 **Problem ids**:
 - [HP3](../../SPECS.md#hp3) (Picks go out of date)
@@ -81,7 +83,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

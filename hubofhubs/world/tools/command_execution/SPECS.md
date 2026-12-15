@@ -8,7 +8,7 @@
 
 ### command-execution
 
-<!-- esoi-base: name=6d8352f8 description=e169ee67 purpose=6d96ae57 approach=d7bbcd0e out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=8e694005 inputs=1fff298a outputs=f9c514ec effects=d9d298f1 usage_notes=94bf542a problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=71336d5b interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
+<!-- esoi-base: name=6d8352f8 description=e169ee67 purpose=6d96ae57 approach=d7bbcd0e out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=eebf6e88 inputs=1fff298a outputs=f9c514ec effects=d9d298f1 usage_notes=94bf542a application_question=40025caa problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=71336d5b interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
 
 > Chosen now: [Bubblewrap wrapper](#command-executionbubblewrap_wrapper) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -32,7 +32,7 @@
 
 **Tags**: [{"tag": "unattended-run", "risk_ids": ["hprob-run-changes-what-it-should-not"]}, {"tag": "shared-check-code", "risk_ids": ["R1", "R2"]}]
 
-**Parameters**: timeout, environment, scratch and limit, all optional.
+**Parameters**: How long a command may run (60 seconds when none is given), the environment it sees, a scratch folder, and how much output is kept (4000 characters when none is given).
 
 **Inputs**: A command and a working folder.
 
@@ -41,6 +41,8 @@
 **Effects**: Runs the command: it may change files in the working folder (and the scratch folder); a refused command changes nothing.
 
 **Usage notes**: Call hubofhubs.run("command-execution", {"command": ..., "working_dir": ...}). A harness with its own loop passes the session's scratch folder so files written by one command are there for the next.
+
+**Application question**: What command should run, in what folder, and for how long at most?
 
 **Problem ids**:
 - [hprob-run-changes-what-it-should-not](../SPECS.md#hprob-run-changes-what-it-should-not) (A run changes what it should not or leaks a secret into a prompt)
@@ -65,7 +67,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver, Delegates to.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver, Delegates to.
 
 ## Implementations
 

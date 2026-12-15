@@ -8,7 +8,7 @@
 
 ### intake-sources
 
-<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d parameters=903ea500 inputs=38c424fc outputs=b80f6c64 effects=dc26ea6c usage_notes=af72a355 problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
+<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d parameters=63009b77 inputs=493edc90 outputs=b80f6c64 effects=dc26ea6c usage_notes=af72a355 application_question=f8da2f6e problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
 
 > Chosen now: [Folder of queued requests](#intake-sourcesfolder_queue) (it is the one selected).
 
@@ -28,15 +28,17 @@
 - let-system-say [metric=metric-intake-sources@tier-2]
   - **Sentence**: Let a system say where its requests come from and read them, without the hub being written for that system. (authoritative metric metric-intake-sources).
 
-**Parameters**: None.
+**Parameters**: How many waiting requests are read at once (10 when none is given).
 
-**Inputs**: A source name and a limit.
+**Inputs**: A source name, when one is named.
 
 **Outputs**: The declared sources, and the requests waiting at one of them.
 
 **Effects**: Reads the declared source and removes each request it hands over.
 
 **Usage notes**: `hubofhubs.run("intake-sources", {"source": "", "limit": 10})` takes the waiting requests.
+
+**Application question**: What places do your system's requests come from, and how many should be read at once?
 
 **Problem ids**:
 - [hprob-requests-come-from-places-the-system-cannot-see](../../consciousness/SPECS.md#hprob-requests-come-from-places-the-system-cannot-see) (Requests from unseen places)
@@ -62,7 +64,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

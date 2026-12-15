@@ -60,7 +60,7 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=53afd562 inputs=44835eca outputs=b0422df1 effects=bcefdcbc usage_notes=7d74249e problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
+<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=a4e606f0 inputs=ab04d42d outputs=b0422df1 effects=bcefdcbc usage_notes=7d74249e application_question=f61633ca problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
 
 > Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -86,15 +86,17 @@
 - learned-from-use [metric=metric-muscle-memory@tier-3]
   - **Sentence**: A request the Mind carried out with exactly the steps of one practiced operation is carried out directly the next time it is asked, and a correction undoes that.
 
-**Parameters**: The system's declared operations (name, when, examples, call, parameters, response, read_only), a request and a limit.
+**Parameters**: How many candidate operations are put to confirmation (3 when none is given), and whether a change runs at once or waits for the person's approval (at once when none is given).
 
-**Inputs**: A request, the operations a system declares, a way to find the labeled examples nearest a request, and the system's own way of running a step.
+**Inputs**: A request, the operations a system declares with the example requests, steps and reply of each, and the system's own way of running a step.
 
 **Outputs**: The operation carried out with its reply and what each step did; or that the request is not one practiced operation, with the candidate when there was one.
 
 **Effects**: The steps of a confirmed operation are run through the system's own governed path. One or two small model calls.
 
 **Usage notes**: A step that needs the person's consent is never run directly: the request goes to the Mind, where the person is asked.
+
+**Application question**: What requests does your system get every day, and what does it already do for each?
 
 **Problem ids**:
 - [hprob-common-request-replanned-each-time](#hprob-common-request-replanned-each-time) (A common request is planned from scratch each time)
@@ -126,7 +128,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

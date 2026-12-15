@@ -60,7 +60,7 @@
 
 ### neural-pathways
 
-<!-- esoi-base: name=9002fade description=07884d6c purpose=11942768 approach=540d1a63 out_of_scope=2beb7ae5 measures_of_success=97f2ac5a milestones=61847ef1 parameters=103ebe42 inputs=0aca780f outputs=101c31c8 effects=cf6a37a1 usage_notes=646b6820 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=561b9380 interface_name=d7707a07 selected=d7ea6f23 authoritative_metric_id=fe32fdd7 delegates_to=6da159db milestones_sentence=b730c37e -->
+<!-- esoi-base: name=9002fade description=07884d6c purpose=11942768 approach=540d1a63 out_of_scope=2beb7ae5 measures_of_success=97f2ac5a milestones=61847ef1 parameters=2eac77b7 inputs=f6cb65a6 outputs=101c31c8 effects=cf6a37a1 usage_notes=646b6820 application_question=100e974f problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=561b9380 interface_name=d7707a07 selected=d7ea6f23 authoritative_metric_id=fe32fdd7 delegates_to=6da159db milestones_sentence=b730c37e -->
 
 > Chosen now: [Paths matched by meaning](#neural-pathwaysmatched_paths) (it is the one selected and the metric determines it best, 43 of 48 cases).
 
@@ -86,15 +86,17 @@
 - analytical-requests-faster [metric=metric-neural-pathways@tier-3]
   - **Sentence**: On one real system, requests that need several pieces of information are answered in fewer seconds and fewer planned calls with the reads gathered ahead than without, and as rightly.
 
-**Parameters**: The log of earlier requests (request, steps with kind, name and args, met, age_days, scope_tags), the tags of this turn, a request and a limit.
+**Parameters**: How many steps are offered (4 when none is given) and how many of them may run ahead (3 when none is given).
 
-**Inputs**: A request in words, the consumer's log of earlier requests, the scope tags of the turn, the read operations the system declares, and a search by meaning over both.
+**Inputs**: A request, the system's log of earlier requests, the scope tags of the turn, the reads the system declares, and a search by meaning over both.
 
 **Outputs**: Steps best first: kind (read or tool), name, args as recorded, strength, seen (how many similar requests that met their goal took it) and why.
 
 **Effects**: Reads only the log it is given; writes nothing, runs nothing and makes no model call.
 
 **Usage notes**: `hubofhubs.run("neural-pathways", {"request": "what is on my schedule tomorrow?"})` returns steps; the consumer passes its log as `history` and the turn's tags as `scope_tags`, runs the `read` steps through its own read executor before the Mind plans, and shows the `tool` steps as a hint. The Subconscious calls it as a supporting step that cannot fail the answer.
+
+**Application question**: Where is the record of what earlier requests needed, and what can your system read without changing anything?
 
 **Problem ids**:
 - [hprob-common-steps-rediscovered-each-request](#hprob-common-steps-rediscovered-each-request) (Common steps are rediscovered for each request)
@@ -124,7 +126,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

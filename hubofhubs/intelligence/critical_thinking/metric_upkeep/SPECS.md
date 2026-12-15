@@ -8,7 +8,7 @@
 
 ### metric-upkeep
 
-<!-- esoi-base: name=b29e9a09 description=ea648a6c purpose=35b10e66 approach=71939809 out_of_scope=acf8449a measures_of_success=c0b95263 milestones=9c2802d7 parameters=903ea500 inputs=56df7720 outputs=13576b42 effects=e7816a36 usage_notes=a28fd0d6 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b delegates_to=363b33dd milestones_sentence=10b3ea1e -->
+<!-- esoi-base: name=b29e9a09 description=ea648a6c purpose=35b10e66 approach=71939809 out_of_scope=acf8449a measures_of_success=c0b95263 milestones=9c2802d7 parameters=fc3adfc8 inputs=cd1ff285 outputs=13576b42 effects=e7816a36 usage_notes=a28fd0d6 application_question=2a8ed324 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b delegates_to=363b33dd milestones_sentence=10b3ea1e -->
 
 > Chosen now: [Record fields](#metric-upkeeprecord_fields) (it is the one selected).
 
@@ -28,15 +28,17 @@
 - metric-s-state [metric=metric-metric-upkeep@tier-2]
   - **Sentence**: A metric's state is decided from its fields alone and an intermediate metric is added once, only after the check agrees it tracks the parent (metric-metric-upkeep).
 
-**Parameters**: None.
+**Parameters**: Today's date (the current date when none is given).
 
-**Inputs**: The milestone (solution id, name, done-when, moved_by), its metric records, readers by source name, today's date and a model call.
+**Inputs**: The milestone (solution id, name, done-when, moved_by), its metric records, readers by source name and a model call.
 
 **Outputs**: One action per metric of the milestone: its state, the action taken (none, read, propose_source, define_intermediate), and the reading, the child metric or why not.
 
 **Effects**: Writes a reading or one child metric record through ESOI Application at the records location the consumer gave it.
 
 **Usage notes**: Construct with the ESOI Application and Decision Check seats; call `upkeep(spec, metrics, readers, today, ask)`. A metric with no readable source gets a checked proposal for how it becomes readable, kept as knowledge on the milestone's record. Justification against siblings: Metric Translation turns a request into a target, ESOI Application edits records, Goal Completion judges a goal met; none keeps the metrics themselves measurable over time.
+
+**Application question**: What milestone do you want kept measurable, and where can its numbers be read from?
 
 **Problem ids**:
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
@@ -62,7 +64,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

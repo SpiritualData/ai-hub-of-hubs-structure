@@ -60,7 +60,7 @@
 
 ### resolve-a-reference
 
-<!-- esoi-base: name=3ccab0c2 description=79545eb9 purpose=61939f73 approach=64964c5b out_of_scope=99d3baf0 measures_of_success=d1465c64 milestones=c855749e parameters=903ea500 inputs=d4de4597 outputs=c0682ace effects=c77b6f46 usage_notes=5a273789 problem_ids=8ff14744 ideal_ids=e604fad1 metric_ids=5fbb9f35 implementations=7976fbab interface_name=6d278b4e selected=80c5e504 authoritative_metric_id=5fbb9f35 delegates_to=a154addd milestones_sentence=4f6658c6 -->
+<!-- esoi-base: name=3ccab0c2 description=79545eb9 purpose=61939f73 approach=64964c5b out_of_scope=99d3baf0 measures_of_success=d1465c64 milestones=c855749e parameters=903ea500 inputs=d4de4597 outputs=c0682ace effects=c77b6f46 usage_notes=5a273789 application_question=26bb6b1e problem_ids=8ff14744 ideal_ids=e604fad1 metric_ids=5fbb9f35 implementations=7976fbab interface_name=6d278b4e selected=80c5e504 authoritative_metric_id=5fbb9f35 delegates_to=a154addd milestones_sentence=4f6658c6 -->
 
 > Chosen now: [Id and exact match](#resolve-a-referenceexact_match) (it is the one selected and the metric determines it best, 28 of 32 cases).
 
@@ -90,6 +90,8 @@
 
 **Usage notes**: `hubofhubs.run("resolve-a-reference", {"phrase": ..., "candidates": [...]})`. A near-miss is an abstain, never the closest candidate. In a person's words it is asked for as: which one does it mean, what does this or that or the report refer to, who is meant by them, the thing we talked about.
 
+**Application question**: What are you referring to, and what are the things it could mean?
+
 **Problem ids**:
 - [hprob-reference-settled-by-shared-words](#hprob-reference-settled-by-shared-words) (A reference is settled by shared words)
 
@@ -115,7 +117,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

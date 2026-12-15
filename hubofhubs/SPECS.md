@@ -545,7 +545,7 @@
 
 ### the-world
 
-<!-- esoi-base: name=78ae647d description=54141f4d purpose=8f4e1f09 approach=b3fc8b55 out_of_scope=ddbf4df7 measures_of_success=baf07ccd milestones=e47e1b25 parameters=903ea500 inputs=c6594732 outputs=f9084e08 effects=611954c4 problem_ids=a7d989a5 ideal_ids=71e46a03 metric_ids=9a16955d implementations=486ea462 interface_name=8ad6f866 selected=486ea462 authoritative_metric_id=9a16955d change_driver=82edf9a2 delegates_to=9a926164 milestones_sentence=10c3db51 -->
+<!-- esoi-base: name=78ae647d description=54141f4d purpose=8f4e1f09 approach=b3fc8b55 out_of_scope=ddbf4df7 measures_of_success=baf07ccd milestones=e47e1b25 parameters=903ea500 inputs=c6594732 outputs=f9084e08 effects=611954c4 application_question=0cedc851 problem_ids=a7d989a5 ideal_ids=71e46a03 metric_ids=9a16955d implementations=486ea462 interface_name=8ad6f866 selected=486ea462 authoritative_metric_id=9a16955d change_driver=82edf9a2 delegates_to=9a926164 milestones_sentence=10c3db51 -->
 
 > Chosen now: [Awareness of the outside and interaction with it](world/SPECS.md#world) (it is the one selected).
 
@@ -579,6 +579,8 @@
 
 **Effects**: Calls to outside models, tools and sources, each counted against the budget of the request it serves.
 
+**Application question**: What do you need from outside the system, and what may be done there on your behalf?
+
 **Problem ids**:
 - [HP2](#hp2) (Parts not compared on the job at hand)
 - [HP4](#hp4) (Wired to one hub)
@@ -608,11 +610,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application answer, Certainty.
 
 ### the-self
 
-<!-- esoi-base: name=6a50fb64 description=d1a87e77 purpose=a79273be approach=fa45aace out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=13921115 outputs=7f4b2f44 effects=d0c533cd usage_notes=205aeb36 problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=b893b95e -->
+<!-- esoi-base: name=6a50fb64 description=d1a87e77 purpose=a79273be approach=fa45aace out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=13921115 outputs=7f4b2f44 effects=d0c533cd usage_notes=205aeb36 application_question=d5dfe458 problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=b893b95e -->
 
 > Chosen now: [The parts working as one whole](self/SPECS.md#self) (it is the one selected).
 
@@ -645,6 +647,8 @@
 **Effects**: A record of the run is kept for every request.
 
 **Usage notes**: Ask it for a response to a request, or for a report of which parts are in place and working.
+
+**Application question**: What is your request, and who is it for?
 
 **Problem ids**:
 - [HP1](#hp1) (Parts re-glued by every team)
@@ -681,11 +685,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty.
 
 ### the-body
 
-<!-- esoi-base: name=6ccaa641 description=fc7f93c0 purpose=d13b78f1 approach=5998b52f out_of_scope=05215fef measures_of_success=36c13c6c milestones=9b56fb06 parameters=903ea500 inputs=0eb00fbb outputs=120f7de4 effects=519fe152 problem_ids=bb0994ce ideal_ids=99301aeb metric_ids=dc04f5fc implementations=230d8358 interface_name=ee69d8a5 selected=230d8358 authoritative_metric_id=dc04f5fc change_driver=f0371d4d delegates_to=62c9f6a6 milestones_sentence=02f51bd2 -->
+<!-- esoi-base: name=6ccaa641 description=fc7f93c0 purpose=d13b78f1 approach=5998b52f out_of_scope=05215fef measures_of_success=36c13c6c milestones=9b56fb06 parameters=903ea500 inputs=0eb00fbb outputs=120f7de4 effects=519fe152 application_question=20345cb9 problem_ids=bb0994ce ideal_ids=99301aeb metric_ids=dc04f5fc implementations=230d8358 interface_name=ee69d8a5 selected=230d8358 authoritative_metric_id=dc04f5fc change_driver=f0371d4d delegates_to=62c9f6a6 milestones_sentence=02f51bd2 -->
 
 > Chosen now: [The form and internal context of a system](body/SPECS.md#body) (it is the one selected).
 
@@ -715,6 +719,8 @@
 
 **Effects**: Keeps the record of each run, and the settings and credentials a run needs.
 
+**Application question**: Where does your system keep its data, where do its requests arrive, and what can it already do?
+
 **Problem ids**:
 - [hprob-system-form-wired-to-one-product](#hprob-system-form-wired-to-one-product) (Form wired to one product)
 
@@ -742,11 +748,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application answer, Certainty.
 
 ### the-intelligence
 
-<!-- esoi-base: name=78ea5ef3 description=8d611da8 purpose=06c25102 approach=fbd7b1fe out_of_scope=ee7bf049 measures_of_success=d327435a milestones=6fd56092 parameters=903ea500 inputs=c8dfc57a outputs=f379671c effects=40bc123b problem_ids=5c8fc53a ideal_ids=92922f11 metric_ids=991da9df implementations=9f80a5e1 interface_name=f9537c43 selected=9f80a5e1 authoritative_metric_id=991da9df change_driver=fdf9ba08 delegates_to=a3c91f0f milestones_sentence=dac449a9 -->
+<!-- esoi-base: name=78ea5ef3 description=8d611da8 purpose=06c25102 approach=fbd7b1fe out_of_scope=ee7bf049 measures_of_success=d327435a milestones=6fd56092 parameters=903ea500 inputs=16bc3707 outputs=f379671c effects=40bc123b application_question=97ae89b0 problem_ids=5c8fc53a ideal_ids=92922f11 metric_ids=991da9df implementations=9f80a5e1 interface_name=f9537c43 selected=9f80a5e1 authoritative_metric_id=991da9df change_driver=fdf9ba08 delegates_to=a3c91f0f milestones_sentence=dac449a9 -->
 
 > Chosen now: [How the AI processes information](intelligence/SPECS.md#intelligence) (it is the one selected).
 
@@ -770,11 +776,13 @@
 
 **Parameters**: None.
 
-**Inputs**: A request, and who it is for.
+**Inputs**: A request, what is already known that bears on it, and who it is for.
 
 **Outputs**: A response that meets the measure of its request, or an honest account of what is left.
 
 **Effects**: A request may be divided into pieces that are each done and checked.
+
+**Application question**: What do you want answered or done, and what should be taken as already known?
 
 **Problem ids**:
 - [hprob-one-request-answered-from-too-much-or-too-little](#hprob-one-request-answered-from-too-much-or-too-little) (Too much or too little context)
@@ -804,11 +812,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application answer, Certainty.
 
 ### the-consciousness
 
-<!-- esoi-base: name=eeaa51da description=5aa6228e purpose=0179d4a2 approach=631a3ffb out_of_scope=c2452254 measures_of_success=05d3653a milestones=88da7a07 parameters=903ea500 inputs=77558920 outputs=8d1d2d8e effects=d0f2fc57 problem_ids=649253c0 ideal_ids=3ae861cb metric_ids=d1dab7d3 implementations=003a7a99 interface_name=3a17477e selected=003a7a99 authoritative_metric_id=d1dab7d3 change_driver=59e094f3 delegates_to=e95765aa milestones_sentence=d89de357 -->
+<!-- esoi-base: name=eeaa51da description=5aa6228e purpose=0179d4a2 approach=631a3ffb out_of_scope=c2452254 measures_of_success=05d3653a milestones=88da7a07 parameters=903ea500 inputs=77558920 outputs=8d1d2d8e effects=d0f2fc57 application_question=5e3fb5dc problem_ids=649253c0 ideal_ids=3ae861cb metric_ids=d1dab7d3 implementations=003a7a99 interface_name=3a17477e selected=003a7a99 authoritative_metric_id=d1dab7d3 change_driver=59e094f3 delegates_to=e95765aa milestones_sentence=d89de357 -->
 
 > Chosen now: [Adapting to the humans the system works with](consciousness/SPECS.md#consciousness) (it is the one selected).
 
@@ -838,6 +846,8 @@
 
 **Effects**: A person may be asked a question, and a correction may change a specification.
 
+**Application question**: Who does the system work for, and what have they said about the work?
+
 **Problem ids**:
 - [hprob-ai-treats-every-person-alike](#hprob-ai-treats-every-person-alike) (Every person treated alike)
 
@@ -864,7 +874,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application answer, Certainty.
 
 ## Implementations
 

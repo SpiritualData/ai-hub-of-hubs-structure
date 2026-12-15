@@ -60,7 +60,7 @@
 
 ### example-matching
 
-<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=d9f8c2b2 out_of_scope=c07ab22f measures_of_success=5a77f117 milestones=6a2398bc knowledge=f4af9dad parameters=cb5aa7c2 inputs=bb6c7fd1 outputs=0b10172f effects=7851bea7 usage_notes=d699c10d application_question=e23299a0 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=b5054dc1 -->
+<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=d9f8c2b2 out_of_scope=c07ab22f measures_of_success=5a77f117 milestones=6a2398bc knowledge=f4af9dad parameters=290f73a9 inputs=513df35d outputs=0b10172f effects=7851bea7 usage_notes=d699c10d application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=b5054dc1 -->
 
 > Chosen now: [Vote of the nearest three](#example-matchingvoted_examples) (it is the one selected and the metric determines it best, 94 of 96 cases).
 
@@ -86,9 +86,9 @@
 
 **Knowledge**: A request and a labeled example are the same kind of text, so both are embedded with one role: with an embedder that has document and query roles, examples embedded as documents separated supported from unsupported requests at 0.77 and embedded as queries at 0.88 (one product, 73 requests, 2026-12-14). Nearness cannot reject: an unsupported request scored 0.75 against its nearest example, above most supported ones.
 
-**Parameters**: Labeled examples (label, example), the system's vector search or its embedder, a request and a limit.
+**Parameters**: How many candidates are returned (5 when none is given).
 
-**Inputs**: A request. For the report, labelled requests that are not examples. For building examples, requests the system has already logged and what each label is for.
+**Inputs**: A request, labeled example requests, and the system's vector search or its embedder. For the report, labelled requests that are not examples. For building examples, requests the system has already logged and what each label is for.
 
 **Outputs**: Candidates best first, one per label, each with its nearest example and score. A report with the measured shares, the misses, the labels most confused and the labels with too few examples. Logged requests each labelled or marked as served by no label, and neutral wordings of a real request.
 
@@ -96,7 +96,7 @@
 
 **Usage notes**: To build this for a product: (1) list the labels and what each is for; (2) run label_requests over requests already logged, where they are kept privately; (3) read example_plan for labels with fewer than eight examples and for requests no label serves; (4) add examples, through neutral_wordings where the declaration is public; (5) keep labelled requests that are not examples as test cases and run matching_report with the product's own embedder and store; (6) hand the candidates to whatever decides, such as Muscle Memory, where a model confirms one or none.
 
-**Application question**: Which labels do your requests ask for, and where are the requests people have already made?
+**Application question**: What do people ask your system for, and where are the requests they have already made?
 
 **Problem ids**:
 - [hprob-request-matched-to-examples-unmeasured](#hprob-request-matched-to-examples-unmeasured) (A request is matched to examples with nothing measured)

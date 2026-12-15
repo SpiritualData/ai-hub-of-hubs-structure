@@ -323,7 +323,7 @@
 
 ### critical-thinking
 
-<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 usage_notes=198d9ffc problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
+<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
 
 > Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -356,6 +356,8 @@
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Usage notes**: Pass the answer and the evidence text: critique(answer, evidence).
+
+**Application question**: What do you want achieved, and how good does the response need to be?
 
 **Problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -391,11 +393,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ### the-subconscious
 
-<!-- esoi-base: name=c68a7a2d description=53d67ba1 purpose=c6393d26 approach=01073f02 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=b74ea5ec parameters=903ea500 inputs=5567dabf outputs=0e10c451 effects=f798d6d9 usage_notes=c061be89 problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c delegates_to=d3fa0edf milestones_sentence=4978e649 -->
+<!-- esoi-base: name=c68a7a2d description=53d67ba1 purpose=c6393d26 approach=01073f02 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=b74ea5ec parameters=54ef31b6 inputs=29cc18a6 outputs=0e10c451 effects=f798d6d9 usage_notes=c061be89 application_question=b6db313d problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c delegates_to=d3fa0edf milestones_sentence=4978e649 -->
 
 > Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
 
@@ -419,15 +421,17 @@
 - selected-arm-cascade [metric=metric-the-subconscious@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-the-subconscious chooses (rule S33).
 
-**Parameters**: None.
+**Parameters**: How many items are offered (5 when none is given), how many tokens of context may be read (4000 when none is given) and how many levels of related solutions are followed (3 when none is given).
 
-**Inputs**: A query, and optionally a folder's files and a token budget.
+**Inputs**: A query, and optionally a folder's files.
 
 **Outputs**: The cards, the file pieces and what Intuition offered for a request, with the step of each part.
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Usage notes**: `hubofhubs.run("the-subconscious", "rust release")` recalls the cards; `prepare` returns what the Mind is handed.
+
+**Application question**: What do you need background for, and where are your files and notes?
 
 **Problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -460,11 +464,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ### the-mind
 
-<!-- esoi-base: name=a765af77 description=2933cc9f purpose=431b0cfe approach=1543b2f8 out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 parameters=ee857f35 inputs=663a9e74 outputs=7025e8f8 effects=84afbeb3 usage_notes=100cee84 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=1c48f631 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 delegates_to=67f2228d milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=a765af77 description=2933cc9f purpose=431b0cfe approach=1543b2f8 out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 parameters=b665a22f inputs=1a275de0 outputs=7025e8f8 effects=84afbeb3 usage_notes=100cee84 application_question=307959de problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=1c48f631 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 delegates_to=67f2228d milestones_sentence=5c524a3b -->
 
 > Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
 
@@ -488,15 +492,17 @@
 - selected-arm-cascade [metric=metric-the-mind@tier-4]
   - **Sentence**: The selected arm is the one the cascade of metric-the-mind chooses (rule S33).
 
-**Parameters**: A model-call seat and a tier-selection seat (built on first use, so a prompt with no tier never asks for it).
+**Parameters**: How much the work may spend (the goal record's budget when none is given).
 
-**Inputs**: A request, its target, the Representative's authority and the guidance, when there is some.
+**Inputs**: A request, its target, the Representative's authority and the guidance, when there is some; and what was already prepared for it.
 
 **Outputs**: A plan, request or communication for one request, with the step of every part of the Mind.
 
 **Effects**: One model call per request, which costs what the provider charges or draws on the operator's subscription.
 
 **Usage notes**: `hubofhubs.run("the-mind", {"request": ...})` plans, delegates and writes for one request.
+
+**Application question**: What do you want planned and answered, and what is the AI allowed to do for you?
 
 **Problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -532,11 +538,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ### higher-mind
 
-<!-- esoi-base: name=d99bcd4a description=43a2002b purpose=78ddd574 approach=bf150695 out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=4579413a parameters=903ea500 inputs=40caae0a outputs=9bd73e12 effects=f798d6d9 usage_notes=e292b1ad problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 delegates_to=60ad9822 milestones_sentence=f0d77e7b -->
+<!-- esoi-base: name=d99bcd4a description=43a2002b purpose=78ddd574 approach=bf150695 out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=4579413a parameters=903ea500 inputs=40caae0a outputs=9bd73e12 effects=f798d6d9 usage_notes=e292b1ad application_question=a01e22e5 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 delegates_to=60ad9822 milestones_sentence=f0d77e7b -->
 
 > Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
 
@@ -566,6 +572,8 @@
 
 **Usage notes**: `hubofhubs.run("higher-mind", {"request": ...})` returns the objectives, the memory and the nudge for a request.
 
+**Application question**: What do you want the AI to keep pursuing beyond the request in front of it?
+
 **Problem ids**:
 - [hprob-long-view-lost-between-requests](higher_mind/SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 - [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
@@ -591,7 +599,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Metrics
 

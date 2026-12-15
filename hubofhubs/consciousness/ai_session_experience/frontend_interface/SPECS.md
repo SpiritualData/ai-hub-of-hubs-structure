@@ -60,7 +60,7 @@
 
 ### frontend-interface
 
-<!-- esoi-base: name=a4a1555a description=2d318acc purpose=aac9f07e approach=40ca4b27 out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=7968c149 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=9a4856e4 outputs=687c41a5 effects=75801f78 usage_notes=7e49ccb0 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a delegates_to=140bedbf milestones_sentence=b5b072af -->
+<!-- esoi-base: name=a4a1555a description=2d318acc purpose=aac9f07e approach=40ca4b27 out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=7968c149 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=9a4856e4 outputs=687c41a5 effects=75801f78 usage_notes=7e49ccb0 application_question=58bc23f8 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a delegates_to=140bedbf milestones_sentence=b5b072af -->
 
 > Chosen now: [Plain JSON picture of the session](#frontend-interfacejson_wire) (it is the one selected and the metric determines it best, 28 of 28 cases).
 
@@ -94,6 +94,8 @@
 
 **Usage notes**: `hubofhubs.run("frontend-interface", {"events": [...], "controls": []})` returns the picture. A backend maps its own stream to the contract's events and sends the picture, or each event, to the page.
 
+**Application question**: What is happening in the AI session you want to show, and what controls should a person have over it?
+
 **Problem ids**:
 - [hprob-a-separate-frontend-cannot-draw-the-ai-session](#hprob-a-separate-frontend-cannot-draw-the-ai-session) (A separate frontend cannot draw the AI session)
 
@@ -118,7 +120,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -81,7 +81,7 @@
 
 ### local-file-context
 
-<!-- esoi-base: name=2a4cb62d description=038ef96a purpose=b6efa194 approach=408fdbda out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=b6afafa3 knowledge=47208115 tags=f0e4caf3 parameters=903ea500 inputs=f74929c3 outputs=a4572290 effects=f44ec15e usage_notes=778ceabc problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 delegates_to=0122c3fe milestones_sentence=642bc85e -->
+<!-- esoi-base: name=2a4cb62d description=038ef96a purpose=b6efa194 approach=408fdbda out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=b6afafa3 knowledge=47208115 tags=f0e4caf3 parameters=dbea8962 inputs=48314216 outputs=a4572290 effects=f44ec15e usage_notes=778ceabc application_question=c5270392 problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 delegates_to=0122c3fe milestones_sentence=642bc85e -->
 
 > Chosen now: [Folder view and card builder, called as they are selected](#local-file-contextcomposition) (it is the one selected).
 
@@ -105,15 +105,17 @@
 
 **Tags**: [{"tag": "shared-folder-reading", "risk_ids": ["R1", "R2"]}]
 
-**Parameters**: None.
+**Parameters**: The character budget (100000 when none is given).
 
-**Inputs**: A goal, a working folder and a character budget.
+**Inputs**: A goal and a working folder.
 
 **Outputs**: The files to show first with the folders left out (Folder View), and the cards for the folder (Cards From Files).
 
 **Effects**: Reads the folder; writes nothing.
 
 **Usage notes**: `hubofhubs.run("local-file-context", {"goal": "...", "root": "."})` returns the files to show first and the folders left out; `build` proposes cards. The Subconscious calls it with a working folder.
+
+**Application question**: What work are you doing, and where do its files sit?
 
 **Problem ids**:
 - [hprob-local-files-are-not-yet-context](#hprob-local-files-are-not-yet-context) (Local files are not yet context)
@@ -139,7 +141,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

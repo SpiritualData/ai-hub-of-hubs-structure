@@ -137,7 +137,7 @@
 
 ### hands
 
-<!-- esoi-base: name=6b720477 description=937fbc1b purpose=609810a2 approach=1996314d out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=d8504771 outputs=d525ebfd effects=db60b0a6 usage_notes=5ec7a5ac problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb delegates_to=1376f3bd milestones_sentence=19cfb3a5 -->
+<!-- esoi-base: name=6b720477 description=937fbc1b purpose=609810a2 approach=1996314d out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=d8504771 outputs=d525ebfd effects=db60b0a6 usage_notes=5ec7a5ac application_question=9f8583fa problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb delegates_to=1376f3bd milestones_sentence=19cfb3a5 -->
 
 > Chosen now: [Declared and used](#handsdeclared_and_used) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -166,6 +166,8 @@
 **Effects**: Reads the declaration and run records it was handed; writes nothing and makes no call.
 
 **Usage notes**: Construct with the system's declaration (`name`, `kind`, `system`, `tool`, optional `disabled`) and its run records (`used`: the names an AI run used); call `integrations(system)`.
+
+**Application question**: What outside services does your system depend on, and what should the AI be able to use?
 
 **Problem ids**:
 - [HP7](#hp7) (App connections rebuilt by every product)
@@ -197,7 +199,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

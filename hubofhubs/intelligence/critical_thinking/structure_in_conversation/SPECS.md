@@ -8,7 +8,7 @@
 
 ### structure-in-conversation
 
-<!-- esoi-base: name=ba39cdb1 description=c100852f purpose=db9acd71 approach=7d10dea7 out_of_scope=012de72d measures_of_success=364658a8 milestones=9c2ad6b6 parameters=903ea500 inputs=96c1d15f outputs=39cb4e13 effects=29ea3481 usage_notes=61fefb9d problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 delegates_to=7708051d milestones_sentence=bdf048c8 -->
+<!-- esoi-base: name=ba39cdb1 description=c100852f purpose=db9acd71 approach=7d10dea7 out_of_scope=012de72d measures_of_success=364658a8 milestones=9c2ad6b6 parameters=903ea500 inputs=96c1d15f outputs=39cb4e13 effects=29ea3481 usage_notes=61fefb9d application_question=213fbe0b problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 delegates_to=7708051d milestones_sentence=bdf048c8 -->
 
 > Chosen now: [Structure move](#structure-in-conversationstructure_move) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -38,6 +38,8 @@
 
 **Usage notes**: Construct an arm and call `decide(turn)`. A reply is written from the block, and the same block is what a screen shows. Existing records are never edited: a held solution gets no milestone, and a declined offer key is not made again. The words a reply uses are in `terms.py`; the advisory judged checks of a reply are in `advisory.py` and are not part of the metric.
 
+**Application question**: What are you trying to get clear on, and what solutions of your own should the reply build on?
+
 **Problem ids**:
 - [hprob-reply-ignores-the-structure-held](../SPECS.md#hprob-reply-ignores-the-structure-held) (Reply ignores the structure held)
 
@@ -63,7 +65,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -60,7 +60,7 @@
 
 ### structure-watch
 
-<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90b2d7f8 inputs=7588d94d outputs=27aa8510 effects=78668f35 usage_notes=6728c39f problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
+<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=ed7ebcb4 inputs=7588d94d outputs=27aa8510 effects=78668f35 usage_notes=6728c39f application_question=179f2cf6 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
 
 > Chosen now: [Best tier call](#structure-watchbest_tier_call) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -80,7 +80,7 @@
 - planted-structural-problems [metric=metric-structure-watch@tier-3]
   - **Sentence**: The planted structural problems are raised and routed, clean structures stay silent, an unchanged digest makes no call and the caps hold (authoritative metric metric-structure-watch).
 
-**Parameters**: The role structure-watch of the tier table is the only role that runs on the best tier unasked. Input cap 3000 tokens, output cap 500, three items.
+**Parameters**: The most tokens read (3000 when none is given), the most tokens written (500 when none is given) and how many items are reported (3 when none is given).
 
 **Inputs**: The structure of one intent as tables (solutions, implementations, metrics, experiments, investigations, milestones), the recorded results, the recent runs, review marks (person or ai, by record), the time, and optionally a store of earlier watches, Judgment Calls' decide, ESOI Application's apply and the run's ceilings.
 
@@ -89,6 +89,8 @@
 **Effects**: Records the watch (time, digest hash, items, tokens, tier, snapshot) in the store it is given; applies a change only to structure marked ai and not held fixed, through ESOI Application.
 
 **Usage notes**: Justification against siblings: the Nervous System's consent gate reads one step by rule for a risk to do now, a different definition of best (risky steps stopped) from structure that needs attention (planted problems raised, clean ones silent); Proactivity decides when; Metric Upkeep keeps one milestone's metrics measurable and acts; ESOI Application applies a given edit. None looks over the structure for what to attend to first. A run-step risk and a structural risk have different metrics, so this is a solution of its own under the Nervous System.
+
+**Application question**: What structure should be watched for trouble, and how many things should it raise at once?
 
 **Problem ids**:
 - [hprob-structure-built-on-before-it-is-attended-to](#hprob-structure-built-on-before-it-is-attended-to) (Work is built on structure that needs attention)
@@ -116,7 +118,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

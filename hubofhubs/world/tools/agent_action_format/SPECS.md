@@ -8,7 +8,7 @@
 
 ### agent-action-format
 
-<!-- esoi-base: name=f59382e0 description=80b5f17f purpose=a3e90e41 approach=5c02c246 out_of_scope=2ae6a3ed measures_of_success=334e103e milestones=ba0e25a1 knowledge=79ebdb53 tags=5a941c38 parameters=787eeda0 inputs=77dcf1c0 outputs=f79bbf79 effects=7e6e9715 usage_notes=bacf4371 problem_ids=a306c817 ideal_ids=38294d4e metric_ids=930f202a implementations=b859dc40 interface_name=f82aca05 selected=09526e20 authoritative_metric_id=930f202a delegates_to=8905fe93 milestones_sentence=07d7b346 -->
+<!-- esoi-base: name=f59382e0 description=80b5f17f purpose=a3e90e41 approach=5c02c246 out_of_scope=2ae6a3ed measures_of_success=334e103e milestones=ba0e25a1 knowledge=79ebdb53 tags=5a941c38 parameters=787eeda0 inputs=77dcf1c0 outputs=f79bbf79 effects=7e6e9715 usage_notes=bacf4371 application_question=db931c66 problem_ids=a306c817 ideal_ids=38294d4e metric_ids=930f202a implementations=b859dc40 interface_name=f82aca05 selected=09526e20 authoritative_metric_id=930f202a delegates_to=8905fe93 milestones_sentence=07d7b346 -->
 
 > Chosen now: [Either format](#agent-action-formatany_format) (it is the one selected and the metric determines it best, 15 of 15 cases).
 
@@ -42,6 +42,8 @@
 
 **Usage notes**: Call hubofhubs.run("agent-action-format", {"reply": ..., "working_dir": ...}). A paid stage (tasks completed per arm on the same model) is the metric of Delegated Agent Sessions; the native loop of a provider's own agent executes its own calls and cannot be scripted offline.
 
+**Application question**: What is the model's reply to carry out, and in what folder should it work?
+
 **Problem ids**:
 - [hprob-model-writes-in-a-format-it-is-not-trained-on](../SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on) (A model is made to write its actions in a format it is not trained on)
 
@@ -69,7 +71,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

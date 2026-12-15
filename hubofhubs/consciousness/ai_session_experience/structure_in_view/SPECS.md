@@ -60,7 +60,7 @@
 
 ### structure-in-view
 
-<!-- esoi-base: name=6ca12e4c description=1e853f0a purpose=79b3cdd8 approach=7a78d632 out_of_scope=e093a1a2 measures_of_success=f260ce34 milestones=78c501b3 knowledge=e42b4f96 tags=d4ed8f16 parameters=c93a1cfe inputs=c5b9df93 outputs=14eb403b effects=a9aca829 usage_notes=d9c6a3ef problem_ids=a94b9d60 ideal_ids=c77b5227 metric_ids=0d620426 implementations=d8c829d7 interface_name=b9b8e878 selected=b134af8e authoritative_metric_id=0d620426 delegates_to=140bedbf milestones_sentence=eae64cbb -->
+<!-- esoi-base: name=6ca12e4c description=1e853f0a purpose=79b3cdd8 approach=7a78d632 out_of_scope=e093a1a2 measures_of_success=f260ce34 milestones=78c501b3 knowledge=e42b4f96 tags=d4ed8f16 parameters=3cb18088 inputs=f892e9a3 outputs=14eb403b effects=a9aca829 usage_notes=d9c6a3ef application_question=81fc31e9 problem_ids=a94b9d60 ideal_ids=c77b5227 metric_ids=0d620426 implementations=d8c829d7 interface_name=b9b8e878 selected=b134af8e authoritative_metric_id=0d620426 delegates_to=140bedbf milestones_sentence=eae64cbb -->
 
 > Chosen now: [Agents arranged by solution, records read on request](#structure-in-viewevent_tree) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -84,15 +84,17 @@
 
 **Tags**: [{"tag": "detail-on-request", "risk_ids": ["R4"]}, {"tag": "reads-esoi-records", "risk_ids": ["R2", "R3"]}]
 
-**Parameters**: The records root (or its tables) and the solution ids to expand.
+**Parameters**: The solution ids to open in detail (none when none is given).
 
-**Inputs**: Session events and optionally the ESOI records.
+**Inputs**: Session events, and optionally the ESOI records root (or its tables).
 
 **Outputs**: Plain data: a tree of solution nodes with state, agents and latest activity, the agents with no solution, the unknown ids and the ids expanded.
 
 **Effects**: Reads the records; writes nothing.
 
 **Usage notes**: `hubofhubs.run("structure-in-view", {"events": [...], "records": "<records root>", "expanded": ["the-mind"]})` returns the tree; pass "*" to open every solution.
+
+**Application question**: Where are your structure records, and what solutions do you want opened in detail?
 
 **Problem ids**:
 - [hprob-the-person-cannot-see-how-structure-is-in-the-work](#hprob-the-person-cannot-see-how-structure-is-in-the-work) (The person cannot see how structure is in the work)
@@ -118,7 +120,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

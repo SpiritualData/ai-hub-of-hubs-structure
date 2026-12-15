@@ -136,7 +136,7 @@
 
 ### terminal-session
 
-<!-- esoi-base: name=8660b4b4 description=295d049f purpose=663aad09 approach=52cfa1c4 out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=695161be tags=abf43603 parameters=903ea500 inputs=58b36e15 outputs=37b2f8e5 effects=32b8cc78 usage_notes=acbec03f problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 change_driver=9dfb767b delegates_to=140bedbf milestones_sentence=6002d784 -->
+<!-- esoi-base: name=8660b4b4 description=295d049f purpose=663aad09 approach=52cfa1c4 out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=695161be tags=abf43603 parameters=8da7daff inputs=a0a3d4a6 outputs=37b2f8e5 effects=32b8cc78 usage_notes=acbec03f application_question=f1c29872 problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 change_driver=9dfb767b delegates_to=140bedbf milestones_sentence=6002d784 -->
 
 > Chosen now: [opencode client session (the stock opencode terminal draws the hub over its o...](#terminal-sessionopencode_client_session) (it is the one selected). [Textual session (full-screen terminal)](#terminal-sessiontextual_session) is a challenger at free.
 
@@ -160,15 +160,17 @@
 
 **Tags**: [{"tag": "ansi-terminal-assumed", "risk_ids": ["R4"]}, {"tag": "shared-session-contract", "risk_ids": ["R1", "R2", "R3"]}]
 
-**Parameters**: None.
+**Parameters**: The prompt text shown to the person ('> ' when none is given) and the width lines are wrapped to (100 when none is given).
 
-**Inputs**: A harness (start and control), a goal, a text stream, optional key source; or lines and a front door for converse.
+**Inputs**: A harness (start and control), a goal, a text stream, an optional key source and an earlier session to resume; or lines and a front door for converse.
 
 **Outputs**: The text written, and a SessionReport (last Finished, every run, all events, the controls and whether each was taken); for the structure, plain lines.
 
 **Effects**: Runs the harness in a thread, reads keys (Escape, Ctrl-C, lines), writes to the stream it is given, and redraws in place only on a terminal.
 
 **Usage notes**: Contract: hubofhubs/consciousness/ai_session_experience/session_events.py. The command: hubofhubs/consciousness/ai_session_experience/terminal_experience/work.py (`ahohs work`, bare `ahohs`). Demo with no model: python -m hubofhubs.consciousness.ai_session_experience.terminal_experience.live --demo loop. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
+
+**Application question**: What do you want the AI to work on, and what earlier session, if any, should it pick back up?
 
 **Problem ids**:
 - [hprob-the-hub-runs-one-input-at-a-time-from-a-command-line](#hprob-the-hub-runs-one-input-at-a-time-from-a-command-line) (The hub runs one input per command)
@@ -207,7 +209,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty.
 
 ## Implementations
 

@@ -37,7 +37,7 @@
 
 ### cards-from-files
 
-<!-- esoi-base: name=933c1d5a description=0063a6fd purpose=78107884 approach=f3162d44 out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=a6febe79 parameters=a2e3c319 inputs=7366cfd3 outputs=5c5e50b2 effects=2b6961be usage_notes=f97ce4a9 problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 delegates_to=4c1f88ec milestones_sentence=062187c9 -->
+<!-- esoi-base: name=933c1d5a description=0063a6fd purpose=78107884 approach=f3162d44 out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=a6febe79 parameters=a2e3c319 inputs=7366cfd3 outputs=5c5e50b2 effects=2b6961be usage_notes=f97ce4a9 application_question=5dab39c8 problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 delegates_to=4c1f88ec milestones_sentence=062187c9 -->
 
 > Chosen now: [Import graph topic cards](#cards-from-filesimport_graph_topic_cards) (it is the one selected and the metric determines it best, 112 of 252 cases).
 
@@ -73,6 +73,8 @@
 
 **Usage notes**: Run it for a first index and after edits, passing the cards already kept so a builder skips covered files. The per-file builder is the free floor; a builder that calls a model has to buy its price in accuracy on the balanced score. The per-file builder is a baseline for finding one file, not a card builder. The free topic builders (cochange_topic_cards, import_graph_topic_cards, the replay of the saved paid build) are scored for free; docs/how-to/iterate-on-card-builders-without-repeating-model-calls.md says how to iterate before any paid run.
 
+**Application question**: What folder do you want turned into cards, and what files in it should be read?
+
 **Problem ids**:
 - [hprob-files-without-cards](#hprob-files-without-cards) (Files without cards)
 
@@ -103,7 +105,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

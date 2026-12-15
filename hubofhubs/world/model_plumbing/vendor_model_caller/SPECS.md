@@ -8,7 +8,7 @@
 
 ### vendor-model-caller
 
-<!-- esoi-base: name=9ae99b4f description=cd74ce59 purpose=7d84df1e approach=6984cb1a out_of_scope=0690c05a measures_of_success=9400e9ad milestones=79d03847 knowledge=e0fc73f2 tags=3c462384 parameters=a675793f inputs=70ca67b0 outputs=e45a5e92 effects=c89e0eee usage_notes=5dae1445 problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 delegates_to=1c19c9d0 milestones_sentence=a9586ae6 -->
+<!-- esoi-base: name=9ae99b4f description=cd74ce59 purpose=7d84df1e approach=6984cb1a out_of_scope=0690c05a measures_of_success=9400e9ad milestones=79d03847 knowledge=e0fc73f2 tags=3c462384 parameters=a675793f inputs=70ca67b0 outputs=e45a5e92 effects=c89e0eee usage_notes=5dae1445 application_question=0b5871c0 problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 delegates_to=1c19c9d0 milestones_sentence=a9586ae6 -->
 
 > Chosen now: [Multi-provider router](#vendor-model-callermulti_provider) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -43,6 +43,8 @@
 
 **Usage notes**: The router (multi_provider) is the arm the failover metric selects and the one a consumer wires; the vendor adapters and the keyless claude_cli program are the providers it routes to, recorded as complementary arms of the call_a_model component and never ranked against it. What a subscription call costs counts inside the balanced number of the tier choice, not as a default typed into the selection.
 
+**Application question**: What model do you want to ask, what do you want to ask it, and what should be tried if it fails?
+
 **Problem ids**:
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
 - [HP4](../../../SPECS.md#hp4) (Wired to one hub)
@@ -73,7 +75,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

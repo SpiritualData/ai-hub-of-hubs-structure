@@ -262,7 +262,7 @@
 
 ### model-plumbing
 
-<!-- esoi-base: name=84f7f436 description=7d5174ac purpose=057147f6 approach=2319f83d out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=ac965803 parameters=903ea500 inputs=788ce265 outputs=bb39f3a1 effects=f798d6d9 usage_notes=f084625a problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 delegates_to=8a6ced94 milestones_sentence=fc38b265 -->
+<!-- esoi-base: name=84f7f436 description=7d5174ac purpose=057147f6 approach=2319f83d out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=ac965803 parameters=a824b1b7 inputs=2ec24b71 outputs=bb39f3a1 effects=f798d6d9 usage_notes=f084625a application_question=e13c4d1e problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 delegates_to=8a6ced94 milestones_sentence=fc38b265 -->
 
 > Chosen now: [Asking a model through one measured path](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -282,15 +282,17 @@
 - part-asks-model [metric=metric-model-plumbing@tier-2]
   - **Sentence**: Every part asks a model through one measured path (metric-model-plumbing).
 
-**Parameters**: None.
+**Parameters**: How capable the model must be (the tier; a default one when none is given) and the most the call may spend (the goal record's budget when none is given).
 
-**Inputs**: A prompt and a tier.
+**Inputs**: A prompt.
 
 **Outputs**: The model's answer to a prompt at a tier.
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Usage notes**: `hubofhubs.run("model-plumbing", {"prompt": ..., "tier": "cheap"})` asks the model measured best for the tier.
+
+**Application question**: What do you want to ask a model, and how much may the answer cost?
 
 **Problem ids**:
 - [hprob-every-part-picks-its-own-model](model_plumbing/SPECS.md#hprob-every-part-picks-its-own-model) (Every part picks its own model)
@@ -318,11 +320,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ### the-science
 
-<!-- esoi-base: name=9d948c73 description=28f7a0ae purpose=a6bf1286 approach=8aa8aa2d out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=c4db4907 inputs=caf379bf outputs=38c9cd20 effects=c5a5e6cb usage_notes=0519a890 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df delegates_to=c3242295 milestones_sentence=4f1186c4 -->
+<!-- esoi-base: name=9d948c73 description=28f7a0ae purpose=a6bf1286 approach=8aa8aa2d out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=0a36d6a4 inputs=caf379bf outputs=38c9cd20 effects=c5a5e6cb usage_notes=0519a890 application_question=5c7247a0 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df delegates_to=c3242295 milestones_sentence=4f1186c4 -->
 
 > Chosen now: [OpenAlex semantic search](science/SPECS.md#the-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
 
@@ -348,7 +350,7 @@
 - selected-arm-cascade [metric=metric-the-science@tier-5]
   - **Sentence**: The selected arm is the one the cascade of metric-the-science chooses (rule S33).
 
-**Parameters**: The web-search a search arm needs, an optional API key and contact address for the scholarly service, and a timeout.
+**Parameters**: How many results are returned (the search arm's default when none is given), whether fresh results are required (no when none is given), the web-search a search arm needs, an optional API key and contact address for the scholarly service, and a timeout.
 
 **Inputs**: One query or a list of queries with an optional result limit and a freshness flag; or a page address with an optional focus, part and full flag.
 
@@ -357,6 +359,8 @@
 **Effects**: Makes network requests to the scholarly service or the web and keeps a short cache; counts calls against a daily limit when one is set.
 
 **Usage notes**: Pass a query and read the hits of the returned observation, each with a link a reader can check.
+
+**Application question**: What question do you want public science to answer, and how recent must it be?
 
 **Problem ids**:
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -387,11 +391,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ### the-tools
 
-<!-- esoi-base: name=ea93d6a2 description=167ebe91 purpose=981546b9 approach=338914a7 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=13d9c4d0 parameters=903ea500 inputs=5fb67b8e outputs=78dc0d24 effects=f798d6d9 usage_notes=9467c521 problem_ids=c79e5a6b ideal_ids=dccfc1db metric_ids=36dc7984 implementations=f9d35d43 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 delegates_to=45a229d5 milestones_sentence=c8220c5a -->
+<!-- esoi-base: name=ea93d6a2 description=167ebe91 purpose=981546b9 approach=338914a7 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=13d9c4d0 parameters=903ea500 inputs=5fb67b8e outputs=78dc0d24 effects=f798d6d9 usage_notes=9467c521 application_question=d46d55de problem_ids=c79e5a6b ideal_ids=dccfc1db metric_ids=36dc7984 implementations=f9d35d43 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 delegates_to=45a229d5 milestones_sentence=c8220c5a -->
 
 > Chosen now: [Using the tools of the outside world](tools/SPECS.md#tools) (it is the one selected).
 
@@ -420,6 +424,8 @@
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
 **Usage notes**: `hubofhubs.run("the-tools", {"category": "web-search", "request": "latest Rust version"})` uses the tool of a category, refusing one the authority does not allow.
+
+**Application question**: What do you want done with a tool, and what is the AI allowed to reach?
 
 **Problem ids**:
 - [hprob-each-product-wires-its-own-tools](tools/SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
@@ -451,7 +457,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

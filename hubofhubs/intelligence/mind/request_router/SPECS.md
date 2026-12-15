@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=9aec2b96 description=a69e4682 purpose=9e28e3e1 approach=7ce8ec29 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=d55972d4 parameters=903ea500 inputs=924400b2 outputs=2c593a0e effects=523e6250 usage_notes=48443c5f problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=7f4cc691 -->
+<!-- esoi-base: name=9aec2b96 description=a69e4682 purpose=9e28e3e1 approach=7ce8ec29 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=d55972d4 parameters=903ea500 inputs=924400b2 outputs=2c593a0e effects=523e6250 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=2a95c3ce interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc delegates_to=1dc8be33 milestones_sentence=7f4cc691 -->
 
 > Chosen now: [One cheap classifier call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
@@ -90,6 +90,8 @@
 
 **Usage notes**: `hubofhubs.run("route-a-request", {"request": ...})` returns the route and reason. The selected arm is the classifier (one cheap model call); a consumer whose planner already reports drafts and unclear requests can choose `plan_derived` instead and make no extra call.
 
+**Application question**: What are you asking the system for, in your own words?
+
 **Problem ids**:
 - [hprob-request-route-decided-in-many-places](#hprob-request-route-decided-in-many-places) (The route of a request is decided in many places)
 
@@ -116,7 +118,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

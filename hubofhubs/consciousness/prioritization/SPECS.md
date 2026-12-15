@@ -184,7 +184,7 @@
 
 ### prioritization
 
-<!-- esoi-base: name=72efe095 description=ac2a0ec9 purpose=08802dad approach=095910e8 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=903ea500 inputs=1d09c810 outputs=cdb7ccba effects=bb7ba506 usage_notes=b71ce4cd problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d delegates_to=6342c674 milestones_sentence=9c69d91b -->
+<!-- esoi-base: name=72efe095 description=ac2a0ec9 purpose=08802dad approach=095910e8 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=25b758f2 inputs=bcb5a3a5 outputs=cdb7ccba effects=bb7ba506 usage_notes=b71ce4cd application_question=dbcc144e problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d delegates_to=6342c674 milestones_sentence=9c69d91b -->
 
 > Chosen now: [Stated and carried fields](#prioritizationstated_fields) (it is the one selected and it leads the metric, 34 of 34 cases).
 
@@ -204,15 +204,17 @@
 - weights-system-derives [metric=metric-human-prioritization@tier-2]
   - **Sentence**: The weights the system derives match the priorities the person confirms (authoritative metric metric-human-prioritization).
 
-**Parameters**: None.
+**Parameters**: What is being ordered (work, asks or goals; work when none is given), how many asks are put in front of the person at once (no limit when none is given), and the time (now when none is given).
 
-**Inputs**: A person, a request, the items to order with the fields their data carries, the subject (work, asks or goals), what the person stated or implied, how many asks to put in front of them at once, and the time.
+**Inputs**: A person, a request, the items to order with the fields their data carries, and what the person stated or implied.
 
 **Outputs**: The items in order, each with its place, the reason in words and a metric-ready priority (milestone, weight, due, criterion); the items held back, by the person's constraints or beyond the batch, with why; and the quality profile weights.
 
 **Effects**: Reads and writes nothing itself: the arms are pure functions of what they are given.
 
 **Usage notes**: `hubofhubs.run("prioritization", {"person": "...", "candidates": [...], "stated": {...}, "now": "2026-07-12T09:00:00Z"})` returns the ordered work; add `"subject": "asks"` and `"batch_limit": 3` for the asks, or `"subject": "goals"` with milestone candidates (`kind` `milestone`, `solution`, `intent`, `metric`, `deadline`, `blocked_by`, `unblocks`, `met`) for the goals. Any item may carry `risk_severity` (none, low, medium or high, such as the Nervous System's inaction cost), which puts the higher one first after the person's own rank. In a person's words it is asked for as: what should I do first, what matters most today, put my tasks, asks and goals in order, what can wait.
+
+**Application question**: What is competing for your attention, what matters most among it, and how many asks do you want in front of you at once?
 
 **Problem ids**:
 - [hprob-priorities-are-implied-not-stated](#hprob-priorities-are-implied-not-stated) (Priorities implied, not stated)
@@ -248,7 +250,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

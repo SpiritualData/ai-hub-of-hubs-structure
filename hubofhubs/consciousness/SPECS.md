@@ -331,7 +331,7 @@
 
 ### ai-session-experience
 
-<!-- esoi-base: name=fb68ff55 description=24938722 purpose=6a1f55b2 approach=56ebc8c8 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=903ea500 inputs=45c0a960 outputs=6059da94 effects=935a0ee4 usage_notes=647feebc problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 change_driver=8ee69761 delegates_to=bb806674 milestones_sentence=850c279f -->
+<!-- esoi-base: name=fb68ff55 description=24938722 purpose=6a1f55b2 approach=56ebc8c8 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=7c82203d inputs=02b28f8f outputs=6059da94 effects=935a0ee4 usage_notes=647feebc application_question=041aec53 problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 change_driver=8ee69761 delegates_to=bb806674 milestones_sentence=850c279f -->
 
 > Chosen now: [Working with the AI while it works](ai_session_experience/SPECS.md#ai_session_experience) (it is the one selected).
 
@@ -355,15 +355,17 @@
 
 **Tags**: [{"tag": "shared-session-contract", "risk_ids": ["R1", "R2"]}, {"tag": "surface-specific-wording", "risk_ids": ["R3", "R4"]}]
 
-**Parameters**: None.
+**Parameters**: The width lines are wrapped to (100 when none is given), the prompt text for converse ('> ' when none is given) and the solution ids to open in detail (none when none is given).
 
-**Inputs**: The session's events (objects or dicts), the controls sent, optionally the ESOI records and the solution ids to open.
+**Inputs**: The session's events (objects or dicts), the controls sent, and optionally the ESOI records.
 
 **Outputs**: The structure view, the plain data for a frontend and the structure as terminal lines; for converse, the exit code.
 
 **Effects**: None itself; its children read the records and the terminal child writes to the stream it is given.
 
 **Usage notes**: `hubofhubs.run("ai-session-experience", {"events": [...]})` returns the three views of a session. The contract (events, controls, harness adapters) is hubofhubs/consciousness/ai_session_experience/session_events.py. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
+
+**Application question**: What do you want to see of the AI's work as it happens, and how do you want to stop or steer it?
 
 **Problem ids**:
 - [hprob-a-person-cannot-work-with-the-ai-while-it-works](#hprob-a-person-cannot-work-with-the-ai-while-it-works) (A person cannot work with the AI while it works)
@@ -392,7 +394,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application answer, Certainty.
 
 ## Metrics
 

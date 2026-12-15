@@ -37,7 +37,7 @@
 
 ### system-integrity
 
-<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 usage_notes=c16aaec5 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
+<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 usage_notes=c16aaec5 application_question=cd9dfe70 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
 
 > Chosen now: [Audit of vendor wording, staleness and configuration](#system-integrityprompts_as_data) (it is the one selected).
 
@@ -69,6 +69,8 @@
 
 **Usage notes**: `hubofhubs.run("system-integrity", ["examplevendor"])` audits the hub for the terms given; `audit_run` audits one run record.
 
+**Application question**: What names or terms belong only to your system and should never appear in the shared parts?
+
 **Problem ids**:
 - [HP1](../../SPECS.md#hp1) (Parts re-glued by every team)
 - [HP6](#hp6) (One product leaks into shared code)
@@ -96,7 +98,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -8,7 +8,7 @@
 
 ### model-tier-chooser
 
-<!-- esoi-base: name=1d9fc529 description=9496718e purpose=4ca0fd70 approach=612181c7 out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 parameters=333c2f9e inputs=14ab4b6b outputs=38f1deee effects=903ea500 usage_notes=7894080d problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=c26c4a70 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 delegates_to=9f13165c milestones_sentence=32657b1a -->
+<!-- esoi-base: name=1d9fc529 description=9496718e purpose=4ca0fd70 approach=612181c7 out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 parameters=20742826 inputs=7fa43958 outputs=38f1deee effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=c26c4a70 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 delegates_to=9f13165c milestones_sentence=32657b1a -->
 
 > Chosen now: [Tier metric selector](#model-tier-choosertier_selector) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -28,15 +28,17 @@
 - offline-stage-metric [metric=metric-model-tier-chooser@tier-2]
   - **Sentence**: The offline stage of metric-model-tier-chooser has a counting result for the arm.
 
-**Parameters**: bars: optional keyword arguments that set the quality bars.
+**Parameters**: The quality bars each tier must clear (the defaults when none are given), the role to choose for (every tier when none is given) and today's date.
 
-**Inputs**: tiers (tier name to candidate arms with cases run, cases passed and tokens), prices (rows from the price file), optional credits and defaults.
+**Inputs**: The providers the person has accounts with and the credits left with each; for the selection, the measured results of each tier's candidates, the price list and optional defaults.
 
 **Outputs**: A mapping from each tier to the chosen provider, model and effort, with the reason, the stage, the evidence mark and the score breakdown.
 
 **Effects**: None.
 
 **Usage notes**: The default arm needs nothing from the consumer.
+
+**Application question**: What model accounts and credits do you have, and how good must each tier of work be?
 
 **Problem ids**:
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -75,7 +77,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 
