@@ -8,39 +8,41 @@
 
 ### feedback-learning
 
-<!-- esoi-base: name=afb1eb2e description=2d60a0e0 purpose=70d5e7c3 approach=cf188ac0 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=dee74773 effects=33e72490 usage_notes=6e18a42d application_question=109c34d1 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=ff97b6c9 -->
+<!-- esoi-base: name=afb1eb2e description=ad2a5a2d purpose=70d5e7c3 approach=643d6ead out_of_scope=1fc1f09a measures_of_success=5903a338 milestones=9398f58f parameters=903ea500 inputs=6bb0825e outputs=d8994d71 effects=33e72490 usage_notes=593abc31 application_question=939dd80d problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=d294993d -->
 
 > Chosen now: [Scoped record edit](#feedback-learningscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
 **Name**: Feedback Learning
 
-**Description**: A correction given once is followed afterwards, because it changes the specification that allowed the mistake and not the instructions of every task. What a person says or changes after AI work is read for whether it corrects that work, and what is learned is kept where the next actor will read it.
+**Description**: What goes wrong once changes behaviour afterwards, for everyone the product serves and not only for the person who noticed. A correction, a piece of feedback or a turn that ended badly is traced to the specification that allowed it, and what is learned lands there as a proposed change, a case for its metric or knowledge. The person's real words stay in the deployment that holds them; only a rewrite with nothing private in it travels further.
 
 **Purpose**: Make what went wrong once change behaviour afterwards.
 
-**Approach**: Recognise a correction in what a person says or changes, find the specification that allowed the mistake, and propose the change that would have prevented it.
+**Approach**: Recognise a mistake in what a person says, changes or does next, find the specification that allowed it, and propose what would have prevented it, in words that carry nothing private.
 
 **Out of scope**: Applying the edit (ESOI Application does that), deciding the profile the person prefers (Representatives own it) and the thresholds for asking (Judgment Calls owns them).
 
-**Measures of success**: A correction given once is followed afterwards, and a message that corrects nothing changes nothing.
+**Measures of success**: A correction given once is followed afterwards, and a message that corrects nothing changes nothing. A mistake is attributed to the solution that allowed it or left unattributed, never attributed confidently to the wrong one. Nothing private appears in what leaves the deployment.
 
-**Milestones**:
+**Milestones [human]**:
 - correction-recognised-and-traced [metric=metric-feedback-learning@tier-2]
   - **Sentence**: A set of scripted messages exists, some corrections and some not: each correction is recognised and traced to the specification that allowed the mistake, and a message that corrects nothing proposes nothing.
+- mistakes-attributed-nothing-private [metric=metric-feedback-learning@tier-2]
+  - **Sentence**: A set of written mistakes of each kind exists: each is attributed to the solution that allowed it or left unattributed, the most frequent failing solution comes first, and no neutral case carries a private term.
 - correction-followed-on-real-work [metric=metric-feedback-learning@tier-3]
   - **Sentence**: On one real piece of work, a correction a person gives once is followed the next time the same situation arises.
 
 **Parameters**: None.
 
-**Inputs**: What a person said or changed, with the work it answers; or feedback already stated as a correction; or a turn reported as handled badly through structured signals.
+**Inputs**: What a person said or changed, with the work it answers; or feedback already stated as a correction; or a mistake record: how it was noticed (stated feedback, the next message, a correction, an undo, a cancelled approval, a request the quick path declined and the full path then did, a repeated request, a regenerated reply, or noticed by the system itself), the request, the reply, the person's words and the steps the turn took. For attribution, the solutions that could have allowed it, each with its approach and its parent. For the rewrite, the terms private to that person.
 
-**Outputs**: Whether what the person said or changed is a correction, and if it is, the change proposed to the specification that allowed the mistake, with what was learned; otherwise nothing.
+**Outputs**: Whether what the person said or changed is a correction, and if so the change proposed to the specification that allowed it, with what was learned. For a mistake record: the solution that most likely allowed it with a reason and how sure, or none when it cannot tell; a neutral case (the request rewritten with nothing private, and what a good handling does), or none when anything private remains; the mistakes grouped by solution and kind, most frequent first; and where each group should land (a new example, a case for that solution's metric, or proposed knowledge once the same lesson recurs).
 
 **Effects**: None of its own: what it proposes is applied elsewhere.
 
-**Usage notes**: Hand it what a person said or changed together with the work it answers.
+**Usage notes**: Hand it what a person said or changed together with the work it answers. A product records each mistake where it is noticed, off the reply path, keeps the real words in its own store, and runs attribution and the rewrite in small batches. Give attribution only the solutions on the turn's trace and the product's top-level ones, never the whole collection. A rewrite that still carries a private term is dropped, never retried with a weaker check. Only neutral cases leave a deployment, and through a reviewed path.
 
-**Application question**: What did the AI do that you corrected or were unhappy with, and what did you say or change?
+**Application question**: What did the AI do that you corrected or were unhappy with, and what did you say, change or do next?
 
 **Problem ids**:
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)

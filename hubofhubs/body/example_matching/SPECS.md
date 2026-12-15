@@ -60,7 +60,7 @@
 
 ### example-matching
 
-<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=79a27dd0 out_of_scope=c07ab22f measures_of_success=8a139f8f milestones=6a2398bc knowledge=f4af9dad parameters=290f73a9 inputs=513df35d outputs=a69aadc9 effects=7851bea7 usage_notes=cd9f3b6c application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=1e0c561b -->
+<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=79a27dd0 out_of_scope=c07ab22f measures_of_success=8a139f8f milestones=6a2398bc knowledge=3170dd88 parameters=290f73a9 inputs=513df35d outputs=a69aadc9 effects=7851bea7 usage_notes=cd9f3b6c application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=4718a81e interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=1e0c561b -->
 
 > Chosen now: [Vote of the nearest three](#example-matchingvoted_examples) (it is the one selected and the metric determines it best, 94 of 96 cases).
 
@@ -84,7 +84,7 @@
 - rival-ranking-measured [metric=metric-example-matching@tier-3]
   - **Sentence**: Ranking by one nearest example and ranking by a vote of the nearest three are recorded on the same requests, and the selected one follows the number.
 
-**Knowledge**: A request and a labeled example are the same kind of text, so both are embedded with one role: with an embedder that has document and query roles, examples embedded as documents separated supported from unsupported requests at 0.77 and embedded as queries at 0.88 (one product, 73 requests, 2026-12-14). Nearness cannot reject: an unsupported request scored 0.75 against its nearest example, above most supported ones.
+**Knowledge**: A request and a labeled example are the same kind of text, so both are embedded with one role: with an embedder that has document and query roles, examples embedded as documents separated supported from unsupported requests at 0.77 and embedded as queries at 0.88 (one product, 73 requests, 2026-12-14). Nearness cannot reject: an unsupported request scored 0.75 against its nearest example, above most supported ones. Growing examples from misses plateaus: one product went from 85 to 94 percent on its development requests but only from 88 to 90 percent on held-out ones, after tripling its examples (2026-12-15). Masking content (names, titles, quoted text, dates, amounts) before embedding gains a few points on real wordings; what remains is mostly pairs of labels that serve the same request, which no ranking can separate and the label set must settle.
 
 **Parameters**: How many candidates are returned (5 when none is given).
 
@@ -110,6 +110,8 @@
 **Implementations**:
 - [nearest_example](#example-matchingnearest_example) (One nearest example)
 - [voted_examples](#example-matchingvoted_examples) (Vote of the nearest three)
+- [masked_examples](#example-matchingmasked_examples) (Nearest example over masked requests)
+- [fused_masked_examples](#example-matchingfused_masked_examples) (Plain and masked rankings fused)
 
 **Interface name**: Matching
 
