@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-Pins esoi at commit `2cfbed758829859c22b1ed9224179b8799fb226c` (40 commits past v0.15.0), which renames "record" to
+## 0.7.10 (2026-12-15)
+
+Pins esoi v0.16.0 (which carries the commit `2cfbed758829859c22b1ed9224179b8799fb226c` and the template 11 work after it), which renames "record" to
 "specification"/"spec" wherever one filled-in template is meant. Follows the rename in the few places this repo named
 the old module or attribute (`esoi.structure.intent_registry.records` is now `specs`) and reads implementation
 artifacts through the library's own `artifacts.code_reference` instead of the retired `filepath` column.
@@ -15,9 +17,7 @@ next unmet milestone; Muscle Memory by nearest labeled example with `available_o
 pathway log port, file log and read-ahead of Neural Pathways (`PathwayLog`, `FilePathwayLog`, `read_ahead`, `run_ahead`,
 `entry_for`, `record_later`); specifications on template 10 with `esoi/network.md`.
 
-**Release order.** This version needs an esoi release that contains the commit above. Release esoi first, pin its tag
-here in place of the commit, then release this package, then every consumer in one pass: each consumer must move its
-esoi pin and its own uses of the renamed module (`intent_registry.records` to `specs`) in the same change.
+**Release order.** esoi v0.16.0 was released first, then this package, then every consumer pins the same tags in one pass.
 
 ## 0.7.9 (2026-12-14)
 
