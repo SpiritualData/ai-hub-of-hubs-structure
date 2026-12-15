@@ -17,6 +17,8 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 #: A confirmation (or an argument fill) below this stated confidence counts as none.
 CONFIDENCE = 0.8
+#: A confirmation between this and ``CONFIDENCE`` is enough to ASK what is missing (nothing runs, and the person can say no), never to run the operation.
+ASK_CONFIDENCE = 0.4
 #: How many of an operation's declared example requests the model is shown.
 EXAMPLES_SHOWN = 4
 
@@ -37,7 +39,11 @@ anything beyond it>, "narrow": <true if the request asks only for a part, a filt
 returns (for example one time of day, or what is overdue), false if it asks for all of it>, "inferred": ["<name of an argument whose value the person did
 not state but you chose>", ...], "calls": [{{"call": "<the step's call>", "arguments": {{...}}}}, ...]}}
 
-"calls" fills, in order, the step or steps whose arguments come from the request alone. A step that repeats (one
+"calls" fills, in order, the step or steps whose arguments come from the request alone. Never invent, paraphrase or write a placeholder for an argument the
+request does not give: leave it out of "arguments" (it is then asked of the person). "confidence" is how sure you are WHICH operation the request asks for, never
+how complete its arguments are: when the operation is clear and an argument is missing, still answer with high confidence, and "whole_request" is true when the operation covers
+everything the request asks for, whether or not the request gave every argument (a request to add a goal that gives no title still asks for exactly the operation
+that adds a goal). Whatever an operation's own description says it does (reading what it needs first, choosing a time that overlaps nothing) is part of it, never something beyond it. A step that repeats (one
 call per item the request names, such as several goals) may appear more than once in "calls". Leave "calls" empty
 if "operation" is empty."""
 
@@ -157,6 +163,16 @@ def missing_names(declared: Mapping[str, Any], step: Mapping[str, Any]) -> List[
     return [name for name in wanted if name in names and (values.get(name) is None or (isinstance(values.get(name), str) and not values[name].strip()))]
 
 
+def _words(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9']+", str(text).lower()))
+
+
+def echoes_request(value: Any, request: str) -> bool:
+    """Whether an argument merely repeats the request itself (a model that was given no title may write the request as the title). Such a value is no argument."""
+    mine, theirs = _words(value), _words(request)
+    return bool(mine) and len(theirs.split()) >= 4 and (mine == theirs or (mine in theirs and len(mine) >= 0.9 * len(theirs)))
+
+
 def _plain(text: str, plain: Optional[Callable[[str], str]]) -> str:
     return plain(text) if plain is not None else text
 
@@ -252,7 +268,7 @@ def compose_reply(operation: Mapping[str, Any], request: str, done: Sequence[Map
 
 
 def _sources(declared: Mapping[str, Any], steps: Sequence[Mapping[str, Any]], inferred: Sequence[str], previous: Optional[Mapping[str, Any]] = None,
-             stated: Sequence[str] = ()) -> Dict[str, Dict[str, Any]]:
+             stated: Sequence[str] = (), defaulted: Sequence[str] = ()) -> Dict[str, Dict[str, Any]]:
     """``{name: {"value", "source"}}`` over the operation's fields from the steps' arguments: ``inferred`` names are drafts, the rest were stated."""
     from hubofhubs.body.muscle_memory import operation_records as records
     names = [str(field["name"]) for field in records.fields_of(declared)]
@@ -265,6 +281,8 @@ def _sources(declared: Mapping[str, Any], steps: Sequence[Mapping[str, Any]], in
             out[name] = {"value": None, "source": "default"}
         elif name in stated:
             out[name] = {"value": value, "source": "stated"}
+        elif name in defaulted:
+            out[name] = {"value": value, "source": "default"}
         else:
             out[name] = {"value": value, "source": "inferred" if name in inferred else str(was.get("source") or "stated")}
     return out
@@ -285,11 +303,12 @@ def _will(declared: Mapping[str, Any], arguments: Mapping[str, Any], show: Optio
 
 
 def held_result(declared: Mapping[str, Any], request: str, done: Sequence[Mapping[str, Any]], held: Sequence[Mapping[str, Any]], previous: Optional[Mapping[str, Any]],
-                stated: Sequence[str], model_calls: int, show: Optional[Callable[[str, Any], Optional[str]]], inferred: Sequence[str] = ()) -> Dict[str, Any]:
+                stated: Sequence[str], model_calls: int, show: Optional[Callable[[str, Any], Optional[str]]], inferred: Sequence[str] = (),
+                defaulted: Sequence[str] = ()) -> Dict[str, Any]:
     """The result of an operation stopped before its first writing step: ``state`` ``awaiting_approval`` with the steps that would run (``proposed_steps``) and
     nothing changed. ``run_proposed`` runs it later, with edited arguments."""
     from hubofhubs.body.muscle_memory import operation_records as records
-    arguments = _sources(declared, [*done, *held], inferred, previous, stated)
+    arguments = _sources(declared, [*done, *held], inferred, previous, stated, defaulted)
     result = {"direct": True, "state": "awaiting_approval", "operation": str(declared.get("name", "")), "arguments": arguments, "steps": list(done),
               "proposed_steps": [{"call": str(step.get("call", "")), "from": str(step.get("from", "request")), "arguments": dict(step.get("arguments") or {})} for step in held],
               "reply": _will(declared, arguments, show), "model_calls": model_calls, "declared": dict(declared), "request": request,
@@ -329,13 +348,16 @@ def question_for(declared: Mapping[str, Any], request: str, missing: Sequence[st
             got = elicit(request, interface, ask, known={k: v for k, v in values.items() if v not in (None, "")})
             calls = 1
             found = {name: entry["value"] for name, entry in (got.get("values") or {}).items() if isinstance(entry, Mapping) and name in missing
-                     and entry.get("source") in ("stated", "inferred", "default") and entry.get("value") not in (None, "")}
+                     and entry.get("source") in ("stated", "default") and entry.get("value") not in (None, "") and not echoes_request(entry.get("value"), request)}
             missing = [name for name in missing if name not in found]
             question = str(got.get("question") or "") if missing else ""
         except Exception:  # noqa: BLE001 -- a question is always asked, in the plainest words
             question = ""
     if not missing:
         return "", found, calls
+    each = declared.get("questions") or {}
+    if all(each.get(name) for name in missing):
+        question = " ".join(str(each[name]) for name in missing)      # the operation's own question for each missing part, in its own words
     if not question:
         labels = [str(fields.get(name, {}).get("label") or records.humanize(name)).lower() for name in missing]
         question = f"What is the {labels[0]}?" if len(labels) == 1 else f"Please give the {', the '.join(labels[:-1])} and the {labels[-1]}."
@@ -347,7 +369,8 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
               show: Optional[Callable[[str, Any], Optional[str]]] = None, plain: Optional[Callable[[str], str]] = None,
               unfit: Optional[Callable[[str], bool]] = None, approve: str = "never", last_operation: Optional[Mapping[str, Any]] = None,
               pending: Optional[Mapping[str, Any]] = None, choices: Optional[Callable[..., Sequence[Mapping[str, Any]]]] = None,
-              elicit: Optional[Callable[..., Mapping[str, Any]]] = None, capture: Optional[Callable[..., Mapping[str, Any]]] = None) -> Dict[str, Any]:
+              elicit: Optional[Callable[..., Mapping[str, Any]]] = None, capture: Optional[Callable[..., Mapping[str, Any]]] = None,
+              defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None) -> Dict[str, Any]:
     """Carry a request out directly when it names exactly one practiced operation, filling and running every step
     through ``run_step`` (the consumer's own governed tool path: its consent gates, guards and receipts apply).
     Returns ``{"direct": True, "operation", "steps", "reply", "model_calls", "state", "record"}`` on success, or ``{"direct": False,
@@ -373,7 +396,8 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     record of the conversation's last operation: it serves the two generic follow-up entries (``correct_last_operation``, ``undo_last_operation``), which change
     that item in place (``target`` is its updated record). ``pending`` is the record of an operation that waits (``asking`` or ``awaiting_approval``): a message that
     answers it is carried on, one that approves or cancels it is applied, anything else goes on as a new request. ``choices(name, field)`` lists the options
-    of a quest or goal field, and ``capture(operation, arguments, done)`` what to remember from before a change, for an undo that restores it."""
+    of a quest or goal field, ``capture(operation, arguments, done)`` what to remember from before a change, for an undo that restores it, and ``defaults(name,
+    field)`` a value for a declared field the person did not give (a field's own ``default`` comes first): such a value is never asked for and has ``source`` ``default``."""
     from hubofhubs.body.muscle_memory import operation_records as records
     if pending and pending.get("state") in ("asking", "awaiting_approval") and ask is not None:
         decided = records.continue_pending(request, pending, ask, show, choices)
@@ -381,7 +405,8 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
             return {"direct": True, "state": "cancelled", "follow_up": "cancel", "operation": str(pending.get("operation", "")), "steps": [], "reply": "Cancelled. Nothing was changed.",
                     "model_calls": 1, "target": records.cancel_record(pending)}
         if decided["action"] in ("answer", "approve"):
-            carried = records.run_proposed(pending, decided["arguments"], run_step, ask, show, plain, unfit, approve="never" if decided["action"] == "approve" else approve, capture=capture)
+            carried = records.run_proposed(pending, decided["arguments"], run_step, ask, show, plain, unfit, approve="never" if decided["action"] == "approve" else approve, capture=capture,
+                                           defaults=defaults)
             if carried.get("direct"):
                 carried["model_calls"] = int(carried.get("model_calls") or 0) + 1
                 carried["target"] = records.cancel_record(pending)
@@ -409,14 +434,15 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
 
     try:
         decision = _confirm_and_fill(request, candidates, ask, context)
-    except Exception:  # noqa: BLE001 -- an unreadable reply falls back, it never breaks the turn
-        return {"direct": False, "why": "the confirmation reply could not be read", "candidate": ""}
+    except Exception as error:  # noqa: BLE001 -- an unreadable reply falls back, it never breaks the turn
+        return {"direct": False, "why": f"the confirmation reply could not be read ({type(error).__name__}: {str(error)[:120]})", "candidate": ""}
 
     name = decision["operation"]
     if not name or name not in by_name:
         return {"direct": False, "why": "no practiced operation confirmed", "candidate": ""}
-    if decision["confidence"] < CONFIDENCE:
-        return {"direct": False, "why": "confirmation confidence too low", "candidate": name}
+    uncertain = decision["confidence"] < CONFIDENCE
+    if decision["confidence"] < ASK_CONFIDENCE:
+        return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"]}
     if not decision["whole_request"]:
         # The operation is the right one and its steps were filled from the request; only the rest of the request is beyond it. The filled calls
         # ride on the result so a caller that reads ahead (gathering before the first plan) uses them instead of guessing the arguments again.
@@ -433,14 +459,23 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     declared = records.declared_of(operation)
     request_steps = _request_steps(operation)
     inferred = set(decision["inferred"])
+    for call in decision["calls"]:       # an argument that only repeats the request is no argument: it is asked for
+        arguments = call.get("arguments")
+        if isinstance(arguments, dict):
+            call["arguments"] = {key: value for key, value in arguments.items() if not (isinstance(value, str) and echoes_request(value, request))}
     calls_by_step: Dict[str, List[Dict[str, Any]]] = {}
     for call in decision["calls"]:
         calls_by_step.setdefault(str(call.get("call", "")), []).append(dict(call.get("arguments") or {}))
     required_fields = {str(field["name"]) for field in records.fields_of(declared) if field.get("required")}
     askable = bool(operation.get("question")) or bool(required_fields)
+    defaulted: set = set()
     model_calls = 1
+    seen: Dict[str, int] = {}
     for step in request_steps:
-        fills = calls_by_step.get(str(step.get("call", "")))
+        # An operation may use one call twice (two days read): its n-th step takes the n-th filled call, the last one when the model gave fewer.
+        occurrence = seen[str(step.get("call", ""))] = seen.get(str(step.get("call", "")), -1) + 1
+        every = calls_by_step.get(str(step.get("call", "")))
+        fills = [every[min(occurrence, len(every) - 1)]] if every and not operation.get("repeat") and len(every) > 1 else every
         if not fills:
             if step.get("arguments"):
                 return {"direct": False, "why": f"step {step.get('call', '')} was not filled", "candidate": name}
@@ -448,6 +483,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
         if not operation.get("repeat"):
             fills = fills[:1]
         for arguments in fills:
+            defaulted |= set(records.apply_defaults(declared, step, arguments, defaults))
             missing = _missing_argument(step, arguments)
             if missing:
                 lacking = missing_names(declared, {"call": step.get("call"), "arguments": arguments})
@@ -470,13 +506,15 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                     break
                 return asking_result(declared, request, proposed, still, question, sorted(inferred), model_calls)
 
+    if uncertain:       # sure enough to ask what is missing, not to run: nothing was missing
+        return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"]}
     done: List[Dict[str, Any]] = []
     all_steps = list(operation.get("steps") or ())
     writers = set(records.write_calls(declared))
     if approve == "always" and not writers and all_steps:
         writers = {str(all_steps[-1].get("call", ""))}
     gated = bool(writers) and (approve == "always" or (approve == "writes" and not operation.get("read_only")))
-    stated_by_results: set = set()
+    used: Dict[str, int] = {}
     for index, step in enumerate(all_steps):
         call_name = str(step.get("call", ""))
         if str(step.get("from", "request")) == "results":
@@ -494,6 +532,9 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                 fills = fills[:1]
         else:
             provided = calls_by_step.get(call_name, [])
+            occurrence = used[call_name] = used.get(call_name, -1) + 1
+            if provided and not operation.get("repeat") and len(provided) > 1:
+                provided = [provided[min(occurrence, len(provided) - 1)]]
             fills = [{"call": call_name, "arguments": arguments} for arguments in provided] or ([{"call": call_name, "arguments": {}}] if not step.get("arguments") else [])
             if not operation.get("repeat"):
                 fills = fills[:1]
@@ -507,7 +548,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
             for later in all_steps[index + 1:]:
                 later_calls = calls_by_step.get(str(later.get("call", "")), [])
                 held += [{"call": later.get("call"), "from": later.get("from", "request"), "arguments": dict(a)} for a in later_calls] or [{"call": later.get("call"), "from": later.get("from", "request"), "arguments": {}}]
-            return held_result(declared, request, done, held, None, [], model_calls, show, sorted(inferred))
+            return held_result(declared, request, done, held, None, [], model_calls, show, sorted(inferred), sorted(defaulted))
         for fill in fills:
             arguments = dict(fill.get("arguments") or {})
             try:
@@ -522,7 +563,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
 
     reply, extra = compose_reply(operation, request, done, ask, show, plain, unfit, decision["narrow"])
     model_calls += extra
-    arguments = _sources(declared, done, sorted(inferred))
+    arguments = _sources(declared, done, sorted(inferred), defaulted=sorted(defaulted))
     out = {"direct": True, "state": "done", "operation": name, "steps": done, "reply": reply, "model_calls": model_calls, "declared": declared, "request": request,
            "arguments": arguments, "reply_mode": reply_mode_of(operation, decision["narrow"])}
     out["record"] = records.operation_record(out, capture)

@@ -11,7 +11,7 @@ FLOOR = 0.1
 #: ``steps``, ``repeat``, ``reply``, ``lead``, ``template``, ``title``, ``fields``, ``question``, ``will``, ``correct``, ``undo`` and ``follow_up`` are read only by ``carried_out.carry_out`` and ``operation_records``: a consumer that only offers (``offer_note``) never
 #: needs them, so their absence changes nothing for an operation that has no steps declared.
 CARRIED = ("name", "when", "call", "parameters", "response", "read_only", "steps", "repeat", "reply", "lead", "template", "examples",
-           "title", "fields", "question", "will", "correct", "undo", "follow_up")
+           "title", "fields", "question", "questions", "will", "correct", "undo", "follow_up")
 
 
 def text_of(operation: Mapping[str, Any]) -> str:

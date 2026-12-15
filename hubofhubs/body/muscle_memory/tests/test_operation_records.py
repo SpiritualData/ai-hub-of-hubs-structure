@@ -233,3 +233,49 @@ def test_a_chat_answer_completes_a_waiting_operation_and_a_no_cancels_it():
     run_step3, log3 = runner()
     stopped = carry_out("no", Candidates([ADD]), ask3, run_step3, pending=asked["record"])
     assert stopped["state"] == "cancelled" and log3 == []
+
+
+def test_a_field_default_is_filled_not_asked_and_marked_default():
+    op = {**ADD, "fields": [{"name": "title", "label": "Title", "type": "text", "required": True}, {"name": "when", "label": "Day", "type": "date", "required": False}]}
+    confirm = '{"operation": "add_item", "confidence": 0.95, "whole_request": true, "calls": [{"call": "create_item", "arguments": {"title": "Buy stamps", "start": "09:00"}}]}'
+    ask, _ = scripted_ask([confirm])
+    run_step, log = runner()
+    out = carry_out("add buy stamps", Candidates([op]), ask, run_step, defaults=lambda name, field: "2026-12-14" if name == "when" else None)
+    assert out["state"] == "done" and out["arguments"]["when"] == {"value": "2026-12-14", "source": "default"}
+    assert log[-1][1]["when"] == "2026-12-14"
+
+
+def test_the_nth_use_of_one_call_takes_the_nth_filled_call():
+    twice = {"name": "move", "when": "move an item", "examples": ["x"], "read_only": False, "reply": "template", "template": "Moved.",
+             "steps": [{"call": "get_day", "arguments": {"day": "the day it is on"}, "from": "request"}, {"call": "get_day", "arguments": {"day": "the day it moves to"}, "from": "request"},
+                       {"call": "move_item", "arguments": {"item": "which"}, "from": "request"}]}
+    confirm = ('{"operation": "move", "confidence": 0.95, "whole_request": true, "calls": [{"call": "get_day", "arguments": {"day": "2026-12-15"}}, '
+               '{"call": "get_day", "arguments": {"day": "2026-12-16"}}, {"call": "move_item", "arguments": {"item": "a"}}]}')
+    ask, _ = scripted_ask([confirm])
+    run_step, log = runner()
+    out = carry_out("move a", Candidates([twice]), ask, run_step)
+    assert out["state"] == "done" and [a for c, a in log if c == "get_day"] == [{"day": "2026-12-15"}, {"day": "2026-12-16"}]
+
+
+def test_a_confirmation_short_of_sure_asks_what_is_missing_but_never_runs():
+    unsure_missing = '{"operation": "add_item", "confidence": 0.7, "whole_request": true, "calls": [{"call": "create_item", "arguments": {"when": "2026-12-14"}}]}'
+    ask, _ = scripted_ask([unsure_missing, '{"values": {}, "asked_by": {}, "unplaced": []}'])
+    run_step, log = runner()
+    out = carry_out("add an item today", Candidates([ADD]), ask, run_step, elicit=elicit)
+    assert out["state"] == "asking" and log == []
+    unsure_complete = unsure_missing.replace('"when": "2026-12-14"', '"title": "a", "when": "2026-12-14", "start": "09:00"')
+    ask, _ = scripted_ask([unsure_complete])
+    run_step, log = runner()
+    out = carry_out("add an item today", Candidates([ADD]), ask, run_step)
+    assert out["direct"] is False and log == []
+    ask, _ = scripted_ask([unsure_missing.replace("0.7", "0.3")])
+    assert carry_out("add an item today", Candidates([ADD]), ask, run_step)["direct"] is False
+
+
+def test_an_argument_that_only_repeats_the_request_is_asked_for_not_used():
+    confirm = ('{"operation": "add_item", "confidence": 0.95, "whole_request": true, "calls": [{"call": "create_item", "arguments": '
+               '{"title": "add an item to the list today", "when": "2026-12-14", "start": "09:00"}}]}')
+    ask, _ = scripted_ask([confirm, '{"values": {}, "asked_by": {}, "unplaced": []}'])
+    run_step, log = runner()
+    out = carry_out("add an item to the list today", Candidates([ADD]), ask, run_step, elicit=elicit)
+    assert out["state"] == "asking" and out["missing"] == ["title"] and log == []

@@ -40,7 +40,7 @@ def test_the_nearest_example_wins_with_its_declared_fields_and_a_why_naming_the_
     assert len(got) == 1 and got[0]["name"] == "events_on_day" and got[0]["read_only"] is True
     assert got[0]["why"] == 'nearest in meaning to the labeled example "what\'s on my schedule tomorrow"'
     assert set(got[0]) == {"name", "when", "call", "parameters", "response", "read_only", "steps", "repeat", "reply", "lead", "template",
-                           "examples", "title", "fields", "question", "will", "correct", "undo", "follow_up", "score", "why"}
+                           "examples", "title", "fields", "question", "questions", "will", "correct", "undo", "follow_up", "score", "why"}
 
 
 def test_a_hit_below_the_floor_is_dropped():

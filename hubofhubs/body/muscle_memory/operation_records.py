@@ -10,7 +10,7 @@ A consumer declares, on an operation, beside ``steps``/``reply``/``template``:
 
 ``title``: what a person reads as the operation's name. ``fields``: the arguments a person may see and edit, each ``{"name", "label", "type" (text, date, time,
 number, boolean, quest, goal), "required", "default"}`` (when absent they are read from the request steps' arguments). ``question``: the operation's own question
-when something is missing. ``will``: the sentence for "this is what I am about to do" (a ``{name}`` template). ``writes`` on a step marks a step that changes
+when something is missing (``questions``: one for each field, joined for the fields still missing). ``will``: the sentence for "this is what I am about to do" (a ``{name}`` template). ``writes`` on a step marks a step that changes
 something (default: an operation that is not ``read_only`` has its last step as the writer). ``correct``: ``{"steps": [...], "changes": [names the steps can
 apply in place], "template": "..."}``; ``undo``: ``{"steps": [...], "template": "..."}``. A step in ``correct`` or ``undo`` is ``{"call", "arguments"}`` whose
 argument values may hold ``{name}`` placeholders, read from the arguments of the item (its step arguments, the scalar fields of its structured result, the
@@ -107,7 +107,7 @@ def step_entry(entry: Mapping[str, Any]) -> Dict[str, Any]:
 
 def declared_of(operation: Mapping[str, Any]) -> Dict[str, Any]:
     """The part of an operation's declaration a record keeps, so a later run, correction or undo needs no catalog."""
-    keep = ("name", "title", "when", "read_only", "reply", "template", "lead", "will", "question", "fields", "correct", "undo", "repeat")
+    keep = ("name", "title", "when", "read_only", "reply", "template", "lead", "will", "question", "questions", "fields", "correct", "undo", "repeat")
     out = {key: copy.deepcopy(operation[key]) for key in keep if key in operation and operation[key] not in (None, "")}
     out["steps"] = [{"call": str(step.get("call", "")), "from": str(step.get("from", "request")),
                      "arguments": dict(step.get("arguments") or {}), **({"writes": True} if step.get("writes") else {})}
@@ -138,6 +138,26 @@ def fields_of(declared: Mapping[str, Any]) -> List[Dict[str, Any]]:
                 if name not in seen:
                     seen.append(name)
     return [{"name": name, "label": humanize(name), "type": "text"} for name in seen]
+
+
+def apply_defaults(declared: Mapping[str, Any], step: Mapping[str, Any], arguments: Dict[str, Any], defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None) -> List[str]:
+    """Fill, in ``arguments`` (the values for ``step``), each declared field of the step that has none and has a default: the field's own ``default``, else what the
+    consumer's ``defaults(name, field)`` says (a value that depends on today, say). Returns the names filled; their source is ``default``, and they are never asked for."""
+    wanted = (next((s.get("arguments") for s in (declared.get("steps") or ()) if s.get("call") == step.get("call")), None) or step.get("arguments") or {})
+    filled: List[str] = []
+    for field in fields_of(declared):
+        name = str(field["name"])
+        if name in wanted and arguments.get(name) in (None, ""):
+            value = field.get("default")
+            if value in (None, "") and defaults is not None:
+                try:
+                    value = defaults(name, field)
+                except Exception:  # noqa: BLE001 -- no default is a value to ask for
+                    value = None
+            if value not in (None, ""):
+                arguments[name] = value
+                filled.append(name)
+    return filled
 
 
 def flat_arguments(steps: Sequence[Mapping[str, Any]], names: Sequence[str]) -> Dict[str, Any]:
@@ -226,7 +246,8 @@ def operation_record(result: Mapping[str, Any], capture: Optional[Callable[[str,
     before: Dict[str, Any] = dict(result.get("before") or {})
     if capture is not None and not before and done:
         try:
-            before = json_safe(dict(capture(str(declared.get("name", "")), {k: v.get("value") for k, v in (result.get("arguments") or {}).items()}, done) or {}))
+            raw = list(result.get("steps") or result.get("done") or ())
+            before = json_safe(dict(capture(str(declared.get("name", "")), {k: v.get("value") for k, v in (result.get("arguments") or {}).items()}, raw) or {}))
         except Exception:  # noqa: BLE001 -- a capture that fails leaves the undo without it, never the turn
             before = {}
     return {
@@ -239,12 +260,19 @@ def operation_record(result: Mapping[str, Any], capture: Optional[Callable[[str,
     }
 
 
-def can_correct(declared: Mapping[str, Any]) -> bool:
-    return bool(declared.get("read_only") or declared.get("correct") or declared.get("undo"))
+def can_correct(declared: Mapping[str, Any], record: Optional[Mapping[str, Any]] = None) -> bool:
+    return bool(declared.get("read_only") or declared.get("correct") or can_undo(declared, record))
 
 
-def can_undo(declared: Mapping[str, Any]) -> bool:
-    return bool(not declared.get("read_only") and (declared.get("undo") or {}).get("steps"))
+def can_undo(declared: Mapping[str, Any], record: Optional[Mapping[str, Any]] = None) -> bool:
+    """Whether the operation declares an undo and, when the undo ``requires`` values recorded before the change (``before.x``), the record has them."""
+    undo = declared.get("undo") or {}
+    if declared.get("read_only") or not undo.get("steps"):
+        return False
+    if record is not None and undo.get("requires"):
+        space = {"before": dict(record.get("before") or {})}
+        return all(resolve("{" + str(key) + "}", space) is not None for key in undo["requires"])
+    return True
 
 
 def practiced_view(record: Mapping[str, Any], show: Optional[Callable[[str, Any], Optional[str]]] = None,
@@ -282,7 +310,7 @@ def practiced_view(record: Mapping[str, Any], show: Optional[Callable[[str, Any]
             parameters.append(parameter)
     return {
         "operation": str(record.get("operation", "")), "title": str(record.get("title", "")), "kind": "read" if read else "write", "state": state, "parameters": parameters,
-        "correctable": bool(live and can_correct(declared) and (items <= 1)), "undoable": bool(live and can_undo(declared)),
+        "correctable": bool(live and can_correct(declared, record) and (items <= 1)), "undoable": bool(live and can_undo(declared, record)),
         "missing": list(record.get("missing") or ()) if state == "asking" else [], "question": str(record.get("question") or "") if state == "asking" else "",
         "reply_mode": str(record.get("reply_mode") or "result")}
 
@@ -305,7 +333,7 @@ def sources_for(declared: Mapping[str, Any], arguments: Mapping[str, Any], previ
 def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_step: Callable[[str, Mapping[str, Any]], Mapping[str, Any]],
                  ask: Optional[Callable[[str], str]] = None, show: Optional[Callable[[str, Any], Optional[str]]] = None,
                  plain: Optional[Callable[[str], str]] = None, unfit: Optional[Callable[[str], bool]] = None, approve: str = "never",
-                 capture: Optional[Callable[..., Mapping[str, Any]]] = None) -> Dict[str, Any]:
+                 capture: Optional[Callable[..., Mapping[str, Any]]] = None, defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None) -> Dict[str, Any]:
     """Run what waited (an operation held for approval, or one that asked for a missing value) with the person's possibly edited ``arguments``
     (``{name: value}``; a name sets that argument in every step that has it). ``proposal`` is the ``carry_out`` result or the record built from it. Returns what
     ``carry_out`` returns for a finished operation (``state`` ``done``, ``steps``, ``reply``, ``record``), or, with ``approve`` still requiring approval, the same
@@ -322,8 +350,10 @@ def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_
         return {"direct": False, "why": "nothing is waiting to run", "done": done}
     for step in pending:
         step["arguments"] = {**(step.get("arguments") or {}), **{k: v for k, v in clean.items() if k in (step.get("arguments") or {}) or str(step.get("from", "request")) == "request" and k in names}}
+    defaulted: List[str] = []
     for step in pending:
         if str(step.get("from", "request")) == "request":
+            defaulted += apply_defaults(declared, step, step["arguments"], defaults)
             missing = core.missing_names(declared, step)
             if missing:
                 return {"direct": False, "why": f"still missing {', '.join(missing)}", "done": done, "missing": missing}
@@ -416,7 +446,7 @@ def undo_operation(record: Mapping[str, Any], run_step: Callable[[str, Mapping[s
         return {"ok": True, "reply": str((declared.get("undo") or {}).get("said") or "Already undone."), "record": dict(record), "unchanged": True}
     if record.get("state") not in ("done", "corrected"):
         return {"ok": False, "why": "only an operation that ran can be undone"}
-    if not can_undo(declared):
+    if not can_undo(declared, record):
         return {"ok": False, "why": "this operation cannot be undone"}
     spec = declared["undo"]
     ran = run_spec(spec_steps(spec, record), run_step)
@@ -474,7 +504,7 @@ def correct_operation(record: Mapping[str, Any], new_arguments: Mapping[str, Any
             space.update(entry.get("data") or {})
         space.update({k: v for k, v in space.items()})
         reply = filled_text(str(spec.get("template") or declared.get("template") or "Changed."), {**space, **{n: (updated["arguments"].get(n) or {}).get("value") for n in names}}, shown_by(declared, show))
-    elif can_undo(declared):
+    elif can_undo(declared, record):
         undone = undo_operation(record, run_step, show)
         if not undone["ok"]:
             return {"ok": False, "why": undone["why"], "ran": undone.get("ran", [])}
