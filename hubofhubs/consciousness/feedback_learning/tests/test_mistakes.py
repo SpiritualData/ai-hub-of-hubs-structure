@@ -117,3 +117,32 @@ def test_a_solution_named_on_the_trace_is_offered_at_the_first_level_whatever_it
     assert attribute(traced, TREE, ask)["solution_id"] == "deep" and "- deep:" in prompts[0]
     ask, prompts = scripted_levels({"solution_id": "a-one", "why": "x", "sure": 0.9})
     assert attribute(MISTAKE, TREE, ask)["solution_id"] == "" and "- deep:" not in prompts[0]      # a-one is not at the top: not offered
+
+
+PARTS = [{"id": "quick", "fails_when": "An everyday request was not recognised.", "solution_ids": ["sol-match", "sol-extra"]},
+         {"id": "wording", "fails_when": "The reply was too long or unclear.", "solution_ids": ["sol-write"]}]
+
+
+def test_attribution_by_parts_is_one_call_and_returns_the_part_and_its_solutions():
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return json.dumps({"part_id": "quick", "why": "not recognised", "sure": 0.8})
+    got = attribute(MISTAKE, [], ask, parts=PARTS)
+    assert got["part_id"] == "quick" and got["solution_ids"] == ["sol-match", "sol-extra"] and got["solution_id"] == "sol-match" and len(prompts) == 1
+    assert "- wording: The reply was too long or unclear." in prompts[0] and "Use no em dashes" in prompts[0]
+
+
+def test_parts_fail_closed_on_cannot_tell_an_unknown_part_a_low_sure_or_no_parts():
+    for reply in ({"part_id": "", "sure": 0.9}, {"part_id": "nope", "sure": 0.9}, {"part_id": "quick", "sure": 0.3}):
+        assert attribute(MISTAKE, [], lambda p, r=reply: json.dumps(r), parts=PARTS)["part_id"] == ""
+    assert attribute(MISTAKE, [], lambda p: "{}", parts=[{"id": "x"}])["part_id"] == ""
+    assert attribute(None, [], lambda p: "{}", parts=PARTS)["solution_id"] == ""
+
+
+def test_groups_and_outlets_key_on_the_part_and_keep_its_solutions():
+    items = [dict(MISTAKE, part_id="quick_path", solution_ids=["muscle-memory", "example-matching"], at="2026-01-01"), dict(MISTAKE, part_id="quick_path", solution_ids=["muscle-memory"], at="2026-01-02")]
+    group = grouped(items)[0]
+    assert group["part_id"] == "quick_path" and group["count"] == 2 and group["solution_id"] == "muscle-memory"
+    assert [o["outlet"] for o in outlets(group)] == ["example", "metric_case"]
