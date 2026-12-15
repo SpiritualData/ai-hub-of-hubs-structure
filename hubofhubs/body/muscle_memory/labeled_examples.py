@@ -103,13 +103,15 @@ class LabeledExamples:
     def operations(self) -> Sequence[Mapping[str, Any]]:
         return [{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED} for operation in self.declared]
 
-    def recall(self, request: str, limit: int = 3) -> Sequence[Mapping[str, Any]]:
+    def recall(self, request: str, limit: int = 3, leave_out: Sequence[str] = ()) -> Sequence[Mapping[str, Any]]:
+        """The operations recalled for ``request``. ``leave_out`` (texts) leaves every labeled example equal to one of them out of the search, so an
+        evaluation can score a request that is also an example (declared or learned from use) without the example answering for itself."""
         if self.search is None:
             return []
         voted = self.ranking(examples_as_labels(examples_of(self.declared)), search=labelled_search(self.search), floor=self.floor)
         by_name = {str(operation.get("name", "")): operation for operation in self.declared}
         out: List[Dict[str, Any]] = []
-        for row in voted.nearest(request, max(limit, 0)):
+        for row in voted.nearest(request, max(limit, 0), leave_out=leave_out):
             operation = by_name[row["label"]]
             out.append({**{key: operation.get(key, "" if key != "parameters" else {}) for key in CARRIED},
                         "score": row["score"], "why": f'nearest in meaning to the labeled example "{row["example"]}"'})

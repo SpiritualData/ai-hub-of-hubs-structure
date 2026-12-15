@@ -130,3 +130,10 @@ def test_the_ranking_arm_is_a_constructor_argument_and_the_default_is_the_voted_
     assert [r["name"] for r in LabeledExamples(operations, search=fixed_search(hits)).recall("anything", 2)] == ["steady", "lucky"]
     nearest = LabeledExamples(operations, search=fixed_search(hits), ranking=NearestExample).recall("anything", 2)
     assert [r["name"] for r in nearest] == ["lucky", "steady"] and nearest[0]["score"] == 0.9      # the single best example ranks the operation
+
+
+def test_leave_out_keeps_a_request_from_being_answered_by_its_own_example():
+    hits = [{"operation": "events_on_day", "example": "what is on my schedule tomorrow", "score": 1.0}, {"operation": "create_task", "example": "add a task", "score": 0.4}]
+    arm = LabeledExamples(OPERATIONS, search=fixed_search(hits))
+    assert arm.recall("What is on my schedule tomorrow", 1)[0]["name"] == "events_on_day"
+    assert arm.recall("What is on my schedule tomorrow", 1, leave_out=["what is on my  schedule tomorrow"])[0]["name"] == "create_task"
