@@ -31,6 +31,6 @@ class VotedExamples:
     def examples(self) -> Sequence[Mapping[str, Any]]:
         return [dict(e) for e in self.declared]
 
-    def nearest(self, request: str, limit: int = 5) -> Sequence[Mapping[str, Any]]:
-        grouped = group_by_label(hits_of(self.search, request, max(limit, 0) * SEARCH_MULTIPLE), {e["label"] for e in self.declared})
+    def nearest(self, request: str, limit: int = 5, leave_out: Sequence[str] = ()) -> Sequence[Mapping[str, Any]]:
+        grouped = group_by_label(hits_of(self.search, request, max(limit, 0) * SEARCH_MULTIPLE, leave_out), {e["label"] for e in self.declared})
         return ranked(grouped, mean_of_best, self.floor, limit)

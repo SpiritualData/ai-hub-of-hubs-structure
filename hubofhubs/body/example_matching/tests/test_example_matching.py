@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from hubofhubs.api import (Matching, NearestExample, VotedExamples, copies_of, embedded_search, example_plan, label_requests,  # noqa: E402
-                           matching_report, neutral_wordings)
+from hubofhubs.api import (Matching, NearestExample, VotedExamples, copies_of, embedded_search, example_plan, grow_examples,  # noqa: E402
+                           improve_examples, label_requests, matching_report, neutral_wordings, wordings_for_miss)
 
 EXAMPLES = [
     {"label": "schedule", "example": "what is on my schedule tomorrow"}, {"label": "schedule", "example": "list the meetings for friday"},
@@ -153,3 +153,104 @@ def test_example_plan_counts_requests_examples_and_thin_labels():
     assert plan["unserved"] == 1 and plan["labels"][0]["label"] == "task"
     assert by_label["task"] == {"label": "task", "requests": 2, "examples": 2, "thin": True}
     assert by_label["schedule"]["thin"] is False and by_label["notes"]["examples"] == 0
+
+
+# ---- leave-one-out ----
+
+def test_a_request_that_equals_an_example_is_not_helped_by_it():
+    arm = NearestExample(EXAMPLES, embed=embed)
+    request = "what is on my schedule tomorrow"
+    assert arm.nearest(request, 5)[0]["example"] == request and arm.nearest(request, 5)[0]["score"] > 0.99
+    left = arm.nearest(request, 5, leave_out=["What is  on my schedule tomorrow"])      # case and spacing do not matter
+    assert all(row["example"] != request for row in left)
+    assert VotedExamples(EXAMPLES, embed=embed).nearest(request, 5, leave_out=[request])[0]["score"] < 0.99
+
+
+def test_a_product_store_that_cannot_skip_texts_is_asked_for_more_and_filtered():
+    asked = []
+
+    def store(request, k):
+        asked.append(k)
+        return [{"label": "task", "example": "Add a task", "score": 0.99}, {"label": "schedule", "example": "list the meetings", "score": 0.5}]
+    rows = NearestExample(EXAMPLES, search=store).nearest("add a task", limit=1, leave_out=["add a task"])
+    assert asked == [4 + 3] and [r["label"] for r in rows] == ["schedule"]
+    learned = [{"label": "task", "example": "add a task", "score": 0.99, "source": "use"}, {"label": "notes", "example": "other", "score": 0.4}]
+    assert NearestExample(EXAMPLES + [{"label": "notes", "example": "other"}], search=fixed(learned)).nearest("add a task", leave_out=["add a task"])[0]["label"] == "notes"
+
+
+def test_the_report_with_and_without_leave_out_on_a_constructed_set():
+    cases = [{"request": "what is on my schedule tomorrow", "expect": "schedule"}, {"request": "remind me to renew the passport", "expect": "task"},
+             {"request": "sing me a song", "expect": ""}]
+    arm = NearestExample(EXAMPLES, embed=embed)
+    plain = matching_report(cases, arm, k=1)
+    assert plain["copies"] == 2 and plain["supported"] == 0 and plain["first"] == 0       # both supported cases are copies: set aside
+    left = matching_report(cases, arm, k=1, leave_out=True)
+    assert left["copies"] == 2 and left["supported"] == 2 and left["unsupported"] == 1      # copies reported, and scored with themselves left out
+    assert left["first"] == 1 and left["misses"][0]["want"] == "task" and left["misses"][0]["rank"] == 0     # "remind passport" lost its only close example
+
+
+def test_leave_out_off_leaves_the_search_call_unchanged():
+    seen = []
+
+    class Spy:
+        def examples(self):
+            return EXAMPLES
+
+        def nearest(self, request, limit=5, **kwargs):
+            seen.append(kwargs)
+            return []
+    matching_report([{"request": "x", "expect": "task"}], Spy())
+    matching_report([{"request": "x", "expect": "task"}], Spy(), leave_out=True)
+    assert seen == [{}, {"leave_out": ["x"]}]
+
+
+# ---- growing examples from mistakes ----
+
+MISS = {"request": "any word on the dentist", "want": "task", "got": "schedule", "example": "list the meetings for friday", "score": 0.5}
+
+
+def test_wordings_for_miss_writes_new_wordings_and_drops_what_is_known():
+    prompts = []
+    reply = ('{"wordings": ["any word on the dentist", "add a task to book the dentist", "Please put the optician on my to do list", "please  put the optician on my to do list",'
+             ' "jot down: call the garage ' + chr(0x2014) + ' friday", "a test request", "keep a note to water the ferns"]}')
+    out = wordings_for_miss(MISS, "adds a task", EXAMPLES, lambda p: prompts.append(p) or reply, count=4, protected=["A test request"])
+    assert out == ["Please put the optician on my to do list", "jot down: call the garage, friday", "keep a note to water the ferns"]      # copy of the miss, of an example, a repeat and a test case dropped
+    assert "any word on the dentist" in prompts[0] and "schedule" in prompts[0] and "list the meetings for friday" in prompts[0]
+    assert "add a task to book the dentist" in prompts[0] and "show my calendar for next week" not in prompts[0] and "no em dashes" in prompts[0].lower()
+    assert wordings_for_miss(MISS, "x", EXAMPLES, lambda p: "sorry") == [] and wordings_for_miss(MISS, "x", EXAMPLES, lambda p: raise_it()) == []
+    assert len(wordings_for_miss(MISS, "x", EXAMPLES, lambda p: '{"wordings": ["a b c", "d e f", "g h i"]}', count=2)) == 2
+
+
+def test_grow_examples_adds_per_label_never_a_protected_text_and_never_twice():
+    report = {"misses": [dict(MISS), dict(MISS, request="another about the dentist"), dict(MISS, want="ghost")]}
+    reply = '{"wordings": ["put the optician on my to do list", "a protected request", "make a note to call the bank"]}'
+    added = grow_examples(report, labels(), EXAMPLES, lambda p: reply, protected=["A protected request"], count=4)
+    assert added == {"task": ["put the optician on my to do list", "make a note to call the bank"]}      # the second miss adds nothing new; "ghost" is no label
+
+
+def test_improve_examples_grows_from_misses_and_never_adds_a_test_request():
+    cases = [{"request": "any word on the dentist", "expect": "task"}, {"request": "which meetings are on my calendar", "expect": "schedule"},
+             {"request": "add a task to book the dentist", "expect": "task"}, {"request": "sing me a song", "expect": ""}]
+    replies = iter(['{"wordings": ["any word on the dentist", "dentist task please", "a task about the dentist"]}'] * 5)
+    result = improve_examples(cases, labels(), EXAMPLES, lambda examples: NearestExample(examples, embed=embed), lambda p: next(replies), rounds=3, target=1.0, k=1)
+    first, last = result["rounds"][0], result["rounds"][-1]
+    assert first["round"] == 0 and first["examples"] == len(EXAMPLES) and first["share_among"] < 1.0
+    assert last["share_among"] > first["share_among"] and result["stopped"] == "target"
+    texts = {normalised_text(e["example"]) for e in result["examples"]}
+    assert all(normalised_text(case["request"]) not in texts - {normalised_text(e["example"]) for e in EXAMPLES} for case in cases)
+    assert [a["example"] for a in result["added"]] == ["dentist task please", "a task about the dentist"] and result["added"][0]["source"] == "from a miss"
+    assert last["examples"] == len(EXAMPLES) + 2 and last["per_label"]["max"] >= last["per_label"]["min"]
+
+
+def test_improve_examples_stops_when_a_round_adds_nothing_or_rounds_run_out():
+    cases = [{"request": "any word on the garage", "expect": "task"}]
+    make = lambda examples: NearestExample(examples, embed=embed)      # noqa: E731
+    nothing = improve_examples(cases, labels(), EXAMPLES, make, lambda p: "{}", rounds=3, target=1.0, k=1)
+    assert nothing["stopped"] == "nothing added" and len(nothing["rounds"]) == 1 and nothing["examples"] == EXAMPLES
+    counter = iter(range(100))
+    limited = improve_examples(cases, labels(), EXAMPLES, make, lambda p: '{"wordings": ["unrelated words ' + str(next(counter)) + '"]}', rounds=2, target=1.0, k=1)
+    assert limited["stopped"] == "rounds" and len(limited["rounds"]) == 3 and len(limited["added"]) == 2
+
+
+def normalised_text(text):
+    return " ".join(text.lower().split())

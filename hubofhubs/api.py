@@ -94,7 +94,10 @@ NAMES = {
         "matching_report", "copies_of",
     ),
     "hubofhubs.body.example_matching.example_set": (
-        "label_requests", "neutral_wordings", "example_plan",
+        "label_requests", "neutral_wordings", "example_plan", "wordings_for_miss", "grow_examples",
+    ),
+    "hubofhubs.body.example_matching.improve_examples": (
+        "improve_examples",
     ),
     "hubofhubs.body.intake_sources.interface": (
         "IntakeSourcing",

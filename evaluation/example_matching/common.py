@@ -70,7 +70,7 @@ def runner(make: Callable[[Sequence[Mapping[str, str]]], Any], errors: List[str]
         if key not in made:
             made[key] = make(args["examples"])
         started = time.perf_counter()
-        rows = list(made[key].nearest(args["request"], args["limit"]))
+        rows = list(made[key].nearest(args["request"], args["limit"], leave_out=[args["request"]]))
         if errors:
             raise RuntimeError(f"embedding failed: {errors.pop()}")
         return {"rows": rows, "seconds": time.perf_counter() - started}

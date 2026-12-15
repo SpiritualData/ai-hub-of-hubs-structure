@@ -4,7 +4,11 @@ Cases are invented and neutral (``build_cases.py``, source tag ``invented-neutra
 passes when the expected label is among the first 3 candidates (8 labels per catalog). An ``unsupported`` case is not pass or fail: it always counts as passed so the
 run's total stays comparable, and what it teaches is read from ``aggregate``, which reports ``first``, ``among`` (of the supported cases), ``separation`` (how often
 a supported request's best score beats an unsupported one's), ``copies`` (requests equal to an example: zero) and the median seconds of one ``nearest`` call.
-No model call; an arm that embeds calls an embedding service."""
+No model call; an arm that embeds calls an embedding service.
+
+Leave-one-out, as ``matching_report(leave_out=True)`` measures it: ``common.runner`` searches every request with the examples equal to it left out (the arm's
+``nearest(request, limit, leave_out=[request])``), so a request that is also an example never answers for itself. A copy is still counted in ``copies``, but it
+is scored like any other case, no longer set aside."""
 import statistics
 import sys
 from collections import Counter
@@ -42,13 +46,13 @@ def separation(supported, unsupported):
 
 def confusions(rows):
     """``(want, got, count)`` for supported cases whose right label was not ranked first, most frequent first."""
-    counts = Counter((r["want"], r["first"]) for r in rows if r["kind"] == "supported" and not r["copy"] and r["first"] and r["first"] != r["want"])
+    counts = Counter((r["want"], r["first"]) for r in rows if r["kind"] == "supported" and r["first"] and r["first"] != r["want"])
     return [(want, got, n) for (want, got), n in sorted(counts.items(), key=lambda item: (-item[1], item[0]))]
 
 
 def aggregate(rows):
-    scored = [r for r in rows if r["kind"] == "supported" and not r["copy"]]
-    unsupported = [r for r in rows if r["kind"] == "unsupported" and not r["copy"]]
+    scored = [r for r in rows if r["kind"] == "supported"]
+    unsupported = [r for r in rows if r["kind"] == "unsupported"]
     sep = separation([r["best"] for r in scored], [r["best"] for r in unsupported])
     out = {"first": f"{sum(bool(r['ranked_first']) for r in scored)}/{len(scored)}", "among": f"{sum(bool(r['ok']) for r in scored)}/{len(scored)}",
            "share_among": round(sum(bool(r["ok"]) for r in scored) / len(scored), 4) if scored else 0.0,
