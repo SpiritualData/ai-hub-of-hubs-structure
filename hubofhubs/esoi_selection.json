@@ -69,6 +69,7 @@
    "delegated-agent-sessions": "hubofhubs",
    "delegation": "hubofhubs",
    "esoi-application": "hubofhubs",
+   "example-matching": "hubofhubs",
    "feedback-learning": "hubofhubs",
    "file-editing": "hubofhubs",
    "focus-context": "hubofhubs",
@@ -328,6 +329,18 @@
    "record_field_edit": "hubofhubs.intelligence.critical_thinking.esoi_application.apply"
   }
  },
+ "example-matching": {
+  "default": "voted_examples",
+  "evidence": {
+   "detail": "voted_examples is better than example_matching.broken.shared_characters:build (two-sided exact McNemar test, Holm-adjusted p=0.000122, 15 of 96 cases disagree); voted_examples leads nearest_example (nearest_example 0.948 against voted_examples 0.979; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.25, 3 of 96 cases disagree)",
+   "p": 0.000122,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "nearest_example": "hubofhubs.body.example_matching.nearest_example",
+   "voted_examples": "hubofhubs.body.example_matching.voted_examples"
+  }
+ },
  "feedback-learning": {
   "default": "scoped_record_edit",
   "evidence": {
@@ -561,6 +574,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
+   "carried_out": "hubofhubs.body.muscle_memory.carried_out",
    "confirmed_recall": "hubofhubs.body.muscle_memory.confirmed_recall",
    "declared_operations": "hubofhubs.body.muscle_memory.declared_operations",
    "labeled_examples": "hubofhubs.body.muscle_memory.labeled_examples"
@@ -579,13 +593,14 @@
   }
  },
  "neural-pathways": {
-  "default": "strengthened_paths",
+  "default": "matched_paths",
   "evidence": {
-   "detail": "strengthened_paths is better than no_pathway (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.91e-06, 20 of 28 cases disagree)",
-   "p": 2e-06,
+   "detail": "matched_paths is better than no_pathway (two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 29 of 48 cases disagree); matched_paths leads strengthened_paths (strengthened_paths 0.869 against matched_paths 0.896; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.344, 10 of 48 cases disagree)",
+   "p": 3e-05,
    "verdict": "WIN"
   },
   "modules": {
+   "matched_paths": "hubofhubs.intelligence.subconscious.neural_pathways.matched_paths",
    "no_pathway": "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway",
    "strengthened_paths": "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths"
   }

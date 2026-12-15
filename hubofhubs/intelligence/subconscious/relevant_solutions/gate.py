@@ -2,12 +2,14 @@
 
 The records index scores every request against some solution, so a turn that is not about any of them still gets a ranked list; a pass on
 such a list costs model calls for nothing. The default threshold was fixed from the hub's 62 relevance cases before any chat run was
-measured, by one rule: the lowest records-index score at which a returned solution is gold at least half the time (73: precision 0.50,
-55 of the 63 gold solutions kept, 58 of 62 cases with at least one solution kept). Scores are the records index's own units, so a consumer
-whose records differ in size may fix its own threshold from its own cases by the same rule (``threshold_from_cases``). Standard library."""
+measured, by one rule: the lowest records-index score at which a returned solution is gold at least half the time. The score is in the records
+index's own units and grows with the length of the specification text, so the value is derived data: it is fixed again by the same rule whenever
+the records' text has grown or been rewritten (73 on 2026-11-08, with 55 of the 63 gold solutions kept; 88 on 2026-12-14 after the specifications
+were rewritten: precision 0.50, 47 of the 78 gold solutions kept, 56 of 62 cases with at least one solution kept, 94 solutions returned). A
+consumer whose records differ in size may fix its own threshold from its own cases by the same rule (``threshold_from_cases``). Standard library."""
 from typing import Any, Iterable, List, Mapping, Sequence, Tuple
 
-DEFAULT_MIN_SCORE = 73.0
+DEFAULT_MIN_SCORE = 88.0
 
 
 def selected(found: Sequence[Mapping[str, Any]], min_score: float = DEFAULT_MIN_SCORE) -> List[Mapping[str, Any]]:
