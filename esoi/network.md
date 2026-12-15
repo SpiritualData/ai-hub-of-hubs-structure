@@ -542,10 +542,10 @@ project that uses both hands ESOI the callers this package exports.
 ### `hubofhubs/intelligence/subconscious/neural_pathways`
 - Problem, Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - Ideal, Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- Solution, Neural Pathways (`neural-pathways`): Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
-  - Approach: Learn from a log of earlier requests which steps repeatedly served an answer, offer them for a similar request, and say which may run ahead because they change nothing.
+- Solution, Neural Pathways (`neural-pathways`): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
+  - Approach: Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.
   - Next milestone: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways). [metric-neural-pathways@tier-2]
-  - Implementations: no_pathway (baseline), strengthened_paths (selected)
+  - Implementations: no_pathway (baseline), strengthened_paths, matched_paths (selected)
 - Metric, Offered steps are the steps the request needed (`metric-neural-pathways`): The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
 
 ### `hubofhubs/intelligence/subconscious/relevant_solutions`

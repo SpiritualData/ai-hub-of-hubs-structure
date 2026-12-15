@@ -37,7 +37,7 @@
 
 ### research-freshness-reader
 
-<!-- esoi-base: name=73a32341 description=64323689 purpose=42e0408b approach=7a139a88 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=910e48d0 parameters=a8a38039 inputs=0b64294f outputs=8b51287c effects=903ea500 problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 usage_notes=7894080d interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
+<!-- esoi-base: name=73a32341 description=64323689 purpose=42e0408b approach=7a139a88 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=910e48d0 parameters=a8a38039 inputs=0b64294f outputs=8b51287c effects=903ea500 usage_notes=7894080d problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
 
 > Chosen now: [Registry date scan](#research-freshness-readerregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
 
@@ -65,6 +65,8 @@
 
 **Effects**: None.
 
+**Usage notes**: The default arm needs nothing from the consumer.
+
 **Problem ids**:
 - [HP3](../../../SPECS.md#hp3) (Picks go out of date)
 - [hprob-research-dates-are-read-by-hand](#hprob-research-dates-are-read-by-hand) (Research dates read by hand)
@@ -78,8 +80,6 @@
 **Implementations**:
 - [registry_scan](#research-freshness-readerregistry_scan) (Registry date scan)
 
-**Usage notes**: The default arm needs nothing from the consumer.
-
 **Interface name**: FreshnessReading
 
 **Selected**: [registry_scan](#research-freshness-readerregistry_scan) (Registry date scan)
@@ -88,7 +88,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver, Delegates to.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver, Delegates to.
 
 ## Implementations
 

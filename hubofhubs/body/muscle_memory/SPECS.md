@@ -60,7 +60,7 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=53afd562 inputs=44835eca outputs=b0422df1 effects=bcefdcbc problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab usage_notes=7d74249e interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
+<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=53afd562 inputs=44835eca outputs=b0422df1 effects=bcefdcbc usage_notes=7d74249e problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
 
 > Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -94,6 +94,8 @@
 
 **Effects**: The steps of a confirmed operation are run through the system's own governed path. One or two small model calls.
 
+**Usage notes**: A step that needs the person's consent is never run directly: the request goes to the Mind, where the person is asked.
+
 **Problem ids**:
 - [hprob-common-request-replanned-each-time](#hprob-common-request-replanned-each-time) (A common request is planned from scratch each time)
 
@@ -108,8 +110,6 @@
 - [labeled_examples](#muscle-memorylabeled_examples) (Nearest labeled examples)
 - [confirmed_recall](#muscle-memoryconfirmed_recall) (Candidates confirmed by a model)
 - [carried_out](#muscle-memorycarried_out) (Confirmed operation carried out directly)
-
-**Usage notes**: A step that needs the person's consent is never run directly: the request goes to the Mind, where the person is asked.
 
 **Interface name**: Practicing
 
@@ -126,7 +126,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

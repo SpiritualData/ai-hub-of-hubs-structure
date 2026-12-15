@@ -60,7 +60,7 @@
 
 ### response-quality
 
-<!-- esoi-base: name=d76061a6 description=313e15da purpose=65b267d0 approach=88918557 out_of_scope=80bb344c measures_of_success=52b4d500 milestones=e0d244a5 parameters=903ea500 inputs=350c24fa outputs=c0677158 effects=7d9e2234 problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c usage_notes=8dd6d998 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=bba2edb6 -->
+<!-- esoi-base: name=d76061a6 description=313e15da purpose=65b267d0 approach=88918557 out_of_scope=80bb344c measures_of_success=52b4d500 milestones=e0d244a5 parameters=903ea500 inputs=350c24fa outputs=c0677158 effects=7d9e2234 usage_notes=8dd6d998 problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=bba2edb6 -->
 
 > Chosen now: [Links held to their evidence](#response-qualityevidence_check) (it is the one selected). [Day counts that match the calendar](#response-qualitydate_arithmetic) is a challenger at free.
 
@@ -90,6 +90,8 @@
 
 **Effects**: None beyond the judgement it returns.
 
+**Usage notes**: Give the same criteria to every piece of work that is to be compared, and ask for a rater who did not write the work when the judgement must be objective.
+
 **Problem ids**:
 - [hprob-answers-outrun-their-evidence](../../SPECS.md#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
 - [hprob-one-quality-standard-for-everyone](#hprob-one-quality-standard-for-everyone) (Quality judged by one fixed standard)
@@ -110,8 +112,6 @@
 - [grounded_figures](#response-qualitygrounded_figures) (Figures held to their evidence)
 - [levelled_rating](#response-qualitylevelled_rating) (Rating on a stated scale)
 
-**Usage notes**: Give the same criteria to every piece of work that is to be compared, and ask for a rater who did not write the work when the judgement must be objective.
-
 **Interface name**: ResponseJudging
 
 **Selected**: [evidence_check](#response-qualityevidence_check) (Links held to their evidence)
@@ -127,7 +127,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

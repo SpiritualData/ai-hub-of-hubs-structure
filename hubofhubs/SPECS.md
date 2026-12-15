@@ -608,11 +608,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Usage notes.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
 
 ### the-self
 
-<!-- esoi-base: name=6a50fb64 description=d1a87e77 purpose=a79273be approach=fa45aace out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=13921115 outputs=7f4b2f44 effects=d0c533cd problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae usage_notes=205aeb36 interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=b893b95e -->
+<!-- esoi-base: name=6a50fb64 description=d1a87e77 purpose=a79273be approach=fa45aace out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=13921115 outputs=7f4b2f44 effects=d0c533cd usage_notes=205aeb36 problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f change_driver=052fa949 delegates_to=b3e8d465 milestones_sentence=b893b95e -->
 
 > Chosen now: [The parts working as one whole](self/SPECS.md#self) (it is the one selected).
 
@@ -644,6 +644,8 @@
 
 **Effects**: A record of the run is kept for every request.
 
+**Usage notes**: Ask it for a response to a request, or for a report of which parts are in place and working.
+
 **Problem ids**:
 - [HP1](#hp1) (Parts re-glued by every team)
 - [HP4](#hp4) (Wired to one hub)
@@ -663,8 +665,6 @@
 - [self](self/SPECS.md#self) (The parts working as one whole)
 - [hand_wired_agent_framework](#the-selfhand_wired_agent_framework) (Hand-wired general agent framework)
 
-**Usage notes**: Ask it for a response to a request, or for a report of which parts are in place and working.
-
 **Interface name**: SelfAnswering
 
 **Selected**: [self](self/SPECS.md#self) (The parts working as one whole)
@@ -681,7 +681,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty.
 
 ### the-body
 
@@ -742,7 +742,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Usage notes.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
 
 ### the-intelligence
 
@@ -804,7 +804,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Usage notes.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
 
 ### the-consciousness
 
@@ -864,7 +864,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Usage notes.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Usage notes, Application question, Application answer, Certainty.
 
 ## Implementations
 

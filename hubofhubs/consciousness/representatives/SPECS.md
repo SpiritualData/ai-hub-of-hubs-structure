@@ -8,7 +8,7 @@
 
 ### representatives
 
-<!-- esoi-base: name=adf62c91 description=2fdd2eab purpose=fe38ce02 approach=7ab4220e out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=44c88c63 parameters=903ea500 inputs=f8f14bcc outputs=e3834a07 effects=f798d6d9 problem_ids=0da382c3 ideal_ids=12c137d8 metric_ids=0da8c35c implementations=0f30a744 usage_notes=744660f9 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c delegates_to=1edc87a7 milestones_sentence=7d650a32 -->
+<!-- esoi-base: name=adf62c91 description=2fdd2eab purpose=fe38ce02 approach=7ab4220e out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=44c88c63 parameters=903ea500 inputs=f8f14bcc outputs=e3834a07 effects=f798d6d9 usage_notes=744660f9 problem_ids=0da382c3 ideal_ids=12c137d8 metric_ids=0da8c35c implementations=0f30a744 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c delegates_to=1edc87a7 milestones_sentence=7d650a32 -->
 
 > Chosen now: [Declared authority](#representativesdeclared_authority) (it is the one selected).
 
@@ -38,6 +38,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("representatives", "")` returns the representative's authority, data scope and preferences. In a person's words it is asked for as: answer or write as me, in my voice or my style, on my behalf, with my authority, the way I would say it; or speak as a named character. Words: people see this as an AI Representative (short form AI rep); its persona is the instruction and character text it carries. A request that names no representative gets the built-in General assistant, a character with no person and the least authority, so an answer always has a real identity.
+
 **Problem ids**:
 - [hprob-ai-treats-every-person-alike](../../SPECS.md#hprob-ai-treats-every-person-alike) (Every person treated alike)
 - [hprob-ai-asks-on-one-fixed-rule](../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
@@ -56,8 +58,6 @@
 **Implementations**:
 - [declared_authority](#representativesdeclared_authority) (Declared authority)
 
-**Usage notes**: `hubofhubs.run("representatives", "")` returns the representative's authority, data scope and preferences. In a person's words it is asked for as: answer or write as me, in my voice or my style, on my behalf, with my authority, the way I would say it; or speak as a named character. Words: people see this as an AI Representative (short form AI rep); its persona is the instruction and character text it carries. A request that names no representative gets the built-in General assistant, a character with no person and the least authority, so an answer always has a real identity.
-
 **Interface name**: Representing
 
 **Selected**: [declared_authority](#representativesdeclared_authority) (Declared authority)
@@ -73,7 +73,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

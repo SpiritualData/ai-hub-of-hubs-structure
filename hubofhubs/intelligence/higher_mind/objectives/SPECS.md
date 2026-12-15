@@ -8,7 +8,7 @@
 
 ### live-objectives
 
-<!-- esoi-base: name=eba92953 description=86e65b3e purpose=9cc5f949 approach=7dab17b6 out_of_scope=9ce46e02 measures_of_success=80000293 milestones=ed102fa8 parameters=903ea500 inputs=20197570 outputs=ffb1fe72 effects=adec2a7d problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=313b2645 usage_notes=c220fb10 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 delegates_to=1def193c milestones_sentence=befb06ae -->
+<!-- esoi-base: name=eba92953 description=86e65b3e purpose=9cc5f949 approach=7dab17b6 out_of_scope=9ce46e02 measures_of_success=80000293 milestones=ed102fa8 parameters=903ea500 inputs=20197570 outputs=ffb1fe72 effects=adec2a7d usage_notes=c220fb10 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=313b2645 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 delegates_to=1def193c milestones_sentence=befb06ae -->
 
 > Chosen now: [Rolled-up hierarchy and word placement](#live-objectivesrolled_up) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -38,6 +38,8 @@
 
 **Effects**: Reads and writes nothing itself: the arms are pure functions of the objectives they are given, and the system keeps the store.
 
+**Usage notes**: `hubofhubs.run("live-objectives", {"objectives": [...]})` returns the hierarchy with each objective's state and progress; the `place` call puts a request under the objective it serves. In a person's words it is asked for as: keep track of my goals and milestones over weeks, work that runs for days and must survive restarts, where a long-running goal stands; durable job and workflow engines compete here.
+
 **Problem ids**:
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 
@@ -52,8 +54,6 @@
 - [flat_list](#live-objectivesflat_list) (Flat list)
 - [next_milestone](#live-objectivesnext_milestone) (Next unmet milestone)
 
-**Usage notes**: `hubofhubs.run("live-objectives", {"objectives": [...]})` returns the hierarchy with each objective's state and progress; the `place` call puts a request under the objective it serves. In a person's words it is asked for as: keep track of my goals and milestones over weeks, work that runs for days and must survive restarts, where a long-running goal stands; durable job and workflow engines compete here.
-
 **Interface name**: Objectives
 
 **Selected**: [rolled_up](#live-objectivesrolled_up) (Rolled-up hierarchy and word placement)
@@ -67,7 +67,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

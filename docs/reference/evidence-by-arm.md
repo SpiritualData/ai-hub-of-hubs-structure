@@ -175,8 +175,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | model_quality_aime | gpt_5_mini | 30 | 90.0% (74.4% to 96.5%), 27/30 | $0.01458 | 44.9 (median) | complementary arm, not ranked | none recorded |
 | model_quality_aime | gpt_5_nano | 30 | 66.7% (48.8% to 80.8%), 20/30 | $0.006135 | 25.7 (median) | complementary arm, not ranked | none recorded |
 | muscle_memory | declared_operations (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |
-| neural_pathways | strengthened_paths (selected) | 28 | 100.0% (87.9% to 100.0%), 28/28 | $0 | 0 (median) | selected | none recorded |
-| neural_pathways | no_pathway | 28 | 28.6% (15.3% to 47.1%), 8/28 | $0 | 0 (median) | ahead of no_pathway (two-sided sign test p=1.91e-06) | none recorded |
+| neural_pathways | matched_paths (selected) | 48 | 89.6% (77.8% to 95.5%), 43/48 | 2.23 model calls (no price) | 0.1 (median) | selected | none recorded |
+| neural_pathways | no_pathway | 48 | 41.7% (28.8% to 55.7%), 20/48 | $0 | 0 (median) | ahead of no_pathway (two-sided McNemar p=3.05e-05) | none recorded |
+| neural_pathways | strengthened_paths | 48 | 81.2% (68.1% to 89.8%), 39/48 | $0 | 0 (median) | ahead of strengthened_paths, not significant (two-sided McNemar p=0.344) | none recorded |
 | plain_install | front_door (selected) | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0.35 (median) | selected | none recorded |
 | plain_install | real_login | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0.45 (median) | identical to real_login on all 10 cases | none recorded |
 | prioritization | stated_fields (selected) | 34 | 100.0% (89.8% to 100.0%), 34/34 | $0 | 0 (median) | selected | none recorded |

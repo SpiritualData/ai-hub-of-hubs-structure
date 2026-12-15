@@ -60,35 +60,41 @@
 
 ### neural-pathways
 
-<!-- esoi-base: name=9002fade description=0a246881 purpose=d31fc718 approach=a3e12ff7 out_of_scope=2beb7ae5 measures_of_success=a4ea2e83 milestones=d9db73bc parameters=103ebe42 inputs=eac7631e outputs=101c31c8 effects=cf6a37a1 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=68d33b9e usage_notes=646b6820 interface_name=d7707a07 selected=0f71235b authoritative_metric_id=fe32fdd7 delegates_to=74071af3 milestones_sentence=1e88f731 -->
+<!-- esoi-base: name=9002fade description=07884d6c purpose=11942768 approach=540d1a63 out_of_scope=2beb7ae5 measures_of_success=97f2ac5a milestones=61847ef1 parameters=103ebe42 inputs=0aca780f outputs=101c31c8 effects=cf6a37a1 usage_notes=646b6820 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=561b9380 interface_name=d7707a07 selected=d7ea6f23 authoritative_metric_id=fe32fdd7 delegates_to=6da159db milestones_sentence=b730c37e -->
 
-> Chosen now: [Strengthened paths](#neural-pathwaysstrengthened_paths) (it is the one selected and the metric determines it best, 28 of 28 cases).
+> Chosen now: [Paths matched by meaning](#neural-pathwaysmatched_paths) (it is the one selected and the metric determines it best, 43 of 48 cases).
 
 **Name**: Neural Pathways
 
-**Description**: Learns from what earlier requests did: for a request, offers the steps (context reads and tool calls) that similar earlier requests took and that served an answer which met its goal, strengthened by repeated success and fading with disuse. A path used often conducts faster and an unused path is pruned.
+**Description**: Before the Mind plans, the information a request needs is already gathered: the reads that earlier requests like it needed, and the reads a system declares for requests like it, found by nearness in meaning and run ahead because they change nothing. A path used often conducts faster, an unused path is pruned, and a new system is fast from its first day.
 
-**Purpose**: Make common context gathering and tool calls faster and more reliable by offering the steps similar earlier requests took when they succeeded.
+**Purpose**: Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 
-**Approach**: Learn from a log of earlier requests which steps repeatedly served an answer, offer them for a similar request, and say which may run ahead because they change nothing.
+**Approach**: Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.
 
 **Out of scope**: Running the steps (the consumer runs reads through its own read executor, and a mutating tool call is never run by this part, only offered), storing the log (the consumer passes it in), offering items such as cards (Intuition does that), answering a query with cards and file units (Context Retriever does that), declaring operations (Muscle Memory does that) and deciding whether to use a step (the Mind does that). Justification against each sibling: Intuition offers items for a request, this part offers steps to take; Context Retriever answers a query with cards and file units, this part says which reads and tool calls were usually made; Focus Context picks the notes of a named focus, this part has no focus; Local File Context makes the files of a working folder usable, this part reads no file; Relevant Solutions names the solutions a request concerns, this part names steps. Outside the Subconscious, Learning is the hub's own research upkeep, and Muscle Memory declares operations where this part learns them.
 
-**Measures of success**: The offered steps match the steps a held-out request actually needed (precision and recall), and nothing from failed, faded, single, dissimilar or out-of-scope runs is offered.
+**Measures of success**: The offered steps match the steps a held-out request needed (precision and recall), also when it is worded unlike any earlier request or the log is empty; nothing from failed, faded, single, dissimilar or out-of-scope runs is offered; and on a real system, the seconds and planned calls of a request with its reads gathered ahead against the same request without.
 
 **Milestones**:
 - steps-offered-steps [metric=metric-neural-pathways@tier-2]
   - **Sentence**: The steps offered are the steps a held-out request needed, with no step from a failed run, a faded path, a single exploration, a dissimilar request or another scope (metric-neural-pathways).
 - log-and-read-ahead [metric=metric-neural-pathways@tier-2]
   - **Sentence**: The log of earlier requests and the choice of steps safe to run ahead are held here, proven on scripted logs with a file store.
+- gathered-ahead-by-meaning [metric=metric-neural-pathways@tier-3]
+  - **Sentence**: A request worded unlike any earlier one is still offered the reads it needs, and a system with an empty log is offered its declared reads, with a real embedder.
+- analytical-requests-faster [metric=metric-neural-pathways@tier-3]
+  - **Sentence**: On one real system, requests that need several pieces of information are answered in fewer seconds and fewer planned calls with the reads gathered ahead than without, and as rightly.
 
 **Parameters**: The log of earlier requests (request, steps with kind, name and args, met, age_days, scope_tags), the tags of this turn, a request and a limit.
 
-**Inputs**: A request in words, the consumer's log of earlier requests and the scope tags of the turn.
+**Inputs**: A request in words, the consumer's log of earlier requests, the scope tags of the turn, the read operations the system declares, and a search by meaning over both.
 
 **Outputs**: Steps best first: kind (read or tool), name, args as recorded, strength, seen (how many similar requests that met their goal took it) and why.
 
 **Effects**: Reads only the log it is given; writes nothing, runs nothing and makes no model call.
+
+**Usage notes**: `hubofhubs.run("neural-pathways", {"request": "what is on my schedule tomorrow?"})` returns steps; the consumer passes its log as `history` and the turn's tags as `scope_tags`, runs the `read` steps through its own read executor before the Mind plans, and shows the `tool` steps as a hint. The Subconscious calls it as a supporting step that cannot fail the answer.
 
 **Problem ids**:
 - [hprob-common-steps-rediscovered-each-request](#hprob-common-steps-rediscovered-each-request) (Common steps are rediscovered for each request)
@@ -102,12 +108,11 @@
 **Implementations**:
 - [strengthened_paths](#neural-pathwaysstrengthened_paths) (Strengthened paths)
 - [no_pathway](#neural-pathwaysno_pathway) (No pathway)
-
-**Usage notes**: `hubofhubs.run("neural-pathways", {"request": "what is on my schedule tomorrow?"})` returns steps; the consumer passes its log as `history` and the turn's tags as `scope_tags`, runs the `read` steps through its own read executor before the Mind plans, and shows the `tool` steps as a hint. The Subconscious calls it as a supporting step that cannot fail the answer.
+- [matched_paths](#neural-pathwaysmatched_paths) (Paths matched by meaning)
 
 **Interface name**: Pathing
 
-**Selected**: [strengthened_paths](#neural-pathwaysstrengthened_paths) (Strengthened paths)
+**Selected**: [matched_paths](#neural-pathwaysmatched_paths) (Paths matched by meaning)
 
 **Authoritative metric id**: [metric-neural-pathways](#metric-neural-pathways) (Offered steps are the steps the request needed)
 
@@ -115,10 +120,11 @@
 - [intuition](../intuition/SPECS.md#intuition) (Intuition)
 - [context-retriever](../context_retriever/SPECS.md#context-retriever) (Context Retriever)
 - [muscle-memory](../../../body/muscle_memory/SPECS.md#muscle-memory) (Muscle Memory)
+- [example-matching](../../../body/example_matching/SPECS.md#example-matching) (Example Matching)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 
@@ -138,6 +144,25 @@
 
 **Artifacts**:
 - [hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py](strengthened_paths.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
+
+### neural-pathways:matched_paths
+
+<!-- esoi-base: solution_id=507c4b23 name=3e1cf0e6 description=327281e7 advantages=65ea374e disadvantages=66577193 artifacts=f27bb4df -->
+
+**Solution id**: [neural-pathways](#neural-pathways) (Neural Pathways)
+
+**Name**: Paths matched by meaning
+
+**Description**: Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
+
+**Advantages**: A request worded unlike any earlier one still gets its reads, and a system with an empty log gets its declared reads from the first request.
+
+**Disadvantages**: Needs an embedding of the request on every turn, and a read that is near in meaning yet unneeded costs a wasted call.
+
+**Artifacts**:
+- [hubofhubs/intelligence/subconscious/neural_pathways/matched_paths.py](matched_paths.py)
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent, Baseline.
 
@@ -168,7 +193,7 @@
 
 ### metric-neural-pathways
 
-<!-- esoi-base: name=c04cb85a purpose=8174da81 record=c237de80 limitations=abcd9316 cascading_conditionals=d0d53fab cascading_conditionals_when=b5f1fe58 solution_ids=507c4b23 ideal_ids=b4fa8cae command=d40134b8 parent_metric_ids=991da9df -->
+<!-- esoi-base: name=c04cb85a purpose=8174da81 record=c237de80 limitations=694309a1 cascading_conditionals=9a81c824 cascading_conditionals_when=1ba3dd09 solution_ids=507c4b23 ideal_ids=b4fa8cae command=d40134b8 parent_metric_ids=991da9df -->
 
 **Name**: Offered steps are the steps the request needed
 
@@ -176,11 +201,15 @@
 
 **Record**: Twenty-eight invented neutral cases (evaluation/neural_pathways/build_cases.py, source tag invented-neutral) built from a synthetic history of a made-up calendar-and-tasks app and a made-up notes app, four domains of seven kinds: repeated, single (one exploration is not replayed), fading, failed (a failed run's steps are not offered), dissimilar (nothing leaks), scope (another project's steps are not offered) and strengthened (a step taken by more requests is offered with a rival). Per case the F1 of the offered steps (kind, name and canonical arguments) against the steps the held-out request needed, equal weight on precision and recall, fixed before any arm was scored; a case that needs nothing scores 1 for offering nothing. A case passes at F1 0.8. One number: the share of cases passed; details carry mean precision, mean recall and the share per kind.
 
-**Limitations**: Invented history: a consumer's real log and wording would test the half-life, the floor and the minimum support; the number is accuracy only and the balance in esoi.toml records that both arms are free and local.
+**Limitations**: Invented history: a consumer's real log and wording would test the half-life, the floor and the minimum support; the number is accuracy only and the balance in esoi.toml records that both arms are free and local. Seconds saved depend on the system the reads run in, so they are compared on one system at a time.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
   - **When**: the arms that call no model were recorded on the same cases
+- embedded [sample=full | real=yes | gate=competitive | tier=3]
+  - **When**: the free arms are recorded: the arm that matches by meaning runs once on every case with a real embedder, which costs under one cent
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the cases pass: requests that need several pieces of information run on one real system with reads gathered ahead and without, and the intent owner reads the seconds, the calls and the answers
 
 **Solution ids**:
 - [neural-pathways](#neural-pathways) (Neural Pathways)

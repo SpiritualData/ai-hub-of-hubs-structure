@@ -8,7 +8,7 @@
 
 ### role-understanding
 
-<!-- esoi-base: name=2db48e76 description=1c0779c6 purpose=ea4342e9 approach=e452b8b4 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=3bed7480 parameters=903ea500 inputs=23ab19db outputs=025a36bf effects=df3132ce problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f usage_notes=a782e37c interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 delegates_to=1ca89e86 milestones_sentence=fb3c5062 -->
+<!-- esoi-base: name=2db48e76 description=1c0779c6 purpose=ea4342e9 approach=e452b8b4 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=3bed7480 parameters=903ea500 inputs=23ab19db outputs=025a36bf effects=df3132ce usage_notes=a782e37c problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 delegates_to=1ca89e86 milestones_sentence=fb3c5062 -->
 
 > Chosen now: [Role checked against the part's calls](#role-understandingchecked_role) (it is the one selected and the metric determines it best, 13 of 13 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads the hub's records and the code of the part it states a role for; writes nothing and calls no other part.
 
+**Usage notes**: Two arms: the recorded role, and the role checked against the part's calls; selected by the metric.
+
 **Problem ids**:
 - [hprob-parts-forget-their-role](../SPECS.md#hprob-parts-forget-their-role) (Parts forget their role)
 
@@ -49,8 +51,6 @@
 - [recorded_role](#role-understandingrecorded_role) (Role as the record states it)
 - [checked_role](#role-understandingchecked_role) (Role checked against the part's calls)
 
-**Usage notes**: Two arms: the recorded role, and the role checked against the part's calls; selected by the metric.
-
 **Interface name**: RoleUnderstanding
 
 **Selected**: [checked_role](#role-understandingchecked_role) (Role checked against the part's calls)
@@ -62,7 +62,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

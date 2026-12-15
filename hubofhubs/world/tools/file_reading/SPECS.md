@@ -8,7 +8,7 @@
 
 ### read-files
 
-<!-- esoi-base: name=0aa7047e description=29f0c03a purpose=ae7880f7 approach=1113c411 out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=37188192 outputs=5c9aa054 effects=f44ec15e problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 usage_notes=35a1090b interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 delegates_to=4fe70674 milestones_sentence=a43a464f -->
+<!-- esoi-base: name=0aa7047e description=29f0c03a purpose=ae7880f7 approach=1113c411 out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=37188192 outputs=5c9aa054 effects=f44ec15e usage_notes=35a1090b problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 delegates_to=4fe70674 milestones_sentence=a43a464f -->
 
 > Chosen now: [Folder reader](#read-filesfolder_reader) (it is the one selected).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads the folder; writes nothing.
 
+**Usage notes**: `hubofhubs.run("read-files", {"root": ".", "paths": []})` reads the text files of a folder.
+
 **Problem ids**:
 - [hprob-each-product-wires-its-own-tools](../SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
 
@@ -48,8 +50,6 @@
 **Implementations**:
 - [folder_reader](#read-filesfolder_reader) (Folder reader)
 
-**Usage notes**: `hubofhubs.run("read-files", {"root": ".", "paths": []})` reads the text files of a folder.
-
 **Interface name**: FileReading
 
 **Selected**: [folder_reader](#read-filesfolder_reader) (Folder reader)
@@ -61,7 +61,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -136,7 +136,7 @@
 
 ### terminal-session
 
-<!-- esoi-base: name=8660b4b4 description=295d049f purpose=663aad09 approach=52cfa1c4 out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=695161be tags=abf43603 parameters=903ea500 inputs=58b36e15 outputs=37b2f8e5 effects=32b8cc78 problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 usage_notes=acbec03f interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 change_driver=9dfb767b delegates_to=140bedbf milestones_sentence=6002d784 -->
+<!-- esoi-base: name=8660b4b4 description=295d049f purpose=663aad09 approach=52cfa1c4 out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=695161be tags=abf43603 parameters=903ea500 inputs=58b36e15 outputs=37b2f8e5 effects=32b8cc78 usage_notes=acbec03f problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 change_driver=9dfb767b delegates_to=140bedbf milestones_sentence=6002d784 -->
 
 > Chosen now: [opencode client session (the stock opencode terminal draws the hub over its o...](#terminal-sessionopencode_client_session) (it is the one selected). [Textual session (full-screen terminal)](#terminal-sessiontextual_session) is a challenger at free.
 
@@ -168,6 +168,8 @@
 
 **Effects**: Runs the harness in a thread, reads keys (Escape, Ctrl-C, lines), writes to the stream it is given, and redraws in place only on a terminal.
 
+**Usage notes**: Contract: hubofhubs/consciousness/ai_session_experience/session_events.py. The command: hubofhubs/consciousness/ai_session_experience/terminal_experience/work.py (`ahohs work`, bare `ahohs`). Demo with no model: python -m hubofhubs.consciousness.ai_session_experience.terminal_experience.live --demo loop. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
+
 **Problem ids**:
 - [hprob-the-hub-runs-one-input-at-a-time-from-a-command-line](#hprob-the-hub-runs-one-input-at-a-time-from-a-command-line) (The hub runs one input per command)
 - [hprob-the-same-update-is-shown-twice-while-the-ai-works](#hprob-the-same-update-is-shown-twice-while-the-ai-works) (The same update is shown twice while the AI works)
@@ -192,8 +194,6 @@
 - [adopted_session](#terminal-sessionadopted_session) (Adopted session (the interface of an existing terminal agent))
 - [opencode_client_session](#terminal-sessionopencode_client_session) (opencode client session (the stock opencode terminal draws the hub over its o...)
 
-**Usage notes**: Contract: hubofhubs/consciousness/ai_session_experience/session_events.py. The command: hubofhubs/consciousness/ai_session_experience/terminal_experience/work.py (`ahohs work`, bare `ahohs`). Demo with no model: python -m hubofhubs.consciousness.ai_session_experience.terminal_experience.live --demo loop. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
-
 **Interface name**: Conversing
 
 **Selected**: [opencode_client_session](#terminal-sessionopencode_client_session) (opencode client session (the stock opencode terminal draws the hub over its o...)
@@ -207,7 +207,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty.
 
 ## Implementations
 

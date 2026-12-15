@@ -60,7 +60,7 @@
 
 ### assembler
 
-<!-- esoi-base: name=8ae5ed28 description=dd38cc8d purpose=9161cfe7 approach=beeec07e out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=8102c12b parameters=903ea500 inputs=1da02d70 outputs=c713a5c8 effects=f798d6d9 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 usage_notes=feba1654 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 delegates_to=80b67de9 milestones_sentence=2d1411f8 -->
+<!-- esoi-base: name=8ae5ed28 description=dd38cc8d purpose=9161cfe7 approach=beeec07e out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=8102c12b parameters=903ea500 inputs=1da02d70 outputs=c713a5c8 effects=f798d6d9 usage_notes=feba1654 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 delegates_to=80b67de9 milestones_sentence=2d1411f8 -->
 
 > Chosen now: [One-call assembly of the whole hub](#assemblerzero_config) (it is the one selected).
 
@@ -92,6 +92,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("assembler", {})` reports the coverage of the hub from the environment it is given.
+
 **Problem ids**:
 - [HP1](../../SPECS.md#hp1) (Parts re-glued by every team)
 - [HP5](../../SPECS.md#hp5) (Parts not judged by what they add to the whole)
@@ -116,8 +118,6 @@
 **Implementations**:
 - [zero_config](#assemblerzero_config) (One-call assembly of the whole hub)
 
-**Usage notes**: `hubofhubs.run("assembler", {})` reports the coverage of the hub from the environment it is given.
-
 **Interface name**: WholeAnswering
 
 **Selected**: [zero_config](#assemblerzero_config) (One-call assembly of the whole hub)
@@ -129,7 +129,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

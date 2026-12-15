@@ -8,7 +8,7 @@
 
 ### planner
 
-<!-- esoi-base: name=38581d18 description=74e28510 purpose=fcaebb2b approach=e358c8bf out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 parameters=903ea500 inputs=ea3bf573 outputs=06475a0f effects=f798d6d9 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac usage_notes=1de72971 interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 delegates_to=78cddffa milestones_sentence=55ba183b -->
+<!-- esoi-base: name=38581d18 description=74e28510 purpose=fcaebb2b approach=e358c8bf out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 parameters=903ea500 inputs=ea3bf573 outputs=06475a0f effects=f798d6d9 usage_notes=1de72971 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 delegates_to=78cddffa milestones_sentence=55ba183b -->
 
 > Chosen now: [Split and route by cues](#plannercue_router) (it is the one selected and the metric determines it best, 67 of 105 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("planner", {"request": ...})` returns the pieces.
+
 **Problem ids**:
 - [hprob-one-prompt-carries-every-instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction) (One prompt carries every instruction)
 
@@ -50,8 +52,6 @@
 - [one_piece](#plannerone_piece) (One piece, no worker)
 - [model_planner](#plannermodel_planner) (Plan by a model)
 
-**Usage notes**: `hubofhubs.run("planner", {"request": ...})` returns the pieces.
-
 **Interface name**: Planning
 
 **Selected**: [cue_router](#plannercue_router) (Split and route by cues)
@@ -64,7 +64,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -8,7 +8,7 @@
 
 ### esoi-application
 
-<!-- esoi-base: name=eabd5794 description=362ae60e purpose=ef78550f approach=ed104934 out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 parameters=903ea500 inputs=ad7a99ed outputs=9898ae72 effects=a69ea06c problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=14ff016c implementations=c1fd3e07 usage_notes=666ac492 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c delegates_to=5e205189 milestones_sentence=ca1b22da -->
+<!-- esoi-base: name=eabd5794 description=362ae60e purpose=ef78550f approach=ed104934 out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 parameters=903ea500 inputs=ad7a99ed outputs=9898ae72 effects=a69ea06c usage_notes=666ac492 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=14ff016c implementations=c1fd3e07 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c delegates_to=5e205189 milestones_sentence=ca1b22da -->
 
 > Chosen now: [Record field edit](#esoi-applicationrecord_field_edit) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -38,6 +38,8 @@
 
 **Effects**: Edits the records at the records location it was given (a RecordsSource: tables in memory by default, the rows of a service for a consumer that keeps them there); writing in-memory tables back to files is the caller's.
 
+**Usage notes**: Construct with the records as `{table: {id: row}}` (problems, ideals, solutions, implementations, metrics, profiles), or with a `source` (a RecordsSource: `read(subject)` and `apply(edit)`) that says where the consumer's records live; call `apply` with a change from Feedback Learning or an `edit` of the same shape: a field edit (`spec_edit`, `metric_edit`, `problem_edit`, `ideal_edit`, `implementation_edit`, `quality_profile_edit`), or an ensure-one addition (`record_add` with a table, a key and fields; `milestone_add` with a solution, the milestone sentence and its metric). A result is applied, proposed (held for approval, not done) or refused with the reason.
+
 **Problem ids**:
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 
@@ -51,8 +53,6 @@
 - [record_field_edit](#esoi-applicationrecord_field_edit) (Record field edit)
 - [append_to_description](#esoi-applicationappend_to_description) (Append to description)
 
-**Usage notes**: Construct with the records as `{table: {id: row}}` (problems, ideals, solutions, implementations, metrics, profiles), or with a `source` (a RecordsSource: `read(subject)` and `apply(edit)`) that says where the consumer's records live; call `apply` with a change from Feedback Learning or an `edit` of the same shape: a field edit (`spec_edit`, `metric_edit`, `problem_edit`, `ideal_edit`, `implementation_edit`, `quality_profile_edit`), or an ensure-one addition (`record_add` with a table, a key and fields; `milestone_add` with a solution, the milestone sentence and its metric). A result is applied, proposed (held for approval, not done) or refused with the reason.
-
 **Interface name**: EsoiApplying
 
 **Selected**: [record_field_edit](#esoi-applicationrecord_field_edit) (Record field edit)
@@ -65,7 +65,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

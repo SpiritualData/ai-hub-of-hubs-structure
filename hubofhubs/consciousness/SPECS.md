@@ -331,7 +331,7 @@
 
 ### ai-session-experience
 
-<!-- esoi-base: name=fb68ff55 description=24938722 purpose=6a1f55b2 approach=56ebc8c8 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=903ea500 inputs=45c0a960 outputs=6059da94 effects=935a0ee4 problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d usage_notes=647feebc interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 change_driver=8ee69761 delegates_to=bb806674 milestones_sentence=850c279f -->
+<!-- esoi-base: name=fb68ff55 description=24938722 purpose=6a1f55b2 approach=56ebc8c8 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=903ea500 inputs=45c0a960 outputs=6059da94 effects=935a0ee4 usage_notes=647feebc problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 change_driver=8ee69761 delegates_to=bb806674 milestones_sentence=850c279f -->
 
 > Chosen now: [Working with the AI while it works](ai_session_experience/SPECS.md#ai_session_experience) (it is the one selected).
 
@@ -363,6 +363,8 @@
 
 **Effects**: None itself; its children read the records and the terminal child writes to the stream it is given.
 
+**Usage notes**: `hubofhubs.run("ai-session-experience", {"events": [...]})` returns the three views of a session. The contract (events, controls, harness adapters) is hubofhubs/consciousness/ai_session_experience/session_events.py. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
+
 **Problem ids**:
 - [hprob-a-person-cannot-work-with-the-ai-while-it-works](#hprob-a-person-cannot-work-with-the-ai-while-it-works) (A person cannot work with the AI while it works)
 
@@ -374,8 +376,6 @@
 
 **Implementations**:
 - [ai_session_experience](ai_session_experience/SPECS.md#ai_session_experience) (Working with the AI while it works)
-
-**Usage notes**: `hubofhubs.run("ai-session-experience", {"events": [...]})` returns the three views of a session. The contract (events, controls, harness adapters) is hubofhubs/consciousness/ai_session_experience/session_events.py. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
 
 **Interface name**: SessionExperiencing
 
@@ -392,7 +392,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Application question, Application answer, Certainty.
 
 ## Metrics
 

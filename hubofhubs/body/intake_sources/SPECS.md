@@ -8,7 +8,7 @@
 
 ### intake-sources
 
-<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d parameters=903ea500 inputs=38c424fc outputs=b80f6c64 effects=dc26ea6c problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e usage_notes=af72a355 interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
+<!-- esoi-base: name=af51cc89 description=9ce08a72 purpose=8b18024c approach=ca87155f out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d parameters=903ea500 inputs=38c424fc outputs=b80f6c64 effects=dc26ea6c usage_notes=af72a355 problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f delegates_to=4fe70674 milestones_sentence=fa72ad47 -->
 
 > Chosen now: [Folder of queued requests](#intake-sourcesfolder_queue) (it is the one selected).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads the declared source and removes each request it hands over.
 
+**Usage notes**: `hubofhubs.run("intake-sources", {"source": "", "limit": 10})` takes the waiting requests.
+
 **Problem ids**:
 - [hprob-requests-come-from-places-the-system-cannot-see](../../consciousness/SPECS.md#hprob-requests-come-from-places-the-system-cannot-see) (Requests from unseen places)
 - [hprob-system-context-not-declared](../SPECS.md#hprob-system-context-not-declared) (System context not declared)
@@ -49,8 +51,6 @@
 **Implementations**:
 - [folder_queue](#intake-sourcesfolder_queue) (Folder of queued requests)
 
-**Usage notes**: `hubofhubs.run("intake-sources", {"source": "", "limit": 10})` takes the waiting requests.
-
 **Interface name**: IntakeSourcing
 
 **Selected**: [folder_queue](#intake-sourcesfolder_queue) (Folder of queued requests)
@@ -62,7 +62,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

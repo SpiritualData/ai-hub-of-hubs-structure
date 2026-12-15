@@ -8,7 +8,7 @@
 
 ### metric-translation
 
-<!-- esoi-base: name=89558661 description=2ca6f27e purpose=c6d81ae9 approach=784108d4 out_of_scope=0aa19608 measures_of_success=0889530d milestones=0ead7be5 parameters=903ea500 inputs=6b0cd71a outputs=5305055a effects=f798d6d9 problem_ids=883c7c44 ideal_ids=f9bd618a metric_ids=bbc2ae50 implementations=a74ef9fe usage_notes=6f4932b1 interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 delegates_to=c8501c90 milestones_sentence=59bf0e51 -->
+<!-- esoi-base: name=89558661 description=2ca6f27e purpose=c6d81ae9 approach=784108d4 out_of_scope=0aa19608 measures_of_success=0889530d milestones=0ead7be5 parameters=903ea500 inputs=6b0cd71a outputs=5305055a effects=f798d6d9 usage_notes=6f4932b1 problem_ids=883c7c44 ideal_ids=f9bd618a metric_ids=bbc2ae50 implementations=a74ef9fe interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 delegates_to=c8501c90 milestones_sentence=59bf0e51 -->
 
 > Chosen now: [Goal record with default budget](#metric-translationgoal_record) (it is the one selected).
 
@@ -38,6 +38,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("metric-translation", {"request": ...})` returns the target, its done-standard and its budget.
+
 **Problem ids**:
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 - [hprob-judgement-built-into-each-method-and-product](../../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
@@ -53,8 +55,6 @@
 - [goal_record](#metric-translationgoal_record) (Goal record with default budget)
 - [milestone_tier](#metric-translationmilestone_tier) (Milestone sentence to metric and tier)
 
-**Usage notes**: `hubofhubs.run("metric-translation", {"request": ...})` returns the target, its done-standard and its budget.
-
 **Interface name**: MetricTranslating
 
 **Selected**: [goal_record](#metric-translationgoal_record) (Goal record with default budget)
@@ -68,7 +68,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

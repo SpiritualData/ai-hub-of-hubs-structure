@@ -60,7 +60,7 @@
 
 ### example-matching
 
-<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=d9f8c2b2 application_question=e23299a0 out_of_scope=c07ab22f measures_of_success=5a77f117 milestones=6a2398bc knowledge=f4af9dad parameters=cb5aa7c2 inputs=bb6c7fd1 outputs=0b10172f effects=7851bea7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 usage_notes=d699c10d interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=b5054dc1 -->
+<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=d9f8c2b2 out_of_scope=c07ab22f measures_of_success=5a77f117 milestones=6a2398bc knowledge=f4af9dad parameters=cb5aa7c2 inputs=bb6c7fd1 outputs=0b10172f effects=7851bea7 usage_notes=d699c10d application_question=e23299a0 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=b5054dc1 -->
 
 > Chosen now: [Vote of the nearest three](#example-matchingvoted_examples) (it is the one selected and the metric determines it best, 94 of 96 cases).
 
@@ -71,8 +71,6 @@
 **Purpose**: Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 
 **Approach**: Embed a request the same way as the labeled examples, rank each label by its nearest examples, and hold the example set to a measured share of fresh requests whose label is among the candidates.
-
-**Application question**: Which labels do your requests ask for, and where are the requests people have already made?
 
 **Out of scope**: Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
 
@@ -96,6 +94,10 @@
 
 **Effects**: One embedding of the request per search. Building examples makes one small model call per logged request.
 
+**Usage notes**: To build this for a product: (1) list the labels and what each is for; (2) run label_requests over requests already logged, where they are kept privately; (3) read example_plan for labels with fewer than eight examples and for requests no label serves; (4) add examples, through neutral_wordings where the declaration is public; (5) keep labelled requests that are not examples as test cases and run matching_report with the product's own embedder and store; (6) hand the candidates to whatever decides, such as Muscle Memory, where a model confirms one or none.
+
+**Application question**: Which labels do your requests ask for, and where are the requests people have already made?
+
 **Problem ids**:
 - [hprob-request-matched-to-examples-unmeasured](#hprob-request-matched-to-examples-unmeasured) (A request is matched to examples with nothing measured)
 
@@ -109,8 +111,6 @@
 - [nearest_example](#example-matchingnearest_example) (One nearest example)
 - [voted_examples](#example-matchingvoted_examples) (Vote of the nearest three)
 
-**Usage notes**: To build this for a product: (1) list the labels and what each is for; (2) run label_requests over requests already logged, where they are kept privately; (3) read example_plan for labels with fewer than eight examples and for requests no label serves; (4) add examples, through neutral_wordings where the declaration is public; (5) keep labelled requests that are not examples as test cases and run matching_report with the product's own embedder and store; (6) hand the candidates to whatever decides, such as Muscle Memory, where a model confirms one or none.
-
 **Interface name**: Matching
 
 **Selected**: [voted_examples](#example-matchingvoted_examples) (Vote of the nearest three)
@@ -119,7 +119,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application answer**: text` to fill one): Application answer, Certainty, Tags, Change driver, Delegates to.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver, Delegates to.
 
 ## Implementations
 

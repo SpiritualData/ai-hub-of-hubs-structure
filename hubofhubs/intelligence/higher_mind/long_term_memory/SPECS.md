@@ -8,7 +8,7 @@
 
 ### long-term-memory
 
-<!-- esoi-base: name=56980fc7 description=145c3095 purpose=9ea085b9 approach=93c499cc out_of_scope=3a42d115 measures_of_success=264e4666 milestones=71685177 parameters=903ea500 inputs=25bee386 outputs=c24fea0b effects=5f6a5b75 problem_ids=4422a169 ideal_ids=f55d5af5 metric_ids=f9cd03fd implementations=87adf60f usage_notes=6d86aa5a interface_name=0425a012 selected=b6edea32 authoritative_metric_id=f9cd03fd delegates_to=4754a917 milestones_sentence=3a15554a -->
+<!-- esoi-base: name=56980fc7 description=145c3095 purpose=9ea085b9 approach=93c499cc out_of_scope=3a42d115 measures_of_success=264e4666 milestones=71685177 parameters=903ea500 inputs=25bee386 outputs=c24fea0b effects=5f6a5b75 usage_notes=6d86aa5a problem_ids=4422a169 ideal_ids=f55d5af5 metric_ids=f9cd03fd implementations=87adf60f interface_name=0425a012 selected=b6edea32 authoritative_metric_id=f9cd03fd delegates_to=4754a917 milestones_sentence=3a15554a -->
 
 > Chosen now: [File recall](#long-term-memoryfile_recall) (it is the one selected and the metric determines it best, 24 of 25 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Retains items in a file per person or in the Card Store, and drops what is older than the retention period; recall reads only.
 
+**Usage notes**: `hubofhubs.run("long-term-memory", {"query": "rust release", "person": ""})` recalls; the consumer calls `retain` after a request with what is worth keeping. In a person's words it is asked for as: remind me what we decided or said before, what happened last time, recall an earlier conversation or note; and it is what a graph or memory product that keeps knowledge across sessions competes to be.
+
 **Problem ids**:
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 - [hprob-a-representative-forgets-its-own-past](../../../consciousness/SPECS.md#hprob-a-representative-forgets-its-own-past) (A representative forgets its own past)
@@ -52,8 +54,6 @@
 - [card_store_recall](#long-term-memorycard_store_recall) (Card Store recall)
 - [recent_window](#long-term-memoryrecent_window) (Recent window)
 
-**Usage notes**: `hubofhubs.run("long-term-memory", {"query": "rust release", "person": ""})` recalls; the consumer calls `retain` after a request with what is worth keeping. In a person's words it is asked for as: remind me what we decided or said before, what happened last time, recall an earlier conversation or note; and it is what a graph or memory product that keeps knowledge across sessions competes to be.
-
 **Interface name**: LongTermMemory
 
 **Selected**: [file_recall](#long-term-memoryfile_recall) (File recall)
@@ -66,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -37,7 +37,7 @@
 
 ### file-editing
 
-<!-- esoi-base: name=c8cf16c6 description=67be3465 purpose=785d3b6d approach=1c6ffb42 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=f33c6944 inputs=40436d6b outputs=e9dcddff effects=1e99a5d0 problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ea9c8f2c usage_notes=8f6dbd32 interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a delegates_to=30101b91 milestones_sentence=0a51a4fc -->
+<!-- esoi-base: name=c8cf16c6 description=67be3465 purpose=785d3b6d approach=1c6ffb42 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=f33c6944 inputs=40436d6b outputs=e9dcddff effects=1e99a5d0 usage_notes=8f6dbd32 problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ea9c8f2c interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a delegates_to=30101b91 milestones_sentence=0a51a4fc -->
 
 > Chosen now: [One-call file edit](#file-editingfast_edit) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -65,6 +65,8 @@
 
 **Effects**: Changes files or calls a write operation inside the writer the consumer grants; nothing changes when the arm declines.
 
+**Usage notes**: Call hubofhubs.run('file-editing', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides. No consumer in this ecosystem wires a file writer today; retiring this solution is proposed.
+
 **Problem ids**:
 - [hprob-small-edits-pay-for-an-agent](#hprob-small-edits-pay-for-an-agent) (Small edits pay for an agent)
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -80,8 +82,6 @@
 **Implementations**:
 - [fast_edit](#file-editingfast_edit) (One-call file edit)
 
-**Usage notes**: Call hubofhubs.run('file-editing', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides. No consumer in this ecosystem wires a file writer today; retiring this solution is proposed.
-
 **Interface name**: FileEditing
 
 **Selected**: [fast_edit](#file-editingfast_edit) (One-call file edit)
@@ -95,7 +95,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

@@ -37,7 +37,7 @@
 
 ### connected-system-operations
 
-<!-- esoi-base: name=01f6b3b6 description=c03a9f76 purpose=b60cf88a approach=1bbafed2 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=f33c6944 inputs=71996958 outputs=b5d2d283 effects=1e99a5d0 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 usage_notes=193d920c interface_name=d9382d5d authoritative_metric_id=d1d4915a delegates_to=f00aa833 milestones_sentence=2789a435 -->
+<!-- esoi-base: name=01f6b3b6 description=c03a9f76 purpose=b60cf88a approach=1bbafed2 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=f33c6944 inputs=71996958 outputs=b5d2d283 effects=1e99a5d0 usage_notes=193d920c problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a delegates_to=f00aa833 milestones_sentence=2789a435 -->
 
 > No implementation is selected yet.
 
@@ -67,6 +67,8 @@
 
 **Effects**: Changes files or calls a write operation inside the writer the consumer grants; nothing changes when the arm declines.
 
+**Usage notes**: Call hubofhubs.run('connected-system-operations', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides.
+
 **Problem ids**:
 - [hprob-each-system-operation-is-wired-by-hand](#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -82,8 +84,6 @@
 **Implementations**:
 - [mcp_operations](#connected-system-operationsmcp_operations) (One-call MCP write)
 
-**Usage notes**: Call hubofhubs.run('connected-system-operations', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides.
-
 **Interface name**: ConnectedOperating
 
 **Authoritative metric id**: [metric-connected-system-operations](#metric-connected-system-operations) (The operation is carried out and nothing else)
@@ -96,7 +96,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Selected, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Application question, Application answer, Certainty, Selected, Change driver.
 
 ## Implementations
 

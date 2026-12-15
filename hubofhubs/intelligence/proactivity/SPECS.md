@@ -204,7 +204,7 @@
 
 ### proactivity
 
-<!-- esoi-base: name=8526c706 description=b72aee90 purpose=bfc7d296 approach=e52c06ce out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=fbe3843d parameters=903ea500 inputs=cb466727 outputs=81584795 effects=635ff77a problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 usage_notes=72542dcf interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 delegates_to=6cc82be0 milestones_sentence=e36ec83a -->
+<!-- esoi-base: name=8526c706 description=b72aee90 purpose=bfc7d296 approach=e52c06ce out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=fbe3843d parameters=903ea500 inputs=cb466727 outputs=81584795 effects=635ff77a usage_notes=72542dcf problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 delegates_to=6cc82be0 milestones_sentence=e36ec83a -->
 
 > Chosen now: [Calendar periods and events](#proactivitycalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -232,6 +232,8 @@
 
 **Effects**: Reads the schedules it is given and the time; it starts nothing itself.
 
+**Usage notes**: `hubofhubs.run("proactivity", {"schedules": [...], "now": "2026-07-12T09:00:00Z"})` returns the due triggers; docs/how-to/build-an-autopilot-on-the-hub.md builds a whole autopilot on it. In a person's words it is asked for as: do it without being asked, remind me when it is due, run it on a schedule, check back later, keep a long-running job going in the background.
+
 **Problem ids**:
 - [hprob-system-waits-to-be-asked](#hprob-system-waits-to-be-asked) (The system only reacts)
 - [hprob-recurring-work-has-days-and-times](#hprob-recurring-work-has-days-and-times) (Recurring work falls on days and times)
@@ -256,8 +258,6 @@
 - [standing_instructions_standard](#proactivitystanding_instructions_standard) (Standing instructions standard)
 - [incoming_items_standard](#proactivityincoming_items_standard) (Incoming items standard)
 
-**Usage notes**: `hubofhubs.run("proactivity", {"schedules": [...], "now": "2026-07-12T09:00:00Z"})` returns the due triggers; docs/how-to/build-an-autopilot-on-the-hub.md builds a whole autopilot on it. In a person's words it is asked for as: do it without being asked, remind me when it is due, run it on a schedule, check back later, keep a long-running job going in the background.
-
 **Interface name**: Proactive
 
 **Selected**: [calendar_and_events](#proactivitycalendar_and_events) (Calendar periods and events)
@@ -271,7 +271,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

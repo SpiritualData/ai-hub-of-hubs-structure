@@ -8,7 +8,7 @@
 
 ### judgment-calls
 
-<!-- esoi-base: name=5a71d227 description=ca3fb237 purpose=e630b7a4 approach=b1a4defa out_of_scope=de69f398 measures_of_success=30825b56 milestones=3191fc69 parameters=903ea500 inputs=e0d58fcb outputs=6f4cc5d4 effects=f798d6d9 problem_ids=4a1b1ed9 ideal_ids=03f3ce14 metric_ids=4e170151 implementations=c8f366d4 usage_notes=92a37ee6 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 delegates_to=5e29d6b8 milestones_sentence=77228934 -->
+<!-- esoi-base: name=5a71d227 description=ca3fb237 purpose=e630b7a4 approach=b1a4defa out_of_scope=de69f398 measures_of_success=30825b56 milestones=3191fc69 parameters=903ea500 inputs=e0d58fcb outputs=6f4cc5d4 effects=f798d6d9 usage_notes=92a37ee6 problem_ids=4a1b1ed9 ideal_ids=03f3ce14 metric_ids=4e170151 implementations=c8f366d4 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 delegates_to=5e29d6b8 milestones_sentence=77228934 -->
 
 > Chosen now: [Per-person severity policy](#judgment-callsseverity_policy) (it is the one selected and it leads the metric, 72 of 72 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("judgment-calls", {"signal": {"severity": "high", "reason": "a deletion"}, "person": ""})` returns ask, proceed or decline for that person. `hubofhubs.run("judgment-calls", {"signal": {"finished": {"output": "...", "brief": "..."}}, "person": "", "context": {"ask": model_call}})` says whether the finished output needs a person (hubofhubs/consciousness/judgment_calls/finished_output.py).
+
 **Problem ids**:
 - [hprob-ai-asks-on-one-fixed-rule](../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
 
@@ -49,8 +51,6 @@
 **Implementations**:
 - [severity_policy](#judgment-callsseverity_policy) (Per-person severity policy)
 - [ask_every_time](#judgment-callsask_every_time) (Ask about every risk)
-
-**Usage notes**: `hubofhubs.run("judgment-calls", {"signal": {"severity": "high", "reason": "a deletion"}, "person": ""})` returns ask, proceed or decline for that person. `hubofhubs.run("judgment-calls", {"signal": {"finished": {"output": "...", "brief": "..."}}, "person": "", "context": {"ask": model_call}})` says whether the finished output needs a person (hubofhubs/consciousness/judgment_calls/finished_output.py).
 
 **Interface name**: JudgmentCalling
 
@@ -66,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

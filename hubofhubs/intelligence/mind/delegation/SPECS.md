@@ -60,7 +60,7 @@
 
 ### delegation
 
-<!-- esoi-base: name=a6d910ba description=4e580e22 purpose=af7139aa approach=38e9d9e6 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=08b65230 parameters=903ea500 inputs=ed29ddc7 outputs=b11005e6 effects=f798d6d9 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 usage_notes=87f08ee3 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c delegates_to=7cf75720 milestones_sentence=d964d35d -->
+<!-- esoi-base: name=a6d910ba description=4e580e22 purpose=af7139aa approach=38e9d9e6 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=08b65230 parameters=903ea500 inputs=ed29ddc7 outputs=b11005e6 effects=f798d6d9 usage_notes=87f08ee3 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c delegates_to=7cf75720 milestones_sentence=d964d35d -->
 
 > Chosen now: [Route to Tools and Science](#delegationto_tools) (it is the one selected).
 
@@ -88,6 +88,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("delegation", {"pieces": [], "authority": {}})` returns one result per piece. `hubofhubs.intelligence.mind.delegation.solution_workers.work_solution(solution_id, frame=, children=, work=, check=)` works a task through the hierarchy of solutions instead of ad hoc sub-agents: one injected worker per solution, briefed only with that solution's frame and the line its parent hands down, children first (in parallel, within a shared depth, width, calls and rounds budget), their compact reports then going to the parent, each solution's next unmet milestone checked by something other than the worker; it returns a SolutionReport tree.
+
 **Problem ids**:
 - [hprob-handoff-loses-authority-and-done-standard](#hprob-handoff-loses-authority-and-done-standard) (Handoff loses authority and done standard)
 
@@ -99,8 +101,6 @@
 
 **Implementations**:
 - [to_tools](#delegationto_tools) (Route to Tools and Science)
-
-**Usage notes**: `hubofhubs.run("delegation", {"pieces": [], "authority": {}})` returns one result per piece. `hubofhubs.intelligence.mind.delegation.solution_workers.work_solution(solution_id, frame=, children=, work=, check=)` works a task through the hierarchy of solutions instead of ad hoc sub-agents: one injected worker per solution, briefed only with that solution's frame and the line its parent hands down, children first (in parallel, within a shared depth, width, calls and rounds budget), their compact reports then going to the parent, each solution's next unmet milestone checked by something other than the worker; it returns a SolutionReport tree.
 
 **Interface name**: Delegating
 
@@ -115,7 +115,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

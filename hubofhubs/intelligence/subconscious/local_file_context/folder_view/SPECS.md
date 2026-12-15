@@ -60,7 +60,7 @@
 
 ### folder-view
 
-<!-- esoi-base: name=54e13979 description=115a5158 purpose=a60ee2ce approach=24445c88 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=2df359bb knowledge=71fc355d parameters=c2fff9a1 inputs=d12b5e6a outputs=49ec748f effects=94c4b25b problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b usage_notes=1e0b5ae6 interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 delegates_to=898bda35 milestones_sentence=b32e9ec4 -->
+<!-- esoi-base: name=54e13979 description=115a5158 purpose=a60ee2ce approach=24445c88 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=2df359bb knowledge=71fc355d parameters=c2fff9a1 inputs=d12b5e6a outputs=49ec748f effects=94c4b25b usage_notes=1e0b5ae6 problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 delegates_to=898bda35 milestones_sentence=b32e9ec4 -->
 
 > Chosen now: [Folders judged by evidence, files ranked by what the work points at](#folder-viewevidence_ranked) (it is the one selected and the metric determines it best, 39 of 41 cases).
 
@@ -95,6 +95,8 @@
 
 **Effects**: Reads the folder (names, sizes and the first 2 KB of each file); writes nothing and calls no model unless the arm is a model arm.
 
+**Usage notes**: `hubofhubs.run("folder-view", {"goal": "...", "context": "", "root": ".", "budget_chars": 24000})` returns the choice. The hub's own work harness calls it before its first model call and lists the folders left out in its folder map. Justification against siblings: Context Retriever returns text units of a corpus that is already read and indexed, by a token-budget retrieval score, and its folder-level cost is the index; this solution decides which folders of a live working folder may be scanned at all and which files to show, never reads a risky place, and its definition of best adds safety and the report of what was left out. Cards From Files proposes cards for kept files, Intuition offers what is near a request, and Relevant Solutions names ESOI solutions; none chooses files of a folder for a piece of work or judges folders. One new use of Context Retriever was considered first and rejected: its input is a mapping of path to text, so a corpus of thousands of files, dependency folders and secrets would have to be read before it could be judged.
+
 **Problem ids**:
 - [hprob-work-starts-on-noise-or-risky-files](#hprob-work-starts-on-noise-or-risky-files) (Work starts on noise or risky files)
 
@@ -108,8 +110,6 @@
 - [ported_baseline](#folder-viewported_baseline) (Names, whole folder, shared words (the harness as it was))
 - [evidence_ranked](#folder-viewevidence_ranked) (Folders judged by evidence, files ranked by what the work points at)
 - [model_pick](#folder-viewmodel_pick) (Evidence candidates, then one cheap model call)
-
-**Usage notes**: `hubofhubs.run("folder-view", {"goal": "...", "context": "", "root": ".", "budget_chars": 24000})` returns the choice. The hub's own work harness calls it before its first model call and lists the folders left out in its folder map. Justification against siblings: Context Retriever returns text units of a corpus that is already read and indexed, by a token-budget retrieval score, and its folder-level cost is the index; this solution decides which folders of a live working folder may be scanned at all and which files to show, never reads a risky place, and its definition of best adds safety and the report of what was left out. Cards From Files proposes cards for kept files, Intuition offers what is near a request, and Relevant Solutions names ESOI solutions; none chooses files of a folder for a piece of work or judges folders. One new use of Context Retriever was considered first and rejected: its input is a mapping of path to text, so a corpus of thousands of files, dependency folders and secrets would have to be read before it could be judged.
 
 **Interface name**: FolderViewing
 
@@ -126,7 +126,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

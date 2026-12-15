@@ -8,7 +8,7 @@
 
 ### intuition
 
-<!-- esoi-base: name=680274b2 description=143e0a34 purpose=3c8a1491 approach=f6af2c45 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=faf672b4 parameters=903ea500 inputs=96efffc8 outputs=b1dbd990 effects=ac2bf7ed problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 usage_notes=e0417045 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 delegates_to=4fe70674 milestones_sentence=d7a7ecb3 -->
+<!-- esoi-base: name=680274b2 description=143e0a34 purpose=3c8a1491 approach=f6af2c45 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=faf672b4 parameters=903ea500 inputs=96efffc8 outputs=b1dbd990 effects=ac2bf7ed usage_notes=e0417045 problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 delegates_to=4fe70674 milestones_sentence=d7a7ecb3 -->
 
 > Chosen now: [What was taken for similar requests](#intuitionco_taken) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads the items Internal Context holds and the log of takes it is given; it writes nothing.
 
+**Usage notes**: `hubofhubs.run("intuition", {"request": "...", "limit": 5})` returns items with id, text, score and why; the Subconscious calls it before the Mind asks. A consumer passes its own log of takes as `history` (request, taken ids, age_days) to the arm that learns from it. In a person's words it is asked for as: show me anything useful I did not ask about, what else should I know, surface related things when I open something, suggestions that come up on their own.
+
 **Problem ids**:
 - [hprob-one-request-answered-from-too-much-or-too-little](../../../SPECS.md#hprob-one-request-answered-from-too-much-or-too-little) (Too much or too little context)
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
@@ -50,8 +52,6 @@
 - [nearest_cards](#intuitionnearest_cards) (Nearest items by wording)
 - [co_taken](#intuitionco_taken) (What was taken for similar requests)
 
-**Usage notes**: `hubofhubs.run("intuition", {"request": "...", "limit": 5})` returns items with id, text, score and why; the Subconscious calls it before the Mind asks. A consumer passes its own log of takes as `history` (request, taken ids, age_days) to the arm that learns from it. In a person's words it is asked for as: show me anything useful I did not ask about, what else should I know, surface related things when I open something, suggestions that come up on their own.
-
 **Interface name**: Intuiting
 
 **Selected**: [co_taken](#intuitionco_taken) (What was taken for similar requests)
@@ -63,7 +63,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

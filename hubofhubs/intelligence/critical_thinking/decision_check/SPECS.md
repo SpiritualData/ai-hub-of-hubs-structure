@@ -108,7 +108,7 @@
 
 ### decision-check
 
-<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=f0e8d662 parameters=0237fcbb inputs=cf186d69 outputs=004be0a6 effects=a3e92baf problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e usage_notes=5abcaaaa interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
+<!-- esoi-base: name=c4b2d0f4 description=84a4beaa purpose=ffa4071f approach=8b08ce90 out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=f0e8d662 parameters=0237fcbb inputs=cf186d69 outputs=004be0a6 effects=a3e92baf usage_notes=5abcaaaa problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 delegates_to=127fae2b milestones_sentence=8c3d29a0 -->
 
 > Chosen now: [Independent views, adjudicated on disagreement](#decision-checkagreement_check) (it is the one selected and the metric determines it best, 20 of 21 cases).
 
@@ -142,6 +142,8 @@
 
 **Effects**: Reads and writes nothing itself; each model-calling arm makes its calls through Model Plumbing at the cheap tier, or through the call the caller hands in.
 
+**Usage notes**: `hubofhubs.run("decision-check", {"draft": ..., "binding": {...}})`. The learning loop (`Mistake`, `MistakeLog`, `distill`, `LineBook`, `adopt`, `retire`) is imported from hubofhubs.api and run offline by the consumer on its own records; its lines go back in through `binding.known`.
+
 **Problem ids**:
 - [hprob-cheap-model-decisions-unreliable](#hprob-cheap-model-decisions-unreliable) (Cheap model decisions are unreliable)
 - [hprob-same-mistakes-repeat](#hprob-same-mistakes-repeat) (The same mistakes repeat)
@@ -160,8 +162,6 @@
 - [single_verify](#decision-checksingle_verify) (One verify call over all the evidence)
 - [draft_as_given](#decision-checkdraft_as_given) (Draft as given)
 
-**Usage notes**: `hubofhubs.run("decision-check", {"draft": ..., "binding": {...}})`. The learning loop (`Mistake`, `MistakeLog`, `distill`, `LineBook`, `adopt`, `retire`) is imported from hubofhubs.api and run offline by the consumer on its own records; its lines go back in through `binding.known`.
-
 **Interface name**: DecisionChecking
 
 **Selected**: [agreement_check](#decision-checkagreement_check) (Independent views, adjudicated on disagreement)
@@ -174,7 +174,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

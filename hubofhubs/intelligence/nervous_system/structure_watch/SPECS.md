@@ -60,7 +60,7 @@
 
 ### structure-watch
 
-<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90b2d7f8 inputs=7588d94d outputs=27aa8510 effects=78668f35 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb usage_notes=6728c39f interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
+<!-- esoi-base: name=6e6d1fe3 description=424ba1ac purpose=fb80afd6 approach=9cbc9d1c out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90b2d7f8 inputs=7588d94d outputs=27aa8510 effects=78668f35 usage_notes=6728c39f problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 delegates_to=c64fe400 milestones_sentence=b48a756e -->
 
 > Chosen now: [Best tier call](#structure-watchbest_tier_call) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -88,6 +88,8 @@
 
 **Effects**: Records the watch (time, digest hash, items, tokens, tier, snapshot) in the store it is given; applies a change only to structure marked ai and not held fixed, through ESOI Application.
 
+**Usage notes**: Justification against siblings: the Nervous System's consent gate reads one step by rule for a risk to do now, a different definition of best (risky steps stopped) from structure that needs attention (planted problems raised, clean ones silent); Proactivity decides when; Metric Upkeep keeps one milestone's metrics measurable and acts; ESOI Application applies a given edit. None looks over the structure for what to attend to first. A run-step risk and a structural risk have different metrics, so this is a solution of its own under the Nervous System.
+
 **Problem ids**:
 - [hprob-structure-built-on-before-it-is-attended-to](#hprob-structure-built-on-before-it-is-attended-to) (Work is built on structure that needs attention)
 
@@ -100,8 +102,6 @@
 **Implementations**:
 - [findings_only](#structure-watchfindings_only) (Findings only)
 - [best_tier_call](#structure-watchbest_tier_call) (Best tier call)
-
-**Usage notes**: Justification against siblings: the Nervous System's consent gate reads one step by rule for a risk to do now, a different definition of best (risky steps stopped) from structure that needs attention (planted problems raised, clean ones silent); Proactivity decides when; Metric Upkeep keeps one milestone's metrics measurable and acts; ESOI Application applies a given edit. None looks over the structure for what to attend to first. A run-step risk and a structural risk have different metrics, so this is a solution of its own under the Nervous System.
 
 **Interface name**: StructureWatching
 
@@ -116,7 +116,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

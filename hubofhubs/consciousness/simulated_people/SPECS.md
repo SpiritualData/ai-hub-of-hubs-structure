@@ -58,7 +58,7 @@
 
 ### simulated-people
 
-<!-- esoi-base: name=2dec569e description=67ec54e2 purpose=d30014fd approach=193d9979 out_of_scope=e208a20c measures_of_success=072a6b53 milestones=c7787e36 parameters=903ea500 inputs=13af399d outputs=74823019 effects=9129fe93 problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 usage_notes=bc55486c interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 delegates_to=da7f6872 milestones_sentence=d7c4dbd7 -->
+<!-- esoi-base: name=2dec569e description=67ec54e2 purpose=d30014fd approach=193d9979 out_of_scope=e208a20c measures_of_success=072a6b53 milestones=c7787e36 parameters=903ea500 inputs=13af399d outputs=74823019 effects=9129fe93 usage_notes=bc55486c problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 delegates_to=da7f6872 milestones_sentence=d7c4dbd7 -->
 
 > Chosen now: [Cast spread over stated differences](#simulated-peopleattribute_grid_cast) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -90,6 +90,8 @@
 
 **Effects**: Model calls to write each person and to answer as them. Reads and writes nothing else.
 
+**Usage notes**: Use it for a metric tier that names people (one owner, thirty owners, delegates, newcomers). Every judgement a simulated person gives is recorded as simulated, and a real person's judgement overrides it.
+
 **Problem ids**:
 - [hprob-measurement-waits-for-people](#hprob-measurement-waits-for-people) (Measurements that need people are not run)
 - [hprob-judgement-built-into-each-method-and-product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
@@ -105,8 +107,6 @@
 - [attribute_grid_cast](#simulated-peopleattribute_grid_cast) (Cast spread over stated differences)
 - [free_cast](#simulated-peoplefree_cast) (Cast written in one pass)
 
-**Usage notes**: Use it for a metric tier that names people (one owner, thirty owners, delegates, newcomers). Every judgement a simulated person gives is recorded as simulated, and a real person's judgement overrides it.
-
 **Interface name**: Casting
 
 **Selected**: [attribute_grid_cast](#simulated-peopleattribute_grid_cast) (Cast spread over stated differences)
@@ -119,7 +119,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

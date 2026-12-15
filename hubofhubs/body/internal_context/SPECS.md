@@ -8,7 +8,7 @@
 
 ### internal-context
 
-<!-- esoi-base: name=dde41799 description=58257a44 purpose=e971af2d approach=c7bca929 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=5cf1cb18 parameters=903ea500 inputs=2cd289d3 outputs=2909914b effects=f798d6d9 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c usage_notes=4b5605e9 interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b delegates_to=2f8207f7 milestones_sentence=464c911e -->
+<!-- esoi-base: name=dde41799 description=58257a44 purpose=e971af2d approach=c7bca929 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=5cf1cb18 parameters=903ea500 inputs=2cd289d3 outputs=2909914b effects=f798d6d9 usage_notes=4b5605e9 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b delegates_to=2f8207f7 milestones_sentence=464c911e -->
 
 > Chosen now: [Declared sources, cards kept and built from files](#internal-contextcomposition) (it is the one selected).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("internal-context", "rust release")` returns the matching cards; `corpus` returns everything readable.
+
 **Problem ids**:
 - [hprob-system-context-not-declared](../SPECS.md#hprob-system-context-not-declared) (System context not declared)
 
@@ -47,8 +49,6 @@
 
 **Implementations**:
 - [composition](#internal-contextcomposition) (Declared sources, cards kept and built from files)
-
-**Usage notes**: `hubofhubs.run("internal-context", "rust release")` returns the matching cards; `corpus` returns everything readable.
 
 **Interface name**: InternalContexting
 
@@ -62,7 +62,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

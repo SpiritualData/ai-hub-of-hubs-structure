@@ -8,7 +8,7 @@
 
 ### guidance
 
-<!-- esoi-base: name=10af9928 description=7b10c02f purpose=51286321 approach=33d981bd out_of_scope=44f3099e measures_of_success=923040ac milestones=4cdae450 parameters=903ea500 inputs=bd1eea11 outputs=475a61f0 effects=f798d6d9 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 usage_notes=b35e9780 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be delegates_to=819d3d74 milestones_sentence=fbc5ba0c -->
+<!-- esoi-base: name=10af9928 description=7b10c02f purpose=51286321 approach=33d981bd out_of_scope=44f3099e measures_of_success=923040ac milestones=4cdae450 parameters=903ea500 inputs=bd1eea11 outputs=475a61f0 effects=f798d6d9 usage_notes=b35e9780 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be delegates_to=819d3d74 milestones_sentence=fbc5ba0c -->
 
 > Chosen now: [Rule gate](#guidancerule_gate) (it is the one selected and the metric determines it best, 24 of 24 cases).
 
@@ -36,6 +36,8 @@
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
+**Usage notes**: `hubofhubs.run("guidance", {"request": ..., "objectives": [...]})` returns the nudge or nothing; Higher Mind calls it after Objectives. Consumer-specific wording of a nudge stays in the consumer as its own arm.
+
 **Problem ids**:
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 
@@ -50,8 +52,6 @@
 - [overlap_only](#guidanceoverlap_only) (Overlap only)
 - [always_nudge](#guidancealways_nudge) (Always nudge)
 
-**Usage notes**: `hubofhubs.run("guidance", {"request": ..., "objectives": [...]})` returns the nudge or nothing; Higher Mind calls it after Objectives. Consumer-specific wording of a nudge stays in the consumer as its own arm.
-
 **Interface name**: Guiding
 
 **Selected**: [rule_gate](#guidancerule_gate) (Rule gate)
@@ -65,7 +65,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

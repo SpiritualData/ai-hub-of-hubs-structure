@@ -8,7 +8,7 @@
 
 ### feedback-learning
 
-<!-- esoi-base: name=afb1eb2e description=2d60a0e0 purpose=70d5e7c3 approach=cf188ac0 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=dee74773 effects=33e72490 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 usage_notes=6e18a42d interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=ff97b6c9 -->
+<!-- esoi-base: name=afb1eb2e description=2d60a0e0 purpose=70d5e7c3 approach=cf188ac0 out_of_scope=1fc1f09a measures_of_success=7c27c8f6 milestones=794bc882 parameters=903ea500 inputs=3eb83b00 outputs=dee74773 effects=33e72490 usage_notes=6e18a42d problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 delegates_to=2fb10ef7 milestones_sentence=ff97b6c9 -->
 
 > Chosen now: [Scoped record edit](#feedback-learningscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
@@ -38,6 +38,8 @@
 
 **Effects**: None of its own: what it proposes is applied elsewhere.
 
+**Usage notes**: Hand it what a person said or changed together with the work it answers.
+
 **Problem ids**:
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)
 - [hprob-judgement-built-into-each-method-and-product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
@@ -54,8 +56,6 @@
 - [kept_note](#feedback-learningkept_note) (Kept note)
 - [recognised_correction](#feedback-learningrecognised_correction) (Correction recognised and traced)
 
-**Usage notes**: Hand it what a person said or changed together with the work it answers.
-
 **Interface name**: FeedbackLearning
 
 **Selected**: [scoped_record_edit](#feedback-learningscoped_record_edit) (Scoped record edit)
@@ -69,7 +69,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

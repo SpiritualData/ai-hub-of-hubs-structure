@@ -8,7 +8,7 @@
 
 ### learning
 
-<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=c0a3fac5 parameters=1c5fbd4e inputs=4052ae6e outputs=6f104c9b effects=240c690f problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b usage_notes=64247582 interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
+<!-- esoi-base: name=8b45bb20 description=c3e414d0 purpose=09d8a4c3 approach=c7cc6717 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=c0a3fac5 parameters=1c5fbd4e inputs=4052ae6e outputs=6f104c9b effects=240c690f usage_notes=64247582 problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 delegates_to=265acea3 milestones_sentence=6643ffa8 -->
 
 > Chosen now: [Systematic review](#learningsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 
@@ -44,6 +44,8 @@
 
 **Effects**: Searches through Web Search and The Science and, with use_model, makes at most two fast tier model calls; writes nothing (investigation_store.store writes the record beside the registry).
 
+**Usage notes**: `hubofhubs.run('learning', '2026-11-03')` lists the stale areas as of that day. Through the assembled system: `system['learning'].review(question, decision, weight='quick')` returns the investigation record; `system['learning'].due_investigations('2026-11-10')` returns what learning is due, most overdue first (kind investigation, experiment or registry-area, each with the request to run); `system['learning'].standing_schedule(last_run)` is the weekly refresh as a schedule for Proactivity. An investigation is written without editing the CSV files by `ahohs investigation record FILE.json` (or `hubofhubs.api.record_investigation`, which fills the cells left out, refuses a record with gaps and calls `investigation_store.store(record)`) beside the registry (files `investigations.csv` and `investigation_items.csv`; the older `research` names are still read). `python -m hubofhubs.world.learning.research_log research <solution_id>` lists what was researched for a solution.
+
 **Problem ids**:
 - [HP3](../../SPECS.md#hp3) (Picks go out of date)
 - [hprob-public-evals-relied-on-singly](../SPECS.md#hprob-public-evals-relied-on-singly) (One public benchmark trusted alone)
@@ -66,8 +68,6 @@
 - [systematic_review](#learningsystematic_review) (Systematic review)
 - [recorded_research](#learningrecorded_research) (Recorded and reused research)
 
-**Usage notes**: `hubofhubs.run('learning', '2026-11-03')` lists the stale areas as of that day. Through the assembled system: `system['learning'].review(question, decision, weight='quick')` returns the investigation record; `system['learning'].due_investigations('2026-11-10')` returns what learning is due, most overdue first (kind investigation, experiment or registry-area, each with the request to run); `system['learning'].standing_schedule(last_run)` is the weekly refresh as a schedule for Proactivity. An investigation is written without editing the CSV files by `ahohs investigation record FILE.json` (or `hubofhubs.api.record_investigation`, which fills the cells left out, refuses a record with gaps and calls `investigation_store.store(record)`) beside the registry (files `investigations.csv` and `investigation_items.csv`; the older `research` names are still read). `python -m hubofhubs.world.learning.research_log research <solution_id>` lists what was researched for a solution.
-
 **Interface name**: Staying
 
 **Selected**: [systematic_review](#learningsystematic_review) (Systematic review)
@@ -81,7 +81,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Tags, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 

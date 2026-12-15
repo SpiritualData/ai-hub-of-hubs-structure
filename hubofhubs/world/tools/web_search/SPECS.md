@@ -8,7 +8,7 @@
 
 ### web-search
 
-<!-- esoi-base: name=d04fc7d7 description=d561a153 purpose=1eb0cb5f approach=86f61304 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=0719ecb2 inputs=eb478c32 outputs=91f4e496 effects=6ae308bb problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=a9cbbe29 usage_notes=8153a9ac interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 delegates_to=ba4f5e73 milestones_sentence=6dd71765 -->
+<!-- esoi-base: name=d04fc7d7 description=d561a153 purpose=1eb0cb5f approach=86f61304 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=0719ecb2 inputs=eb478c32 outputs=91f4e496 effects=6ae308bb usage_notes=8153a9ac problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=a9cbbe29 interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 delegates_to=ba4f5e73 milestones_sentence=6dd71765 -->
 
 > Chosen now: [Gemini grounding](#web-searchgemini) (it is the one selected and the metric determines it best, 32 of 40 cases).
 
@@ -42,6 +42,8 @@
 
 **Effects**: One network request per search to the chosen service, counted against the daily limit when one is set.
 
+**Usage notes**: The hub ships arms (searxng, serper, brave, tavily, gemini, provider) and a selector over them (hubofhubs.world.tools.web_search.backends.select_search_backend). None is selected by default: no metric run exists yet, so a consumer names an arm in its selections or provides its own object.
+
 **Problem ids**:
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
 - [HP4](../../../SPECS.md#hp4) (Wired to one hub)
@@ -62,8 +64,6 @@
 - [serper](#web-searchserper) (Serper Google search)
 - [tavily](#web-searchtavily) (Tavily search API)
 
-**Usage notes**: The hub ships arms (searxng, serper, brave, tavily, gemini, provider) and a selector over them (hubofhubs.world.tools.web_search.backends.select_search_backend). None is selected by default: no metric run exists yet, so a consumer names an arm in its selections or provides its own object.
-
 **Interface name**: SearchBackend
 
 **Selected**: [gemini](#web-searchgemini) (Gemini grounding)
@@ -75,7 +75,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Application question**: text` to fill one): Application question, Application answer, Certainty, Knowledge, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Application question, Application answer, Certainty, Change driver.
 
 ## Implementations
 
