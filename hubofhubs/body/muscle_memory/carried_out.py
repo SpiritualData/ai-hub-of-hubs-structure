@@ -12,6 +12,7 @@ the direct path and hand the request back, honest about what (if anything) alrea
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 #: A confirmation (or an argument fill) below this stated confidence counts as none.
@@ -32,7 +33,8 @@ Operations:
 Reply with JSON only, no markdown, and use no em dashes:
 {{"operation": "<the name of the one operation the request asks for, or an empty string>", "confidence": <0 to 1>,
 "whole_request": <true if the operation covers everything the request asks for, false if the request asks for
-anything beyond it>, "calls": [{{"call": "<the step's call>", "arguments": {{...}}}}, ...]}}
+anything beyond it>, "narrow": <true if the request asks only for a part, a filter or a judgment of what the operation
+returns (for example one time of day, or what is overdue), false if it asks for all of it>, "calls": [{{"call": "<the step's call>", "arguments": {{...}}}}, ...]}}
 
 "calls" fills, in order, the step or steps whose arguments come from the request alone. A step that repeats (one
 call per item the request names, such as several goals) may appear more than once in "calls". Leave "calls" empty
@@ -52,6 +54,8 @@ Reply with JSON only, no markdown, and use no em dashes:
 {{"confidence": <0 to 1>, "calls": [{{"arguments": {{...}}}}, ...]}}"""
 
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
+Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
+out any code or identifier.
 
 Request: {request}
 
@@ -59,6 +63,11 @@ What was done:
 {done}
 
 Reply with the words only, no JSON, no markdown."""
+
+#: The reply a person gets when every wording of it still carried an identifier: the work is done, the details are on screen.
+DONE_REPLY = "Done."
+PLACEHOLDER = re.compile(r"\{(\w+)\}")
+OPTIONAL_PART = re.compile(r"\[([^\[\]]*)\]")
 
 
 def _extract_json(raw: str) -> Dict[str, Any]:
@@ -105,6 +114,7 @@ def _confirm_and_fill(request: str, candidates: Sequence[Mapping[str, Any]], ask
         "operation": str(data.get("operation") or ""),
         "confidence": float(data.get("confidence") or 0),
         "whole_request": bool(data.get("whole_request", False)),
+        "narrow": bool(data.get("narrow", False)),
         "calls": [dict(call) for call in (data.get("calls") or ()) if isinstance(call, Mapping)],
     }
 
@@ -135,20 +145,72 @@ def _missing_argument(step: Mapping[str, Any], arguments: Mapping[str, Any]) -> 
     return None
 
 
-def _say(request: str, done: Sequence[Mapping[str, Any]], ask: Callable[[str], str]) -> str:
-    rendered = "\n".join(f"- {entry['call']}: {entry['text']}" for entry in done) or "(nothing)"
+def _plain(text: str, plain: Optional[Callable[[str], str]]) -> str:
+    return plain(text) if plain is not None else text
+
+
+def _say(request: str, done: Sequence[Mapping[str, Any]], ask: Callable[[str], str],
+         plain: Optional[Callable[[str], str]] = None, show: Optional[Callable[[str, Any], Optional[str]]] = None) -> str:
+    """One model call words the answer from what the steps found. ``plain`` takes identifiers out of each result's text first, and a step run for one
+    named thing (a ``quest_id`` argument, shown through ``show``) is headed with that thing's name."""
+    parts = []
+    for entry in done:
+        head = ""
+        if show is not None:
+            for key, value in (entry.get("arguments") or {}).items():
+                shown = show(key, value) if value not in (None, "") else None
+                if shown and shown != str(value):
+                    head = f" for {shown}"
+                    break
+        parts.append(f"- {entry['call']}{head}: {_plain(str(entry['text']), plain)}")
+    rendered = "\n".join(parts) or "(nothing)"
     return str(ask(SAY_PROMPT.format(request=request, done=rendered)) or "").strip()
 
 
+def _fields_of(entry: Mapping[str, Any]) -> Dict[str, Any]:
+    """The values a template may name: the scalar fields of the step's structured result, then the arguments the step ran with (which win)."""
+    data = entry.get("data")
+    fields: Dict[str, Any] = {key: value for key, value in (data.items() if isinstance(data, Mapping) else ()) if isinstance(value, (str, int, float))}
+    fields.update({key: value for key, value in (entry.get("arguments") or {}).items() if isinstance(value, (str, int, float))})
+    return fields
+
+
+def _filled(template: str, fields: Mapping[str, Any], show: Optional[Callable[[str, Any], Optional[str]]]) -> str:
+    """``template`` with each ``{name}`` replaced by the field's display text (``show(name, value)``, else the value as written). A ``[part]`` in square
+    brackets is kept only when every name in it has a value."""
+    def shown(name: str) -> str:
+        value = fields.get(name)
+        if value in (None, ""):
+            return ""
+        text = show(name, value) if show is not None else None
+        return str(text if text else value)
+
+    def optional(match: "re.Match[str]") -> str:
+        inner = match.group(1)
+        return PLACEHOLDER.sub(lambda m: shown(m.group(1)), inner) if all(shown(m.group(1)) for m in PLACEHOLDER.finditer(inner)) else ""
+
+    text = PLACEHOLDER.sub(lambda m: shown(m.group(1)), OPTIONAL_PART.sub(optional, template))
+    return " ".join(text.split())
+
+
 def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], str]],
-              run_step: Callable[[str, Mapping[str, Any]], Mapping[str, Any]], context: str = "", now: str = "") -> Dict[str, Any]:
+              run_step: Callable[[str, Mapping[str, Any]], Mapping[str, Any]], context: str = "", now: str = "",
+              show: Optional[Callable[[str, Any], Optional[str]]] = None, plain: Optional[Callable[[str], str]] = None,
+              unfit: Optional[Callable[[str], bool]] = None) -> Dict[str, Any]:
     """Carry a request out directly when it names exactly one practiced operation, filling and running every step
     through ``run_step`` (the consumer's own governed tool path: its consent gates, guards and receipts apply).
     Returns ``{"direct": True, "operation", "steps", "reply", "model_calls"}`` on success, or ``{"direct": False,
     "why", ...}`` to fall back to the normal path; a step that already ran before a later one fails is reported
     in ``"done"`` so the caller never claims work that did not happen. ``now`` is passed through to ``ask`` only
     via the prompts above if a caller composes it into ``context``; this function makes no time-of-day decision
-    of its own. Never runs a step when confirmation is unavailable or the request is not carried out."""
+    of its own. Never runs a step when confirmation is unavailable or the request is not carried out.
+
+    The reply is part of the operation: ``reply`` ``template`` fills the operation's ``template`` sentence from the arguments and the structured ``data`` of
+    its last step (no model call; ``show(name, value)`` turns a raw value into what a person reads, such as an id into a name, and a ``[part]`` of the
+    template is dropped when a value in it is missing); ``result`` hands back the last step's text, unless the confirming call said the request is
+    ``narrow`` (asks for a part of what the read returns), in which case one model call words just the answer; ``say`` always words it. ``plain`` takes
+    identifiers out of a text a model reads, and ``unfit(reply)`` says a reply a person must not see (it carries an identifier): such a reply is
+    worded again by a model from the plain texts, and when that also fails the reply is ``DONE_REPLY``. A step's result may carry ``data`` (structured)."""
     try:
         candidates = _candidates_of(candidates_arm, request)
     except Exception:  # noqa: BLE001 -- a supporting step never fails a turn
@@ -221,21 +283,39 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                 return {"direct": False, "why": f"step {call_name} raised: {error}", "done": done}
             ok = bool((result or {}).get("ok"))
             text = str((result or {}).get("text", ""))
-            done.append({"call": call_name, "arguments": arguments, "ok": ok, "text": text})
+            done.append({"call": call_name, "arguments": arguments, "ok": ok, "text": text, "data": (result or {}).get("data")})
             if not ok:
                 return {"direct": False, "why": f"step {call_name} did not succeed", "done": done}
 
     reply_mode = str(operation.get("reply") or "result")
+    if reply_mode == "result" and decision["narrow"]:
+        reply_mode = "say"
+    last_call = str((all_steps[-1] if all_steps else {}).get("call", ""))
+    reply = ""
+    if reply_mode == "template" and operation.get("template"):
+        reply = " ".join(_filled(str(operation["template"]), _fields_of(entry), show) for entry in done if entry["call"] == last_call)
+        if not reply.strip():
+            reply_mode = "say"
+    elif reply_mode == "template":
+        reply_mode = "say"
     if reply_mode == "say":
         try:
-            reply = _say(request, done, ask)
+            reply = _say(request, done, ask, plain, show)
         except Exception:  # noqa: BLE001
-            reply = done[-1]["text"] if done else ""
+            reply = _plain(done[-1]["text"], plain) if done else ""
         model_calls += 1
-    else:
+    elif reply_mode != "template":
         lead = str(operation.get("lead", ""))
         last_text = done[-1]["text"] if done else ""
         reply = f"{lead} {last_text}".strip() if lead else last_text
+    if unfit is not None and reply and unfit(reply):
+        try:
+            reply = _say(request, done, ask, plain, show)
+            model_calls += 1
+        except Exception:  # noqa: BLE001
+            reply = DONE_REPLY
+        if not reply or unfit(reply):
+            reply = DONE_REPLY
 
     return {"direct": True, "operation": name, "steps": done, "reply": reply, "model_calls": model_calls}
 

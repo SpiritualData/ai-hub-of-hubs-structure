@@ -191,3 +191,50 @@ def test_a_step_that_raises_stops_and_reports_what_already_ran():
 def test_learned_example_and_unlearned_are_the_consumers_to_write():
     assert learned_example("what is on my schedule", "read_day") == {"operation": "read_day", "example": "what is on my schedule"}
     assert unlearned("what is on my schedule", "read_day") == {"operation": "read_day", "example": "what is on my schedule", "remove": True}
+
+
+ADD_TEMPLATED = {
+    "name": "add_templated", "when": "add a new item to the list", "examples": ["add a task to book the dentist"],
+    "steps": [{"call": "create_item", "arguments": {"title": "the item's title", "quest_id": "the list's id"}, "from": "request"}],
+    "reply": "template", "template": "Added '{title}' to {quest_id}[ at {start}].", "read_only": False,
+}
+
+
+def confirmation(operation, calls, narrow=False):
+    import json
+    return json.dumps({"operation": operation, "confidence": 0.95, "whole_request": True, "narrow": narrow, "calls": calls})
+
+
+def test_a_template_reply_is_filled_from_the_arguments_with_no_second_model_call_and_names_for_ids():
+    ask, asked = scripted_ask([confirmation("add_templated", [{"call": "create_item", "arguments": {"title": "Call the dentist", "quest_id": "q_123abc456"}}])])
+    run_step, _ = scripted_run_step(text="Created item q_123abc456-77")
+    out = carry_out("add call the dentist", Candidates([ADD_TEMPLATED]), ask, run_step, show=lambda name, value: "Spanish" if name == "quest_id" else None)
+    assert out["direct"] and out["reply"] == "Added 'Call the dentist' to Spanish." and out["model_calls"] == 1 and len(asked) == 1
+
+
+def test_a_part_of_a_template_in_brackets_needs_every_value_in_it():
+    ask, _ = scripted_ask([confirmation("add_templated", [{"call": "create_item", "arguments": {"title": "Stretch", "quest_id": "q1"}}])])
+
+    def run_step(call, arguments):
+        return {"ok": True, "text": "ok", "data": {"start": "7:30 AM"}}
+    out = carry_out("add stretch", Candidates([ADD_TEMPLATED]), ask, run_step)
+    assert out["reply"] == "Added 'Stretch' to q1 at 7:30 AM."
+
+
+def test_a_narrow_read_is_worded_by_one_more_model_call_and_a_plain_read_is_not():
+    ask, asked = scripted_ask([confirmation("read_day", [{"call": "get_day", "arguments": {"day": "tomorrow"}}], narrow=True), "Free from 1 PM."])
+    run_step, _ = scripted_run_step(text="09:00 Standup\nFree: 13:00-17:00")
+    out = carry_out("when am I free tomorrow afternoon", Candidates([READ_DAY]), ask, run_step)
+    assert out["reply"] == "Free from 1 PM." and out["model_calls"] == 2
+    ask, asked = scripted_ask([confirmation("read_day", [{"call": "get_day", "arguments": {"day": "tomorrow"}}], narrow=False)])
+    assert carry_out("what is on tomorrow", Candidates([READ_DAY]), ask, run_step)["model_calls"] == 1 and len(asked) == 1
+
+
+def test_a_reply_carrying_an_identifier_is_worded_again_and_never_shown_as_it_was():
+    unfit = lambda text: "quest_abc12345" in text      # noqa: E731
+    ask, _ = scripted_ask([confirmation("read_day", [{"call": "get_day", "arguments": {"day": "today"}}]), "Standup at nine."])
+    run_step, _ = scripted_run_step(text="Standup quest_abc12345")
+    out = carry_out("what is on today", Candidates([READ_DAY]), ask, run_step, unfit=unfit, plain=lambda t: t.replace("quest_abc12345", ""))
+    assert out["reply"] == "Standup at nine." and out["model_calls"] == 2
+    ask, _ = scripted_ask([confirmation("read_day", [{"call": "get_day", "arguments": {"day": "today"}}]), "Standup quest_abc12345"])
+    assert carry_out("what is on today", Candidates([READ_DAY]), ask, run_step, unfit=unfit)["reply"] == "Done."
