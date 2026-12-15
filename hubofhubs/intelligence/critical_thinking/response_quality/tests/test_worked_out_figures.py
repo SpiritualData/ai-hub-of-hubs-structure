@@ -1,0 +1,22 @@
+"""A total or a remainder the reply works out from supported figures it states is supported; a figure reached no such way is still cut.
+Found on a real run: a correct total of four listed expenses was cut, and the reply then said it had no total to give."""
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import strip_unsupported
+
+EVIDENCE = "Expense log: wax 210; jars and lids 380; domain and email 45; ads 120. Spending cap 2,000."
+
+
+def test_a_sum_and_a_remainder_of_stated_supported_figures_are_kept():
+    reply = "Your expenses are wax 210, jars 380, domain 45 and ads 120, which is 755 in all. That leaves 1,245 of the 2,000 cap."
+    assert strip_unsupported(reply, EVIDENCE) == (reply, [])
+
+
+def test_a_total_whose_addends_the_reply_does_not_state_is_cut():
+    reply = "You are fine.\nYour expenses come to 755 in all."
+    kept, dropped = strip_unsupported(reply, EVIDENCE)
+    assert "755" not in kept and dropped == ["755"]
+
+
+def test_a_wrong_total_is_cut():
+    reply = "Fine so far.\nWax 210, jars 380, domain 45 and ads 120 make 790 in all."
+    kept, dropped = strip_unsupported(reply, EVIDENCE)
+    assert "790" not in kept and "790" in dropped

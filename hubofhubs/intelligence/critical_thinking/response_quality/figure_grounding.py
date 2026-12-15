@@ -77,11 +77,47 @@ def figure_value(figure: str) -> str:
     return (whole.lstrip("0") or "0") + (dot + rest if dot else "")
 
 
+#: The most stated figures a total is sought among (every subset is tried, so the count is kept small).
+MAX_ADDENDS = 10
+
+
+def number_of(figure: str) -> Optional[float]:
+    try:
+        return float(figure_value(figure))
+    except ValueError:
+        return None
+
+
+def worked_out(text: str, held: set) -> set:
+    """The figures of ``text`` that the evidence does not hold but the reply itself works out from figures the evidence does hold, and that the reply
+    also states: the sum of two or more of them ("210, 380, 45 and 120, 755 in all"), or the difference of two figures that are held or are such a sum
+    ("1,245 left of 2,000"). Arithmetic on stated, supported figures is checked here by doing it; a figure reached no such way stays unsupported."""
+    stated = list(dict.fromkeys(figure_value(f) for f in figures_of(text)))
+    known = [v for v in stated if v in held]
+    values = [n for n in (number_of(v) for v in known) if n is not None][:MAX_ADDENDS]
+    wanted = {v: number_of(v) for v in stated if v not in held and number_of(v) is not None}
+    derived: set = set()
+    sums = set()
+    for mask in range(1, 1 << len(values)):
+        if mask & (mask - 1):                       # two or more addends
+            sums.add(round(sum(values[i] for i in range(len(values)) if mask >> i & 1), 6))
+    for value, number in wanted.items():
+        if round(number, 6) in sums:
+            derived.add(value)
+    pool = values + [wanted[v] for v in derived]
+    differences = {round(abs(a - b), 6) for a in pool for b in pool if a != b}
+    for value, number in wanted.items():
+        if value not in derived and round(number, 6) in differences:
+            derived.add(value)
+    return derived
+
+
 def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     """``(the reply without its unsupported sentences, the figures that were unsupported)``, even when nothing is left. Sentences are cut at line ends and sentence ends; a figure
     is supported when the same number occurs in the evidence as a whole number."""
     held = {figure_value(f) for f in FIGURE.findall(evidence or "")} | {figure_value(f) for f in re.findall(r"\d+", evidence or "")}
     moments = {minutes for _, _, minutes, _ in clock_times(evidence or "")}
+    held = held | worked_out(str(text or ""), held)      # a total or a remainder the reply works out from supported figures it states
     kept: List[str] = []
     removed: List[str] = []
     for raw_line in str(text or "").split("\n"):
