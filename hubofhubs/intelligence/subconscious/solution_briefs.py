@@ -7,6 +7,7 @@ solution card and one card per item, retired items quarantined), and the selecte
 Standard library plus the hub."""
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
+from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import interface_of
 from hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.knowledge_cards import active, cards_of
 from hubofhubs.intelligence.subconscious.context_retriever.knowledge_pick import pick, section
 
@@ -23,7 +24,8 @@ def brief_of(network: Any, sid: str, request: str, role: str, knowledge: str, re
     items = active(cards)
     chosen = [] if knowledge == NONE else (items if knowledge == ALL else pick(request, items, retriever, offered, solution_name=network.name(sid)))
     extra = section(chosen)
-    return {"solution_id": sid, "name": network.name(sid), "role": role, "prompt": made["text"] + (("\n\n" + extra) if extra else ""),
+    interface = {"interface": interface_of(network.row(sid))} if role == "solution" else {}      # what the solution takes, for the flow to ask for what a request leaves out
+    return {**interface, "solution_id": sid, "name": network.name(sid), "role": role, "prompt": made["text"] + (("\n\n" + extra) if extra else ""),
             "digest": made.get("digest", ""), "knowledge_total": len(items), "knowledge_picked": [c.id for c in chosen],
             "omitted": list(made.get("omitted") or [])}
 

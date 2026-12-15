@@ -339,6 +339,12 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.esoi_application.interface": (
         "EsoiApplying", "RecordsSource",
     ),
+    "hubofhubs.intelligence.critical_thinking.esoi_application.elicit": (
+        "clarify_first", "elicit", "interface_of", "open_to_experiment", "safe_to_act", "use_record", "what_follows",
+    ),
+    "hubofhubs.intelligence.critical_thinking.esoi_application.certainty": (
+        "certainty_from_words",
+    ),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.interface": ("StructureInConversation",),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves": ("MOVES", "NoStructure", "StructureMove", "missing", "ids_of"),
     "hubofhubs.intelligence.critical_thinking.structure_in_conversation.terms": ("TERMS", "vocabulary_note"),

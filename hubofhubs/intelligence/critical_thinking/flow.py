@@ -5,6 +5,7 @@ from esoi import Lazy
 from hubofhubs.consciousness.representatives.quality import resolve_profile
 from hubofhubs.consciousness.representatives.stop_limits import resolve_stop_limits
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import DecisionChecking
+from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import clarity_key, elicit, open_to_experiment, use_record
 from hubofhubs.intelligence.critical_thinking.esoi_application.interface import EsoiApplying
 from hubofhubs.intelligence.critical_thinking.goal_completion.interface import GoalCompleting
 from hubofhubs.intelligence.critical_thinking.goal_completion.done_evidence import measure as measure_increment
@@ -41,6 +42,34 @@ class CriticalThinkingComposition:
         found = take(self.consideration, "solution-passes", request=request, briefs=briefs, own_passes=own_passes, limits=limits, ask=ask) \
             if self.consideration is not None else Step("solution-passes", PENDING, reason=NO_ARM)
         return {**dict(done(found) or {}), "steps": listing([found])}
+
+    def apply_to_request(self, request: str, considered: Mapping[str, Any], briefs: Mapping[str, Any], ask: Callable[[str], str],
+                         known: Optional[Mapping[str, Mapping[str, Any]]] = None) -> Mapping[str, Any]:
+        """Turns each solution a request concerns into a structured use of it: for every finding that applies, reads that solution's Interface and Application Question
+        from its brief, takes what the request already gives (``elicit``, one model call per solution; ``known`` maps a solution id to values the system holds), and
+        keeps only the trimmed question for what is missing. ``applications`` holds, per solution, ``values`` (each with its source), ``missing``, ``question``,
+        ``drafts`` (shown to the person before they count), ``certainty``, ``findings`` (what its specification lacks) and ``record`` (the per-use record, made only
+        when nothing is missing, no draft awaits the person and they said how sure they are; None otherwise, and the consumer stores it with its task, never in
+        a specification). ``questions`` is each pending question, least clear first (an unseen draft before all, then lowest certainty); ``open_to_experiment`` names the solutions whose answer is
+        not decided. Nothing in the hub compares candidates on a metric at this point, so the flag is returned for the consumer to hand to its experiment step."""
+        by_id = {b["solution_id"]: b for b in briefs.get("solutions") or []}
+        applications, questions, open_ids = [], [], []
+        for finding in considered.get("findings") or []:
+            sid = str(finding.get("solution_id") or "")
+            interface = (by_id.get(sid) or {}).get("interface")
+            if finding.get("applies") is False or not interface or not (interface.get("parameters") or interface.get("inputs")):
+                continue
+            got = elicit(request, interface, ask, (known or {}).get(sid))
+            ready = not got["missing"] and not got["drafts"] and got["certainty"] is not None
+            record = use_record(sid, got["values"], got["certainty"], "person") if ready else None
+            if record is not None and open_to_experiment(record):
+                open_ids.append(sid)
+            if got["question"]:
+                questions.append({"solution_id": sid, "question": got["question"]})
+            applications.append({"solution_id": sid, **got, "record": record})
+        rank = {a["solution_id"]: clarity_key(a["certainty"], bool(a["drafts"])) for a in applications}
+        questions.sort(key=lambda q: rank[q["solution_id"]])      # what is least clear is asked first; a draft the person has not seen before all
+        return {"applications": applications, "questions": questions, "open_to_experiment": open_ids}
 
     def check_pieces(self, results: Sequence[Mapping[str, Any]], considered: Mapping[str, Any]) -> Mapping[str, Any]:
         """Each piece tied to a solution is checked against that solution's own target (Goal Completion), and the parent passes' findings say whether
