@@ -60,6 +60,17 @@ Step: {call}, arguments needed: {needed}
 Reply with JSON only, no markdown, and use no em dashes:
 {{"confidence": <0 to 1>, "inferred": ["<name of an argument whose value the person did not state but you chose>", ...], "calls": [{{"arguments": {{...}}}}, ...]}}"""
 
+BEYOND_PROMPT = """A person made a request, and a system has an operation that may be exactly what it asks for. Say whether the request asks for anything that the
+operation does not do. The operation does everything its description says, including reading what it needs first and choosing a time or a value itself; a detail
+the request leaves out is not a further ask.
+
+Request: {request}
+
+Operation "{name}": {when}
+Steps it takes: {steps}
+
+Reply with JSON only, no markdown, and use no em dashes: {{"beyond": "<in a few words, what the request asks for that the operation does not do (another action, or a question to be answered), or an empty string when there is nothing>"}}"""
+
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
 Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
 out any code or identifier.
@@ -125,6 +136,16 @@ def _confirm_and_fill(request: str, candidates: Sequence[Mapping[str, Any]], ask
         "calls": [dict(call) for call in (data.get("calls") or ()) if isinstance(call, Mapping)],
         "inferred": [str(name) for name in (data.get("inferred") or ()) if isinstance(name, str)],
     }
+
+
+def _asks_beyond(request: str, operation: Mapping[str, Any], ask: Callable[[str], str]) -> bool:
+    """Whether the request asks for something the operation does not do: one small model call. An unreadable reply says it does (it fails closed)."""
+    steps = "; ".join(str(step.get("call", "")) for step in (operation.get("steps") or ()))
+    try:
+        data = _extract_json(ask(BEYOND_PROMPT.format(request=request, name=operation.get("name", ""), when=operation.get("when", ""), steps=steps)))
+        return bool(str(data.get("beyond") or "").strip())
+    except Exception:  # noqa: BLE001
+        return True
 
 
 def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping[str, Any], done: Sequence[Mapping[str, Any]],
@@ -443,6 +464,12 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     uncertain = decision["confidence"] < CONFIDENCE
     if decision["confidence"] < ASK_CONFIDENCE:
         return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"]}
+    extra_calls = 0
+    if not decision["whole_request"]:
+        # One focused look at the one thing the all-in-one reply is least steady about (a request that is exactly this operation is sometimes marked as asking for more).
+        extra_calls += 1
+        if not _asks_beyond(request, by_name[name], ask):
+            decision["whole_request"] = True
     if not decision["whole_request"]:
         # The operation is the right one and its steps were filled from the request; only the rest of the request is beyond it. The filled calls
         # ride on the result so a caller that reads ahead (gathering before the first plan) uses them instead of guessing the arguments again.
@@ -469,7 +496,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     required_fields = {str(field["name"]) for field in records.fields_of(declared) if field.get("required")}
     askable = bool(operation.get("question")) or bool(required_fields)
     defaulted: set = set()
-    model_calls = 1
+    model_calls = 1 + extra_calls
     seen: Dict[str, int] = {}
     for step in request_steps:
         # An operation may use one call twice (two days read): its n-th step takes the n-th filled call, the last one when the model gave fewer.

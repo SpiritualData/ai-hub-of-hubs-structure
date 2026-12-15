@@ -279,3 +279,15 @@ def test_an_argument_that_only_repeats_the_request_is_asked_for_not_used():
     run_step, log = runner()
     out = carry_out("add an item to the list today", Candidates([ADD]), ask, run_step, elicit=elicit)
     assert out["state"] == "asking" and out["missing"] == ["title"] and log == []
+
+
+def test_a_request_marked_as_asking_for_more_is_looked_at_once_more_and_runs_only_when_nothing_is_beyond_it():
+    marked = ('{"operation": "show_day", "confidence": 0.95, "whole_request": false, "calls": [{"call": "get_day", "arguments": {"day": "tomorrow"}}]}')
+    ask, calls = scripted_ask([marked, '{"beyond": ""}'])
+    run_step, log = runner()
+    out = carry_out("what is on tomorrow", Candidates([SHOW]), ask, run_step)
+    assert out["state"] == "done" and out["model_calls"] == 2 and len(calls) == 2 and [c for c, _ in log] == ["get_day"]
+    ask, _ = scripted_ask([marked, '{"beyond": "email it to my coach"}'])
+    run_step, log = runner()
+    out = carry_out("what is on tomorrow and email it to my coach", Candidates([SHOW]), ask, run_step)
+    assert out["direct"] is False and log == []
