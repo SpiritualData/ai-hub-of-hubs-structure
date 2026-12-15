@@ -60,7 +60,7 @@
 
 ### muscle-memory
 
-<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=823de05b out_of_scope=c83c78cf measures_of_success=be1f45da milestones=a9e0fffc parameters=a4e606f0 inputs=ab04d42d outputs=b0422df1 effects=bcefdcbc usage_notes=7d74249e application_question=f61633ca problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=6ce4fd45 -->
+<!-- esoi-base: name=bd166263 description=8c53385b purpose=5f1278a4 approach=5262d3fb out_of_scope=c83c78cf measures_of_success=3dec642a milestones=b53bf459 knowledge=70f88f4c parameters=a4e606f0 inputs=ab04d42d outputs=e2f67803 effects=e230d69a usage_notes=11c39f3d application_question=f61633ca problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d delegates_to=48df4c75 milestones_sentence=c230b2a6 -->
 
 > Chosen now: [Declared operations by wording](#muscle-memorydeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -70,11 +70,11 @@
 
 **Purpose**: Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
-**Approach**: Declare each operation a system practices with the requests it serves, its steps and its reply; confirm with one model call which operation a request asks for and what it needs, carry it out directly, and leave everything else to the Mind.
+**Approach**: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind.
 
 **Out of scope**: Running a step (the system's own governed path does that, with its consent and guards), anything a request asks beyond one practiced operation (the Mind does that), and saying where a system's data lives or where its requests arrive.
 
-**Measures of success**: No operation carried out that the request did not ask for; the share of supported requests carried out directly; and the seconds and model calls each one takes.
+**Measures of success**: No operation carried out that the request did not ask for; the share of supported requests carried out directly; the seconds and model calls each one takes; and the share of direct actions the person then corrected or undid.
 
 **Milestones**:
 - supported-requests-practiced-operation [metric=metric-muscle-memory@tier-2]
@@ -85,16 +85,20 @@
   - **Sentence**: On one real system, adding an item, reading the current items, reading a day and moving an item each finish within seconds and a handful of model calls, with no wrong action.
 - learned-from-use [metric=metric-muscle-memory@tier-3]
   - **Sentence**: A request the Mind carried out with exactly the steps of one practiced operation is carried out directly the next time it is asked, and a correction undoes that.
+- seen-approved-corrected-undone [metric=metric-muscle-memory@tier-3]
+  - **Sentence**: On one real system, a direct action shows what was run with which values, a change waits for approval when the person requires it, and a later message or an edit of the values corrects or undoes the same item.
+
+**Knowledge**: On one product (2026-12-14) everyday requests carried out directly finished in seconds with very few model calls, where the planned path took several times as long and many times the calls. A reply taken raw from a tool showed internal ids, so the reply is declared with the operation and ids are resolved to names. The confirming model sometimes declines a request it should take, which only sends the request down the planned path.
 
 **Parameters**: How many candidate operations are put to confirmation (3 when none is given), and whether a change runs at once or waits for the person's approval (at once when none is given).
 
 **Inputs**: A request, the operations a system declares with the example requests, steps and reply of each, and the system's own way of running a step.
 
-**Outputs**: The operation carried out with its reply and what each step did; or that the request is not one practiced operation, with the candidate when there was one.
+**Outputs**: The operation carried out, with its reply in the form the operation declares and a record of what was run with which values; or the operation held for approval with the values it would use; or the one question for a value still missing; or that the request is not one practiced operation, with the candidate when there was one.
 
-**Effects**: The steps of a confirmed operation are run through the system's own governed path. One or two small model calls.
+**Effects**: The steps of a confirmed operation run through the system's own governed path, at once or after the person approves. A correction changes the same item, and an undo reverses it. One or two small model calls.
 
-**Usage notes**: A step that needs the person's consent is never run directly: the request goes to the Mind, where the person is asked.
+**Usage notes**: A system declares for each operation: example requests, steps, the reply (a sentence filled from the results, the result itself, or one worded call for a narrower question), and where it applies how to correct and how to undo. With approval required for changes, a confirmed change is held and shown with its values, which the person may edit before it runs. The record of each direct action lets a later message or a form correct or undo it. An operation with no declared undo is shown as not undoable.
 
 **Application question**: What requests does your system get every day, and what does it already do for each?
 
@@ -128,7 +132,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
 
 ## Implementations
 
@@ -212,15 +216,15 @@
 
 ### metric-muscle-memory
 
-<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=640e7ef3 limitations=18be9000 cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=8abd7882 limitations=a6119792 cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
 
 **Name**: Practiced requests carried out directly, rightly and fast
 
 **Purpose**: Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
 
-**Record**: On the same labelled requests: the count of operations carried out that the request did not ask for (none is the bar), the share of supported requests carried out directly, and the seconds and model calls of each.
+**Record**: On the same labelled requests: the count of operations carried out that the request did not ask for (none is the bar), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person corrected or undid.
 
-**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time.
+**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A person who does not bother to correct a wrong action is not counted.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]

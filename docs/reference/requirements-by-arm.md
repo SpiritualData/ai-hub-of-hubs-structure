@@ -101,6 +101,8 @@ at the repository root.
 | Delegation, Route to Tools and Science (`delegation:to_tools`) | none | none | none | none | no |
 | ESOI Application, Append to description (`esoi-application:append_to_description`) | none | none | none | none | no |
 | ESOI Application, Record field edit (`esoi-application:record_field_edit`) | none | none | none | none | no |
+| Example Matching, One nearest example (`example-matching:nearest_example`) | none | none | none | none | no |
+| Example Matching, Vote of the nearest three (`example-matching:voted_examples`) | none | none | none | none | no |
 | Feedback Learning, Kept note (`feedback-learning:kept_note`) | none | none | none | none | no |
 | Feedback Learning, Correction recognised and traced (`feedback-learning:recognised_correction`) | none | none | none | none | no |
 | Feedback Learning, Scoped record edit (`feedback-learning:scoped_record_edit`) | none | none | none | none | no |
@@ -151,6 +153,7 @@ at the repository root.
 | Muscle Memory, Nearest labeled examples (`muscle-memory:labeled_examples`) | none | none | none | none | no |
 | Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |
 | Nervous System, Ranked risk report (`nervous-system:ranked_report`) | none | none | none | none | no |
+| Neural Pathways, Paths matched by meaning (`neural-pathways:matched_paths`) | none | none | none | none | no |
 | Neural Pathways, No pathway (`neural-pathways:no_pathway`) | none | none | none | none | no |
 | Neural Pathways, Strengthened paths (`neural-pathways:strengthened_paths`) | none | none | none | none | no |
 | Planner, Split and route by cues (`planner:cue_router`) | none | none | none | none | no |
