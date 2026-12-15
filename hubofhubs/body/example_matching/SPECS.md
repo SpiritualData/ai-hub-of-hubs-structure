@@ -60,7 +60,7 @@
 
 ### example-matching
 
-<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=d9f8c2b2 out_of_scope=c07ab22f measures_of_success=5a77f117 milestones=6a2398bc knowledge=f4af9dad parameters=290f73a9 inputs=513df35d outputs=0b10172f effects=7851bea7 usage_notes=d699c10d application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=b5054dc1 -->
+<!-- esoi-base: name=10406a51 description=80e5937f purpose=dcd0919a approach=79a27dd0 out_of_scope=c07ab22f measures_of_success=8a139f8f milestones=6a2398bc knowledge=f4af9dad parameters=290f73a9 inputs=513df35d outputs=a69aadc9 effects=7851bea7 usage_notes=cd9f3b6c application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=bc2964a0 interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=1e0c561b -->
 
 > Chosen now: [Vote of the nearest three](#example-matchingvoted_examples) (it is the one selected and the metric determines it best, 94 of 96 cases).
 
@@ -70,15 +70,15 @@
 
 **Purpose**: Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 
-**Approach**: Embed a request the same way as the labeled examples, rank each label by its nearest examples, and hold the example set to a measured share of fresh requests whose label is among the candidates.
+**Approach**: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them.
 
 **Out of scope**: Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
 
-**Measures of success**: The share of fresh labelled requests whose label is among the first candidates, and the share ranked first; how well best scores separate labelled from unlabelled requests; no test request copied from an example; seconds per search.
+**Measures of success**: The share of fresh labelled requests whose label is among the candidates returned, and the share whose label is ranked first; how well the best score separates requests that have a label from requests that have none; no test request copied from an example; seconds per search.
 
 **Milestones**:
 - candidates-on-invented-requests [metric=metric-example-matching@tier-3]
-  - **Sentence**: On invented requests over three catalogs, none copied from an example, the right label is among the first three candidates for at least nine in ten, with a real embedder.
+  - **Sentence**: On invented requests over three catalogs of eight labels, none copied from an example, the right label is among the three candidates returned for at least nine in ten, with a real embedder.
 - one-product-real-wordings [metric=metric-example-matching@tier-3]
   - **Sentence**: One product records the number on its own labelled requests with its own embedder and store, and its examples are built from requests it had already logged.
 - rival-ranking-measured [metric=metric-example-matching@tier-3]
@@ -90,11 +90,11 @@
 
 **Inputs**: A request, labeled example requests, and the system's vector search or its embedder. For the report, labelled requests that are not examples. For building examples, requests the system has already logged and what each label is for.
 
-**Outputs**: Candidates best first, one per label, each with its nearest example and score. A report with the measured shares, the misses, the labels most confused and the labels with too few examples. Logged requests each labelled or marked as served by no label, and neutral wordings of a real request.
+**Outputs**: For a request: candidates best first, one per label, each with its nearest example and score. For a set of test requests: a report of the measured shares, the misses, the pairs of labels most often confused and the labels with too few examples. For logged requests: each one given its label or marked as having none, and reworded copies of a real request with its names and figures replaced.
 
 **Effects**: One embedding of the request per search. Building examples makes one small model call per logged request.
 
-**Usage notes**: To build this for a product: (1) list the labels and what each is for; (2) run label_requests over requests already logged, where they are kept privately; (3) read example_plan for labels with fewer than eight examples and for requests no label serves; (4) add examples, through neutral_wordings where the declaration is public; (5) keep labelled requests that are not examples as test cases and run matching_report with the product's own embedder and store; (6) hand the candidates to whatever decides, such as Muscle Memory, where a model confirms one or none.
+**Usage notes**: To build this for a product: (1) list the labels and what each is for; (2) have a model give each request already logged its label, or none, where the requests are kept privately; (3) see which labels have fewer than eight examples and which requests have no label; (4) add examples, as reworded copies with names and figures replaced where the declaration is public; (5) keep labelled requests that are not examples as test requests and run the report with the product's own embedder and store; (6) hand the candidates to whatever decides, since nearness cannot say whether a request has a label at all.
 
 **Application question**: What do people ask your system for, and where are the requests they have already made?
 
@@ -119,7 +119,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver, Delegates to.
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Change driver, Delegates to.
 
 ## Implementations
 
@@ -165,21 +165,21 @@
 
 ### metric-example-matching
 
-<!-- esoi-base: name=431d8379 purpose=a8c319d2 record=09a22221 limitations=69076af9 cascading_conditionals=831e54a9 cascading_conditionals_when=fd211824 solution_ids=4b4b49ed ideal_ids=92b94c68 command=33a5d616 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=431d8379 purpose=a8c319d2 record=7b079e0c limitations=69076af9 cascading_conditionals=831e54a9 cascading_conditionals_when=29358811 solution_ids=4b4b49ed ideal_ids=92b94c68 command=33a5d616 parent_metric_ids=dc04f5fc -->
 
 **Name**: Right label among the candidates
 
 **Purpose**: Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.
 
-**Record**: On labelled requests: the share whose label is among the first candidates (the number compared), the share ranked first, how well best scores separate labelled from unlabelled requests, the count of test requests copied from an example (none is the bar), and the median seconds per search. Unlabelled requests are run only for the separation and are left out of the shares.
+**Record**: On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares.
 
 **Limitations**: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
-  - **When**: an arm exists: the baseline that compares shared characters runs on every case with no model or embedder
+  - **When**: an implementation exists: the baseline that compares shared characters runs on every test request, with no model or embedder
 - embedded [sample=full | real=yes | gate=competitive | tier=3]
-  - **When**: the baseline is recorded: each arm runs once on every case with a real embedder, which costs under one cent
+  - **When**: the baseline is recorded: each implementation runs once on every test request with a real embedder, which costs under one cent
 
 **Solution ids**:
 - [example-matching](#example-matching) (Example Matching)

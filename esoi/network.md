@@ -137,8 +137,8 @@ project that uses both hands ESOI the callers this package exports.
 - Problem, A request is matched to examples with nothing measured (`hprob-request-matched-to-examples-unmeasured`): A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
 - Ideal, Dependable candidates (`hideal-dependable-candidates`): The label a request asks for is among the few candidates nearest it in meaning.
 - Solution, Example Matching (`example-matching`): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
-  - Approach: Embed a request the same way as the labeled examples, rank each label by its nearest examples, and hold the example set to a measured share of fresh requests whose label is among the candidates.
-  - Next milestone: On invented requests over three catalogs, none copied from an example, the right label is among the first three candidates for at least nine in ten, with a real embedder. [metric-example-matching@tier-3]
+  - Approach: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them.
+  - Next milestone: On invented requests over three catalogs of eight labels, none copied from an example, the right label is among the three candidates returned for at least nine in ten, with a real embedder. [metric-example-matching@tier-3]
   - Implementations: nearest_example, voted_examples (selected)
 - Metric, Right label among the candidates (`metric-example-matching`): Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.
 

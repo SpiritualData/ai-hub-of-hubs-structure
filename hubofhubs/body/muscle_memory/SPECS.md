@@ -132,7 +132,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Tags, Application answer, Certainty, Change driver.
+> Not filled in (add a line such as `**Tags**: text` to fill one): Tags, Change driver.
 
 ## Implementations
 
@@ -216,21 +216,21 @@
 
 ### metric-muscle-memory
 
-<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=8abd7882 limitations=a6119792 cascading_conditionals=835af2bc cascading_conditionals_when=9477c5c0 solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=92d51aab limitations=96903375 cascading_conditionals=835af2bc cascading_conditionals_when=b20cd4bc solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
 
 **Name**: Practiced requests carried out directly, rightly and fast
 
 **Purpose**: Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
 
-**Record**: On the same labelled requests: the count of operations carried out that the request did not ask for (none is the bar), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person corrected or undid.
+**Record**: On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid.
 
-**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A person who does not bother to correct a wrong action is not counted.
+**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
-  - **When**: the arms that call no model were recorded on the same cases
+  - **When**: the implementations that call no model are recorded on the same requests
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **When**: the cases without a model call pass: one real case runs end to end and is read by the intent owner
+  - **When**: the requests that need no model call pass: one real request runs end to end and is read by the intent owner
 
 **Solution ids**:
 - [muscle-memory](#muscle-memory) (Muscle Memory)

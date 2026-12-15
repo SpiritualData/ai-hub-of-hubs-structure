@@ -13,7 +13,7 @@ Part of [Internal Context](../README.md)
 - Entry call: `hubofhubs.run("card-store", 'rust release')`
 - Selected implementation: Local card store (`local_card_store`)
 - Metric: Cards found again, none lost
-- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/matching_report.py`](../../example_matching/matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](../../example_matching/nearest_example.py), [`hubofhubs/body/example_matching/tests/test_example_matching.py`](../../example_matching/tests/test_example_matching.py) and 90 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/matching_report.py`](../../example_matching/matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](../../example_matching/nearest_example.py) and 91 more
 
 ### Top implementations of Card Store
 

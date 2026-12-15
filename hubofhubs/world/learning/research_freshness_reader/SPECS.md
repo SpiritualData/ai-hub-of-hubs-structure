@@ -90,7 +90,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Research question**: text` to fill one): Research question, Knowledge, Tags, Application answer, Certainty, Change driver, Delegates to.
+> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Change driver, Delegates to.
 
 ## Implementations
 

@@ -12,7 +12,7 @@ Part of [The form and internal context of a system](../README.md)
 - Entry call: `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
 - Selected implementation: Vote of the nearest three (`voted_examples`)
 - Metric: Right label among the candidates
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](example_set.py), [`hubofhubs/body/example_matching/interface.py`](interface.py), [`hubofhubs/body/example_matching/matching_report.py`](matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](nearest_example.py), [`hubofhubs/body/example_matching/tests/test_example_matching.py`](tests/test_example_matching.py) and 90 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](interface.py), [`hubofhubs/body/example_matching/matching_report.py`](matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](nearest_example.py) and 91 more
 
 ### Top implementations of Example Matching
 
