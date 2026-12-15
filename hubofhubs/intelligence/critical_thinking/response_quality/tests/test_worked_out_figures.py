@@ -10,9 +10,14 @@ def test_a_sum_and_a_remainder_of_stated_supported_figures_are_kept():
     assert strip_unsupported(reply, EVIDENCE) == (reply, [])
 
 
-def test_a_total_whose_addends_the_reply_does_not_state_is_cut():
-    reply = "You are fine.\nYour expenses come to 755 in all."
-    kept, dropped = strip_unsupported(reply, EVIDENCE)
+def test_a_total_of_figures_the_evidence_lists_together_is_kept_without_restating_them():
+    reply = "You are fine.\nYour expenses come to 755 in all, which leaves 1,245 of the 2,000 cap."
+    assert strip_unsupported(reply, EVIDENCE) == (reply, [])
+
+
+def test_a_total_of_figures_from_different_lines_that_the_reply_does_not_state_is_cut():
+    evidence = "Wax 210\nJars and lids 380\nDomain and email 45\nAds 120"
+    kept, dropped = strip_unsupported("You are fine.\nYour expenses come to 755 in all.", evidence)
     assert "755" not in kept and dropped == ["755"]
 
 

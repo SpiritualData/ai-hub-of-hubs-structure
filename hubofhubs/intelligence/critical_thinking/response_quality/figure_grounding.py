@@ -88,19 +88,37 @@ def number_of(figure: str) -> Optional[float]:
         return None
 
 
-def worked_out(text: str, held: set) -> set:
+def sums_of(values: List[float]) -> set:
+    """Every sum of two or more of ``values``."""
+    found = set()
+    for mask in range(1, 1 << len(values)):
+        if mask & (mask - 1):
+            found.add(round(sum(values[i] for i in range(len(values)) if mask >> i & 1), 6))
+    return found
+
+
+def listed_totals(evidence: str) -> set:
+    """The totals of figures the evidence lists together: for each line of the evidence that holds between two and ``MAX_ADDENDS`` figures, every sum
+    of two or more of them. A reply that adds up a list it was shown states such a total without repeating the list."""
+    totals: set = set()
+    for line in str(evidence or "").split("\n"):
+        values = [n for n in (number_of(f) for f in dict.fromkeys(figures_of(line))) if n is not None]
+        if 2 <= len(values) <= MAX_ADDENDS:
+            totals |= sums_of(values)
+    return totals
+
+
+def worked_out(text: str, held: set, totals: Optional[set] = None) -> set:
     """The figures of ``text`` that the evidence does not hold but the reply itself works out from figures the evidence does hold, and that the reply
-    also states: the sum of two or more of them ("210, 380, 45 and 120, 755 in all"), or the difference of two figures that are held or are such a sum
+    also states: the sum of two or more of them ("210, 380, 45 and 120, 755 in all"), the sum of figures one line of the evidence lists together
+    (``totals``), or the difference of two figures that are held or are such a sum
     ("1,245 left of 2,000"). Arithmetic on stated, supported figures is checked here by doing it; a figure reached no such way stays unsupported."""
     stated = list(dict.fromkeys(figure_value(f) for f in figures_of(text)))
     known = [v for v in stated if v in held]
     values = [n for n in (number_of(v) for v in known) if n is not None][:MAX_ADDENDS]
     wanted = {v: number_of(v) for v in stated if v not in held and number_of(v) is not None}
     derived: set = set()
-    sums = set()
-    for mask in range(1, 1 << len(values)):
-        if mask & (mask - 1):                       # two or more addends
-            sums.add(round(sum(values[i] for i in range(len(values)) if mask >> i & 1), 6))
+    sums = sums_of(values) | set(totals or ())      # of figures the reply states, or of figures one line of the evidence lists together
     for value, number in wanted.items():
         if round(number, 6) in sums:
             derived.add(value)
@@ -117,7 +135,7 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     is supported when the same number occurs in the evidence as a whole number."""
     held = {figure_value(f) for f in FIGURE.findall(evidence or "")} | {figure_value(f) for f in re.findall(r"\d+", evidence or "")}
     moments = {minutes for _, _, minutes, _ in clock_times(evidence or "")}
-    held = held | worked_out(str(text or ""), held)      # a total or a remainder the reply works out from supported figures it states
+    held = held | worked_out(str(text or ""), held, listed_totals(evidence))      # a total or a remainder worked out from supported figures
     kept: List[str] = []
     removed: List[str] = []
     for raw_line in str(text or "").split("\n"):
