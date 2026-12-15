@@ -8,7 +8,9 @@ from hubofhubs.intelligence.subconscious.intuition import similarity
 #: An operation whose TF-IDF cosine with the request is below this is unrelated and is never offered (the same floor Intuition's nearest-items arm uses).
 FLOOR = 0.1
 #: The fields an offered operation carries beyond its ranking, copied from the declaration; a field the declaration leaves out is an empty value.
-CARRIED = ("name", "when", "call", "parameters", "response", "read_only")
+#: ``steps``, ``repeat``, ``reply`` and ``lead`` are read only by ``carried_out.carry_out``: a consumer that only offers (``offer_note``) never
+#: needs them, so their absence changes nothing for an operation that has no steps declared.
+CARRIED = ("name", "when", "call", "parameters", "response", "read_only", "steps", "repeat", "reply", "lead", "examples")
 
 
 def text_of(operation: Mapping[str, Any]) -> str:

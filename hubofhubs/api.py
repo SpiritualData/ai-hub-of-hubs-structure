@@ -72,6 +72,9 @@ NAMES = {
     "hubofhubs.body.muscle_memory.offers": (
         "available_operations", "offer_note",
     ),
+    "hubofhubs.body.muscle_memory.carried_out": (
+        "carry_out", "learned_example", "unlearned",
+    ),
     "hubofhubs.body.intake_sources.interface": (
         "IntakeSourcing",
     ),

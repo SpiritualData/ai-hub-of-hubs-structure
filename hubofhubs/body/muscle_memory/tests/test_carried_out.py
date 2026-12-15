@@ -1,0 +1,193 @@
+"""A confirmed practiced operation is carried all the way through, filling and running its steps."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from hubofhubs.api import carry_out, learned_example, unlearned  # noqa: E402
+
+READ_DAY = {
+    "name": "read_day", "when": "show the events on the calendar for a given day",
+    "examples": ["what is on my schedule tomorrow", "what do I have today", "show my calendar for friday"],
+    "steps": [{"call": "get_day", "arguments": {"day": "the date asked for"}, "from": "request"}],
+    "reply": "result", "read_only": True,
+}
+ADD_ITEM = {
+    "name": "add_item", "when": "add a new item to the list",
+    "examples": ["remind me to renew the passport", "add a task to book the dentist"],
+    "steps": [
+        {"call": "list_items", "arguments": {}, "from": "request"},
+        {"call": "create_item", "arguments": {"title": "the item's title"}, "from": "request"},
+    ],
+    "reply": "result", "read_only": False,
+}
+PLACE_ITEMS = {
+    "name": "place_items", "when": "place one or more items at a time on the schedule",
+    "examples": ["put a task after lunch", "schedule two tasks tomorrow"],
+    "steps": [
+        {"call": "get_day", "arguments": {"day": "the date"}, "from": "request"},
+        {"call": "create_item_at", "arguments": {"title": "the item title", "start": "the chosen start time"}, "from": "results"},
+    ],
+    "repeat": True, "reply": "say", "read_only": False,
+}
+
+
+class Candidates:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def candidates(self, request, limit=3):
+        return self.rows
+
+
+def scripted_ask(replies):
+    calls = []
+
+    def ask(prompt):
+        calls.append(prompt)
+        return replies[len(calls) - 1]
+    return ask, calls
+
+
+def scripted_run_step(ok=True, text="done"):
+    calls = []
+
+    def run_step(call, arguments):
+        calls.append((call, dict(arguments)))
+        return {"ok": ok, "text": text}
+    return run_step, calls
+
+
+def test_a_read_takes_exactly_one_model_call():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.95, "whole_request": true, '
+                           '"calls": [{"call": "get_day", "arguments": {"day": "tomorrow"}}]}'])
+    run_step, done = scripted_run_step(text="free all day")
+    out = carry_out("what is on my schedule tomorrow", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is True
+    assert out["model_calls"] == 1
+    assert out["reply"] == "free all day"
+    assert done == [("get_day", {"day": "tomorrow"})]
+
+
+def test_a_write_with_a_choice_takes_two_calls_a_read_then_the_write():
+    ask, _ = scripted_ask(['{"operation": "add_item", "confidence": 0.9, "whole_request": true, '
+                           '"calls": [{"call": "create_item", "arguments": {"title": "renew the passport"}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("remind me to renew the passport", Candidates([ADD_ITEM]), ask, run_step)
+    assert out["direct"] is True
+    assert out["model_calls"] == 1
+    assert [c for c, _ in done] == ["list_items", "create_item"]
+
+
+def test_repeated_calls_run_once_per_item_and_say_adds_a_call():
+    confirm = ('{"operation": "place_items", "confidence": 0.9, "whole_request": true, '
+               '"calls": [{"call": "get_day", "arguments": {"day": "tomorrow"}}]}')
+    fill = ('{"confidence": 0.9, "calls": [{"arguments": {"title": "call the dentist", "start": "09:00"}}, '
+            '{"arguments": {"title": "pay rent", "start": "10:00"}}]}')
+    say = "Both items are placed."
+    ask, calls = scripted_ask([confirm, fill, say])
+    run_step, done = scripted_run_step()
+    out = carry_out("put two tasks tomorrow", Candidates([PLACE_ITEMS]), ask, run_step)
+    assert out["direct"] is True
+    assert out["model_calls"] == 3          # confirm+fill, results-fill, say
+    assert [c for c, _ in done] == ["get_day", "create_item_at", "create_item_at"]
+    assert out["reply"] == say
+
+
+def test_an_unreadable_reply_falls_back():
+    ask, _ = scripted_ask(["not json at all"])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on my schedule", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False
+    assert out["why"]
+    assert done == []
+
+
+def test_an_unknown_operation_falls_back():
+    ask, _ = scripted_ask(['{"operation": "not_a_real_operation", "confidence": 0.99, "whole_request": true, "calls": []}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on my schedule", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False
+    assert done == []
+
+
+def test_low_confidence_falls_back():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.4, "whole_request": true, '
+                           '"calls": [{"call": "get_day", "arguments": {"day": "today"}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on today", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False
+    assert done == []
+
+
+def test_a_missing_argument_falls_back():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.95, "whole_request": true, '
+                           '"calls": [{"call": "get_day", "arguments": {}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on my schedule", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False
+    assert done == []
+
+
+def test_whole_request_false_never_runs_anything():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.95, "whole_request": false, '
+                           '"calls": [{"call": "get_day", "arguments": {"day": "today"}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on today and also email it to my coach", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False
+    assert done == []
+
+
+def test_nothing_runs_when_confirmation_is_absent():
+    run_step, done = scripted_run_step()
+    out = carry_out("what is on my schedule", Candidates([READ_DAY]), None, run_step)
+    assert out["direct"] is False
+    assert done == []
+
+
+def test_no_candidates_falls_back_without_calling_ask():
+    seen = []
+
+    def ask(prompt):
+        seen.append(prompt)
+        return "{}"
+    run_step, done = scripted_run_step()
+    out = carry_out("tell me a story", Candidates([]), ask, run_step)
+    assert out["direct"] is False
+    assert seen == []
+    assert done == []
+
+
+def test_a_failing_step_stops_and_reports_what_already_ran():
+    confirm = ('{"operation": "place_items", "confidence": 0.9, "whole_request": true, '
+               '"calls": [{"call": "get_day", "arguments": {"day": "tomorrow"}}]}')
+    fill = '{"confidence": 0.9, "calls": [{"arguments": {"title": "call the dentist", "start": "09:00"}}]}'
+    ask, _ = scripted_ask([confirm, fill])
+    calls = []
+
+    def run_step(call, arguments):
+        calls.append(call)
+        if call == "create_item_at":
+            return {"ok": False, "text": "the slot is already taken"}
+        return {"ok": True, "text": "9am-5pm free"}
+    out = carry_out("put a task tomorrow", Candidates([PLACE_ITEMS]), ask, run_step)
+    assert out["direct"] is False
+    assert [entry["call"] for entry in out["done"]] == ["get_day", "create_item_at"]
+    assert out["done"][-1]["ok"] is False
+
+
+def test_a_step_that_raises_stops_and_reports_what_already_ran():
+    ask, _ = scripted_ask(['{"operation": "add_item", "confidence": 0.9, "whole_request": true, '
+                           '"calls": [{"call": "create_item", "arguments": {"title": "x"}}]}'])
+
+    def run_step(call, arguments):
+        if call == "list_items":
+            return {"ok": True, "text": "2 items"}
+        raise RuntimeError("down")
+    out = carry_out("add a task", Candidates([ADD_ITEM]), ask, run_step)
+    assert out["direct"] is False
+    assert [entry["call"] for entry in out["done"]] == ["list_items"]
+
+
+def test_learned_example_and_unlearned_are_the_consumers_to_write():
+    assert learned_example("what is on my schedule", "read_day") == {"operation": "read_day", "example": "what is on my schedule"}
+    assert unlearned("what is on my schedule", "read_day") == {"operation": "read_day", "example": "what is on my schedule", "remove": True}
