@@ -58,11 +58,8 @@ def meaning_of(number: Optional[float], scale: Any = None) -> str:
     """What the level means for the person, as the scale states it ("" for no certainty)."""
     if number is None:
         return ""
-    level = scale_of(scale).level_at(number)
-    for attribute in ("meaning", "what_follows", "description"):
-        if getattr(level, attribute, None):
-            return str(getattr(level, attribute))
-    return str(level[1]) if isinstance(level, (tuple, list)) and len(level) > 1 else str(level)
+    held = scale_of(scale)
+    return str(held.meaning(held.level_at(number)))
 
 
 def phrases(scale: Any = None) -> str:
