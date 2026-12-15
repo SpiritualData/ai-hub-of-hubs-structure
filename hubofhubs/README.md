@@ -53,7 +53,7 @@ Fit the hub to one particular system from that system's own declarations.
 - Entry call: `hubofhubs.run("the-body", '')`
 - Selected implementation: The form and internal context of a system (`body`)
 - Metric: A system fits by declaration
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/example_matching/__init__.py`](body/example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](body/example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](body/example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](body/example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](body/example_matching/interface.py), [`hubofhubs/body/example_matching/matching_report.py`](body/example_matching/matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](body/example_matching/nearest_example.py) and 91 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/example_matching/__init__.py`](body/example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](body/example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](body/example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](body/example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](body/example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](body/example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](body/example_matching/masking.py) and 93 more
 
 ### Top implementations of Body
 

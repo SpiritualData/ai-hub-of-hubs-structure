@@ -118,6 +118,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 |---|---|---|---|
 | One nearest example | `example-matching:nearest_example` | [hubofhubs/body/example_matching/nearest_example.py](example_matching/nearest_example.py) |  |
 | Vote of the nearest three | `example-matching:voted_examples` | [hubofhubs/body/example_matching/voted_examples.py](example_matching/voted_examples.py) |  |
+| Nearest example over masked requests | `example-matching:masked_examples` | [hubofhubs/body/example_matching/masked_examples.py](example_matching/masked_examples.py) |  |
+| Plain and masked rankings fused | `example-matching:fused_masked_examples` | [hubofhubs/body/example_matching/masked_examples.py](example_matching/masked_examples.py) |  |
 | Declaration only | `hands:declaration_only` | [hubofhubs/body/hands/integrations.py](hands/integrations.py) |  |
 | Declared and used | `hands:declared_and_used` | [hubofhubs/body/hands/integrations.py](hands/integrations.py) |  |
 | Folder of queued requests | `intake-sources:folder_queue` | [hubofhubs/body/intake_sources/queue.py](intake_sources/queue.py) |  |

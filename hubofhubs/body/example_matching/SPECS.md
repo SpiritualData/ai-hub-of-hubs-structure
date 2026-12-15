@@ -161,6 +161,46 @@
 
 > Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
 
+### example-matching:masked_examples
+
+<!-- esoi-base: solution_id=4b4b49ed name=c92ed7d7 description=fc0a6157 advantages=d4639424 disadvantages=ce924ebe artifacts=2797d663 -->
+
+**Solution id**: [example-matching](#example-matching) (Example Matching)
+
+**Name**: Nearest example over masked requests
+
+**Description**: A label is ranked by the single labeled example nearest the request after names, titles, quoted text, links, dates and amounts in both are replaced by neutral placeholders, so what is asked for outweighs what it is about.
+
+**Advantages**: A request that names a person, a title or a date is matched on its form (what is being asked), not on the topic of its content.
+
+**Disadvantages**: A request whose only clue is its content (a name that decides the label) loses it; capitalised words that are not names are masked too, and a product with no list of its own names masks only what its form shows.
+
+**Artifacts**:
+- [hubofhubs/body/example_matching/masked_examples.py](masked_examples.py)
+- [hubofhubs/body/example_matching/masking.py](masking.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
+### example-matching:fused_masked_examples
+
+<!-- esoi-base: solution_id=4b4b49ed name=452f7be5 description=ba2dc793 advantages=3f930aa1 disadvantages=c689a875 artifacts=2797d663 -->
+
+**Solution id**: [example-matching](#example-matching) (Example Matching)
+
+**Name**: Plain and masked rankings fused
+
+**Description**: A label is ranked by reciprocal rank fusion of two rankings, one over the plain texts and one over the masked texts, each by the single nearest example, with no tuned weight.
+
+**Advantages**: A request is found by its form when its content misleads and by its content when the masking removed the clue.
+
+**Disadvantages**: Two searches and two embeddings per request, and the score is a mean of cosines, not the fused rank.
+
+**Artifacts**:
+- [hubofhubs/body/example_matching/masked_examples.py](masked_examples.py)
+- [hubofhubs/body/example_matching/masking.py](masking.py)
+
+> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### metric-example-matching

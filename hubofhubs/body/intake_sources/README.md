@@ -13,7 +13,7 @@ Part of [The form and internal context of a system](../README.md)
 - Entry call: `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
 - Selected implementation: Folder of queued requests (`folder_queue`)
 - Metric: Requests read from a declared source, once
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/matching_report.py`](../example_matching/matching_report.py), [`hubofhubs/body/example_matching/nearest_example.py`](../example_matching/nearest_example.py) and 91 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 93 more
 
 ### Top implementations of Intake Sources
 

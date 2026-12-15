@@ -87,6 +87,12 @@ NAMES = {
     "hubofhubs.body.example_matching.voted_examples": (
         "VotedExamples",
     ),
+    "hubofhubs.body.example_matching.masked_examples": (
+        "MaskedExamples", "FusedMaskedExamples",
+    ),
+    "hubofhubs.body.example_matching.masking": (
+        "masked",
+    ),
     "hubofhubs.body.example_matching.embedded_search": (
         "embedded_search",
     ),

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from hubofhubs.api import (Matching, NearestExample, VotedExamples, copies_of, embedded_search, example_plan, grow_examples,  # noqa: E402
+from hubofhubs.api import (FusedMaskedExamples, Matching, MaskedExamples, NearestExample, VotedExamples, masked, copies_of, embedded_search, example_plan, grow_examples,  # noqa: E402
                            improve_examples, label_requests, matching_report, neutral_wordings, wordings_for_miss)
 
 EXAMPLES = [
@@ -254,3 +254,77 @@ def test_improve_examples_stops_when_a_round_adds_nothing_or_rounds_run_out():
 
 def normalised_text(text):
     return " ".join(text.lower().split())
+
+
+def test_masked_replaces_each_kind_of_content():
+    assert masked('send "see you soon" to the team now') == "send <text> to the team now"
+    assert masked("add a task titled: buy milk for Sam on Friday") == "add a task titled: <text>"
+    assert masked("write to bob@example.org about the plan") == "write to <link> about the plan"
+    assert masked("open https://example.org/a/b for the plan") == "open <link> for the plan"
+    assert masked("what is on my schedule tomorrow at 3pm") == "what is on my schedule <when>"
+    assert masked("move the review to March 4 please") == "move the review to <when> please"
+    assert masked("what happened on 2026-01-05 in the team") == "what happened <when> in the team"
+    assert masked("show the notes from next week please") == "show the notes from <when> please"
+    assert masked("pay $40 for the new task now") == "pay <amount> for the new task now"
+    assert masked("set a reminder for 30 minutes before it") == "set a reminder for <amount> before it"
+    assert masked("Email Priya Rao that the spec is locked") == "Email <name> that the spec is locked"
+    assert masked("Priya is asking, and then Quest Planning is late") == "Priya is asking, and then Quest <name> is late"
+
+
+def test_masked_keeps_the_verbs_and_the_kinds_of_things():
+    assert masked("add a note to my goal about the decision") == "add a note to my goal about the decision"
+    assert masked("Show my Google Calendar and the schedule") == "Show my Google Calendar and the schedule"
+
+
+def test_masked_known_terms_are_masked_longest_first_whole_words_any_case():
+    assert masked("update spring launch plan for the launch team", ["launch", "Spring Launch Plan"]) == "update <name> for the <name> team"
+    assert masked("email priya about the pricing", ["Priya"]) == "email <name> about the pricing"
+    assert masked("email priyanka about the pricing", ["Priya"]) == "email priyanka about the pricing"
+
+
+def test_masked_is_idempotent_and_never_empty():
+    for text in ['send "hi there" to Sam Lee at 3pm tomorrow', "Remind me on March 4 to pay $40 to Acme Corp", "what is a <name> doing", "", "Friday"]:
+        once = masked(text, ["acme"])
+        assert masked(once, ["acme"]) == once
+        assert text == "" or once.strip()
+
+
+def test_masked_returns_the_original_when_under_three_words_remain():
+    assert masked("Friday at 3pm") == "Friday at 3pm"
+    assert masked("email Priya") == "email Priya"
+    assert masked('"quoted only" please') == '"quoted only" please'
+
+
+def test_the_masked_arm_embeds_masked_texts_and_returns_the_original_examples():
+    seen = []
+
+    def spy(texts):
+        seen.extend(texts)
+        return embed(texts)
+    examples = [{"label": "schedule", "example": "show my calendar for Friday please"}, {"label": "task", "example": "add a task about the dentist"}]
+    arm = MaskedExamples(examples, embed=spy, known_terms=["dentist"])
+    rows = arm.nearest("show my calendar for Monday please", limit=2, leave_out=["add a task about the dentist"])
+    assert rows[0]["label"] == "schedule" and rows[0]["example"] == "show my calendar for Friday please" and [r["label"] for r in rows] == ["schedule"]
+    assert "show my calendar for <when> please" in seen and arm.examples() == examples
+    assert isinstance(arm, Matching) and arm.masked_examples()[1]["example"] == "add a task about the <name>"
+
+
+def test_the_masked_arm_ranks_by_form_where_the_plain_one_ranks_by_content():
+    words = ["email", "task", "spec", "alpha"]
+    embed_words = lambda texts: [[float(w in t.lower()) for w in words] for t in texts]      # noqa: E731
+    examples = [{"label": "email", "example": "email Bo that the plan is ready"}, {"label": "task", "example": "add a task for the alpha spec"}]
+    request = "email Priya that the Alpha spec is locked"
+    assert NearestExample(examples, embed=embed_words).nearest(request)[0]["label"] == "task"
+    assert MaskedExamples(examples, embed=embed_words).nearest(request)[0]["label"] == "email"
+
+
+def test_the_fused_arm_fuses_by_reciprocal_rank_and_supports_leave_out():
+    words = ["email", "task", "spec", "alpha"]
+    embed_words = lambda texts: [[float(w in t.lower()) for w in words] for t in texts]      # noqa: E731
+    examples = [{"label": "email", "example": "email Bo that the plan is ready"}, {"label": "task", "example": "add a task for the alpha spec"},
+                {"label": "task", "example": "task: the alpha spec again"}]
+    arm = FusedMaskedExamples(examples, embed=embed_words)
+    rows = arm.nearest("email Priya that the Alpha spec is locked", limit=2)
+    assert isinstance(arm, Matching) and {r["label"] for r in rows} == {"email", "task"} and all(0 <= r["score"] <= 1 for r in rows)
+    assert [r["label"] for r in arm.nearest("email Bo that the plan is ready", limit=2, leave_out=["email Bo that the plan is ready"])] == ["task"]
+    assert FusedMaskedExamples(examples).nearest("anything") == []
