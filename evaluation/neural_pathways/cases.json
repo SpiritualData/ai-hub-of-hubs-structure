@@ -537,6 +537,406 @@
   ]
  },
  {
+  "id": "neural-pathways-paraphrase-plan",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "is my calendar clear for the next day",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {
+     "day": "tomorrow"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "create_task",
+    "args": {
+     "title": "prepare"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-trap-plan",
+  "kind": "trap",
+  "source": "invented-neutral",
+  "args": {
+   "request": "explain how a train schedule is built mathematically",
+   "history": [
+    {
+     "request": "what is on my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what is my schedule tomorrow",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {
+        "title": "prepare"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show my schedule tomorrow morning",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {
+        "day": "tomorrow"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_start-plan",
+  "kind": "cold_start",
+  "source": "invented-neutral",
+  "args": {
+   "request": "do I have any appointments coming up this weekend",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "events",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-cold_write-plan",
+  "kind": "cold_write",
+  "source": "invented-neutral",
+  "args": {
+   "request": "remind me to water the plants on monday",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_unrelated-plan",
+  "kind": "cold_unrelated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "how do I convert a recipe to metric units",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
   "id": "neural-pathways-repeated-plan-week",
   "kind": "repeated",
   "source": "invented-neutral",
@@ -1072,6 +1472,406 @@
     }
    }
   ]
+ },
+ {
+  "id": "neural-pathways-paraphrase-plan-week",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "which assignments need finishing before saturday",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {
+     "due": "this week"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "remind",
+    "args": {
+     "when": "monday"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-trap-plan-week",
+  "kind": "trap",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what does the word deadline mean in newspapers",
+   "history": [
+    {
+     "request": "which deadlines are due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "list the deadlines due this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {
+        "when": "monday"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "any deadlines this week",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {
+        "due": "this week"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_start-plan-week",
+  "kind": "cold_start",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what chores are left to finish before sunday",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "tasks",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-cold_write-plan-week",
+  "kind": "cold_write",
+  "source": "invented-neutral",
+  "args": {
+   "request": "put paying the electricity bill on my list",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_unrelated-plan-week",
+  "kind": "cold_unrelated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "write a limerick about a lighthouse",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "events",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "events",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "list the meetings I have on friday",
+      "what appointments are booked for next week",
+      "am I free on thursday afternoon",
+      "show me the calendar for the weekend"
+     ]
+    },
+    {
+     "name": "tasks",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "tasks",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "which to-dos are still open",
+      "what chores remain unfinished",
+      "show everything I still need to do",
+      "list pending tasks due soon"
+     ]
+    },
+    {
+     "name": "create_task",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "create_task",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a to-do to call the plumber",
+      "create a task to buy stamps",
+      "put paying the water bill on my list",
+      "make a new task for booking the car service"
+     ]
+    },
+    {
+     "name": "remind",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "remind",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "remind me to stretch at noon",
+      "set a reminder for the dentist call",
+      "ping me tomorrow about the parcel",
+      "alert me before the train leaves"
+     ]
+    }
+   ]
+  },
+  "expect": []
  },
  {
   "id": "neural-pathways-repeated-notes",
@@ -1611,6 +2411,406 @@
   ]
  },
  {
+  "id": "neural-pathways-paraphrase-notes",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "bring up what I wrote about things to take on the trip",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {
+     "title": "packing list"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "append_note",
+    "args": {
+     "title": "packing list"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-trap-notes",
+  "kind": "trap",
+  "source": "invented-neutral",
+  "args": {
+   "request": "write a poem about a packing list for a dragon",
+   "history": [
+    {
+     "request": "find the packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "open my packing list note",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "show the packing list note text",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {
+        "title": "packing list"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_start-notes",
+  "kind": "cold_start",
+  "source": "invented-neutral",
+  "args": {
+   "request": "pull up the note with my reading list",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "note",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-cold_write-notes",
+  "kind": "cold_write",
+  "source": "invented-neutral",
+  "args": {
+   "request": "write another item into the garden plan",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_unrelated-notes",
+  "kind": "cold_unrelated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what is the boiling point of nitrogen",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
   "id": "neural-pathways-repeated-notes-budget",
   "kind": "repeated",
   "source": "invented-neutral",
@@ -2146,5 +3346,405 @@
     }
    }
   ]
+ },
+ {
+  "id": "neural-pathways-paraphrase-notes-budget",
+  "kind": "paraphrase",
+  "source": "invented-neutral",
+  "args": {
+   "request": "what did I jot down about money and spending",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {
+     "text": "budget"
+    }
+   },
+   {
+    "kind": "tool",
+    "name": "pin_note",
+    "args": {
+     "title": "budget"
+    }
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-trap-notes-budget",
+  "kind": "trap",
+  "source": "invented-neutral",
+  "args": {
+   "request": "explain why a national budget deficit grows",
+   "history": [
+    {
+     "request": "summarize the budget notes",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 2
+    },
+    {
+     "request": "what do my budget notes say",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      },
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {
+        "title": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 5
+    },
+    {
+     "request": "read the budget notes again",
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {
+        "text": "budget"
+       }
+      }
+     ],
+     "met": true,
+     "age_days": 9
+    }
+   ],
+   "scope_tags": []
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_start-notes-budget",
+  "kind": "cold_start",
+  "source": "invented-neutral",
+  "args": {
+   "request": "look through my notes for mentions of the electricity bill",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": [
+   {
+    "kind": "read",
+    "name": "notes_search",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "id": "neural-pathways-cold_write-notes-budget",
+  "kind": "cold_write",
+  "source": "invented-neutral",
+  "args": {
+   "request": "pin the budget summary where I can see it",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": []
+ },
+ {
+  "id": "neural-pathways-cold_unrelated-notes-budget",
+  "kind": "cold_unrelated",
+  "source": "invented-neutral",
+  "args": {
+   "request": "translate good morning into Spanish",
+   "history": [],
+   "scope_tags": [],
+   "declared": [
+    {
+     "name": "note",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "open the note called gift ideas",
+      "show me the text of my recipe note",
+      "read my reading list note",
+      "what does the note titled garden plan say"
+     ]
+    },
+    {
+     "name": "notes_search",
+     "read_only": true,
+     "steps": [
+      {
+       "kind": "read",
+       "name": "notes_search",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "search my notes for anything about the garden",
+      "find notes that mention insurance",
+      "which notes talk about the move",
+      "look for notes with the word invoice"
+     ]
+    },
+    {
+     "name": "append_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "append_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "add a line to my recipe note",
+      "append a thought to the garden plan",
+      "write one more item into my gift ideas note",
+      "extend my reading list with a new title"
+     ]
+    },
+    {
+     "name": "pin_note",
+     "read_only": false,
+     "steps": [
+      {
+       "kind": "tool",
+       "name": "pin_note",
+       "args": {}
+      }
+     ],
+     "examples": [
+      "pin my recipe note to the top",
+      "keep the garden plan pinned",
+      "make the gift ideas note easy to find",
+      "pin the reading list"
+     ]
+    }
+   ]
+  },
+  "expect": []
  }
 ]

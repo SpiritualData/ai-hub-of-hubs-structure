@@ -718,6 +718,9 @@ NAMES = {
     "hubofhubs.intelligence.subconscious.neural_pathways.file_pathway_log": (
         "FilePathwayLog",
     ),
+    "hubofhubs.intelligence.subconscious.neural_pathways.matched_paths": (
+        "MatchedPaths",
+    ),
     "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway": (
         "NoPathway",
     ),

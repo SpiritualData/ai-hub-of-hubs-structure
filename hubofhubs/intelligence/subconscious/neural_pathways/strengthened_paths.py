@@ -46,15 +46,26 @@ class StrengthenedPaths:
         self.history = list(history)
         self.scope_tags = [str(tag) for tag in scope_tags]
 
+    #: The least closeness an earlier request needs with this one for its steps to count (a subclass that measures closeness another way sets its own).
+    similar = SIMILAR_REQUEST
+
+    def closeness(self, request: str, usable: Sequence[Tuple[int, Mapping[str, Any]]]) -> Dict[str, float]:
+        """How close each usable earlier request is to this one, keyed by its position in the history; here by shared wording."""
+        return similarity.closeness(request, {str(n): str(h.get("request", "")) for n, h in usable}) if usable else {}
+
     def pathway(self, request: str, limit: int = 4) -> Sequence[Mapping[str, Any]]:
+        return self.learned(request)[:max(limit, 0)]
+
+    def learned(self, request: str) -> List[Dict[str, Any]]:
+        """Every step the history lays down for this request, best first, before any limit."""
         usable = [(n, h) for n, h in enumerate(self.history) if in_scope(h, self.scope_tags)]
-        near = similarity.closeness(request, {str(n): str(h.get("request", "")) for n, h in usable}) if usable else {}
+        near = self.closeness(request, usable)
         strength: Dict[Key, float] = {}
         shown: Dict[Key, Mapping[str, Any]] = {}
         supporters: Dict[Key, Set[int]] = {}
         for n, h in usable:
             sim = near.get(str(n), 0.0)
-            if sim < SIMILAR_REQUEST:
+            if sim < self.similar:
                 continue
             gain = sim * 0.5 ** (max(float(h.get("age_days", 0.0)), 0.0) / HALF_LIFE_DAYS)
             met = bool(h.get("met"))
@@ -73,4 +84,4 @@ class StrengthenedPaths:
         offered: List[Tuple[Key, float]] = [(key, value) for key, value in strength.items() if value >= FLOOR and len(supporters[key]) >= MIN_SUPPORT]
         offered.sort(key=lambda pair: (-round(pair[1], 4), KINDS.index(pair[0][0]), pair[0][1], pair[0][2]))
         return [{"kind": key[0], "name": key[1], "args": shown[key].get("args", {}), "strength": round(value, 4), "seen": len(supporters[key]),
-                 "why": f"taken by {len(supporters[key])} similar earlier requests that met their goal"} for key, value in offered[:max(limit, 0)]]
+                 "why": f"taken by {len(supporters[key])} similar earlier requests that met their goal"} for key, value in offered]
