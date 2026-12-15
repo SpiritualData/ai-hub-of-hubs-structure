@@ -1,0 +1,81 @@
+"""Mistakes seen in production: attribution picks only from the offered solutions, the private check catches names, emails and ids, a non-mistake yields
+nothing, and groups come most frequent first. A scripted ``ask`` stands in for the model."""
+import json
+
+from hubofhubs.consciousness.feedback_learning.mistakes import (attribute, build_mistake, carries_private, corrected, declined_then_done, grouped,
+                                                                neutral_case, next_message, outlets, stated_feedback)
+
+SOLUTIONS = [{"id": "sol-a", "approach": "Matches a request to a practiced operation."}, {"id": "sol-b", "approach": "Writes the reply."}]
+MISTAKE = build_mistake("declined_then_done", "put the dentist on my list for the 14th", "Which list?", "", ["quick path declined", "one tool ran"], "2026-01-02T00:00:00Z")
+
+
+def says(**fields):
+    return lambda prompt: json.dumps(fields)
+
+
+def test_attribution_picks_only_from_the_offered_solutions_and_is_empty_when_unsure():
+    assert attribute(MISTAKE, SOLUTIONS, says(solution_id="sol-a", why="no example fits", sure=0.9))["solution_id"] == "sol-a"
+    assert attribute(MISTAKE, SOLUTIONS, says(solution_id="sol-z", why="x", sure=0.99))["solution_id"] == ""
+    assert attribute(MISTAKE, SOLUTIONS, says(solution_id="sol-a", why="x", sure=0.2))["solution_id"] == ""
+    assert attribute(MISTAKE, SOLUTIONS, says(solution_id="", why="", sure=0.9))["solution_id"] == ""
+    assert attribute(MISTAKE, SOLUTIONS, lambda p: "not json")["solution_id"] == ""
+    assert attribute(MISTAKE, [], says(solution_id="sol-a", sure=1))["solution_id"] == ""
+
+
+def test_attribution_shows_only_the_capped_list_in_one_call():
+    prompts = []
+    many = [{"id": f"s{n}", "approach": "a"} for n in range(40)]
+    attribute(MISTAKE, many, lambda p: prompts.append(p) or "{}")
+    assert len(prompts) == 1 and "- s11:" in prompts[0] and "- s12:" not in prompts[0] and "Use no em dashes" in prompts[0]
+
+
+def test_a_non_mistake_yields_nothing():
+    assert stated_feedback("plan my week", "Here it is", "") is None
+    assert next_message("plan my week", "Here it is", "") is None
+    assert build_mistake("loved_it", "plan my week") is None and build_mistake("undone", "") is None
+    assert attribute(None, SOLUTIONS, says(solution_id="sol-a", sure=1))["solution_id"] == ""
+    assert corrected("move it to Friday", "Moved", "")["kind"] == "corrected"
+    assert declined_then_done("x", trace=["a"])["trace"] == ["a"]
+
+
+def test_carries_private_catches_names_emails_ids_digits_dates_and_links():
+    terms = ["Priya", "Blue Heron Project"]
+    for text in ("ask priya about it", "Email me at someone@example.org", "see quest_83d58d2f555f", "call 5551234567", "due 2026-03-04", "visit https://x.example",
+                 "the Blue Heron Project plan", "id 507f1f77bcf86cd799439011", "task 3F9aK2m8Qz"):
+        assert carries_private(text, terms), text
+    assert not carries_private("add a task to my list for the end of the week", terms)
+    assert not carries_private("a priyanka", ["Priya"])
+
+
+def test_neutral_case_keeps_form_and_rejects_anything_private_without_retrying():
+    calls = []
+
+    def good(prompt):
+        calls.append(prompt)
+        return json.dumps({"request": "put the appointment on my list for next week", "expected": "Adds one item to the list."})
+    got = neutral_case(MISTAKE, "sol-a", good, ["Priya"])
+    assert got == {"request": "put the appointment on my list for next week", "expected": "Adds one item to the list.", "kind": "declined_then_done"} and len(calls) == 1
+    leaky = lambda p: json.dumps({"request": "put Priya on my list", "expected": "Adds an item."})
+    assert neutral_case(MISTAKE, "sol-a", leaky, ["Priya"]) is None
+    same = lambda p: json.dumps({"request": MISTAKE["request"], "expected": "Adds an item."})
+    assert neutral_case(MISTAKE, "sol-a", same, []) is None
+    assert neutral_case(MISTAKE, "sol-a", lambda p: "nonsense", []) is None
+    assert neutral_case(MISTAKE, "", good, []) is None
+
+
+def test_grouping_puts_the_most_frequent_failing_solution_first():
+    items = [dict(MISTAKE, solution_id="sol-b", kind="corrected", at="2026-01-05"), dict(MISTAKE, solution_id="sol-a", at="2026-01-03"),
+             dict(MISTAKE, solution_id="sol-a", at="2026-01-01"), dict(MISTAKE, solution_id="sol-a", at="2026-01-02"), dict(MISTAKE, solution_id="", at="x")]
+    groups = grouped(items)
+    assert [(g["solution_id"], g["kind"], g["count"]) for g in groups] == [("sol-a", "declined_then_done", 3), ("sol-b", "corrected", 1)]
+    assert groups[0]["first_seen"] == "2026-01-01" and groups[0]["last_seen"] == "2026-01-03"
+
+
+def test_outlets_follow_the_solution_and_kind_and_knowledge_needs_a_recurring_lesson():
+    assert [o["outlet"] for o in outlets({"solution_id": "example-matching", "kind": "declined_then_done"})] == ["example", "metric_case"]
+    assert [o["outlet"] for o in outlets({"solution_id": "sol-a", "kind": "declined_then_done"})] == ["metric_case"]
+    one = outlets({"solution_id": "sol-a", "kind": "corrected", "lessons": ["Ask which list only when two exist."]})
+    assert [o["outlet"] for o in one] == ["metric_case"]
+    twice = outlets({"solution_id": "sol-a", "kind": "corrected", "lessons": ["Ask which list only when two exist."] * 2})
+    assert twice[-1]["outlet"] == "knowledge" and twice[-1]["edit"]["target"] == "sol-a" and twice[-1]["edit"]["field"] == "knowledge"
+    assert outlets({"solution_id": "", "kind": "corrected"}) == []

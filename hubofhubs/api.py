@@ -278,6 +278,9 @@ NAMES = {
         "Block", "TerminalState", "answer_ask", "close_ask", "continue_message", "fold_ask", "settle", "toggle_trail", "toggle_updates",
         "unfold_ask",
     ),
+    "hubofhubs.consciousness.feedback_learning.mistakes": (
+        "MISTAKE_KINDS", "attribute", "carries_private", "grouped", "neutral_case", "outlets", "build_mistake",
+    ),
     "hubofhubs.consciousness.feedback_learning.propose": (
         "ScopedRecordEdit", "SIGNALS",
     ),

@@ -615,5 +615,457 @@
    "person": "p1",
    "unresolved": "a threshold is a severity: none, low, medium, high"
   }
+ },
+ {
+  "id": "learn-attributed-declined-then-done",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "declined_then_done",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-match",
+    "why": "no example fits the wording",
+    "sure": 0.9
+   }
+  },
+  "expect": {
+   "solution_id": "sol-match",
+   "why": "no example fits the wording",
+   "sure": 0.9
+  }
+ },
+ {
+  "id": "learn-attributed-corrected",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "corrected",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-match",
+    "why": "the operation was the wrong one",
+    "sure": 0.8
+   }
+  },
+  "expect": {
+   "solution_id": "sol-match",
+   "why": "the operation was the wrong one",
+   "sure": 0.8
+  }
+ },
+ {
+  "id": "learn-attributed-stated-feedback",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "stated_feedback",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-write",
+    "why": "the reply was too long",
+    "sure": 0.7
+   }
+  },
+  "expect": {
+   "solution_id": "sol-write",
+   "why": "the reply was too long",
+   "sure": 0.7
+  }
+ },
+ {
+  "id": "learn-attributed-next-message",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "next_message",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-plan",
+    "why": "it missed what to read",
+    "sure": 0.65
+   }
+  },
+  "expect": {
+   "solution_id": "sol-plan",
+   "why": "it missed what to read",
+   "sure": 0.65
+  }
+ },
+ {
+  "id": "learn-attributed-repeated-request",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "repeated_request",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-write",
+    "why": "the reply did not answer",
+    "sure": 0.75
+   }
+  },
+  "expect": {
+   "solution_id": "sol-write",
+   "why": "the reply did not answer",
+   "sure": 0.75
+  }
+ },
+ {
+  "id": "learn-attributed-undone",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "undone",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-match",
+    "why": "the quick path did the wrong thing",
+    "sure": 0.95
+   }
+  },
+  "expect": {
+   "solution_id": "sol-match",
+   "why": "the quick path did the wrong thing",
+   "sure": 0.95
+  }
+ },
+ {
+  "id": "learn-attributed-cancelled",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "cancelled",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-plan",
+    "why": "the plan was not wanted",
+    "sure": 0.6
+   }
+  },
+  "expect": {
+   "solution_id": "sol-plan",
+   "why": "the plan was not wanted",
+   "sure": 0.6
+  }
+ },
+ {
+  "id": "learn-attributed-not-offered",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "corrected",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-other",
+    "why": "x",
+    "sure": 0.99
+   }
+  },
+  "expect": {
+   "solution_id": "",
+   "why": "",
+   "sure": 0.0
+  }
+ },
+ {
+  "id": "learn-attributed-unsure",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "corrected",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-write",
+    "why": "x",
+    "sure": 0.3
+   }
+  },
+  "expect": {
+   "solution_id": "",
+   "why": "",
+   "sure": 0.0
+  }
+ },
+ {
+  "id": "learn-attributed-cannot-tell",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "regenerated",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "",
+    "why": "",
+    "sure": 0.9
+   }
+  },
+  "expect": {
+   "solution_id": "",
+   "why": "",
+   "sure": 0.0
+  }
+ },
+ {
+  "id": "learn-attributed-self-noticed",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "self_noticed",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": {
+    "solution_id": "sol-plan",
+    "why": "an empty reply",
+    "sure": 0.85
+   }
+  },
+  "expect": {
+   "solution_id": "sol-plan",
+   "why": "an empty reply",
+   "sure": 0.85
+  }
+ },
+ {
+  "id": "learn-attributed-unreadable",
+  "kind": "attributed",
+  "args": {
+   "mistake": {
+    "kind": "undone",
+    "request": "put it on my list for next week",
+    "reply": "",
+    "said": "no",
+    "trace": [],
+    "at": ""
+   },
+   "solutions": [
+    {
+     "id": "sol-match",
+     "approach": "Matches a request to the practiced operation that does it."
+    },
+    {
+     "id": "sol-write",
+     "approach": "Writes the reply."
+    },
+    {
+     "id": "sol-plan",
+     "approach": "Plans what to read before answering."
+    }
+   ],
+   "says": "this is not json"
+  },
+  "expect": {
+   "solution_id": "",
+   "why": "",
+   "sure": 0.0
+  }
  }
 ]

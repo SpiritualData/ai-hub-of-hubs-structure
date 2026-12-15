@@ -1,5 +1,5 @@
 """Rebuild cases.json for Feedback Learning: written feedback from a person and the edit a careful reader would propose from it, or the reason none can be
-proposed. Twenty-four cases: six corrections that name a record, a field and a new value (a spec, a metric and a quality profile), two that name a person so the edit
+proposed. Thirty-six cases (twelve of them attributions of a mistake to the solution that allowed it): six corrections that name a record, a field and a new value (a spec, a metric and a quality profile), two that name a person so the edit
 is scoped to them, and four that are too vague, name nothing or concern something that is not a record, which must come back unresolved, and seven reports of a turn that ended badly (one per signal, two together, a turn handled well and one with no input) that become a proposed new case or come back unresolved, and five routed corrections (how much a risk matters becomes a risk weight, when to be asked becomes a threshold of the ask policy, one that names both gives both, an amount that is not a severity is not guessed at).
 
     python3 evaluation/feedback_learning/build_cases.py
@@ -71,6 +71,26 @@ def main():
                   "expect": {"edit": first, "edits": [first, second], "person": "p1"}})
     cases.append({"id": "learn-routed-unresolved-amount-is-not-a-severity", "kind": "routed", "args": {"person": "p1", "feedback": {"text": "ask me before anything over 500", "about": "policy-p1", "field": "proceed_up_to", "to": "500", "concerns": "ask_policy"}},
                   "expect": {"edit": None, "person": "p1", "unresolved": "a threshold is a severity: none, low, medium, high"}})
+    # Attribution of a mistake seen in production to the solution that allowed it: a scripted model reply (``says``) is read by the real ``attribute``, so what is
+    # scored is that only an offered solution is ever named, and an unsure, unknown or unreadable answer names none.
+    offered = [{"id": "sol-match", "approach": "Matches a request to the practiced operation that does it."}, {"id": "sol-write", "approach": "Writes the reply."},
+               {"id": "sol-plan", "approach": "Plans what to read before answering."}]
+    for name, kind, says, want in (
+            ("declined-then-done", "declined_then_done", {"solution_id": "sol-match", "why": "no example fits the wording", "sure": 0.9}, "sol-match"),
+            ("corrected", "corrected", {"solution_id": "sol-match", "why": "the operation was the wrong one", "sure": 0.8}, "sol-match"),
+            ("stated-feedback", "stated_feedback", {"solution_id": "sol-write", "why": "the reply was too long", "sure": 0.7}, "sol-write"),
+            ("next-message", "next_message", {"solution_id": "sol-plan", "why": "it missed what to read", "sure": 0.65}, "sol-plan"),
+            ("repeated-request", "repeated_request", {"solution_id": "sol-write", "why": "the reply did not answer", "sure": 0.75}, "sol-write"),
+            ("undone", "undone", {"solution_id": "sol-match", "why": "the quick path did the wrong thing", "sure": 0.95}, "sol-match"),
+            ("cancelled", "cancelled", {"solution_id": "sol-plan", "why": "the plan was not wanted", "sure": 0.6}, "sol-plan"),
+            ("not-offered", "corrected", {"solution_id": "sol-other", "why": "x", "sure": 0.99}, ""),
+            ("unsure", "corrected", {"solution_id": "sol-write", "why": "x", "sure": 0.3}, ""),
+            ("cannot-tell", "regenerated", {"solution_id": "", "why": "", "sure": 0.9}, ""),
+            ("self-noticed", "self_noticed", {"solution_id": "sol-plan", "why": "an empty reply", "sure": 0.85}, "sol-plan"),
+            ("unreadable", "undone", "this is not json", "")):
+        result = {"solution_id": want, "why": says["why"] if want else "", "sure": says["sure"] if want else 0.0}
+        cases.append({"id": "learn-attributed-" + name, "kind": "attributed", "args": {"mistake": {"kind": kind, "request": "put it on my list for next week", "reply": "", "said": "no", "trace": [], "at": ""},
+                                                                                 "solutions": offered, "says": says}, "expect": result})
     (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
     print(len(cases), "cases")
 
