@@ -60,7 +60,7 @@
 
 ### response-quality
 
-<!-- esoi-base: name=d76061a6 description=313e15da purpose=65b267d0 approach=88918557 out_of_scope=80bb344c measures_of_success=52b4d500 milestones=e0d244a5 parameters=80f22714 inputs=350c24fa outputs=c0677158 effects=7d9e2234 usage_notes=8dd6d998 application_question=930587aa problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=8ca3ab2c interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=6f40aeac milestones_sentence=bba2edb6 -->
+<!-- esoi-base: name=d76061a6 description=313e15da purpose=65b267d0 approach=88918557 out_of_scope=80bb344c measures_of_success=52b4d500 milestones=60fad30f parameters=cf707689 inputs=350c24fa outputs=f8c388cf effects=7d9e2234 usage_notes=2ecc66b7 application_question=930587aa problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=d1d179d1 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 delegates_to=3adfd745 milestones_sentence=2e2b503b -->
 
 > Chosen now: [Links held to their evidence](#response-qualityevidence_check) (it is the one selected). [Day counts that match the calendar](#response-qualitydate_arithmetic) is a challenger at free.
 
@@ -81,16 +81,22 @@
   - **Sentence**: A set of scripted work with known faults exists, and with no model call the judge of each criterion reports exactly the faults that are there and none for work that is sound.
 - rating-lands-with-owner [metric=metric-response-quality@tier-3]
   - **Sentence**: Then, on one real specification, a blind rating on its metric's own scale lands within one level of the intent owner's rating on every question.
+- gap-1-pinned-model
+  - **Sentence**: The judge model and its version are pinned: levelled_rating.LevelledRating takes a tier, not a pinned model id, and asks through Model Plumbing at that tier, so today neither is pinned.
+- gap-2-second-model-for-gate
+  - **Sentence**: A breach of a gate counts only when a second, different pinned model agrees: no arm of Response Quality asks a second model, and levelled_rating.LevelledRating.rate returns one rating from one model.
+- gap-3-self-and-person-agreement
+  - **Sentence**: The judge's disagreement with itself on a second reading of the same output, and with a person, are produced: levelled_rating.LevelledRating.rate and levelled_rating.scored return the levels, reasons and weighted score only, so today neither is counted.
 
-**Parameters**: Whether the judge is kept blind to who wrote the work (yes when none is given).
+**Parameters**: Whether the judge is kept blind to who wrote the work (yes when none is given). For a judge that reads outputs against a case's criteria: the criteria for each case, written as the need and not as words to include, and checked by someone who did not write them; the judge model and its version, pinned; a second, different pinned model whose agreement a breach of a gate needs.
 
 **Inputs**: The work, the evidence or context behind it, the criteria (each with its weight and a scale whose levels say what they mean), and the person whose perspective the judge takes.
 
-**Outputs**: A level and a one-sentence reason for each criterion, the weighted score, whether it passes, and who judged. For a criterion that can only hold or fail: the faults found, and the work with those faults mended where they can be.
+**Outputs**: A level and a one-sentence reason for each criterion, the weighted score, whether it passes, and who judged. For a criterion that can only hold or fail: the faults found, and the work with those faults mended where they can be. For a judge that reads outputs against a case's criteria: a verdict and reason per case; how often the judge's verdict differs when it reads the same output again, on the cases a person also read; its disagreement with a person, from second reading; gate breaches confirmed by the second model.
 
 **Effects**: None beyond the judgement it returns.
 
-**Usage notes**: Give the same criteria to every piece of work that is to be compared, and ask for a rater who did not write the work when the judgement must be objective.
+**Usage notes**: Give the same criteria to every piece of work that is to be compared, and ask for a rater who did not write the work when the judgement must be objective. Second reading is done by the solution `decision-check` (the vote of independent views). Limitations of the model judge: a judge may prefer output that fits the criteria's words over output that serves the person, which second reading shows; criteria that misstate the need are scored wrong until corrected.
 
 **Application question**: What do you want judged, what makes it good, and whose view should the judge take?
 
@@ -113,6 +119,7 @@
 - [em_dash_free](#response-qualityem_dash_free) (No em dash)
 - [grounded_figures](#response-qualitygrounded_figures) (Figures held to their evidence)
 - [levelled_rating](#response-qualitylevelled_rating) (Rating on a stated scale)
+- [claim_support](#response-qualityclaim_support) (Claim-support check)
 
 **Interface name**: ResponseJudging
 
@@ -126,6 +133,7 @@
 - [prioritization](../../../consciousness/prioritization/SPECS.md#prioritization) (Prioritization)
 - [feedback-learning](../../../consciousness/feedback_learning/SPECS.md#feedback-learning) (Feedback Learning)
 - [goal-completion](../goal_completion/SPECS.md#goal-completion) (Goal Completion)
+- [decision-check](../decision_check/SPECS.md#decision-check) (Decision Check)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -230,6 +238,26 @@
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
 
 > Not filled in (add a line such as `**Sub intent**: text` to fill one): Sub intent.
+
+### response-quality:claim_support
+
+<!-- esoi-base: solution_id=8f52b97e name=d008b219 description=80e722ab advantages=df82af35 disadvantages=37aa5440 uses_solution_ids=d6cd3416 -->
+
+**Solution id**: [response-quality](#response-quality) (Response Quality)
+
+**Name**: Claim-support check
+
+**Description**: Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it.
+
+**Advantages**: Checks claims that carry no link or figure, which the deterministic arms cannot see, and names the record each claim rests on.
+
+**Disadvantages**: A claim the splitter misses is not checked; a claim supported by a wrong record passes. Reading by a model costs calls that the pre-checks do not.
+
+**Uses solution ids**:
+- [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
+- [decision-check](../decision_check/SPECS.md#decision-check) (Decision Check)
+
+> Not filled in (add a line such as `**Artifacts**: text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

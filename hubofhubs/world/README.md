@@ -8,7 +8,7 @@ This sub-intent is an implementation of the solution `the-world` of its parent i
 
 ## How the solutions fit together
 
-World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader.
+World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader. Built World stands in for the accounts, records and outside services a request acts on, so a request can be run end to end in a built copy and what it changed can be checked.
 
 ## Diagram
 
@@ -34,6 +34,7 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
+- [Standing in for the world a request acts on](built_world/README.md) (sub-intent): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
 - [Asking a model through one measured path](model_plumbing/README.md) (sub-intent): Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
 - [Using the tools of the outside world](tools/README.md) (sub-intent): The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
 - Science (solution with no page of its own, its implementations are in this intent's specifications): Bring in public science a reader can check.
@@ -46,6 +47,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
 | Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | `hubofhubs.run("the-science", 'meditation and attention')` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
 | Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | `hubofhubs.run("the-tools", ...)` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
+| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | no entry declared | Standing in for the world a request acts on (`built_world`) | What changed in a built world matches what must and must not change |
 | Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
 | Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | Registry freshness reading |
 
@@ -72,6 +74,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Claims without checkable sources (`hprob-claims-without-checkable-sources`): A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
 - The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`): Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
 - Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`): A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+- What a request did outside is taken from its reply (`hprob-what-a-request-did-outside-is-taken-from-its-reply`): What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
 - Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
 
 **Ideals**
@@ -84,6 +87,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Model asked at the tier, within the budget (`metric-model-plumbing`): A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.: leader `model_plumbing`, 30 of 30 cases
 - Research question finds its paper (`metric-the-science`): The paper that answers a research question is among the observations an arm returns.: leader `openalex_semantic`, 52 of 150 cases
 - The best integration of each category is chosen (`metric-the-tools`): The best integration of each category is chosen by measurement.
+- What changed in a built world matches what must and must not change (`metric-built-world`): What a request changes in the world built for it matches what must change and nothing that must not.
 - Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.: leader `systematic_review`, 30 of 30 cases
 - Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.
 - Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.
@@ -92,6 +96,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Where to go next
 
+- Sub-intent: [Standing in for the world a request acts on](built_world/README.md): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
 - Sub-intent: [Asking a model through one measured path](model_plumbing/README.md): Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
 - Sub-intent: [Using the tools of the outside world](tools/README.md): The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
 - Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/README.md)
@@ -114,6 +119,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Claims without checkable sources (`hprob-claims-without-checkable-sources`): A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
 - The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`): Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
 - Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`): A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+- What a request did outside is taken from its reply (`hprob-what-a-request-did-outside-is-taken-from-its-reply`): What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
 - Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
 
 ### Ideals
@@ -128,6 +134,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
 | Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
 | Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
+| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | Standing in for the world a request acts on (`built_world`) | What changed in a built world matches what must and must not change |
 | Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
 | Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | Registry date scan (`registry_scan`) | Registry freshness reading |
 
@@ -145,6 +152,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | OpenAlex keywords, model rewrite | `the-science:openalex_keywords_model` | [hubofhubs/world/science/openalex_keywords.py](science/openalex_keywords.py) |  |
 | Semantic and web paper search | `the-science:openalex_semantic_and_web` | [hubofhubs/world/science/openalex_semantic_and_web.py](science/openalex_semantic_and_web.py) |  |
 | Registry date scan | `research-freshness-reader:registry_scan` | [hubofhubs/world/learning/research_freshness_reader/registry.py](learning/research_freshness_reader/registry.py) |  |
+| Standing in for the world a request acts on | `built-world:built_world` | hubofhubs/world/built_world/ | [built_world](built_world/README.md) |
 | Asking a model through one measured path | `model-plumbing:model_plumbing` | [hubofhubs/world/model_plumbing/via_vendor.py](model_plumbing/via_vendor.py) | [model_plumbing](model_plumbing/README.md) |
 | Using the tools of the outside world | `the-tools:tools` | [hubofhubs/world/tools/flow.py](tools/flow.py) | [tools](tools/README.md) |
 
@@ -160,6 +168,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - Model asked at the tier, within the budget (`metric-model-plumbing`): A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.; `esoi run model_call --impl model_plumbing`
 - Research question finds its paper (`metric-the-science`): The paper that answers a research question is among the observations an arm returns.; `esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model`
 - The best integration of each category is chosen (`metric-the-tools`): The best integration of each category is chosen by measurement.; `none`
+- What changed in a built world matches what must and must not change (`metric-built-world`): What a request changes in the world built for it matches what must change and nothing that must not.; `none`
 - Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.; `esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research`
 - Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.; `python3 -m pytest tests/test_public_benchmarks.py`
 - Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`

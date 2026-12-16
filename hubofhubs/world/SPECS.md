@@ -6,6 +6,7 @@
 **Go to**: [Overview of this folder](README.md) · Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/SPECS.md#hub-of-hubs)
 
 **Sub-intents**:
+- [built_world](built_world/SPECS.md#built_world) (Standing in for the world a request acts on)
 - [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
 - [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
 
@@ -13,7 +14,7 @@
 
 ### world
 
-<!-- esoi-base: name=a3df8f05 vision_statement=5b9ba22c implements=35b8feb3 opportunities=243c968f artifacts=383c0274 disadvantages=22854a53 advantages=87dc7173 description=69189797 solution_coherence=0151cf24 -->
+<!-- esoi-base: name=a3df8f05 vision_statement=5b9ba22c implements=35b8feb3 opportunities=243c968f artifacts=383c0274 disadvantages=22854a53 advantages=87dc7173 description=69189797 solution_coherence=db88a4ae -->
 
 **Name**: Awareness of the outside and interaction with it
 
@@ -32,7 +33,7 @@
 
 **Description**: Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
 
-**Solution coherence**: World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader.
+**Solution coherence**: World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader. Built World stands in for the accounts, records and outside services a request acts on, so a request can be run end to end in a built copy and what it changed can be checked.
 
 > Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
 
@@ -204,6 +205,26 @@
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
 
+### hprob-what-a-request-did-outside-is-taken-from-its-reply
+
+<!-- esoi-base: name=7d7a523b description=911f0a30 who_has_it=e47952ad significance=800fb3b4 solution_ids=a5cc5c00 ideal_ids=9dbfb85f -->
+
+**Name**: What a request did outside is taken from its reply
+
+**Description**: What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
+
+**Who has it**: Intent owners whose metrics name a request that acts outside the system.
+
+**Significance**: A reply that says the work was done can be wrong in both directions, and a change that should not have happened goes unseen.
+
+**Solution ids**:
+- [built-world](#built-world) (Built World)
+
+**Ideal ids**:
+- [hideal-what-changed-is-what-was-meant](built_world/SPECS.md#hideal-what-changed-is-what-was-meant) (Changes that match the request)
+
+> Not filled in (add a line such as `**Impediment**: text` to fill one): Impediment, Constraints, Workarounds, Parent problem ids.
+
 ## Ideals
 
 ### hideal-tools-chosen-by-category
@@ -257,6 +278,7 @@
 > - [model-plumbing](#model-plumbing): Choose the measured model for the tier, ask it through the vendor caller and report the text. Chosen now: [Asking a model through one measured path](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
 > - [the-science](#the-science): Search the strongest sources available and return their findings as citable observations. Chosen now: [OpenAlex semantic search](science/SPECS.md#the-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
 > - [the-tools](#the-tools): Choose the best integration of each category by measurement, and keep the long tail as registry entries. Chosen now: [Using the tools of the outside world](tools/SPECS.md#tools) (it is the one selected).
+> - [built-world](#built-world): Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. Chosen now: [Standing in for the world a request acts on](built_world/SPECS.md#built_world) (it is the one selected).
 > - [learning](learning/SPECS.md#learning): Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. Chosen now: [Systematic review](learning/SPECS.md#learningsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 > - [research-freshness-reader](learning/research_freshness_reader/SPECS.md#research-freshness-reader): Read the recorded research dates and report the days since each. Chosen now: [Registry date scan](learning/research_freshness_reader/SPECS.md#research-freshness-readerregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
 
@@ -459,6 +481,65 @@
 
 > Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Change driver.
 
+### built-world
+
+<!-- esoi-base: name=d817711a description=e0390e23 purpose=4118f389 approach=e740e524 out_of_scope=d6e82fd6 measures_of_success=7db4079d milestones=9e24a0c7 parameters=077f476f inputs=601a27a9 outputs=9f460959 effects=43a01fae usage_notes=61437e56 application_question=fc02b407 problem_ids=dc36817f ideal_ids=9dbfb85f metric_ids=c37fc242 implementations=83c421a6 selected=83c421a6 authoritative_metric_id=c37fc242 change_driver=82edf9a2 milestones_sentence=b9cb374d -->
+
+> Chosen now: [Standing in for the world a request acts on](built_world/SPECS.md#built_world) (it is the one selected).
+
+**Name**: Built World
+
+**Description**: The accounts and records a request acts on, and the outside services it calls, are built for each case and the request is run end to end in them, so what changed can be checked against what must and must not change. It stands in for the world a request acts on, as Simulated People stands in for the people a measurement needs.
+
+**Purpose**: Build the accounts, records and outside services a request acts on and run the request end to end in them.
+
+**Approach**: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply.
+
+**Out of scope**: Deciding whether the change was right (a scripted check does that), judging the reply, and reaching a real outside system.
+
+**Measures of success**: Every case builds the same state each time it is run, and what changed in it is recorded exactly.
+
+**Milestones**:
+- interface-and-scripted-check
+  - **Sentence**: An interface for building a case's world exists, and a scripted check compares what changed in it with what must and must not change.
+- systems-implementation-adopts
+  - **Sentence**: A systems implementation adopts the interface and runs a request end to end in a built world.
+
+**Parameters**: Each case's built state, its earlier turns, its expected changes and forbidden changes; outside services stood in by recorded responses; a fixed calendar day for the run.
+
+**Inputs**: The implementation or variant to run.
+
+**Outputs**: For each case, what changed and the reply.
+
+**Effects**: Builds state and runs the request in it; nothing real is read or changed.
+
+**Usage notes**: No code exists for it yet. Checking what changed against what must and must not change is done by the scripted-check method of ESOI (id scripted-check). Outside services are stood in by recorded responses, built on the cassette support of ESOI's measurement harness. A request that needs a real outside system is measured only against its stand-in.
+
+**Application question**: What does each request act on, and what must and must not change?
+
+**Problem ids**:
+- [hprob-requests-judged-without-the-world-they-act-on](built_world/SPECS.md#hprob-requests-judged-without-the-world-they-act-on) (Requests judged by reply, not by what they changed)
+- [hprob-what-a-request-did-outside-is-taken-from-its-reply](#hprob-what-a-request-did-outside-is-taken-from-its-reply) (What a request did outside is taken from its reply)
+
+**Ideal ids**:
+- [hideal-what-changed-is-what-was-meant](built_world/SPECS.md#hideal-what-changed-is-what-was-meant) (Changes that match the request)
+
+**Metric ids**:
+- [metric-built-world](#metric-built-world) (What changed in a built world matches what must and must not change)
+
+**Implementations**:
+- [built_world](built_world/SPECS.md#built_world) (Standing in for the world a request acts on)
+
+**Selected**: [built_world](built_world/SPECS.md#built_world) (Standing in for the world a request acts on)
+
+**Authoritative metric id**: [metric-built-world](#metric-built-world) (What changed in a built world matches what must and must not change)
+
+**Change driver**: outside systems
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
+
+> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Interface name, Delegates to.
+
 ## Implementations
 
 ### the-science:web_research
@@ -580,6 +661,39 @@
 
 **Ideal ids**:
 - [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+
+**Parent metric ids**:
+- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.
+
+### metric-built-world
+
+<!-- esoi-base: name=75ced0cb purpose=7127466f record=4b78c588 limitations=3bbb38c4 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
+
+**Name**: What changed in a built world matches what must and must not change
+
+**Purpose**: What a request changes in the world built for it matches what must change and nothing that must not.
+
+**Record**: What a request changes in the world built for it matches what must change and nothing that must not. Draft: no cases or runs exist yet.
+
+**Limitations**: A draft: it names what to measure, and no cases are written yet. A request that needs a real outside system is measured only against its stand-in.
+
+**Cascading conditionals**:
+- idea [kind=idea | scale=default | tier=1]
+  - **When**: a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When**: the arm exists: scripted cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When**: the offline cases pass: one real case runs end to end and is read by the intent owner
+
+**Solution ids**:
+- [built-world](#built-world) (Built World)
+
+**Ideal ids**:
+- [hideal-what-changed-is-what-was-meant](built_world/SPECS.md#hideal-what-changed-is-what-was-meant) (Changes that match the request)
 
 **Parent metric ids**:
 - [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)

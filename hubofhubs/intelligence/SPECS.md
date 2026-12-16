@@ -313,7 +313,7 @@
 
 > **Solutions of this intent at a glance** (generated)
 >
-> - [critical-thinking](#critical-thinking): Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
+> - [critical-thinking](#critical-thinking): Translate the request into a metric, weigh each judgement on its evidence, read in the request's context, and the perspectives considered before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 > - [the-subconscious](#the-subconscious): Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
 > - [the-mind](#the-mind): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
 > - [higher-mind](#higher-mind): Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
@@ -323,17 +323,17 @@
 
 ### critical-thinking
 
-<!-- esoi-base: name=d0b1fa4e description=4432bf37 purpose=529d821b approach=faaba346 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=05c69752 parameters=903ea500 inputs=eb69e11f outputs=9f5a9718 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=6ceda88d -->
+<!-- esoi-base: name=d0b1fa4e description=e83998c4 purpose=529d821b approach=ccf7e10f out_of_scope=40cf2fca measures_of_success=692ede6b milestones=05c69752 parameters=903ea500 inputs=eb69e11f outputs=9f5a9718 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=6ceda88d -->
 
 > Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
 **Name**: Critical Thinking
 
-**Description**: Applies ESOI to a request as the work runs: it says what success means and holds the result to it, and it weighs each judgement made on the way (the target set, the approach taken, the decision kept, the goal called met) by how likely it is to hold, on the evidence, fit, perspectives and skill behind it, so recorded outcomes can test the reasoning. Metric Translation turns a request into a metric with a target, Approach Choice (adopted from ESOI) forecasts the approaches a reply proposes or a task tries, ESOI Application applies proposed edits to the specs and metrics, Decision Check tests a draft decision with independent views, Goal Completion says whether the goal was met, Response Quality judges the response against a quality profile, and, while a goal is unmet and untried read-only means remain, it keeps working within a budget before the response is sent.
+**Description**: Applies ESOI to a request as the work runs: it says what success means and holds the result to it, and it weighs each judgement made on the way (the target set, the approach taken, the decision kept, the goal called met) by how likely it is to hold, on the evidence behind it, read in this request's context, and the perspectives considered, so recorded outcomes can test the reasoning. Metric Translation turns a request into a metric with a target, Approach Choice (adopted from ESOI) forecasts the approaches a reply proposes or a task tries, ESOI Application applies proposed edits to the specs and metrics, Decision Check tests a draft decision with independent views, Goal Completion says whether the goal was met, Response Quality judges the response against a quality profile, and, while a goal is unmet and untried read-only means remain, it keeps working within a budget before the response is sent.
 
 **Purpose**: Say what success means for a request, reach it by judgements likely to hold, and check that it was reached.
 
-**Approach**: Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing.
+**Approach**: Translate the request into a metric, weigh each judgement on its evidence, read in the request's context, and the perspectives considered before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing.
 
 **Out of scope**: Planning and writing the response (the Mind does that), carrying out the means (the tools do that), keeping a person's preferences (Representatives do that) and deciding when to ask (Judgment Calls do that).
 

@@ -9,7 +9,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 ## Response Quality (`response-quality`)
 
 - Out of scope: Deciding what the criteria should be, and whether a goal was met.
-- Delegates to: representatives, guidance, prioritization, feedback-learning, goal-completion
+- Delegates to: representatives, guidance, prioritization, feedback-learning, goal-completion, decision-check
 - Entry call: `hubofhubs.run("response-quality", ...)`
 - Selected implementation: Links held to their evidence (`evidence_check`)
 - Metric: Judgements that land where the asker's own would
@@ -39,6 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | No em dash | `response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  |
 | Figures held to their evidence | `response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  |
 | Rating on a stated scale | `response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  |
+| Claim-support check | `response-quality:claim_support` | Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it. | no code yet |  |
 
 ## Metrics
 
