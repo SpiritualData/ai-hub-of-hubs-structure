@@ -495,6 +495,14 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     calls_by_step: Dict[str, List[Dict[str, Any]]] = {}
     for call in decision["calls"]:
         calls_by_step.setdefault(str(call.get("call", "")), []).append(dict(call.get("arguments") or {}))
+    if not operation.get("repeat"):
+        # A step that does not repeat runs once per place the operation declares it. A request that names more items than that (two goals for an operation that adds one) is not
+        # covered by the operation, and running only the first would drop the rest without a word: the normal path takes it, with every item the model filled.
+        declared_times: Dict[str, int] = {}
+        for step in request_steps:
+            declared_times[str(step.get("call", ""))] = declared_times.get(str(step.get("call", "")), 0) + 1
+        if any(len(given) > declared_times.get(call_name, 0) > 0 for call_name, given in calls_by_step.items()):
+            return {"direct": False, "why": "the request names more items than this operation carries out at once", "candidate": name, "calls": decision["calls"]}
     required_fields = {str(field["name"]) for field in records.fields_of(declared) if field.get("required")}
     askable = bool(operation.get("question")) or bool(required_fields)
     defaulted: set = set()

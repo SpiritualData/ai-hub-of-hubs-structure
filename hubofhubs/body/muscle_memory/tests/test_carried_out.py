@@ -248,3 +248,13 @@ def test_a_reply_carrying_an_identifier_is_worded_again_and_never_shown_as_it_wa
     assert out["reply"] == "Standup at nine." and out["model_calls"] == 2
     ask, _ = scripted_ask([confirmation("read_day", [{"call": "get_day", "arguments": {"day": "today"}}]), "Standup quest_abc12345"])
     assert carry_out("what is on today", Candidates([READ_DAY]), ask, run_step, unfit=unfit)["reply"] == "Done."
+
+
+def test_a_request_naming_more_items_than_a_one_item_operation_carries_is_left_to_the_normal_path_and_runs_nothing():
+    ask, _ = scripted_ask(['{"operation": "add_item", "confidence": 0.95, "whole_request": true, "calls": ['
+                           '{"call": "create_item", "arguments": {"title": "plumbing visit"}}, '
+                           '{"call": "create_item", "arguments": {"title": "tile the walls"}}]}'])
+    run_step, done = scripted_run_step()
+    out = carry_out("add two items: the plumbing visit and tiling the walls", Candidates([ADD_ITEM]), ask, run_step)
+    assert out["direct"] is False and len(out["calls"]) == 2
+    assert done == []
