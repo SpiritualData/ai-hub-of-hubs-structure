@@ -9,7 +9,7 @@
 
 ### critical_thinking
 
-<!-- esoi-base: name=3a3b8494 vision_statement=641779e0 implements=4a87aa2f opportunities=762b3b73 artifacts=816ec755 disadvantages=ea4d318d advantages=e0eab558 description=8d8fe639 solution_coherence=2f56c92e -->
+<!-- esoi-base: name=3a3b8494 vision_statement=641779e0 implements=4a87aa2f opportunities=762b3b73 artifacts=816ec755 disadvantages=fdc252da advantages=e0eab558 description=8d8fe639 solution_coherence=2f56c92e -->
 
 **Name**: Holding a request to a measure by reasoned judgement
 
@@ -22,7 +22,7 @@
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/flow.py](flow.py)
 
-**Disadvantages**: Only the evidence check has an arm.
+**Disadvantages**: Only the evidence check has an arm. No step weighs a judgement on the critical-thinking scale yet, and Approach Choice is adopted but not yet called.
 
 **Advantages**: The flow is real code and reports what has no arm.
 

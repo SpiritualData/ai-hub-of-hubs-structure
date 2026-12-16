@@ -323,7 +323,7 @@
 
 ### critical-thinking
 
-<!-- esoi-base: name=d0b1fa4e description=4432bf37 purpose=529d821b approach=faaba346 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=9f5a9718 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
+<!-- esoi-base: name=d0b1fa4e description=4432bf37 purpose=529d821b approach=faaba346 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=05c69752 parameters=903ea500 inputs=eb69e11f outputs=9f5a9718 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=6ceda88d -->
 
 > Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -346,6 +346,8 @@
   - **Sentence**: A second arm exists beside it.
 - selected-arm-was [metric=metric-critical-thinking@tier-5]
   - **Sentence**: The selected arm was chosen by the seat's metric.
+- judgements-weighed [metric=metric-critical-thinking@tier-final]
+  - **Sentence**: Each judgement the composition acts on (the target, the approach, the goal called met, a kept decision) carries a level on ESOI's critical-thinking scale with its reasons, Approach Choice is called where a reply proposes or compares approaches, and the calibration stage has outcomes at every stated level.
 
 **Parameters**: None.
 
