@@ -25,7 +25,7 @@ flowchart LR
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- [Holding a request to a measure](critical_thinking/README.md) (sub-intent): Every request is held to a measure until its goal is met.
+- [Holding a request to a measure by reasoned judgement](critical_thinking/README.md) (sub-intent): Every request is held to a measure until its goal is met, by judgements reasoned to hold.
 - [The long view across requests](higher_mind/README.md) (sub-intent): The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
 - [What the Mind sees and does for one request](mind/README.md) (sub-intent): For one request the Mind works from one view of the information, breaks the request into pieces, hands a piece on only when a worker is needed, and writes the plan, request or communication its reader needs.
 - [Finding and preparing information for the Mind](subconscious/README.md) (sub-intent): The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
@@ -36,7 +36,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Critical Thinking: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
+| Critical Thinking: Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. | `critical-thinking` | `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})` | Holding a request to a measure by reasoned judgement (`critical_thinking`) | Requests held to their measure by judgements that hold |
 | Subconscious: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. | `the-subconscious` | `hubofhubs.run("the-subconscious", 'rust release')` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
 | Mind: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. | `the-mind` | `hubofhubs.run("the-mind", {'request': 'what is the latest Rust version?'})` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
 | Higher Mind: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. | `higher-mind` | `hubofhubs.run("higher-mind", {'request': 'what is the latest Rust version?'})` | The long view across requests (`higher_mind`) | The long view survives between requests |
@@ -74,7 +74,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.: leader `critical_thinking`, 18 of 18 cases
+- Requests held to their measure by judgements that hold (`metric-critical-thinking`): Ensures a request ends in a met goal or an honest account of what was tried and what is missing, within its budget and never by a write, and that the judgements made on the way hold as often as they were said to.: leader `critical_thinking`, 18 of 18 cases
 - Answer quality per dollar and per second (`metric-the-mind`): Answer quality per dollar and per second.
 - Right context admitted, none from another scope (`metric-the-subconscious`): Right context admitted, nothing from another scope.
 - The long view survives between requests (`metric-higher-mind`): The long view survives from one request to the next.
@@ -87,7 +87,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Where to go next
 
-- Sub-intent: [Holding a request to a measure](critical_thinking/README.md): Every request is held to a measure until its goal is met.
+- Sub-intent: [Holding a request to a measure by reasoned judgement](critical_thinking/README.md): Every request is held to a measure until its goal is met, by judgements reasoned to hold.
 - Sub-intent: [The long view across requests](higher_mind/README.md): The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
 - Sub-intent: [What the Mind sees and does for one request](mind/README.md): For one request the Mind works from one view of the information, breaks the request into pieces, hands a piece on only when a worker is needed, and writes the plan, request or communication its reader needs.
 - Sub-intent: [Finding and preparing information for the Mind](subconscious/README.md): The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
@@ -134,7 +134,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Critical Thinking: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. | `critical-thinking` | Holding a request to a measure (`critical_thinking`) | Unmet goals pursued within their budget |
+| Critical Thinking: Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. | `critical-thinking` | Holding a request to a measure by reasoned judgement (`critical_thinking`) | Requests held to their measure by judgements that hold |
 | Subconscious: Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. | `the-subconscious` | Finding and preparing information for the Mind (`subconscious`) | Right context admitted, none from another scope |
 | Mind: Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. | `the-mind` | What the Mind sees and does for one request (`mind`) | Answer quality per dollar and per second |
 | Higher Mind: Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. | `higher-mind` | The long view across requests (`higher_mind`) | The long view survives between requests |
@@ -155,14 +155,14 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 | Incoming items standard | `proactivity:incoming_items_standard` | [hubofhubs/intelligence/proactivity/standing_work.py](proactivity/standing_work.py) |  |
 | Best tier call | `structure-watch:best_tier_call` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
 | Findings only | `structure-watch:findings_only` | [hubofhubs/intelligence/nervous_system/structure_watch/watch.py](nervous_system/structure_watch/watch.py) |  |
-| Holding a request to a measure | `critical-thinking:critical_thinking` | [hubofhubs/intelligence/critical_thinking/flow.py](critical_thinking/flow.py) | [critical_thinking](critical_thinking/README.md) |
+| Holding a request to a measure by reasoned judgement | `critical-thinking:critical_thinking` | [hubofhubs/intelligence/critical_thinking/flow.py](critical_thinking/flow.py) | [critical_thinking](critical_thinking/README.md) |
 | The long view across requests | `higher-mind:higher_mind` | [hubofhubs/intelligence/higher_mind/flow.py](higher_mind/flow.py) | [higher_mind](higher_mind/README.md) |
 | What the Mind sees and does for one request | `the-mind:mind` | [hubofhubs/intelligence/mind/flow.py](mind/flow.py) | [mind](mind/README.md) |
 | Finding and preparing information for the Mind | `the-subconscious:subconscious` | [hubofhubs/intelligence/subconscious/card_recall.py](subconscious/card_recall.py) | [subconscious](subconscious/README.md) |
 
 ### Metrics
 
-- Unmet goals pursued within their budget (`metric-critical-thinking`): An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.; `esoi run critical_thinking --impl critical_thinking`
+- Requests held to their measure by judgements that hold (`metric-critical-thinking`): Ensures a request ends in a met goal or an honest account of what was tried and what is missing, within its budget and never by a write, and that the judgements made on the way hold as often as they were said to.; `esoi run critical_thinking --impl critical_thinking`
 - Answer quality per dollar and per second (`metric-the-mind`): Answer quality per dollar and per second.; `none`
 - Right context admitted, none from another scope (`metric-the-subconscious`): Right context admitted, nothing from another scope.; `none`
 - The long view survives between requests (`metric-higher-mind`): The long view survives from one request to the next.; `none`

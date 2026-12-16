@@ -2,9 +2,9 @@
 
 **Purpose:** Make what success means explicit and measurable, for a request or for a milestone.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure](../README.md) > Metric Translation
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure by reasoned judgement](../README.md) > Metric Translation
 
-Part of [Holding a request to a measure](../README.md)
+Part of [Holding a request to a measure by reasoned judgement](../README.md)
 
 ## Metric Translation (`metric-translation`)
 
@@ -36,7 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a request to a measure](../README.md)
+- Intent: [Holding a request to a measure by reasoned judgement](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -1,6 +1,6 @@
 # Specifications of critical_thinking
 
-**Holding a request to a measure**
+**Holding a request to a measure by reasoned judgement**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [How the AI processes information](../SPECS.md#intelligence)
@@ -9,15 +9,15 @@
 
 ### critical_thinking
 
-<!-- esoi-base: name=eefddd13 vision_statement=0968ee8e implements=4a87aa2f opportunities=deedcdad artifacts=816ec755 disadvantages=ea4d318d advantages=e0eab558 description=69d29b94 solution_coherence=3d3d2f7f -->
+<!-- esoi-base: name=3a3b8494 vision_statement=641779e0 implements=4a87aa2f opportunities=762b3b73 artifacts=816ec755 disadvantages=ea4d318d advantages=e0eab558 description=8d8fe639 solution_coherence=2f56c92e -->
 
-**Name**: Holding a request to a measure
+**Name**: Holding a request to a measure by reasoned judgement
 
-**Vision statement**: Every request is held to a measure until its goal is met.
+**Vision statement**: Every request is held to a measure until its goal is met, by judgements reasoned to hold.
 
 **Implements**: [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
 
-**Opportunities**: Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass.
+**Opportunities**: Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
 
 **Artifacts**:
 - [hubofhubs/intelligence/critical_thinking/flow.py](flow.py)
@@ -26,9 +26,9 @@
 
 **Advantages**: The flow is real code and reports what has no arm.
 
-**Description**: Translates the request into a target, checks the goal, keeps working while it is unmet, and judges the response against the resolved quality profile, and reports every step.
+**Description**: Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
 
-**Solution coherence**: Critical Thinking holds a request to a measure. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
+**Solution coherence**: Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the four parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), its fit to this person's context (the target Metric Translation sets), the perspectives considered (the independent checks of Decision Check) and the shown skill of what carries it out; the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
 
 > Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
 
@@ -140,6 +140,28 @@
 
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids.
 
+### hprob-judgements-by-impression
+
+<!-- esoi-base: name=65b9debf description=73ea47b6 who_has_it=7824b696 significance=7058a3ad impediment=359dc510 solution_ids=4a87aa2f ideal_ids=66508d9f -->
+
+**Name**: Judgements made by impression
+
+**Description**: The AI takes an approach, proposes alternatives, keeps a decision or calls a goal met because it seems right, with no stated likelihood, so a confident mistake looks the same as a well-founded call and outcomes teach nothing about which reasoning holds.
+
+**Who has it**: A person who acts on the AI's calls, and the system, which cannot learn which of its reasoning holds.
+
+**Significance**: Every later step builds on these calls; a wrong one stated as certain is acted on and repeated.
+
+**Impediment**: A stated likelihood needs reasons in defined parts and recorded outcomes to test it, and neither existed.
+
+**Solution ids**:
+- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+
+**Ideal ids**:
+- [hideal-reasoned-calibrated-judgement](#hideal-reasoned-calibrated-judgement) (Reasoned, calibrated judgement)
+
+> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Workarounds, Parent problem ids.
+
 ## Ideals
 
 ### hideal-every-request-has-a-target
@@ -225,5 +247,25 @@
 
 **Solution ids**:
 - [structure-in-conversation](structure_in_conversation/SPECS.md#structure-in-conversation) (Structure in conversation)
+
+> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+
+### hideal-reasoned-calibrated-judgement
+
+<!-- esoi-base: name=940f7ef1 principle=cf10ac32 state_description=3f0bdca5 hints_of_measurement=7cabeea5 problem_ids=3793a9a6 solution_ids=4a87aa2f -->
+
+**Name**: Reasoned, calibrated judgement
+
+**Principle**: A judgement is worth what its reasoning is worth, and its reasoning is worth what its outcomes have shown.
+
+**State description**: Each call the AI makes for a request carries how likely it is to hold and why: the evidence, the fit to this person, the views weighed and the record of what carries it out; once outcomes arrive, the calls stated as probable held about as often as they said.
+
+**Hints of measurement**: For each stated level, the share of judgements that held lies within that level's interval; a second reader gives the same reasons.
+
+**Problem ids**:
+- [hprob-judgements-by-impression](#hprob-judgements-by-impression) (Judgements made by impression)
+
+**Solution ids**:
+- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
 
 > Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.

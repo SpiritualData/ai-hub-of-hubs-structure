@@ -125,6 +125,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - [Frontend Interface](consciousness/ai_session_experience/frontend_interface/README.md) (solution with implementations): Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 - [Structure In View](consciousness/ai_session_experience/structure_in_view/README.md) (solution with implementations): Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 - [Terminal Experience](consciousness/ai_session_experience/terminal_experience/README.md) (solution with implementations): Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
+- [Approach Choice](intelligence/critical_thinking/approach_choice/README.md) (solution with implementations)
 - [Decision Check](intelligence/critical_thinking/decision_check/README.md) (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 - [ESOI Application](intelligence/critical_thinking/esoi_application/README.md) (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
 - [Goal Completion](intelligence/critical_thinking/goal_completion/README.md) (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
@@ -240,6 +241,7 @@ flowchart LR
 - Down: [hubofhubs/consciousness/ai_session_experience/frontend_interface](consciousness/ai_session_experience/frontend_interface/README.md)
 - Down: [hubofhubs/consciousness/ai_session_experience/structure_in_view](consciousness/ai_session_experience/structure_in_view/README.md)
 - Down: [hubofhubs/consciousness/ai_session_experience/terminal_experience](consciousness/ai_session_experience/terminal_experience/README.md)
+- Down: [hubofhubs/intelligence/critical_thinking/approach_choice](intelligence/critical_thinking/approach_choice/README.md)
 - Down: [hubofhubs/intelligence/critical_thinking/decision_check](intelligence/critical_thinking/decision_check/README.md)
 - Down: [hubofhubs/intelligence/critical_thinking/esoi_application](intelligence/critical_thinking/esoi_application/README.md)
 - Down: [hubofhubs/intelligence/critical_thinking/goal_completion](intelligence/critical_thinking/goal_completion/README.md)

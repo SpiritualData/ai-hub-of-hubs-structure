@@ -535,3 +535,7 @@ seconds_per_case = 1
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
+
+# ESOI itself, whose solutions for applying ESOI (approach choice) the hub adopts by reference instead of copying.
+[adopts.esoi]
+repo = "../evolvable-structure"

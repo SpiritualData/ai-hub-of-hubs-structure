@@ -6,7 +6,7 @@
 **Go to**: [Overview of this folder](README.md) · Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/SPECS.md#hub-of-hubs)
 
 **Sub-intents**:
-- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure by reasoned judgement)
 - [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
 - [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
 - [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
@@ -313,7 +313,7 @@
 
 > **Solutions of this intent at a glance** (generated)
 >
-> - [critical-thinking](#critical-thinking): Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution. Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
+> - [critical-thinking](#critical-thinking): Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing. Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 > - [the-subconscious](#the-subconscious): Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. Chosen now: [Finding and preparing information for the Mind](subconscious/SPECS.md#subconscious) (it is the one selected).
 > - [the-mind](#the-mind): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [What the Mind sees and does for one request](mind/SPECS.md#mind) (it is the one selected).
 > - [higher-mind](#higher-mind): Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. Chosen now: [The long view across requests](higher_mind/SPECS.md#higher_mind) (it is the one selected).
@@ -323,21 +323,21 @@
 
 ### critical-thinking
 
-<!-- esoi-base: name=d0b1fa4e description=5e00998d purpose=9fd1ca9e approach=2fdfd5ff out_of_scope=40cf2fca measures_of_success=55cb8a8e milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=872a5278 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=e043c8ad ideal_ids=2c62fb69 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
+<!-- esoi-base: name=d0b1fa4e description=4432bf37 purpose=529d821b approach=faaba346 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=62277b70 parameters=903ea500 inputs=eb69e11f outputs=9f5a9718 effects=f798d6d9 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 delegates_to=d500c714 milestones_sentence=7ffa2a3c -->
 
-> Chosen now: [Holding a request to a measure](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
+> Chosen now: [Holding a request to a measure by reasoned judgement](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
 **Name**: Critical Thinking
 
-**Description**: Turns a request into a measurable target, and holds the result to it. ESOI Application applies proposed edits to the specs and metrics, Metric Translation turns a request into a metric with a target, Goal Completion says whether the goal was met, Response Quality judges the response against a quality profile, and, while a goal is unmet and untried read-only means remain, it keeps working within a budget before the response is sent.
+**Description**: Applies ESOI to a request as the work runs: it says what success means and holds the result to it, and it weighs each judgement made on the way (the target set, the approach taken, the decision kept, the goal called met) by how likely it is to hold, on the evidence, fit, perspectives and skill behind it, so recorded outcomes can test the reasoning. Metric Translation turns a request into a metric with a target, Approach Choice (adopted from ESOI) forecasts the approaches a reply proposes or a task tries, ESOI Application applies proposed edits to the specs and metrics, Decision Check tests a draft decision with independent views, Goal Completion says whether the goal was met, Response Quality judges the response against a quality profile, and, while a goal is unmet and untried read-only means remain, it keeps working within a budget before the response is sent.
 
-**Purpose**: Say what success means for a request and check that it was reached.
+**Purpose**: Say what success means for a request, reach it by judgements likely to hold, and check that it was reached.
 
-**Approach**: Translate the request into a metric, then check the goal, keep working while it is unmet and means remain, and judge the response quality, the checks each as their own solution.
+**Approach**: Translate the request into a metric, weigh each judgement on the evidence, fit, perspectives and skill behind it before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing.
 
 **Out of scope**: Planning and writing the response (the Mind does that), carrying out the means (the tools do that), keeping a person's preferences (Representatives do that) and deciding when to ask (Judgment Calls do that).
 
-**Measures of success**: Share of unsupported links in written answers that are reported, with no supported link reported.
+**Measures of success**: Requests that end in a met goal or an honest account of what was tried and what is missing, within their budget; judgements stated with a likelihood that holds as often as stated once outcomes are recorded.
 
 **Milestones**:
 - evidence-check-runs [metric=metric-critical-thinking@tier-5]
@@ -351,7 +351,7 @@
 
 **Inputs**: A request, its response, the objective and the quality profile.
 
-**Outputs**: A target for a request, whether its goal was met, what was done while it was not, and how good the response is.
+**Outputs**: A target for a request, whether its goal was met, what was done while it was not, how good the response is, and for each judgement acted on, how likely it was to hold and why.
 
 **Effects**: Reads and writes nothing itself: it calls the entry points of the parts it uses.
 
@@ -365,24 +365,26 @@
 - [hprob-addon-guard-without-marginal-value](#hprob-addon-guard-without-marginal-value) (Guards without proven value)
 - [hprob-answers-outrun-their-evidence](#hprob-answers-outrun-their-evidence) (Answers outrun their evidence)
 - [hprob-answer-sent-while-goal-unmet](critical_thinking/SPECS.md#hprob-answer-sent-while-goal-unmet) (Answer sent while the goal is unmet)
+- [hprob-judgements-by-impression](critical_thinking/SPECS.md#hprob-judgements-by-impression) (Judgements made by impression)
 
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 - [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
 - [hideal-guards-earn-their-place](#hideal-guards-earn-their-place) (Guards earn their place)
 - [hideal-a-goal-is-pursued-until-met-or-honestly-reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
+- [hideal-reasoned-calibrated-judgement](critical_thinking/SPECS.md#hideal-reasoned-calibrated-judgement) (Reasoned, calibrated judgement)
 
 **Metric ids**:
-- [metric-critical-thinking](#metric-critical-thinking) (Unmet goals pursued within their budget)
+- [metric-critical-thinking](#metric-critical-thinking) (Requests held to their measure by judgements that hold)
 
 **Implementations**:
-- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+- [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure by reasoned judgement)
 
 **Interface name**: CriticalThinking
 
-**Selected**: [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure)
+**Selected**: [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure by reasoned judgement)
 
-**Authoritative metric id**: [metric-critical-thinking](#metric-critical-thinking) (Unmet goals pursued within their budget)
+**Authoritative metric id**: [metric-critical-thinking](#metric-critical-thinking) (Requests held to their measure by judgements that hold)
 
 **Delegates to**:
 - [the-mind](#the-mind) (Mind)
@@ -605,13 +607,13 @@
 
 ### metric-critical-thinking
 
-<!-- esoi-base: name=bec4cc90 purpose=21c10610 record=c3c2e345 limitations=9146b99d cascading_conditionals=fb097247 cascading_conditionals_when=8f5c50a8 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
+<!-- esoi-base: name=67a01d32 purpose=259132c6 record=c4ae2c6b limitations=9146b99d cascading_conditionals=17603695 cascading_conditionals_instruction=8eb6e846 cascading_conditionals_pass=3d88b057 cascading_conditionals_when=e7499872 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
 
-**Name**: Unmet goals pursued within their budget
+**Name**: Requests held to their measure by judgements that hold
 
-**Purpose**: An unmet goal is pursued with the untried reads within its budget, never writes, says once that the rest is still being worked on when it is long, and ends in a met goal or an honest account of what was tried and what is missing.
+**Purpose**: Ensures a request ends in a met goal or an honest account of what was tried and what is missing, within its budget and never by a write, and that the judgements made on the way hold as often as they were said to.
 
-**Record**: Fifteen scripted cases (evaluation/critical_thinking/build_cases.py) with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write that is never offered or accepted, the replan cap and the wall cap respected, and a long job announced exactly once, inline or as the plan for a background follow-up. A private set of badly handled inputs can add one case per input when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository. One number: the share of cases whose summary equals the expected one. Later stages (acceptance cases on a live consumer) rise in fidelity and keep this number.
+**Record**: Fifteen scripted cases (evaluation/critical_thinking/build_cases.py) with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write that is never offered or accepted, the replan cap and the wall cap respected, and a long job announced exactly once, inline or as the plan for a background follow-up. A private set of badly handled inputs can add one case per input when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository. One number: the share of cases whose summary equals the expected one. Later stages (acceptance cases on a live consumer) rise in fidelity and keep this number. Once judgements carry a stated likelihood on ESOI's critical-thinking scale, the final stage compares them with the outcomes Goal Completion records, level by level: the share that held at each level against that level's stated likelihood.
 
 **Limitations**: The first stage uses stubs for the check and the attempt, so it shows the decisions hold, not that a real model finds the missing part.
 
@@ -624,8 +626,12 @@
   - **When**: a single real case runs end to end and is hand-read
 - staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | tier=4]
   - **When**: a call budget is set and the spend is approved
-- whole [sample=full | real=yes | max-age-days=90 | tier=5]
+- whole [sample=full | real=yes | gate=competitive | max-age-days=90 | tier=5]
   - **When**: the staged sample did not decide
+- calibration [sample=full | real=yes | tier=final | by=either]
+  - **Instruction**: Compare each weighed judgement's stated level with whether it held, and count by level.
+  - **Pass**: At each stated level, the share of judgements that held lies within the 90 percent interval of that level's stated likelihood.
+  - **When**: judgements weighed by the critical-thinking scale have recorded outcomes, at least one per stated level
 
 **Solution ids**:
 - [critical-thinking](#critical-thinking) (Critical Thinking)
