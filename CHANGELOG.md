@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.7.11 (2026-12-16)
+
+Still pins esoi v0.16.0. Released so quest-ai-runner v0.7.13 can import what it needs from `hubofhubs.api`.
+
+What this release adds: Route a Request decides a request's path once, from the nearest labelled requests (`ExamplesClassifier`, one cheap call) or by their vote with no model call (`NearestVote`), over a consumer's `LabelledPaths`; the `Remembered` harness keeps a failed run's request for the next message; Muscle Memory sends a request naming more items than a one-item operation carries to the normal path, and a worded reply says nothing is absent unless a step read it; well-known names (US, UAE, NYC, common time zone abbreviations) are never looked up or asked about; Feedback Learning covers mistakes from any signal; Critical Thinking weighs each judgement on evidence and perspectives; hub metrics on template 11; the context retriever's selected arm (`bm25_capped_outline_floorpathrare_memcap`).
+
 ## 0.7.10 (2026-12-15)
 
 Pins esoi v0.16.0 (which carries the commit `2cfbed758829859c22b1ed9224179b8799fb226c` and the template 11 work after it), which renames "record" to
