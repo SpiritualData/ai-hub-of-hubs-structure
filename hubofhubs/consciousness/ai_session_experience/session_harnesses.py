@@ -573,4 +573,32 @@ class Briefed:
         return self.harness.control(control)
 
 
-__all__ = ["ApprovalGate", "Briefed", "Framed", "Limited", "LoopHarness", "Refused", "StreamHarness", "Tailed"]
+class Remembered:
+    """Keeps a request whose run failed (login expired, usage limit, outage, a harness that raised) so the next message ("try again", "I just signed in") still knows what it refers to.
+    The failed goal is added after the next goal the way ``Briefed`` adds a note (the run still shows the goal as typed); a run that does not fail clears it."""
+
+    def __init__(self, harness: Any):
+        self.harness, self.failed = harness, ""
+        self.name, self.capabilities = harness.name, harness.capabilities
+
+    def start(self, goal: str, sink: Callable[[SessionEvent], None], resume_session_id: str = "") -> Finished:
+        earlier = self.failed
+        given, shown = goal, sink
+        if earlier:
+            given = goal + "\n\n[The person's earlier request was not answered because its run failed. If this message asks to try again, that request is: " + earlier + "]"
+
+            def shown(event: SessionEvent) -> None:
+                sink(replace(event, goal=goal) if isinstance(event, RunStarted) else event)
+        try:
+            done = self.harness.start(given, shown, resume_session_id)
+        except Exception:
+            self.failed = earlier if earlier and not goal.strip() else goal
+            raise
+        self.failed = goal if done.outcome == "failed" else ""
+        return done
+
+    def control(self, control: Control) -> bool:
+        return self.harness.control(control)
+
+
+__all__ = ["ApprovalGate", "Briefed", "Framed", "Limited", "LoopHarness", "Refused", "Remembered", "StreamHarness", "Tailed"]

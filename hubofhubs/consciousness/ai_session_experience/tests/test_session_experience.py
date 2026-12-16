@@ -25,3 +25,28 @@ def test_converse_goes_to_the_terminal():
     out = io.StringIO()
     code = AiSessionExperienceComposition(LineRepl(), JsonWire(), EventTree()).converse(lambda text: "heard", ["/quit\n"], out)
     assert code == 0
+
+
+def test_remembered_keeps_a_failed_request_for_the_next_message():
+    from hubofhubs.api import Finished, Remembered, RunStarted
+
+    class Fake:
+        name, capabilities = "fake", None
+        def __init__(self):
+            self.goals, self.outcomes = [], ["failed", "met", "met"]
+        def start(self, goal, sink, resume_session_id=""):
+            self.goals.append(goal)
+            sink(RunStarted(goal=goal))
+            return Finished(outcome=self.outcomes.pop(0))
+        def control(self, control):
+            return False
+
+    fake, seen = Fake(), []
+    harness = Remembered(fake)
+    harness.start("add a page to the site", seen.append)
+    harness.start("try again, I just signed in", seen.append)
+    harness.start("thanks", seen.append)
+    assert fake.goals[0] == "add a page to the site"
+    assert "add a page to the site" in fake.goals[1] and fake.goals[1].startswith("try again, I just signed in")
+    assert fake.goals[2] == "thanks"
+    assert [e.goal for e in seen if isinstance(e, RunStarted)][1] == "try again, I just signed in"

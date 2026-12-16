@@ -304,7 +304,7 @@ NAMES = {
         "LoopLines", "StreamJson", "loop_log_events", "progress_events", "report_events",
     ),
     "hubofhubs.consciousness.ai_session_experience.session_harnesses": (
-        "ApprovalGate", "Briefed", "Framed", "Limited", "LoopHarness", "StreamHarness", "Tailed",
+        "ApprovalGate", "Briefed", "Framed", "Limited", "LoopHarness", "Remembered", "StreamHarness", "Tailed",
     ),
     "hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view": (
         "SessionReport", "SessionView", "replay",
