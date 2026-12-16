@@ -55,7 +55,7 @@
 - [hideal-shared-measured-judgement](../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-representatives](#metric-representatives) (One identity and authority per representative)
+- [metric-representatives](#metric-representatives)
 
 **Implementations**:
 - [declared_authority](#representativesdeclared_authority) (Declared authority)
@@ -64,7 +64,7 @@
 
 **Selected**: [declared_authority](#representativesdeclared_authority) (Declared authority)
 
-**Authoritative metric id**: [metric-representatives](#metric-representatives) (One identity and authority per representative)
+**Authoritative metric id**: [metric-representatives](#metric-representatives)
 
 **Delegates to**:
 - [judgment-calls](../judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
@@ -102,15 +102,13 @@
 
 ### metric-representatives
 
-<!-- esoi-base: name=f4fa770f purpose=aa1656cc record=deabb196 limitations=550d0d5e cascading_conditionals=4a64665a cascading_conditionals_when=bf59f0b8 solution_ids=22d19eff ideal_ids=965eb8e0 command=c4918ee8 parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: record=871110eb cascading_conditionals=4a64665a cascading_conditionals_when=bf59f0b8 solution_ids=22d19eff measuring_solution_ids=ef3edf3e parameters=086071ce ideal_ids=965eb8e0 command=c4918ee8 parent_metric_ids=d1dab7d3 -->
 
-**Name**: One identity and authority per representative
+**Name**:
 
-**Purpose**: A representative carries its own declared identity and authority, whether it stands for a person or is a character with no person, and never another's authority or data scope; its data scope is never wider than what the asker may open; one that declared nothing gets the least authority.
+**Purpose**:
 
-**Record**: Conformance cases written here (hubofhubs/consciousness/tests/test_consciousness.py): a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, and a representative asked by someone else.
-
-**Limitations**: Checks the declaration is carried, not that it matches what the person would want.
+**Record**: Conformance cases written here (hubofhubs/consciousness/tests/test_consciousness.py): a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, and a representative asked by someone else. Cannot see: Checks the declaration is carried, not that it matches what the person would want.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -119,6 +117,12 @@
 **Solution ids**:
 - [representatives](#representatives) (Representatives)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when a representative carries its own declared identity and authority, never another's authority or data scope, never a data scope wider than what the asker may open, and the least authority when it declared nothing.", "scripted-check": "Promises: each representative carries its declared identity and authority; no wider scope than the asker's; least authority by default. The scripts are the conformance cases in hubofhubs/consciousness/tests/test_consciousness.py: a declared person, an undeclared person, an unnamed one, another person's data scope, a character with no person, a representative asked by someone else. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-asked-only-when-the-person-would-want-it](../SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
 - [hideal-a-representative-is-one-continuous-self](../SPECS.md#hideal-a-representative-is-one-continuous-self) (One continuous representative)
@@ -126,7 +130,7 @@
 **Command**: python3 -m pytest hubofhubs/consciousness/tests/test_consciousness.py
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

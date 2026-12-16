@@ -12,14 +12,14 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: esoi-application, decision-check
 - Entry call: `hubofhubs.run("metric-upkeep", ...)`
 - Selected implementation: Record fields (`record_fields`)
-- Metric: Metric states and intermediates are right
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/critical_thinking/metric_upkeep/upkeep.py`](upkeep.py)
 
 ### Top implementations of Metric Upkeep
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Metric states and intermediates are right. A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Metric states and intermediates are right (`metric-metric-upkeep`): A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.
+- Real measurement (`metric-metric-upkeep`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

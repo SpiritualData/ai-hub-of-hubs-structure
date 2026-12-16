@@ -47,7 +47,7 @@
 - [hideal-a-reply-builds-on-the-structure-held](../SPECS.md#hideal-a-reply-builds-on-the-structure-held) (A reply builds on the structure held)
 
 **Metric ids**:
-- [metric-structure-in-conversation](#metric-structure-in-conversation) (Replies make the structure move their turn calls for)
+- [metric-structure-in-conversation](#metric-structure-in-conversation)
 
 **Implementations**:
 - [none](#structure-in-conversationnone) (No structure)
@@ -57,7 +57,7 @@
 
 **Selected**: [structure_move](#structure-in-conversationstructure_move) (Structure move)
 
-**Authoritative metric id**: [metric-structure-in-conversation](#metric-structure-in-conversation) (Replies make the structure move their turn calls for)
+**Authoritative metric id**: [metric-structure-in-conversation](#metric-structure-in-conversation)
 
 **Delegates to**:
 - [esoi-application](../esoi_application/SPECS.md#esoi-application) (ESOI Application)
@@ -111,15 +111,13 @@
 
 ### metric-structure-in-conversation
 
-<!-- esoi-base: name=fd93f8c2 purpose=6523ea77 record=ad932a69 limitations=69ddf9a4 cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=af0ddf07 ideal_ids=ae8b2816 command=65ab2c3a parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=963248b1 cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=af0ddf07 measuring_solution_ids=58107a78 parameters=58fdf3fb ideal_ids=ae8b2816 command=65ab2c3a parent_metric_ids=22b78ed3 -->
 
-**Name**: Replies make the structure move their turn calls for
+**Name**:
 
-**Purpose**: A reply carries the structure its turn calls for and no more: a plain turn stays plain, a turn that calls for structure shows the problem, ideal, solution, alternatives, metric and milestone from the records first and the draft for what is missing, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces.
+**Purpose**:
 
-**Record**: Thirty-six written cases (evaluation/structure_in_conversation/build_cases.py) over neutral records, scored on the structured fields a turn emits and never on prose: six plain turns, four frames over bare records, three over held structure, two with nothing missing, three comparisons, five reviews, three focus turns, two declined offers, two held solutions and six over a quest that holds several solutions (the matched one keeps its own problem, ideal, metric with its value and milestone and gets no second metric; when none fits a new solution is proposed). One number: the share of cases whose move, parts, held or proposed state of each part, alternatives held and new, metric value shown, offer pieces and number of edits all equal what is expected. Weights are fixed before any arm is scored: every case counts once, and the share by kind shows where an arm is weak. Two advisory judged checks (the six terms used consistently, and the reply standing on its own for a newcomer) are built beside the arm and kept apart from this number.
-
-**Limitations**: The cases are written, and the move is given to the arm as the planner would emit it, so the number does not measure whether the move was classified right; that is measured on real turns by a replay. A name match decides that an alternative is already held. The judged checks share a model's bias and no real newcomer has read the replies.
+**Record**: Thirty-six written cases (evaluation/structure_in_conversation/build_cases.py) over neutral records, scored on the structured fields a turn emits and never on prose: six plain turns, four frames over bare records, three over held structure, two with nothing missing, three comparisons, five reviews, three focus turns, two declined offers, two held solutions and six over a quest that holds several solutions (the matched one keeps its own problem, ideal, metric with its value and milestone and gets no second metric; when none fits a new solution is proposed). One number: the share of cases whose move, parts, held or proposed state of each part, alternatives held and new, metric value shown, offer pieces and number of edits all equal what is expected. Weights are fixed before any arm is scored: every case counts once, and the share by kind shows where an arm is weak. Two advisory judged checks (the six terms used consistently, and the reply standing on its own for a newcomer) are built beside the arm and kept apart from this number. Cannot see: The cases are written, and the move is given to the arm as the planner would emit it, so the number does not measure whether the move was classified right; that is measured on real turns by a replay. A name match decides that an alternative is already held. The judged checks share a model's bias and no real newcomer has read the replies.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -128,13 +126,22 @@
 **Solution ids**:
 - [structure-in-conversation](#structure-in-conversation) (Structure in conversation)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [response-quality](../response_quality/SPECS.md#response-quality) (Response Quality)
+- [real-use-replay](../../../self/integrity/measuring_methods/SPECS.md#real-use-replay)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when its move, parts, held or proposed state of each part, alternatives held and new, metric value shown, offer pieces and number of edits all equal what is expected, scored on the structured fields a turn emits and never on prose. Thirty-six cases over neutral records: plain turns, frames, held structure, comparisons, reviews, focus turns, declined offers, held solutions, and quests with several solutions. A plain turn stays plain, no existing record is duplicated, a metric value is only one the records hold, and at most one offer keeps the missing pieces. Every case counts once.", "labelled-answer-check": "The expected structured fields of each case, fixed before scoring. The move is given to the arm as the planner would emit it, so the number does not measure whether the move was classified right.", "response-quality": "Two advisory judged checks read the replies; they share a model's bias and no real newcomer has read them.", "real-use-replay": "Whether the move was classified right is measured on real turns by a replay; none is recorded yet.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.structure_in_conversation] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-a-reply-builds-on-the-structure-held](../SPECS.md#hideal-a-reply-builds-on-the-structure-held) (A reply builds on the structure held)
 
 **Command**: esoi run structure_in_conversation --impl none; esoi run structure_in_conversation --impl structure_move
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -47,7 +47,7 @@
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Metric ids**:
-- [metric-read-files](#metric-read-files) (Files read inside the folder)
+- [metric-read-files](#metric-read-files)
 
 **Implementations**:
 - [folder_reader](#read-filesfolder_reader) (Folder reader)
@@ -56,7 +56,7 @@
 
 **Selected**: [folder_reader](#read-filesfolder_reader) (Folder reader)
 
-**Authoritative metric id**: [metric-read-files](#metric-read-files) (Files read inside the folder)
+**Authoritative metric id**: [metric-read-files](#metric-read-files)
 
 **Delegates to**:
 - [internal-context](../../../body/internal_context/SPECS.md#internal-context) (Internal Context)
@@ -90,15 +90,13 @@
 
 ### metric-read-files
 
-<!-- esoi-base: name=7159b886 purpose=43eb19a7 record=26a2e18d limitations=0020987d cascading_conditionals=4a64665a cascading_conditionals_when=bd1cb5e1 solution_ids=60168b97 ideal_ids=f52f1be1 command=1bb1cce8 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=58a5d403 cascading_conditionals=4a64665a cascading_conditionals_when=bd1cb5e1 solution_ids=60168b97 measuring_solution_ids=ef3edf3e parameters=dc34c01f ideal_ids=f52f1be1 command=1bb1cce8 parent_metric_ids=dccdef10 -->
 
-**Name**: Files read inside the folder
+**Name**:
 
-**Purpose**: Files of a folder are listed and read, a path outside the folder is refused, and what is not text or too large is skipped.
+**Purpose**:
 
-**Record**: Conformance cases written here over a temporary folder.
-
-**Limitations**: Local files only; a remote file system is a researched candidate with no arm yet.
+**Record**: Conformance cases written here over a temporary folder. Cannot see: Local files only; a remote file system is a researched candidate with no arm yet.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -107,13 +105,19 @@
 **Solution ids**:
 - [read-files](#read-files) (File Reading)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when files of a folder are listed and read, a path outside the folder is refused, and what is not text or too large is skipped, over a temporary folder.", "scripted-check": "Promises: list and read inside the folder; refuse a path outside it; skip non-text and too-large files. The script is hubofhubs/world/tools/file_reading/tests/test_act_read_files.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Command**: python3 -m pytest hubofhubs/world/tools/file_reading/tests/test_act_read_files.py
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

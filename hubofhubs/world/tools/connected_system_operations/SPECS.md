@@ -81,14 +81,14 @@
 - [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
 
 **Metric ids**:
-- [metric-connected-system-operations](#metric-connected-system-operations) (The operation is carried out and nothing else)
+- [metric-connected-system-operations](#metric-connected-system-operations)
 
 **Implementations**:
 - [mcp_operations](#connected-system-operationsmcp_operations) (One-call MCP write)
 
 **Interface name**: ConnectedOperating
 
-**Authoritative metric id**: [metric-connected-system-operations](#metric-connected-system-operations) (The operation is carried out and nothing else)
+**Authoritative metric id**: [metric-connected-system-operations](#metric-connected-system-operations)
 
 **Delegates to**:
 - [planner](../../../intelligence/mind/planner/SPECS.md#planner) (Planner)
@@ -125,15 +125,13 @@
 
 ### metric-connected-system-operations
 
-<!-- esoi-base: name=397fb192 purpose=07865934 record=4da7edee limitations=d5e8034b cascading_conditionals=b138bf67 solution_ids=f059c7d4 ideal_ids=218dc476 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=4da7edee cascading_conditionals=b138bf67 solution_ids=f059c7d4 measuring_solution_ids=fdabbdf9 parameters=df019ed2 ideal_ids=218dc476 parent_metric_ids=dccdef10 -->
 
-**Name**: The operation is carried out and nothing else
+**Name**:
 
-**Purpose**: A called operation does what was asked and nothing else.
+**Purpose**:
 
 **Record**: Draft: no cases or runs exist yet.
-
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -143,11 +141,17 @@
 **Solution ids**:
 - [connected-system-operations](#connected-system-operations) (Connected System Operations)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [built-world](../../SPECS.md#built-world) (Built World)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended pass rule: a called operation does what was asked and nothing else.", "built-world": "Each case's built state is a connected system built from recorded responses, with the expected change of the operation and the forbidden changes (nothing else). No cases are written yet."}
+
 **Ideal ids**:
 - [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

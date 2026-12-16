@@ -103,7 +103,7 @@
 - [hideal-any-frontend-draws-the-session-from-plain-data](#hideal-any-frontend-draws-the-session-from-plain-data) (Any frontend draws the session from plain data)
 
 **Metric ids**:
-- [metric-frontend-interface](#metric-frontend-interface) (Every event and control reaches a frontend as plain data, with the run facts...)
+- [metric-frontend-interface](#metric-frontend-interface)
 
 **Implementations**:
 - [json_wire](#frontend-interfacejson_wire) (Plain JSON picture of the session)
@@ -113,7 +113,7 @@
 
 **Selected**: [json_wire](#frontend-interfacejson_wire) (Plain JSON picture of the session)
 
-**Authoritative metric id**: [metric-frontend-interface](#metric-frontend-interface) (Every event and control reaches a frontend as plain data, with the run facts...)
+**Authoritative metric id**: [metric-frontend-interface](#metric-frontend-interface)
 
 **Delegates to**:
 - none
@@ -163,15 +163,13 @@
 
 ### metric-frontend-interface
 
-<!-- esoi-base: name=a1310aa8 purpose=e4e1a25d record=025ca7d7 limitations=459a5f2c cascading_conditionals=d4756a61 cascading_conditionals_when=d47318c4 solution_ids=6c00bc9b ideal_ids=dcc6becf command=c5895169 parent_metric_ids=f9f40583 -->
+<!-- esoi-base: record=d6e53869 cascading_conditionals=d4756a61 cascading_conditionals_when=d47318c4 solution_ids=6c00bc9b measuring_solution_ids=3fbb6d3b parameters=3c0083a7 ideal_ids=dcc6becf command=c5895169 parent_metric_ids=f9f40583 -->
 
-**Name**: Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks
+**Name**:
 
-**Purpose**: A separate frontend gets every event and control of a session, and the facts a person looks for (cost, helpers, changed files, steer acknowledgement, pending input), as plain data that names nothing of a terminal.
+**Purpose**:
 
-**Record**: One number: the share of scripted cases right, balanced with time by [balance.frontend_interface]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/frontend_interface/build_cases.py): event (each of the eight event kinds round-trips through JSON to an equal event), control (each of the five control kinds does), facts (cost, helpers with parent and solution, changed files, steer sent then taken up, pending question, outcome with blocked and unseen), leak (no escape code, key hint or terminal wording in the data) and unknown (an event of a type nobody knows is kept apart). All free: events and expected values are written by hand from the contract.
-
-**Limitations**: Scripted cases prove the data is complete and plain, not that a real frontend draws it well; a real web page on a real harness is the later stage. The leak check looks for a fixed list of terminal markers.
+**Record**: One number: the share of scripted cases right, balanced with time by [balance.frontend_interface]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/frontend_interface/build_cases.py): event (each of the eight event kinds round-trips through JSON to an equal event), control (each of the five control kinds does), facts (cost, helpers with parent and solution, changed files, steer sent then taken up, pending question, outcome with blocked and unseen), leak (no escape code, key hint or terminal wording in the data) and unknown (an event of a type nobody knows is kept apart). All free: events and expected values are written by hand from the contract. Cannot see: Scripted cases prove the data is complete and plain, not that a real frontend draws it well; a real web page on a real harness is the later stage. The leak check looks for a fixed list of terminal markers.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -186,13 +184,20 @@
 **Solution ids**:
 - [frontend-interface](#frontend-interface) (Frontend Interface)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when its data is complete and plain: every one of the eight event kinds and five control kinds round-trips through JSON to an equal value; the run facts (cost, helpers with parent and solution, changed files, steer sent then taken up, pending question, outcome with blocked and unseen) are present; no escape code, key hint or terminal wording leaks; an event of an unknown type is kept apart.", "scripted-check": "Promise: the contract of the frontend wire. One script per kind of case (event, control, facts, leak, unknown), all free, with events and expected values written by hand from the contract. The leak check looks for a fixed list of terminal markers. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.frontend_interface] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-any-frontend-draws-the-session-from-plain-data](#hideal-any-frontend-draws-the-session-from-plain-data) (Any frontend draws the session from plain data)
 
 **Command**: esoi run frontend_interface --impl json_wire
 
 **Parent metric ids**:
-- [metric-ai-session-experience](../../SPECS.md#metric-ai-session-experience) (Scripted sessions right on every surface, with the structure in view)
+- [metric-ai-session-experience](../../SPECS.md#metric-ai-session-experience)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

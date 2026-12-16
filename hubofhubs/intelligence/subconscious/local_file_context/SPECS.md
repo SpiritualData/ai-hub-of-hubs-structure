@@ -124,7 +124,7 @@
 - [hideal-a-working-folder-is-ready-as-context](#hideal-a-working-folder-is-ready-as-context) (A working folder is ready as context)
 
 **Metric ids**:
-- [metric-local-file-context](#metric-local-file-context) (A working folder is ready as context)
+- [metric-local-file-context](#metric-local-file-context)
 
 **Implementations**:
 - [composition](#local-file-contextcomposition) (Folder view and card builder, called as they are selected)
@@ -133,7 +133,7 @@
 
 **Selected**: [composition](#local-file-contextcomposition) (Folder view and card builder, called as they are selected)
 
-**Authoritative metric id**: [metric-local-file-context](#metric-local-file-context) (A working folder is ready as context)
+**Authoritative metric id**: [metric-local-file-context](#metric-local-file-context)
 
 **Delegates to**:
 - [cards-from-files](cards_from_files/SPECS.md#cards-from-files) (Cards From Files)
@@ -172,15 +172,13 @@
 
 ### metric-local-file-context
 
-<!-- esoi-base: name=d5c47d86 purpose=125c602d record=d0d8beed limitations=327804d2 cascading_conditionals=69f2fa45 cascading_conditionals_when=d8bbdfa7 solution_ids=ec71cd82 ideal_ids=b2746e11 parent_metric_ids=013f242c -->
+<!-- esoi-base: record=4c01e076 cascading_conditionals=69f2fa45 cascading_conditionals_when=d8bbdfa7 solution_ids=ec71cd82 measuring_solution_ids=54af77c5 parameters=1301c489 ideal_ids=b2746e11 parent_metric_ids=013f242c -->
 
-**Name**: A working folder is ready as context
+**Name**:
 
-**Purpose**: The cards built from a folder serve the questions asked about it, and the files shown first are the ones the work needs, with nothing risky read.
+**Purpose**:
 
-**Record**: Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its two parts (metric-cards-from-files and metric-folder-view), each on its own cases.
-
-**Limitations**: It has no measure of the two parts together, such as a folder both indexed and viewed for one piece of work.
+**Record**: Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its two parts (metric-cards-from-files and metric-folder-view), each on its own cases. Cannot see: It has no measure of the two parts together, such as a folder both indexed and viewed for one piece of work.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -191,11 +189,17 @@
 **Solution ids**:
 - [local-file-context](#local-file-context) (Local File Context)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+
+**Parameters**: {"measurement-harness": "Draft, no cases of its own yet. It is read from the authoritative metrics of its two parts (metric-cards-from-files and metric-folder-view), each on its own cases. Intended pass rule: the cards built from a folder serve the questions asked about it, and the files shown first are the ones the work needs, with nothing risky read.", "reference-set-check": "Needed items: the files and cards the work needs; forbidden items: risky files. Read from the two parts; no measure of the two parts together exists yet."}
+
 **Ideal ids**:
 - [hideal-a-working-folder-is-ready-as-context](#hideal-a-working-folder-is-ready-as-context) (A working folder is ready as context)
 
 **Parent metric ids**:
-- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious) (Right context admitted, none from another scope)
+- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

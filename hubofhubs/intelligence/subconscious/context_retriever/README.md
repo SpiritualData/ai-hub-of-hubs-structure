@@ -12,7 +12,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Delegates to: intuition
 - Entry call: `hubofhubs.run("context-retriever", ...)`
 - Selected implementation: Silent BM25 with a cap of units per file (`bm25_body_silent_capped`)
-- Metric: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Context Retriever
@@ -28,7 +28,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 43 more compared; the full list is in the results log.
 
-**How it is scored:** Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources. An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -87,7 +87,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources (`metric-context-retriever`): An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay. The general methods of retrieval are measured, not one consumer's needs. (leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases)
+- Real measurement (`metric-context-retriever`): Measure every implementation as it is truly used. (leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases)
 
 ## Where to go next
 

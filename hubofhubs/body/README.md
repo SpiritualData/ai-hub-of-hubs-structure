@@ -35,12 +35,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})` | Vote of the nearest three (`voted_examples`) | Right label among the candidates |
-| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | `hubofhubs.run("hands", '')` | Declared and used (`declared_and_used`) | Declared integrations are reachable and used |
-| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})` | Folder of queued requests (`folder_queue`) | Requests read from a declared source, once |
-| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | `hubofhubs.run("internal-context", 'rust release')` | Declared sources, cards kept and built from files (`composition`) | An internal source reaches the AI through one declaration |
-| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})` | Declared operations by wording (`declared_operations`) | Practiced requests carried out directly, rightly and fast |
-| Card Store: Store each card under its id and search by every word of the query. | `card-store` | `hubofhubs.run("card-store", 'rust release')` | Local card store (`local_card_store`) | Cards found again, none lost |
+| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})` | Vote of the nearest three (`voted_examples`) | none yet |
+| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | `hubofhubs.run("hands", '')` | Declared and used (`declared_and_used`) | none yet |
+| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})` | Folder of queued requests (`folder_queue`) | none yet |
+| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | `hubofhubs.run("internal-context", 'rust release')` | Declared sources, cards kept and built from files (`composition`) | none yet |
+| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})` | Declared operations by wording (`declared_operations`) | none yet |
+| Card Store: Store each card under its id and search by every word of the query. | `card-store` | `hubofhubs.run("card-store", 'rust release')` | Local card store (`local_card_store`) | none yet |
 
 ## Problems and ideals
 
@@ -63,12 +63,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Right label among the candidates (`metric-example-matching`): Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.: leader `voted_examples`, 94 of 96 cases
-- Declared integrations are reachable and used (`metric-hands-integrations-used`): Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.: leader `declared_and_used`, 8 of 8 cases
-- Requests read from a declared source, once (`metric-intake-sources`): An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.
-- An internal source reaches the AI through one declaration (`metric-internal-context`): An internal source is declared once and its context reaches the AI.
-- Practiced requests carried out directly, rightly and fast (`metric-muscle-memory`): Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.: leader `declared_operations`, 20 of 20 cases
-- Cards found again, none lost (`metric-card-store`): A card that was added is found again by its words, and adding the same id twice loses nothing.: leader `local_card_store`, 35 of 35 cases
+- Real measurement (`metric-example-matching`): Measure every implementation as it is truly used.: leader `voted_examples`, 94 of 96 cases
+- Real measurement (`metric-hands-integrations-used`): Measure every implementation as it is truly used.: leader `declared_and_used`, 8 of 8 cases
+- Real measurement (`metric-intake-sources`): Measure every implementation as it is truly used.
+- Real measurement (`metric-internal-context`): Measure every implementation as it is truly used.
+- Real measurement (`metric-muscle-memory`): Measure every implementation as it is truly used.: leader `declared_operations`, 20 of 20 cases
+- Real measurement (`metric-card-store`): Measure every implementation as it is truly used.: leader `local_card_store`, 35 of 35 cases
 
 ## Where to go next
 
@@ -105,12 +105,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | Vote of the nearest three (`voted_examples`) | Right label among the candidates |
-| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | Declared and used (`declared_and_used`) | Declared integrations are reachable and used |
-| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | Folder of queued requests (`folder_queue`) | Requests read from a declared source, once |
-| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | Declared sources, cards kept and built from files (`composition`) | An internal source reaches the AI through one declaration |
-| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | Declared operations by wording (`declared_operations`) | Practiced requests carried out directly, rightly and fast |
-| Card Store: Store each card under its id and search by every word of the query. | `card-store` | Local card store (`local_card_store`) | Cards found again, none lost |
+| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | Vote of the nearest three (`voted_examples`) | none yet |
+| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | Declared and used (`declared_and_used`) | none yet |
+| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | Folder of queued requests (`folder_queue`) | none yet |
+| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | Declared sources, cards kept and built from files (`composition`) | none yet |
+| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | Declared operations by wording (`declared_operations`) | none yet |
+| Card Store: Store each card under its id and search by every word of the query. | `card-store` | Local card store (`local_card_store`) | none yet |
 
 ### Implementations
 
@@ -132,12 +132,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Right label among the candidates (`metric-example-matching`): Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.; `esoi run example_matching --impl nearest_example`
-- Declared integrations are reachable and used (`metric-hands-integrations-used`): Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.; `esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only`
-- Requests read from a declared source, once (`metric-intake-sources`): An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.; `python3 -m pytest tests/test_intake.py`
-- An internal source reaches the AI through one declaration (`metric-internal-context`): An internal source is declared once and its context reaches the AI.; `none`
-- Practiced requests carried out directly, rightly and fast (`metric-muscle-memory`): Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.; `esoi run muscle_memory --impl declared_operations`
-- Cards found again, none lost (`metric-card-store`): A card that was added is found again by its words, and adding the same id twice loses nothing.; `esoi run card_store --impl local_card_store`
+- Real measurement (`metric-example-matching`): Measure every implementation as it is truly used.; `esoi run example_matching --impl nearest_example`
+- Real measurement (`metric-hands-integrations-used`): Measure every implementation as it is truly used.; `esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only`
+- Real measurement (`metric-intake-sources`): Measure every implementation as it is truly used.; `python3 -m pytest tests/test_intake.py`
+- Real measurement (`metric-internal-context`): Measure every implementation as it is truly used.; `none`
+- Real measurement (`metric-muscle-memory`): Measure every implementation as it is truly used.; `esoi run muscle_memory --impl declared_operations`
+- Real measurement (`metric-card-store`): Measure every implementation as it is truly used.; `esoi run card_store --impl local_card_store`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

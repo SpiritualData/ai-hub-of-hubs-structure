@@ -115,7 +115,7 @@
 - [HI3](../../SPECS.md#hi3) (Always current)
 
 **Metric ids**:
-- [metric-assembler](#metric-assembler) (Whole assembly)
+- [metric-assembler](#metric-assembler)
 
 **Implementations**:
 - [zero_config](#assemblerzero_config) (One-call assembly of the whole hub)
@@ -124,7 +124,7 @@
 
 **Selected**: [zero_config](#assemblerzero_config) (One-call assembly of the whole hub)
 
-**Authoritative metric id**: [metric-assembler](#metric-assembler) (Whole assembly)
+**Authoritative metric id**: [metric-assembler](#metric-assembler)
 
 **Delegates to**:
 - [role-understanding](../role_understanding/SPECS.md#role-understanding) (Role Understanding)
@@ -158,15 +158,13 @@
 
 ### metric-assembler
 
-<!-- esoi-base: name=cd728644 purpose=20956bce record=2afa8a30 limitations=eeaf821b cascading_conditionals=49bdc9a8 cascading_conditionals_when=6c53c184 solution_ids=1ca89e86 ideal_ids=d27c0117 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: record=519c6e22 cascading_conditionals=49bdc9a8 cascading_conditionals_when=6c53c184 solution_ids=1ca89e86 measuring_solution_ids=ef3edf3e parameters=cbbd5d7a ideal_ids=d27c0117 parent_metric_ids=af5ead85 -->
 
-**Name**: Whole assembly
+**Name**:
 
-**Purpose**: Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
+**Purpose**:
 
-**Record**: Cases passed over written assemblies, including each arm and each pending seat.
-
-**Limitations**: Passing here does not show the assembly suits a particular consumer.
+**Record**: Cases passed over written assemblies, including each arm and each pending seat. Cannot see: Passing here does not show the assembly suits a particular consumer.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -181,11 +179,17 @@
 **Solution ids**:
 - [assembler](#assembler) (Assembler)
 
+**Measuring solution ids**:
+- [measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub, over written assemblies including each arm and each pending seat.", "scripted-check": "Promises: every seat resolves or says what to pass; no consumer wording. One script per written assembly. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
+- [metric-the-self](../../SPECS.md#metric-the-self)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

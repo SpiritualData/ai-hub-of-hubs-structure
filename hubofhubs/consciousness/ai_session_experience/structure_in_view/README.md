@@ -11,7 +11,7 @@ Part of [Working with the AI while it works](../README.md)
 - Out of scope: Drawing the tree on a surface (Terminal Experience, Frontend Interface), choosing which solution a sub-agent works on (Delegation and the solution workers), editing records, and running metrics.
 - Entry call: `hubofhubs.run("structure-in-view", ...)`
 - Selected implementation: Agents arranged by solution, records read on request (`event_tree`)
-- Metric: Right solution per sub-agent, detail only when opened
+- Metric: none yet
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../acp_agent/tests/test_acp_agent.py) and 191 more
 
 ### Top implementations of Structure In View
@@ -20,7 +20,7 @@ Part of [Working with the AI while it works](../README.md)
 |---|---|---|---|---|
 | 1 | Agents arranged by solution, records read on request (`event_tree`) | score 1.00 (20 of 20 cases) | free | selected |
 
-**How it is scored:** Right solution per sub-agent, detail only when opened. The tree shows each sub-agent on the solution it works on in the right hierarchy, stays free of field detail until a solution is opened, then carries that solution's named fields and connections, and an unknown solution is handled.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -32,7 +32,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Right solution per sub-agent, detail only when opened (`metric-structure-in-view`): The tree shows each sub-agent on the solution it works on in the right hierarchy, stays free of field detail until a solution is opened, then carries that solution's named fields and connections, and an unknown solution is handled. (leader `event_tree`, 20 of 20 cases)
+- Real measurement (`metric-structure-in-view`): Measure every implementation as it is truly used. (leader `event_tree`, 20 of 20 cases)
 
 ## Problems
 

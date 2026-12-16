@@ -47,7 +47,7 @@
 - [hideal-a-system-offers-its-own-context](../SPECS.md#hideal-a-system-offers-its-own-context) (A system offers its own context)
 
 **Metric ids**:
-- [metric-internal-context](#metric-internal-context) (An internal source reaches the AI through one declaration)
+- [metric-internal-context](#metric-internal-context)
 
 **Implementations**:
 - [composition](#internal-contextcomposition) (Declared sources, cards kept and built from files)
@@ -56,7 +56,7 @@
 
 **Selected**: [composition](#internal-contextcomposition) (Declared sources, cards kept and built from files)
 
-**Authoritative metric id**: [metric-internal-context](#metric-internal-context) (An internal source reaches the AI through one declaration)
+**Authoritative metric id**: [metric-internal-context](#metric-internal-context)
 
 **Delegates to**:
 - [read-files](../../world/tools/file_reading/SPECS.md#read-files) (File Reading)
@@ -95,15 +95,13 @@
 
 ### metric-internal-context
 
-<!-- esoi-base: name=623536ea purpose=cb5bd9ca record=0ef4ce45 limitations=d5e8034b cascading_conditionals=b138bf67 solution_ids=4fe70674 ideal_ids=ab2a0581 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: record=0ef4ce45 cascading_conditionals=b138bf67 solution_ids=4fe70674 measuring_solution_ids=ef3edf3e parameters=56d09eb3 ideal_ids=ab2a0581 parent_metric_ids=dc04f5fc -->
 
-**Name**: An internal source reaches the AI through one declaration
+**Name**:
 
-**Purpose**: An internal source is declared once and its context reaches the AI.
+**Purpose**:
 
 **Record**: An internal source is declared once and its context reaches the AI. Draft: no cases or runs exist yet.
-
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -113,11 +111,17 @@
 **Solution ids**:
 - [internal-context](#internal-context) (Internal Context)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. The intended pass rule: an internal source is declared once and its context reaches the AI.", "scripted-check": "Promise: one declaration of an internal source makes its context reach the AI. No scripts are written yet, so the clause is reported as unscripted."}
+
 **Ideal ids**:
 - [hideal-a-system-offers-its-own-context](../SPECS.md#hideal-a-system-offers-its-own-context) (A system offers its own context)
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
+- [metric-the-body](../../SPECS.md#metric-the-body)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

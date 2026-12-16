@@ -12,14 +12,14 @@ Part of [Using the tools of the outside world](../README.md)
 - Delegates to: planner, delegation, hands, file-editing
 - Entry call: `hubofhubs.run("connected-system-operations", ...)`
 - Selected implementation: none selected
-- Metric: The operation is carried out and nothing else
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of Connected System Operations
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** The operation is carried out and nothing else. A called operation does what was asked and nothing else.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- The operation is carried out and nothing else (`metric-connected-system-operations`): A called operation does what was asked and nothing else.
+- Real measurement (`metric-connected-system-operations`): Measure every implementation as it is truly used.
 
 ## Problems
 

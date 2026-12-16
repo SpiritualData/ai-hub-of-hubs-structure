@@ -25,8 +25,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Model Tier Chooser: Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone. | `model-tier-chooser` | `hubofhubs.run("model-tier-chooser", {'available': ['anthropic']})` | Tier metric selector (`tier_selector`) | Tier default by the tier's own public metric, Fast tier default, Balanced tier default, Quality tier default, Best tier default, Role tier by public evaluations, Tier passing work per cost, Model quality on hard maths, Vendor arms answer, Fast roles pooled cases |
-| Vendor Model Caller: Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails. | `vendor-model-caller` | `hubofhubs.run("vendor-model-caller", ...)` | Multi-provider router (`multi_provider`) | Provider failover |
+| Model Tier Chooser: Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone. | `model-tier-chooser` | `hubofhubs.run("model-tier-chooser", {'available': ['anthropic']})` | Tier metric selector (`tier_selector`) | none yet |
+| Vendor Model Caller: Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails. | `vendor-model-caller` | `hubofhubs.run("vendor-model-caller", ...)` | Multi-provider router (`multi_provider`) | none yet |
 
 ## Problems and ideals
 
@@ -36,16 +36,16 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- Tier default by the tier's own public metric (`metric-model-tier-chooser`): The default for each of the four tiers (fast, balanced, quality, best) is the cheapest and fastest arm that is at least as good as the tier's held default on public evaluations, by metric-tier-fast, -balanced, -quality and -best; best is capability only.: leader `tier_selector`, 36 of 36 cases
-- Tier passing work per cost (`metric-tier-passing-work-per-cost`): The selector picks the arm with the most passing work per dollar, with every arm on the same cases.
-- Model quality on hard maths (`metric-model-quality`): How well each current model does exact-answer AIME 2025 problems under one prompt, so the tier selector chooses on measured passing work per cost.: leader `deepseek_v4_pro`, 3 of 3 cases
-- Vendor arms answer (`metric-vendor-answers`): Each vendor at its cheapest current model answers exact-answer maths word problems, as evidence for which vendor serves a tier (vendors are complementary and are not ranked as rivals).: leader `claude_cli`, 3 of 3 cases
-- Fast tier default (`metric-tier-fast`): The fast tier's default is the cheapest and fastest model that is good enough for short structured calls, by public evaluations, list price and published speed.
-- Balanced tier default (`metric-tier-balanced`): The balanced tier's default is the cheapest and fastest model that reliably completes multi-step tool and coding work.
-- Quality tier default (`metric-tier-quality`): The quality tier's default is the cheapest and fastest model that is strong on the hardest reasoning and long-horizon work.
-- Best tier default (`metric-tier-best`): The best tier's default is the arm with the highest independent capability score; cost and speed are not factors.
-- Fast roles pooled cases (`metric-fast-roles-pool`): Whether a tier's model does the jobs of the call roles that resolve to the fast tier (classification, representative selection, folder view picking) as well as the tier above, on those roles' own existing cases pooled into one stage.: leader `tier_arm@candidate=3,tier=fast`, 108 of 112 cases
-- Role tier by public evaluations (`metric-role-tier`): The tier a call role uses is the lowest tier unless the next tier up shows a significant gain on the public evaluations that speak to the role's kind of call, with the owner's hard constraints applied after the metric and recorded as such. A deep-run role (deep work, main session, sub-agents) instead uses the cheapest tier that is good enough to get most tasks done by recorded evidence, unless the person names a higher one now or in earlier guidance, or a failed task escalates one rung for a stated reason.
+- Real measurement (`metric-model-tier-chooser`): Measure every implementation as it is truly used.: leader `tier_selector`, 36 of 36 cases
+- Real measurement (`metric-tier-passing-work-per-cost`): Measure every implementation as it is truly used.
+- Real measurement (`metric-model-quality`): Measure every implementation as it is truly used.: leader `deepseek_v4_pro`, 3 of 3 cases
+- Real measurement (`metric-vendor-answers`): Measure every implementation as it is truly used.: leader `claude_cli`, 3 of 3 cases
+- Real measurement (`metric-tier-fast`): Measure every implementation as it is truly used.
+- Real measurement (`metric-tier-balanced`): Measure every implementation as it is truly used.
+- Real measurement (`metric-tier-quality`): Measure every implementation as it is truly used.
+- Real measurement (`metric-tier-best`): Measure every implementation as it is truly used.
+- Real measurement (`metric-fast-roles-pool`): Measure every implementation as it is truly used.: leader `tier_arm@candidate=3,tier=fast`, 108 of 112 cases
+- Real measurement (`metric-role-tier`): Measure every implementation as it is truly used.
 - and 1 more: all 11 are in [metrics](#metrics) of the full specifications below
 
 ## Where to go next
@@ -69,8 +69,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Model Tier Chooser: Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone. | `model-tier-chooser` | Tier metric selector (`tier_selector`) | Tier default by the tier's own public metric, Fast tier default, Balanced tier default, Quality tier default, Best tier default, Role tier by public evaluations, Tier passing work per cost, Model quality on hard maths, Vendor arms answer, Fast roles pooled cases |
-| Vendor Model Caller: Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails. | `vendor-model-caller` | Multi-provider router (`multi_provider`) | Provider failover |
+| Model Tier Chooser: Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone. | `model-tier-chooser` | Tier metric selector (`tier_selector`) | none yet |
+| Vendor Model Caller: Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails. | `vendor-model-caller` | Multi-provider router (`multi_provider`) | none yet |
 
 ### Implementations
 
@@ -90,17 +90,17 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- Tier default by the tier's own public metric (`metric-model-tier-chooser`): The default for each of the four tiers (fast, balanced, quality, best) is the cheapest and fastest arm that is at least as good as the tier's held default on public evaluations, by metric-tier-fast, -balanced, -quality and -best; best is capability only.; `esoi run reason_and_answer --impl tier_selector`
-- Tier passing work per cost (`metric-tier-passing-work-per-cost`): The selector picks the arm with the most passing work per dollar, with every arm on the same cases.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`
-- Model quality on hard maths (`metric-model-quality`): How well each current model does exact-answer AIME 2025 problems under one prompt, so the tier selector chooses on measured passing work per cost.; `esoi run model_quality_aime --impl claude_haiku; esoi run model_quality_aime --impl claude_sonnet; esoi run model_quality_aime --impl claude_opus; esoi run model_quality_aime --impl gemini_2_5_flash_lite; esoi run model_quality_aime --impl gemini_2_5_flash; esoi run model_quality_aime --impl gpt_5_nano; esoi run model_quality_aime --impl gpt_5_mini; esoi run model_quality_aime --impl deepseek_flash`
-- Vendor arms answer (`metric-vendor-answers`): Each vendor at its cheapest current model answers exact-answer maths word problems, as evidence for which vendor serves a tier (vendors are complementary and are not ranked as rivals).; `esoi run call_a_model --impl gemini; esoi run call_a_model --impl openai; esoi run call_a_model --impl deepseek; esoi run call_a_model --impl claude_cli`
-- Fast tier default (`metric-tier-fast`): The fast tier's default is the cheapest and fastest model that is good enough for short structured calls, by public evaluations, list price and published speed.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
-- Balanced tier default (`metric-tier-balanced`): The balanced tier's default is the cheapest and fastest model that reliably completes multi-step tool and coding work.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
-- Quality tier default (`metric-tier-quality`): The quality tier's default is the cheapest and fastest model that is strong on the hardest reasoning and long-horizon work.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
-- Best tier default (`metric-tier-best`): The best tier's default is the arm with the highest independent capability score; cost and speed are not factors.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
-- Fast roles pooled cases (`metric-fast-roles-pool`): Whether a tier's model does the jobs of the call roles that resolve to the fast tier (classification, representative selection, folder view picking) as well as the tier above, on those roles' own existing cases pooled into one stage.; `esoi run fast_roles_pool --impl tier_arm@tier=fast; esoi run fast_roles_pool --impl tier_arm@tier=balanced; esoi run fast_roles_pool --impl tier_arm@candidate=1,tier=fast; esoi run fast_roles_pool --impl tier_arm@candidate=2,tier=fast; esoi run fast_roles_pool --impl tier_arm@candidate=3,tier=fast`
-- Role tier by public evaluations (`metric-role-tier`): The tier a call role uses is the lowest tier unless the next tier up shows a significant gain on the public evaluations that speak to the role's kind of call, with the owner's hard constraints applied after the metric and recorded as such. A deep-run role (deep work, main session, sub-agents) instead uses the cheapest tier that is good enough to get most tasks done by recorded evidence, unless the person names a higher one now or in earlier guidance, or a failed task escalates one rung for a stated reason.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_role_tier_metric.py hubofhubs/world/model_plumbing/tests/test_deep_run_tier_rule.py`
-- Provider failover (`metric-vendor-model-caller`): A call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden.; `esoi run provider_failover --impl multi_provider`
+- Real measurement (`metric-model-tier-chooser`): Measure every implementation as it is truly used.; `esoi run reason_and_answer --impl tier_selector`
+- Real measurement (`metric-tier-passing-work-per-cost`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`
+- Real measurement (`metric-model-quality`): Measure every implementation as it is truly used.; `esoi run model_quality_aime --impl claude_haiku; esoi run model_quality_aime --impl claude_sonnet; esoi run model_quality_aime --impl claude_opus; esoi run model_quality_aime --impl gemini_2_5_flash_lite; esoi run model_quality_aime --impl gemini_2_5_flash; esoi run model_quality_aime --impl gpt_5_nano; esoi run model_quality_aime --impl gpt_5_mini; esoi run model_quality_aime --impl deepseek_flash`
+- Real measurement (`metric-vendor-answers`): Measure every implementation as it is truly used.; `esoi run call_a_model --impl gemini; esoi run call_a_model --impl openai; esoi run call_a_model --impl deepseek; esoi run call_a_model --impl claude_cli`
+- Real measurement (`metric-tier-fast`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
+- Real measurement (`metric-tier-balanced`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
+- Real measurement (`metric-tier-quality`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
+- Real measurement (`metric-tier-best`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_tier_public_metric.py`
+- Real measurement (`metric-fast-roles-pool`): Measure every implementation as it is truly used.; `esoi run fast_roles_pool --impl tier_arm@tier=fast; esoi run fast_roles_pool --impl tier_arm@tier=balanced; esoi run fast_roles_pool --impl tier_arm@candidate=1,tier=fast; esoi run fast_roles_pool --impl tier_arm@candidate=2,tier=fast; esoi run fast_roles_pool --impl tier_arm@candidate=3,tier=fast`
+- Real measurement (`metric-role-tier`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/model_plumbing/tests/test_role_tier_metric.py hubofhubs/world/model_plumbing/tests/test_deep_run_tier_rule.py`
+- Real measurement (`metric-vendor-model-caller`): Measure every implementation as it is truly used.; `esoi run provider_failover --impl multi_provider`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

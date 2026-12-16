@@ -48,7 +48,7 @@
 - [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
 **Metric ids**:
-- [metric-intuition](#metric-intuition) (Unasked items are taken and useful)
+- [metric-intuition](#metric-intuition)
 
 **Implementations**:
 - [nearest_cards](#intuitionnearest_cards) (Nearest items by wording)
@@ -58,7 +58,7 @@
 
 **Selected**: [co_taken](#intuitionco_taken) (What was taken for similar requests)
 
-**Authoritative metric id**: [metric-intuition](#metric-intuition) (Unasked items are taken and useful)
+**Authoritative metric id**: [metric-intuition](#metric-intuition)
 
 **Delegates to**:
 - [internal-context](../../../body/internal_context/SPECS.md#internal-context) (Internal Context)
@@ -117,15 +117,13 @@
 
 ### metric-intuition
 
-<!-- esoi-base: name=ae8bad86 purpose=031cd504 record=caae3bee limitations=1904b378 cascading_conditionals=40a0b819 cascading_conditionals_when=b0fc2b15 solution_ids=207dcab2 ideal_ids=b53ec256 command=d9eb8ba8 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=bb283c63 cascading_conditionals=40a0b819 cascading_conditionals_when=b0fc2b15 solution_ids=207dcab2 measuring_solution_ids=0277f39e parameters=e5581f89 ideal_ids=b53ec256 command=d9eb8ba8 parent_metric_ids=991da9df -->
 
-**Name**: Unasked items are taken and useful
+**Name**:
 
-**Purpose**: An offered item is useful often enough that it is kept, and nothing is offered when nothing bears on the request.
+**Purpose**:
 
-**Record**: Twenty invented neutral cases (evaluation/intuition/build_cases.py, source tag invented-neutral), five domains of four kinds: wording (the useful card shares words with the request), companion (it shares none but was taken for a similar earlier request), stale (a recent take is useful and a months-old one is not), none (offer nothing). Per case the F1 of the offered ids against the useful ids, equal weight on precision and recall, fixed before any arm was scored; a none case scores 1 for offering nothing. A case passes at F1 0.5. One number: the share of cases passed; details carry the mean F1 and the share per kind.
-
-**Limitations**: Invented cases: the hub holds no consumer's record of what a person kept, and a consumer's real takes would test the weights and the half-life; the number is accuracy only (no cost or time term, no balance table), which is honest while both arms are free and local.
+**Record**: Twenty invented neutral cases (evaluation/intuition/build_cases.py, source tag invented-neutral), five domains of four kinds: wording (the useful card shares words with the request), companion (it shares none but was taken for a similar earlier request), stale (a recent take is useful and a months-old one is not), none (offer nothing). Per case the F1 of the offered ids against the useful ids, equal weight on precision and recall, fixed before any arm was scored; a none case scores 1 for offering nothing. A case passes at F1 0.5. One number: the share of cases passed; details carry the mean F1 and the share per kind. Cannot see: Invented cases: the hub holds no consumer's record of what a person kept, and a consumer's real takes would test the weights and the half-life; the number is accuracy only (no cost or time term, no balance table), which is honest while both arms are free and local.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -136,13 +134,21 @@
 **Solution ids**:
 - [intuition](#intuition) (Intuition)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the F1 of the offered ids against the useful ids reaches 0.5 (equal weight on precision and recall, fixed before any arm was scored); a none case scores 1 for offering nothing. Twenty invented neutral cases in five domains of four kinds: wording, companion, stale, none. The mean F1 and the share per kind are recorded.", "reference-set-check": "Needed items: the useful card ids; forbidden items: none beyond not offering anything when nothing bears on the request; the cap is what is offered. A none case needs nothing and any card offered fails it.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.intuition] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
 **Command**: esoi run intuition --impl nearest_cards; esoi run intuition --impl co_taken
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

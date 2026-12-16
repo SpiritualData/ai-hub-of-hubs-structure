@@ -12,7 +12,7 @@ Part of [Asking a model through one measured path](../README.md)
 - Delegates to: model-tier-chooser
 - Entry call: `hubofhubs.run("vendor-model-caller", ...)`
 - Selected implementation: Multi-provider router (`multi_provider`)
-- Metric: Provider failover
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of Vendor Model Caller
@@ -22,7 +22,7 @@ Part of [Asking a model through one measured path](../README.md)
 | 1 | Multi-provider router (`multi_provider`) | 100% (30 of 30 cases) | free | selected |
 | 2 | `single_provider` | 40% (12 of 30 cases) | free |  |
 
-**How it is scored:** Provider failover. A call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Provider failover (`metric-vendor-model-caller`): A call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden. (leader `multi_provider`, 30 of 30 cases)
+- Real measurement (`metric-vendor-model-caller`): Measure every implementation as it is truly used. (leader `multi_provider`, 30 of 30 cases)
 
 ## Where to go next
 

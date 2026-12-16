@@ -12,7 +12,7 @@ Part of [Local File Context](../README.md)
 - Delegates to: card-store, read-files
 - Entry call: `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
 - Selected implementation: Import graph topic cards (`import_graph_topic_cards`)
-- Metric: Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Cards From Files
@@ -25,7 +25,7 @@ Part of [Local File Context](../README.md)
 
 7 more compared; the full list is in the results log.
 
-**How it is scored:** Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size. A card groups information on one topic from many files, so a card builder is judged by one number: whether its cards serve a mix of cases (finding a file, the files a topic task needed, the neighbourhood of a file) from a store small enough to be topic cards, at a price in money and time a team would pay.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -42,7 +42,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size (`metric-cards-from-files`): A card groups information on one topic from many files, so a card builder is judged by one number: whether its cards serve a mix of cases (finding a file, the files a topic task needed, the neighbourhood of a file) from a store small enough to be topic cards, at a price in money and time a team would pay. (leader `import_graph_topic_cards`, 112 of 252 cases)
+- Real measurement (`metric-cards-from-files`): Measure every implementation as it is truly used. (leader `import_graph_topic_cards`, 112 of 252 cases)
 
 ## Problems
 

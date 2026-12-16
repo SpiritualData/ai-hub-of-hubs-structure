@@ -12,7 +12,7 @@ Part of [Adapting to the humans the system works with](../README.md)
 - Delegates to: representatives, response-quality
 - Entry call: `hubofhubs.run("simulated-people", ...)`
 - Selected implementation: Cast spread over stated differences (`attribute_grid_cast`)
-- Metric: Simulated people varied, in character and in agreement with real ones
+- Metric: none yet
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../ai_session_experience/acp_agent/tests/test_acp_agent.py) and 191 more
 
 ### Top implementations of Simulated People
@@ -21,7 +21,7 @@ Part of [Adapting to the humans the system works with](../README.md)
 |---|---|---|---|---|
 | 1 | Cast spread over stated differences (`attribute_grid_cast`) | score 0.99 (20 of 20 cases) | free | selected |
 
-**How it is scored:** Simulated people varied, in character and in agreement with real ones. Ensures the people who stand in for real ones differ as the real ones do and judge as the real ones would, so a result that names them can be relied on until real people are asked.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -33,7 +33,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Simulated people varied, in character and in agreement with real ones (`metric-simulated-people`): Ensures the people who stand in for real ones differ as the real ones do and judge as the real ones would, so a result that names them can be relied on until real people are asked. (leader `attribute_grid_cast`, 20 of 20 cases)
+- Real measurement (`metric-simulated-people`): Measure every implementation as it is truly used. (leader `attribute_grid_cast`, 20 of 20 cases)
 
 ## Problems
 

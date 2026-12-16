@@ -53,7 +53,7 @@
 - [hideal-shared-measured-judgement](../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-feedback-learning](#metric-feedback-learning) (A correction given once is followed afterwards)
+- [metric-feedback-learning](#metric-feedback-learning)
 
 **Implementations**:
 - [scoped_record_edit](#feedback-learningscoped_record_edit) (Scoped record edit)
@@ -64,7 +64,7 @@
 
 **Selected**: [scoped_record_edit](#feedback-learningscoped_record_edit) (Scoped record edit)
 
-**Authoritative metric id**: [metric-feedback-learning](#metric-feedback-learning) (A correction given once is followed afterwards)
+**Authoritative metric id**: [metric-feedback-learning](#metric-feedback-learning)
 
 **Delegates to**:
 - [esoi-application](../../intelligence/critical_thinking/esoi_application/SPECS.md#esoi-application) (ESOI Application)
@@ -141,15 +141,13 @@
 
 ### metric-feedback-learning
 
-<!-- esoi-base: name=a7356271 purpose=b6fa97a8 record=576c3e15 limitations=0bea25bd cascading_conditionals=835af2bc cascading_conditionals_when=ebe69654 solution_ids=8b266870 ideal_ids=992f096e command=4307ad4c parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: record=e1ee68fb cascading_conditionals=835af2bc cascading_conditionals_when=ebe69654 solution_ids=8b266870 measuring_solution_ids=df7138e5 parameters=8615e7df ideal_ids=992f096e command=4307ad4c parent_metric_ids=d1dab7d3 -->
 
-**Name**: A correction given once is followed afterwards
+**Name**:
 
-**Purpose**: A correction given once is followed afterwards.
+**Purpose**:
 
-**Record**: Nineteen written cases (evaluation/feedback_learning/build_cases.py): six corrections that name a record, a field and a new value for a spec, a metric or a quality profile, two that name the person so the edit is scoped to them, and four too vague to turn into an edit, which must come back unresolved, and seven reports of a turn that ended badly (an unmet goal, an error, an empty reply, work pushed back to the person, an unhappy follow-up, a turn handled well and one with no input), which become a proposed new case for the dataset of badly handled inputs or come back unresolved. One number: the share of cases whose result equals the expected edit or reason. Real corrections from people are not in this set; whether a correction is then followed in later answers is measured by ESOI Application on the edit and by the Response Quality metrics on the answers.
-
-**Limitations**: The cases are written, not replayed from real feedback.
+**Record**: Nineteen written cases (evaluation/feedback_learning/build_cases.py): six corrections that name a record, a field and a new value for a spec, a metric or a quality profile, two that name the person so the edit is scoped to them, and four too vague to turn into an edit, which must come back unresolved, and seven reports of a turn that ended badly (an unmet goal, an error, an empty reply, work pushed back to the person, an unhappy follow-up, a turn handled well and one with no input), which become a proposed new case for the dataset of badly handled inputs or come back unresolved. One number: the share of cases whose result equals the expected edit or reason. Real corrections from people are not in this set; whether a correction is then followed in later answers is measured by ESOI Application on the edit and by the Response Quality metrics on the answers. Cannot see: The cases are written, not replayed from real feedback.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -160,13 +158,20 @@
 **Solution ids**:
 - [feedback-learning](#feedback-learning) (Feedback Learning)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the result equals the expected edit or reason, over nineteen written cases: six corrections that name a record, a field and a new value, two that name the person so the edit is scoped to them, four too vague to turn into an edit that must come back unresolved, and seven reports of a turn that ended badly that become a proposed new case or come back unresolved.", "labelled-answer-check": "The nineteen written cases, each with the one edit or reason accepted, fixed before scoring. Real corrections from people are not in this set; whether a correction is then followed in later answers is measured by ESOI Application on the edit and by Response Quality on the answers.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.feedback_learning] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-feedback-changes-behaviour](../SPECS.md#hideal-feedback-changes-behaviour) (Feedback changes behaviour)
 
 **Command**: esoi run feedback_learning --impl scoped_record_edit; esoi run feedback_learning --impl kept_note
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -12,14 +12,14 @@ Part of [The parts working as one whole](../README.md)
 - Delegates to: role-understanding
 - Entry call: `hubofhubs.run("assembler", {})`
 - Selected implementation: One-call assembly of the whole hub (`zero_config`)
-- Metric: Whole assembly
+- Metric: none yet
 - Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 551 more
 
 ### Top implementations of Assembler
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Whole assembly. Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Whole assembly (`metric-assembler`): Every seat resolves to its selected arm or says exactly what to pass, and no consumer wording enters the hub.
+- Real measurement (`metric-assembler`): Measure every implementation as it is truly used.
 
 ## Problems
 

@@ -11,7 +11,7 @@ Part of [The form and internal context of a system](../README.md)
 - Out of scope: Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
 - Entry call: `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
 - Selected implementation: Vote of the nearest three (`voted_examples`)
-- Metric: Right label among the candidates
+- Metric: none yet
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](masking.py) and 93 more
 
 ### Top implementations of Example Matching
@@ -24,7 +24,7 @@ Part of [The form and internal context of a system](../README.md)
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** Right label among the candidates. Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Right label among the candidates (`metric-example-matching`): Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list. (leader `voted_examples`, 94 of 96 cases)
+- Real measurement (`metric-example-matching`): Measure every implementation as it is truly used. (leader `voted_examples`, 94 of 96 cases)
 
 ## Problems
 

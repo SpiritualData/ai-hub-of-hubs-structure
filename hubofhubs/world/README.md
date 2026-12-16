@@ -44,12 +44,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
-| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | `hubofhubs.run("the-science", 'meditation and attention')` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
-| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | `hubofhubs.run("the-tools", ...)` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
-| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | no entry declared | Standing in for the world a request acts on (`built_world`) | What changed in a built world matches what must and must not change |
-| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
-| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | Registry freshness reading |
+| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Asking a model through one measured path (`model_plumbing`) | none yet |
+| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | `hubofhubs.run("the-science", 'meditation and attention')` | OpenAlex semantic search (`openalex_semantic`) | none yet |
+| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | `hubofhubs.run("the-tools", ...)` | Using the tools of the outside world (`tools`) | none yet |
+| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | no entry declared | Standing in for the world a request acts on (`built_world`) | none yet |
+| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | none yet |
+| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | none yet |
 
 ### Top implementations of Science
 
@@ -61,7 +61,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 3 more compared; the full list is in the results log.
 
-**How it is scored:** Research question finds its paper. The paper that answers a research question is among the observations an arm returns.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Problems and ideals
@@ -84,15 +84,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics and their leaders
 
-- Model asked at the tier, within the budget (`metric-model-plumbing`): A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.: leader `model_plumbing`, 30 of 30 cases
-- Research question finds its paper (`metric-the-science`): The paper that answers a research question is among the observations an arm returns.: leader `openalex_semantic`, 52 of 150 cases
-- The best integration of each category is chosen (`metric-the-tools`): The best integration of each category is chosen by measurement.
-- What changed in a built world matches what must and must not change (`metric-built-world`): What a request changes in the world built for it matches what must change and nothing that must not.
-- Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.: leader `systematic_review`, 30 of 30 cases
-- Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.
-- Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.
-- Research recorded and reused (`metric-research-recorded-and-reused`): Research done while answering is kept in the structure and found again: a first question leaves a complete investigation linked to the solution it serves, with its findings as knowledge of that solution and one context item; a related question later finds it and reuses it with no new search; a stale or smaller one has only its gap searched and is updated in place; an unrelated question, a quick fact and another request's fenced research are left alone.: leader `recorded_research`, 33 of 33 cases
-- Registry freshness reading (`metric-research-freshness-reader`): Each area's research age is read correctly and areas older than 90 days are named stale.: leader `registry_scan`, 41 of 41 cases
+- Real measurement (`metric-model-plumbing`): Measure every implementation as it is truly used.: leader `model_plumbing`, 30 of 30 cases
+- Real measurement (`metric-the-science`): Measure every implementation as it is truly used.: leader `openalex_semantic`, 52 of 150 cases
+- Real measurement (`metric-the-tools`): Measure every implementation as it is truly used.
+- Real measurement (`metric-built-world`): Measure every implementation as it is truly used.
+- Real measurement (`metric-learning`): Measure every implementation as it is truly used.: leader `systematic_review`, 30 of 30 cases
+- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.
+- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.
+- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used.: leader `recorded_research`, 33 of 33 cases
+- Real measurement (`metric-research-freshness-reader`): Measure every implementation as it is truly used.: leader `registry_scan`, 41 of 41 cases
 
 ## Where to go next
 
@@ -131,12 +131,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | Asking a model through one measured path (`model_plumbing`) | Model asked at the tier, within the budget |
-| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | OpenAlex semantic search (`openalex_semantic`) | Research question finds its paper |
-| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | Using the tools of the outside world (`tools`) | The best integration of each category is chosen, Share of connections that need no code, Integration added with zero code, Integration served by combined hubs, Integration available within the weekly refresh, Integration credentials stay with their user |
-| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | Standing in for the world a request acts on (`built_world`) | What changed in a built world matches what must and must not change |
-| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | Systematic review (`systematic_review`) | Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused |
-| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | Registry date scan (`registry_scan`) | Registry freshness reading |
+| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | Asking a model through one measured path (`model_plumbing`) | none yet |
+| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | OpenAlex semantic search (`openalex_semantic`) | none yet |
+| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | Using the tools of the outside world (`tools`) | none yet |
+| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | Standing in for the world a request acts on (`built_world`) | none yet |
+| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | Systematic review (`systematic_review`) | none yet |
+| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | Registry date scan (`registry_scan`) | none yet |
 
 ### Implementations
 
@@ -165,15 +165,15 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ### Metrics
 
-- Model asked at the tier, within the budget (`metric-model-plumbing`): A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.; `esoi run model_call --impl model_plumbing`
-- Research question finds its paper (`metric-the-science`): The paper that answers a research question is among the observations an arm returns.; `esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model`
-- The best integration of each category is chosen (`metric-the-tools`): The best integration of each category is chosen by measurement.; `none`
-- What changed in a built world matches what must and must not change (`metric-built-world`): What a request changes in the world built for it matches what must change and nothing that must not.; `none`
-- Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.; `esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research`
-- Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.; `python3 -m pytest tests/test_public_benchmarks.py`
-- Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`
-- Research recorded and reused (`metric-research-recorded-and-reused`): Research done while answering is kept in the structure and found again: a first question leaves a complete investigation linked to the solution it serves, with its findings as knowledge of that solution and one context item; a related question later finds it and reuses it with no new search; a stale or smaller one has only its gap searched and is updated in place; an unrelated question, a quick fact and another request's fenced research are left alone.; `esoi run research_recorded --impl systematic_review; esoi run research_recorded --impl recorded_research`
-- Registry freshness reading (`metric-research-freshness-reader`): Each area's research age is read correctly and areas older than 90 days are named stale.; `esoi run stay_current --impl registry_scan`
+- Real measurement (`metric-model-plumbing`): Measure every implementation as it is truly used.; `esoi run model_call --impl model_plumbing`
+- Real measurement (`metric-the-science`): Measure every implementation as it is truly used.; `esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model`
+- Real measurement (`metric-the-tools`): Measure every implementation as it is truly used.; `none`
+- Real measurement (`metric-built-world`): Measure every implementation as it is truly used.; `none`
+- Real measurement (`metric-learning`): Measure every implementation as it is truly used.; `esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research`
+- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.; `python3 -m pytest tests/test_public_benchmarks.py`
+- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`
+- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used.; `esoi run research_recorded --impl systematic_review; esoi run research_recorded --impl recorded_research`
+- Real measurement (`metric-research-freshness-reader`): Measure every implementation as it is truly used.; `esoi run stay_current --impl registry_scan`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

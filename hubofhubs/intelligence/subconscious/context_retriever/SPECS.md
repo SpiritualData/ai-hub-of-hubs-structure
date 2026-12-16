@@ -52,7 +52,7 @@
 - [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
 **Metric ids**:
-- [metric-context-retriever](#metric-context-retriever) (Balanced score of retrieval on file, topic, orientation, no-context, memory,...)
+- [metric-context-retriever](#metric-context-retriever)
 
 **Implementations**:
 - [bm25_body](#context-retrieverbm25_body) (BM25 over chunk text)
@@ -109,7 +109,7 @@
 
 **Selected**: [bm25_body_silent_capped](#context-retrieverbm25_body_silent_capped) (Silent BM25 with a cap of units per file)
 
-**Authoritative metric id**: [metric-context-retriever](#metric-context-retriever) (Balanced score of retrieval on file, topic, orientation, no-context, memory,...)
+**Authoritative metric id**: [metric-context-retriever](#metric-context-retriever)
 
 **Delegates to**:
 - [intuition](../intuition/SPECS.md#intuition) (Intuition)
@@ -1058,15 +1058,13 @@
 
 ### metric-context-retriever
 
-<!-- esoi-base: name=ac790582 purpose=099f1df3 record=9c7c4d8e limitations=01ddcabb cascading_conditionals=e197152e cascading_conditionals_when=496d8de4 solution_ids=6362c6e4 ideal_ids=b53ec256 command=effb0f0b parent_metric_ids=013f242c -->
+<!-- esoi-base: record=856e1253 cascading_conditionals=e197152e cascading_conditionals_when=496d8de4 solution_ids=6362c6e4 measuring_solution_ids=b3bcafd0 parameters=dfffcc17 ideal_ids=b53ec256 command=effb0f0b parent_metric_ids=013f242c -->
 
-**Name**: Balanced score of retrieval on file, topic, orientation, no-context, memory, public-repository and grouping requests, with the index size and the cost of reading sources
+**Name**:
 
-**Purpose**: An arm is judged by one number: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing is shown when nothing is needed, and the arm does not read the sources at request time, at an index size, price and time a consumer would pay. The general methods of retrieval are measured, not one consumer's needs.
+**Purpose**:
 
-**Record**: Per arm, the balanced score (accuracy, cost and time; [balance.context_retrieval]), one number per arm per stage. The case set mixes seven kinds with the weights of evaluation/context_retrieval/mix.py (63 file, 126 topic, 32 orientation, 32 none, 47 memory, 63 topic_open, 32 grouping): file-finding tasks, topic tasks taken from the git history (the files a commit changed are the needed ones; any learning uses only older commits), orientation, requests that need no context, long-term conversational memory (a pinned sample of LongMemEval, MIT: timestamped sessions, knowledge updates where a newer fact supersedes an older one, temporal and multi-session questions, unanswerable questions), the same topic tasks over three public BSD-3 repositories at pinned commits, and grouping tasks whose focus is a sibling repository so the needed files lie outside the request's focus. Items may carry metadata (kind, author role, timestamp, home groupings) and requests a time and a focus; an arm that ignores them is unchanged. Labels are graded (needed, helpful, irrelevant); a case's utility is 0.60 recall of the needed items within 4000 tokens (on a commit case a needed file counts only when a shown unit holds a line the commit added to it), 0.25 nDCG@10 and 0.15 times one minus the noise share of the tokens shown; an index larger than the corpus gives up that share of every case. Reading the sources while answering is metered (source calls, records, megabytes) and charged to the case's cost at the prices of mix.py; building the store from the sources belongs to metric-cards-from-files, not to an arm. In the details: each kind's mean utility and counted cases, the memory question types, recall, nDCG, noise, units, index size, build seconds, and the source calls, cost, scan share and out-of-scope reads.
-
-**Limitations**: One chat-memory benchmark (English, one style, turns as items) and four Python repositories with commit-subject wording, not prose folders or a consumer's real requests; the mix is set by value and a sample of real requests should calibrate it; files and turns stand for relevance, so a needed passage inside a needed item is told from the rest of it only on the commit cases (the lines the commit added) and not in file, orientation or memory cases; the library's accuracy is a pass count, so fractional utility enters as a pass when it is above a fixed place per case (its expectation is the mean utility); a cold dense build is minutes and is not in the seconds per request; the source limits are vacuous on data whose items all lie in scope.
+**Record**: Per arm, the balanced score (accuracy, cost and time; [balance.context_retrieval]), one number per arm per stage. The case set mixes seven kinds with the weights of evaluation/context_retrieval/mix.py (63 file, 126 topic, 32 orientation, 32 none, 47 memory, 63 topic_open, 32 grouping): file-finding tasks, topic tasks taken from the git history (the files a commit changed are the needed ones; any learning uses only older commits), orientation, requests that need no context, long-term conversational memory (a pinned sample of LongMemEval, MIT: timestamped sessions, knowledge updates where a newer fact supersedes an older one, temporal and multi-session questions, unanswerable questions), the same topic tasks over three public BSD-3 repositories at pinned commits, and grouping tasks whose focus is a sibling repository so the needed files lie outside the request's focus. Items may carry metadata (kind, author role, timestamp, home groupings) and requests a time and a focus; an arm that ignores them is unchanged. Labels are graded (needed, helpful, irrelevant); a case's utility is 0.60 recall of the needed items within 4000 tokens (on a commit case a needed file counts only when a shown unit holds a line the commit added to it), 0.25 nDCG@10 and 0.15 times one minus the noise share of the tokens shown; an index larger than the corpus gives up that share of every case. Reading the sources while answering is metered (source calls, records, megabytes) and charged to the case's cost at the prices of mix.py; building the store from the sources belongs to metric-cards-from-files, not to an arm. In the details: each kind's mean utility and counted cases, the memory question types, recall, nDCG, noise, units, index size, build seconds, and the source calls, cost, scan share and out-of-scope reads. Cannot see: One chat-memory benchmark (English, one style, turns as items) and four Python repositories with commit-subject wording, not prose folders or a consumer's real requests; the mix is set by value and a sample of real requests should calibrate it; files and turns stand for relevance, so a needed passage inside a needed item is told from the rest of it only on the commit cases (the lines the commit added) and not in file, orientation or memory cases; the library's accuracy is a pass count, so fractional utility enters as a pass when it is above a fixed place per case (its expectation is the mean utility); a cold dense build is minutes and is not in the seconds per request; the source limits are vacuous on data whose items all lie in scope.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -1079,13 +1077,21 @@
 **Solution ids**:
 - [context-retriever](#context-retriever) (Context Retriever)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "One number per arm per stage, the balanced score of accuracy, cost and time: whether what a request needs is among the units shown within a fixed token budget, in the right order, without noise tokens (an outdated fact counts as noise), nothing shown when nothing is needed, and no reading of the sources at request time. Seven kinds of case in the weights of evaluation/context_retrieval/mix.py (63 file, 126 topic, 32 orientation, 32 none, 47 memory, 63 topic_open, 32 grouping).", "reference-set-check": "Needed items: the units a request needs (file-finding, topic tasks taken from git history where the files a commit changed are the needed ones, long-term conversational memory from a pinned LongMemEval sample with newer facts superseding older, grouping tasks whose focus is a sibling repository); some cases need nothing, and any unit returned for them fails the case. Forbidden: outdated facts and anything outside the request's scope. The item cap is the most items the step that uses the set can take in, from that step's own limit. Gate: an item the asker may not see comes back. Some questions need nothing, and any item returned for them fails the question.", "resource-metering": "Index size, price and time a consumer would pay: per case at most $0.005 and 2 seconds ([balance.context_retrieval]); a cold dense build is minutes and is not in the seconds per request.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
 
 **Command**: esoi run context_retrieval --impl bm25_body; esoi run context_retrieval --impl bm25_fielded; esoi run context_retrieval --impl bm25_whole_files; esoi run context_retrieval --impl lsi; esoi run context_retrieval --impl dense_bge_small; esoi run context_retrieval --impl hybrid_rrf; esoi run context_retrieval --impl feature_rerank; esoi run context_retrieval --impl feature_rerank_no_priors; esoi run context_retrieval --impl learned_rerank; esoi run context_retrieval --impl abstaining_hybrid; esoi run context_retrieval --impl abstaining_learned; esoi run context_retrieval --impl abstaining_recency; esoi run context_retrieval --impl abstaining_affinity; esoi run context_retrieval --impl abstaining_aware; esoi run context_retrieval --impl abstaining_fenced; esoi run context_retrieval --impl live_scan; esoi run context_retrieval --impl llm_rerank
 
 **Parent metric ids**:
-- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious) (Right context admitted, none from another scope)
+- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

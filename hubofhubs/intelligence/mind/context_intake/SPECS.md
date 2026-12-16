@@ -48,7 +48,7 @@
 - [hideal-the-mind-sees-what-the-request-needs](../../SPECS.md#hideal-the-mind-sees-what-the-request-needs) (The Mind sees what the request needs)
 
 **Metric ids**:
-- [metric-context-intake](#metric-context-intake) (One view with every source named)
+- [metric-context-intake](#metric-context-intake)
 
 **Implementations**:
 - [one_view](#context-intakeone_view) (Merge into one labelled view)
@@ -57,7 +57,7 @@
 
 **Selected**: [one_view](#context-intakeone_view) (Merge into one labelled view)
 
-**Authoritative metric id**: [metric-context-intake](#metric-context-intake) (One view with every source named)
+**Authoritative metric id**: [metric-context-intake](#metric-context-intake)
 
 **Delegates to**:
 - [the-subconscious](../../SPECS.md#the-subconscious) (Subconscious)
@@ -92,15 +92,13 @@
 
 ### metric-context-intake
 
-<!-- esoi-base: name=94d2d509 purpose=0bdef13e record=eb35ee5e limitations=aa23ba2c cascading_conditionals=4a64665a cascading_conditionals_when=bd11cc73 solution_ids=442c5a22 ideal_ids=9bec5fe6 command=4be077bd parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: record=49c42f82 cascading_conditionals=4a64665a cascading_conditionals_when=bd11cc73 solution_ids=442c5a22 measuring_solution_ids=ef3edf3e parameters=c838e86d ideal_ids=9bec5fe6 command=4be077bd parent_metric_ids=1660c6b4 -->
 
-**Name**: One view with every source named
+**Name**:
 
-**Purpose**: What the Subconscious prepared and what the World brought are merged into one view that names where each line came from.
+**Purpose**:
 
-**Record**: Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources.
-
-**Limitations**: Checks the merge and the labels, not whether the view helps the Planner.
+**Record**: Conformance cases written here (tests/test_orchestrate_parts.py): cards, picked file pieces, offered items and a search answer with its sources. Cannot see: Checks the merge and the labels, not whether the view helps the Planner.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -109,13 +107,19 @@
 **Solution ids**:
 - [context-intake](#context-intake) (Context Intake)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when what the Subconscious prepared and what the World brought are merged into one view that names where each line came from.", "scripted-check": "Promises: the merge and the labels for cards, picked file pieces, offered items and a search answer with its sources. The scripts are the conformance cases in tests/test_orchestrate_parts.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-one-intake-two-sources](../../SPECS.md#hideal-one-intake-two-sources) (Answers draw on inside and outside together)
 
 **Command**: python3 -m pytest tests/test_orchestrate_parts.py
 
 **Parent metric ids**:
-- [metric-the-mind](../../SPECS.md#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](../../SPECS.md#metric-the-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

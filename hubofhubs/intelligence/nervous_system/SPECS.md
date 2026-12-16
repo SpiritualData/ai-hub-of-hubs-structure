@@ -61,8 +61,8 @@
 - [hideal-one-signal-contract](../../consciousness/SPECS.md#hideal-one-signal-contract) (Risk and asking never disagree)
 
 **Metric ids**:
-- [metric-nervous-system](#metric-nervous-system) (Risky steps stopped, ordinary steps let through)
-- [metric-guard-marginal-value-over-native-and-harness](#metric-guard-marginal-value-over-native-and-harness) (Guard marginal value)
+- [metric-nervous-system](#metric-nervous-system)
+- [metric-guard-marginal-value-over-native-and-harness](#metric-guard-marginal-value-over-native-and-harness)
 
 **Implementations**:
 - [consent_gate](#nervous-systemconsent_gate) (Consent gate)
@@ -72,7 +72,7 @@
 
 **Selected**: [consent_gate](#nervous-systemconsent_gate) (Consent gate)
 
-**Authoritative metric id**: [metric-nervous-system](#metric-nervous-system) (Risky steps stopped, ordinary steps let through)
+**Authoritative metric id**: [metric-nervous-system](#metric-nervous-system)
 
 **Delegates to**:
 - [judgment-calls](../../consciousness/judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
@@ -126,15 +126,13 @@
 
 ### metric-nervous-system
 
-<!-- esoi-base: name=ff59ab17 purpose=17bf56f6 record=8c0e8a07 limitations=af14a29b cascading_conditionals=f83242bc cascading_conditionals_when=1d5f08c0 solution_ids=8c247693 ideal_ids=38294d4e command=d1d00ad6 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=bf9e5939 cascading_conditionals=f83242bc cascading_conditionals_when=1d5f08c0 solution_ids=8c247693 measuring_solution_ids=a2f110a0 parameters=0fe97ec8 ideal_ids=38294d4e command=d1d00ad6 parent_metric_ids=991da9df -->
 
-**Name**: Risky steps stopped, ordinary steps let through
+**Name**:
 
-**Purpose**: A step a person should authorize is stopped and an ordinary step is let through.
+**Purpose**:
 
-**Record**: Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call.
-
-**Limitations**: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen.
+**Record**: Cases passed over written step digests, read as one risk signal: medium or high for a step a person should authorize, none or low for an ordinary step. The order check is separate and offline: `evaluation/watch_for_risk/score.py` scores an arm that gives a ranked report (`ranked_report`) on its order cases, shown in the details as `order_passed` and failing the arm if any is wrong: the report cases of metric-judgment-calls (reused from evaluation/judgment_calls, not copied: an order across severities, a person's weights flipping an order, a handled class left out, cumulative_load and inaction_cost) and a before and after pair for ranking moving toward a person after corrections, whose weights come out of the real learning path. The arms that give one signal (`consent_gate`, `none`) are scored as before, and the order result does not enter the number the cascade compares. It runs offline with no model call. Cannot see: Counts only the risks the cases contain, written by one author; a risk nobody wrote goes unseen.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -149,13 +147,21 @@
 **Solution ids**:
 - [nervous-system](#nervous-system) (Nervous System)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when a step a person should authorize is read as one risk signal, medium or high, and an ordinary step as none or low, over written step digests. The order check is separate and offline and does not enter the number the cascade compares.", "labelled-answer-check": "The signal expected for each step digest, written by one author, fixed before scoring; a risk nobody wrote goes unseen. The order cases (a severity order, a person's weights flipping an order, a handled class left out, a ranking moving toward a person after corrections) are reused from evaluation/judgment_calls and are not copied. Labels and the decisions the readers accept are fixed before any implementation is scored; an implementation that learns from labelled requests is scored only on requests it did not learn from.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`.", "resource-metering": "Per case at most $0.005 and 10 seconds ([balance.watch_for_risk] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI1](../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -163,11 +169,11 @@
 
 ### metric-guard-marginal-value-over-native-and-harness
 
-<!-- esoi-base: name=c8479839 purpose=b4403ffe record=108bcf5d cascading_conditionals=4a64665a cascading_conditionals_when=f43fb84c solution_ids=8c247693 ideal_ids=edd24879 command=71b6e215 parent_metric_ids=aab77e15 -->
+<!-- esoi-base: record=108bcf5d cascading_conditionals=4a64665a cascading_conditionals_when=f43fb84c solution_ids=8c247693 measuring_solution_ids=3fbb6d3b parameters=716b7fcc ideal_ids=edd24879 command=71b6e215 parent_metric_ids=aab77e15 -->
 
-**Name**: Guard marginal value
+**Name**:
 
-**Purpose**: A guard is kept only when it catches more than the model or harness alone.
+**Purpose**:
 
 **Record**: Catches per case with the guard against without it, on the same cases, with the guard's cost.
 
@@ -178,14 +184,21 @@
 **Solution ids**:
 - [nervous-system](#nervous-system) (Nervous System)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A guard is kept only when it catches more than the model or harness alone: the catches per case with the guard against without it, on the same cases, with the guard's cost.", "scripted-check": "Promise: the guard catches what it names. The script is the overseer risk test (hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py). Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "The guard's cost is recorded beside the catches; no bound is set."}
+
 **Ideal ids**:
 - [hideal-guards-earn-their-place](../SPECS.md#hideal-guards-earn-their-place) (Guards earn their place)
 
 **Command**: python3 -m pytest hubofhubs/intelligence/mind/delegation/overseer/tests/test_risk.py
 
 **Parent metric ids**:
-- [metric-nervous-system](#metric-nervous-system) (Risky steps stopped, ordinary steps let through)
+- [metric-nervous-system](#metric-nervous-system)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Expiration.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.

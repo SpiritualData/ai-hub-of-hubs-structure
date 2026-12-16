@@ -51,7 +51,7 @@
 - [hideal-shared-measured-judgement](../../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-metric-translation](#metric-metric-translation) (A goal record with a target and a budget)
+- [metric-metric-translation](#metric-metric-translation)
 
 **Implementations**:
 - [goal_record](#metric-translationgoal_record) (Goal record with default budget)
@@ -61,7 +61,7 @@
 
 **Selected**: [goal_record](#metric-translationgoal_record) (Goal record with default budget)
 
-**Authoritative metric id**: [metric-metric-translation](#metric-metric-translation) (A goal record with a target and a budget)
+**Authoritative metric id**: [metric-metric-translation](#metric-metric-translation)
 
 **Delegates to**:
 - [esoi-application](../esoi_application/SPECS.md#esoi-application) (ESOI Application)
@@ -119,15 +119,13 @@
 
 ### metric-metric-translation
 
-<!-- esoi-base: name=0cb44b1f purpose=6a034d57 record=00a4f022 limitations=e9af7e33 cascading_conditionals=4a64665a cascading_conditionals_when=bd11cc73 solution_ids=745f36ee ideal_ids=bd0f7f38 command=4be077bd parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=097b7d8e cascading_conditionals=4a64665a cascading_conditionals_when=bd11cc73 solution_ids=745f36ee measuring_solution_ids=ef3edf3e parameters=aa914522 ideal_ids=bd0f7f38 command=4be077bd parent_metric_ids=22b78ed3 -->
 
-**Name**: A goal record with a target and a budget
+**Name**:
 
-**Purpose**: A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+**Purpose**:
 
-**Record**: Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit.
-
-**Limitations**: A rule-based translation; whether the target is the right one for a request needs reviewed requests with their intended targets.
+**Record**: Conformance cases written here (tests/test_orchestrate_parts.py): the default record, a child budget capped by its parent and a parent that has no limit. Cannot see: A rule-based translation; whether the target is the right one for a request needs reviewed requests with their intended targets.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -136,13 +134,19 @@
 **Solution ids**:
 - [metric-translation](#metric-translation) (Metric Translation)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when a request becomes a goal record with a metric, a target, a done-standard and a budget no larger than its parent has left.", "scripted-check": "Promises: the default record; a child budget capped by its parent; a parent with no limit. The scripts are the conformance cases in tests/test_orchestrate_parts.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
 
 **Command**: python3 -m pytest tests/test_orchestrate_parts.py
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

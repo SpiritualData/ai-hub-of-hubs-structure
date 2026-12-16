@@ -11,7 +11,7 @@ Part of [Learning](../README.md)
 - Out of scope: Deciding which areas to research again (Learning does that) and doing the research.
 - Entry call: `hubofhubs.run("research-freshness-reader", '2026-10-01')`
 - Selected implementation: Registry date scan (`registry_scan`)
-- Metric: Registry freshness reading
+- Metric: none yet
 - Implemented by: [`docs/explanation/compared.md`](../../../../docs/explanation/compared.md), [`docs/explanation/glossary.md`](../../../../docs/explanation/glossary.md), [`docs/explanation/how-we-measure.md`](../../../../docs/explanation/how-we-measure.md), [`docs/explanation/layout-of-the-hub.md`](../../../../docs/explanation/layout-of-the-hub.md), [`docs/explanation/muscle-memory-and-its-analogy.md`](../../../../docs/explanation/muscle-memory-and-its-analogy.md), [`docs/explanation/neural-pathways-and-its-analogy.md`](../../../../docs/explanation/neural-pathways-and-its-analogy.md), [`docs/explanation/public-evidence.md`](../../../../docs/explanation/public-evidence.md), [`docs/explanation/resolution-design.md`](../../../../docs/explanation/resolution-design.md) and 296 more
 
 ### Top implementations of Research Freshness Reader
@@ -20,7 +20,7 @@ Part of [Learning](../README.md)
 |---|---|---|---|---|
 | 1 | Registry date scan (`registry_scan`) | 100% (41 of 41 cases) | free | selected |
 
-**How it is scored:** Registry freshness reading. Each area's research age is read correctly and areas older than 90 days are named stale.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -31,7 +31,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Registry freshness reading (`metric-research-freshness-reader`): Each area's research age is read correctly and areas older than 90 days are named stale. (leader `registry_scan`, 41 of 41 cases)
+- Real measurement (`metric-research-freshness-reader`): Measure every implementation as it is truly used. (leader `registry_scan`, 41 of 41 cases)
 
 ## Problems
 

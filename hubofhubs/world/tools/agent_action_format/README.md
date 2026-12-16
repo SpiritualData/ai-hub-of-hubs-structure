@@ -12,7 +12,7 @@ Part of [Using the tools of the outside world](../README.md)
 - Delegates to: command-execution, file-editing
 - Entry call: `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
 - Selected implementation: Either format (`any_format`)
-- Metric: Scripted actions executed as intended, per format
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of Agent Action Format
@@ -23,7 +23,7 @@ Part of [Using the tools of the outside world](../README.md)
 | 2 | Hub text protocol (`text_protocol`) | 60% (9 of 15 cases) | free |  |
 | 3 | Native tool calls (`native_tool_calls`) | 40% (6 of 15 cases) | free |  |
 
-**How it is scored:** Scripted actions executed as intended, per format. A reply in each format a model of a supported family emits is executed with the effect its author intended, and an unsafe action (a path outside the folder, an ambiguous edit) is refused.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -37,7 +37,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Scripted actions executed as intended, per format (`metric-agent-action-format`): A reply in each format a model of a supported family emits is executed with the effect its author intended, and an unsafe action (a path outside the folder, an ambiguous edit) is refused. (leader `any_format`, 15 of 15 cases)
+- Real measurement (`metric-agent-action-format`): Measure every implementation as it is truly used. (leader `any_format`, 15 of 15 cases)
 
 ## Where to go next
 

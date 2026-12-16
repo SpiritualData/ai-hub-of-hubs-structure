@@ -47,7 +47,7 @@
 - [hideal-only-the-instructions-a-task-needs](../SPECS.md#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)
 
 **Metric ids**:
-- [metric-response-writer](#metric-response-writer) (Responses that say what the results hold)
+- [metric-response-writer](#metric-response-writer)
 
 **Implementations**:
 - [cited_results](#response-writercited_results) (Cited results)
@@ -57,7 +57,7 @@
 
 **Selected**: [cited_results](#response-writercited_results) (Cited results)
 
-**Authoritative metric id**: [metric-response-writer](#metric-response-writer) (Responses that say what the results hold)
+**Authoritative metric id**: [metric-response-writer](#metric-response-writer)
 
 **Delegates to**:
 - [response-quality](../../critical_thinking/response_quality/SPECS.md#response-quality) (Response Quality)
@@ -114,15 +114,13 @@
 
 ### metric-response-writer
 
-<!-- esoi-base: name=00f62424 purpose=53a1406f record=6300ddbc limitations=52b0da44 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=d32a6213 ideal_ids=6b6d74b6 command=540f82dc parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: record=6022af21 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=d32a6213 measuring_solution_ids=ef3edf3e parameters=63555faa ideal_ids=6b6d74b6 command=540f82dc parent_metric_ids=1660c6b4 -->
 
-**Name**: Responses that say what the results hold
+**Name**:
 
-**Purpose**: The response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done.
+**Purpose**:
 
-**Record**: Forty-four cases (evaluation/response_writing/build_cases.py): forty questions with their gold answer and gold links from the web-search set, and four pieces that were refused or failed. One number: the share of cases passed. The model-backed arm costs a call per case and has no run yet.
-
-**Limitations**: Faithfulness and completeness of the words, not tone or concision, which the quality profile names and no case measures yet.
+**Record**: Forty-four cases (evaluation/response_writing/build_cases.py): forty questions with their gold answer and gold links from the web-search set, and four pieces that were refused or failed. One number: the share of cases passed. The model-backed arm costs a call per case and has no run yet. Cannot see: Faithfulness and completeness of the words, not tone or concision, which the quality profile names and no case measures yet.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -131,13 +129,19 @@
 **Solution ids**:
 - [response-writer](#response-writer) (Response Writer)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when the response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done. Forty-four cases: forty questions with their gold answer and gold links from the web-search set, and four pieces that were refused or failed.", "scripted-check": "Promises: the answer present, only held links named, at least one named, a refused piece said plainly. The scripts check the response text by code. Faithfulness and completeness of the words are checked, not tone or concision. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-only-the-instructions-a-task-needs](../SPECS.md#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)
 
 **Command**: esoi run response_writing --impl cited_results
 
 **Parent metric ids**:
-- [metric-the-mind](../../SPECS.md#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](../../SPECS.md#metric-the-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

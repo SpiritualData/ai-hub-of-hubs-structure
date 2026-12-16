@@ -99,7 +99,7 @@
 - [hideal-no-reference-without-the-thing-itself](#hideal-no-reference-without-the-thing-itself) (No match without the thing itself)
 
 **Metric ids**:
-- [metric-resolve-a-reference](#metric-resolve-a-reference) (References settled without a wrong match)
+- [metric-resolve-a-reference](#metric-resolve-a-reference)
 
 **Implementations**:
 - [exact_match](#resolve-a-referenceexact_match) (Id and exact match)
@@ -110,7 +110,7 @@
 
 **Selected**: [exact_match](#resolve-a-referenceexact_match) (Id and exact match)
 
-**Authoritative metric id**: [metric-resolve-a-reference](#metric-resolve-a-reference) (References settled without a wrong match)
+**Authoritative metric id**: [metric-resolve-a-reference](#metric-resolve-a-reference)
 
 **Delegates to**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
@@ -185,15 +185,13 @@
 
 ### metric-resolve-a-reference
 
-<!-- esoi-base: name=a36332db purpose=ea8af618 record=5fba4501 limitations=e0a75b51 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=81228ef2 ideal_ids=e604fad1 command=92b86464 parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: record=9df0e270 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=81228ef2 measuring_solution_ids=fead4496 parameters=2db39507 ideal_ids=e604fad1 command=92b86464 parent_metric_ids=1660c6b4 -->
 
-**Name**: References settled without a wrong match
+**Name**:
 
-**Purpose**: A phrase is tied to the candidate it refers to, and to none when it refers to none of them.
+**Purpose**:
 
-**Record**: Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people. One number: the share settled correctly; beside it, the count of wrong matches.
-
-**Limitations**: Invented look-alikes show the failure kinds seen, not the frequency; some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent.
+**Record**: Thirty-two invented cases (evaluation/resolve_a_reference/build_cases.py): people named by id, name, first name and email, goals named by title, posts paired with the goal that holds them, and look-alikes that must be abstained on: two unrelated goals sharing words with the request, a first name two people have, a name that is a part of another name, words of two different people. One number: the share settled correctly; beside it, the count of wrong matches. Cannot see: Invented look-alikes show the failure kinds seen, not the frequency; some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -210,13 +208,21 @@
 **Solution ids**:
 - [resolve-a-reference](#resolve-a-reference) (Resolve a Reference)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when a phrase is tied to the candidate it refers to, and to none when it refers to none. Thirty-two invented cases: people named by id, name, first name and email, goals named by title, posts paired with their goal, and look-alikes that must be abstained on. The count of wrong matches is recorded beside the share settled correctly.", "labelled-answer-check": "The one accepted answer of each case, including 'none', fixed before scoring. Labels and the decisions the readers accept are fixed before any implementation is scored; an implementation that learns from labelled requests is scored only on requests it did not learn from. Some correct positives are paraphrases only a model can read, which is why the exact arm scores below 100 percent. The staged and whole stages score the arm on the consumer's labelled requests; none is recorded yet.", "parent-confirmation": "Parent metric: metric-the-mind, a draft with no cases yet, so a confirmation of the leaders through it cannot run until it has cases. The setting that puts an arm in place is not yet defined.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-no-reference-without-the-thing-itself](#hideal-no-reference-without-the-thing-itself) (No match without the thing itself)
 
 **Command**: esoi run resolve_a_reference --impl exact_match; esoi run resolve_a_reference --impl shared_words; esoi run resolve_a_reference --impl model_judged --max-calls 32
 
 **Parent metric ids**:
-- [metric-the-mind](../../SPECS.md#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](../../SPECS.md#metric-the-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

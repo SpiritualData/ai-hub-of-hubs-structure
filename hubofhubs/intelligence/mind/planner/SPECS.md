@@ -47,7 +47,7 @@
 - [hideal-only-the-instructions-a-task-needs](../SPECS.md#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)
 
 **Metric ids**:
-- [metric-request-planner](#metric-request-planner) (Requests routed to the right worker)
+- [metric-request-planner](#metric-request-planner)
 
 **Implementations**:
 - [cue_router](#plannercue_router) (Split and route by cues)
@@ -58,7 +58,7 @@
 
 **Selected**: [cue_router](#plannercue_router) (Split and route by cues)
 
-**Authoritative metric id**: [metric-request-planner](#metric-request-planner) (Requests routed to the right worker)
+**Authoritative metric id**: [metric-request-planner](#metric-request-planner)
 
 **Delegates to**:
 - [delegation](../delegation/SPECS.md#delegation) (Delegation)
@@ -134,15 +134,13 @@
 
 ### metric-request-planner
 
-<!-- esoi-base: name=da3bb20d purpose=b3fc6e42 record=afb7cbc3 limitations=812ebf5d cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=244b8435 ideal_ids=6b6d74b6 command=ceb53d58 parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: record=cb2dd455 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=244b8435 measuring_solution_ids=cd4c6f6b parameters=dde10b22 ideal_ids=6b6d74b6 command=ceb53d58 parent_metric_ids=1660c6b4 -->
 
-**Name**: Requests routed to the right worker
+**Name**:
 
-**Purpose**: Each request goes to the worker category the seat that owns that kind of request measures on (web search, Science, file editing, or none).
+**Purpose**:
 
-**Record**: Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty web-search questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker.
-
-**Limitations**: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case.
+**Record**: Eighty-one requests taken from other seats' own case sets (evaluation/request_planning/build_cases.py): twenty web-search questions, twenty literature questions, twenty coding goals, twenty requests that need no context and one two-step request. One number: the share routed to the right worker. Cannot see: The labels are the seat each request came from, not a person's judgment of the best worker; a request that needs several workers is one case.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -151,13 +149,19 @@
 **Solution ids**:
 - [planner](#planner) (Planner)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+
+**Parameters**: {"measurement-harness": "A case passes when the request is routed to the worker category the seat that owns that kind of request measures on (web search, Science, file editing, or none). Eighty-one requests taken from other seats' own case sets: twenty web-search questions, twenty literature questions, twenty coding goals, twenty requests that need no context, one two-step request.", "labelled-answer-check": "The label of each request is the seat it came from, fixed before scoring; a request that needs several workers is one case. Labels and the decisions the readers accept are fixed before any implementation is scored; an implementation that learns from labelled requests is scored only on requests it did not learn from."}
+
 **Ideal ids**:
 - [hideal-only-the-instructions-a-task-needs](../SPECS.md#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)
 
 **Command**: esoi run request_planning --impl cue_router; esoi run request_planning --impl one_piece
 
 **Parent metric ids**:
-- [metric-the-mind](../../SPECS.md#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](../../SPECS.md#metric-the-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -82,7 +82,7 @@
 - [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
 
 **Metric ids**:
-- [metric-cards-from-files](#metric-cards-from-files) (Balanced score of a builder's cards on file-finding, topic and orientation ca...)
+- [metric-cards-from-files](#metric-cards-from-files)
 
 **Implementations**:
 - [llm_topic_cards](#cards-from-filesllm_topic_cards) (Model-written topic cards)
@@ -97,7 +97,7 @@
 
 **Selected**: [import_graph_topic_cards](#cards-from-filesimport_graph_topic_cards) (Import graph topic cards)
 
-**Authoritative metric id**: [metric-cards-from-files](#metric-cards-from-files) (Balanced score of a builder's cards on file-finding, topic and orientation ca...)
+**Authoritative metric id**: [metric-cards-from-files](#metric-cards-from-files)
 
 **Delegates to**:
 - [card-store](../../../../body/internal_context/card_store/SPECS.md#card-store) (Card Store)
@@ -249,15 +249,13 @@
 
 ### metric-cards-from-files
 
-<!-- esoi-base: name=4e9367a2 purpose=9c4cdd9b record=fec09144 limitations=8fe5d8bb cascading_conditionals=b7e9d1e2 cascading_conditionals_when=2a28385d solution_ids=4871c0da ideal_ids=3b2d9513 command=e272d93e parent_metric_ids=5c0b922b -->
+<!-- esoi-base: record=21b33b40 cascading_conditionals=b7e9d1e2 cascading_conditionals_when=2a28385d solution_ids=4871c0da measuring_solution_ids=b3bcafd0 parameters=881708e8 ideal_ids=3b2d9513 command=e272d93e parent_metric_ids=5c0b922b -->
 
-**Name**: Balanced score of a builder's cards on file-finding, topic and orientation cases, with the store's size
+**Name**:
 
-**Purpose**: A card groups information on one topic from many files, so a card builder is judged by one number: whether its cards serve a mix of cases (finding a file, the files a topic task needed, the neighbourhood of a file) from a store small enough to be topic cards, at a price in money and time a team would pay.
+**Purpose**:
 
-**Record**: Per builder, the balanced score (accuracy, cost and time; [balance.cards_from_files]), one number per arm per stage. The case set mixes three kinds with the weights of evaluation/cards_from_files/mix.py: the file-finding tasks (right when the needed file is among the first three files of the view), topic tasks taken from the git history of the consumer whose subject names no file or identifier (right when half of the files the commit changed are inside the first three cards; a builder learns only from older commits), and the orientation proxy (right when a file of the target's folder is among the first three files). Store size is a term of the number: a store near one card per file, or over the card limit of the store, gives up that share of every case, so a card per file scores nothing and is a baseline, never promoted. The view is the picked cards in rank order, each card's files in the builder's own order. In the details: each kind's raw result and counted cases, the store penalty and cards per file, the topic coverage of the first card and of the first three, their noise and bundling across folders, cards built, the build's id, its model calls, tokens, cost and seconds (charged to the first scored case), and the cost of bootstrapping from the sources, which belongs to the builder and not to a retrieval arm: the files and megabytes the build read under the corpus root, the reads per file ingested, and for a builder that calls no model the reads and seconds of a refresh over the unchanged corpus and their share of the full build's (1.0 is a full rescan, a small share is an incremental refresh).
-
-**Limitations**: The cases ask about one Python repository, so a builder good at prose folders is not measured; subjects are developer language written for a commit, some files were renamed later, and the corpus is the pinned state while the topic tasks are earlier; the selector is keyword IDF, not production's hybrid, because the vector half needs an authorized embedding run; coverage is the right files in front of the reader, not an answer found; the mix and the store penalty are set by value and a later set of real inputs should calibrate them; the build's source reads are reported and not yet priced into the number (the corpus is a local folder, so a read is cheap here), and the staleness lag of a changed source is not measured because the corpus is pinned; the library's balanced score has three terms, so the store term is applied to the accuracy inside the scorer.
+**Record**: Per builder, the balanced score (accuracy, cost and time; [balance.cards_from_files]), one number per arm per stage. The case set mixes three kinds with the weights of evaluation/cards_from_files/mix.py: the file-finding tasks (right when the needed file is among the first three files of the view), topic tasks taken from the git history of the consumer whose subject names no file or identifier (right when half of the files the commit changed are inside the first three cards; a builder learns only from older commits), and the orientation proxy (right when a file of the target's folder is among the first three files). Store size is a term of the number: a store near one card per file, or over the card limit of the store, gives up that share of every case, so a card per file scores nothing and is a baseline, never promoted. The view is the picked cards in rank order, each card's files in the builder's own order. In the details: each kind's raw result and counted cases, the store penalty and cards per file, the topic coverage of the first card and of the first three, their noise and bundling across folders, cards built, the build's id, its model calls, tokens, cost and seconds (charged to the first scored case), and the cost of bootstrapping from the sources, which belongs to the builder and not to a retrieval arm: the files and megabytes the build read under the corpus root, the reads per file ingested, and for a builder that calls no model the reads and seconds of a refresh over the unchanged corpus and their share of the full build's (1.0 is a full rescan, a small share is an incremental refresh). Cannot see: The cases ask about one Python repository, so a builder good at prose folders is not measured; subjects are developer language written for a commit, some files were renamed later, and the corpus is the pinned state while the topic tasks are earlier; the selector is keyword IDF, not production's hybrid, because the vector half needs an authorized embedding run; coverage is the right files in front of the reader, not an answer found; the mix and the store penalty are set by value and a later set of real inputs should calibrate them; the build's source reads are reported and not yet priced into the number (the corpus is a local folder, so a read is cheap here), and the staleness lag of a changed source is not measured because the corpus is pinned; the library's balanced score has three terms, so the store term is applied to the accuracy inside the scorer.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -274,13 +272,21 @@
 **Solution ids**:
 - [cards-from-files](#cards-from-files) (Cards From Files)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "One number per builder per stage, the balanced score of accuracy, cost and time, with the store's size a term of the number: a store near one card per file, or over the store's card limit, gives up that share of every case. Three kinds of case in the weights of evaluation/cards_from_files/mix.py: file-finding (right when the needed file is among the first three files of the view), topic tasks from the git history whose subject names no file (right when half of the files the commit changed are inside the first three cards), and the orientation proxy (right when a file of the target's folder is among the first three files).", "reference-set-check": "Needed items: the file, the changed files of the commit, or a file of the target's folder, each among the first three. The cap is the first three files or cards of the view and the store's card limit. A builder learns only from older commits.", "resource-metering": "A case is worth at most $0.02 and 12 seconds ([balance.cards_from_files]); one build serves every case of a run, so a build is worth at most the file-finding cases' budget.", "when-metrics-are-run": "The paid arm llm_topic_cards is listed in paid_arms of esoi.toml and never run by `esoi run --stale` without `--include-paid`; the spend bound for one run is not set."}
+
 **Ideal ids**:
 - [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
 
 **Command**: esoi run cards_from_files --impl llm_topic_cards; esoi run cards_from_files --impl topic_cards_replay; esoi run cards_from_files --impl cochange_topic_cards; esoi run cards_from_files --impl import_graph_topic_cards; esoi run cards_from_files --impl file_plus_topic_cards; esoi run cards_from_files --impl per_file_symbols; esoi run cards_from_files --impl graphify_files
 
 **Parent metric ids**:
-- [metric-internal-context](../../../../body/internal_context/SPECS.md#metric-internal-context) (An internal source reaches the AI through one declaration)
+- [metric-internal-context](../../../../body/internal_context/SPECS.md#metric-internal-context)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

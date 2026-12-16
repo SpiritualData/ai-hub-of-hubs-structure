@@ -54,7 +54,7 @@
 - [hideal-each-solution-considered-on-its-own-records](../../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
 **Metric ids**:
-- [metric-relevant-solutions](#metric-relevant-solutions) (Solutions needing consideration named, recall first)
+- [metric-relevant-solutions](#metric-relevant-solutions)
 
 **Implementations**:
 - [records_index](#relevant-solutionsrecords_index) (Records index)
@@ -64,7 +64,7 @@
 
 **Selected**: [records_index](#relevant-solutionsrecords_index) (Records index)
 
-**Authoritative metric id**: [metric-relevant-solutions](#metric-relevant-solutions) (Solutions needing consideration named, recall first)
+**Authoritative metric id**: [metric-relevant-solutions](#metric-relevant-solutions)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -117,15 +117,13 @@
 
 ### metric-relevant-solutions
 
-<!-- esoi-base: name=8d0d99b4 purpose=5673ce75 record=5205b50f limitations=1901c832 cascading_conditionals=14b40b05 cascading_conditionals_when=a8a00845 solution_ids=e9228bcc ideal_ids=46e4c6e7 command=74c831e5 parent_metric_ids=013f242c -->
+<!-- esoi-base: record=2ea63b8d cascading_conditionals=14b40b05 cascading_conditionals_when=a8a00845 solution_ids=e9228bcc measuring_solution_ids=b3bcafd0 parameters=bf0dc7a6 ideal_ids=46e4c6e7 command=74c831e5 parent_metric_ids=013f242c -->
 
-**Name**: Solutions needing consideration named, recall first
+**Name**:
 
-**Purpose**: Every solution a request needs considered is named, and few that do not, at what cost.
+**Purpose**:
 
-**Record**: Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests).
-
-**Limitations**: A commit subject is shorter and more technical than a request; a commit that touched a file for an unrelated reason labels a solution that did not need consideration.
+**Record**: Per arm, cases passed (every gold solution named and at least a quarter of the named ones gold) out of cases run, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests). Cannot see: A commit subject is shorter and more technical than a request; a commit that touched a file for an unrelated reason labels a solution that did not need consideration.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -138,13 +136,21 @@
 **Solution ids**:
 - [relevant-solutions](#relevant-solutions) (Relevant Solutions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when every gold solution is named and at least a quarter of the named ones are gold, per arm, with mean recall and mean precision, on the hub's relevance cases (evaluation/relevant_solutions: mined from the hub's history and hand-labelled requests). A missed solution is a skipped consideration, so recall counts most.", "reference-set-check": "Needed items: the solutions a request needs considered, labelled by a commit's touched solutions or by hand; forbidden items: none; the cap is the fan-out of passes the hub can afford, a floor of a quarter of the named ones being gold. A commit that touched a file for an unrelated reason labels a solution that did not need consideration.", "resource-metering": "Per case at most $0.002 and 2 seconds ([balance.relevant_solutions]).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-each-solution-considered-on-its-own-records](../../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
 **Command**: esoi run relevant_solutions --impl records_index; esoi run relevant_solutions --impl records_then_model
 
 **Parent metric ids**:
-- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious) (Right context admitted, none from another scope)
+- [metric-the-subconscious](../../SPECS.md#metric-the-subconscious)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

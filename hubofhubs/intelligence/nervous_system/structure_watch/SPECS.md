@@ -99,7 +99,7 @@
 - [hideal-structure-is-attended-to-before-more-is-built-on-it](#hideal-structure-is-attended-to-before-more-is-built-on-it) (Structure attended to before more is built on it)
 
 **Metric ids**:
-- [metric-structure-watch](#metric-structure-watch) (Structure attended to before more is built on it)
+- [metric-structure-watch](#metric-structure-watch)
 
 **Implementations**:
 - [findings_only](#structure-watchfindings_only) (Findings only)
@@ -109,7 +109,7 @@
 
 **Selected**: [best_tier_call](#structure-watchbest_tier_call) (Best tier call)
 
-**Authoritative metric id**: [metric-structure-watch](#metric-structure-watch) (Structure attended to before more is built on it)
+**Authoritative metric id**: [metric-structure-watch](#metric-structure-watch)
 
 **Delegates to**:
 - [judgment-calls](../../../consciousness/judgment_calls/SPECS.md#judgment-calls) (Judgment Calls)
@@ -164,15 +164,13 @@
 
 ### metric-structure-watch
 
-<!-- esoi-base: name=a97e5c7c purpose=8265aa33 record=84c13f06 limitations=20ec3d76 cascading_conditionals=835af2bc cascading_conditionals_when=12feb61d solution_ids=c707cdf1 ideal_ids=fa8f596d command=35629599 parent_metric_ids=aab77e15 -->
+<!-- esoi-base: record=b7994d94 cascading_conditionals=835af2bc cascading_conditionals_when=12feb61d solution_ids=c707cdf1 measuring_solution_ids=862e98d4 parameters=14825b47 ideal_ids=fa8f596d command=35629599 parent_metric_ids=aab77e15 -->
 
-**Name**: Structure attended to before more is built on it
+**Name**:
 
-**Purpose**: A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold.
+**Purpose**:
 
-**Record**: Eighteen scripted cases (evaluation/structure_watch/build_cases.py) with a fixed model reply and no network: five planted problems (an experiment past its reevaluation with work piling on what it holds fixed, three implementations and no metric, a duplicate added by recent work, a milestone past its date that planned work depends on, an investigation past refresh that planned work relies on), three clean structures, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded for AI-made unreviewed structure; a proposal for a person's, a running experiment's or an irreversible one), a run at its ceiling and the setting off. One number: the share of cases whose last step shows exactly what is expected.
-
-**Limitations**: Written by one author with a fixed reply, so it measures the plumbing, the rules and the routing and not whether a real best-tier reply is wise; the real call is a single later case.
+**Record**: Eighteen scripted cases (evaluation/structure_watch/build_cases.py) with a fixed model reply and no network: five planted problems (an experiment past its reevaluation with work piling on what it holds fixed, three implementations and no metric, a duplicate added by recent work, a milestone past its date that planned work depends on, an investigation past refresh that planned work relies on), three clean structures, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded for AI-made unreviewed structure; a proposal for a person's, a running experiment's or an irreversible one), a run at its ceiling and the setting off. One number: the share of cases whose last step shows exactly what is expected. Cannot see: Written by one author with a fixed reply, so it measures the plumbing, the rules and the routing and not whether a real best-tier reply is wise; the real call is a single later case.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -183,13 +181,21 @@
 **Solution ids**:
 - [structure-watch](#structure-watch) (Structure Watch)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the last step shows exactly what is expected, over eighteen scripted cases with a fixed model reply and no network: five planted problems raised and routed to the right party, three clean structures that stay silent, no call for an unchanged digest, a repeat and a worse repeat, the caps on a large structure and an over-long reply, both routes of an item (applied and recorded, or proposed), a run at its ceiling, the setting off.", "scripted-check": "Promises: the plumbing, the rules and the routing, not whether a real best-tier reply is wise. One script per scripted case, written by one author. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "when-metrics-are-run": "The one real call is a single later case; the spend bound for one run is not set.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.structure_watch] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-structure-is-attended-to-before-more-is-built-on-it](#hideal-structure-is-attended-to-before-more-is-built-on-it) (Structure attended to before more is built on it)
 
 **Command**: esoi run structure_watch --impl best_tier_call; esoi run structure_watch --impl findings_only
 
 **Parent metric ids**:
-- [metric-nervous-system](../SPECS.md#metric-nervous-system) (Risky steps stopped, ordinary steps let through)
+- [metric-nervous-system](../SPECS.md#metric-nervous-system)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -48,7 +48,7 @@
 - [hideal-every-request-is-taken-in-once](../../consciousness/SPECS.md#hideal-every-request-is-taken-in-once) (Every request taken in once)
 
 **Metric ids**:
-- [metric-intake-sources](#metric-intake-sources) (Requests read from a declared source, once)
+- [metric-intake-sources](#metric-intake-sources)
 
 **Implementations**:
 - [folder_queue](#intake-sourcesfolder_queue) (Folder of queued requests)
@@ -57,7 +57,7 @@
 
 **Selected**: [folder_queue](#intake-sourcesfolder_queue) (Folder of queued requests)
 
-**Authoritative metric id**: [metric-intake-sources](#metric-intake-sources) (Requests read from a declared source, once)
+**Authoritative metric id**: [metric-intake-sources](#metric-intake-sources)
 
 **Delegates to**:
 - [internal-context](../internal_context/SPECS.md#internal-context) (Internal Context)
@@ -91,15 +91,13 @@
 
 ### metric-intake-sources
 
-<!-- esoi-base: name=58e2060e purpose=8fc150a3 record=19e49e68 limitations=c65cce17 cascading_conditionals=4a64665a cascading_conditionals_when=d1bfb358 solution_ids=1fa9d92a ideal_ids=a608b415 command=6918bda0 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: record=70978eb9 cascading_conditionals=4a64665a cascading_conditionals_when=d1bfb358 solution_ids=1fa9d92a measuring_solution_ids=ef3edf3e parameters=dddbc78f ideal_ids=a608b415 command=6918bda0 parent_metric_ids=dc04f5fc -->
 
-**Name**: Requests read from a declared source, once
+**Name**:
 
-**Purpose**: An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.
+**Purpose**:
 
-**Record**: Conformance cases written here over a folder of queued requests. A second consumer's adapter scored by that consumer's code is needed to measure how little code a new source takes.
-
-**Limitations**: One adapter shape (a folder of files); a chat or a task list is a researched candidate with no arm yet.
+**Record**: Conformance cases written here over a folder of queued requests. A second consumer's adapter scored by that consumer's code is needed to measure how little code a new source takes. Cannot see: One adapter shape (a folder of files); a chat or a task list is a researched candidate with no arm yet.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -108,13 +106,19 @@
 **Solution ids**:
 - [intake-sources](#intake-sources) (Intake Sources)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when an adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone, over a folder of queued requests.", "scripted-check": "Promises: each waiting request is handed over once; a non-request is skipped; the rest of the source is untouched. The scripts are the conformance cases in tests/test_intake.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-every-request-is-taken-in-once](../../consciousness/SPECS.md#hideal-every-request-is-taken-in-once) (Every request taken in once)
 
 **Command**: python3 -m pytest tests/test_intake.py
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
+- [metric-the-body](../../SPECS.md#metric-the-body)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

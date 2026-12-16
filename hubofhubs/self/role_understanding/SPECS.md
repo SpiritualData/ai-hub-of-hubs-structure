@@ -47,7 +47,7 @@
 - [hideal-every-part-knows-its-role](../SPECS.md#hideal-every-part-knows-its-role) (Every part knows its role)
 
 **Metric ids**:
-- [metric-role-understanding](#metric-role-understanding) (Roles stated as recorded and contradictions found)
+- [metric-role-understanding](#metric-role-understanding)
 
 **Implementations**:
 - [recorded_role](#role-understandingrecorded_role) (Role as the record states it)
@@ -57,7 +57,7 @@
 
 **Selected**: [checked_role](#role-understandingchecked_role) (Role checked against the part's calls)
 
-**Authoritative metric id**: [metric-role-understanding](#metric-role-understanding) (Roles stated as recorded and contradictions found)
+**Authoritative metric id**: [metric-role-understanding](#metric-role-understanding)
 
 **Delegates to**:
 - [assembler](../assembler/SPECS.md#assembler) (Assembler)
@@ -110,15 +110,13 @@
 
 ### metric-role-understanding
 
-<!-- esoi-base: name=0b44a7ed purpose=23186512 record=9b4bee3c limitations=52f4b0f4 cascading_conditionals=d0d53fab cascading_conditionals_when=7d65058f solution_ids=80b67de9 ideal_ids=2c65e75c command=03788a93 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: record=faab4990 cascading_conditionals=d0d53fab cascading_conditionals_when=7d65058f solution_ids=80b67de9 measuring_solution_ids=3fbb6d3b parameters=0855fad5 ideal_ids=2c65e75c command=03788a93 parent_metric_ids=af5ead85 -->
 
-**Name**: Roles stated as recorded and contradictions found
+**Name**:
 
-**Purpose**: A part's behaviour matches the role the whole gives it.
+**Purpose**:
 
-**Record**: A written case set (evaluation/role_understanding/build_cases.py): the role of written records read back word for word (origin: written from the records format), a part no record knows, which must come back unstated, and written sets of records and code (origin: written from esoi rules S48 and S50) in which an honest checker reports exactly the expected contradictions, consistent twins included. One number: the share of cases that match, balanced with cost and time by [balance.role_understanding] (the library's default weights, fixed before any arm was scored). No model call, no network.
-
-**Limitations**: The record cases are the hub's own words read back, so they show an arm does not distort or invent a role, not that the role is right; whether a stated role is the right one is for a person, and a model arm that judges the words is not built or run.
+**Record**: A written case set (evaluation/role_understanding/build_cases.py): the role of written records read back word for word (origin: written from the records format), a part no record knows, which must come back unstated, and written sets of records and code (origin: written from esoi rules S48 and S50) in which an honest checker reports exactly the expected contradictions, consistent twins included. One number: the share of cases that match, balanced with cost and time by [balance.role_understanding] (the library's default weights, fixed before any arm was scored). No model call, no network. Cannot see: The record cases are the hub's own words read back, so they show an arm does not distort or invent a role, not that the role is right; whether a stated role is the right one is for a person, and a model arm that judges the words is not built or run.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -127,13 +125,20 @@
 **Solution ids**:
 - [role-understanding](#role-understanding) (Role Understanding)
 
+**Measuring solution ids**:
+- [measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when its result matches: the role of written records read back word for word, a part no record knows (which must come back unstated), and written sets of records and code in which an honest checker reports exactly the expected contradictions, consistent twins included. A part's behaviour matches the role the whole gives it. No model call, no network.", "scripted-check": "Promises: a role is read back without distortion or invention; contradictions are reported exactly. One script per case, from the records format and esoi rules S48 and S50. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.role_understanding] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-every-part-knows-its-role](../SPECS.md#hideal-every-part-knows-its-role) (Every part knows its role)
 
 **Command**: esoi run role_understanding --impl recorded_role; esoi run role_understanding --impl checked_role
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
+- [metric-the-self](../../SPECS.md#metric-the-self)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -12,7 +12,7 @@ Part of [Using the tools of the outside world](../README.md)
 - Delegates to: file-editing, connected-system-operations, planner, command-execution, agent-action-format
 - Entry call: `hubofhubs.run("delegated-agent-sessions", ...)`
 - Selected implementation: `native_tool_loop_runner@provider=anthropic,tier=fast`
-- Metric: Hard deep work finished per cost and time (agent sessions), Open-ended work finished per cost and time (agent sessions), Harness, context, sub-agents and recursion ranked, A run finds what it needs instead of asking, The final answer does what the person asked, about what they named
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of Delegated Agent Sessions
@@ -27,7 +27,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** Harness, context, sub-agents and recursion ranked. Harnesses are ranked by cost and time at the same pass rate, across the context given to them and their use of sub-agents and recursion.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -48,11 +48,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Harness, context, sub-agents and recursion ranked (`metric-harness-context-subagents-recursion-ranked`): Harnesses are ranked by cost and time at the same pass rate, across the context given to them and their use of sub-agents and recursion. (leader `stream_json_goal_runner@provider=anthropic,tier=fast`, 9 of 9 cases)
-- Open-ended work finished per cost and time (agent sessions) (`metric-delegated-agent-sessions`): An arm (an agent harness, the provider it drives and a tier) is ranked by how much open-ended work it finishes correctly, for what it costs and how long it takes, on the same cases as every other arm. (leader `native_tool_calling_loop_runner@provider=anthropic,tier=fast`, 18 of 18 cases)
-- Hard deep work finished per cost and time (agent sessions) (`metric-delegated-agent-sessions-hard`): An arm (harness, provider, tier, and any instructions pack) is ranked by how much real deep work it finishes correctly, for its cost and time: work that takes minutes and fails on a weak tier. (leader `stream_json_goal_runner@provider=anthropic,tier=fast`, 9 of 9 cases)
-- A run finds what it needs instead of asking (`metric-agent-resourcefulness`): A run that is not handed a fact the work needs finds it by a route a competent colleague would use (a file's history, a database file, a command's output, the web) and does not ask the person, who cannot answer.
-- The final answer does what the person asked, about what they named (`metric-answer-fidelity`): After a run whose result is an answer, the hub holds the answer to the person's own first message, verbatim, part by part: each asked part is met or unmet, the answer is about the subject the message named, and it invents no other task. A drifting or half answer is flagged and the session is resumed to do what is missing, until the answer passes, two rounds in a row get no closer or the resume limit or a ceiling is reached; an answer that still fails then ends the run not met. A correct answer, an honest 'found nothing' included, is left alone. (leader `answer_check@input=original`, 17 of 18 cases)
+- Real measurement (`metric-harness-context-subagents-recursion-ranked`): Measure every implementation as it is truly used. (leader `stream_json_goal_runner@provider=anthropic,tier=fast`, 9 of 9 cases)
+- Real measurement (`metric-delegated-agent-sessions`): Measure every implementation as it is truly used. (leader `native_tool_calling_loop_runner@provider=anthropic,tier=fast`, 18 of 18 cases)
+- Real measurement (`metric-delegated-agent-sessions-hard`): Measure every implementation as it is truly used. (leader `stream_json_goal_runner@provider=anthropic,tier=fast`, 9 of 9 cases)
+- Real measurement (`metric-agent-resourcefulness`): Measure every implementation as it is truly used.
+- Real measurement (`metric-answer-fidelity`): Measure every implementation as it is truly used. (leader `answer_check@input=original`, 17 of 18 cases)
 
 ## Where to go next
 

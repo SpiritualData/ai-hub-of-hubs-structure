@@ -155,7 +155,7 @@
 - [hideal-found-mistakes-not-repeated](#hideal-found-mistakes-not-repeated) (Found mistakes not repeated)
 
 **Metric ids**:
-- [metric-decision-check](#metric-decision-check) (Decisions right within a call cap)
+- [metric-decision-check](#metric-decision-check)
 
 **Implementations**:
 - [agreement_check](#decision-checkagreement_check) (Independent views, adjudicated on disagreement)
@@ -168,7 +168,7 @@
 
 **Selected**: [agreement_check](#decision-checkagreement_check) (Independent views, adjudicated on disagreement)
 
-**Authoritative metric id**: [metric-decision-check](#metric-decision-check) (Decisions right within a call cap)
+**Authoritative metric id**: [metric-decision-check](#metric-decision-check)
 
 **Delegates to**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
@@ -295,15 +295,13 @@
 
 ### metric-decision-check
 
-<!-- esoi-base: name=1f2bf93f purpose=aebea006 record=c969d127 limitations=00720fdc cascading_conditionals=9d63bfe0 cascading_conditionals_when=0bd92eaa solution_ids=73a7d628 ideal_ids=453a46e1 command=b6c8a8cc parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=a284c36b cascading_conditionals=9d63bfe0 cascading_conditionals_when=0bd92eaa solution_ids=73a7d628 measuring_solution_ids=eaef1704 parameters=d02775a8 ideal_ids=453a46e1 command=b6c8a8cc parent_metric_ids=22b78ed3 -->
 
-**Name**: Decisions right within a call cap
+**Name**:
 
-**Purpose**: A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.
+**Purpose**:
 
-**Record**: Twenty-one invented, neutral cases (evaluation/decision_check/build_cases.py): picks among options where the views hold the deciding evidence, the draft is right or wrong, the views split or agree on a wrong pick, and the evidence does not decide; and replies with a claim the executed actions or the reads contradict, with a clean reply, and with a statement that only looks wrong. One number: the share of decisions right; beside it the wrong decisions, the calls per decision and the share the views agreed on. The learning loop is judged here too: a known-mistake line is adopted only when this number rises on held-out cases, and retired when removing it does not lower it.
-
-**Limitations**: Invented cases show the failure kinds, not their frequency; the model-free floor is the only arm recorded offline, and the model-calling arms are measured by the consumer on its own labelled decisions with a model of the cheap tier.
+**Record**: Twenty-one invented, neutral cases (evaluation/decision_check/build_cases.py): picks among options where the views hold the deciding evidence, the draft is right or wrong, the views split or agree on a wrong pick, and the evidence does not decide; and replies with a claim the executed actions or the reads contradict, with a clean reply, and with a statement that only looks wrong. One number: the share of decisions right; beside it the wrong decisions, the calls per decision and the share the views agreed on. The learning loop is judged here too: a known-mistake line is adopted only when this number rises on held-out cases, and retired when removing it does not lower it. Cannot see: Invented cases show the failure kinds, not their frequency; the model-free floor is the only arm recorded offline, and the model-calling arms are measured by the consumer on its own labelled decisions with a model of the cheap tier.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -320,13 +318,20 @@
 **Solution ids**:
 - [decision-check](#decision-check) (Decision Check)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when the decision after the check is right, within the declared number of model calls, and a decision the checks cannot settle is an abstain and not a guess. Twenty-one invented neutral cases: picks among options where the views hold the deciding evidence (the draft right or wrong, the views split, or agreeing on a wrong pick, or the evidence not deciding), and replies with a claim the executed actions or reads contradict, a clean reply, and a statement that only looks wrong. A known-mistake line is adopted only when this number rises on held-out cases and retired when removing it does not lower it.", "labelled-answer-check": "The right decision of each case, fixed before scoring; the wrong decisions, the calls per decision and the share the views agreed on are recorded beside the number. The model-calling arms are measured by the consumer on its own labelled decisions with a model of the cheap tier (the staged and whole stages); the labels are the consumer's.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-decisions-held-by-independent-checks](#hideal-decisions-held-by-independent-checks) (Decisions held by independent checks)
 
 **Command**: esoi run decision_check --impl draft_as_given; esoi run decision_check --impl agreement_check --max-calls 100; esoi run decision_check --impl single_verify --max-calls 50
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

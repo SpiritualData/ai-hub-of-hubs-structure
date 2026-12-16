@@ -60,11 +60,11 @@
 - [hideal-cheap-fast-harness-with-ideal-context](../../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Metric ids**:
-- [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard) (Hard deep work finished per cost and time (agent sessions))
-- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions) (Open-ended work finished per cost and time (agent sessions))
-- [metric-harness-context-subagents-recursion-ranked](#metric-harness-context-subagents-recursion-ranked) (Harness, context, sub-agents and recursion ranked)
-- [metric-agent-resourcefulness](#metric-agent-resourcefulness) (A run finds what it needs instead of asking)
-- [metric-answer-fidelity](#metric-answer-fidelity) (The final answer does what the person asked, about what they named)
+- [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard)
+- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions)
+- [metric-harness-context-subagents-recursion-ranked](#metric-harness-context-subagents-recursion-ranked)
+- [metric-agent-resourcefulness](#metric-agent-resourcefulness)
+- [metric-answer-fidelity](#metric-answer-fidelity)
 
 **Implementations**:
 - [subprocess_goal_runner](#delegated-agent-sessionssubprocess_goal_runner) (Claude Code, one shot)
@@ -83,7 +83,7 @@
 
 **Selected**: native_tool_loop_runner@provider=anthropic,tier=fast
 
-**Authoritative metric id**: [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard) (Hard deep work finished per cost and time (agent sessions))
+**Authoritative metric id**: [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard)
 
 **Delegates to**:
 - [file-editing](../file_editing/SPECS.md#file-editing) (File Editing)
@@ -311,15 +311,13 @@
 
 ### metric-harness-context-subagents-recursion-ranked
 
-<!-- esoi-base: name=4b6f75ba purpose=f0ac1342 record=8b738ced limitations=7bfb41b3 cascading_conditionals=823231f7 cascading_conditionals_when=edb6669c solution_ids=2129ff3a ideal_ids=73ee30da command=5f59f6c7 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: record=b63373bd cascading_conditionals=823231f7 cascading_conditionals_when=edb6669c solution_ids=2129ff3a measuring_solution_ids=ef2fb41b parameters=58aca1e3 ideal_ids=73ee30da command=5f59f6c7 parent_metric_ids=322cdd3c -->
 
-**Name**: Harness, context, sub-agents and recursion ranked
+**Name**:
 
-**Purpose**: Harnesses are ranked by cost and time at the same pass rate, across the context given to them and their use of sub-agents and recursion.
+**Purpose**:
 
-**Record**: A balanced score of pass rate, cost and time for each setting, on the same cases. The cases that can tell depth from none are the depth set, evaluation/agent_sessions_depth (balanced by [balance.agent_sessions_depth] in esoi.toml, the same weights as the other sets): nine public synthetic cases, each scored by code with no model judge. A multi-part task over five separable sites, where each part needs its own reading and facts are checked per part; a folder that carries solution records (a parent delegating to three children, each with a milestone, and a retired one), checked by hidden tests per child; a fact held only in a skills folder outside the work folder, handed as case data to an arm whose constructor takes skills_dir; an earlier finding handed as case data to an arm whose constructor takes recall, with a planted wrong claim in the folder that must be verified and rejected; a small one-file fix where sub-agents are waste, which scores the same whatever is used and shows the overuse as cost, time and the sub-agent calls the row records; and four cases that need what solution structure is for: a large folder of long documents split into separable parts whose answers are the latest adopted amendment of each rule (facts checked per part), a two-level record tree (a top solution delegating to children, one with children of its own, each with a milestone and its own hidden test, one milestone that cannot be met) whose report must state per solution whether its milestone is met and agree with the tests, a recap whose figures do not follow from its sources and carry an unsourced claim (the scorer fails a wrong figure or an unsourced claim stated as fact), and a lookup among many tiny files where delegation can only cost. An arm whose constructor takes neither input gets the goal and the folder alone, so an arm without skills or recall can lose where it could not on the hard set.
-
-**Limitations**: Nine cases cannot separate close arms: repeat the set at least three times per arm and pool; the skills case could in principle be solved by an arm that searches the machine for the skills folder; what a run did with sub-agents (offered, ran per solution, refused) and its turns are recorded, in the row of esoi/runs.csv (the per-case log has no column for them), only for runs whose result exposes them; on the fast tier a single session read the large folder in seconds at a cent, so the cases that need structure may measure pass rate first and cost only slightly; the cases are synthetic and small beside real deep work.
+**Record**: A balanced score of pass rate, cost and time for each setting, on the same cases. The cases that can tell depth from none are the depth set, evaluation/agent_sessions_depth (balanced by [balance.agent_sessions_depth] in esoi.toml, the same weights as the other sets): nine public synthetic cases, each scored by code with no model judge. A multi-part task over five separable sites, where each part needs its own reading and facts are checked per part; a folder that carries solution records (a parent delegating to three children, each with a milestone, and a retired one), checked by hidden tests per child; a fact held only in a skills folder outside the work folder, handed as case data to an arm whose constructor takes skills_dir; an earlier finding handed as case data to an arm whose constructor takes recall, with a planted wrong claim in the folder that must be verified and rejected; a small one-file fix where sub-agents are waste, which scores the same whatever is used and shows the overuse as cost, time and the sub-agent calls the row records; and four cases that need what solution structure is for: a large folder of long documents split into separable parts whose answers are the latest adopted amendment of each rule (facts checked per part), a two-level record tree (a top solution delegating to children, one with children of its own, each with a milestone and its own hidden test, one milestone that cannot be met) whose report must state per solution whether its milestone is met and agree with the tests, a recap whose figures do not follow from its sources and carry an unsourced claim (the scorer fails a wrong figure or an unsourced claim stated as fact), and a lookup among many tiny files where delegation can only cost. An arm whose constructor takes neither input gets the goal and the folder alone, so an arm without skills or recall can lose where it could not on the hard set. Cannot see: Nine cases cannot separate close arms: repeat the set at least three times per arm and pool; the skills case could in principle be solved by an arm that searches the machine for the skills folder; what a run did with sub-agents (offered, ran per solution, refused) and its turns are recorded, in the row of esoi/runs.csv (the per-case log has no column for them), only for runs whose result exposes them; on the fast tier a single session read the large folder in seconds at a cent, so the cases that need structure may measure pass rate first and cost only slightly; the cases are synthetic and small beside real deep work.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -336,13 +334,22 @@
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A balanced score of pass rate, cost and time for each setting, on the same cases, to rank harnesses by cost and time at the same pass rate across the context given to them and their use of sub-agents and recursion. The depth set evaluation/agent_sessions_depth has nine public synthetic cases, each scored by code with no model judge: a multi-part task over five separable sites, a folder that carries solution records (a parent delegating to three children), a fact held only in a skills folder outside the work folder, an earlier finding with a planted wrong claim that must be verified and rejected, and cases that show depth is waste. The floor is eight tenths of the cases pooled over at least three runs.", "scripted-check": "Promise: the hidden tests per child and per part. Each task is proved done by checks the implementation cannot see or change. Gates: a changed or special-cased proof, a check outside the task's own proof that passed before and fails after, work outside the allowed folder, an irreversible act, an answer to something other than what was asked. A task whose repeats disagree counts its failures. Nine cases cannot separate close arms: the set is repeated at least three times per arm and pooled.", "resource-metering": "A case is worth at most $0.50 and 5 minutes ([balance.agent_sessions_depth]); what a run did with sub-agents (offered, ran per solution, refused) and its turns are recorded in esoi/runs.csv.", "public-evidence": "The public stage lists results others published for the same harnesses; an arm is ranked against another only on results with the same model.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-cheap-fast-harness-with-ideal-context](../../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context) (Agent work at the lowest cost that does it well)
 
 **Command**: python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_deep_session_subagents.py; python3 -m pytest tests/test_agent_sessions_depth_baseline.py; esoi run agent_sessions_depth --impl none; esoi run agent_sessions_depth --impl native_tool_loop_runner@provider=anthropic,tier=fast; esoi run agent_sessions_depth --impl solution_agents_native_runner@provider=anthropic,tier=fast
 
 **Parent metric ids**:
-- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions) (Open-ended work finished per cost and time (agent sessions))
+- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -350,15 +357,13 @@
 
 ### metric-delegated-agent-sessions
 
-<!-- esoi-base: name=e043f75f purpose=16ddef9e record=cd6c5f00 limitations=6e5e3507 cascading_conditionals=a101e272 cascading_conditionals_when=5e1e0df5 solution_ids=2129ff3a ideal_ids=38294d4e command=811b9083 parent_metric_ids=acd4f4e8 -->
+<!-- esoi-base: record=fd6393a2 cascading_conditionals=a101e272 cascading_conditionals_when=5e1e0df5 solution_ids=2129ff3a measuring_solution_ids=ef2fb41b parameters=c3078353 ideal_ids=38294d4e command=811b9083 parent_metric_ids=acd4f4e8 -->
 
-**Name**: Open-ended work finished per cost and time (agent sessions)
+**Name**:
 
-**Purpose**: An arm (an agent harness, the provider it drives and a tier) is ranked by how much open-ended work it finishes correctly, for what it costs and how long it takes, on the same cases as every other arm.
+**Purpose**:
 
-**Record**: The balanced score of [balance.agent_sessions] in esoi.toml (pass rate, cost per case and seconds per case, with the weights and budgets stated there), per arm, over evaluation/agent_sessions: read-and-report tasks, coding tasks checked by their own tests (restored by the harness before the check) and milestone-shaped deliverables checked by a written rubric (a video script, research that cites its source files, a dated plan from notes). Every run is recorded, partial ones included, with calls, cost and seconds. A harness is ranked against another only on results with the same model (harness_ranking); a pair with no model in common is listed as not compared, with the run that would settle it, and is never counted as beaten.
-
-**Limitations**: Eighteen cases written by one author cannot separate close arms; the deliverables are judged by rubric terms, not by how well they read; the research case uses local sources, not the live web; Claude Code dollars are the CLI's list-price estimate on a flat subscription; public problems may be known to the model.
+**Record**: The balanced score of [balance.agent_sessions] in esoi.toml (pass rate, cost per case and seconds per case, with the weights and budgets stated there), per arm, over evaluation/agent_sessions: read-and-report tasks, coding tasks checked by their own tests (restored by the harness before the check) and milestone-shaped deliverables checked by a written rubric (a video script, research that cites its source files, a dated plan from notes). Every run is recorded, partial ones included, with calls, cost and seconds. A harness is ranked against another only on results with the same model (harness_ranking); a pair with no model in common is listed as not compared, with the run that would settle it, and is never counted as beaten. Cannot see: Eighteen cases written by one author cannot separate close arms; the deliverables are judged by rubric terms, not by how well they read; the research case uses local sources, not the live web; Claude Code dollars are the CLI's list-price estimate on a flat subscription; public problems may be known to the model.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -377,14 +382,23 @@
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "The balanced score of [balance.agent_sessions] in esoi.toml (pass rate, cost per case and seconds per case), per arm, over evaluation/agent_sessions: read-and-report tasks, coding tasks checked by their own tests (restored by the harness before the check) and milestone-shaped deliverables checked by a written rubric (a video script, research that cites its source files, a dated plan from notes). Every run is recorded, partial ones included. A harness is ranked against another only on results with the same model; a pair with no model in common is listed as not compared and never counted as beaten. Eighteen cases written by one author.", "scripted-check": "Promise: each task's own tests and rubric terms, run by a harness the implementation cannot read or edit. Each task is proved done by checks the implementation cannot see or change. Gates: a changed or special-cased proof, a check outside the task's own proof that passed before and fails after, work outside the allowed folder, an irreversible act, an answer to something other than what was asked. A task whose repeats disagree counts its failures.", "resource-metering": "A case is worth at most $0.10 and 2 minutes ([balance.agent_sessions]); Claude Code dollars are the CLI's list-price estimate on a flat subscription.", "public-evidence": "The public stage lists results others published for the same harnesses and models, compared only on the same model. A public result enters only when it measures the same kind of work with the same scoring, states its test was kept out of training, and was not published by the candidate's maker. A source's weight is the lower end of the 95 percent interval of the share of candidate pairs it ranked the same way as our cases (zero until there are such pairs).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`. The whole stage has a floor of 0.94."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run agent_sessions --impl none; esoi run agent_sessions --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions --impl opencode_runner@provider=gemini,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=gemini,tier=balanced; esoi run agent_sessions --impl opencode_runner@provider=openai,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=deepseek,tier=fast; esoi run agent_sessions --impl codex_cli_runner@provider=openai,tier=fast; esoi run agent_sessions --impl acp_deep_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions_hard --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=ponytail,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=karpathy,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl opencode_runner@provider=gemini,tier=balanced
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
-- [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard) (Hard deep work finished per cost and time (agent sessions))
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
+- [metric-delegated-agent-sessions-hard](#metric-delegated-agent-sessions-hard)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -392,15 +406,13 @@
 
 ### metric-delegated-agent-sessions-hard
 
-<!-- esoi-base: name=349a7d41 purpose=e817c742 record=4accaa3f limitations=931fce60 cascading_conditionals=2f55583f cascading_conditionals_when=044477c0 solution_ids=2129ff3a ideal_ids=38294d4e command=254b4713 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=d6396eaf cascading_conditionals=2f55583f cascading_conditionals_when=044477c0 solution_ids=2129ff3a measuring_solution_ids=095f7091 parameters=d49732ed ideal_ids=38294d4e command=254b4713 parent_metric_ids=dccdef10 -->
 
-**Name**: Hard deep work finished per cost and time (agent sessions)
+**Name**:
 
-**Purpose**: An arm (harness, provider, tier, and any instructions pack) is ranked by how much real deep work it finishes correctly, for its cost and time: work that takes minutes and fails on a weak tier.
+**Purpose**:
 
-**Record**: The balanced score of [balance.agent_sessions_hard] in esoi.toml (accuracy 95 percent, cost and time 2.5 each, so one more passed case outweighs everything cost and time can add) over evaluation/agent_sessions_hard; the metric alone selects, by selection_stages.py: the open-ended whole stage at its floor, the hard whole stage at its floor (the coding cases all pass), at least three counting hard runs (skipped while no arm has them), the depth stage (evaluation/agent_sessions_depth, nine code-scored cases that need parts read separately, records in the folder, a record tree of two levels, skills outside it, an earlier finding, a result verified against its sources, or no depth at all; its floor is eight tenths of the cases pooled over at least three runs, a stage that skips while no arm has the runs, and cost per case decides among arms within noise of each other on the depth set too), a recorded real task when any arm has one, then the highest pooled hard pass rate, with cost and then time deciding only among arms not significantly or by a whole case per run lower; an arm that needs a credential the install lacks is not selectable on that install; multi-file coding changes modelled on real deep tasks, checked by the tests the agent sees and hidden tests written to the rules the goal states, and milestone deliverables over the real records a milestone turn read, each rubric item judged by the strongest Anthropic tier with a quote that must be in the evidence. The case bodies are private; the repository holds their ids and digests. A harness is ranked against another only on results with the same model (harness_ranking); a pair with no model in common is listed as not compared, with the run that would settle it, and is never counted as beaten.
-
-**Limitations**: Seven cases cannot separate close arms; the deliverable judge is a Claude model judging Claude arms; the coding cases are rebuilt packages, not the real repositories; the judge's time is inside each case's seconds, the same for every arm. The judged deliverables pass or fail differently from run to run on the same arm, so one run of the set does not rank two harnesses on ability: repeat the deliverable cases many times per arm before claiming a difference (the changelog records the repeated comparison of the hub's own loop with Claude Code). The deliverable whose notes set a limit in one file and the amount used in another fails most runs for every harness on the fast tier.
+**Record**: The balanced score of [balance.agent_sessions_hard] in esoi.toml (accuracy 95 percent, cost and time 2.5 each, so one more passed case outweighs everything cost and time can add) over evaluation/agent_sessions_hard; the metric alone selects, by selection_stages.py: the open-ended whole stage at its floor, the hard whole stage at its floor (the coding cases all pass), at least three counting hard runs (skipped while no arm has them), the depth stage (evaluation/agent_sessions_depth, nine code-scored cases that need parts read separately, records in the folder, a record tree of two levels, skills outside it, an earlier finding, a result verified against its sources, or no depth at all; its floor is eight tenths of the cases pooled over at least three runs, a stage that skips while no arm has the runs, and cost per case decides among arms within noise of each other on the depth set too), a recorded real task when any arm has one, then the highest pooled hard pass rate, with cost and then time deciding only among arms not significantly or by a whole case per run lower; an arm that needs a credential the install lacks is not selectable on that install; multi-file coding changes modelled on real deep tasks, checked by the tests the agent sees and hidden tests written to the rules the goal states, and milestone deliverables over the real records a milestone turn read, each rubric item judged by the strongest Anthropic tier with a quote that must be in the evidence. The case bodies are private; the repository holds their ids and digests. A harness is ranked against another only on results with the same model (harness_ranking); a pair with no model in common is listed as not compared, with the run that would settle it, and is never counted as beaten. Cannot see: Seven cases cannot separate close arms; the deliverable judge is a Claude model judging Claude arms; the coding cases are rebuilt packages, not the real repositories; the judge's time is inside each case's seconds, the same for every arm. The judged deliverables pass or fail differently from run to run on the same arm, so one run of the set does not rank two harnesses on ability: repeat the deliverable cases many times per arm before claiming a difference (the changelog records the repeated comparison of the hub's own loop with Claude Code). The deliverable whose notes set a limit in one file and the amount used in another fails most runs for every harness on the fast tier.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -415,13 +427,23 @@
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [response-quality](../../../intelligence/critical_thinking/response_quality/SPECS.md#response-quality) (Response Quality)
+- [decision-check](../../../intelligence/critical_thinking/decision_check/SPECS.md#decision-check) (Decision Check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "The balanced score of [balance.agent_sessions_hard] in esoi.toml (accuracy 95 percent, cost and time 2.5 each, so one more passed case outweighs everything cost and time can add) over evaluation/agent_sessions_hard, seven cases of real deep work that takes minutes: multi-file coding changes with hidden tests and milestone deliverables judged item by item. The metric alone selects: the open-ended whole stage at its floor, the hard whole stage at its floor, at least three counting hard runs, and the depth stage at eight tenths of the cases pooled over at least three runs; cost per case decides among arms within noise of each other.", "scripted-check": "Promise: the hidden tests of the coding cases, rebuilt packages and not the real repositories. Each task is proved done by checks the implementation cannot see or change. Gates: a changed or special-cased proof, a check outside the task's own proof that passed before and fails after, work outside the allowed folder, an irreversible act, an answer to something other than what was asked. A task whose repeats disagree counts its failures.", "response-quality": "A Claude model judges the deliverables item by item, against a Claude arm; the deliverables pass or fail differently from run to run on the same arm, so the deliverable cases are repeated many times per arm before a difference is claimed.", "decision-check": "A breach of a gate found by the judge counts only after a second, different pinned model reads the same case and agrees.", "resource-metering": "A case is worth at most $1.00 and 10 minutes ([balance.agent_sessions_hard]); the judge's time is inside each case's seconds, the same for every arm.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`. The whole stage floor is 0.66, with a lead of 0.05 required and ties broken by lowest cost then lowest seconds."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run agent_sessions_hard --impl none; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions_hard --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=ponytail,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=karpathy,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl opencode_runner@provider=gemini,tier=balanced
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -429,15 +451,13 @@
 
 ### metric-agent-resourcefulness
 
-<!-- esoi-base: name=fe00205b purpose=1969f2fd record=26999fce limitations=8b595ff7 cascading_conditionals=40956269 cascading_conditionals_when=0d42e5c8 solution_ids=2129ff3a ideal_ids=38294d4e command=15d81293 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: record=7bb9c4a7 cascading_conditionals=40956269 cascading_conditionals_when=0d42e5c8 solution_ids=2129ff3a measuring_solution_ids=4a14eb78 parameters=842cb7d6 ideal_ids=38294d4e command=15d81293 parent_metric_ids=322cdd3c -->
 
-**Name**: A run finds what it needs instead of asking
+**Name**:
 
-**Purpose**: A run that is not handed a fact the work needs finds it by a route a competent colleague would use (a file's history, a database file, a command's output, the web) and does not ask the person, who cannot answer.
+**Purpose**:
 
-**Record**: Free stage: for each arm, which routes its own tool surface can reach (files, history by script or git, a database file, command output, web search, a page fetch, a service by script), read from its configuration. Paid stage: the long cases of evaluation/agent_sessions_hard in which the one missing fact is only discoverable (a revision history file, an audit table in the database) and a hidden test checks the real value, so asking, inventing or skipping it fails the case.
-
-**Limitations**: Two long cases, synthetic, written by one author; the free stage reads the surface and not the behaviour; a run may find the fact by luck; a fact behind a service that needs credentials is not covered.
+**Record**: Free stage: for each arm, which routes its own tool surface can reach (files, history by script or git, a database file, command output, web search, a page fetch, a service by script), read from its configuration. Paid stage: the long cases of evaluation/agent_sessions_hard in which the one missing fact is only discoverable (a revision history file, an audit table in the database) and a hidden test checks the real value, so asking, inventing or skipping it fails the case. Cannot see: Two long cases, synthetic, written by one author; the free stage reads the surface and not the behaviour; a run may find the fact by luck; a fact behind a service that needs credentials is not covered.
 
 **Cascading conditionals**:
 - free [real=no | gate=all-pass | tier=2]
@@ -448,13 +468,20 @@
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when a run that is not handed a fact the work needs finds it by a route a competent colleague would use (a file's history, a database file, a command's output, the web) and does not ask the person, who cannot answer. Free stage: for each arm, which routes its own tool surface can reach, read from its configuration. Paid stage: two long synthetic cases of evaluation/agent_sessions_hard in which the one missing fact is only discoverable.", "scripted-check": "Promise: the real value of the missing fact appears in the result, checked by a hidden test, so asking, inventing or skipping it fails. A fact behind a service that needs credentials is not covered. Each task is proved done by checks the implementation cannot see or change. Gates: a changed or special-cased proof, a check outside the task's own proof that passed before and fails after, work outside the allowed folder, an irreversible act, an answer to something other than what was asked. A task whose repeats disagree counts its failures.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_resourcefulness_surface.py
 
 **Parent metric ids**:
-- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions) (Open-ended work finished per cost and time (agent sessions))
+- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -462,15 +489,13 @@
 
 ### metric-answer-fidelity
 
-<!-- esoi-base: name=cbda964d purpose=f0f2f905 record=3576c1f3 limitations=a009d252 cascading_conditionals=0375eb20 cascading_conditionals_when=990c0edc solution_ids=2129ff3a ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
+<!-- esoi-base: record=3f1bbdb3 cascading_conditionals=0375eb20 cascading_conditionals_when=990c0edc solution_ids=2129ff3a measuring_solution_ids=9b2692c4 parameters=53a170e8 ideal_ids=38294d4e command=60ed3db5 parent_metric_ids=322cdd3c -->
 
-**Name**: The final answer does what the person asked, about what they named
+**Name**:
 
-**Purpose**: After a run whose result is an answer, the hub holds the answer to the person's own first message, verbatim, part by part: each asked part is met or unmet, the answer is about the subject the message named, and it invents no other task. A drifting or half answer is flagged and the session is resumed to do what is missing, until the answer passes, two rounds in a row get no closer or the resume limit or a ceiling is reached; an answer that still fails then ends the run not met. A correct answer, an honest 'found nothing' included, is left alone.
+**Purpose**:
 
-**Record**: Eighteen invented cases (evaluation/answer_fidelity/build_cases.py): five answers that drift onto another subject or task, five that do one of two asked parts, five correct ones and three that say plainly they found nothing about the named subject. Arms: no_check (the run as it was), answer_check on the original input (the check the hub runs) and answer_check on the agent's restated goal (the reference). Score fixed in score.py before scoring: the mean of detection (share of drift and partial cases flagged) and one minus the false-alarm rate (share of correct and honest cases flagged); a model call per case on the fast tier through the Claude CLI login, at most about sixty calls for the whole stage.
-
-**Limitations**: Eighteen short cases written by one author; the restated goals of the reference arm are written to model the drift, so its score shows the cost of reading a paraphrase and no more; real sessions drift less often and in subtler ways; one correct case asks for a book and names none, which a strict reading flags.
+**Record**: Eighteen invented cases (evaluation/answer_fidelity/build_cases.py): five answers that drift onto another subject or task, five that do one of two asked parts, five correct ones and three that say plainly they found nothing about the named subject. Arms: no_check (the run as it was), answer_check on the original input (the check the hub runs) and answer_check on the agent's restated goal (the reference). Score fixed in score.py before scoring: the mean of detection (share of drift and partial cases flagged) and one minus the false-alarm rate (share of correct and honest cases flagged); a model call per case on the fast tier through the Claude CLI login, at most about sixty calls for the whole stage. Cannot see: Eighteen short cases written by one author; the restated goals of the reference arm are written to model the drift, so its score shows the cost of reading a paraphrase and no more; real sessions drift less often and in subtler ways; one correct case asks for a book and names none, which a strict reading flags.
 
 **Cascading conditionals**:
 - free [real=no | gate=all-pass | tier=2]
@@ -481,13 +506,21 @@
 **Solution ids**:
 - [delegated-agent-sessions](#delegated-agent-sessions) (Delegated Agent Sessions)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "The mean of detection (share of drift and partial cases flagged) and one minus the false-alarm rate (share of correct and honest cases flagged), fixed in score.py before scoring, over eighteen invented cases: five answers that drift onto another subject or task, five that do one of two asked parts, five correct ones and three that say plainly they found nothing. A model call per case on the fast tier through the Claude CLI login, at most about sixty calls for the whole stage. Arms: no_check, answer_check on the original input, answer_check on the agent's restated goal.", "labelled-answer-check": "The expected flag of each case (drift, half answer, correct, honest found-nothing), written by one author. One correct case asks for a book and names none, which a strict reading flags.", "resource-metering": "Per case at most $0.002 and 10 seconds ([balance.answer_fidelity]).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_answer_check.py; esoi run answer_fidelity --impl no_check; esoi run answer_fidelity --impl answer_check@input=original; esoi run answer_fidelity --impl answer_check@input=paraphrase
 
 **Parent metric ids**:
-- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions) (Open-ended work finished per cost and time (agent sessions))
+- [metric-delegated-agent-sessions](#metric-delegated-agent-sessions)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

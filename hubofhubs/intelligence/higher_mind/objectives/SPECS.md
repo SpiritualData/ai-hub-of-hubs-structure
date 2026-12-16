@@ -49,7 +49,7 @@
 - [hideal-the-long-view-is-kept](../../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Metric ids**:
-- [metric-live-objectives](#metric-live-objectives) (An objective persists until it is met)
+- [metric-live-objectives](#metric-live-objectives)
 
 **Implementations**:
 - [rolled_up](#live-objectivesrolled_up) (Rolled-up hierarchy and word placement)
@@ -60,7 +60,7 @@
 
 **Selected**: [rolled_up](#live-objectivesrolled_up) (Rolled-up hierarchy and word placement)
 
-**Authoritative metric id**: [metric-live-objectives](#metric-live-objectives) (An objective persists until it is met)
+**Authoritative metric id**: [metric-live-objectives](#metric-live-objectives)
 
 **Delegates to**:
 - [metric-translation](../../critical_thinking/metric_translation/SPECS.md#metric-translation) (Metric Translation)
@@ -134,15 +134,13 @@
 
 ### metric-live-objectives
 
-<!-- esoi-base: name=8d08d771 purpose=80000293 record=48481b85 limitations=fb9e09d8 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=bd8c3ed6 ideal_ids=870cd1cc command=78f3f1c4 parent_metric_ids=17e64993 -->
+<!-- esoi-base: record=1542b5b1 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=bd8c3ed6 measuring_solution_ids=3fbb6d3b parameters=ced4f216 ideal_ids=870cd1cc command=78f3f1c4 parent_metric_ids=17e64993 -->
 
-**Name**: An objective persists until it is met
+**Name**:
 
-**Purpose**: An objective persists and progress is checked against its done-standard.
+**Purpose**:
 
-**Record**: Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top. One number: the share of cases whose whole answer equals the reviewed one, balanced with cost and time by [balance.live_objectives], weights and budgets fixed before any arm was scored.
-
-**Limitations**: Twenty invented cases from the stated rules, none from a recording of real use, so they show that the rules hold and not how often real requests are phrased in other words; a model or retrieval arm for placement is specified and not built.
+**Record**: Rule cases written with invented neutral objectives (a garden, a house move, a study plan, a trip), every case tagged origin rule and naming the rule it exercises (evaluation/live_objectives/build_cases.py): a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top. One number: the share of cases whose whole answer equals the reviewed one, balanced with cost and time by [balance.live_objectives], weights and budgets fixed before any arm was scored. Cannot see: Twenty invented cases from the stated rules, none from a recording of real use, so they show that the rules hold and not how often real requests are phrased in other words; a model or retrieval arm for placement is specified and not built.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -151,13 +149,20 @@
 **Solution ids**:
 - [live-objectives](#live-objectives) (Objectives)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the whole answer equals the reviewed one: a goal rolls up to its parent, an objective is met only when every unit is, and a request goes under the live objective it serves with its path from the top. Twenty invented cases, each tagged origin rule.", "scripted-check": "Promises: the roll-up rules, one script per rule case. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.live_objectives] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-the-long-view-is-kept](../../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Command**: esoi run live_objectives --impl rolled_up; esoi run live_objectives --impl flat_list
 
 **Parent metric ids**:
-- [metric-higher-mind](../../SPECS.md#metric-higher-mind) (The long view survives between requests)
+- [metric-higher-mind](../../SPECS.md#metric-higher-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

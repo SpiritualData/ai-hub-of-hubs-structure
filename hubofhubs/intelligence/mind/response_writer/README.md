@@ -12,7 +12,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Delegates to: response-quality, planner
 - Entry call: `hubofhubs.run("response-writer", {'results': [], 'profile': None})`
 - Selected implementation: Cited results (`cited_results`)
-- Metric: Responses that say what the results hold
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Response Writer
@@ -21,7 +21,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 |---|---|---|---|---|
 | 1 | Cited results (`cited_results`) | 100% (44 of 44 cases) | free | selected |
 
-**How it is scored:** Responses that say what the results hold. The response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -33,7 +33,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Responses that say what the results hold (`metric-response-writer`): The response contains the answer, names only links the results hold, names at least one of them, and says plainly when a piece was not done. (leader `cited_results`, 44 of 44 cases)
+- Real measurement (`metric-response-writer`): Measure every implementation as it is truly used. (leader `cited_results`, 44 of 44 cases)
 
 ## Where to go next
 

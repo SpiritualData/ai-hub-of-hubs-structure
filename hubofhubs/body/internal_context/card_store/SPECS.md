@@ -49,7 +49,7 @@
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Metric ids**:
-- [metric-card-store](#metric-card-store) (Cards found again, none lost)
+- [metric-card-store](#metric-card-store)
 
 **Implementations**:
 - [local_card_store](#card-storelocal_card_store) (Local card store)
@@ -58,7 +58,7 @@
 
 **Selected**: [local_card_store](#card-storelocal_card_store) (Local card store)
 
-**Authoritative metric id**: [metric-card-store](#metric-card-store) (Cards found again, none lost)
+**Authoritative metric id**: [metric-card-store](#metric-card-store)
 
 **Delegates to**:
 - [cards-from-files](../../../intelligence/subconscious/local_file_context/cards_from_files/SPECS.md#cards-from-files) (Cards From Files)
@@ -93,15 +93,13 @@
 
 ### metric-card-store
 
-<!-- esoi-base: name=d0bdb616 purpose=ece87971 record=b50c55bd limitations=f9e7410c cascading_conditionals=4a64665a cascading_conditionals_when=5eb58bbe solution_ids=eb487a67 ideal_ids=f52f1be1 command=d6828cbd parent_metric_ids=5c0b922b -->
+<!-- esoi-base: record=cc70f39e cascading_conditionals=4a64665a cascading_conditionals_when=5eb58bbe solution_ids=eb487a67 measuring_solution_ids=3fbb6d3b parameters=98022874 ideal_ids=f52f1be1 command=d6828cbd parent_metric_ids=5c0b922b -->
 
-**Name**: Cards found again, none lost
+**Name**:
 
-**Purpose**: A card that was added is found again by its words, and adding the same id twice loses nothing.
+**Purpose**:
 
-**Record**: Cases passed over written add and search sequences.
-
-**Limitations**: Does not test scale or several writers at once.
+**Record**: Cases passed over written add and search sequences. Cannot see: Does not test scale or several writers at once.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -110,13 +108,20 @@
 **Solution ids**:
 - [card-store](#card-store) (Card Store)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when a card that was added is found again by its words and adding the same id twice loses nothing, over written add and search sequences.", "scripted-check": "Promises: an added card is found again by its words; adding an id twice loses nothing. One script per written sequence. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.card_store] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Command**: esoi run card_store --impl local_card_store
 
 **Parent metric ids**:
-- [metric-internal-context](../SPECS.md#metric-internal-context) (An internal source reaches the AI through one declaration)
+- [metric-internal-context](../SPECS.md#metric-internal-context)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

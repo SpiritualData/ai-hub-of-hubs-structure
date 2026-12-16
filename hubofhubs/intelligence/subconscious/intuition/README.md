@@ -12,7 +12,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Delegates to: internal-context
 - Entry call: `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})`
 - Selected implementation: What was taken for similar requests (`co_taken`)
-- Metric: Unasked items are taken and useful
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Intuition
@@ -22,7 +22,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 | 1 | What was taken for similar requests (`co_taken`) | 100% (20 of 20 cases) | free | selected |
 | 2 | Nearest items by wording (`nearest_cards`) | 50% (10 of 20 cases) | free |  |
 
-**How it is scored:** Unasked items are taken and useful. An offered item is useful often enough that it is kept, and nothing is offered when nothing bears on the request.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Unasked items are taken and useful (`metric-intuition`): An offered item is useful often enough that it is kept, and nothing is offered when nothing bears on the request. (leader `co_taken`, 20 of 20 cases)
+- Real measurement (`metric-intuition`): Measure every implementation as it is truly used. (leader `co_taken`, 20 of 20 cases)
 
 ## Where to go next
 

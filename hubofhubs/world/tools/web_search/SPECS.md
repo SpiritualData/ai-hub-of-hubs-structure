@@ -55,7 +55,7 @@
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Metric ids**:
-- [metric-web-search](#metric-web-search) (Search finds the source)
+- [metric-web-search](#metric-web-search)
 
 **Implementations**:
 - [brave](#web-searchbrave) (Brave Search API)
@@ -70,7 +70,7 @@
 
 **Selected**: [gemini](#web-searchgemini) (Gemini grounding)
 
-**Authoritative metric id**: [metric-web-search](#metric-web-search) (Search finds the source)
+**Authoritative metric id**: [metric-web-search](#metric-web-search)
 
 **Delegates to**:
 - [the-science](../../SPECS.md#the-science) (Science)
@@ -218,15 +218,13 @@
 
 ### metric-web-search
 
-<!-- esoi-base: name=a6c24f99 purpose=eb136869 record=527c54e4 limitations=49fe8118 cascading_conditionals=b3a71d4b cascading_conditionals_when=0ae5813e solution_ids=c3242295 ideal_ids=f52f1be1 command=3bb7ea36 parent_metric_ids=e8d06384 -->
+<!-- esoi-base: record=b86aa681 cascading_conditionals=b3a71d4b cascading_conditionals_when=0ae5813e solution_ids=c3242295 measuring_solution_ids=b3bcafd0 parameters=0a3df7f2 ideal_ids=f52f1be1 command=3bb7ea36 parent_metric_ids=e8d06384 -->
 
-**Name**: Search finds the source
+**Name**:
 
-**Purpose**: A top-five search hit comes from a page or site that holds the answer to a factual question.
+**Purpose**:
 
-**Record**: Cases passed over SimpleQA questions against their named source pages.
-
-**Limitations**: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
+**Record**: Cases passed over SimpleQA questions against their named source pages. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -243,14 +241,22 @@
 **Solution ids**:
 - [web-search](#web-search) (Web Search)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when a top-five search hit comes from a page or site that holds the answer to a factual question, over SimpleQA questions against their named source pages. A right site can still be the wrong page, and answers on sources the dataset does not list are missed.", "reference-set-check": "Needed item: the named source page or site of the question; forbidden items: none; the cap is the top five hits. The item cap is the most items the step that uses the set can take in, from that step's own limit. Gate: an item the asker may not see comes back. Some questions need nothing, and any item returned for them fails the question.", "resource-metering": "Per case at most $0.001 and 10 seconds ([balance.search_backend]).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`. The live stage runs real searches."}
+
 **Ideal ids**:
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Command**: esoi run search_backend --impl gemini; esoi run search_backend --impl provider; esoi run search_backend --impl searxng; esoi run search_backend --impl brave; esoi run search_backend --impl serper; esoi run search_backend --impl tavily
 
 **Parent metric ids**:
-- [metric-the-world](../../../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
-- [metric-the-science](../../SPECS.md#metric-the-science) (Research question finds its paper)
+- [metric-the-world](../../../SPECS.md#metric-the-world)
+- [metric-the-science](../../SPECS.md#metric-the-science)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

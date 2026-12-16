@@ -181,7 +181,7 @@
 - [hideal-hubs-combined-per-integration](#hideal-hubs-combined-per-integration) (Every connected app fully usable)
 
 **Metric ids**:
-- [metric-hands-integrations-used](#metric-hands-integrations-used) (Declared integrations are reachable and used)
+- [metric-hands-integrations-used](#metric-hands-integrations-used)
 
 **Implementations**:
 - [declared_and_used](#handsdeclared_and_used) (Declared and used)
@@ -191,7 +191,7 @@
 
 **Selected**: [declared_and_used](#handsdeclared_and_used) (Declared and used)
 
-**Authoritative metric id**: [metric-hands-integrations-used](#metric-hands-integrations-used) (Declared integrations are reachable and used)
+**Authoritative metric id**: [metric-hands-integrations-used](#metric-hands-integrations-used)
 
 **Delegates to**:
 - [the-tools](../../world/SPECS.md#the-tools) (Tools)
@@ -245,15 +245,13 @@
 
 ### metric-hands-integrations-used
 
-<!-- esoi-base: name=d73088e4 purpose=24fde409 record=583f871b limitations=6faf3be7 cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=45a229d5 ideal_ids=86a18d75 command=87c83798 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: record=31e29b2a cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=45a229d5 measuring_solution_ids=3fbb6d3b parameters=2016d9c1 ideal_ids=86a18d75 command=87c83798 parent_metric_ids=dc04f5fc -->
 
-**Name**: Declared integrations are reachable and used
+**Name**:
 
-**Purpose**: Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.
+**Purpose**:
 
-**Record**: Eight written cases (evaluation/hands/build_cases.py): a declaration and the run records of a period with the expected list: integrations that are used, declared but idle, cut off (no tool named or disabled), two systems in one declaration, a system that declares nothing and a run that names an integration nobody declared. One number: the share of cases whose list equals the expected list. A real system's own declaration and runs are not in this set.
-
-**Limitations**: The declarations and run records are written, not a real system's.
+**Record**: Eight written cases (evaluation/hands/build_cases.py): a declaration and the run records of a period with the expected list: integrations that are used, declared but idle, cut off (no tool named or disabled), two systems in one declaration, a system that declares nothing and a run that names an integration nobody declared. One number: the share of cases whose list equals the expected list. A real system's own declaration and runs are not in this set. Cannot see: The declarations and run records are written, not a real system's.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -262,13 +260,20 @@
 **Solution ids**:
 - [hands](#hands) (Hands)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the reported list of integrations equals the expected list, over eight written cases (used, declared but idle, cut off, two systems in one declaration, a system that declares nothing, a run naming an integration nobody declared). Ensures every declared integration is reachable by the AI and one declared but never used is reported.", "scripted-check": "Promise: the list a declaration and a period's run records give is the true list. One script per situation, the eight written cases. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.hands] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-enduring-integrations-reach-the-ai](#hideal-enduring-integrations-reach-the-ai) (Enduring integrations reach the AI)
 
 **Command**: esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
+- [metric-the-body](../../SPECS.md#metric-the-body)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

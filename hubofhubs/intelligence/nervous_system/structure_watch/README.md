@@ -12,7 +12,7 @@ Part of [Nervous System](../README.md)
 - Delegates to: judgment-calls, prioritization, proactivity
 - Entry call: `hubofhubs.run("structure-watch", ...)`
 - Selected implementation: Best tier call (`best_tier_call`)
-- Metric: Structure attended to before more is built on it
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Structure Watch
@@ -22,7 +22,7 @@ Part of [Nervous System](../README.md)
 | 1 | Best tier call (`best_tier_call`) | score 1.00 (18 of 18 cases) | free | selected |
 | 2 | Findings only (`findings_only`) | score 0.81 (13 of 18 cases) | free |  |
 
-**How it is scored:** Structure attended to before more is built on it. A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Structure attended to before more is built on it (`metric-structure-watch`): A planted structural problem is raised and routed to the right party, a clean structure stays silent, an unchanged digest, a run at its ceiling and a switched-off watch make no call, a repeated item is raised again only when worse, and the caps hold. (leader `best_tier_call`, 18 of 18 cases)
+- Real measurement (`metric-structure-watch`): Measure every implementation as it is truly used. (leader `best_tier_call`, 18 of 18 cases)
 
 ## Problems
 

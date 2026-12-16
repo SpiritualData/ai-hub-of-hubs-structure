@@ -14,7 +14,7 @@ Part of [Awareness of the outside and interaction with it](../README.md)
 
 3 more compared; the full list is in the results log.
 
-**How it is scored:** Research question finds its paper. The paper that answers a research question is among the observations an arm returns.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations

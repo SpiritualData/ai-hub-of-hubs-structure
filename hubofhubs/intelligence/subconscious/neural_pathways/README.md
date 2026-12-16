@@ -12,7 +12,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Delegates to: intuition, context-retriever, muscle-memory, example-matching
 - Entry call: `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
 - Selected implementation: Paths matched by meaning (`matched_paths`)
-- Metric: Offered steps are the steps the request needed
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Neural Pathways
@@ -23,7 +23,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 | 2 | Strengthened paths (`strengthened_paths`) | score 0.87 (39 of 48 cases) | free |  |
 | 3 | No pathway (`no_pathway`) | score 0.59 (20 of 48 cases) | free |  |
 
-**How it is scored:** Offered steps are the steps the request needed. The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -36,7 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Offered steps are the steps the request needed (`metric-neural-pathways`): The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope. (leader `matched_paths`, 43 of 48 cases)
+- Real measurement (`metric-neural-pathways`): Measure every implementation as it is truly used. (leader `matched_paths`, 43 of 48 cases)
 
 ## Problems
 

@@ -377,7 +377,7 @@
 - [hideal-reasoned-calibrated-judgement](critical_thinking/SPECS.md#hideal-reasoned-calibrated-judgement) (Reasoned, calibrated judgement)
 
 **Metric ids**:
-- [metric-critical-thinking](#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](#metric-critical-thinking)
 
 **Implementations**:
 - [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure by reasoned judgement)
@@ -386,7 +386,7 @@
 
 **Selected**: [critical_thinking](critical_thinking/SPECS.md#critical_thinking) (Holding a request to a measure by reasoned judgement)
 
-**Authoritative metric id**: [metric-critical-thinking](#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+**Authoritative metric id**: [metric-critical-thinking](#metric-critical-thinking)
 
 **Delegates to**:
 - [the-mind](#the-mind) (Mind)
@@ -448,7 +448,7 @@
 - [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
 
 **Metric ids**:
-- [metric-the-subconscious](#metric-the-subconscious) (Right context admitted, none from another scope)
+- [metric-the-subconscious](#metric-the-subconscious)
 
 **Implementations**:
 - [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
@@ -457,7 +457,7 @@
 
 **Selected**: [subconscious](subconscious/SPECS.md#subconscious) (Finding and preparing information for the Mind)
 
-**Authoritative metric id**: [metric-the-subconscious](#metric-the-subconscious) (Right context admitted, none from another scope)
+**Authoritative metric id**: [metric-the-subconscious](#metric-the-subconscious)
 
 **Delegates to**:
 - [cards-from-files](subconscious/local_file_context/cards_from_files/SPECS.md#cards-from-files) (Cards From Files)
@@ -522,7 +522,7 @@
 - [hideal-the-mind-sees-what-the-request-needs](#hideal-the-mind-sees-what-the-request-needs) (The Mind sees what the request needs)
 
 **Metric ids**:
-- [metric-the-mind](#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](#metric-the-mind)
 
 **Implementations**:
 - [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
@@ -531,7 +531,7 @@
 
 **Selected**: [mind](mind/SPECS.md#mind) (What the Mind sees and does for one request)
 
-**Authoritative metric id**: [metric-the-mind](#metric-the-mind) (Answer quality per dollar and per second)
+**Authoritative metric id**: [metric-the-mind](#metric-the-mind)
 
 **Delegates to**:
 - [the-subconscious](#the-subconscious) (Subconscious)
@@ -586,7 +586,7 @@
 - [hideal-the-long-view-is-kept](#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Metric ids**:
-- [metric-higher-mind](#metric-higher-mind) (The long view survives between requests)
+- [metric-higher-mind](#metric-higher-mind)
 
 **Implementations**:
 - [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
@@ -595,7 +595,7 @@
 
 **Selected**: [higher_mind](higher_mind/SPECS.md#higher_mind) (The long view across requests)
 
-**Authoritative metric id**: [metric-higher-mind](#metric-higher-mind) (The long view survives between requests)
+**Authoritative metric id**: [metric-higher-mind](#metric-higher-mind)
 
 **Delegates to**:
 - [the-subconscious](#the-subconscious) (Subconscious)
@@ -609,15 +609,13 @@
 
 ### metric-critical-thinking
 
-<!-- esoi-base: name=67a01d32 purpose=259132c6 record=c4ae2c6b limitations=9146b99d cascading_conditionals=17603695 cascading_conditionals_instruction=8eb6e846 cascading_conditionals_pass=3d88b057 cascading_conditionals_when=e7499872 solution_ids=4a87aa2f ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
+<!-- esoi-base: record=64e0622f cascading_conditionals=17603695 cascading_conditionals_instruction=8eb6e846 cascading_conditionals_pass=3d88b057 cascading_conditionals_when=e7499872 solution_ids=4a87aa2f measuring_solution_ids=54eff895 parameters=5d39e651 ideal_ids=5788c3f5 command=eaafa9eb parent_metric_ids=991da9df -->
 
-**Name**: Requests held to their measure by judgements that hold
+**Name**:
 
-**Purpose**: Ensures a request ends in a met goal or an honest account of what was tried and what is missing, within its budget and never by a write, and that the judgements made on the way hold as often as they were said to.
+**Purpose**:
 
-**Record**: Fifteen scripted cases (evaluation/critical_thinking/build_cases.py) with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write that is never offered or accepted, the replan cap and the wall cap respected, and a long job announced exactly once, inline or as the plan for a background follow-up. A private set of badly handled inputs can add one case per input when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository. One number: the share of cases whose summary equals the expected one. Later stages (acceptance cases on a live consumer) rise in fidelity and keep this number. Once judgements carry a stated likelihood on ESOI's critical-thinking scale, the final stage compares them with the outcomes Goal Completion records, level by level: the share that held at each level against that level's stated likelihood.
-
-**Limitations**: The first stage uses stubs for the check and the attempt, so it shows the decisions hold, not that a real model finds the missing part.
+**Record**: Fifteen scripted cases (evaluation/critical_thinking/build_cases.py) with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write that is never offered or accepted, the replan cap and the wall cap respected, and a long job announced exactly once, inline or as the plan for a background follow-up. A private set of badly handled inputs can add one case per input when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository. One number: the share of cases whose summary equals the expected one. Later stages (acceptance cases on a live consumer) rise in fidelity and keep this number. Once judgements carry a stated likelihood on ESOI's critical-thinking scale, the final stage compares them with the outcomes Goal Completion records, level by level: the share that held at each level against that level's stated likelihood. Cannot see: The first stage uses stubs for the check and the attempt, so it shows the decisions hold, not that a real model finds the missing part.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -638,6 +636,15 @@
 **Solution ids**:
 - [critical-thinking](#critical-thinking) (Critical Thinking)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)
+
+**Parameters**: {"measurement-harness": "A case passes when its summary equals the expected one, over fifteen scripted cases with a stub check and a stub attempt: met on the first pass with no loop, met after one or two replans, unmet and unrecoverable (the best response plus what was tried and what is missing), a write never offered or accepted, the replan cap and wall cap respected, a long job announced exactly once. Intended: a request ends in a met goal or an honest account within its budget and never by a write, and the judgements made on the way hold as often as they were said to. Cases may also come from a private set of badly handled inputs, one case per input, when the environment names it (HUB_POORLY_ANSWERED_INPUTS); none of it is kept in this repository.", "scripted-check": "Promises: the loop's decisions. The first stage uses stubs, so it shows the decisions hold, not that a real model finds the missing part. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.critical_thinking] in esoi.toml); an arm that spends the whole of either gets zero for it.", "outcome-observation": "Result type: a judgement made on the way. The action that counts is the outcome Goal Completion records for the goal the judgement served (met or not met), compared with the level the judgement stated on ESOI's critical-thinking scale; the window is the run of that goal. No judgement carries a stated level yet, so this calibration stage has not run. Outcomes are read inside the deployment that holds them."}
+
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 - [hideal-a-goal-is-pursued-until-met-or-honestly-reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
@@ -645,7 +652,7 @@
 **Command**: esoi run critical_thinking --impl critical_thinking
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -653,15 +660,13 @@
 
 ### metric-the-mind
 
-<!-- esoi-base: name=f59bb8e9 purpose=272c1eb0 record=49d58ee1 limitations=0891ea72 cascading_conditionals=7b435ca3 cascading_conditionals_when=131027c0 solution_ids=4b1d91a8 ideal_ids=38294d4e parent_metric_ids=991da9df -->
+<!-- esoi-base: record=5b95d526 cascading_conditionals=7b435ca3 cascading_conditionals_when=131027c0 solution_ids=4b1d91a8 measuring_solution_ids=554efb0d parameters=d86c13a8 ideal_ids=38294d4e parent_metric_ids=991da9df -->
 
-**Name**: Answer quality per dollar and per second
+**Name**:
 
-**Purpose**: Answer quality per dollar and per second.
+**Purpose**:
 
-**Record**: Answer quality per dollar and per second. Draft: no cases or runs exist yet.
-
-**Limitations**: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
+**Record**: Answer quality per dollar and per second. Draft: no cases or runs exist yet. Cannot see: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -676,11 +681,16 @@
 **Solution ids**:
 - [the-mind](#the-mind) (Mind)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended: answer quality per dollar and per second, over the cases of its parts."}
+
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -688,15 +698,13 @@
 
 ### metric-the-subconscious
 
-<!-- esoi-base: name=a9b953b7 purpose=2f9be69f record=7116227d limitations=7aac2b68 cascading_conditionals=f83242bc cascading_conditionals_when=afa344b7 solution_ids=f1229e8e ideal_ids=38294d4e parent_metric_ids=991da9df -->
+<!-- esoi-base: record=096da89e cascading_conditionals=f83242bc cascading_conditionals_when=afa344b7 solution_ids=f1229e8e measuring_solution_ids=54af77c5 parameters=ca947a27 ideal_ids=38294d4e parent_metric_ids=991da9df -->
 
-**Name**: Right context admitted, none from another scope
+**Name**:
 
-**Purpose**: Right context admitted, nothing from another scope.
+**Purpose**:
 
-**Record**: Right context admitted, nothing from another scope. Draft: no cases or runs exist yet.
-
-**Limitations**: It sees context admitted and context leaked on the written cases, not context that was never stored or a scope boundary the cases do not exercise.
+**Record**: Right context admitted, nothing from another scope. Draft: no cases or runs exist yet. Cannot see: It sees context admitted and context leaked on the written cases, not context that was never stored or a scope boundary the cases do not exercise.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -711,11 +719,17 @@
 **Solution ids**:
 - [the-subconscious](#the-subconscious) (Subconscious)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended pass rule: right context is admitted and nothing from another scope.", "reference-set-check": "Needed items: the context a request needs; forbidden items: anything from another scope. No cases are written yet."}
+
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -723,15 +737,13 @@
 
 ### metric-higher-mind
 
-<!-- esoi-base: name=59a6c232 purpose=a66a83b4 record=5bbe7be5 limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=eb6b1bb2 ideal_ids=870cd1cc parent_metric_ids=991da9df -->
+<!-- esoi-base: record=5bbe7be5 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=eb6b1bb2 measuring_solution_ids=554efb0d parameters=cbcd6b89 ideal_ids=870cd1cc parent_metric_ids=991da9df -->
 
-**Name**: The long view survives between requests
+**Name**:
 
-**Purpose**: The long view survives from one request to the next.
+**Purpose**:
 
 **Record**: The long view survives from one request to the next. Draft: no cases or runs exist yet.
-
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -744,11 +756,16 @@
 **Solution ids**:
 - [higher-mind](#higher-mind) (Higher Mind)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended pass rule: the long view survives from one request to the next."}
+
 **Ideal ids**:
 - [hideal-the-long-view-is-kept](#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

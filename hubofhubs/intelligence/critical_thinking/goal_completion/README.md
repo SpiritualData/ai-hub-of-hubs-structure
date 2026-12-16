@@ -12,7 +12,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: response-quality, the-tools, representatives, guidance, prioritization, judgment-calls
 - Entry call: `hubofhubs.run("goal-completion", ...)`
 - Selected implementation: Independent review, then the stop rule (`independent_review`)
-- Metric: Goals judged met only when they are, and iteration stopped when it should be
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
 
 ### Top implementations of Goal Completion
@@ -25,7 +25,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** Goals judged met only when they are, and iteration stopped when it should be. An outcome is met only when it is present, complete as declared and holds every requirement of the done-standard; and iteration the person did not ask for goes on only while the expected gain toward the next milestone is worth its cost, stopping when the goal or milestone is met, at a person's, policy's or ceiling's bound, on a plateau, an oscillation or a regress, and asking when only a person can supply what is missing.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Goals judged met only when they are, and iteration stopped when it should be (`metric-goal-completion`): An outcome is met only when it is present, complete as declared and holds every requirement of the done-standard; and iteration the person did not ask for goes on only while the expected gain toward the next milestone is worth its cost, stopping when the goal or milestone is met, at a person's, policy's or ceiling's bound, on a plateau, an oscillation or a regress, and asking when only a person can supply what is missing. (leader `independent_review`, 92 of 92 cases)
+- Real measurement (`metric-goal-completion`): Measure every implementation as it is truly used. (leader `independent_review`, 92 of 92 cases)
 
 ## Where to go next
 

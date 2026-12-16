@@ -111,7 +111,7 @@
 - [hideal-shared-measured-judgement](../../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-response-quality](#metric-response-quality) (Judgements that land where the asker's own would)
+- [metric-response-quality](#metric-response-quality)
 
 **Implementations**:
 - [evidence_check](#response-qualityevidence_check) (Links held to their evidence)
@@ -125,7 +125,7 @@
 
 **Selected**: [evidence_check](#response-qualityevidence_check) (Links held to their evidence)
 
-**Authoritative metric id**: [metric-response-quality](#metric-response-quality) (Judgements that land where the asker's own would)
+**Authoritative metric id**: [metric-response-quality](#metric-response-quality)
 
 **Delegates to**:
 - [representatives](../../../consciousness/representatives/SPECS.md#representatives) (Representatives)
@@ -263,15 +263,13 @@
 
 ### metric-response-quality
 
-<!-- esoi-base: name=0f822014 purpose=d056d8f6 record=b4846f03 limitations=45cdfce4 cascading_conditionals=835af2bc cascading_conditionals_when=01364918 solution_ids=8f52b97e ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=c594292b cascading_conditionals=835af2bc cascading_conditionals_when=01364918 solution_ids=8f52b97e measuring_solution_ids=df7138e5 parameters=8b50f095 ideal_ids=21d54253 command=e558c8f3 parent_metric_ids=22b78ed3 -->
 
-**Name**: Judgements that land where the asker's own would
+**Name**:
 
-**Purpose**: Ensures a judgement of a piece of work lands where the asker's own judgement would, on the asker's own criteria, so it can stand in for theirs.
+**Purpose**:
 
-**Record**: A quality profile is a named set of criteria with weights and target values. A profile change is a new version of the metric, so scores under different profiles are never mixed. The leaderboard compares response-quality methods under each profile, the default profile first. The default profile draws on public response-quality recommendations and evaluations (see the Response Quality area of the registry). First stage: fifteen invented, neutral responses with the evidence text they are held to (evaluation/response_quality/build_cases.py), in four families (figure, dash, date, link) plus a clean one; each arm must report exactly the findings the rule of the case gives and nothing for the rules it does not judge. The weights and budgets are fixed in esoi.toml before any arm is scored.
-
-**Limitations**: Few cases, all invented to exercise one rule each, and they cover the criteria that have an arm (faithfulness to evidence, tone fit); the other criteria of the default profile are not measured. The repair of an arm is covered by its own tests, not by this score.
+**Record**: A quality profile is a named set of criteria with weights and target values. A profile change is a new version of the metric, so scores under different profiles are never mixed. The leaderboard compares response-quality methods under each profile, the default profile first. The default profile draws on public response-quality recommendations and evaluations (see the Response Quality area of the registry). First stage: fifteen invented, neutral responses with the evidence text they are held to (evaluation/response_quality/build_cases.py), in four families (figure, dash, date, link) plus a clean one; each arm must report exactly the findings the rule of the case gives and nothing for the rules it does not judge. The weights and budgets are fixed in esoi.toml before any arm is scored. Cannot see: Few cases, all invented to exercise one rule each, and they cover the criteria that have an arm (faithfulness to evidence, tone fit); the other criteria of the default profile are not measured. The repair of an arm is covered by its own tests, not by this score.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -282,13 +280,20 @@
 **Solution ids**:
 - [response-quality](#response-quality) (Response Quality)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the arm reports exactly the findings the rule of the case gives and nothing for the rules it does not judge. First stage: fifteen invented, neutral responses with the evidence text they are held to, in four families (figure, dash, date, link) plus a clean one. A profile change is a new version of the metric, so scores under different profiles are never mixed.", "labelled-answer-check": "The expected findings of each case, fixed before scoring. The default profile draws on public response-quality recommendations; the criteria with no arm (all but faithfulness to evidence and tone fit) are not measured.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.response_quality] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-answers-stay-within-evidence](../../SPECS.md#hideal-answers-stay-within-evidence) (Answers stay within their evidence)
 
 **Command**: esoi run response_quality --impl evidence_check; esoi run response_quality --impl grounded_figures; esoi run response_quality --impl em_dash_free; esoi run response_quality --impl date_arithmetic
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

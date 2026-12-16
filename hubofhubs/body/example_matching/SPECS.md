@@ -105,7 +105,7 @@
 - [hideal-dependable-candidates](#hideal-dependable-candidates) (Dependable candidates)
 
 **Metric ids**:
-- [metric-example-matching](#metric-example-matching) (Right label among the candidates)
+- [metric-example-matching](#metric-example-matching)
 
 **Implementations**:
 - [nearest_example](#example-matchingnearest_example) (One nearest example)
@@ -117,7 +117,7 @@
 
 **Selected**: [voted_examples](#example-matchingvoted_examples) (Vote of the nearest three)
 
-**Authoritative metric id**: [metric-example-matching](#metric-example-matching) (Right label among the candidates)
+**Authoritative metric id**: [metric-example-matching](#metric-example-matching)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -207,15 +207,13 @@
 
 ### metric-example-matching
 
-<!-- esoi-base: name=431d8379 purpose=a8c319d2 record=7b079e0c limitations=69076af9 cascading_conditionals=831e54a9 cascading_conditionals_when=29358811 solution_ids=4b4b49ed ideal_ids=92b94c68 command=33a5d616 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: record=521c5260 cascading_conditionals=831e54a9 cascading_conditionals_when=29358811 solution_ids=4b4b49ed measuring_solution_ids=1adbea52 parameters=69c93398 ideal_ids=92b94c68 command=33a5d616 parent_metric_ids=dc04f5fc -->
 
-**Name**: Right label among the candidates
+**Name**:
 
-**Purpose**: Ensures the label a request asks for is among the few candidates found by meaning, on requests that are not copies of any example, so whatever decides next chooses from the right short list.
+**Purpose**:
 
-**Record**: On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares.
-
-**Limitations**: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests.
+**Record**: On labelled requests that are not examples: the share whose label is among the candidates returned, five unless set otherwise (this is the number compared). Also recorded: the share ranked first, how well the best score separates requests that have a label from requests that have none, the count of test requests copied from an example (the bar is none), and the median seconds per search. Requests with no label are run only for the separation and are left out of the shares. Cannot see: It cannot say whether a request should get a label at all. Invented requests differ from a product's own, so each product records its own number on its own requests.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -226,13 +224,21 @@
 **Solution ids**:
 - [example-matching](#example-matching) (Example Matching)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the label a request asks for is among the five candidates returned (five unless set otherwise); requests with no label are run only to measure how well the best score separates them and are left out of the shares. Held-out cases: none set aside yet.", "reference-set-check": "Needed item: the one label each labelled request asks for; forbidden items: none; the cap is five candidates unless set otherwise. Test requests must not be copies of any example, and a copy counts against the metric (the bar is none).", "labelled-answer-check": "The labelled requests that are not examples, with the label each asks for, fixed before scoring. Labels and the decisions the readers accept are fixed before any implementation is scored; an implementation that learns from labelled requests is scored only on requests it did not learn from.", "resource-metering": "Median seconds per search is recorded; the per-case bounds are those of the balance table."}
+
 **Ideal ids**:
 - [hideal-dependable-candidates](#hideal-dependable-candidates) (Dependable candidates)
 
 **Command**: esoi run example_matching --impl nearest_example
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
+- [metric-the-body](../../SPECS.md#metric-the-body)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

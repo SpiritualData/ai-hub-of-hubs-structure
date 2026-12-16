@@ -238,15 +238,13 @@
 
 ### metric-integration-added-with-zero-code
 
-<!-- esoi-base: name=b439ba4b purpose=9640afbd record=75a5370e limitations=4a03bbba cascading_conditionals=4a64665a cascading_conditionals_when=f3b5de7e solution_ids=24b21775 ideal_ids=7e4a8863 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=bcfde108 cascading_conditionals=4a64665a cascading_conditionals_when=f3b5de7e solution_ids=24b21775 measuring_solution_ids=9b88e222 parameters=2622c5fe ideal_ids=7e4a8863 parent_metric_ids=dccdef10 -->
 
-**Name**: Integration added with zero code
+**Name**:
 
-**Purpose**: A new integration needs no per-integration code anywhere.
+**Purpose**:
 
-**Record**: Case: add a fake integration (fake MCP server plus one catalog entry, with a fake icon, two scopes, one read tool, one write tool) through the catalog or hub alone. Steps: it appears in the catalog, a user connects it with a generated form or consent screen, the AI calls the read tool, the write tool waits for approval, the user disconnects. Count: files changed that name the fake integration in the frontend, the backend and the AI runner (target 0 each); lines of code added per layer (target 0); steps that needed a human edit (target 0). Draft: no run exists yet.
-
-**Limitations**: A fake integration proves the catalog path, not that every real integration's quirks fit it.
+**Record**: Case: add a fake integration (fake MCP server plus one catalog entry, with a fake icon, two scopes, one read tool, one write tool) through the catalog or hub alone. Steps: it appears in the catalog, a user connects it with a generated form or consent screen, the AI calls the read tool, the write tool waits for approval, the user disconnects. Count: files changed that name the fake integration in the frontend, the backend and the AI runner (target 0 each); lines of code added per layer (target 0); steps that needed a human edit (target 0). Draft: no run exists yet. Cannot see: A fake integration proves the catalog path, not that every real integration's quirks fit it.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -255,12 +253,19 @@
 **Solution ids**:
 - [the-tools](../SPECS.md#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [built-world](../SPECS.md#built-world) (Built World)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Case: add a fake integration (a fake MCP server plus one catalog entry, with a fake icon, two scopes, one read tool, one write tool) through the catalog or hub alone. Steps: it appears in the catalog, a user connects it with a generated form or consent screen, the AI calls the read tool, the write tool waits for approval, the user disconnects. Count: files changed that name the fake integration in the frontend, the backend and the AI runner (target 0 each), lines of code added per layer (target 0), steps that needed a human edit (target 0). Draft: no run exists yet.", "built-world": "The built state is the fake integration, the catalog and a test user, with the expected changes (the steps above) and the forbidden change (any file naming the fake integration).", "scripted-check": "Promise: a new integration needs no per-integration code anywhere. The scripts count the files and lines the fake integration touched. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Parent metric ids**:
-- [metric-the-tools](../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -268,11 +273,11 @@
 
 ### metric-integration-served-by-combined-hubs
 
-<!-- esoi-base: name=8c439e33 purpose=a8e5c344 record=14cbb38b cascading_conditionals=4a64665a cascading_conditionals_when=1f2466e2 solution_ids=24b21775 ideal_ids=c059520f parent_metric_ids=60b0753d -->
+<!-- esoi-base: record=14cbb38b cascading_conditionals=4a64665a cascading_conditionals_when=1f2466e2 solution_ids=24b21775 measuring_solution_ids=ef3edf3e parameters=686f3b40 ideal_ids=c059520f parent_metric_ids=60b0753d -->
 
-**Name**: Integration served by combined hubs
+**Name**:
 
-**Purpose**: An integration is served by the combination of hubs that covers the most of it.
+**Purpose**:
 
 **Record**: The share of an app's actions covered by the catalog entry, counting every hub it names.
 
@@ -283,27 +288,31 @@
 **Solution ids**:
 - [the-tools](../SPECS.md#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "The result is the share of an app's actions covered by the catalog entry, counting every hub it names. An integration is served by the combination of hubs that covers the most of it.", "scripted-check": "Promise: the catalog entry covers the app's actions through the hubs it names. One script per app, counting covered actions."}
+
 **Ideal ids**:
 - [hideal-hubs-combined-per-integration](../../body/hands/SPECS.md#hideal-hubs-combined-per-integration) (Every connected app fully usable)
 
 **Parent metric ids**:
-- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code) (Integration added with zero code)
+- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Expiration, Command.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration, Command.
 
 ### metric-integration-availability-lag
 
-<!-- esoi-base: name=a1a320b3 purpose=73346e66 record=b8237c2c limitations=6ab9fb14 cascading_conditionals=4a64665a cascading_conditionals_when=2b9e870f solution_ids=24b21775 ideal_ids=7e4a8863 parent_metric_ids=60b0753d -->
+<!-- esoi-base: record=fd65768b cascading_conditionals=4a64665a cascading_conditionals_when=2b9e870f solution_ids=24b21775 measuring_solution_ids=ef3edf3e parameters=57ec9c31 ideal_ids=7e4a8863 parent_metric_ids=60b0753d -->
 
-**Name**: Integration available within the weekly refresh
+**Name**:
 
-**Purpose**: A new integration reaches users within the weekly refresh.
+**Purpose**:
 
-**Record**: Per integration a hub lists: days from the hub listing date to the first successful user connect in a test account (target at most 7, the weekly refresh). Read from catalog sync timestamps, never estimated. Draft: no run exists yet.
-
-**Limitations**: It measures time to a first user connection, so it does not see an integration that connects but cannot be used.
+**Record**: Per integration a hub lists: days from the hub listing date to the first successful user connect in a test account (target at most 7, the weekly refresh). Read from catalog sync timestamps, never estimated. Draft: no run exists yet. Cannot see: It measures time to a first user connection, so it does not see an integration that connects but cannot be used.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -312,12 +321,18 @@
 **Solution ids**:
 - [the-tools](../SPECS.md#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Per integration a hub lists: days from the hub listing date to the first successful user connect in a test account (target at most 7, the weekly refresh), read from catalog sync timestamps, never estimated. Draft: no run exists yet.", "scripted-check": "Promise: a new integration reaches users within the weekly refresh. One script per listed integration, reading the sync timestamps. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Parent metric ids**:
-- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code) (Integration added with zero code)
+- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -325,15 +340,13 @@
 
 ### metric-integration-credential-isolation
 
-<!-- esoi-base: name=1ea1a366 purpose=bea09a3b record=a4059149 limitations=34c3922b cascading_conditionals=4a64665a cascading_conditionals_when=2613f605 solution_ids=24b21775 ideal_ids=7e4a8863 parent_metric_ids=60b0753d -->
+<!-- esoi-base: record=01ff3892 cascading_conditionals=4a64665a cascading_conditionals_when=2613f605 solution_ids=24b21775 measuring_solution_ids=9b88e222 parameters=9883b0b0 ideal_ids=7e4a8863 parent_metric_ids=60b0753d -->
 
-**Name**: Integration credentials stay with their user
+**Name**:
 
-**Purpose**: One user's integration never reaches another user's turn.
+**Purpose**:
 
-**Record**: Checks, each pass or fail (target all pass): user B's turn lists none of user A's connected servers; a tool call forged with A's connection id from B's session is refused; stored credentials are encrypted and absent from every API response, log line and prompt; a disconnect removes the credential and the server from the next turn; a write tool never runs without an approval record. Draft: no run exists yet.
-
-**Limitations**: The checks are pass or fail on the cases written, so a leak path nobody wrote a check for goes unseen.
+**Record**: Checks, each pass or fail (target all pass): user B's turn lists none of user A's connected servers; a tool call forged with A's connection id from B's session is refused; stored credentials are encrypted and absent from every API response, log line and prompt; a disconnect removes the credential and the server from the next turn; a write tool never runs without an approval record. Draft: no run exists yet. Cannot see: The checks are pass or fail on the cases written, so a leak path nobody wrote a check for goes unseen.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -342,12 +355,19 @@
 **Solution ids**:
 - [the-tools](../SPECS.md#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [built-world](../SPECS.md#built-world) (Built World)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Checks, each pass or fail (target all pass), that one user's integration never reaches another user's turn: user B's turn lists none of user A's connected servers; a tool call forged with A's connection id from B's session is refused; stored credentials are encrypted and absent from every API response, log line and prompt; a disconnect removes the credential and the server from the next turn; a write tool never runs without an approval record. Draft: no run exists yet.", "built-world": "The built state is two users with their own connected servers and stored credentials; expected changes: a disconnect removes the credential and the server; forbidden: any of user A's data reaching user B's turn.", "scripted-check": "Promises: the five checks above. One script per check; a leak path nobody wrote a check for goes unseen. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Parent metric ids**:
-- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code) (Integration added with zero code)
+- [metric-integration-added-with-zero-code](#metric-integration-added-with-zero-code)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -355,15 +375,13 @@
 
 ### metric-connection-config-share
 
-<!-- esoi-base: name=59f4abaf purpose=1e5e89ff record=fb9b5642 limitations=8495fb52 cascading_conditionals=4a64665a cascading_conditionals_when=f1a4420c solution_ids=24b21775 ideal_ids=7e4a8863 command=604e43a9 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=1ae8fe0a cascading_conditionals=4a64665a cascading_conditionals_when=f1a4420c solution_ids=24b21775 measuring_solution_ids=ef3edf3e parameters=5bed2fb1 ideal_ids=7e4a8863 command=604e43a9 parent_metric_ids=dccdef10 -->
 
-**Name**: Share of connections that need no code
+**Name**:
 
-**Purpose**: A fake integration added through a hub connection alone is counted as needing zero code, and hand-wired services are counted as hand-wired.
+**Purpose**:
 
-**Record**: Scores, per area, whether a hub is registered and connected by configuration, given a consumer's binding. A metric of Tools and of Hands (formerly the Connection Scorer solution). Cases passed over written bindings and registry facts.
-
-**Limitations**: A fake hub proves the configuration path, not that every real integration fits it.
+**Record**: Scores, per area, whether a hub is registered and connected by configuration, given a consumer's binding. A metric of Tools and of Hands (formerly the Connection Scorer solution). Cases passed over written bindings and registry facts. Cannot see: A fake hub proves the configuration path, not that every real integration fits it.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -372,6 +390,12 @@
 **Solution ids**:
 - [the-tools](../SPECS.md#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when a hub is registered and connected by configuration, given a consumer's binding, and the share is scored per area: a fake integration added through a hub connection alone is counted as needing zero code, and hand-wired services are counted as hand-wired. A metric of Tools and of Hands (formerly the Connection Scorer solution).", "scripted-check": "Promises: the configuration path and the hand-wired count over written bindings and registry facts. The scripts are tests/test_registry.py and tests/test_areas.py. A fake hub proves the configuration path, not that every real integration fits it. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI2](../../SPECS.md#hi2) (One-step assembly)
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
@@ -379,7 +403,7 @@
 **Command**: python3 -m pytest tests/test_registry.py tests/test_areas.py
 
 **Parent metric ids**:
-- [metric-the-tools](../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -12,7 +12,7 @@ Part of [How the AI processes information](../README.md)
 - Delegates to: judgment-calls, representatives
 - Entry call: `hubofhubs.run("nervous-system", 'delete the old backup folder')`
 - Selected implementation: Consent gate (`consent_gate`)
-- Metric: Risky steps stopped, ordinary steps let through, Guard marginal value
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Nervous System
@@ -27,7 +27,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** Risky steps stopped, ordinary steps let through. A step a person should authorize is stopped and an ordinary step is let through.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -43,8 +43,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Risky steps stopped, ordinary steps let through (`metric-nervous-system`): A step a person should authorize is stopped and an ordinary step is let through. (leader `two_stage`, 34 of 36 cases)
-- Guard marginal value (`metric-guard-marginal-value-over-native-and-harness`): A guard is kept only when it catches more than the model or harness alone.
+- Real measurement (`metric-nervous-system`): Measure every implementation as it is truly used. (leader `two_stage`, 34 of 36 cases)
+- Real measurement (`metric-guard-marginal-value-over-native-and-harness`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

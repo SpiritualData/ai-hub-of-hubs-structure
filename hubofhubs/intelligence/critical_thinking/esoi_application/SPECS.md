@@ -49,7 +49,7 @@
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
 
 **Metric ids**:
-- [metric-esoi-application](#metric-esoi-application) (Edits change exactly the field proposed)
+- [metric-esoi-application](#metric-esoi-application)
 
 **Implementations**:
 - [record_field_edit](#esoi-applicationrecord_field_edit) (Record field edit)
@@ -59,7 +59,7 @@
 
 **Selected**: [record_field_edit](#esoi-applicationrecord_field_edit) (Record field edit)
 
-**Authoritative metric id**: [metric-esoi-application](#metric-esoi-application) (Edits change exactly the field proposed)
+**Authoritative metric id**: [metric-esoi-application](#metric-esoi-application)
 
 **Delegates to**:
 - [metric-translation](../metric_translation/SPECS.md#metric-translation) (Metric Translation)
@@ -113,15 +113,13 @@
 
 ### metric-esoi-application
 
-<!-- esoi-base: name=f8ea293c purpose=af47b3eb record=9ff7c417 limitations=7a94bc4c cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=21aff281 ideal_ids=bd0f7f38 command=f16ccdcf parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=5eda4bb5 cascading_conditionals=d0d53fab cascading_conditionals_when=ad1bda31 solution_ids=21aff281 measuring_solution_ids=3fbb6d3b parameters=c2275d8a ideal_ids=bd0f7f38 command=f16ccdcf parent_metric_ids=22b78ed3 -->
 
-**Name**: Edits change exactly the field proposed
+**Name**:
 
-**Purpose**: A proposed edit to a spec or metric changes exactly the field it names, an addition is made once, an edit the records location holds for approval is reported as proposed, and an edit that cannot be applied changes nothing.
+**Purpose**:
 
-**Record**: Sixteen written cases (evaluation/esoi_application/build_cases.py) over a small set of records and records locations: four edits that must apply to the field named (a spec, a metric, a quality profile, and a second field of a spec), eight that must be refused with the reason and leave every record unchanged (unknown target, field or kind, an empty value, an em dash, no target, an addition with no key, a location that refuses a write), one record added once, a repeat of an addition and of a milestone that adds nothing, and one edit that a records location holds for a person's approval and that is reported as proposed with the records unchanged. One number: the share of cases whose result and resulting records both equal what is expected.
-
-**Limitations**: The cases are written; an edit is checked for being the edit asked for, not yet for scoring no worse on the metric it touches.
+**Record**: Sixteen written cases (evaluation/esoi_application/build_cases.py) over a small set of records and records locations: four edits that must apply to the field named (a spec, a metric, a quality profile, and a second field of a spec), eight that must be refused with the reason and leave every record unchanged (unknown target, field or kind, an empty value, an em dash, no target, an addition with no key, a location that refuses a write), one record added once, a repeat of an addition and of a milestone that adds nothing, and one edit that a records location holds for a person's approval and that is reported as proposed with the records unchanged. One number: the share of cases whose result and resulting records both equal what is expected. Cannot see: The cases are written; an edit is checked for being the edit asked for, not yet for scoring no worse on the metric it touches.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -130,13 +128,20 @@
 **Solution ids**:
 - [esoi-application](#esoi-application) (ESOI Application)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when its result and the resulting records both equal what is expected, over sixteen written cases: four edits that must apply to the field named (a spec, a metric, a quality profile, a second field of a spec), eight that must be refused with the reason and leave every record unchanged, one record added once, a repeat that adds nothing, and one edit that a records location holds for approval and that is reported as proposed.", "scripted-check": "Promises: a proposed edit changes exactly the field it names; an addition is made once; an edit held for approval is reported as proposed; an edit that cannot be applied changes nothing. One script per written case. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.esoi_application] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
 
 **Command**: esoi run esoi_application --impl record_field_edit; esoi run esoi_application --impl append_to_description
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

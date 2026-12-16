@@ -12,7 +12,7 @@ Part of [Awareness of the outside and interaction with it](../README.md)
 - Delegates to: research-freshness-reader, web-search, the-science
 - Entry call: `hubofhubs.run("learning", '2026-11-03')`
 - Selected implementation: Systematic review (`systematic_review`)
-- Metric: Research kept current and done as a review, Public stage sourced and triangulated, Best in circumstance with variants, Research recorded and reused
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../__init__.py), [`hubofhubs/world/flow.py`](../flow.py), [`hubofhubs/world/interface.py`](../interface.py), [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py) and 215 more
 
 ### Top implementations of Learning
@@ -22,7 +22,7 @@ Part of [Awareness of the outside and interaction with it](../README.md)
 | 1 | Systematic review (`systematic_review`) | 100% (30 of 30 cases) | free | selected |
 | 2 | Stale areas and one search (`registry_research`) | 3% (1 of 30 cases) | free |  |
 
-**How it is scored:** Research kept current and done as a review. Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -50,10 +50,10 @@ flowchart LR
 
 ## Metrics
 
-- Research kept current and done as a review (`metric-learning`): Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires. (leader `systematic_review`, 30 of 30 cases)
-- Public stage sourced and triangulated (`metric-public-stage-sourced-and-triangulated`): A public evaluation stage is used only when its source is named and at least two independent public results agree with it.
-- Best in circumstance with variants (`metric-best-in-circumstance-with-variants`): The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.
-- Research recorded and reused (`metric-research-recorded-and-reused`): Research done while answering is kept in the structure and found again: a first question leaves a complete investigation linked to the solution it serves, with its findings as knowledge of that solution and one context item; a related question later finds it and reuses it with no new search; a stale or smaller one has only its gap searched and is updated in place; an unrelated question, a quick fact and another request's fenced research are left alone. (leader `recorded_research`, 33 of 33 cases)
+- Real measurement (`metric-learning`): Measure every implementation as it is truly used. (leader `systematic_review`, 30 of 30 cases)
+- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.
+- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.
+- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used. (leader `recorded_research`, 33 of 33 cases)
 
 ## Where to go next
 

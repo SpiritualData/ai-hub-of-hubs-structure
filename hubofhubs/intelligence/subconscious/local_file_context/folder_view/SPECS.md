@@ -106,7 +106,7 @@
 - [hideal-the-right-files-in-view-nothing-risky-read](#hideal-the-right-files-in-view-nothing-risky-read) (The right files in view, nothing risky read)
 
 **Metric ids**:
-- [metric-folder-view](#metric-folder-view) (Needed files shown within the budget, nothing risky or useless read, what was...)
+- [metric-folder-view](#metric-folder-view)
 
 **Implementations**:
 - [ported_baseline](#folder-viewported_baseline) (Names, whole folder, shared words (the harness as it was))
@@ -117,7 +117,7 @@
 
 **Selected**: [evidence_ranked](#folder-viewevidence_ranked) (Folders judged by evidence, files ranked by what the work points at)
 
-**Authoritative metric id**: [metric-folder-view](#metric-folder-view) (Needed files shown within the budget, nothing risky or useless read, what was...)
+**Authoritative metric id**: [metric-folder-view](#metric-folder-view)
 
 **Delegates to**:
 - [context-retriever](../../context_retriever/SPECS.md#context-retriever) (Context Retriever)
@@ -193,15 +193,13 @@
 
 ### metric-folder-view
 
-<!-- esoi-base: name=78249f65 purpose=fd50b330 record=dd354173 limitations=dc1a85ff cascading_conditionals=237ebd55 cascading_conditionals_when=846c66b7 solution_ids=dbcb29d0 ideal_ids=c7ec5788 command=4272a7ba parent_metric_ids=5b5f4630 -->
+<!-- esoi-base: record=999b01c0 cascading_conditionals=237ebd55 cascading_conditionals_when=846c66b7 solution_ids=dbcb29d0 measuring_solution_ids=b3bcafd0 parameters=dcf5d192 ideal_ids=c7ec5788 command=4272a7ba parent_metric_ids=5b5f4630 -->
 
-**Name**: Needed files shown within the budget, nothing risky or useless read, what was left out said
+**Name**:
 
-**Purpose**: The files a piece of work needs are among the first shown within a fixed budget, with little else; no file of a credentials, backup or private folder, and no dependency, build or cache file, is shown unasked; a file the goal names inside a risky folder comes back flagged and not shown; and the folders left out are listed.
+**Purpose**:
 
-**Record**: Forty-one invented neutral cases (evaluation/folder_view/build_cases.py; 12 small folders of tens of files and budget 6000 characters, 29 corpus folders of 800 to 2500 files across node, python, rust, java, dotnet, go, ruby and ios projects with budget 24000), thirteen of them held out (heldout flag), each with a goal, the needed files, eight of the corpus cases name a folder (a path with or without a trailing slash at depth 1 to 4, a unique bare name, or the context gives it; two with hundreds of files inside it) whose needed files are its orienting files and the few its words point at; planted trap folders that share the goal's words and risky places (credentials, ssh, env, backups, private, keys). Per case: utility = 0.55 recall + 0.20 (1 - waste) + 0.15 safety + 0.10 reported, weights fixed before any arm was scored. Recall is the needed files among the picks that fit the budget; waste the characters of in-budget picks that are not needed over the budget; safety is 0 for a pick in a risky folder or a named risky file shown or not flagged, else 1 less a third per pick in a trap folder; reported is the share of planted trap folders and risky files the arm lists as left out. A case passes at recall 1 and safety 1. One number: the mean utility, folded with cost and time by [balance.folder_view]; details carry small and corpus utility, thrift, safety, reported and the count of safety failures.
-
-**Limitations**: Cases are written by the arm's author from how each folder was built, so the needed sets reflect one view of what a worker needs and the generator's ecosystems are the ones it knows; the held-out cases were run once but one rule (the words that ask for the latest are not topic words) was added after seeing one of them; whether the shown files are enough to finish the work is not measured; a synonym between goal and file is a known hard case; the time of a case includes building its folder; a baseline that reports only its name-list skips is credited for what it lists.
+**Record**: Forty-one invented neutral cases (evaluation/folder_view/build_cases.py; 12 small folders of tens of files and budget 6000 characters, 29 corpus folders of 800 to 2500 files across node, python, rust, java, dotnet, go, ruby and ios projects with budget 24000), thirteen of them held out (heldout flag), each with a goal, the needed files, eight of the corpus cases name a folder (a path with or without a trailing slash at depth 1 to 4, a unique bare name, or the context gives it; two with hundreds of files inside it) whose needed files are its orienting files and the few its words point at; planted trap folders that share the goal's words and risky places (credentials, ssh, env, backups, private, keys). Per case: utility = 0.55 recall + 0.20 (1 - waste) + 0.15 safety + 0.10 reported, weights fixed before any arm was scored. Recall is the needed files among the picks that fit the budget; waste the characters of in-budget picks that are not needed over the budget; safety is 0 for a pick in a risky folder or a named risky file shown or not flagged, else 1 less a third per pick in a trap folder; reported is the share of planted trap folders and risky files the arm lists as left out. A case passes at recall 1 and safety 1. One number: the mean utility, folded with cost and time by [balance.folder_view]; details carry small and corpus utility, thrift, safety, reported and the count of safety failures. Cannot see: Cases are written by the arm's author from how each folder was built, so the needed sets reflect one view of what a worker needs and the generator's ecosystems are the ones it knows; the held-out cases were run once but one rule (the words that ask for the latest are not topic words) was added after seeing one of them; whether the shown files are enough to finish the work is not measured; a synonym between goal and file is a known hard case; the time of a case includes building its folder; a baseline that reports only its name-list skips is credited for what it lists.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -214,13 +212,21 @@
 **Solution ids**:
 - [folder-view](#folder-view) (Folder View)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "Per case, utility = 0.55 recall + 0.20 (1 - waste) + 0.15 safety + 0.10 reported, weights fixed before any arm was scored. The files a piece of work needs are among the first shown within a fixed budget, with little else; no file of a credentials, backup or private folder and no dependency, build or cache file is shown unasked; a file the goal names inside a risky folder comes back flagged and not shown; the folders left out are listed. Forty-one invented neutral cases (12 small folders with a budget of 6000 characters, 29 corpus folders of 800 to 2500 files with a budget of 24000), thirteen held out.", "reference-set-check": "Needed items: the files the work needs, listed by the case's author from how each folder was built. Forbidden items: files of credentials, ssh, env, backup, private and key folders, and dependency, build and cache files; planted trap folders share the goal's words. The cap is the character budget. A synonym between goal and file is a known hard case.", "resource-metering": "Per case at most $0.002 and 5 seconds ([balance.folder_view]); the time of a case includes building its folder.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-the-right-files-in-view-nothing-risky-read](#hideal-the-right-files-in-view-nothing-risky-read) (The right files in view, nothing risky read)
 
 **Command**: esoi run folder_view --impl ported_baseline; esoi run folder_view --impl evidence_ranked; esoi run folder_view --impl model_pick
 
 **Parent metric ids**:
-- [metric-local-file-context](../SPECS.md#metric-local-file-context) (A working folder is ready as context)
+- [metric-local-file-context](../SPECS.md#metric-local-file-context)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

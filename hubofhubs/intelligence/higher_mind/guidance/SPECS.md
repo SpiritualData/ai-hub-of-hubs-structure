@@ -47,7 +47,7 @@
 - [hideal-the-long-view-is-kept](../../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Metric ids**:
-- [metric-planner-guidance](#metric-planner-guidance) (A nudge that helps the Planner)
+- [metric-planner-guidance](#metric-planner-guidance)
 
 **Implementations**:
 - [rule_gate](#guidancerule_gate) (Rule gate)
@@ -58,7 +58,7 @@
 
 **Selected**: [rule_gate](#guidancerule_gate) (Rule gate)
 
-**Authoritative metric id**: [metric-planner-guidance](#metric-planner-guidance) (A nudge that helps the Planner)
+**Authoritative metric id**: [metric-planner-guidance](#metric-planner-guidance)
 
 **Delegates to**:
 - [planner](../../mind/planner/SPECS.md#planner) (Planner)
@@ -136,15 +136,13 @@
 
 ### metric-planner-guidance
 
-<!-- esoi-base: name=77594e2c purpose=923040ac record=3137a510 limitations=d922e52b cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=f8aac527 ideal_ids=870cd1cc command=ce745863 parent_metric_ids=17e64993 -->
+<!-- esoi-base: record=9d38c3f2 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=f8aac527 measuring_solution_ids=df7138e5 parameters=dddd25ea ideal_ids=870cd1cc command=ce745863 parent_metric_ids=17e64993 -->
 
-**Name**: A nudge that helps the Planner
+**Name**:
 
-**Purpose**: A nudge is infrequent and moves the Planner toward the longer-term outcome.
+**Purpose**:
 
-**Record**: Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately). Twelve nudge cases and twelve restraint cases; one number: the share answered correctly, which is the mean of the nudge and restraint pass rates. Balanced with cost and time by [balance.guidance], weights and budgets fixed before any arm was scored. Cheap offline stage only; no model call.
-
-**Limitations**: Invented cases written from one system's stated rule, so a pass shows the rule is carried out, not that nudges help people. The grounding check is by code (target and reading present, one sentence, no dash); whether a person feels nagged, and a model-call arm that writes the sentence, have no stage yet.
+**Record**: Twenty-four invented cases with neutral objectives (evaluation/guidance/build_cases.py), each tagged with the clause of the decision rule it exercises (the rule Quest AI Runner's measured long-term guidance states: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately). Twelve nudge cases and twelve restraint cases; one number: the share answered correctly, which is the mean of the nudge and restraint pass rates. Balanced with cost and time by [balance.guidance], weights and budgets fixed before any arm was scored. Cheap offline stage only; no model call. Cannot see: Invented cases written from one system's stated rule, so a pass shows the rule is carried out, not that nudges help people. The grounding check is by code (target and reading present, one sentence, no dash); whether a person feels nagged, and a model-call arm that writes the sentence, have no stage yet.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -153,13 +151,20 @@
 **Solution ids**:
 - [guidance](#guidance) (Guidance)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the nudge decision is right: speak only when it fits, one grounded sentence, never when urgent, upset, unrelated, asked to stop or raised lately. Twenty-four invented cases with neutral objectives, twelve nudge and twelve restraint; the result is the mean of the nudge and restraint pass rates.", "labelled-answer-check": "The expected nudge or restraint of each case, tagged with the clause of the decision rule it exercises, fixed before scoring. The grounding check is by code (target and reading present, one sentence, no dash).", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.guidance] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-the-long-view-is-kept](../../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Command**: esoi run guidance --impl rule_gate; esoi run guidance --impl overlap_only; esoi run guidance --impl always_nudge
 
 **Parent metric ids**:
-- [metric-higher-mind](../../SPECS.md#metric-higher-mind) (The long view survives between requests)
+- [metric-higher-mind](../../SPECS.md#metric-higher-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

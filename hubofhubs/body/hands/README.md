@@ -12,7 +12,7 @@ Part of [The form and internal context of a system](../README.md)
 - Delegates to: the-tools, model-plumbing
 - Entry call: `hubofhubs.run("hands", '')`
 - Selected implementation: Declared and used (`declared_and_used`)
-- Metric: Declared integrations are reachable and used
+- Metric: none yet
 - Implemented by: [`docs/explanation/compared.md`](../../../docs/explanation/compared.md), [`docs/explanation/glossary.md`](../../../docs/explanation/glossary.md), [`docs/explanation/how-we-measure.md`](../../../docs/explanation/how-we-measure.md), [`docs/explanation/layout-of-the-hub.md`](../../../docs/explanation/layout-of-the-hub.md), [`docs/explanation/muscle-memory-and-its-analogy.md`](../../../docs/explanation/muscle-memory-and-its-analogy.md), [`docs/explanation/neural-pathways-and-its-analogy.md`](../../../docs/explanation/neural-pathways-and-its-analogy.md), [`docs/explanation/public-evidence.md`](../../../docs/explanation/public-evidence.md), [`docs/explanation/resolution-design.md`](../../../docs/explanation/resolution-design.md) and 61 more
 
 ### Top implementations of Hands
@@ -22,7 +22,7 @@ Part of [The form and internal context of a system](../README.md)
 | 1 | Declared and used (`declared_and_used`) | 100% (8 of 8 cases) | free | selected |
 | 2 | Declaration only (`declaration_only`) | 50% (4 of 8 cases) | free |  |
 
-**How it is scored:** Declared integrations are reachable and used. Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -34,7 +34,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Declared integrations are reachable and used (`metric-hands-integrations-used`): Every enduring integration a system declares is reachable by the AI, and one that is declared but never used is reported. (leader `declared_and_used`, 8 of 8 cases)
+- Real measurement (`metric-hands-integrations-used`): Measure every implementation as it is truly used. (leader `declared_and_used`, 8 of 8 cases)
 
 ## Problems
 

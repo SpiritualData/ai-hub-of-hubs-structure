@@ -374,7 +374,7 @@
 - [hideal-a-person-can-work-with-the-ai-while-it-works](#hideal-a-person-can-work-with-the-ai-while-it-works) (Work with the AI while it works)
 
 **Metric ids**:
-- [metric-ai-session-experience](#metric-ai-session-experience) (Scripted sessions right on every surface, with the structure in view)
+- [metric-ai-session-experience](#metric-ai-session-experience)
 
 **Implementations**:
 - [ai_session_experience](ai_session_experience/SPECS.md#ai_session_experience) (Working with the AI while it works)
@@ -383,7 +383,7 @@
 
 **Selected**: [ai_session_experience](ai_session_experience/SPECS.md#ai_session_experience) (Working with the AI while it works)
 
-**Authoritative metric id**: [metric-ai-session-experience](#metric-ai-session-experience) (Scripted sessions right on every surface, with the structure in view)
+**Authoritative metric id**: [metric-ai-session-experience](#metric-ai-session-experience)
 
 **Change driver**: how people want to work with the AI while it works, on each surface
 
@@ -398,15 +398,13 @@
 
 ### metric-ai-session-experience
 
-<!-- esoi-base: name=440abf0f purpose=7b0cb9f3 record=994e9bbe limitations=f7c32262 cascading_conditionals=b138bf67 cascading_conditionals_when=4bacd9b4 solution_ids=f4a29d44 ideal_ids=3e08650e parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: record=93407d04 cascading_conditionals=b138bf67 cascading_conditionals_when=4bacd9b4 solution_ids=f4a29d44 measuring_solution_ids=554efb0d parameters=e982aefc ideal_ids=3e08650e parent_metric_ids=d1dab7d3 -->
 
-**Name**: Scripted sessions right on every surface, with the structure in view
+**Name**:
 
-**Purpose**: A person working with the AI while it works can watch, stop, resume, steer, approve and read the result on a terminal and through a separate frontend, and can see which solutions the work serves.
+**Purpose**:
 
-**Record**: Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its three parts (metric-terminal-session, metric-frontend-interface, metric-structure-in-view), each on its own scripted cases, and the composition arm is covered by a unit test.
-
-**Limitations**: It sees scripted sessions and the contract, not whether a person finds a screen clear; a real session on a real frontend is a later stage.
+**Record**: Draft: no cases or runs of its own yet. It is read from the authoritative metrics of its three parts (metric-terminal-session, metric-frontend-interface, metric-structure-in-view), each on its own scripted cases, and the composition arm is covered by a unit test. Cannot see: It sees scripted sessions and the contract, not whether a person finds a screen clear; a real session on a real frontend is a later stage.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -419,11 +417,16 @@
 **Solution ids**:
 - [ai-session-experience](#ai-session-experience) (AI Session Experience)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs of its own yet. It is read from the authoritative metrics of its three parts (metric-terminal-session, metric-frontend-interface, metric-structure-in-view), each on its own scripted cases; the composition arm is covered by a unit test. Intended pass rule: a person working with the AI while it works can watch, stop, resume, steer, approve and read the result on a terminal and through a separate frontend, and can see which solutions the work serves."}
+
 **Ideal ids**:
 - [hideal-a-person-can-work-with-the-ai-while-it-works](#hideal-a-person-can-work-with-the-ai-while-it-works) (Work with the AI while it works)
 
 **Parent metric ids**:
-- [metric-the-consciousness](../SPECS.md#metric-the-consciousness) (People asked as they would want)
+- [metric-the-consciousness](../SPECS.md#metric-the-consciousness)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -49,7 +49,7 @@
 - [hideal-a-representative-is-one-continuous-self](../../../consciousness/SPECS.md#hideal-a-representative-is-one-continuous-self) (One continuous representative)
 
 **Metric ids**:
-- [metric-long-term-memory](#metric-long-term-memory) (A later request uses what an earlier one learned)
+- [metric-long-term-memory](#metric-long-term-memory)
 
 **Implementations**:
 - [file_recall](#long-term-memoryfile_recall) (File recall)
@@ -60,7 +60,7 @@
 
 **Selected**: [file_recall](#long-term-memoryfile_recall) (File recall)
 
-**Authoritative metric id**: [metric-long-term-memory](#metric-long-term-memory) (A later request uses what an earlier one learned)
+**Authoritative metric id**: [metric-long-term-memory](#metric-long-term-memory)
 
 **Delegates to**:
 - [internal-context](../../../body/internal_context/SPECS.md#internal-context) (Internal Context)
@@ -136,15 +136,13 @@
 
 ### metric-long-term-memory
 
-<!-- esoi-base: name=97989f42 purpose=264e4666 record=d3cffb28 limitations=5f4cdad8 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=1a53ed01 ideal_ids=870cd1cc command=25df0418 parent_metric_ids=17e64993 -->
+<!-- esoi-base: record=ac38afbd cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=1a53ed01 measuring_solution_ids=df7138e5 parameters=59b1a817 ideal_ids=870cd1cc command=25df0418 parent_metric_ids=17e64993 -->
 
-**Name**: A later request uses what an earlier one learned
+**Name**:
 
-**Purpose**: A later request can use what an earlier one learned.
+**Purpose**:
 
-**Record**: Twenty-five invented, neutral cases (source tag invented-neutral, evaluation/long_term_memory/build_cases.py): items are retained for people, a request is recalled at a fixed clock, and the ids recalled must equal the expected ones in order. Rules exercised: the subject match, nothing for an unrelated or content-free request, newer first on equal relevance, a clearly better match over a weaker newer one, one subject (a person or an AI representative, with or without a person behind it) never sees another's items, an item carries the scope of the work it came from, the access fence is hard (a turn sees only scopes its asker may open, none at all when it carries none) and the selected scope only ranks first, never reaching past the fence, the retention period, the limit, one item per id, a paraphrase that shares no word. One number: the share of cases that recall exactly the expected ids, balanced with cost and time by [balance.long_term_memory] (weights and budgets fixed before any arm was scored).
-
-**Limitations**: Twenty-four invented cases that test words, not meaning, so a meaning-based arm would need a paraphrase set and a paid second stage; a consumer's real histories are scored by the consumer's own arm over cases built on this metric.
+**Record**: Twenty-five invented, neutral cases (source tag invented-neutral, evaluation/long_term_memory/build_cases.py): items are retained for people, a request is recalled at a fixed clock, and the ids recalled must equal the expected ones in order. Rules exercised: the subject match, nothing for an unrelated or content-free request, newer first on equal relevance, a clearly better match over a weaker newer one, one subject (a person or an AI representative, with or without a person behind it) never sees another's items, an item carries the scope of the work it came from, the access fence is hard (a turn sees only scopes its asker may open, none at all when it carries none) and the selected scope only ranks first, never reaching past the fence, the retention period, the limit, one item per id, a paraphrase that shares no word. One number: the share of cases that recall exactly the expected ids, balanced with cost and time by [balance.long_term_memory] (weights and budgets fixed before any arm was scored). Cannot see: Twenty-four invented cases that test words, not meaning, so a meaning-based arm would need a paraphrase set and a paid second stage; a consumer's real histories are scored by the consumer's own arm over cases built on this metric.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -153,13 +151,20 @@
 **Solution ids**:
 - [long-term-memory](#long-term-memory) (Long-Term Memory)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the ids recalled equal the expected ids in order, over twenty-five invented neutral cases: the subject match, nothing for an unrelated request, newer first on equal relevance, a better match over a weaker newer one, one subject never sees another's items, the access fence is hard, the retention period, the limit, one item per id, a paraphrase that shares no word.", "labelled-answer-check": "The expected ids of each case, at a fixed clock, fixed before scoring. A consumer's real histories are scored by the consumer's own arm over cases built on this metric.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.long_term_memory] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-the-long-view-is-kept](../../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)
 
 **Command**: esoi run long_term_memory --impl file_recall; esoi run long_term_memory --impl card_store_recall; esoi run long_term_memory --impl recent_window
 
 **Parent metric ids**:
-- [metric-higher-mind](../../SPECS.md#metric-higher-mind) (The long view survives between requests)
+- [metric-higher-mind](../../SPECS.md#metric-higher-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

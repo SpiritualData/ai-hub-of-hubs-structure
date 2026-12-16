@@ -47,7 +47,7 @@
 - [hideal-every-request-is-taken-in-once](../SPECS.md#hideal-every-request-is-taken-in-once) (Every request taken in once)
 
 **Metric ids**:
-- [metric-request-intake](#metric-request-intake) (Requests taken in once with their person)
+- [metric-request-intake](#metric-request-intake)
 
 **Implementations**:
 - [every_declared_source](#request-intakeevery_declared_source) (Every declared source)
@@ -56,7 +56,7 @@
 
 **Selected**: [every_declared_source](#request-intakeevery_declared_source) (Every declared source)
 
-**Authoritative metric id**: [metric-request-intake](#metric-request-intake) (Requests taken in once with their person)
+**Authoritative metric id**: [metric-request-intake](#metric-request-intake)
 
 **Delegates to**:
 - [intake-sources](../../body/intake_sources/SPECS.md#intake-sources) (Intake Sources)
@@ -94,15 +94,13 @@
 
 ### metric-request-intake
 
-<!-- esoi-base: name=a6b18da3 purpose=b34959b3 record=c400114b limitations=5c398758 cascading_conditionals=4a64665a cascading_conditionals_when=d1bfb358 solution_ids=1a9cae73 ideal_ids=a608b415 command=6918bda0 parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: record=56b70b02 cascading_conditionals=4a64665a cascading_conditionals_when=d1bfb358 solution_ids=1a9cae73 measuring_solution_ids=ef3edf3e parameters=6d749d15 ideal_ids=a608b415 command=6918bda0 parent_metric_ids=d1dab7d3 -->
 
-**Name**: Requests taken in once with their person
+**Name**:
 
-**Purpose**: A request from a declared source is taken in once, with its person, and a request with no text or from another person is not.
+**Purpose**:
 
-**Record**: Conformance cases written here over the folder queue: one request per file, duplicates, an empty request, a request of another person. A replay of real decision requests and the requests of a real team would measure effective interaction and awareness; none is in this set.
-
-**Limitations**: Checks that requests are taken in once and attached, not that a person was well served.
+**Record**: Conformance cases written here over the folder queue: one request per file, duplicates, an empty request, a request of another person. A replay of real decision requests and the requests of a real team would measure effective interaction and awareness; none is in this set. Cannot see: Checks that requests are taken in once and attached, not that a person was well served.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -111,13 +109,19 @@
 **Solution ids**:
 - [request-intake](#request-intake) (Request Intake)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when a request from a declared source is taken in once, with its person, and a request with no text or from another person is not, over a folder queue.", "scripted-check": "Promises: one request per file taken in once; a duplicate, an empty request and a request of another person are not. The scripts are the conformance cases in tests/test_intake.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-every-request-is-taken-in-once](../SPECS.md#hideal-every-request-is-taken-in-once) (Every request taken in once)
 
 **Command**: python3 -m pytest tests/test_intake.py
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

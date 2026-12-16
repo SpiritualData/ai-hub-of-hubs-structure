@@ -12,14 +12,14 @@ Part of [The form and internal context of a system](../README.md)
 - Delegates to: read-files, card-store
 - Entry call: `hubofhubs.run("internal-context", 'rust release')`
 - Selected implementation: Declared sources, cards kept and built from files (`composition`)
-- Metric: An internal source reaches the AI through one declaration
+- Metric: none yet
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 93 more
 
 ### Top implementations of Internal Context
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** An internal source reaches the AI through one declaration. An internal source is declared once and its context reaches the AI.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
@@ -45,7 +45,7 @@ flowchart LR
 
 ## Metrics
 
-- An internal source reaches the AI through one declaration (`metric-internal-context`): An internal source is declared once and its context reaches the AI.
+- Real measurement (`metric-internal-context`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

@@ -12,7 +12,7 @@ Part of [How the AI processes information](../README.md)
 - Delegates to: planner, prioritization, intake-sources
 - Entry call: `hubofhubs.run("proactivity", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})`
 - Selected implementation: Calendar periods and events (`calendar_and_events`)
-- Metric: Schedules due when they should be, Standing work that moves its own metric, Standing instructions stay short and true
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Proactivity
@@ -22,7 +22,7 @@ Part of [How the AI processes information](../README.md)
 | 1 | Calendar periods and events (`calendar_and_events`) | 100% (43 of 43 cases) | free | selected |
 | 2 | Elapsed hours (`elapsed_hours`) | 51% (22 of 43 cases) | free |  |
 
-**How it is scored:** Schedules due when they should be. Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -37,9 +37,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Schedules due when they should be (`metric-proactivity`): Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events. (leader `calendar_and_events`, 43 of 43 cases)
-- Standing work that moves its own metric (`metric-standing-work-moves-its-metric`): Whether a piece of standing work is written and run so that each run changes its own metric
-- Standing instructions stay short and true (`metric-standing-instructions-stay-short-and-true`): Whether the standing instructions of recurring work put the person's intent first, in their words, and hold beside it only what a run needs, so each run reads little, keeps its attention on that intent and never acts on a line that has stopped being true.
+- Real measurement (`metric-proactivity`): Measure every implementation as it is truly used. (leader `calendar_and_events`, 43 of 43 cases)
+- Real measurement (`metric-standing-work-moves-its-metric`): Measure every implementation as it is truly used.
+- Real measurement (`metric-standing-instructions-stay-short-and-true`): Measure every implementation as it is truly used.
 
 ## Problems
 

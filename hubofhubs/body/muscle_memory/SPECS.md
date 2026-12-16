@@ -109,7 +109,7 @@
 - [hideal-a-common-request-runs-its-practiced-operation](#hideal-a-common-request-runs-its-practiced-operation) (A common request runs its practiced operation)
 
 **Metric ids**:
-- [metric-muscle-memory](#metric-muscle-memory) (Practiced requests carried out directly, rightly and fast)
+- [metric-muscle-memory](#metric-muscle-memory)
 
 **Implementations**:
 - [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
@@ -121,7 +121,7 @@
 
 **Selected**: [declared_operations](#muscle-memorydeclared_operations) (Declared operations by wording)
 
-**Authoritative metric id**: [metric-muscle-memory](#metric-muscle-memory) (Practiced requests carried out directly, rightly and fast)
+**Authoritative metric id**: [metric-muscle-memory](#metric-muscle-memory)
 
 **Delegates to**:
 - [hands](../hands/SPECS.md#hands) (Hands)
@@ -216,15 +216,13 @@
 
 ### metric-muscle-memory
 
-<!-- esoi-base: name=13d5987a purpose=4e4278f9 record=92d51aab limitations=96903375 cascading_conditionals=835af2bc cascading_conditionals_when=b20cd4bc solution_ids=c817b631 ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
+<!-- esoi-base: record=86a4a4c9 cascading_conditionals=835af2bc cascading_conditionals_when=b20cd4bc solution_ids=c817b631 measuring_solution_ids=a54cc9af parameters=2c8232ca ideal_ids=d93225f8 command=88e0ef77 parent_metric_ids=dc04f5fc -->
 
-**Name**: Practiced requests carried out directly, rightly and fast
+**Name**:
 
-**Purpose**: Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
+**Purpose**:
 
-**Record**: On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid.
-
-**Limitations**: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted.
+**Record**: On the same labelled requests: how many operations were carried out that the request did not ask for (the bar is none), the share of supported requests carried out directly, and the seconds and model calls of each. From use: the share of direct actions the person then corrected or undid. Cannot see: Requests nobody labelled are not represented. Seconds depend on the system the steps run in, so they are compared on one system at a time. A wrong action the person leaves uncorrected is not counted.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -235,13 +233,21 @@
 **Solution ids**:
 - [muscle-memory](#muscle-memory) (Muscle Memory)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [outcome-observation](../../self/integrity/measuring_methods/SPECS.md#outcome-observation)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when a practiced request is carried out directly, rightly and fast, with no operation the request did not ask for (the bar is none). Reported beside it: the share of supported requests carried out directly, and the seconds and model calls of each.", "labelled-answer-check": "The same labelled requests for every implementation, with the operations each one asks for, fixed before scoring.", "outcome-observation": "From use: the share of direct actions the person then corrected or undid. The actions that count are a correction or an undo of the direct action; the window and the privacy terms for linking them are not yet written.", "resource-metering": "Seconds depend on the system the steps run in, so they are compared on one system at a time; seconds and model calls are recorded for each request."}
+
 **Ideal ids**:
 - [hideal-a-common-request-runs-its-practiced-operation](#hideal-a-common-request-runs-its-practiced-operation) (A common request runs its practiced operation)
 
 **Command**: esoi run muscle_memory --impl declared_operations
 
 **Parent metric ids**:
-- [metric-the-body](../../SPECS.md#metric-the-body) (A system fits by declaration)
+- [metric-the-body](../../SPECS.md#metric-the-body)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

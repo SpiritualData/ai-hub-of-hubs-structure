@@ -105,7 +105,7 @@
 - [hideal-common-steps-are-laid-down-by-use](#hideal-common-steps-are-laid-down-by-use) (Common steps are laid down by use)
 
 **Metric ids**:
-- [metric-neural-pathways](#metric-neural-pathways) (Offered steps are the steps the request needed)
+- [metric-neural-pathways](#metric-neural-pathways)
 
 **Implementations**:
 - [strengthened_paths](#neural-pathwaysstrengthened_paths) (Strengthened paths)
@@ -116,7 +116,7 @@
 
 **Selected**: [matched_paths](#neural-pathwaysmatched_paths) (Paths matched by meaning)
 
-**Authoritative metric id**: [metric-neural-pathways](#metric-neural-pathways) (Offered steps are the steps the request needed)
+**Authoritative metric id**: [metric-neural-pathways](#metric-neural-pathways)
 
 **Delegates to**:
 - [intuition](../intuition/SPECS.md#intuition) (Intuition)
@@ -195,15 +195,13 @@
 
 ### metric-neural-pathways
 
-<!-- esoi-base: name=c04cb85a purpose=8174da81 record=c237de80 limitations=694309a1 cascading_conditionals=9a81c824 cascading_conditionals_when=1ba3dd09 solution_ids=507c4b23 ideal_ids=b4fa8cae command=d40134b8 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=db1ae60c cascading_conditionals=9a81c824 cascading_conditionals_when=1ba3dd09 solution_ids=507c4b23 measuring_solution_ids=0277f39e parameters=e7d36e12 ideal_ids=b4fa8cae command=d40134b8 parent_metric_ids=991da9df -->
 
-**Name**: Offered steps are the steps the request needed
+**Name**:
 
-**Purpose**: The steps offered for a request are the ones it needed, learned from earlier requests that met their goal, and none from a failed run, a faded path, a single exploration, a dissimilar request or another scope.
+**Purpose**:
 
-**Record**: Twenty-eight invented neutral cases (evaluation/neural_pathways/build_cases.py, source tag invented-neutral) built from a synthetic history of a made-up calendar-and-tasks app and a made-up notes app, four domains of seven kinds: repeated, single (one exploration is not replayed), fading, failed (a failed run's steps are not offered), dissimilar (nothing leaks), scope (another project's steps are not offered) and strengthened (a step taken by more requests is offered with a rival). Per case the F1 of the offered steps (kind, name and canonical arguments) against the steps the held-out request needed, equal weight on precision and recall, fixed before any arm was scored; a case that needs nothing scores 1 for offering nothing. A case passes at F1 0.8. One number: the share of cases passed; details carry mean precision, mean recall and the share per kind.
-
-**Limitations**: Invented history: a consumer's real log and wording would test the half-life, the floor and the minimum support; the number is accuracy only and the balance in esoi.toml records that both arms are free and local. Seconds saved depend on the system the reads run in, so they are compared on one system at a time.
+**Record**: Twenty-eight invented neutral cases (evaluation/neural_pathways/build_cases.py, source tag invented-neutral) built from a synthetic history of a made-up calendar-and-tasks app and a made-up notes app, four domains of seven kinds: repeated, single (one exploration is not replayed), fading, failed (a failed run's steps are not offered), dissimilar (nothing leaks), scope (another project's steps are not offered) and strengthened (a step taken by more requests is offered with a rival). Per case the F1 of the offered steps (kind, name and canonical arguments) against the steps the held-out request needed, equal weight on precision and recall, fixed before any arm was scored; a case that needs nothing scores 1 for offering nothing. A case passes at F1 0.8. One number: the share of cases passed; details carry mean precision, mean recall and the share per kind. Cannot see: Invented history: a consumer's real log and wording would test the half-life, the floor and the minimum support; the number is accuracy only and the balance in esoi.toml records that both arms are free and local. Seconds saved depend on the system the reads run in, so they are compared on one system at a time.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -216,13 +214,21 @@
 **Solution ids**:
 - [neural-pathways](#neural-pathways) (Neural Pathways)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the F1 of the offered steps (kind, name and canonical arguments) against the steps the held-out request needed reaches 0.8 (equal weight on precision and recall, fixed before any arm was scored); a case that needs nothing scores 1 for offering nothing. Twenty-eight invented neutral cases from a synthetic history of two made-up apps, four domains of seven kinds: repeated, single, fading, failed, dissimilar, scope, strengthened. The mean precision, mean recall and the share per kind are recorded.", "reference-set-check": "Needed items: the steps the held-out request needed; forbidden items: steps from a failed run, a faded path, a single exploration, a dissimilar request or another scope.", "when-metrics-are-run": "The embedded stage embeds text and one model stage is real; the spend bound for one run is not set.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.neural_pathways] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-common-steps-are-laid-down-by-use](#hideal-common-steps-are-laid-down-by-use) (Common steps are laid down by use)
 
 **Command**: esoi run neural_pathways --impl no_pathway; esoi run neural_pathways --impl strengthened_paths
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

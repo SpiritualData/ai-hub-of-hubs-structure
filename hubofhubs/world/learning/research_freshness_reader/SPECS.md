@@ -77,7 +77,7 @@
 - [HI3](../../../SPECS.md#hi3) (Always current)
 
 **Metric ids**:
-- [metric-research-freshness-reader](#metric-research-freshness-reader) (Registry freshness reading)
+- [metric-research-freshness-reader](#metric-research-freshness-reader)
 
 **Implementations**:
 - [registry_scan](#research-freshness-readerregistry_scan) (Registry date scan)
@@ -86,7 +86,7 @@
 
 **Selected**: [registry_scan](#research-freshness-readerregistry_scan) (Registry date scan)
 
-**Authoritative metric id**: [metric-research-freshness-reader](#metric-research-freshness-reader) (Registry freshness reading)
+**Authoritative metric id**: [metric-research-freshness-reader](#metric-research-freshness-reader)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -117,15 +117,13 @@
 
 ### metric-research-freshness-reader
 
-<!-- esoi-base: name=68ea9781 purpose=13048220 record=52f1a1db limitations=2c359f6d cascading_conditionals=4a64665a cascading_conditionals_when=76c48baa solution_ids=143c45b3 ideal_ids=6faded02 command=c1fbeea5 parent_metric_ids=5fd725ae -->
+<!-- esoi-base: record=2d5b816f cascading_conditionals=4a64665a cascading_conditionals_when=76c48baa solution_ids=143c45b3 measuring_solution_ids=3fbb6d3b parameters=1518338b ideal_ids=6faded02 command=c1fbeea5 parent_metric_ids=5fd725ae -->
 
-**Name**: Registry freshness reading
+**Name**:
 
-**Purpose**: Each area's research age is read correctly and areas older than 90 days are named stale.
+**Purpose**:
 
-**Record**: Cases passed over a fixed set of registry dates, including edge dates.
-
-**Limitations**: Reads the recorded date, not whether the recommendation is still the best.
+**Record**: Cases passed over a fixed set of registry dates, including edge dates. Cannot see: Reads the recorded date, not whether the recommendation is still the best.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -134,14 +132,21 @@
 **Solution ids**:
 - [research-freshness-reader](#research-freshness-reader) (Research Freshness Reader)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when each area's research age is read correctly and areas older than 90 days are named stale, over a fixed set of registry dates including edge dates.", "scripted-check": "Promise: the age read from the recorded date, and stale named after 90 days. One script per registry date, edge dates included. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.stay_current] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI3](../../../SPECS.md#hi3) (Always current)
 
 **Command**: esoi run stay_current --impl registry_scan
 
 **Parent metric ids**:
-- [metric-model-tier-chooser](../../model_plumbing/model_tier_chooser/SPECS.md#metric-model-tier-chooser) (Tier default by the tier's own public metric)
-- [metric-learning](../SPECS.md#metric-learning) (Research kept current and done as a review)
+- [metric-model-tier-chooser](../../model_plumbing/model_tier_chooser/SPECS.md#metric-model-tier-chooser)
+- [metric-learning](../SPECS.md#metric-learning)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

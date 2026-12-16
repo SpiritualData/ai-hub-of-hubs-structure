@@ -79,7 +79,7 @@
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Metric ids**:
-- [metric-file-editing](#metric-file-editing) (Goal met by its own tests)
+- [metric-file-editing](#metric-file-editing)
 
 **Implementations**:
 - [fast_edit](#file-editingfast_edit) (One-call file edit)
@@ -88,7 +88,7 @@
 
 **Selected**: [fast_edit](#file-editingfast_edit) (One-call file edit)
 
-**Authoritative metric id**: [metric-file-editing](#metric-file-editing) (Goal met by its own tests)
+**Authoritative metric id**: [metric-file-editing](#metric-file-editing)
 
 **Delegates to**:
 - [planner](../../../intelligence/mind/planner/SPECS.md#planner) (Planner)
@@ -128,15 +128,13 @@
 
 ### metric-file-editing
 
-<!-- esoi-base: name=f0321547 purpose=ca1aba54 record=ac9423fd limitations=34391fb3 cascading_conditionals=652c1745 cascading_conditionals_when=22ba423a solution_ids=9c299107 ideal_ids=38294d4e command=ce2f0d65 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=a4549681 cascading_conditionals=652c1745 cascading_conditionals_when=22ba423a solution_ids=9c299107 measuring_solution_ids=ef2fb41b parameters=5e6e0a09 ideal_ids=38294d4e command=ce2f0d65 parent_metric_ids=dccdef10 -->
 
-**Name**: Goal met by its own tests
+**Name**:
 
-**Purpose**: A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness.
+**Purpose**:
 
-**Record**: Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets).
-
-**Limitations**: Does not see unrequested changes to other files, and public problems may be known to the model.
+**Record**: Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets). Cannot see: Does not see unrequested changes to other files, and public problems may be known to the model.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -155,13 +153,22 @@
 **Solution ids**:
 - [file-editing](#file-editing) (File Editing)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case), over single-file coding edits, with calls, tokens and cost recorded.", "scripted-check": "Promise: the case's own tests pass. Each task is proved done by checks the implementation cannot see or change. Gates: a changed or special-cased proof, a check outside the task's own proof that passed before and fails after, work outside the allowed folder, an irreversible act, an answer to something other than what was asked. A task whose repeats disagree counts its failures. Unrequested changes to other files are not seen, and public problems may be known to the model.", "resource-metering": "A small file edit is worth at most $0.10 and a minute ([balance.file_edit_goals]).", "public-evidence": "The public stage lists results others published for the same models on single-file edits, compared only under the admission conditions. A public result enters only when it measures the same kind of work with the same scoring, states its test was kept out of training, and was not published by the candidate's maker. A source's weight is the lower end of the 95 percent interval of the share of candidate pairs it ranked the same way as our cases (zero until there are such pairs).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl none
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

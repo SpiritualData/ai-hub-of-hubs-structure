@@ -12,7 +12,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: representatives, guidance, prioritization, feedback-learning, goal-completion, decision-check
 - Entry call: `hubofhubs.run("response-quality", ...)`
 - Selected implementation: Links held to their evidence (`evidence_check`)
-- Metric: Judgements that land where the asker's own would
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
 
 ### Top implementations of Response Quality
@@ -27,7 +27,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** Judgements that land where the asker's own would. Ensures a judgement of a piece of work lands where the asker's own judgement would, on the asker's own criteria, so it can stand in for theirs.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Judgements that land where the asker's own would (`metric-response-quality`): Ensures a judgement of a piece of work lands where the asker's own judgement would, on the asker's own criteria, so it can stand in for theirs. (leader `date_arithmetic`, 15 of 15 cases)
+- Real measurement (`metric-response-quality`): Measure every implementation as it is truly used. (leader `date_arithmetic`, 15 of 15 cases)
 
 ## Problems
 

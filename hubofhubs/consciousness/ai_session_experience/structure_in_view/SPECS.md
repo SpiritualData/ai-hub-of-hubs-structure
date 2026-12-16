@@ -103,7 +103,7 @@
 - [hideal-structure-is-in-view-and-detail-is-one-action-away](#hideal-structure-is-in-view-and-detail-is-one-action-away) (Structure in view, detail one action away)
 
 **Metric ids**:
-- [metric-structure-in-view](#metric-structure-in-view) (Right solution per sub-agent, detail only when opened)
+- [metric-structure-in-view](#metric-structure-in-view)
 
 **Implementations**:
 - [event_tree](#structure-in-viewevent_tree) (Agents arranged by solution, records read on request)
@@ -113,7 +113,7 @@
 
 **Selected**: [event_tree](#structure-in-viewevent_tree) (Agents arranged by solution, records read on request)
 
-**Authoritative metric id**: [metric-structure-in-view](#metric-structure-in-view) (Right solution per sub-agent, detail only when opened)
+**Authoritative metric id**: [metric-structure-in-view](#metric-structure-in-view)
 
 **Delegates to**:
 - none
@@ -163,15 +163,13 @@
 
 ### metric-structure-in-view
 
-<!-- esoi-base: name=61f44aac purpose=162c8ec3 record=062c115f limitations=45fbfb91 cascading_conditionals=d4756a61 cascading_conditionals_when=93c6e56d solution_ids=ab0d1faf ideal_ids=c77b5227 command=653a3957 parent_metric_ids=f9f40583 -->
+<!-- esoi-base: record=48bc0a5b cascading_conditionals=d4756a61 cascading_conditionals_when=93c6e56d solution_ids=ab0d1faf measuring_solution_ids=3fbb6d3b parameters=7eab541b ideal_ids=c77b5227 command=653a3957 parent_metric_ids=f9f40583 -->
 
-**Name**: Right solution per sub-agent, detail only when opened
+**Name**:
 
-**Purpose**: The tree shows each sub-agent on the solution it works on in the right hierarchy, stays free of field detail until a solution is opened, then carries that solution's named fields and connections, and an unknown solution is handled.
+**Purpose**:
 
-**Record**: One number: the share of scripted cases right, balanced with time by [balance.structure_in_view]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/structure_in_view/build_cases.py): hierarchy (the nesting of solutions, including a sub-agent with no solution and two agents on one solution), agent (the solution each sub-agent is on, its state and latest activity), collapsed (no detail and none of the records' field text in the data), expanded (purpose, approach, metric and latest value, selected implementation and milestones; problems, ideals and delegates with their fields; only the opened node) and unknown (a solution id the records lack, with and without records). All free: events and a small invented set of records are written by hand.
-
-**Limitations**: The records are a few invented rows, so it shows the rules hold, not that a real session's tree is clear; whether a person finds the right level of detail is the later stage. It cannot see a solution the AI works on with no agent reporting it.
+**Record**: One number: the share of scripted cases right, balanced with time by [balance.structure_in_view]; weights and budgets fixed in esoi.toml before any arm was scored. Kinds of case (evaluation/structure_in_view/build_cases.py): hierarchy (the nesting of solutions, including a sub-agent with no solution and two agents on one solution), agent (the solution each sub-agent is on, its state and latest activity), collapsed (no detail and none of the records' field text in the data), expanded (purpose, approach, metric and latest value, selected implementation and milestones; problems, ideals and delegates with their fields; only the opened node) and unknown (a solution id the records lack, with and without records). All free: events and a small invented set of records are written by hand. Cannot see: The records are a few invented rows, so it shows the rules hold, not that a real session's tree is clear; whether a person finds the right level of detail is the later stage. It cannot see a solution the AI works on with no agent reporting it.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -186,13 +184,20 @@
 **Solution ids**:
 - [structure-in-view](#structure-in-view) (Structure In View)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the tree shows each sub-agent on the solution it works on in the right hierarchy, carries no field detail until a solution is opened, carries that solution's named fields and connections only for the opened node, and handles an unknown solution.", "scripted-check": "Promise: the structure view contract. One script per kind of case (hierarchy, agent, collapsed, expanded, unknown), over a small invented set of records written by hand. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.structure_in_view] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-structure-is-in-view-and-detail-is-one-action-away](#hideal-structure-is-in-view-and-detail-is-one-action-away) (Structure in view, detail one action away)
 
 **Command**: esoi run structure_in_view --impl event_tree
 
 **Parent metric ids**:
-- [metric-ai-session-experience](../../SPECS.md#metric-ai-session-experience) (Scripted sessions right on every surface, with the structure in view)
+- [metric-ai-session-experience](../../SPECS.md#metric-ai-session-experience)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

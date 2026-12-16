@@ -47,7 +47,7 @@
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
 
 **Metric ids**:
-- [metric-metric-upkeep](#metric-metric-upkeep) (Metric states and intermediates are right)
+- [metric-metric-upkeep](#metric-metric-upkeep)
 
 **Implementations**:
 - [record_fields](#metric-upkeeprecord_fields) (Record fields)
@@ -56,7 +56,7 @@
 
 **Selected**: [record_fields](#metric-upkeeprecord_fields) (Record fields)
 
-**Authoritative metric id**: [metric-metric-upkeep](#metric-metric-upkeep) (Metric states and intermediates are right)
+**Authoritative metric id**: [metric-metric-upkeep](#metric-metric-upkeep)
 
 **Delegates to**:
 - [esoi-application](../esoi_application/SPECS.md#esoi-application) (ESOI Application)
@@ -95,15 +95,13 @@
 
 ### metric-metric-upkeep
 
-<!-- esoi-base: name=66400059 purpose=0dc34cbf record=f9e8017d limitations=ab5ba4c6 cascading_conditionals=d0d53fab cascading_conditionals_when=168863b4 solution_ids=70b8304d ideal_ids=bd0f7f38 parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=ec8cab04 cascading_conditionals=d0d53fab cascading_conditionals_when=168863b4 solution_ids=70b8304d measuring_solution_ids=ef3edf3e parameters=79709ede ideal_ids=bd0f7f38 parent_metric_ids=22b78ed3 -->
 
-**Name**: Metric states and intermediates are right
+**Name**:
 
-**Purpose**: A metric's state matches what its fields say, a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.
+**Purpose**:
 
-**Record**: The share of the unit-test cases (hubofhubs/intelligence/critical_thinking/metric_upkeep/tests) whose actions equal what is expected: the four states, a read recorded, an intermediate added after agreement, refused on disagreement, reused on repeat.
-
-**Limitations**: The cases are written and generic; whether an intermediate metric helps a real milestone is measured by the consumer's progress cases.
+**Record**: The share of the unit-test cases (hubofhubs/intelligence/critical_thinking/metric_upkeep/tests) whose actions equal what is expected: the four states, a read recorded, an intermediate added after agreement, refused on disagreement, reused on repeat. Cannot see: The cases are written and generic; whether an intermediate metric helps a real milestone is measured by the consumer's progress cases.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -112,11 +110,17 @@
 **Solution ids**:
 - [metric-upkeep](#metric-upkeep) (Metric Upkeep)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "A case passes when its actions equal what is expected: a metric's state matches what its fields say (the four states), a reading is recorded once, and an intermediate metric is added once, only when the check agrees it tracks the parent's done test.", "scripted-check": "Promises: the four states; a read recorded; an intermediate added after agreement, refused on disagreement and reused on repeat. The scripts are the unit tests in hubofhubs/intelligence/critical_thinking/metric_upkeep/tests. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-every-request-has-a-target](../SPECS.md#hideal-every-request-has-a-target) (Every request has a target)
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

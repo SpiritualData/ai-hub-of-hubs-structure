@@ -325,7 +325,7 @@
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Metric ids**:
-- [metric-model-plumbing](#metric-model-plumbing) (Model asked at the tier, within the budget)
+- [metric-model-plumbing](#metric-model-plumbing)
 
 **Implementations**:
 - [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
@@ -334,7 +334,7 @@
 
 **Selected**: [model_plumbing](model_plumbing/SPECS.md#model_plumbing) (Asking a model through one measured path)
 
-**Authoritative metric id**: [metric-model-plumbing](#metric-model-plumbing) (Model asked at the tier, within the budget)
+**Authoritative metric id**: [metric-model-plumbing](#metric-model-plumbing)
 
 **Delegates to**:
 - [model-tier-chooser](model_plumbing/model_tier_chooser/SPECS.md#model-tier-chooser) (Model Tier Chooser)
@@ -392,7 +392,7 @@
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Metric ids**:
-- [metric-the-science](#metric-the-science) (Research question finds its paper)
+- [metric-the-science](#metric-the-science)
 
 **Implementations**:
 - [openalex](science/SPECS.md#the-scienceopenalex) (OpenAlex keyword search)
@@ -406,7 +406,7 @@
 
 **Selected**: [openalex_semantic](science/SPECS.md#the-scienceopenalex_semantic) (OpenAlex semantic search)
 
-**Authoritative metric id**: [metric-the-science](#metric-the-science) (Research question finds its paper)
+**Authoritative metric id**: [metric-the-science](#metric-the-science)
 
 **Delegates to**:
 - [web-search](tools/web_search/SPECS.md#web-search) (Web Search)
@@ -458,12 +458,12 @@
 - [hideal-the-outside-is-adopted-by-measurement](#hideal-the-outside-is-adopted-by-measurement) (The best of the outside is in use)
 
 **Metric ids**:
-- [metric-the-tools](#metric-the-tools) (The best integration of each category is chosen)
-- [metric-connection-config-share](tools/SPECS.md#metric-connection-config-share) (Share of connections that need no code)
-- [metric-integration-added-with-zero-code](tools/SPECS.md#metric-integration-added-with-zero-code) (Integration added with zero code)
-- [metric-integration-served-by-combined-hubs](tools/SPECS.md#metric-integration-served-by-combined-hubs) (Integration served by combined hubs)
-- [metric-integration-availability-lag](tools/SPECS.md#metric-integration-availability-lag) (Integration available within the weekly refresh)
-- [metric-integration-credential-isolation](tools/SPECS.md#metric-integration-credential-isolation) (Integration credentials stay with their user)
+- [metric-the-tools](#metric-the-tools)
+- [metric-connection-config-share](tools/SPECS.md#metric-connection-config-share)
+- [metric-integration-added-with-zero-code](tools/SPECS.md#metric-integration-added-with-zero-code)
+- [metric-integration-served-by-combined-hubs](tools/SPECS.md#metric-integration-served-by-combined-hubs)
+- [metric-integration-availability-lag](tools/SPECS.md#metric-integration-availability-lag)
+- [metric-integration-credential-isolation](tools/SPECS.md#metric-integration-credential-isolation)
 
 **Implementations**:
 - [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
@@ -472,7 +472,7 @@
 
 **Selected**: [tools](tools/SPECS.md#tools) (Using the tools of the outside world)
 
-**Authoritative metric id**: [metric-the-tools](#metric-the-tools) (The best integration of each category is chosen)
+**Authoritative metric id**: [metric-the-tools](#metric-the-tools)
 
 **Delegates to**:
 - [hands](../body/hands/SPECS.md#hands) (Hands)
@@ -525,14 +525,14 @@
 - [hideal-what-changed-is-what-was-meant](built_world/SPECS.md#hideal-what-changed-is-what-was-meant) (Changes that match the request)
 
 **Metric ids**:
-- [metric-built-world](#metric-built-world) (What changed in a built world matches what must and must not change)
+- [metric-built-world](#metric-built-world)
 
 **Implementations**:
 - [built_world](built_world/SPECS.md#built_world) (Standing in for the world a request acts on)
 
 **Selected**: [built_world](built_world/SPECS.md#built_world) (Standing in for the world a request acts on)
 
-**Authoritative metric id**: [metric-built-world](#metric-built-world) (What changed in a built world matches what must and must not change)
+**Authoritative metric id**: [metric-built-world](#metric-built-world)
 
 **Change driver**: outside systems
 
@@ -568,15 +568,13 @@
 
 ### metric-model-plumbing
 
-<!-- esoi-base: name=e8bfcc15 purpose=6680653b record=650b4ea9 limitations=e0278147 cascading_conditionals=4a64665a cascading_conditionals_when=942dabb5 solution_ids=a154addd ideal_ids=f52f1be1 command=898ee60b parent_metric_ids=9a16955d -->
+<!-- esoi-base: record=8f87f8f9 cascading_conditionals=4a64665a cascading_conditionals_when=942dabb5 solution_ids=a154addd measuring_solution_ids=3fbb6d3b parameters=56947b8d ideal_ids=f52f1be1 command=898ee60b parent_metric_ids=9a16955d -->
 
-**Name**: Model asked at the tier, within the budget
+**Name**:
 
-**Purpose**: A question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question.
+**Purpose**:
 
-**Record**: Thirty written tier cases against a recording provider (evaluation/model_call) and the budget cases of hubofhubs/world/model_plumbing/tests/test_models_via_provider.py.
-
-**Limitations**: Checks the call, not that the answer is any good.
+**Record**: Thirty written tier cases against a recording provider (evaluation/model_call) and the budget cases of hubofhubs/world/model_plumbing/tests/test_models_via_provider.py. Cannot see: Checks the call, not that the answer is any good.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -585,13 +583,20 @@
 **Solution ids**:
 - [model-plumbing](#model-plumbing) (Model Plumbing)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when a question asked at a tier is answered by the model that tier names, and the goal record's model calls are spent one per question. Thirty written tier cases against a recording provider and the budget cases of hubofhubs/world/model_plumbing/tests/test_models_via_provider.py.", "scripted-check": "Promises: the tier names the model; one model call per question. One script per tier case, against a recording provider. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.model_call] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI4](../SPECS.md#hi4) (Swappable parts)
 
 **Command**: esoi run model_call --impl model_plumbing
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+- [metric-the-world](../SPECS.md#metric-the-world)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -599,15 +604,13 @@
 
 ### metric-the-science
 
-<!-- esoi-base: name=01110b2e purpose=8cf01a02 record=39129a93 limitations=cd249c3b cascading_conditionals=fb097247 cascading_conditionals_when=fb22dcf1 solution_ids=ba4f5e73 ideal_ids=38294d4e command=48ef7005 parent_metric_ids=9a16955d -->
+<!-- esoi-base: record=c1689100 cascading_conditionals=fb097247 cascading_conditionals_when=fb22dcf1 solution_ids=ba4f5e73 measuring_solution_ids=0277f39e parameters=b0e88562 ideal_ids=38294d4e command=48ef7005 parent_metric_ids=9a16955d -->
 
-**Name**: Research question finds its paper
+**Name**:
 
-**Purpose**: The paper that answers a research question is among the observations an arm returns.
+**Purpose**:
 
-**Record**: Cases passed over LitSearch questions, matched by exact title.
-
-**Limitations**: A title printed differently is missed, and a summary that names the paper is counted as found.
+**Record**: Cases passed over LitSearch questions, matched by exact title. Cannot see: A title printed differently is missed, and a summary that names the paper is counted as found.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -624,13 +627,21 @@
 **Solution ids**:
 - [the-science](#the-science) (Science)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the paper that answers a research question is among the observations an arm returns, matched by exact title, over LitSearch questions. A title printed differently is missed, and a summary that names the paper is counted as found.", "reference-set-check": "Needed item: the one paper the question's answer is in, by exact title; forbidden items: none; the cap is the observations an arm returns. The item cap is the most items the step that uses the set can take in, from that step's own limit. Gate: an item the asker may not see comes back. Some questions need nothing, and any item returned for them fails the question.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`.", "resource-metering": "Per case at most $0.01 and 30 seconds ([balance.know_the_world] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+- [metric-the-world](../SPECS.md#metric-the-world)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -638,15 +649,13 @@
 
 ### metric-the-tools
 
-<!-- esoi-base: name=0e1dfdca purpose=6b06a643 record=31e1865e limitations=d5e8034b cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=24b21775 ideal_ids=218dc476 parent_metric_ids=9a16955d -->
+<!-- esoi-base: record=31e1865e cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=24b21775 measuring_solution_ids=554efb0d parameters=519714fd ideal_ids=218dc476 parent_metric_ids=9a16955d -->
 
-**Name**: The best integration of each category is chosen
+**Name**:
 
-**Purpose**: The best integration of each category is chosen by measurement.
+**Purpose**:
 
 **Record**: The best integration of each category is chosen by measurement. Draft: no cases or runs exist yet.
-
-**Limitations**: A draft: it names what to measure, and no cases are written yet.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -659,11 +668,16 @@
 **Solution ids**:
 - [the-tools](#the-tools) (Tools)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended pass rule: the best integration of each category is chosen by measurement."}
+
 **Ideal ids**:
 - [hideal-tools-chosen-by-category](#hideal-tools-chosen-by-category) (The best tool for each kind of task)
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+- [metric-the-world](../SPECS.md#metric-the-world)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -671,15 +685,13 @@
 
 ### metric-built-world
 
-<!-- esoi-base: name=75ced0cb purpose=7127466f record=4b78c588 limitations=3bbb38c4 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
+<!-- esoi-base: record=7469ad67 cascading_conditionals=b138bf67 cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 measuring_solution_ids=ef3edf3e parameters=f3ba60aa ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
 
-**Name**: What changed in a built world matches what must and must not change
+**Name**:
 
-**Purpose**: What a request changes in the world built for it matches what must change and nothing that must not.
+**Purpose**:
 
-**Record**: What a request changes in the world built for it matches what must change and nothing that must not. Draft: no cases or runs exist yet.
-
-**Limitations**: A draft: it names what to measure, and no cases are written yet. A request that needs a real outside system is measured only against its stand-in.
+**Record**: What a request changes in the world built for it matches what must change and nothing that must not. Draft: no cases or runs exist yet. Cannot see: A request that needs a real outside system is measured only against recorded responses.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -692,11 +704,17 @@
 **Solution ids**:
 - [built-world](#built-world) (Built World)
 
+**Measuring solution ids**:
+- [measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Draft, no cases or runs yet. Intended pass rule: what a request changes in the world built for it matches what must change and nothing that must not.", "scripted-check": "Promise: the changes the built state shows equal the expected changes and include no forbidden change. No scripts are written yet. A request that needs a real outside system is measured only against recorded responses."}
+
 **Ideal ids**:
 - [hideal-what-changed-is-what-was-meant](built_world/SPECS.md#hideal-what-changed-is-what-was-meant) (Changes that match the request)
 
 **Parent metric ids**:
-- [metric-the-world](../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+- [metric-the-world](../SPECS.md#metric-the-world)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

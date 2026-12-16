@@ -12,7 +12,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 - Delegates to: context-retriever
 - Entry call: `hubofhubs.run("focus-context", ...)`
 - Selected implementation: Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`)
-- Metric: The person's own notes reach the brief, little else, nothing outside the scope
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Focus Context
@@ -25,7 +25,7 @@ Part of [Finding and preparing information for the Mind](../README.md)
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** The person's own notes reach the brief, little else, nothing outside the scope. The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- The person's own notes reach the brief, little else, nothing outside the scope (`metric-focus-context`): The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing. What the judge is shown is scored too: a request is justified a number of pages of candidates (one for a request nothing bears on, two for one standing note, three for the focus, four for ten relevant notes), reviewing more costs score and a standing note the review stops short of is missed recall. (leader `llm_judged_focus_context`, 48 of 52 cases)
+- Real measurement (`metric-focus-context`): Measure every implementation as it is truly used. (leader `llm_judged_focus_context`, 48 of 52 cases)
 
 ## Problems
 

@@ -60,10 +60,10 @@
 - [hideal-best-in-circumstance-with-variants](../../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 
 **Metric ids**:
-- [metric-learning](#metric-learning) (Research kept current and done as a review)
-- [metric-public-stage-sourced-and-triangulated](#metric-public-stage-sourced-and-triangulated) (Public stage sourced and triangulated)
-- [metric-best-in-circumstance-with-variants](#metric-best-in-circumstance-with-variants) (Best in circumstance with variants)
-- [metric-research-recorded-and-reused](#metric-research-recorded-and-reused) (Research recorded and reused)
+- [metric-learning](#metric-learning)
+- [metric-public-stage-sourced-and-triangulated](#metric-public-stage-sourced-and-triangulated)
+- [metric-best-in-circumstance-with-variants](#metric-best-in-circumstance-with-variants)
+- [metric-research-recorded-and-reused](#metric-research-recorded-and-reused)
 
 **Implementations**:
 - [registry_research](#learningregistry_research) (Stale areas and one search)
@@ -74,7 +74,7 @@
 
 **Selected**: [systematic_review](#learningsystematic_review) (Systematic review)
 
-**Authoritative metric id**: [metric-learning](#metric-learning) (Research kept current and done as a review)
+**Authoritative metric id**: [metric-learning](#metric-learning)
 
 **Delegates to**:
 - [research-freshness-reader](research_freshness_reader/SPECS.md#research-freshness-reader) (Research Freshness Reader)
@@ -164,15 +164,13 @@
 
 ### metric-learning
 
-<!-- esoi-base: name=44d5ea18 purpose=776c407d record=3e98a213 limitations=2507c229 cascading_conditionals=3de98323 cascading_conditionals_when=0542e0c2 solution_ids=edd95740 ideal_ids=6faded02 command=c5f413a9 parent_metric_ids=9a16955d -->
+<!-- esoi-base: record=e24f31e1 cascading_conditionals=3de98323 cascading_conditionals_when=0542e0c2 solution_ids=edd95740 measuring_solution_ids=4a14eb78 parameters=fb48a15c ideal_ids=6faded02 command=c5f413a9 parent_metric_ids=9a16955d -->
 
-**Name**: Research kept current and done as a review
+**Name**:
 
-**Purpose**: Every research area is inside its refresh window, and every knowledge search the hub does is a review whose record has the parts its size requires.
+**Purpose**:
 
-**Record**: Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat.
-
-**Limitations**: Scripted fake results show the arm applies the rules, not that its answers are right on the real web; the real stages read one and then three real reviews by hand.
+**Record**: Share of review cases passed over fixed fake search results (record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date), with the freshness of each seat. Cannot see: Scripted fake results show the arm applies the rules, not that its answers are right on the real web; the real stages read one and then three real reviews by hand.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -185,13 +183,20 @@
 **Solution ids**:
 - [learning](#learning) (Learning)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when a review's record has the parts its size requires over fixed fake search results: record parts, counted exclusions with reasons, grades by the rule, unknowns, a decision per candidate, the applied part, the revisit date; with the freshness of each seat recorded. Every research area is inside its refresh window, and every knowledge search the hub does is a review.", "scripted-check": "Promises: the knowledge search standard's parts and the refresh window. One script per case over fixed fake results, which show the arm applies the rules, not that its answers are right on the real web. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "when-metrics-are-run": "The real stages read one and then three real reviews by hand; the spend bound for one run is not set."}
+
 **Ideal ids**:
 - [HI3](../../SPECS.md#hi3) (Always current)
 
 **Command**: esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research
 
 **Parent metric ids**:
-- [metric-the-world](../../SPECS.md#metric-the-world) (Outside tasks passed for their cost)
+- [metric-the-world](../../SPECS.md#metric-the-world)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -199,11 +204,11 @@
 
 ### metric-public-stage-sourced-and-triangulated
 
-<!-- esoi-base: name=83e0fc64 purpose=e743b232 record=b43d89d0 cascading_conditionals=4a64665a cascading_conditionals_when=79151a53 solution_ids=edd95740 ideal_ids=42bd65ff command=1c8838cd parent_metric_ids=f10323c0 -->
+<!-- esoi-base: record=b43d89d0 cascading_conditionals=4a64665a cascading_conditionals_when=79151a53 solution_ids=edd95740 measuring_solution_ids=b1e1a721 parameters=a8b12d89 ideal_ids=42bd65ff command=1c8838cd parent_metric_ids=f10323c0 -->
 
-**Name**: Public stage sourced and triangulated
+**Name**:
 
-**Purpose**: A public evaluation stage is used only when its source is named and at least two independent public results agree with it.
+**Purpose**:
 
 **Record**: The share of public stages with a named source and a second independent confirming result.
 
@@ -214,25 +219,32 @@
 **Solution ids**:
 - [learning](#learning) (Learning)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "The result is the share of public stages with a named source and a second independent confirming result. A public evaluation stage is used only when its source is named and at least two independent public results agree with it.", "public-evidence": "Admitted sources: public evaluations with a named source; a stage is used only when at least two independent public results agree with it. The unit tests in tests/test_public_benchmarks.py check the rule.", "scripted-check": "Promise: no public stage is used without a named source and a confirming result. The script is tests/test_public_benchmarks.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-common-sense-metrics-with-sourced-stages](../../SPECS.md#hideal-common-sense-metrics-with-sourced-stages) (Common-sense metrics, sourced stages)
 
 **Command**: python3 -m pytest tests/test_public_benchmarks.py
 
 **Parent metric ids**:
-- [metric-learning](#metric-learning) (Research kept current and done as a review)
+- [metric-learning](#metric-learning)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Expiration.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
 
 ### metric-best-in-circumstance-with-variants
 
-<!-- esoi-base: name=c48a1291 purpose=97b5f756 record=22935234 cascading_conditionals=4a64665a cascading_conditionals_when=4b9b85be solution_ids=edd95740 ideal_ids=d9b8770d command=7b7f07ed parent_metric_ids=f10323c0 -->
+<!-- esoi-base: record=22935234 cascading_conditionals=4a64665a cascading_conditionals_when=4b9b85be solution_ids=edd95740 measuring_solution_ids=ef3edf3e parameters=f22f41c4 ideal_ids=d9b8770d command=7b7f07ed parent_metric_ids=f10323c0 -->
 
-**Name**: Best in circumstance with variants
+**Name**:
 
-**Purpose**: The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases.
+**Purpose**:
 
 **Record**: Winners recorded per circumstance, and variants run beside their base on the same cases.
 
@@ -243,29 +255,33 @@
 **Solution ids**:
 - [learning](#learning) (Learning)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "The winner of a seat is recorded per circumstance, with variants of a part compared on the same cases. Result: the winners recorded per circumstance and the variants run beside their base on the same cases.", "scripted-check": "Promise: a winner is recorded per circumstance and a variant is run beside its base on the same cases. The script is hubofhubs/world/tests/test_tiers.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [hideal-best-in-circumstance-with-variants](../../SPECS.md#hideal-best-in-circumstance-with-variants) (Best in each circumstance, with variants)
 
 **Command**: python3 -m pytest hubofhubs/world/tests/test_tiers.py
 
 **Parent metric ids**:
-- [metric-learning](#metric-learning) (Research kept current and done as a review)
+- [metric-learning](#metric-learning)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
-> Not filled in (add a line such as `**Limitations**: text` to fill one): Limitations, Expiration.
+> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
 
 ### metric-research-recorded-and-reused
 
-<!-- esoi-base: name=64c9ae6b purpose=ebfc8c57 record=1ec46d31 limitations=4cacb0e4 cascading_conditionals=4a64665a cascading_conditionals_when=517a0f8e solution_ids=edd95740 ideal_ids=6faded02 command=37c79c16 parent_metric_ids=f10323c0 -->
+<!-- esoi-base: record=1beef14f cascading_conditionals=4a64665a cascading_conditionals_when=517a0f8e solution_ids=edd95740 measuring_solution_ids=f3971400 parameters=ef3cb8dc ideal_ids=6faded02 command=37c79c16 parent_metric_ids=f10323c0 -->
 
-**Name**: Research recorded and reused
+**Name**:
 
-**Purpose**: Research done while answering is kept in the structure and found again: a first question leaves a complete investigation linked to the solution it serves, with its findings as knowledge of that solution and one context item; a related question later finds it and reuses it with no new search; a stale or smaller one has only its gap searched and is updated in place; an unrelated question, a quick fact and another request's fenced research are left alone.
+**Purpose**:
 
-**Record**: Share of cases passed, each case weighing the same, read from the stores after the run (investigation files, knowledge files, context items) and the counted searches; the searches made on the reuse cases are reported as the cost saved.
-
-**Limitations**: Scripted fake search results and a scripted judge show the arm records and reuses by its rules, not that a real judge picks the right earlier investigation on real questions; the real stages are a replay on a real consumer's chat.
+**Record**: Share of cases passed, each case weighing the same, read from the stores after the run (investigation files, knowledge files, context items) and the counted searches; the searches made on the reuse cases are reported as the cost saved. Cannot see: Scripted fake search results and a fixed judge reply show the arm records and reuses by its rules, not that a real judge picks the right earlier investigation on real questions; the real stages are a replay on a real consumer's chat.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -274,13 +290,21 @@
 **Solution ids**:
 - [learning](#learning) (Learning)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes, each case weighing the same, when the stores read after the run show the right outcome: a first question leaves a complete investigation linked to the solution it serves, with its findings as knowledge of that solution and one context item; a related question later finds it and reuses it with no new search; a stale or smaller one has only its gap searched and is updated in place; an unrelated question, a quick fact and another request's fenced research are left alone. The searches made on the reuse cases are reported as the cost saved.", "scripted-check": "Promises: the record is complete and linked; reuse costs no new search; a gap is updated in place; unrelated work is left alone. Read from the investigation files, knowledge files and context items, with scripted fake search results and a fixed judge reply. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "real-use-replay": "The real stages are a replay on a real consumer's chat; none is recorded yet.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.research_recorded] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI3](../../SPECS.md#hi3) (Always current)
 
 **Command**: esoi run research_recorded --impl systematic_review; esoi run research_recorded --impl recorded_research
 
 **Parent metric ids**:
-- [metric-learning](#metric-learning) (Research kept current and done as a review)
+- [metric-learning](#metric-learning)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

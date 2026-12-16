@@ -12,7 +12,7 @@ Part of [The long view across requests](../README.md)
 - Delegates to: metric-translation, guidance, prioritization
 - Entry call: `hubofhubs.run("live-objectives", '')`
 - Selected implementation: Rolled-up hierarchy and word placement (`rolled_up`)
-- Metric: An objective persists until it is met
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Objectives
@@ -22,7 +22,7 @@ Part of [The long view across requests](../README.md)
 | 1 | Rolled-up hierarchy and word placement (`rolled_up`) | score 1.00 (20 of 20 cases) | free | selected |
 | 2 | Flat list (`flat_list`) | score 0.58 (8 of 20 cases) | free |  |
 
-**How it is scored:** An objective persists until it is met. An objective persists and progress is checked against its done-standard.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- An objective persists until it is met (`metric-live-objectives`): An objective persists and progress is checked against its done-standard. (leader `rolled_up`, 20 of 20 cases)
+- Real measurement (`metric-live-objectives`): Measure every implementation as it is truly used. (leader `rolled_up`, 20 of 20 cases)
 
 ## Where to go next
 

@@ -51,8 +51,8 @@
 - [hideal-each-solution-considered-on-its-own-records](../SPECS.md#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
 **Metric ids**:
-- [metric-solution-passes](#metric-solution-passes) (Record-held answers reached and followed)
-- [metric-solution-passes-work-outcome](#metric-solution-passes-work-outcome) (Work done right because each touched solution was considered, at a priced cost)
+- [metric-solution-passes](#metric-solution-passes)
+- [metric-solution-passes-work-outcome](#metric-solution-passes-work-outcome)
 
 **Implementations**:
 - [network_passes](#solution-passesnetwork_passes) (Network passes)
@@ -61,7 +61,7 @@
 
 **Selected**: [network_passes](#solution-passesnetwork_passes) (Network passes)
 
-**Authoritative metric id**: [metric-solution-passes](#metric-solution-passes) (Record-held answers reached and followed)
+**Authoritative metric id**: [metric-solution-passes](#metric-solution-passes)
 
 **Delegates to**:
 - [model-plumbing](../../../world/SPECS.md#model-plumbing) (Model Plumbing)
@@ -98,15 +98,13 @@
 
 ### metric-solution-passes
 
-<!-- esoi-base: name=5a6ce8cf purpose=20564f4d record=bd5b02da limitations=7f4537e3 cascading_conditionals=6b307775 cascading_conditionals_when=d106beb4 solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: record=3f95b0b4 cascading_conditionals=6b307775 cascading_conditionals_when=d106beb4 solution_ids=6e76c1b2 measuring_solution_ids=3fbc0071 parameters=0d746610 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=22b78ed3 -->
 
-**Name**: Record-held answers reached and followed
+**Name**:
 
-**Purpose**: Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it.
+**Purpose**:
 
-**Record**: Per arm and knowledge mode (retrieved, all, none), the share of flow cases (evaluation/solution_passes) whose deciding record is in a considered solution's prompt (free) and whose pass cites it and reaches the expected verdict (real), with calls per case.
-
-**Limitations**: The cases are written on the hub's own public records; a consumer's records may hold the deciding fact in a shape no case has.
+**Record**: Per arm and knowledge mode (retrieved, all, none), the share of flow cases (evaluation/solution_passes) whose deciding record is in a considered solution's prompt (free) and whose pass cites it and reaches the expected verdict (real), with calls per case. Cannot see: The cases are written on the hub's own public records; a consumer's records may hold the deciding fact in a shape no case has.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -119,13 +117,20 @@
 **Solution ids**:
 - [solution-passes](#solution-passes) (Solution Passes)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when the deciding record is in a considered solution's prompt (free stage) and the pass cites it and reaches the expected verdict (real stage), per arm and knowledge mode (retrieved, all, none), with calls per case.", "reference-set-check": "Needed item: the record that decides the case's answer; forbidden items: none; the cap is the pass's prompt limit. The item cap is the most items the step that uses the set can take in, from that step's own limit. Gate: an item the asker may not see comes back. Some questions need nothing, and any item returned for them fails the question.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-each-solution-considered-on-its-own-records](../SPECS.md#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
 **Command**: esoi run solution_passes --impl network_passes
 
 **Parent metric ids**:
-- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking) (Requests held to their measure by judgements that hold)
+- [metric-critical-thinking](../../SPECS.md#metric-critical-thinking)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -133,15 +138,13 @@
 
 ### metric-solution-passes-work-outcome
 
-<!-- esoi-base: name=0d9ef4a5 purpose=88101803 record=b9a01f6f limitations=8d2c532e cascading_conditionals=6b307775 cascading_conditionals_when=2a5d852f solution_ids=6e76c1b2 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=470a1561 -->
+<!-- esoi-base: record=455342eb cascading_conditionals=6b307775 cascading_conditionals_when=2a5d852f solution_ids=6e76c1b2 measuring_solution_ids=1cf3c42f parameters=8b3e9391 ideal_ids=46e4c6e7 command=8948579e parent_metric_ids=470a1561 -->
 
-**Name**: Work done right because each touched solution was considered, at a priced cost
+**Name**:
 
-**Purpose**: When a piece of work's right result depends on a record a solution's network holds, the work's output uses that record and reaches the right result; when the work concerns no solution, consideration adds nothing; and what that costs in time and model calls is priced in the same number.
+**Purpose**:
 
-**Record**: Per arm (off, always on, gated on), one number fixed before any arm was run: score = B - 0.5 N - 0.1 L - 0.1 K. B: the share of work cases (evaluation/solution_passes kind work, requests to do or change something whose right result a held record decides) whose work output meets every requirement of its case, each requirement counted met only with a quote the code finds in the output (the quote-checked rubric judge, never the writer). N: the share of abstain cases (work no solution concerns) where the arm added anything to the work's brief (a card, a block, a call). L: the arm's added seconds per work case, 0.25 of the median plus 0.75 of the p90, over 600 (ten minutes is what a work run may take: latency on a work path is priced far below a chat reply's). K: the arm's added model calls per case over 40. Gate (not the score): quick chat turns run no consideration, so the BAD-01..12 chat quality must stay within its own off-arm run-to-run range.
-
-**Limitations**: The work cases are on the hub's public records and a cheap worker stands in for the deep agent, so the output is a statement of the change, not the change made; a case's requirements say what the right result is, so a new kind of deciding record needs a new case; the abstain cases are few.
+**Record**: Per arm (off, always on, gated on), one number fixed before any arm was run: score = B - 0.5 N - 0.1 L - 0.1 K. B: the share of work cases (evaluation/solution_passes kind work, requests to do or change something whose right result a held record decides) whose work output meets every requirement of its case, each requirement counted met only with a quote the code finds in the output (the quote-checked rubric judge, never the writer). N: the share of abstain cases (work no solution concerns) where the arm added anything to the work's brief (a card, a block, a call). L: the arm's added seconds per work case, 0.25 of the median plus 0.75 of the p90, over 600 (ten minutes is what a work run may take: latency on a work path is priced far below a chat reply's). K: the arm's added model calls per case over 40. Gate (not the score): quick chat turns run no consideration, so the BAD-01..12 chat quality must stay within its own off-arm run-to-run range. Cannot see: The work cases are on the hub's public records and a cheap worker stands in for the deep agent, so the output is a statement of the change, not the change made; a case's requirements say what the right result is, so a new kind of deciding record needs a new case; the abstain cases are few.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -154,13 +157,22 @@
 **Solution ids**:
 - [solution-passes](#solution-passes) (Solution Passes)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [response-quality](../response_quality/SPECS.md#response-quality) (Response Quality)
+- [decision-check](../decision_check/SPECS.md#decision-check) (Decision Check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "Per arm (off, always on, gated on) one number fixed before any arm was run: score = B - 0.5 N - 0.1 L - 0.1 K. B is the share of work cases whose output meets every requirement; N the share of abstain cases where the arm added anything to the work's brief; L the added seconds per work case over 600; K the added model calls per case over 40. Gate: quick chat turns run no consideration.", "response-quality": "A rubric judge, never the writer, reads each work output; a requirement counts met only with a quote the code finds in the output. A cheap worker stands in for the deep agent, so the output is a statement of the change, not the change made.", "decision-check": "A breach of the chat-turn gate found by the judge counts only after a second, different pinned model reads the same case and agrees.", "resource-metering": "Latency on a work path is priced far below a chat reply's: ten minutes is what a work run may take (the 600 above), and 40 added model calls the most per case.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-each-solution-considered-on-its-own-records](../SPECS.md#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
 **Command**: esoi run solution_passes --impl network_passes
 
 **Parent metric ids**:
-- [metric-solution-passes](#metric-solution-passes) (Record-held answers reached and followed)
+- [metric-solution-passes](#metric-solution-passes)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

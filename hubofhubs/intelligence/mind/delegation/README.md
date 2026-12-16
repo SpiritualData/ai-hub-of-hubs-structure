@@ -12,14 +12,14 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Delegates to: planner, goal-completion, the-tools
 - Entry call: `hubofhubs.run("delegation", {'pieces': [], 'authority': {}})`
 - Selected implementation: Route to Tools and Science (`to_tools`)
-- Metric: Handoffs keep authority, budget and cancellation
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Delegation
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Handoffs keep authority, budget and cancellation. A piece goes to its worker only with the authority, within the budget and while the request is not cancelled; otherwise it is refused with the reason, and a stop reaches the worker's own hook.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Handoffs keep authority, budget and cancellation (`metric-work-delegation`): A piece goes to its worker only with the authority, within the budget and while the request is not cancelled; otherwise it is refused with the reason, and a stop reaches the worker's own hook.
+- Real measurement (`metric-work-delegation`): Measure every implementation as it is truly used.
 
 ## Problems
 

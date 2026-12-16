@@ -12,7 +12,7 @@ Part of [Adapting to the humans the system works with](../README.md)
 - Delegates to: esoi-application, representatives, judgment-calls
 - Entry call: `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})`
 - Selected implementation: Scoped record edit (`scoped_record_edit`)
-- Metric: A correction given once is followed afterwards
+- Metric: none yet
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../ai_session_experience/acp_agent/tests/test_acp_agent.py) and 191 more
 
 ### Top implementations of Feedback Learning
@@ -22,7 +22,7 @@ Part of [Adapting to the humans the system works with](../README.md)
 | 1 | Scoped record edit (`scoped_record_edit`) | 100% (19 of 19 cases) | free | selected |
 | 2 | Kept note (`kept_note`) | 0% (0 of 19 cases) | n/a |  |
 
-**How it is scored:** A correction given once is followed afterwards.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- A correction given once is followed afterwards (`metric-feedback-learning`): A correction given once is followed afterwards. (leader `scoped_record_edit`, 19 of 19 cases)
+- Real measurement (`metric-feedback-learning`): Measure every implementation as it is truly used. (leader `scoped_record_edit`, 19 of 19 cases)
 
 ## Where to go next
 

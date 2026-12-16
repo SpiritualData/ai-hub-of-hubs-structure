@@ -228,7 +228,7 @@
 - [hideal-the-ai-knows-which-goals-matter-most](#hideal-the-ai-knows-which-goals-matter-most) (The AI knows which goals matter most)
 
 **Metric ids**:
-- [metric-human-prioritization](#metric-human-prioritization) (Work, asks and milestones in the order the stated rules give)
+- [metric-human-prioritization](#metric-human-prioritization)
 
 **Implementations**:
 - [stated_fields](#prioritizationstated_fields) (Stated and carried fields)
@@ -238,7 +238,7 @@
 
 **Selected**: [stated_fields](#prioritizationstated_fields) (Stated and carried fields)
 
-**Authoritative metric id**: [metric-human-prioritization](#metric-human-prioritization) (Work, asks and milestones in the order the stated rules give)
+**Authoritative metric id**: [metric-human-prioritization](#metric-human-prioritization)
 
 **Delegates to**:
 - [representatives](../representatives/SPECS.md#representatives) (Representatives)
@@ -300,15 +300,13 @@
 
 ### metric-human-prioritization
 
-<!-- esoi-base: name=767aa652 purpose=b03673a2 record=dcd9b3b5 limitations=c8b180de cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=c7dbbdcb ideal_ids=6634f7db command=4c926ec2 parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: record=1af62900 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=c7dbbdcb measuring_solution_ids=df7138e5 parameters=ccbe7d1e ideal_ids=6634f7db command=4c926ec2 parent_metric_ids=d1dab7d3 -->
 
-**Name**: Work, asks and milestones in the order the stated rules give
+**Name**:
 
-**Purpose**: The three things that compete for a person's attention (the work the AI starts unasked, the asks it puts to the person and the person's solution milestones) come back in the order the rules a person states or the data carries give for each.
+**Purpose**:
 
-**Record**: Invented, neutral cases that each exercise one generic rule (the person's own rank, nearest deadline, oldest ask, people waiting, time since a nudge, blocked items, and what the person stated: kind order, explicit order, deferral, feedback, not-before, only some kinds); two more families, each source-tagged as an invented rule: asks (what answering unblocks, deadline, effort, time since the person was last asked, the person's order first, a batch limit) and goals, which are solution milestones (what a milestone unblocks, target time, met or ended held back, no metric value ordered the same, what the person said about a solution or intent); a consumer's own ordering rules are scored by the consumer's own arm over cases built on this metric; one number: the share of cases whose whole order equals the reviewed order, balanced with cost and time by [balance.prioritization], weights and budgets fixed before any arm was scored. Mean pairwise agreement is in the details. First stage (free, before building more): the arm as it was before the asks and milestone signals failed about half of the new cases, and an arm that orders only by what an item unblocks failed most of the new cases and every earlier one, so no separate unblock-only arm was built and the field-reading arm was extended.
-
-**Limitations**: Few cases, all invented to exercise one rule each, so a rule that only a real system's data shows is not measured here; weights derived from implied priorities are not yet compared with what a person confirms. The asks and milestone cases were written after the arm that reads their fields, so a pass shows the rules hold, not that the rules are the right ones for a person; they are checked against what a person confirms only when a consumer's cases are added.
+**Record**: Invented, neutral cases that each exercise one generic rule (the person's own rank, nearest deadline, oldest ask, people waiting, time since a nudge, blocked items, and what the person stated: kind order, explicit order, deferral, feedback, not-before, only some kinds); two more families, each source-tagged as an invented rule: asks (what answering unblocks, deadline, effort, time since the person was last asked, the person's order first, a batch limit) and goals, which are solution milestones (what a milestone unblocks, target time, met or ended held back, no metric value ordered the same, what the person said about a solution or intent); a consumer's own ordering rules are scored by the consumer's own arm over cases built on this metric; one number: the share of cases whose whole order equals the reviewed order, balanced with cost and time by [balance.prioritization], weights and budgets fixed before any arm was scored. Mean pairwise agreement is in the details. First stage (free, before building more): the arm as it was before the asks and milestone signals failed about half of the new cases, and an arm that orders only by what an item unblocks failed most of the new cases and every earlier one, so no separate unblock-only arm was built and the field-reading arm was extended. Cannot see: Few cases, all invented to exercise one rule each, so a rule that only a real system's data shows is not measured here; weights derived from implied priorities are not yet compared with what a person confirms. The asks and milestone cases were written after the arm that reads their fields, so a pass shows the rules hold, not that the rules are the right ones for a person; they are checked against what a person confirms only when a consumer's cases are added.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -317,13 +315,20 @@
 **Solution ids**:
 - [prioritization](#prioritization) (Prioritization)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the whole order equals the reviewed order that the rules a person states, or the data carries, give for the work the AI starts unasked, the asks it puts to the person and the person's solution milestones.", "labelled-answer-check": "The reviewed order of each invented neutral case, each exercising one rule (the person's own rank, nearest deadline, oldest ask, people waiting, time since a nudge, blocked items, what the person stated), and the asks and goals families, source-tagged as invented rules. A consumer's own ordering rules are scored by the consumer's own arm over cases built on this metric.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.prioritization] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-implied-priorities-reach-esoi](#hideal-implied-priorities-reach-esoi) (Effort follows what the person cares about)
 
 **Command**: esoi run prioritization --impl stated_fields; esoi run prioritization --impl as_given
 
 **Parent metric ids**:
-- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness) (People asked as they would want)
+- [metric-the-consciousness](../../SPECS.md#metric-the-consciousness)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

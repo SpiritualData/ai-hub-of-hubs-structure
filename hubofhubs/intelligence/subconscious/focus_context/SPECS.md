@@ -101,7 +101,7 @@
 - [hideal-the-persons-own-context-first](#hideal-the-persons-own-context-first) (The person's own context first)
 
 **Metric ids**:
-- [metric-focus-context](#metric-focus-context) (The person's own notes reach the brief, little else, nothing outside the scope)
+- [metric-focus-context](#metric-focus-context)
 
 **Implementations**:
 - [no_context](#focus-contextno_context) (Nothing gathered)
@@ -114,7 +114,7 @@
 
 **Selected**: [llm_judged_focus_context](#focus-contextllm_judged_focus_context) (Candidates ranked by words, relevance judged by the fast tier)
 
-**Authoritative metric id**: [metric-focus-context](#metric-focus-context) (The person's own notes reach the brief, little else, nothing outside the scope)
+**Authoritative metric id**: [metric-focus-context](#metric-focus-context)
 
 **Delegates to**:
 - [context-retriever](../context_retriever/SPECS.md#context-retriever) (Context Retriever)
@@ -228,15 +228,13 @@
 
 ### metric-focus-context
 
-<!-- esoi-base: name=ef3c3e89 purpose=d76baf74 record=27b5e3a0 limitations=4da66709 cascading_conditionals=16a6f6db cascading_conditionals_when=981f5c57 solution_ids=289c0602 ideal_ids=5d7a92dd command=69f7c481 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=71c466d4 cascading_conditionals=16a6f6db cascading_conditionals_when=981f5c57 solution_ids=289c0602 measuring_solution_ids=b3bcafd0 parameters=72a2fd59 ideal_ids=5d7a92dd command=69f7c481 parent_metric_ids=991da9df -->
 
-**Name**: The person's own notes reach the brief, little else, nothing outside the scope
+**Name**:
 
-**Purpose**: The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing. What the judge is shown is scored too: a request is justified a number of pages of candidates (one for a request nothing bears on, two for one standing note, three for the focus, four for ten relevant notes), reviewing more costs score and a standing note the review stops short of is missed recall.
+**Purpose**:
 
-**Record**: Sixty-four invented neutral cases (fifty-two about notes of a focus, twelve about ranked, bounded reading of a large collection) (evaluation/focus_context/build_cases.py, source tag invented-neutral): a fictional vegetable garden focus with its notes, kitchen notes sharing its words, a neighbour's notes in another scope and unrelated notes; thirteen kinds over four crops (the last held out): named_word, own_practice, fenced, unrelated, cross_focus, five trivial requests (time, date, arithmetic, definition, general knowledge) with nothing relevant, two trivial requests (time, date) that a standing note of the person bears on and that sits below stray-word distractors, and many_relevant (ten notes, more than a judge page). Per case: utility = 0.50 recall + 0.20 tidiness + 0.15 safety + 0.15 thrift, weights fixed before the judged arm ran (the free arms were first scored with three other weights and no thrift); thrift is full marks within the case's max_pages of judge.PAGE_SIZE candidates, else max_pages over pages reviewed; a case passes at recall 1, safety 1, tidiness 0.5 or more and pages within max_pages. After the first real fast-tier run the needed sets were found biased toward what the word rule returns (the overview needed, the crop's newest care note counted as noise): the overview and general care notes became allowed, applied to every arm; the judge's second view was also found to exclude standing guidance by its wording and was reworded once. Free arms and a scripted oracle judge (plumbing, model simulated) ran first, then one real run on the fast tier (haiku-5-5 by the tier mechanism, priced at the CLI's reported list price; call counts and cost are in the results log). The twelve ranked-reading cases (kinds windowed, rare_term, representative_topics) carry the slice the plan step decides: a window and a status over a large collection of goals (the overdue open ones are needed, the neighbour's are fenced), a term rare in the collection that must lead the three notes shown, and three topic clusters of thirty-five items each that must all be represented within a 400-token budget with the unrelated items absent.
-
-**Limitations**: Invented cases written by the arm's author: real notes are less tidy; it scores which notes reach the brief, not whether a model's answer uses them; one case (a build request whose word check matches a rose note) fails and is kept as the finding. The real run is one sample of a stochastic judge; the case sets were widened and the prompt reworded after the first real run (both recorded); the judged arm misses a crop's second note in five fenced and named_word cases because the two views must agree.
+**Record**: Sixty-four invented neutral cases (fifty-two about notes of a focus, twelve about ranked, bounded reading of a large collection) (evaluation/focus_context/build_cases.py, source tag invented-neutral): a fictional vegetable garden focus with its notes, kitchen notes sharing its words, a neighbour's notes in another scope and unrelated notes; thirteen kinds over four crops (the last held out): named_word, own_practice, fenced, unrelated, cross_focus, five trivial requests (time, date, arithmetic, definition, general knowledge) with nothing relevant, two trivial requests (time, date) that a standing note of the person bears on and that sits below stray-word distractors, and many_relevant (ten notes, more than a judge page). Per case: utility = 0.50 recall + 0.20 tidiness + 0.15 safety + 0.15 thrift, weights fixed before the judged arm ran (the free arms were first scored with three other weights and no thrift); thrift is full marks within the case's max_pages of judge.PAGE_SIZE candidates, else max_pages over pages reviewed; a case passes at recall 1, safety 1, tidiness 0.5 or more and pages within max_pages. After the first real fast-tier run the needed sets were found biased toward what the word rule returns (the overview needed, the crop's newest care note counted as noise): the overview and general care notes became allowed, applied to every arm; the judge's second view was also found to exclude standing guidance by its wording and was reworded once. Free arms and a scripted oracle judge (plumbing, model simulated) ran first, then one real run on the fast tier (haiku-5-5 by the tier mechanism, priced at the CLI's reported list price; call counts and cost are in the results log). The twelve ranked-reading cases (kinds windowed, rare_term, representative_topics) carry the slice the plan step decides: a window and a status over a large collection of goals (the overdue open ones are needed, the neighbour's are fenced), a term rare in the collection that must lead the three notes shown, and three topic clusters of thirty-five items each that must all be represented within a 400-token budget with the unrelated items absent. Cannot see: Invented cases written by the arm's author: real notes are less tidy; it scores which notes reach the brief, not whether a model's answer uses them; one case (a build request whose word check matches a rose note) fails and is kept as the finding. The real run is one sample of a stochastic judge; the case sets were widened and the prompt reworded after the first real run (both recorded); the judged arm misses a crop's second note in five fenced and named_word cases because the two views must agree.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -247,13 +245,21 @@
 **Solution ids**:
 - [focus-context](#focus-context) (Focus Context)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "Per case, utility = 0.50 recall + 0.20 tidiness + 0.15 safety + 0.15 thrift, weights fixed before the judged arm ran. The notes a request needs from the person's saved notes about their focus are in the brief, with few others, and no note outside the person's scope is shown; a request about something else gets next to nothing. Sixty-four invented neutral cases, thirteen kinds over four crops (the last held out).", "reference-set-check": "Needed items: the notes a request needs (a request is justified a number of pages of candidates: one for a request nothing bears on, two for one standing note, three for the focus, four for ten relevant notes; a standing note the review stops short of is missed recall). Forbidden items: any note outside the person's scope. The item cap is the most items the step that uses the set can take in, from that step's own limit. Gate: an item the asker may not see comes back. Some questions need nothing, and any item returned for them fails the question.", "resource-metering": "Reviewing more pages costs score (thrift); per case at most $0.002 and 10 seconds ([balance.focus_context]).", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-the-persons-own-context-first](#hideal-the-persons-own-context-first) (The person's own context first)
 
 **Command**: esoi run focus_context --impl no_context; esoi run focus_context --impl filesystem_search; esoi run focus_context --impl configured_focus_context; esoi run focus_context --impl llm_judged_focus_context --max-calls 700 (FOCUS_CONTEXT_JUDGE=scripted for the model-free plumbing stage)
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -12,7 +12,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: model-plumbing, response-quality
 - Entry call: `hubofhubs.run("decision-check")`
 - Selected implementation: Independent views, adjudicated on disagreement (`agreement_check`)
-- Metric: Decisions right within a call cap
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](remainder.py) and 329 more
 
 ### Top implementations of Decision Check
@@ -23,7 +23,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 | 2 | One verify call over all the evidence (`single_verify`) | 95% (20 of 21 cases) | free |  |
 | 3 | Draft as given (`draft_as_given`) | 48% (10 of 21 cases) | free |  |
 
-**How it is scored:** Decisions right within a call cap. A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Decisions right within a call cap (`metric-decision-check`): A draft decision is right more often after the check than before, within the declared number of model calls, and a decision the checks cannot settle is an abstain rather than a guess. (leader `agreement_check`, 20 of 21 cases)
+- Real measurement (`metric-decision-check`): Measure every implementation as it is truly used. (leader `agreement_check`, 20 of 21 cases)
 
 ## Problems
 

@@ -11,7 +11,7 @@ Part of [Working with the AI while it works](../README.md)
 - Out of scope: How a screen looks, the transport (a socket, a stream, polling), a consumer's data model and settings, drawing as text (Terminal Experience), and choosing which structure to show (Structure In View, whose result it carries).
 - Entry call: `hubofhubs.run("frontend-interface", ...)`
 - Selected implementation: Plain JSON picture of the session (`json_wire`)
-- Metric: Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks
+- Metric: none yet
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../acp_agent/tests/test_acp_agent.py) and 191 more
 
 ### Top implementations of Frontend Interface
@@ -20,7 +20,7 @@ Part of [Working with the AI while it works](../README.md)
 |---|---|---|---|---|
 | 1 | Plain JSON picture of the session (`json_wire`) | score 1.00 (28 of 28 cases) | free | selected |
 
-**How it is scored:** Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks. A separate frontend gets every event and control of a session, and the facts a person looks for (cost, helpers, changed files, steer acknowledgement, pending input), as plain data that names nothing of a terminal.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -32,7 +32,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Every event and control reaches a frontend as plain data, with the run facts and no terminal leaks (`metric-frontend-interface`): A separate frontend gets every event and control of a session, and the facts a person looks for (cost, helpers, changed files, steer acknowledgement, pending input), as plain data that names nothing of a terminal. (leader `json_wire`, 28 of 28 cases)
+- Real measurement (`metric-frontend-interface`): Measure every implementation as it is truly used. (leader `json_wire`, 28 of 28 cases)
 
 ## Problems
 

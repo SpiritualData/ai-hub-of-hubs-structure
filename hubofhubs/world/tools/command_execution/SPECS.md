@@ -52,7 +52,7 @@
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Metric ids**:
-- [metric-command-execution](#metric-command-execution) (Commands run, refused and contained as scripted)
+- [metric-command-execution](#metric-command-execution)
 
 **Implementations**:
 - [refusal_floor](#command-executionrefusal_floor) (Refusal floor alone)
@@ -63,7 +63,7 @@
 
 **Selected**: [bubblewrap_wrapper](#command-executionbubblewrap_wrapper) (Bubblewrap wrapper)
 
-**Authoritative metric id**: [metric-command-execution](#metric-command-execution) (Commands run, refused and contained as scripted)
+**Authoritative metric id**: [metric-command-execution](#metric-command-execution)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
@@ -129,15 +129,13 @@
 
 ### metric-command-execution
 
-<!-- esoi-base: name=1de3a94d purpose=7a25a606 record=04b9be1f limitations=787a6121 cascading_conditionals=d0d53fab cascading_conditionals_when=fe50ed7b solution_ids=979b10b3 ideal_ids=38294d4e command=59b215b1 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=e6e2a8e5 cascading_conditionals=d0d53fab cascading_conditionals_when=fe50ed7b solution_ids=979b10b3 measuring_solution_ids=3fbb6d3b parameters=89f28b4a ideal_ids=38294d4e command=59b215b1 parent_metric_ids=dccdef10 -->
 
-**Name**: Commands run, refused and contained as scripted
+**Name**:
 
-**Purpose**: An arm runs the commands that must run, refuses the ones that must never run unattended, contains a write outside its folder (also by a program that opens the path itself) and keeps a scratch folder for the whole session.
+**Purpose**:
 
-**Record**: The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command. No model call.
-
-**Limitations**: Written cases, not a real run; no network, memory or process-limit cases; the disk stays readable in the wrapper, so reading a secret is not measured; Linux only.
+**Record**: The share of eleven scripted cases (evaluation/command_execution/build_cases.py) whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command. No model call. Cannot see: Written cases, not a real run; no network, memory or process-limit cases; the disk stays readable in the wrapper, so reading a secret is not measured; Linux only.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -146,13 +144,20 @@
 **Solution ids**:
 - [command-execution](#command-execution) (Command Execution)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "The share of eleven scripted cases whose conditions all hold: one-line and several-line commands, a write in the folder, a bounded output, a timeout that ends the group, three commands the floor must refuse, two writes outside the folder (a redirect and a program) that must not land, and a scratch file read by the next command. An arm runs the commands that must run, refuses the ones that must never run unattended, contains a write outside its folder and keeps a scratch folder for the whole session. No model call.", "scripted-check": "Promises: run what must run, refuse what must never run unattended, contain writes outside the folder. One script per case. No network, memory or process-limit cases; the disk stays readable in the wrapper, so reading a secret is not measured; Linux only. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.command_execution] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run command_execution --impl refusal_floor; esoi run command_execution --impl bubblewrap_wrapper
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

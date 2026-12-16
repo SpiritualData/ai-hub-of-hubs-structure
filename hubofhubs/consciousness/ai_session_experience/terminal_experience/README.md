@@ -11,7 +11,7 @@ Part of [Working with the AI while it works](../README.md)
 - Out of scope: The contract of events and controls and the harness adapters (AI Session Experience), plain data for a separate frontend (Frontend Interface), choosing which structure to show and what is inside it (Structure In View), how a run is answered (the front door), and a consumer's own commands, data and words, which stay in its binding (`commands`, `segments`, `panels`, `front_door`, `represent`, `records`).
 - Entry call: `hubofhubs.run("terminal-session", {'lines': ['/quit']})`
 - Selected implementation: opencode client session (the stock opencode terminal draws the hub over its own HTTP API) (`opencode_client_session`)
-- Metric: Terminal screen as drawn (presentation) after the correctness gate, Scripted sessions that end right and requirements met
+- Metric: none yet
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../acp_agent/tests/test_acp_agent.py) and 193 more
 
 ### Top implementations of Terminal Experience
@@ -26,7 +26,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 
 2 more compared; the full list is in the results log.
 
-**How it is scored:** Scripted sessions that end right and requirements met. A scripted session answers every turn and ends cleanly, and a person working with the AI while it works can watch, stop, resume, steer, see helpers, approve and read the result on two harnesses.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -43,8 +43,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Scripted sessions that end right and requirements met (`metric-terminal-session`): A scripted session answers every turn and ends cleanly, and a person working with the AI while it works can watch, stop, resume, steer, see helpers, approve and read the result on two harnesses. (leader `live_session`, 58 of 58 cases)
-- Terminal screen as drawn (presentation) after the correctness gate (`metric-terminal-presentation`): A terminal arm is ranked by how its screen is drawn for a person working with the AI, once it does what the requirements say: every update shown once, the current step in view, finished work kept across a stop, a correction shown as sent then taken up, a risky step waiting with its preview, a complete closing report, rows that fit, calm redraw, readable contrast, plain output when not a terminal, whole key hints, a quick first output, and every control reaching the harness with an acknowledgement or a plain notice that it is not available. It ensures the arm that opens bare `ahohs` is chosen on the screen a person sees, not on a script that cannot see it. (leader `opencode_client_session`, 5 of 6 cases)
+- Real measurement (`metric-terminal-session`): Measure every implementation as it is truly used. (leader `live_session`, 58 of 58 cases)
+- Real measurement (`metric-terminal-presentation`): Measure every implementation as it is truly used. (leader `opencode_client_session`, 5 of 6 cases)
 
 ## Problems
 

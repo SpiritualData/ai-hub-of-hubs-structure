@@ -5,6 +5,9 @@
 
 **Go to**: [Overview of this folder](README.md) · Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/SPECS.md#hub-of-hubs)
 
+**Sub-intents**:
+- [measuring_methods](integrity/measuring_methods/SPECS.md#measuring_methods) (Naming the ways of measuring that the hub's metrics use)
+
 ## Intent
 
 ### self

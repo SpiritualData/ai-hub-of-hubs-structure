@@ -54,7 +54,7 @@
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Metric ids**:
-- [metric-vendor-model-caller](#metric-vendor-model-caller) (Provider failover)
+- [metric-vendor-model-caller](#metric-vendor-model-caller)
 
 **Implementations**:
 - [anthropic](#vendor-model-calleranthropic) (Anthropic provider)
@@ -68,7 +68,7 @@
 
 **Selected**: [multi_provider](#vendor-model-callermulti_provider) (Multi-provider router)
 
-**Authoritative metric id**: [metric-vendor-model-caller](#metric-vendor-model-caller) (Provider failover)
+**Authoritative metric id**: [metric-vendor-model-caller](#metric-vendor-model-caller)
 
 **Delegates to**:
 - [model-tier-chooser](../model_tier_chooser/SPECS.md#model-tier-chooser) (Model Tier Chooser)
@@ -197,15 +197,13 @@
 
 ### metric-vendor-model-caller
 
-<!-- esoi-base: name=2953b4f7 purpose=c30d992a record=eace8269 limitations=f4b7b945 cascading_conditionals=fc3dd0ae cascading_conditionals_when=39677ec2 solution_ids=9f13165c ideal_ids=f52f1be1 command=9951232c parent_metric_ids=1dcde1d4 -->
+<!-- esoi-base: record=48c5dd7c cascading_conditionals=fc3dd0ae cascading_conditionals_when=39677ec2 solution_ids=9f13165c measuring_solution_ids=3fbb6d3b parameters=a5153c45 ideal_ids=f52f1be1 command=9951232c parent_metric_ids=1dcde1d4 -->
 
-**Name**: Provider failover
+**Name**:
 
-**Purpose**: A call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden.
+**Purpose**:
 
-**Record**: Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key.
-
-**Limitations**: Fake providers use the vendors' published error wordings; a vendor that changes its wording is not seen until the cases are updated.
+**Record**: Cases passed over 30 recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key. Cannot see: Fake providers use the vendors' published error wordings; a vendor that changes its wording is not seen until the cases are updated.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -216,14 +214,21 @@
 **Solution ids**:
 - [vendor-model-caller](#vendor-model-caller) (Vendor Model Caller)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when a call is still answered when the primary provider fails, and a failure that is not the provider's (a bad request, a bad key) is raised, not hidden. Thirty recorded provider failures (billing, quota, timeout, outage, none) against fake providers: no model, no network, no key.", "scripted-check": "Promises: failover on a provider failure; a bad request or key is raised. One script per recorded failure; fake providers use the vendors' published error wordings, so a vendor that changes its wording is not seen until the cases are updated. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.provider_failover] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
 **Command**: esoi run provider_failover --impl multi_provider
 
 **Parent metric ids**:
-- [metric-model-plumbing](../../SPECS.md#metric-model-plumbing) (Model asked at the tier, within the budget)
-- [metric-cards-from-files](../../../intelligence/subconscious/local_file_context/cards_from_files/SPECS.md#metric-cards-from-files) (Balanced score of a builder's cards on file-finding, topic and orientation ca...)
+- [metric-model-plumbing](../../SPECS.md#metric-model-plumbing)
+- [metric-cards-from-files](../../../intelligence/subconscious/local_file_context/cards_from_files/SPECS.md#metric-cards-from-files)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

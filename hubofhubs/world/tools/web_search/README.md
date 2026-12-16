@@ -12,7 +12,7 @@ Part of [Using the tools of the outside world](../README.md)
 - Delegates to: the-science
 - Entry call: `hubofhubs.run("web-search", 'latest Rust version')`
 - Selected implementation: Gemini grounding (`gemini`)
-- Metric: Search finds the source
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of Web Search
@@ -22,7 +22,7 @@ Part of [Using the tools of the outside world](../README.md)
 | 1 | Gemini grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 | selected |
 | 2 | Provider-native search (`provider`) | 30% (12 of 40 cases) | $0.0001 |  |
 
-**How it is scored:** Search finds the source. A top-five search hit comes from a page or site that holds the answer to a factual question.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -39,7 +39,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Search finds the source (`metric-web-search`): A top-five search hit comes from a page or site that holds the answer to a factual question. (leader `gemini`, 32 of 40 cases)
+- Real measurement (`metric-web-search`): Measure every implementation as it is truly used. (leader `gemini`, 32 of 40 cases)
 
 ## Where to go next
 

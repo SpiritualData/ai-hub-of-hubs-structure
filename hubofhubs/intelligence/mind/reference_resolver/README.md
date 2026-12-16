@@ -12,7 +12,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Delegates to: model-plumbing
 - Entry call: `hubofhubs.run("resolve-a-reference", ...)`
 - Selected implementation: Id and exact match (`exact_match`)
-- Metric: References settled without a wrong match
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Resolve a Reference
@@ -22,7 +22,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 | 1 | Id and exact match (`exact_match`) | 88% (28 of 32 cases) | free | selected |
 | 2 | Most shared words (`shared_words`) | 62% (20 of 32 cases) | free |  |
 
-**How it is scored:** References settled without a wrong match. A phrase is tied to the candidate it refers to, and to none when it refers to none of them.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- References settled without a wrong match (`metric-resolve-a-reference`): A phrase is tied to the candidate it refers to, and to none when it refers to none of them. (leader `exact_match`, 28 of 32 cases)
+- Real measurement (`metric-resolve-a-reference`): Measure every implementation as it is truly used. (leader `exact_match`, 28 of 32 cases)
 
 ## Problems
 

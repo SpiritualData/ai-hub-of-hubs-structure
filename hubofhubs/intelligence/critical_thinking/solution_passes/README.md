@@ -12,7 +12,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: model-plumbing
 - Entry call: `hubofhubs.run("solution-passes", ...)`
 - Selected implementation: Network passes (`network_passes`)
-- Metric: Record-held answers reached and followed, Work done right because each touched solution was considered, at a priced cost
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
 
 ### Top implementations of Solution Passes
@@ -21,7 +21,7 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 |---|---|---|---|---|
 | 1 | Network passes (`network_passes`) | 91% (10 of 11 cases) | free | selected |
 
-**How it is scored:** Record-held answers reached and followed. Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -32,8 +32,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Record-held answers reached and followed (`metric-solution-passes`): Where the right answer to a request depends on a record the consumer's network holds, that record reaches the pass of the solution it belongs to and the pass's verdict follows it. (leader `network_passes`, 10 of 11 cases)
-- Work done right because each touched solution was considered, at a priced cost (`metric-solution-passes-work-outcome`): When a piece of work's right result depends on a record a solution's network holds, the work's output uses that record and reaches the right result; when the work concerns no solution, consideration adds nothing; and what that costs in time and model calls is priced in the same number. (leader `network_passes`, 10 of 11 cases)
+- Real measurement (`metric-solution-passes`): Measure every implementation as it is truly used. (leader `network_passes`, 10 of 11 cases)
+- Real measurement (`metric-solution-passes-work-outcome`): Measure every implementation as it is truly used. (leader `network_passes`, 10 of 11 cases)
 
 ## Where to go next
 

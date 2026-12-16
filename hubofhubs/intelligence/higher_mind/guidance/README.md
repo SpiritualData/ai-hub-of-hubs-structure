@@ -12,7 +12,7 @@ Part of [The long view across requests](../README.md)
 - Delegates to: planner, representatives, prioritization
 - Entry call: `hubofhubs.run("guidance", ...)`
 - Selected implementation: Rule gate (`rule_gate`)
-- Metric: A nudge that helps the Planner
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Guidance
@@ -23,7 +23,7 @@ Part of [The long view across requests](../README.md)
 | 2 | Overlap only (`overlap_only`) | score 0.59 (10 of 24 cases) | free |  |
 | 3 | Always nudge (`always_nudge`) | score 0.47 (6 of 24 cases) | free |  |
 
-**How it is scored:** A nudge that helps the Planner. A nudge is infrequent and moves the Planner toward the longer-term outcome.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -36,7 +36,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome. (leader `rule_gate`, 24 of 24 cases)
+- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used. (leader `rule_gate`, 24 of 24 cases)
 
 ## Where to go next
 

@@ -22,9 +22,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Entry call | Selected implementation | Metric |
 |---|---|---|---|---|
-| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | `hubofhubs.run("guidance", ...)` | Rule gate (`rule_gate`) | A nudge that helps the Planner |
-| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})` | File recall (`file_recall`) | A later request uses what an earlier one learned |
-| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | `hubofhubs.run("live-objectives", '')` | Rolled-up hierarchy and word placement (`rolled_up`) | An objective persists until it is met |
+| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | `hubofhubs.run("guidance", ...)` | Rule gate (`rule_gate`) | none yet |
+| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})` | File recall (`file_recall`) | none yet |
+| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | `hubofhubs.run("live-objectives", '')` | Rolled-up hierarchy and word placement (`rolled_up`) | none yet |
 
 ## Problems and ideals
 
@@ -34,9 +34,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Metrics and their leaders
 
-- A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome.: leader `rule_gate`, 24 of 24 cases
-- A later request uses what an earlier one learned (`metric-long-term-memory`): A later request can use what an earlier one learned.: leader `file_recall`, 24 of 25 cases
-- An objective persists until it is met (`metric-live-objectives`): An objective persists and progress is checked against its done-standard.: leader `rolled_up`, 20 of 20 cases
+- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used.: leader `rule_gate`, 24 of 24 cases
+- Real measurement (`metric-long-term-memory`): Measure every implementation as it is truly used.: leader `file_recall`, 24 of 25 cases
+- Real measurement (`metric-live-objectives`): Measure every implementation as it is truly used.: leader `rolled_up`, 20 of 20 cases
 
 ## Where to go next
 
@@ -59,9 +59,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 | Solution | Handle | Selected | Metric |
 |---|---|---|---|
-| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | Rule gate (`rule_gate`) | A nudge that helps the Planner |
-| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | File recall (`file_recall`) | A later request uses what an earlier one learned |
-| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | Rolled-up hierarchy and word placement (`rolled_up`) | An objective persists until it is met |
+| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | Rule gate (`rule_gate`) | none yet |
+| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | File recall (`file_recall`) | none yet |
+| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | Rolled-up hierarchy and word placement (`rolled_up`) | none yet |
 
 ### Implementations
 
@@ -79,9 +79,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ### Metrics
 
-- A nudge that helps the Planner (`metric-planner-guidance`): A nudge is infrequent and moves the Planner toward the longer-term outcome.; `esoi run guidance --impl rule_gate; esoi run guidance --impl overlap_only; esoi run guidance --impl always_nudge`
-- A later request uses what an earlier one learned (`metric-long-term-memory`): A later request can use what an earlier one learned.; `esoi run long_term_memory --impl file_recall; esoi run long_term_memory --impl card_store_recall; esoi run long_term_memory --impl recent_window`
-- An objective persists until it is met (`metric-live-objectives`): An objective persists and progress is checked against its done-standard.; `esoi run live_objectives --impl rolled_up; esoi run live_objectives --impl flat_list`
+- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used.; `esoi run guidance --impl rule_gate; esoi run guidance --impl overlap_only; esoi run guidance --impl always_nudge`
+- Real measurement (`metric-long-term-memory`): Measure every implementation as it is truly used.; `esoi run long_term_memory --impl file_recall; esoi run long_term_memory --impl card_store_recall; esoi run long_term_memory --impl recent_window`
+- Real measurement (`metric-live-objectives`): Measure every implementation as it is truly used.; `esoi run live_objectives --impl rolled_up; esoi run live_objectives --impl flat_list`
 
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

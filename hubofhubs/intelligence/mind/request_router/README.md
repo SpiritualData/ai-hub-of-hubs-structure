@@ -12,7 +12,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Delegates to: planner, model-plumbing
 - Entry call: `hubofhubs.run("route-a-request", ...)`
 - Selected implementation: One cheap classifier call (`single_classifier`)
-- Metric: Requests routed to what they ask for
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Route a Request
@@ -23,7 +23,7 @@ Part of [What the Mind sees and does for one request](../README.md)
 | 2 | Always information (`majority_floor`) | 28% (16 of 57 cases) | free |  |
 | 3 | Route read off the plan (`plan_derived`) | 28% (16 of 57 cases) | free |  |
 
-**How it is scored:** Requests routed to what they ask for. Each request goes to the route a reader says it asks for: information, act, draft or clarify.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -38,7 +38,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Requests routed to what they ask for (`metric-route-a-request`): Each request goes to the route a reader says it asks for: information, act, draft or clarify. (leader `single_classifier`, 57 of 57 cases)
+- Real measurement (`metric-route-a-request`): Measure every implementation as it is truly used. (leader `single_classifier`, 57 of 57 cases)
 
 ## Problems
 

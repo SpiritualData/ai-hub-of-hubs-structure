@@ -12,14 +12,14 @@ Part of [The form and internal context of a system](../README.md)
 - Delegates to: internal-context
 - Entry call: `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
 - Selected implementation: Folder of queued requests (`folder_queue`)
-- Metric: Requests read from a declared source, once
+- Metric: none yet
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 93 more
 
 ### Top implementations of Intake Sources
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** Requests read from a declared source, once. An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Requests read from a declared source, once (`metric-intake-sources`): An adapter hands over each waiting request once, skips what is not a request and leaves the rest of the source alone.
+- Real measurement (`metric-intake-sources`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

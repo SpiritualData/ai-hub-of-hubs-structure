@@ -12,14 +12,14 @@ Part of [Holding a request to a measure by reasoned judgement](../README.md)
 - Delegates to: esoi-application, live-objectives, goal-completion
 - Entry call: `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
 - Selected implementation: Goal record with default budget (`goal_record`)
-- Metric: A goal record with a target and a budget
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
 
 ### Top implementations of Metric Translation
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** A goal record with a target and a budget. A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -31,7 +31,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- A goal record with a target and a budget (`metric-metric-translation`): A request becomes a goal record: metric, target, done-standard and a budget no larger than its parent has left.
+- Real measurement (`metric-metric-translation`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

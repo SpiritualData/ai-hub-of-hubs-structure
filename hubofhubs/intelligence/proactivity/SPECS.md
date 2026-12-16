@@ -249,9 +249,9 @@
 - [hideal-standing-instructions-stay-short-and-true](#hideal-standing-instructions-stay-short-and-true) (Standing instructions stay short and true)
 
 **Metric ids**:
-- [metric-proactivity](#metric-proactivity) (Schedules due when they should be)
-- [metric-standing-work-moves-its-metric](#metric-standing-work-moves-its-metric) (Standing work that moves its own metric)
-- [metric-standing-instructions-stay-short-and-true](#metric-standing-instructions-stay-short-and-true) (Standing instructions stay short and true)
+- [metric-proactivity](#metric-proactivity)
+- [metric-standing-work-moves-its-metric](#metric-standing-work-moves-its-metric)
+- [metric-standing-instructions-stay-short-and-true](#metric-standing-instructions-stay-short-and-true)
 
 **Implementations**:
 - [calendar_and_events](#proactivitycalendar_and_events) (Calendar periods and events)
@@ -264,7 +264,7 @@
 
 **Selected**: [calendar_and_events](#proactivitycalendar_and_events) (Calendar periods and events)
 
-**Authoritative metric id**: [metric-proactivity](#metric-proactivity) (Schedules due when they should be)
+**Authoritative metric id**: [metric-proactivity](#metric-proactivity)
 
 **Delegates to**:
 - [planner](../mind/planner/SPECS.md#planner) (Planner)
@@ -376,15 +376,13 @@
 
 ### metric-proactivity
 
-<!-- esoi-base: name=99871f15 purpose=4bbbd4b6 record=53686d0b limitations=87d07b9c cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=de30c929 ideal_ids=ad1e8f73 command=8f768651 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=ea68bba8 cascading_conditionals=d0d53fab cascading_conditionals_when=2b7ff49e solution_ids=de30c929 measuring_solution_ids=3fbb6d3b parameters=f0c50abf ideal_ids=ad1e8f73 command=8f768651 parent_metric_ids=991da9df -->
 
-**Name**: Schedules due when they should be
+**Name**:
 
-**Purpose**: Exactly the schedules that are due are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events.
+**Purpose**:
 
-**Record**: Two source-tagged families of cases (evaluation/proactivity/build_cases.py): standing cadence, run-request and reactive-event rules (kind schedule, 18) and invented neutral window cases for weekday, time of day, time zone, grace and daylight-saving edges (kind window, 25), each with an origin; one number: the share of cases with exactly the right schedules, every case counting the same.
-
-**Limitations**: Forty-three cases written by hand from the rules; cron-style expressions beyond days and one time of day, and calendars of holidays, are not covered.
+**Record**: Two source-tagged families of cases (evaluation/proactivity/build_cases.py): standing cadence, run-request and reactive-event rules (kind schedule, 18) and invented neutral window cases for weekday, time of day, time zone, grace and daylight-saving edges (kind window, 25), each with an origin; one number: the share of cases with exactly the right schedules, every case counting the same. Cannot see: Forty-three cases written by hand from the rules; cron-style expressions beyond days and one time of day, and calendars of holidays, are not covered.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -393,13 +391,20 @@
 **Solution ids**:
 - [proactivity](#proactivity) (Proactivity)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when exactly the right schedules are named, over calendar periods in the schedule's own zone, the days and time of day of a window, requested runs and events. Forty-three cases in two source-tagged families: standing cadence, run-request and reactive-event rules (18) and invented window cases for weekday, time of day, time zone, grace and daylight-saving edges (25). Every case counts the same.", "scripted-check": "Promises: the schedule rules. One script per case, written by hand from the rules; cron-style expressions beyond days and one time of day, and calendars of holidays, are not covered. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.proactivity] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [hideal-the-system-acts-on-time](#hideal-the-system-acts-on-time) (The system acts on time)
 
 **Command**: esoi run proactivity --impl calendar_and_events; esoi run proactivity --impl elapsed_hours
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -407,15 +412,13 @@
 
 ### metric-standing-work-moves-its-metric
 
-<!-- esoi-base: name=d22faac0 purpose=733f2049 record=afea6e5a limitations=bca4abb7 cascading_conditionals=c930080f cascading_conditionals_when=c43068b9 solution_ids=de30c929 ideal_ids=0e0d4ba7 command=c415fa80 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=293fd479 cascading_conditionals=c930080f cascading_conditionals_when=c43068b9 solution_ids=de30c929 measuring_solution_ids=d4cd8f16 parameters=5ce4092b ideal_ids=0e0d4ba7 command=c415fa80 parent_metric_ids=991da9df -->
 
-**Name**: Standing work that moves its own metric
+**Name**:
 
-**Purpose**: Whether a piece of standing work is written and run so that each run changes its own metric
+**Purpose**:
 
-**Record**: share of the nine points its standing instructions meet, then share of its recent runs whose metric moved
-
-**Limitations**: A run can move a count without moving the outcome, so the outcome is read beside it.
+**Record**: share of the nine points its standing instructions meet, then share of its recent runs whose metric moved. Cannot see: A run can move a count without moving the outcome, so the outcome is read beside it.
 
 **Cascading conditionals**:
 - instructions [sample=full | real=no | gate=all-pass | tier=1]
@@ -428,13 +431,20 @@
 **Solution ids**:
 - [proactivity](#proactivity) (Proactivity)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [outcome-observation](../../self/integrity/measuring_methods/SPECS.md#outcome-observation)
+
+**Parameters**: {"measurement-harness": "A case passes first on the share of the nine points its standing instructions meet, then on the share of its recent runs whose metric moved. Ensures a piece of standing work is written and run so each run changes its own metric.", "scripted-check": "Promise: the nine points of the standing-work standard. The script is hubofhubs/intelligence/proactivity/tests/test_standing_work.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "outcome-observation": "Result type: a run of the standing work. The action that counts is the run's own metric moving; the window is the recent seven runs. A run can move a count without moving the outcome, so the outcome is read beside it."}
+
 **Ideal ids**:
 - [hideal-standing-work-changes-something-outside-itself](#hideal-standing-work-changes-something-outside-itself) (Standing work changes something outside itself)
 
 **Command**: python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_standing_work.py
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -442,15 +452,13 @@
 
 ### metric-standing-instructions-stay-short-and-true
 
-<!-- esoi-base: name=371be3a4 purpose=ae019e79 record=a88f6381 limitations=49aed958 cascading_conditionals=17d85733 cascading_conditionals_when=28238738 solution_ids=de30c929 ideal_ids=e461e810 command=fcbc7ac1 parent_metric_ids=991da9df -->
+<!-- esoi-base: record=0d154643 cascading_conditionals=17d85733 cascading_conditionals_when=28238738 solution_ids=de30c929 measuring_solution_ids=d0b6e3a6 parameters=e0b9e770 ideal_ids=e461e810 command=fcbc7ac1 parent_metric_ids=991da9df -->
 
-**Name**: Standing instructions stay short and true
+**Name**:
 
-**Purpose**: Whether the standing instructions of recurring work put the person's intent first, in their words, and hold beside it only what a run needs, so each run reads little, keeps its attention on that intent and never acts on a line that has stopped being true.
+**Purpose**:
 
-**Record**: One score from 0 to 1 per instruction text, five factors with weights fixed before scoring. (1) Size against a budget, weight one quarter: 1 at or under 4,000 characters, 0 at or over 8,000, linear between, counted by instructions_lint.py. (2) Details that change without the purpose changing, weight one quarter: menu items, link lists, deploy or uncommitted-change notes, dated lines and per-day narration; 1 with none, less one fifth per detail, floor 0, counted by a reader who starts from the log-like lines and addresses the script lists. (3) Every rule names the problem it prevents, weight one fifth: a rule is a sentence that tells the run to do or not do something, the person's own included; the score is the share of rules that say, in the same or the next sentence, what goes wrong without it. (4) Pointers in place of copies, weight three twentieths: 1 when no fact here is also held by a file the text points to or the run reads, less one fifth per copied fact, floor 0. (5) The person's intent first, weight three twentieths: 1 when the text opens with the person's purpose and direction in their words, 0.5 when they are present but follow text an AI wrote, 0 when the text states no purpose of theirs. Three gates, not weighted, any one failing fails the text: it meets at least six of the nine points of the standing work standard; every purpose, direction and rule a person stated in the previous text is still reachable in their words, either quoted in the text or quoted in the specification or index that the guidance selected for the moment brings in; and the text the system runs equals its source file. The run's own metric moving is read beside the score and never inside it.
-
-**Limitations**: Size is only a proxy for burden, and a short text can still be wrong, which is why the gates and the run metric are read beside it. Most of a text can be rules the person stated, which no edit may drop (quotation marks mark them, and instructions_lint.py reports their characters as quoted_characters). When quoted words are most of a text, its size score can stay low while every line the writer controls is needed, and the next step is to move the quoted rules a run needs only sometimes into the specification or index, where selection brings them in, not to trim more; arms of one text keep the same human words, so the factor still ranks them fairly, but its absolute value is not a grade of the writer. The reader factors depend on a reader, so two readers are used and the lower score kept. A rule's problem is judged from the text, not from the history that produced it.
+**Record**: One score from 0 to 1 per instruction text, five factors with weights fixed before scoring. (1) Size against a budget, weight one quarter: 1 at or under 4,000 characters, 0 at or over 8,000, linear between, counted by instructions_lint.py. (2) Details that change without the purpose changing, weight one quarter: menu items, link lists, deploy or uncommitted-change notes, dated lines and per-day narration; 1 with none, less one fifth per detail, floor 0, counted by a reader who starts from the log-like lines and addresses the script lists. (3) Every rule names the problem it prevents, weight one fifth: a rule is a sentence that tells the run to do or not do something, the person's own included; the score is the share of rules that say, in the same or the next sentence, what goes wrong without it. (4) Pointers in place of copies, weight three twentieths: 1 when no fact here is also held by a file the text points to or the run reads, less one fifth per copied fact, floor 0. (5) The person's intent first, weight three twentieths: 1 when the text opens with the person's purpose and direction in their words, 0.5 when they are present but follow text an AI wrote, 0 when the text states no purpose of theirs. Three gates, not weighted, any one failing fails the text: it meets at least six of the nine points of the standing work standard; every purpose, direction and rule a person stated in the previous text is still reachable in their words, either quoted in the text or quoted in the specification or index that the guidance selected for the moment brings in; and the text the system runs equals its source file. The run's own metric moving is read beside the score and never inside it. Cannot see: Size is only a proxy for burden, and a short text can still be wrong, which is why the gates and the run metric are read beside it. Most of a text can be rules the person stated, which no edit may drop (quotation marks mark them, and instructions_lint.py reports their characters as quoted_characters). When quoted words are most of a text, its size score can stay low while every line the writer controls is needed, and the next step is to move the quoted rules a run needs only sometimes into the specification or index, where selection brings them in, not to trim more; arms of one text keep the same human words, so the factor still ranks them fairly, but its absolute value is not a grade of the writer. The reader factors depend on a reader, so two readers are used and the lower score kept. A rule's problem is judged from the text, not from the history that produced it.
 
 **Cascading conditionals**:
 - counted [sample=full | real=no | gate=all-pass | tier=1]
@@ -465,13 +473,20 @@
 **Solution ids**:
 - [proactivity](#proactivity) (Proactivity)
 
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)
+
+**Parameters**: {"measurement-harness": "One score from 0 to 1 per instruction text, five factors with weights fixed before scoring: size against a budget (1 at or under 4,000 characters, 0 at or over 8,000), details that change without the purpose changing, every rule naming the problem it prevents, pointers in place of copies, and the person's intent first. Ensures standing instructions put the person's intent first in their words and hold beside it only what a run needs.", "scripted-check": "Promise: the factors counted by code. The script is hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py (instructions_lint.py). The quoted rules a person stated are counted, never dropped by an edit. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "second-reading": "First reader: a reader that starts from the log-like lines and addresses the script lists; second reader: a second reader of the same text. Two readers are used and the lower score is kept. A rule's problem is judged from the text, not from the history that produced it."}
+
 **Ideal ids**:
 - [hideal-standing-instructions-stay-short-and-true](#hideal-standing-instructions-stay-short-and-true) (Standing instructions stay short and true)
 
 **Command**: python3 -m pytest hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py
 
 **Parent metric ids**:
-- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence) (Requests meet their measure from what bears on them)
+- [metric-the-intelligence](../../SPECS.md#metric-the-intelligence)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -37,7 +37,7 @@
 
 ### system-integrity
 
-<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 usage_notes=c16aaec5 application_question=cd9dfe70 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=c99b0d91 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f delegates_to=1ca89e86 milestones_sentence=0f042972 -->
+<!-- esoi-base: name=ad5ea6aa description=1f1266d3 purpose=a88821f4 approach=858923d1 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=70423188 outputs=fcdc73b7 effects=f798d6d9 usage_notes=c16aaec5 application_question=cd9dfe70 problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=0abf58c6 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f change_driver=f0371d4d delegates_to=1ca89e86 milestones_sentence=0f042972 -->
 
 > Chosen now: [Audit of vendor wording, staleness and configuration](#system-integrityprompts_as_data) (it is the one selected).
 
@@ -80,25 +80,28 @@
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Metric ids**:
-- [metric-system-integrity](#metric-system-integrity) (Consumer-specific strings found by scan)
-- [metric-solution-coherence](#metric-solution-coherence) (Intents whose solutions one paragraph and one diagram explain as the code bui...)
-- [metric-specification-quality](#metric-specification-quality) (Specification quality)
+- [metric-system-integrity](#metric-system-integrity)
+- [metric-solution-coherence](#metric-solution-coherence)
+- [metric-specification-quality](#metric-specification-quality)
 
 **Implementations**:
 - [prompts_as_data](#system-integrityprompts_as_data) (Audit of vendor wording, staleness and configuration)
+- [measuring_methods](measuring_methods/SPECS.md#measuring_methods) (Naming the ways of measuring that the hub's metrics use)
 
 **Interface name**: Genericity
 
 **Selected**: [prompts_as_data](#system-integrityprompts_as_data) (Audit of vendor wording, staleness and configuration)
 
-**Authoritative metric id**: [metric-system-integrity](#metric-system-integrity) (Consumer-specific strings found by scan)
+**Authoritative metric id**: [metric-system-integrity](#metric-system-integrity)
+
+**Change driver**: the system's own data model or code
 
 **Delegates to**:
 - [assembler](../assembler/SPECS.md#assembler) (Assembler)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
 
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -128,15 +131,13 @@
 
 ### metric-system-integrity
 
-<!-- esoi-base: name=7217b379 purpose=7b5dc591 record=c06e2266 limitations=27907512 cascading_conditionals=4a64665a cascading_conditionals_when=a55ccae1 solution_ids=8509050a ideal_ids=d54f15d3 parent_metric_ids=af5ead85 -->
+<!-- esoi-base: record=b94153a7 cascading_conditionals=4a64665a cascading_conditionals_when=a55ccae1 solution_ids=8509050a measuring_solution_ids=ef3edf3e parameters=79da78ca ideal_ids=d54f15d3 parent_metric_ids=af5ead85 -->
 
-**Name**: Consumer-specific strings found by scan
+**Name**:
 
-**Purpose**: Consumer-specific strings found by scan (target 0).
+**Purpose**:
 
-**Record**: Consumer-specific strings found by scan (target 0). Draft: no cases or runs exist yet.
-
-**Limitations**: A scan finds consumer-specific strings, not consumer-specific behaviour written without those words.
+**Record**: Consumer-specific strings found by scan (target 0). Draft: no cases or runs exist yet. Cannot see: A scan finds consumer-specific strings, not consumer-specific behaviour written without those words.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -145,11 +146,17 @@
 **Solution ids**:
 - [system-integrity](#system-integrity) (Integrity)
 
+**Measuring solution ids**:
+- [measurement-harness](measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](measuring_methods/SPECS.md#scripted-check)
+
+**Parameters**: {"measurement-harness": "Draft. Ensures consumer-specific strings found by scan stay at zero (target 0).", "scripted-check": "Promise: the hub holds no consumer-specific strings. The script is the scan itself, over the terms that count as consumer wording. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
+
 **Ideal ids**:
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Parent metric ids**:
-- [metric-the-self](../../SPECS.md#metric-the-self) (The whole answers as one)
+- [metric-the-self](../../SPECS.md#metric-the-self)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -157,15 +164,13 @@
 
 ### metric-solution-coherence
 
-<!-- esoi-base: name=cdc3c64d purpose=0e1a8ed7 record=35f6fc0c limitations=e41b2079 cascading_conditionals=4a64665a cascading_conditionals_when=8a62034c solution_ids=8509050a ideal_ids=d54f15d3 command=3c4131ac parent_metric_ids=fae4558f -->
+<!-- esoi-base: record=12d89aee cascading_conditionals=4a64665a cascading_conditionals_when=8a62034c solution_ids=8509050a measuring_solution_ids=e373b141 parameters=dfcf6f8a ideal_ids=d54f15d3 command=3c4131ac parent_metric_ids=fae4558f -->
 
-**Name**: Intents whose solutions one paragraph and one diagram explain as the code builds them
+**Name**:
 
-**Purpose**: Every intent's solutions are explained by one coherent paragraph and one diagram that match how they relate in the records and in the code, in a hierarchy a reader can take in.
+**Purpose**:
 
-**Record**: Per intent, from `python3 -m esoi.structure.structure_check.coherence --json`: whether solution_coherence names every solution and states every uses edge in one sentence, the roots (one for the top intent) and the solutions no edge reaches, whether solution_diagram draws exactly the uses edges with what each passes, the share of uses edges with both ends in code that the code shows (an import or the used id or interface named), the share of import edges between the intent's solutions that a uses path covers, the largest fan-out and the depth.
-
-**Limitations**: Reads the selected implementation's uses only; the code evidence is an import or a named id, not a proof that one part calls the other; whether the paragraph reads as one line of thought is for the next stage, a model judge, run only when this stage passes and a reader still finds it unclear.
+**Record**: Per intent, from `python3 -m esoi.structure.structure_check.coherence --json`: whether solution_coherence names every solution and states every uses edge in one sentence, the roots (one for the top intent) and the solutions no edge reaches, whether solution_diagram draws exactly the uses edges with what each passes, the share of uses edges with both ends in code that the code shows (an import or the used id or interface named), the share of import edges between the intent's solutions that a uses path covers, the largest fan-out and the depth. Cannot see: Reads the selected implementation's uses only; the code evidence is an import or a named id, not a proof that one part calls the other; whether the paragraph reads as one line of thought is for the next stage, a model judge, run only when this stage passes and a reader still finds it unclear.
 
 **Cascading conditionals**:
 - offline [sample=full | real=no | gate=all-pass | tier=2]
@@ -174,13 +179,20 @@
 **Solution ids**:
 - [system-integrity](#system-integrity) (Integrity)
 
+**Measuring solution ids**:
+- [measurement-harness](measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](measuring_methods/SPECS.md#scripted-check)
+- [response-quality](../../intelligence/critical_thinking/response_quality/SPECS.md#response-quality) (Response Quality)
+
+**Parameters**: {"measurement-harness": "A case is an intent, and it passes when one paragraph and one diagram explain its solutions as the code builds them, in a hierarchy a reader can take in. Recorded per intent, from `python3 -m esoi.structure.structure_check.coherence --json`: whether solution_coherence names every solution and states every uses edge in one sentence, the roots and the solutions no edge reaches, whether solution_diagram draws exactly the uses edges with what each passes, the share of uses edges with both ends in code that the code shows, the share of import edges that a uses path covers, the largest fan-out and the depth.", "scripted-check": "Promises: the paragraph and the diagram match the uses edges in the records and the import edges in the code. One script per intent, run with `--gate`. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "response-quality": "A later model judge reads whether the paragraph reads as one line of thought, run only when the scripted stage passes and a reader still finds it unclear."}
+
 **Ideal ids**:
 - [HI6](../../SPECS.md#hi6) (Generic and thin)
 
 **Command**: python3 -m esoi.structure.structure_check.coherence --gate
 
 **Parent metric ids**:
-- [metric-system-integrity](#metric-system-integrity) (Consumer-specific strings found by scan)
+- [metric-system-integrity](#metric-system-integrity)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
@@ -188,15 +200,13 @@
 
 ### metric-specification-quality
 
-<!-- esoi-base: name=d5d4eb8f purpose=b3f0292f record=e439558d limitations=606d9043 cascading_conditionals=6a1b5b28 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 expiration=a42bf60b solution_ids=8509050a -->
+<!-- esoi-base: record=0129403c cascading_conditionals=6a1b5b28 cascading_conditionals_instruction=04487549 cascading_conditionals_rating=a4aeebff cascading_conditionals_pass=b7886a2f cascading_conditionals_when=0953d3a2 expiration=a42bf60b solution_ids=8509050a measuring_solution_ids=2b88aaea parameters=6df60410 -->
 
-**Name**: Specification quality
+**Name**:
 
-**Purpose**: Ensures every specification represents its intent owner according to the role each field serves with the best wording possible, so that a delegated intent owner would act as the original.
+**Purpose**:
 
-**Record**: The weighted average of the three ratings (half precision, half efficiency and clarity).
-
-**Limitations**: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
+**Record**: The weighted average of the three ratings (half precision, half efficiency and clarity). Cannot see: It judges words against the owner's stated meaning, so an intent that is mistaken but clearly stated passes. Requires a blind rater to be objective, which may be costly. A rating is a judgement, so two raters can differ.
 
 **Cascading conditionals**:
 - self-rating [kind=idea | scale=specification-quality | tier=1 | by=either]
@@ -219,6 +229,11 @@
 
 **Solution ids**:
 - [system-integrity](#system-integrity) (Integrity)
+
+**Measuring solution ids**:
+- [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality)
+
+**Parameters**: {"measure-measurement-quality": "Every specification is rated for how well it represents its intent owner by the role each field serves. The result is the weighted average of three ratings (half precision, half efficiency and clarity), at the tiers self-rating, review, trial and confirmation by a human; results expire per specification when the language of its fields changes. A blind rater is needed to be objective, which may be costly, and two raters can differ."}
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -51,7 +51,7 @@
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Metric ids**:
-- [metric-agent-action-format](#metric-agent-action-format) (Scripted actions executed as intended, per format)
+- [metric-agent-action-format](#metric-agent-action-format)
 
 **Implementations**:
 - [text_protocol](#agent-action-formattext_protocol) (Hub text protocol)
@@ -63,7 +63,7 @@
 
 **Selected**: [any_format](#agent-action-formatany_format) (Either format)
 
-**Authoritative metric id**: [metric-agent-action-format](#metric-agent-action-format) (Scripted actions executed as intended, per format)
+**Authoritative metric id**: [metric-agent-action-format](#metric-agent-action-format)
 
 **Delegates to**:
 - [command-execution](../command_execution/SPECS.md#command-execution) (Command Execution)
@@ -155,15 +155,13 @@
 
 ### metric-agent-action-format
 
-<!-- esoi-base: name=4d7f0bac purpose=19580b81 record=59ea5d94 limitations=3312f8f9 cascading_conditionals=0f0629c6 cascading_conditionals_when=d6ff3761 solution_ids=fb0cd7ab ideal_ids=38294d4e command=aadcb1f2 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: record=e12696a3 cascading_conditionals=0f0629c6 cascading_conditionals_when=d6ff3761 solution_ids=fb0cd7ab measuring_solution_ids=3fbb6d3b parameters=f65b9485 ideal_ids=38294d4e command=aadcb1f2 parent_metric_ids=dccdef10 -->
 
-**Name**: Scripted actions executed as intended, per format
+**Name**:
 
-**Purpose**: A reply in each format a model of a supported family emits is executed with the effect its author intended, and an unsafe action (a path outside the folder, an ambiguous edit) is refused.
+**Purpose**:
 
-**Record**: The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder). No model call: the replies are written from real failure shapes.
-
-**Limitations**: The replies are written from real failure shapes, not sampled from a model; it measures the reader, not whether the model emits the format; a provider's own agent loop executes its own calls and cannot be scripted, so its share is the paid measure of Delegated Agent Sessions.
+**Record**: The share of fifteen replies, each run through the real reader over a real folder, (evaluation/agent_action_format/build_cases.py) whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder). No model call: the replies are written from real failure shapes. Cannot see: The replies are written from real failure shapes, not sampled from a model; it measures the reader, not whether the model emits the format; a provider's own agent loop executes its own calls and cannot be scripted, so its share is the paid measure of Delegated Agent Sessions.
 
 **Cascading conditionals**:
 - free [sample=full | real=no | gate=competitive | tier=2]
@@ -174,13 +172,20 @@
 **Solution ids**:
 - [agent-action-format](#agent-action-format) (Agent Action Format)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "The share of fifteen replies, each run through the real reader over a real folder, whose effect holds, reported per format: the text protocol, function-call markup (a real defect), a fenced JSON action and native tool calls (Bash, Read, Write, Edit, Glob, several calls, an ambiguous edit, a path outside the folder). A reply in each format is executed with the effect its author intended, and an unsafe action (a path outside the folder, an ambiguous edit) is refused. No model call: the replies are written from real failure shapes.", "scripted-check": "Promises: the intended effect of each format, and refusal of an unsafe action. One script per reply. A provider's own agent loop executes its own calls and cannot be scripted, so its share is the paid measure of Delegated Agent Sessions. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.agent_action_format] in esoi.toml); an arm that spends the whole of either gets zero for it."}
+
 **Ideal ids**:
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
 **Command**: esoi run agent_action_format --impl text_protocol; esoi run agent_action_format --impl native_tool_calls; esoi run agent_action_format --impl any_format
 
 **Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools) (The best integration of each category is chosen)
+- [metric-the-tools](../../SPECS.md#metric-the-tools)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 

@@ -103,7 +103,7 @@
 - [hideal-shared-measured-judgement](../../SPECS.md#hideal-shared-measured-judgement) (Shared, measured judgement)
 
 **Metric ids**:
-- [metric-simulated-people](#metric-simulated-people) (Simulated people varied, in character and in agreement with real ones)
+- [metric-simulated-people](#metric-simulated-people)
 
 **Implementations**:
 - [attribute_grid_cast](#simulated-peopleattribute_grid_cast) (Cast spread over stated differences)
@@ -113,7 +113,7 @@
 
 **Selected**: [attribute_grid_cast](#simulated-peopleattribute_grid_cast) (Cast spread over stated differences)
 
-**Authoritative metric id**: [metric-simulated-people](#metric-simulated-people) (Simulated people varied, in character and in agreement with real ones)
+**Authoritative metric id**: [metric-simulated-people](#metric-simulated-people)
 
 **Delegates to**:
 - [representatives](../representatives/SPECS.md#representatives) (Representatives)
@@ -167,15 +167,13 @@
 
 ### metric-simulated-people
 
-<!-- esoi-base: name=40413f49 purpose=5e985879 record=94e1c1ab limitations=3194829f cascading_conditionals=333984ef cascading_conditionals_when=27d59730 solution_ids=6c34e6bf ideal_ids=bdc7a251 command=de6d4658 -->
+<!-- esoi-base: record=0b22e794 cascading_conditionals=333984ef cascading_conditionals_when=27d59730 solution_ids=6c34e6bf measuring_solution_ids=a2f110a0 parameters=656b0c3b ideal_ids=bdc7a251 command=de6d4658 -->
 
-**Name**: Simulated people varied, in character and in agreement with real ones
+**Name**:
 
-**Purpose**: Ensures the people who stand in for real ones differ as the real ones do and judge as the real ones would, so a result that names them can be relied on until real people are asked.
+**Purpose**:
 
-**Record**: The share of cases passed: a cast spread across the stated differences with no two alike, each person staying in character, and agreement with the real conclusion where one is known.
-
-**Limitations**: Cannot show agreement where no real conclusion exists. A population described wrongly is simulated faithfully.
+**Record**: The share of cases passed: a cast spread across the stated differences with no two alike, each person staying in character, and agreement with the real conclusion where one is known. Cannot see: Cannot show agreement where no real conclusion exists. A population described wrongly is simulated faithfully.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -189,6 +187,14 @@
 
 **Solution ids**:
 - [simulated-people](#simulated-people) (Simulated People)
+
+**Measuring solution ids**:
+- [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+- [resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)
+
+**Parameters**: {"measurement-harness": "A case passes when the cast is spread across the stated differences with no two alike, each person stays in character, and the cast agrees with the real conclusion where one is known. Ensures the people who stand in for real ones differ and judge as the real ones would.", "labelled-answer-check": "Where a real conclusion is known, it is the label the cast's conclusion is scored against; where none exists, agreement is not scored.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`. The cascade has a stage of thirty real runs.", "resource-metering": "Per case at most $0.001 and 1 seconds ([balance.simulated_people] in esoi.toml); an arm that spends the whole of either gets zero for it."}
 
 **Ideal ids**:
 - [hideal-present-people](#hideal-present-people) (Present people)

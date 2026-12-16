@@ -12,7 +12,7 @@ Part of [The form and internal context of a system](../README.md)
 - Delegates to: hands, internal-context, intake-sources, the-tools, example-matching
 - Entry call: `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
 - Selected implementation: Declared operations by wording (`declared_operations`)
-- Metric: Practiced requests carried out directly, rightly and fast
+- Metric: none yet
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 93 more
 
 ### Top implementations of Muscle Memory
@@ -21,7 +21,7 @@ Part of [The form and internal context of a system](../README.md)
 |---|---|---|---|---|
 | 1 | Declared operations by wording (`declared_operations`) | score 1.00 (20 of 20 cases) | free | selected |
 
-**How it is scored:** Practiced requests carried out directly, rightly and fast. Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -35,7 +35,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Practiced requests carried out directly, rightly and fast (`metric-muscle-memory`): Ensures a request a system practices is carried out directly, in seconds, and only when it was what the request asked for, so everyday requests stay cheap and the Mind is kept for what is new. (leader `declared_operations`, 20 of 20 cases)
+- Real measurement (`metric-muscle-memory`): Measure every implementation as it is truly used. (leader `declared_operations`, 20 of 20 cases)
 
 ## Problems
 

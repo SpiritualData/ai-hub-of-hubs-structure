@@ -12,14 +12,14 @@ Part of [What the Mind sees and does for one request](../README.md)
 - Delegates to: the-subconscious, the-world
 - Entry call: `hubofhubs.run("context-intake", {'request': 'what is the latest Rust version?'})`
 - Selected implementation: Merge into one labelled view (`one_view`)
-- Metric: One view with every source named
+- Metric: none yet
 - Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
 
 ### Top implementations of Context Intake
 
 No implementation has a recorded result yet, so the choice is not backed by a measurement.
 
-**How it is scored:** One view with every source named. What the Subconscious prepared and what the World brought are merged into one view that names where each line came from.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -30,7 +30,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- One view with every source named (`metric-context-intake`): What the Subconscious prepared and what the World brought are merged into one view that names where each line came from.
+- Real measurement (`metric-context-intake`): Measure every implementation as it is truly used.
 
 ## Where to go next
 

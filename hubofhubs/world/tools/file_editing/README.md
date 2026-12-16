@@ -12,7 +12,7 @@ Part of [Using the tools of the outside world](../README.md)
 - Delegates to: planner, goal-completion, delegated-agent-sessions
 - Entry call: `hubofhubs.run("file-editing", ...)`
 - Selected implementation: One-call file edit (`fast_edit`)
-- Metric: Goal met by its own tests
+- Metric: none yet
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
 ### Top implementations of File Editing
@@ -22,7 +22,7 @@ Part of [Using the tools of the outside world](../README.md)
 | 1 | One-call file edit (`fast_edit`) | score 0.99 (30 of 30 cases) | $0.0005 | selected |
 | 2 | `none` | score 0.30 (0 of 30 cases) | n/a |  |
 
-**How it is scored:** Goal met by its own tests. A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness.
+**How it is scored:** Real measurement. Measure every implementation as it is truly used.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
@@ -33,7 +33,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- Goal met by its own tests (`metric-file-editing`): A single-file edit counts as done only when its own written tests pass after the arm has run, with the tests restored by the harness. (leader `fast_edit`, 30 of 30 cases)
+- Real measurement (`metric-file-editing`): Measure every implementation as it is truly used. (leader `fast_edit`, 30 of 30 cases)
 
 ## Problems
 

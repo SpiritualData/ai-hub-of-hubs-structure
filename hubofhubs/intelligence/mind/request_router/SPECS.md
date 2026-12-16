@@ -103,7 +103,7 @@
 - [hideal-a-request-goes-where-it-asks](#hideal-a-request-goes-where-it-asks) (A request goes where it asks)
 
 **Metric ids**:
-- [metric-route-a-request](#metric-route-a-request) (Requests routed to what they ask for)
+- [metric-route-a-request](#metric-route-a-request)
 
 **Implementations**:
 - [single_classifier](#route-a-requestsingle_classifier) (One cheap classifier call)
@@ -116,7 +116,7 @@
 
 **Selected**: [single_classifier](#route-a-requestsingle_classifier) (One cheap classifier call)
 
-**Authoritative metric id**: [metric-route-a-request](#metric-route-a-request) (Requests routed to what they ask for)
+**Authoritative metric id**: [metric-route-a-request](#metric-route-a-request)
 
 **Delegates to**:
 - [planner](../planner/SPECS.md#planner) (Planner)
@@ -233,15 +233,13 @@
 
 ### metric-route-a-request
 
-<!-- esoi-base: name=d62f6fd7 purpose=aff3975e record=02ad785b limitations=dedaf316 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=961e9dfe ideal_ids=9e3d2474 command=74353992 parent_metric_ids=1660c6b4 -->
+<!-- esoi-base: record=fc30f9b4 cascading_conditionals=9d63bfe0 cascading_conditionals_when=eeef9659 solution_ids=961e9dfe measuring_solution_ids=fead4496 parameters=7be6ba6b ideal_ids=9e3d2474 command=74353992 parent_metric_ids=1660c6b4 -->
 
-**Name**: Requests routed to what they ask for
+**Name**:
 
-**Purpose**: Each request goes to the route a reader says it asks for: information, act, draft or clarify.
+**Purpose**:
 
-**Record**: Fifty-seven invented requests, sixteen of them held out (written after the classifier prompt was last changed and never used to change it) (evaluation/route_a_request/build_cases.py): status and count questions that must not start work, requests for something to be done, bare cues that name a tracked milestone and so ask to move it, requests for text to be written in the reply, and requests that cannot be acted on yet. One number: the share routed to the labelled route, and the share per route.
-
-**Limitations**: The labels are one reader's judgment of what a request asks for; a request that asks two things is one case with one label. The model-free arms read the hub Planner, which reports no draft and no clarify, so they cannot be the measure of the classifier on those routes.
+**Record**: Fifty-seven invented requests, sixteen of them held out (written after the classifier prompt was last changed and never used to change it) (evaluation/route_a_request/build_cases.py): status and count questions that must not start work, requests for something to be done, bare cues that name a tracked milestone and so ask to move it, requests for text to be written in the reply, and requests that cannot be acted on yet. One number: the share routed to the labelled route, and the share per route. Cannot see: The labels are one reader's judgment of what a request asks for; a request that asks two things is one case with one label. The model-free arms read the hub Planner, which reports no draft and no clarify, so they cannot be the measure of the classifier on those routes.
 
 **Cascading conditionals**:
 - idea [kind=idea | scale=default | tier=1]
@@ -258,13 +256,21 @@
 **Solution ids**:
 - [route-a-request](#route-a-request) (Route a Request)
 
+**Measuring solution ids**:
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)
+- [parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)
+- [when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)
+
+**Parameters**: {"measurement-harness": "A case passes when the request is routed to the route a reader says it asks for: information, act, draft or clarify. Fifty-seven invented requests: status and count questions that must not start work, requests to do something, bare cues that name a tracked milestone, requests for text in the reply, requests that cannot be acted on yet. The share per route is recorded beside the number.", "labelled-answer-check": "The label of each request is one reader's judgment of what it asks for, fixed before scoring; sixteen of the cases are held out (written after the classifier prompt was last changed and never used to change it). A request that asks two things is one case with one label. Labels and the decisions the readers accept are fixed before any implementation is scored; an implementation that learns from labelled requests is scored only on requests it did not learn from. The staged and whole stages score the arm on the consumer's labelled requests; none is recorded yet. The model-free arms read the hub Planner, which reports no draft and no clarify, so they cannot measure the classifier on those routes.", "parent-confirmation": "Parent metric: metric-the-mind, a draft with no cases yet, so a confirmation of the leaders through it cannot run until it has cases. The setting that puts an arm in place is not yet defined.", "when-metrics-are-run": "The spend bound for one run is not set for this metric; paid arms are never run by `esoi run --stale` without `--include-paid`."}
+
 **Ideal ids**:
 - [hideal-a-request-goes-where-it-asks](#hideal-a-request-goes-where-it-asks) (A request goes where it asks)
 
 **Command**: esoi run route_a_request --impl plan_derived; esoi run route_a_request --impl majority_floor; esoi run route_a_request --impl single_classifier --max-calls 41
 
 **Parent metric ids**:
-- [metric-the-mind](../../SPECS.md#metric-the-mind) (Answer quality per dollar and per second)
+- [metric-the-mind](../../SPECS.md#metric-the-mind)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
 
