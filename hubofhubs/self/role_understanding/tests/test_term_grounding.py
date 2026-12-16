@@ -70,3 +70,7 @@ def test_goal_completion_is_not_met_while_a_name_is_not_placed():
     assert arm.check("what is WVTQ", "", unplaced)["met"] is False
     assert arm.check("what is ZQE", "", {"text": "A broker.", "terms": [{"term": "ZQE", "grounded": True}]})["met"] is True
     assert arm.check("compare", "", {"text": "Compared.", "unresolved": ["which version"]})["met"] is False
+
+
+def test_everyday_country_and_time_zone_abbreviations_are_not_names_to_ask_about():
+    assert names_in("How much does it cost in the US, and what is the time in EST or PST?", {}) == []
