@@ -22,7 +22,7 @@ Part of [Provide local file context](../README.md)
 - **Entry call:** `hubofhubs.run("folder-view", ...)`
 - **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](SPECS.md#folder-viewevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-folder-files-to-show-first):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

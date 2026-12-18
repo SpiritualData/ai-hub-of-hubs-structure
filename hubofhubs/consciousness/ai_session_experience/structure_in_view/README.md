@@ -22,7 +22,7 @@ Part of [Working with the AI While It Works](../README.md)
 - **Entry call:** `hubofhubs.run("structure-in-view", ...)`
 - **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](SPECS.md#structure-in-viewevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Agents Arranged by Solution, Records Read on Request](SPECS.md#structure-in-viewevent_tree)** | `structure-in-view:event_tree` | Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric. | [`tree.py`](tree.py) | selected | none |
-| **[Whole Delegation Tree from the Records (not built)](SPECS.md#structure-in-viewrecords_overlay)** | `structure-in-view:records_overlay` | Would draw the full hierarchy of the solution being worked on from delegates_to, and mark the solutions an agent is on, so a person sees the part not started yet. | no code yet |  | none |
+| **[Whole Delegation Tree from the Records (not built)](SPECS.md#structure-in-viewrecords_overlay)** | `structure-in-view:records_overlay` | Would draw the full hierarchy of the solution being worked on from the solutions each implementation uses, and mark the solutions an agent is on, so a person sees the part not started yet. | no code yet |  | none |
 
 ## Metrics
 

@@ -22,7 +22,7 @@ Part of [Signal risks before risky steps](../README.md)
 - **Entry call:** `hubofhubs.run("structure-watch", ...)`
 - **Selected implementation:** **[Best Tier Call](SPECS.md#structure-watchbest_tier_call):** One call on the best tier over the code-built digest, none when the digest is unchanged, the run is at its ceiling or the watch is off; a reply that is not the JSON asked for falls back to the code's findings. Items are routed through Judgment Calls.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

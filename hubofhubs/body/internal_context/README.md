@@ -23,7 +23,7 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Entry call:** `hubofhubs.run("internal-context", 'rust release')`
 - **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](SPECS.md#internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

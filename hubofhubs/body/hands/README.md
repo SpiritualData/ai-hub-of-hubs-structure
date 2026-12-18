@@ -27,7 +27,7 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Entry call:** `hubofhubs.run("hands", '')`
 - **Selected implementation:** **[Declared and Used](SPECS.md#handsdeclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

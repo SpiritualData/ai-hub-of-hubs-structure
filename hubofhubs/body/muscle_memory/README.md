@@ -22,7 +22,7 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Entry call:** `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](SPECS.md#muscle-memorydeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

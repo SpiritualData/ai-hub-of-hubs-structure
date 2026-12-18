@@ -24,7 +24,7 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Entry call:** `hubofhubs.run("web-search", 'latest Rust version')`
 - **Selected implementation:** **[Gemini Grounding](SPECS.md#web-searchgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

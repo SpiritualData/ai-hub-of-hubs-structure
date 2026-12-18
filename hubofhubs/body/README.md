@@ -75,7 +75,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#example-matchingvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
 - **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -105,7 +105,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("hands", '')`
 - **Selected implementation:** **[Declared and Used](hands/SPECS.md#handsdeclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
 - **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -130,7 +130,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
 - **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#intake-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
 - **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -154,7 +154,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("internal-context", 'rust release')`
 - **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
 - **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -177,7 +177,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#muscle-memorydeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
 - **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -204,7 +204,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Entry call:** `hubofhubs.run("card-store", 'rust release')`
 - **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#card-storelocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
 - **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**

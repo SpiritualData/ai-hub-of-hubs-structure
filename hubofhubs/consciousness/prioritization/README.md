@@ -27,7 +27,7 @@ Part of [Adapting to the Humans the System Works with](../README.md)
 - **Entry call:** `hubofhubs.run("prioritization", ...)`
 - **Selected implementation:** **[Stated and Carried Fields](SPECS.md#prioritizationstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prioritize-what-competes-for-attention):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

@@ -23,7 +23,7 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
 - **Entry call:** `hubofhubs.run("planner", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Split and Route by Cues](SPECS.md#plannercue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

@@ -48,7 +48,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -58,7 +57,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -129,7 +127,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -139,7 +136,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -195,7 +191,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "Weekly summary writer",
@@ -233,7 +228,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "Weekly summary writer",
@@ -243,7 +237,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "Weekly summary writer two",
@@ -322,7 +315,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -332,7 +324,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -411,7 +402,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -421,7 +411,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -482,7 +471,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -492,7 +480,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -549,7 +536,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -559,7 +545,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -605,7 +590,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -615,7 +599,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -680,7 +663,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -690,7 +672,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -747,7 +728,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -757,7 +737,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -795,7 +774,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -805,7 +783,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -872,7 +849,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -882,7 +858,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -935,7 +910,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -945,7 +919,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -955,7 +928,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -1022,7 +994,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -1032,7 +1003,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -1085,7 +1055,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -1095,7 +1064,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -1105,7 +1073,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s2",
@@ -5656,7 +5623,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x0",
@@ -5666,7 +5632,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x1",
@@ -5676,7 +5641,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x2",
@@ -5686,7 +5650,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x3",
@@ -5696,7 +5659,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x4",
@@ -5706,7 +5668,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x5",
@@ -5716,7 +5677,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x6",
@@ -5726,7 +5686,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x7",
@@ -5736,7 +5695,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x8",
@@ -5746,7 +5704,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x9",
@@ -5756,7 +5713,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x10",
@@ -5766,7 +5722,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x11",
@@ -5776,7 +5731,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x12",
@@ -5786,7 +5740,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x13",
@@ -5796,7 +5749,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x14",
@@ -5806,7 +5758,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x15",
@@ -5816,7 +5767,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x16",
@@ -5826,7 +5776,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x17",
@@ -5836,7 +5785,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x18",
@@ -5846,7 +5794,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x19",
@@ -5856,7 +5803,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x20",
@@ -5866,7 +5812,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x21",
@@ -5876,7 +5821,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x22",
@@ -5886,7 +5830,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x23",
@@ -5896,7 +5839,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x24",
@@ -5906,7 +5848,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x25",
@@ -5916,7 +5857,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x26",
@@ -5926,7 +5866,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x27",
@@ -5936,7 +5875,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x28",
@@ -5946,7 +5884,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x29",
@@ -5956,7 +5893,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x30",
@@ -5966,7 +5902,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x31",
@@ -5976,7 +5911,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x32",
@@ -5986,7 +5920,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x33",
@@ -5996,7 +5929,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x34",
@@ -6006,7 +5938,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x35",
@@ -6016,7 +5947,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x36",
@@ -6026,7 +5956,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x37",
@@ -6036,7 +5965,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x38",
@@ -6046,7 +5974,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x39",
@@ -6056,7 +5983,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x40",
@@ -6066,7 +5992,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x41",
@@ -6076,7 +6001,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x42",
@@ -6086,7 +6010,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x43",
@@ -6096,7 +6019,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x44",
@@ -6106,7 +6028,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x45",
@@ -6116,7 +6037,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x46",
@@ -6126,7 +6046,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x47",
@@ -6136,7 +6055,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x48",
@@ -6146,7 +6064,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x49",
@@ -6156,7 +6073,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x50",
@@ -6166,7 +6082,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x51",
@@ -6176,7 +6091,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x52",
@@ -6186,7 +6100,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x53",
@@ -6196,7 +6109,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x54",
@@ -6206,7 +6118,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x55",
@@ -6216,7 +6127,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x56",
@@ -6226,7 +6136,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x57",
@@ -6236,7 +6145,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x58",
@@ -6246,7 +6154,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x59",
@@ -6256,7 +6163,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x60",
@@ -6266,7 +6172,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x61",
@@ -6276,7 +6181,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x62",
@@ -6286,7 +6190,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x63",
@@ -6296,7 +6199,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x64",
@@ -6306,7 +6208,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x65",
@@ -6316,7 +6217,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x66",
@@ -6326,7 +6226,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x67",
@@ -6336,7 +6235,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x68",
@@ -6346,7 +6244,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x69",
@@ -6356,7 +6253,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x70",
@@ -6366,7 +6262,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x71",
@@ -6376,7 +6271,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x72",
@@ -6386,7 +6280,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x73",
@@ -6396,7 +6289,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x74",
@@ -6406,7 +6298,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x75",
@@ -6416,7 +6307,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x76",
@@ -6426,7 +6316,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x77",
@@ -6436,7 +6325,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x78",
@@ -6446,7 +6334,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x79",
@@ -6456,7 +6343,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x80",
@@ -6466,7 +6352,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x81",
@@ -6476,7 +6361,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x82",
@@ -6486,7 +6370,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x83",
@@ -6496,7 +6379,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x84",
@@ -6506,7 +6388,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x85",
@@ -6516,7 +6397,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x86",
@@ -6526,7 +6406,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x87",
@@ -6536,7 +6415,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x88",
@@ -6546,7 +6424,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x89",
@@ -6556,7 +6433,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x90",
@@ -6566,7 +6442,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x91",
@@ -6576,7 +6451,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x92",
@@ -6586,7 +6460,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x93",
@@ -6596,7 +6469,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x94",
@@ -6606,7 +6478,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x95",
@@ -6616,7 +6487,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x96",
@@ -6626,7 +6496,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x97",
@@ -6636,7 +6505,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x98",
@@ -6646,7 +6514,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x99",
@@ -6656,7 +6523,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x100",
@@ -6666,7 +6532,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x101",
@@ -6676,7 +6541,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x102",
@@ -6686,7 +6550,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x103",
@@ -6696,7 +6559,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x104",
@@ -6706,7 +6568,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x105",
@@ -6716,7 +6577,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x106",
@@ -6726,7 +6586,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x107",
@@ -6736,7 +6595,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x108",
@@ -6746,7 +6604,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x109",
@@ -6756,7 +6613,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x110",
@@ -6766,7 +6622,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x111",
@@ -6776,7 +6631,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x112",
@@ -6786,7 +6640,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x113",
@@ -6796,7 +6649,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x114",
@@ -6806,7 +6658,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x115",
@@ -6816,7 +6667,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x116",
@@ -6826,7 +6676,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x117",
@@ -6836,7 +6685,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x118",
@@ -6846,7 +6694,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x119",
@@ -6856,7 +6703,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x120",
@@ -6866,7 +6712,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x121",
@@ -6876,7 +6721,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x122",
@@ -6886,7 +6730,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x123",
@@ -6896,7 +6739,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x124",
@@ -6906,7 +6748,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x125",
@@ -6916,7 +6757,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x126",
@@ -6926,7 +6766,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x127",
@@ -6936,7 +6775,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x128",
@@ -6946,7 +6784,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x129",
@@ -6956,7 +6793,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x130",
@@ -6966,7 +6802,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x131",
@@ -6976,7 +6811,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x132",
@@ -6986,7 +6820,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x133",
@@ -6996,7 +6829,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x134",
@@ -7006,7 +6838,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x135",
@@ -7016,7 +6847,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x136",
@@ -7026,7 +6856,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x137",
@@ -7036,7 +6865,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x138",
@@ -7046,7 +6874,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x139",
@@ -7056,7 +6883,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x140",
@@ -7066,7 +6892,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x141",
@@ -7076,7 +6901,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x142",
@@ -7086,7 +6910,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x143",
@@ -7096,7 +6919,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x144",
@@ -7106,7 +6928,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x145",
@@ -7116,7 +6937,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x146",
@@ -7126,7 +6946,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x147",
@@ -7136,7 +6955,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x148",
@@ -7146,7 +6964,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x149",
@@ -7156,7 +6973,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x150",
@@ -7166,7 +6982,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x151",
@@ -7176,7 +6991,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x152",
@@ -7186,7 +7000,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x153",
@@ -7196,7 +7009,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x154",
@@ -7206,7 +7018,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x155",
@@ -7216,7 +7027,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x156",
@@ -7226,7 +7036,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x157",
@@ -7236,7 +7045,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x158",
@@ -7246,7 +7054,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x159",
@@ -7256,7 +7063,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x160",
@@ -7266,7 +7072,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x161",
@@ -7276,7 +7081,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x162",
@@ -7286,7 +7090,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x163",
@@ -7296,7 +7099,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x164",
@@ -7306,7 +7108,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x165",
@@ -7316,7 +7117,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x166",
@@ -7326,7 +7126,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x167",
@@ -7336,7 +7135,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x168",
@@ -7346,7 +7144,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x169",
@@ -7356,7 +7153,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x170",
@@ -7366,7 +7162,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x171",
@@ -7376,7 +7171,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x172",
@@ -7386,7 +7180,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x173",
@@ -7396,7 +7189,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x174",
@@ -7406,7 +7198,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x175",
@@ -7416,7 +7207,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x176",
@@ -7426,7 +7216,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x177",
@@ -7436,7 +7225,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x178",
@@ -7446,7 +7234,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x179",
@@ -7456,7 +7243,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x180",
@@ -7466,7 +7252,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x181",
@@ -7476,7 +7261,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x182",
@@ -7486,7 +7270,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x183",
@@ -7496,7 +7279,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x184",
@@ -7506,7 +7288,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x185",
@@ -7516,7 +7297,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x186",
@@ -7526,7 +7306,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x187",
@@ -7536,7 +7315,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x188",
@@ -7546,7 +7324,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x189",
@@ -7556,7 +7333,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x190",
@@ -7566,7 +7342,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x191",
@@ -7576,7 +7351,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x192",
@@ -7586,7 +7360,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x193",
@@ -7596,7 +7369,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x194",
@@ -7606,7 +7378,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x195",
@@ -7616,7 +7387,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x196",
@@ -7626,7 +7396,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x197",
@@ -7636,7 +7405,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x198",
@@ -7646,7 +7414,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x199",
@@ -7656,7 +7423,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x200",
@@ -7666,7 +7432,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x201",
@@ -7676,7 +7441,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x202",
@@ -7686,7 +7450,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x203",
@@ -7696,7 +7459,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x204",
@@ -7706,7 +7468,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x205",
@@ -7716,7 +7477,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x206",
@@ -7726,7 +7486,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x207",
@@ -7736,7 +7495,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x208",
@@ -7746,7 +7504,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x209",
@@ -7756,7 +7513,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x210",
@@ -7766,7 +7522,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x211",
@@ -7776,7 +7531,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x212",
@@ -7786,7 +7540,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x213",
@@ -7796,7 +7549,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x214",
@@ -7806,7 +7558,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x215",
@@ -7816,7 +7567,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x216",
@@ -7826,7 +7576,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x217",
@@ -7836,7 +7585,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x218",
@@ -7846,7 +7594,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x219",
@@ -7856,7 +7603,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x220",
@@ -7866,7 +7612,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x221",
@@ -7876,7 +7621,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x222",
@@ -7886,7 +7630,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x223",
@@ -7896,7 +7639,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x224",
@@ -7906,7 +7648,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x225",
@@ -7916,7 +7657,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x226",
@@ -7926,7 +7666,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x227",
@@ -7936,7 +7675,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x228",
@@ -7946,7 +7684,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x229",
@@ -7956,7 +7693,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x230",
@@ -7966,7 +7702,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x231",
@@ -7976,7 +7711,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x232",
@@ -7986,7 +7720,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x233",
@@ -7996,7 +7729,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x234",
@@ -8006,7 +7738,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x235",
@@ -8016,7 +7747,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x236",
@@ -8026,7 +7756,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x237",
@@ -8036,7 +7765,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x238",
@@ -8046,7 +7774,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x239",
@@ -8056,7 +7783,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x240",
@@ -8066,7 +7792,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x241",
@@ -8076,7 +7801,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x242",
@@ -8086,7 +7810,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x243",
@@ -8096,7 +7819,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x244",
@@ -8106,7 +7828,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x245",
@@ -8116,7 +7837,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x246",
@@ -8126,7 +7846,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x247",
@@ -8136,7 +7855,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x248",
@@ -8146,7 +7864,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x249",
@@ -8156,7 +7873,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x250",
@@ -8166,7 +7882,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x251",
@@ -8176,7 +7891,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x252",
@@ -8186,7 +7900,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x253",
@@ -8196,7 +7909,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x254",
@@ -8206,7 +7918,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x255",
@@ -8216,7 +7927,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x256",
@@ -8226,7 +7936,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x257",
@@ -8236,7 +7945,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x258",
@@ -8246,7 +7954,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x259",
@@ -8256,7 +7963,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x260",
@@ -8266,7 +7972,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x261",
@@ -8276,7 +7981,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x262",
@@ -8286,7 +7990,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x263",
@@ -8296,7 +7999,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x264",
@@ -8306,7 +8008,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x265",
@@ -8316,7 +8017,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x266",
@@ -8326,7 +8026,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x267",
@@ -8336,7 +8035,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x268",
@@ -8346,7 +8044,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x269",
@@ -8356,7 +8053,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x270",
@@ -8366,7 +8062,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x271",
@@ -8376,7 +8071,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x272",
@@ -8386,7 +8080,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x273",
@@ -8396,7 +8089,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x274",
@@ -8406,7 +8098,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x275",
@@ -8416,7 +8107,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x276",
@@ -8426,7 +8116,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x277",
@@ -8436,7 +8125,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x278",
@@ -8446,7 +8134,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x279",
@@ -8456,7 +8143,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x280",
@@ -8466,7 +8152,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x281",
@@ -8476,7 +8161,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x282",
@@ -8486,7 +8170,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x283",
@@ -8496,7 +8179,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x284",
@@ -8506,7 +8188,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x285",
@@ -8516,7 +8197,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x286",
@@ -8526,7 +8206,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x287",
@@ -8536,7 +8215,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x288",
@@ -8546,7 +8224,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x289",
@@ -8556,7 +8233,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x290",
@@ -8566,7 +8242,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x291",
@@ -8576,7 +8251,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x292",
@@ -8586,7 +8260,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x293",
@@ -8596,7 +8269,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x294",
@@ -8606,7 +8278,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x295",
@@ -8616,7 +8287,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x296",
@@ -8626,7 +8296,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x297",
@@ -8636,7 +8305,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x298",
@@ -8646,7 +8314,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "x299",
@@ -8729,7 +8396,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -8739,7 +8405,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -8820,7 +8485,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -8830,7 +8494,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -8918,7 +8581,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -8928,7 +8590,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -8992,7 +8653,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "Weekly summary writer",
@@ -9002,7 +8662,6 @@
         },
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "Weekly summary writer two",
@@ -9076,7 +8735,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -9086,7 +8744,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",
@@ -9153,7 +8810,6 @@
        "solutions": [
         {
          "authoritative_metric_id": "metric-ok",
-         "delegates_to": "",
          "metric_ids": "metric-ok",
          "milestones": "",
          "name": "s1",
@@ -9163,7 +8819,6 @@
         },
         {
          "authoritative_metric_id": "",
-         "delegates_to": "",
          "metric_ids": "",
          "milestones": "",
          "name": "s3",

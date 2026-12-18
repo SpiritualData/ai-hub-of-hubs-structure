@@ -22,7 +22,7 @@ Part of [The Long View Across Requests](../README.md)
 - **Entry call:** `hubofhubs.run("live-objectives", '')`
 - **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](SPECS.md#live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

@@ -23,7 +23,7 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Entry call:** `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
 - **Selected implementation:** **[Bubblewrap Wrapper](SPECS.md#command-executionbubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

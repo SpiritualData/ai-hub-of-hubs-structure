@@ -125,7 +125,7 @@ case_changes, case_reply = built_world(implementation, case_state=case_state, ea
 - **Entry call:** No entry declared
 - **Selected implementation:** **Standing in for the World a Request Acts on:** Builds the accounts, records and outside services a request acts on and runs the request in them.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-build-a-world-for-a-request-to-act-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](SPECS.md#measurement-harness)**
       - **Parameters:** Draft, no cases or runs yet. Intended pass rule: what a request changes in the world built for it matches what must change and nothing that must not.

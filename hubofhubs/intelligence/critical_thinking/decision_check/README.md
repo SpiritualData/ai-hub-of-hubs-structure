@@ -25,7 +25,7 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Entry call:** `hubofhubs.run("decision-check")`
 - **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](SPECS.md#decision-checkagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-check-a-decision-with-independent-views):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

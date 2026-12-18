@@ -414,11 +414,11 @@
 
 ### Metric for Build a world for a request to act on
 
-<!-- esoi-base: purpose=7469ad67 cascading_conditionals=b138bf67 formula=0099c5fa cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 measuring_solution_ids=ef3edf3e parameters=f3ba60aa ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
+<!-- esoi-base: purpose=7469ad67 limitations=13fd8892 cascading_conditionals=b138bf67 formula=99ce181c cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 measuring_solution_ids=ef3edf3e parameters=f3ba60aa ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
 
 **Metric id:** metric-built-world · **Measures:** [built-world](#built-world)
 
-**Formula:** [(measurement-harness, 1)]
+**Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
 
 > **Measured by:**
 >
@@ -426,6 +426,8 @@
 > - **scripted-check** ([scripted-check](#scripted-check))
 
 **Purpose:** What a request changes in the world built for it matches what must change and nothing that must not. Draft: no cases or runs exist yet. Cannot see: A request that needs a real outside system is measured only against recorded responses.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=default | tier=1]
@@ -459,4 +461,4 @@
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Name:** text` to fill one): Name, Limitations, Expiration, Command.
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Command.

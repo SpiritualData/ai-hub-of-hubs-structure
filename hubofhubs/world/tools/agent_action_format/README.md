@@ -22,7 +22,7 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Entry call:** `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
 - **Selected implementation:** **[Either Format](SPECS.md#agent-action-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

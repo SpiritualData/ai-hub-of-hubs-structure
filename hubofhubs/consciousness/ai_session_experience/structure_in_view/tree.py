@@ -107,8 +107,7 @@ def detail_of(tables: Optional[Mapping[str, Sequence[Mapping[str, str]]]], solut
               "selected": {"id": row.get("selected", ""), "name": (selected or {}).get("name", "")},
               "milestones": milestones_of(row.get("milestones", ""))}
     delegates = []
-    by_id = {r.get("solution_id"): r for r in tables.get("solutions", ())}
-    owners = owners_of(solution_id, by_id, tables.get("implementations", ()))
+    owners = owners_of(solution_id, tables.get("implementations", ()))
     for each in named(tables, "solutions", "solution_id", ";".join(owners), ("name", "purpose", "approach", "selected")):
         delegates.append(each)
     return {"known": True, "fields": fields,

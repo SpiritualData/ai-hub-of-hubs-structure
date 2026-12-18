@@ -11,13 +11,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
 
-FIELDS = ("part", "stated", "purpose", "out_of_scope", "delegates_to")
+FIELDS = ("part", "stated", "purpose", "out_of_scope", "hands_work_to")
 
 
 def adapt(implementation, meter):
     def run(kind, args):
         if kind == "record":
-            return implementation(solutions=args["solutions"], implementations=[], code={}).state_role(args["part"])
+            return implementation(solutions=args["solutions"], implementations=args["implementations"], code={}).state_role(args["part"])
         arm = implementation(solutions=args["solutions"], implementations=args["implementations"], code=args["code"])
         return arm.state_role(args["part"])
     return run

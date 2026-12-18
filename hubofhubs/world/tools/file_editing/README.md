@@ -26,7 +26,7 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Entry call:** `hubofhubs.run("file-editing", ...)`
 - **Selected implementation:** **[One-Call File Edit](SPECS.md#file-editingfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

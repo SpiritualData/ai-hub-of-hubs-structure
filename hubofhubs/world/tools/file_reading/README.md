@@ -22,7 +22,7 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Entry call:** `hubofhubs.run("read-files", {'root': '.', 'paths': []})`
 - **Selected implementation:** **[Folder Reader](SPECS.md#read-filesfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

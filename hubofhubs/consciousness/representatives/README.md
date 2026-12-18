@@ -28,7 +28,7 @@ Part of [Adapting to the Humans the System Works with](../README.md)
 - **Entry call:** `hubofhubs.run("representatives", '')`
 - **Selected implementation:** **[Declared Authority](SPECS.md#representativesdeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

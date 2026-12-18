@@ -22,7 +22,7 @@ Part of [Finding and Preparing Information for the Mind](../README.md)
 - **Entry call:** `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Paths Matched by Meaning](SPECS.md#neural-pathwaysmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

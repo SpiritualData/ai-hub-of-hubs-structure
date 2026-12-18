@@ -100,7 +100,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})`
 - **Selected implementation:** **[Scoped Record Edit](feedback_learning/SPECS.md#feedback-learningscoped_record_edit):** A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would change behaviour for someone on a misreading. A turn reported as handled badly (structured signals: unmet goal, error, empty reply, work pushed back to the person, unhappy follow-up) becomes one proposed new case for a dataset of badly handled inputs, for a person to prioritise.
 - **Metric:** **[Measure implementations on real cases](feedback_learning/SPECS.md#metric-for-learn-from-feedback):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -125,7 +125,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})`
 - **Selected implementation:** **[Per-Person Severity Policy](judgment_calls/SPECS.md#judgment-callsseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
 - **Metric:** **[Measure implementations on real cases](judgment_calls/SPECS.md#metric-for-decide-when-to-ask-a-person):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -154,7 +154,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("prioritization", ...)`
 - **Selected implementation:** **[Stated and Carried Fields](prioritization/SPECS.md#prioritizationstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
 - **Metric:** **[Measure implementations on real cases](prioritization/SPECS.md#metric-for-prioritize-what-competes-for-attention):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -184,7 +184,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("representatives", '')`
 - **Selected implementation:** **[Declared Authority](representatives/SPECS.md#representativesdeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
 - **Metric:** **[Measure implementations on real cases](representatives/SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -208,7 +208,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("request-intake", {'person': ''})`
 - **Selected implementation:** **[Every Declared Source](request_intake/SPECS.md#request-intakeevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
 - **Metric:** **[Measure implementations on real cases](request_intake/SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -234,7 +234,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Entry call:** `hubofhubs.run("simulated-people", ...)`
 - **Selected implementation:** **[Cast Spread over Stated Differences](simulated_people/SPECS.md#simulated-peopleattribute_grid_cast):** Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given.
 - **Metric:** **[Measure implementations on real cases](simulated_people/SPECS.md#metric-for-simulate-people-for-measurement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

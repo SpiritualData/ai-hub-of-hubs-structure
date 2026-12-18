@@ -23,7 +23,7 @@ Part of [Keep recommendations current](../README.md)
 - **Entry call:** `hubofhubs.run("research-freshness-reader", '2026-10-01')`
 - **Selected implementation:** **[Registry Date Scan](SPECS.md#research-freshness-readerregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

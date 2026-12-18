@@ -33,7 +33,7 @@ def calls_in(text: str) -> List[str]:
 
 @implementation("role-understanding", "recorded_role")
 class RecordedRole:
-    """The role of a part as its row in ``solutions.csv`` states it: purpose, out of scope and the solutions it hands work to (``delegates_to`` in the result: those its implementations use). A part the records
+    """The role of a part as its row in ``solutions.csv`` states it: purpose, out of scope and the solutions it hands work to (``hands_work_to`` in the result: those its implementations use). A part the records
     do not know is ``stated: False``, and an empty field stays empty. It says nothing of contradictions: the bound the checking arm has to beat."""
     REQUIRES = ()     # reads the records folder it is given
 
@@ -55,21 +55,21 @@ class RecordedRole:
         if row is None:
             return {"part": part_id, "stated": False}
         role: Dict[str, Any] = {"part": part_id, "stated": True, **{field: (row.get(field) or "").strip() for field in ROLE_FIELDS}}
-        role["delegates_to"] = delegates(part_id, self.solutions, self.implementations)
+        role["hands_work_to"] = delegates(part_id, self.implementations)
         return role
 
 
 @implementation("role-understanding", "checked_role")
 class CheckedRole(RecordedRole):
     """The recorded role plus ``contradictions``: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution
-    that its role neither delegates to nor its implementations list as one they use. The part's code is every file named in the ``filepath`` of its implementations."""
+    that its implementations do not list as one they use. The part's code is every file named in the ``filepath`` of its implementations."""
     REQUIRES = ()     # reads the records folder and the part's own code
 
     def contradictions(self, part_id: str, role: Mapping[str, Any]) -> List[Dict[str, str]]:
-        found = [{"code": UNKNOWN_OWNER, "detail": owner} for owner in role["delegates_to"] if owner not in self.solutions]
-        found += [{"code": SELF_OWNER, "detail": part_id}] if part_id in role["delegates_to"] else []
+        found = [{"code": UNKNOWN_OWNER, "detail": owner} for owner in role["hands_work_to"] if owner not in self.solutions]
+        found += [{"code": SELF_OWNER, "detail": part_id}] if part_id in role["hands_work_to"] else []
         mine = [r for r in self.implementations if r.get("solution_id") == part_id]
-        allowed = set(role["delegates_to"]) | {use for r in mine for use in split_ids(r.get("uses_solution_ids", ""))}
+        allowed = set(role["hands_work_to"])
         called = [target for r in mine for target in calls_in(self.source(code_reference(r.get("artifacts", ""))))]
         found += [{"code": UNDECLARED_CALL, "detail": target} for target in dict.fromkeys(called) if target not in allowed and target != part_id]
         return found

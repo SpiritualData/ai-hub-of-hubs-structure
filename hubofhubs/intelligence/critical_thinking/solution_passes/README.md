@@ -23,13 +23,13 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Entry call:** `hubofhubs.run("solution-passes", ...)`
 - **Selected implementation:** **[Network Passes](SPECS.md#solution-passesnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (reference-set-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (response-quality, 0.2), (decision-check, 0.2), (resource-metering, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Judge response quality](../response_quality/README.md):** Judge a piece of work against the criteria that apply to it.

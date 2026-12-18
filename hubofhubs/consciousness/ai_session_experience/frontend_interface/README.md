@@ -22,7 +22,7 @@ Part of [Working with the AI While It Works](../README.md)
 - **Entry call:** `hubofhubs.run("frontend-interface", ...)`
 - **Selected implementation:** **[Plain JSON Picture of the Session](SPECS.md#frontend-interfacejson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

@@ -22,7 +22,7 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Entry call:** `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})`
 - **Selected implementation:** **[Structure Move](SPECS.md#structure-in-conversationstructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

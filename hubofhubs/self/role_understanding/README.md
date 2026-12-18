@@ -22,7 +22,7 @@ Part of [The Parts Working as One Whole](../README.md)
 - **Entry call:** `hubofhubs.run("role-understanding", 'assembler')`
 - **Selected implementation:** **[Role Checked against the Part's Calls](SPECS.md#role-understandingchecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**

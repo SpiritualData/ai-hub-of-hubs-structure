@@ -158,8 +158,9 @@ def test_compact_clips_the_output():
 def test_records_frame_and_delegates_of_read_the_hub_records():
     from hubofhubs.intelligence.subconscious.relevant_solutions.network import SolutionNetwork
     net = SolutionNetwork.from_rows({"solutions": [
-        {"solution_id": "p", "name": "P", "approach": "Do p.", "milestones": "1. one [met]\n2. two", "delegates_to": "q;none;ghost"},
-        {"solution_id": "q", "name": "Q", "purpose": "Does q.", "milestones": "1. only [met]"}]})
+        {"solution_id": "p", "name": "P", "approach": "Do p.", "milestones": "1. one [met]\n2. two"},
+        {"solution_id": "q", "name": "Q", "purpose": "Does q.", "milestones": "1. only [met]"}],
+        "implementations": [{"implementation_id": "p:a", "solution_id": "p", "uses_solution_ids": "q;ghost"}]})
     assert delegates_of(net)("p", "t") == ["q"]
     assert records_frame(net)("p") == {"name": "P", "approach": "Do p.", "milestone": "two"}
     assert records_frame(net)("q")["milestone"] == "" and records_frame(net)("q")["approach"] == "Does q."

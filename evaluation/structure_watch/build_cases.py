@@ -13,8 +13,8 @@ HERE = Path(__file__).resolve().parent
 NOW = "2026-11-10T09:00:00Z"
 
 
-def sol(sid, name="", purpose="", metric="metric-" + "ok", selected="a", milestones="", delegates=""):
-    return {"solution_id": sid, "name": name or sid, "purpose": purpose or f"serve the {sid} job alone", "authoritative_metric_id": metric, "metric_ids": metric, "selected": selected, "milestones": milestones, "delegates_to": delegates}
+def sol(sid, name="", purpose="", metric="metric-" + "ok", selected="a", milestones=""):
+    return {"solution_id": sid, "name": name or sid, "purpose": purpose or f"serve the {sid} job alone", "authoritative_metric_id": metric, "metric_ids": metric, "selected": selected, "milestones": milestones}
 
 
 def impl(sid, n=1):

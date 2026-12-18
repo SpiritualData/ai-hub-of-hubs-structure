@@ -13,9 +13,9 @@ from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_k
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import frame
 
 SOLUTION = {"solution_id": "the-mind", "name": "The Mind", "purpose": "Think well.", "approach": "Weigh the evidence.", "out_of_scope": "", "authoritative_metric_id": "m1",
-            "selected": "arm", "milestones": "", "problem_ids": "", "ideal_ids": "", "delegates_to": "memory"}
-TABLES = {"solutions": [SOLUTION, {**SOLUTION, "solution_id": "memory", "name": "Memory", "purpose": "Remember what matters.", "authoritative_metric_id": "", "delegates_to": ""}],
-          "problems": [], "ideals": [], "implementations": [], "metrics": [{"metric_id": "m1", "name": "Recall", "command": ""}],
+            "selected": "arm", "milestones": "", "problem_ids": "", "ideal_ids": ""}
+TABLES = {"solutions": [SOLUTION, {**SOLUTION, "solution_id": "memory", "name": "Memory", "purpose": "Remember what matters.", "authoritative_metric_id": ""}],
+          "problems": [], "ideals": [], "implementations": [{"implementation_id": "the-mind:arm", "solution_id": "the-mind", "uses_solution_ids": "memory"}], "metrics": [{"metric_id": "m1", "name": "Recall", "command": ""}],
           "results": [{"component": "the_mind", "impl": "arm", "balanced": "0.9", "passed": "9/10", "cases": "10", "date": "2026-11-01"}]}
 FRAME = {"solution": "the-mind", "milestone": "think better"}
 

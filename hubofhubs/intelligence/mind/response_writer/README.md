@@ -23,7 +23,7 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
 - **Entry call:** `hubofhubs.run("response-writer", {'results': [], 'profile': None})`
 - **Selected implementation:** **[Cited Results](SPECS.md#response-writercited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-write-the-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

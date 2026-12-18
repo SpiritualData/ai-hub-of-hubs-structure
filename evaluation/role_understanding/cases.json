@@ -9,26 +9,34 @@
     {
      "solution_id": "alpha",
      "purpose": "  Keeps the ledger. ",
-     "out_of_scope": "Auditing it.",
-     "delegates_to": "beta;gamma"
+     "out_of_scope": "Auditing it."
     },
     {
      "solution_id": "beta",
      "purpose": "Audits the ledger.",
-     "out_of_scope": "Keeping it.",
-     "delegates_to": "alpha"
+     "out_of_scope": "Keeping it."
     },
     {
      "solution_id": "solo",
      "purpose": "Does the one job.",
-     "out_of_scope": "Nothing else exists.",
-     "delegates_to": "none"
+     "out_of_scope": "Nothing else exists."
     },
     {
      "solution_id": "blank",
      "purpose": "Has a purpose.",
-     "out_of_scope": "",
-     "delegates_to": ""
+     "out_of_scope": ""
+    }
+   ],
+   "implementations": [
+    {
+     "solution_id": "alpha",
+     "uses_solution_ids": "beta;gamma",
+     "filepath": ""
+    },
+    {
+     "solution_id": "beta",
+     "uses_solution_ids": "alpha",
+     "filepath": ""
     }
    ]
   },
@@ -37,7 +45,7 @@
    "stated": true,
    "purpose": "Keeps the ledger.",
    "out_of_scope": "Auditing it.",
-   "delegates_to": [
+   "hands_work_to": [
     "beta",
     "gamma"
    ]
@@ -53,26 +61,34 @@
     {
      "solution_id": "alpha",
      "purpose": "  Keeps the ledger. ",
-     "out_of_scope": "Auditing it.",
-     "delegates_to": "beta;gamma"
+     "out_of_scope": "Auditing it."
     },
     {
      "solution_id": "beta",
      "purpose": "Audits the ledger.",
-     "out_of_scope": "Keeping it.",
-     "delegates_to": "alpha"
+     "out_of_scope": "Keeping it."
     },
     {
      "solution_id": "solo",
      "purpose": "Does the one job.",
-     "out_of_scope": "Nothing else exists.",
-     "delegates_to": "none"
+     "out_of_scope": "Nothing else exists."
     },
     {
      "solution_id": "blank",
      "purpose": "Has a purpose.",
-     "out_of_scope": "",
-     "delegates_to": ""
+     "out_of_scope": ""
+    }
+   ],
+   "implementations": [
+    {
+     "solution_id": "alpha",
+     "uses_solution_ids": "beta;gamma",
+     "filepath": ""
+    },
+    {
+     "solution_id": "beta",
+     "uses_solution_ids": "alpha",
+     "filepath": ""
     }
    ]
   },
@@ -81,7 +97,7 @@
    "stated": true,
    "purpose": "Audits the ledger.",
    "out_of_scope": "Keeping it.",
-   "delegates_to": [
+   "hands_work_to": [
     "alpha"
    ]
   }
@@ -96,26 +112,34 @@
     {
      "solution_id": "alpha",
      "purpose": "  Keeps the ledger. ",
-     "out_of_scope": "Auditing it.",
-     "delegates_to": "beta;gamma"
+     "out_of_scope": "Auditing it."
     },
     {
      "solution_id": "beta",
      "purpose": "Audits the ledger.",
-     "out_of_scope": "Keeping it.",
-     "delegates_to": "alpha"
+     "out_of_scope": "Keeping it."
     },
     {
      "solution_id": "solo",
      "purpose": "Does the one job.",
-     "out_of_scope": "Nothing else exists.",
-     "delegates_to": "none"
+     "out_of_scope": "Nothing else exists."
     },
     {
      "solution_id": "blank",
      "purpose": "Has a purpose.",
-     "out_of_scope": "",
-     "delegates_to": ""
+     "out_of_scope": ""
+    }
+   ],
+   "implementations": [
+    {
+     "solution_id": "alpha",
+     "uses_solution_ids": "beta;gamma",
+     "filepath": ""
+    },
+    {
+     "solution_id": "beta",
+     "uses_solution_ids": "alpha",
+     "filepath": ""
     }
    ]
   },
@@ -124,7 +148,7 @@
    "stated": true,
    "purpose": "Does the one job.",
    "out_of_scope": "Nothing else exists.",
-   "delegates_to": []
+   "hands_work_to": []
   }
  },
  {
@@ -137,26 +161,34 @@
     {
      "solution_id": "alpha",
      "purpose": "  Keeps the ledger. ",
-     "out_of_scope": "Auditing it.",
-     "delegates_to": "beta;gamma"
+     "out_of_scope": "Auditing it."
     },
     {
      "solution_id": "beta",
      "purpose": "Audits the ledger.",
-     "out_of_scope": "Keeping it.",
-     "delegates_to": "alpha"
+     "out_of_scope": "Keeping it."
     },
     {
      "solution_id": "solo",
      "purpose": "Does the one job.",
-     "out_of_scope": "Nothing else exists.",
-     "delegates_to": "none"
+     "out_of_scope": "Nothing else exists."
     },
     {
      "solution_id": "blank",
      "purpose": "Has a purpose.",
-     "out_of_scope": "",
-     "delegates_to": ""
+     "out_of_scope": ""
+    }
+   ],
+   "implementations": [
+    {
+     "solution_id": "alpha",
+     "uses_solution_ids": "beta;gamma",
+     "filepath": ""
+    },
+    {
+     "solution_id": "beta",
+     "uses_solution_ids": "alpha",
+     "filepath": ""
     }
    ]
   },
@@ -165,7 +197,7 @@
    "stated": true,
    "purpose": "Has a purpose.",
    "out_of_scope": "",
-   "delegates_to": []
+   "hands_work_to": []
   }
  },
  {
@@ -178,26 +210,34 @@
     {
      "solution_id": "alpha",
      "purpose": "  Keeps the ledger. ",
-     "out_of_scope": "Auditing it.",
-     "delegates_to": "beta;gamma"
+     "out_of_scope": "Auditing it."
     },
     {
      "solution_id": "beta",
      "purpose": "Audits the ledger.",
-     "out_of_scope": "Keeping it.",
-     "delegates_to": "alpha"
+     "out_of_scope": "Keeping it."
     },
     {
      "solution_id": "solo",
      "purpose": "Does the one job.",
-     "out_of_scope": "Nothing else exists.",
-     "delegates_to": "none"
+     "out_of_scope": "Nothing else exists."
     },
     {
      "solution_id": "blank",
      "purpose": "Has a purpose.",
-     "out_of_scope": "",
-     "delegates_to": ""
+     "out_of_scope": ""
+    }
+   ],
+   "implementations": [
+    {
+     "solution_id": "alpha",
+     "uses_solution_ids": "beta;gamma",
+     "filepath": ""
+    },
+    {
+     "solution_id": "beta",
+     "uses_solution_ids": "alpha",
+     "filepath": ""
     }
    ]
   },
@@ -215,14 +255,13 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "ghost"
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
     {
      "solution_id": "p",
-     "uses_solution_ids": "",
+     "uses_solution_ids": "ghost",
      "filepath": ""
     }
    ],
@@ -244,14 +283,13 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "p"
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
     {
      "solution_id": "p",
-     "uses_solution_ids": "",
+     "uses_solution_ids": "p",
      "filepath": ""
     }
    ],
@@ -273,20 +311,17 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "b"
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "b",
      "purpose": "Does the job of b.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "c-part",
      "purpose": "Does the job of c-part.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
@@ -316,20 +351,18 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "ghost"
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "c-part",
      "purpose": "Does the job of c-part.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
     {
      "solution_id": "p",
-     "uses_solution_ids": "",
+     "uses_solution_ids": "ghost",
      "filepath": "p.py"
     }
    ],
@@ -355,67 +388,23 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "b",
      "purpose": "Does the job of b.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "c-part",
      "purpose": "Does the job of c-part.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
     {
      "solution_id": "p",
      "uses_solution_ids": "b;c-part",
-     "filepath": "p.py"
-    }
-   ],
-   "code": {
-    "p.py": "take(self.a, \"b\")\ntake(self.c, \"c-part\", method=\"m\")\n"
-   },
-   "part": "p"
-  },
-  "expect": {
-   "contradictions": []
-  }
- },
- {
-  "id": "role-contradiction-calls-only-what-it-delegates",
-  "kind": "contradiction",
-  "origin": "written from esoi rules S48 and S50",
-  "args": {
-   "solutions": [
-    {
-     "solution_id": "p",
-     "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "b;c-part"
-    },
-    {
-     "solution_id": "b",
-     "purpose": "Does the job of b.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
-    },
-    {
-     "solution_id": "c-part",
-     "purpose": "Does the job of c-part.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
-    }
-   ],
-   "implementations": [
-    {
-     "solution_id": "p",
-     "uses_solution_ids": "",
      "filepath": "p.py"
     }
    ],
@@ -437,14 +426,12 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": "b"
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "b",
      "purpose": "Does the job of b.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [
@@ -470,14 +457,12 @@
     {
      "solution_id": "p",
      "purpose": "Does the job of p.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     },
     {
      "solution_id": "b",
      "purpose": "Does the job of b.",
-     "out_of_scope": "Other parts' work.",
-     "delegates_to": ""
+     "out_of_scope": "Other parts' work."
     }
    ],
    "implementations": [

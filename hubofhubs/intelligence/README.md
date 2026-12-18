@@ -95,7 +95,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = structure_watch(structur
 - **Entry call:** `hubofhubs.run("critical-thinking", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **Holding a Request to a Measure by Reasoned Judgement:** Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-think-critically-about-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2), (outcome-observation, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -126,7 +126,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = structure_watch(structur
 - **Entry call:** `hubofhubs.run("the-subconscious", 'rust release')`
 - **Selected implementation:** **Finding and Preparing Information for the Mind:** Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prepare-information-for-the-mind):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -211,14 +211,14 @@ items, repeats_left_out, tokens_and_tier, call_reason = structure_watch(structur
 - **Entry call:** `hubofhubs.run("nervous-system", 'delete the old backup folder')`
 - **Selected implementation:** **[Consent Gate](nervous_system/SPECS.md#nervous-systemconsent_gate):** Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
 - **Metric:** **[Measure implementations on real cases](nervous_system/SPECS.md#metric-for-signal-risks-before-risky-steps):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - **Metric:** **[Measure implementations on real cases](nervous_system/SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -248,19 +248,19 @@ items, repeats_left_out, tokens_and_tier, call_reason = structure_watch(structur
 - **Entry call:** `hubofhubs.run("proactivity", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})`
 - **Selected implementation:** **[Calendar Periods and Events](proactivity/SPECS.md#proactivitycalendar_and_events):** Due by calendar period in the schedule's own zone, on the days and at the time of day of its window (once per occasion, within its grace), by a run requested after the last run, or by an event after the last run for a reactive schedule; an unreadable time fails open to due.
 - **Metric:** **[Measure implementations on real cases](proactivity/SPECS.md#metric-for-start-standing-work-when-due):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - **Metric:** **[Measure implementations on real cases](proactivity/SPECS.md#metric-for-start-standing-work-when-due-standing-work-moves-its-metric):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (outcome-observation, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
 - **Metric:** **[Measure implementations on real cases](proactivity/SPECS.md#metric-for-start-standing-work-when-due-standing-instructions-stay-short-and-true):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (second-reading, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -284,7 +284,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = structure_watch(structur
 - **Entry call:** `hubofhubs.run("structure-watch", ...)`
 - **Selected implementation:** **[Best Tier Call](nervous_system/structure_watch/SPECS.md#structure-watchbest_tier_call):** One call on the best tier over the code-built digest, none when the digest is unchanged, the run is at its ceiling or the watch is off; a reply that is not the JSON asked for falls back to the code's findings. Items are routed through Judgment Calls.
 - **Metric:** **[Measure implementations on real cases](nervous_system/structure_watch/SPECS.md#metric-for-watch-the-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**

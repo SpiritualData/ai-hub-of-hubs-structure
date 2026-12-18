@@ -34,7 +34,7 @@ Part of [The Parts Working as One Whole](../README.md)
 - **Entry call:** `hubofhubs.run("assembler", {})`
 - **Selected implementation:** **[One-Call Assembly of the Whole Hub](SPECS.md#assemblerzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**

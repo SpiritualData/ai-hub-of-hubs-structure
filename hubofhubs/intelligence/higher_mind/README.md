@@ -48,7 +48,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
 - **Entry call:** `hubofhubs.run("guidance", ...)`
 - **Selected implementation:** **[Rule Gate](guidance/SPECS.md#guidancerule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
 - **Metric:** **[Measure implementations on real cases](guidance/SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -75,7 +75,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
 - **Entry call:** `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})`
 - **Selected implementation:** **[File Recall](long_term_memory/SPECS.md#long-term-memoryfile_recall):** One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled.
 - **Metric:** **[Measure implementations on real cases](long_term_memory/SPECS.md#metric-for-remember-across-requests):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -99,7 +99,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
 - **Entry call:** `hubofhubs.run("live-objectives", '')`
 - **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](objectives/SPECS.md#live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
 - **Metric:** **[Measure implementations on real cases](objectives/SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

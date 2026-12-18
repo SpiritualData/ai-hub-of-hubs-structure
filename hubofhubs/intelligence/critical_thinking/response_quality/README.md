@@ -27,7 +27,7 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Entry call:** `hubofhubs.run("response-quality", ...)`
 - **Selected implementation:** **[Links Held to Their Evidence](SPECS.md#response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

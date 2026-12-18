@@ -23,7 +23,7 @@ Part of [Finding and Preparing Information for the Mind](../README.md)
 - **Entry call:** `hubofhubs.run("local-file-context", ...)`
 - **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

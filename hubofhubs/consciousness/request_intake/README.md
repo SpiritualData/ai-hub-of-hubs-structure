@@ -23,7 +23,7 @@ Part of [Adapting to the Humans the System Works with](../README.md)
 - **Entry call:** `hubofhubs.run("request-intake", {'person': ''})`
 - **Selected implementation:** **[Every Declared Source](SPECS.md#request-intakeevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

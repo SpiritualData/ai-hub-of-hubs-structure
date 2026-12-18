@@ -23,7 +23,7 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
 - **Entry call:** `hubofhubs.run("delegation", {'pieces': [], 'authority': {}})`
 - **Selected implementation:** **[Route to Tools and Science](SPECS.md#delegationto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

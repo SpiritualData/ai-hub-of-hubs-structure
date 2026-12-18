@@ -59,7 +59,7 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
 - **Entry call:** `hubofhubs.run("frontend-interface", ...)`
 - **Selected implementation:** **[Plain JSON Picture of the Session](frontend_interface/SPECS.md#frontend-interfacejson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
 - **Metric:** **[Measure implementations on real cases](frontend_interface/SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -83,7 +83,7 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
 - **Entry call:** `hubofhubs.run("structure-in-view", ...)`
 - **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](structure_in_view/SPECS.md#structure-in-viewevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
 - **Metric:** **[Measure implementations on real cases](structure_in_view/SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -112,13 +112,13 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
 - **Entry call:** `hubofhubs.run("terminal-session", {'lines': ['/quit']})`
 - **Selected implementation:** **[Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API)](terminal_experience/SPECS.md#terminal-sessionopencode_client_session):** The stock opencode V2 terminal client (MIT, TypeScript on OpenTUI) is launched as a separate program on the person's terminal and pointed at the hub's own server (`ahohs opencode-server`, the package opencode_server), which speaks the subset of opencode's HTTP API the client needs over the hub's session harness: loopback only, a random port and a per-run password, the event stream as server-sent events with a heartbeat and replay from the last event id, a projection store of messages, the inbox, permissions and child sessions, monotonic ids, and the experimental routes the client requires. Each step is one tool call (a read is named, an edit carries its diff, a command its text), each helper a child session and a task row that names the helper and the solution it serves, a risky step a permission request with its preview, a refused step an error row with the reason, a stop ends open steps as interrupted so the stopped state shows, a notice is a quiet row in the transcript, the person's message keeps the id the client gave it, and the closing is the answer, one outcome line and the resume command in the shared words of present.py. Usage maps to the session's cost and tokens as the hub reports them. A client plugin shipped as a TypeScript source file in the package data (copied into a per-run folder, never an edit to the client) uses the client's own slots for who the work serves, who the AI acts for, spend against ceilings once half used, the metric before and after, a correction shown as sent then taken up, and the structure overview in the session panel on /structure. The arm host_terminal starts the server, launches the installed client with the per-run folder (its plugin, its settings, its own data and state, its update check and model fetch turned off), and cleans up; the option mode chooses the full-screen interface or the inline one (opencode mini, into the terminal's own scrollback). Without the client the arm reports itself unavailable with the install hint and the best-measured arm stands in. The presentation metric runs the real client on a pseudo-terminal through pyte at the metric's sizes.
 - **Metric:** **[Measure implementations on real cases](terminal_experience/SPECS.md#metric-for-run-an-ai-session-in-a-terminal):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - **Metric:** **[Measure implementations on real cases](terminal_experience/SPECS.md#metric-for-run-an-ai-session-in-a-terminal-terminal-presentation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (response-quality, 0.2), (second-reading, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

@@ -20,7 +20,7 @@ from hubofhubs.consciousness.ai_session_experience.terminal_experience.work impo
 from hubofhubs.world.tools.deep import ProgressEvent
 
 TABLES = {"solutions": [{"solution_id": "alpha", "name": "Alpha", "purpose": "Do alpha.", "approach": "Alpha way.", "out_of_scope": "", "authoritative_metric_id": "",
-                         "selected": "", "milestones": "", "problem_ids": "", "ideal_ids": "", "delegates_to": ""}],
+                         "selected": "", "milestones": "", "problem_ids": "", "ideal_ids": ""}],
           "problems": [], "ideals": [], "implementations": [], "metrics": [], "results": []}
 
 

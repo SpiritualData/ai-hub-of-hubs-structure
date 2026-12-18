@@ -67,7 +67,7 @@ role, contradictions = role_understanding(part_id)
 - **Entry call:** `hubofhubs.run("assembler", {})`
 - **Selected implementation:** **[One-Call Assembly of the Whole Hub](assembler/SPECS.md#assemblerzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
 - **Metric:** **[Measure implementations on real cases](assembler/SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -93,12 +93,12 @@ role, contradictions = role_understanding(part_id)
 - **Entry call:** `hubofhubs.run("system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
 - **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
 - **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (response-quality, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -126,7 +126,7 @@ role, contradictions = role_understanding(part_id)
 - **Entry call:** `hubofhubs.run("role-understanding", 'assembler')`
 - **Selected implementation:** **[Role Checked against the Part's Calls](role_understanding/SPECS.md#role-understandingchecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
 - **Metric:** **[Measure implementations on real cases](role_understanding/SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**

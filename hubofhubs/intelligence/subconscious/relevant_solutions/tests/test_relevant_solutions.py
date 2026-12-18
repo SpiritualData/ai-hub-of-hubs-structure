@@ -16,7 +16,7 @@ def test_a_request_about_one_solution_names_it_with_its_chain_and_dependents():
     found = RecordsIndex().relevant(REQUEST, str(ROOT))["solutions"]
     assert found[0]["solution_id"] == "cards-from-files"
     assert found[0]["chain"] == ["the-subconscious", "the-intelligence"]
-    assert "local-file-context" in found[0]["dependents"]   # what relies on it is read from the implementations that use it (the delegates_to column is retired)
+    assert "local-file-context" in found[0]["dependents"]   # what relies on it is read from the implementations that use it 
 
 
 def test_the_prompt_holds_the_recorded_loss_and_knowledge_is_apart_from_the_stable_part():

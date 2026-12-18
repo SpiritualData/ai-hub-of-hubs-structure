@@ -24,7 +24,7 @@ Part of [Give the AI a system's internal context](../README.md)
 - **Entry call:** `hubofhubs.run("card-store", 'rust release')`
 - **Selected implementation:** **[Local Card Store](SPECS.md#card-storelocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

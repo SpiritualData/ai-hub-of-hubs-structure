@@ -27,7 +27,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
 - **Entry call:** `hubofhubs.run("the-world", 'latest Rust version')`
 - **Selected implementation:** **Awareness of the Outside and Interaction with It:** Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
@@ -62,21 +62,21 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("the-self", ...)`
 - **Selected implementation:** **The Parts Working as One Whole:** Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (built-world, 0.25), (scripted-check, 0.25), (response-quality, 0.25)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
     - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[Judge response quality](intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (built-world, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -114,7 +114,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("the-body", '')`
 - **Selected implementation:** **The Form and Internal Context of a System:** Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -147,7 +147,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("the-intelligence", ...)`
 - **Selected implementation:** **How the AI Processes Information:** Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -179,7 +179,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Entry call:** `hubofhubs.run("the-consciousness", '')`
 - **Selected implementation:** **Adapting to the Humans the System Works with:** Represents a person, resolves priorities and learns from feedback.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

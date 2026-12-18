@@ -81,7 +81,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("context-retriever", ...)`
 - **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#context-retrieverbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
 - **Metric:** **[Measure implementations on real cases](context_retriever/SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -106,7 +106,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("focus-context", ...)`
 - **Selected implementation:** **[Candidates Ranked by Words, Relevance Judged by the Fast Tier](focus_context/SPECS.md#focus-contextllm_judged_focus_context):** The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged.
 - **Metric:** **[Measure implementations on real cases](focus_context/SPECS.md#metric-for-start-from-the-persons-focus):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -133,7 +133,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[What Was Taken for Similar Requests](intuition/SPECS.md#intuitionco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
 - **Metric:** **[Measure implementations on real cases](intuition/SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -159,7 +159,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("local-file-context", ...)`
 - **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](local_file_context/SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
 - **Metric:** **[Measure implementations on real cases](local_file_context/SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -182,7 +182,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#neural-pathwaysmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
 - **Metric:** **[Measure implementations on real cases](neural_pathways/SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -209,7 +209,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("relevant-solutions", ...)`
 - **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
 - **Metric:** **[Measure implementations on real cases](relevant_solutions/SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -241,7 +241,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
 - **Selected implementation:** **[Import Graph Topic Cards](local_file_context/cards_from_files/SPECS.md#cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
 - **Metric:** **[Measure implementations on real cases](local_file_context/cards_from_files/SPECS.md#metric-for-propose-cards-from-files):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
@@ -266,7 +266,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Entry call:** `hubofhubs.run("folder-view", ...)`
 - **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](local_file_context/folder_view/SPECS.md#folder-viewevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
 - **Metric:** **[Measure implementations on real cases](local_file_context/folder_view/SPECS.md#metric-for-choose-folder-files-to-show-first):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

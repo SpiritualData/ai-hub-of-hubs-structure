@@ -23,7 +23,7 @@ Part of [Adapting to the Humans the System Works with](../README.md)
 - **Entry call:** `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})`
 - **Selected implementation:** **[Per-Person Severity Policy](SPECS.md#judgment-callsseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-decide-when-to-ask-a-person):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

@@ -96,7 +96,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("decision-check")`
 - **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](decision_check/SPECS.md#decision-checkagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
 - **Metric:** **[Measure implementations on real cases](decision_check/SPECS.md#metric-for-check-a-decision-with-independent-views):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -120,7 +120,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("esoi-application", {'change': {}})`
 - **Selected implementation:** **[Record Field Edit](esoi_application/SPECS.md#esoi-applicationrecord_field_edit):** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied.
 - **Metric:** **[Measure implementations on real cases](esoi_application/SPECS.md#metric-for-apply-changes-to-esoi-specifications):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -145,7 +145,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("goal-completion", ...)`
 - **Selected implementation:** **[Independent Review, Then the Stop Rule](goal_completion/SPECS.md#goal-completionindependent_review):** A second pass that reads only the last outcome, never the worker's claim nor the verdict it was handed, re-derives whether the goal is met, and then applies the pragmatic stop rule on that reading. It is an arm and not a stage so that the metric can rank it against the rule that trusts the check.
 - **Metric:** **[Measure implementations on real cases](goal_completion/SPECS.md#metric-for-check-goal-completion):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (labelled-answer-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -174,7 +174,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Goal Record with Default Budget](metric_translation/SPECS.md#metric-translationgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
 - **Metric:** **[Measure implementations on real cases](metric_translation/SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -198,7 +198,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("metric-upkeep", ...)`
 - **Selected implementation:** **[Record Fields](metric_upkeep/SPECS.md#metric-upkeeprecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
 - **Metric:** **[Measure implementations on real cases](metric_upkeep/SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -226,7 +226,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("response-quality", ...)`
 - **Selected implementation:** **[Links Held to Their Evidence](response_quality/SPECS.md#response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
 - **Metric:** **[Measure implementations on real cases](response_quality/SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -251,13 +251,13 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("solution-passes", ...)`
 - **Selected implementation:** **[Network Passes](solution_passes/SPECS.md#solution-passesnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
 - **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.3333), (reference-set-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 - **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (response-quality, 0.2), (decision-check, 0.2), (resource-metering, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Judge response quality](response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
@@ -283,7 +283,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Entry call:** `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})`
 - **Selected implementation:** **[Structure Move](structure_in_conversation/SPECS.md#structure-in-conversationstructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
 - **Metric:** **[Measure implementations on real cases](structure_in_conversation/SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**

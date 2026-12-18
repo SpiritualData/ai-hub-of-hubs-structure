@@ -18,9 +18,10 @@ from hubofhubs.world.tools.delegated_agent_sessions.settings import GoalSettings
 
 TABLES = {"intents": [{"intent_id": "i1", "name": "Top"}], "solutions": [
     {"solution_id": "read-things", "name": "Read Things", "purpose": "Read the things.", "approach": "List and read.", "out_of_scope": "Writing.",
-     "milestones": "1. First. (authoritative metric m)", "delegates_to": "sub-thing"},
-    {"solution_id": "sub-thing", "name": "Sub Thing", "purpose": "A part.", "approach": "", "out_of_scope": "", "milestones": "", "delegates_to": "none"},
-    {"solution_id": "judge-things", "name": "Judge Things", "purpose": "Judge the result.", "approach": "Check it.", "out_of_scope": "", "milestones": "", "delegates_to": "none"}]}
+     "milestones": "1. First. (authoritative metric m)"},
+    {"solution_id": "sub-thing", "name": "Sub Thing", "purpose": "A part.", "approach": "", "out_of_scope": "", "milestones": ""},
+    {"solution_id": "judge-things", "name": "Judge Things", "purpose": "Judge the result.", "approach": "Check it.", "out_of_scope": "", "milestones": ""}],
+    "implementations": [{"implementation_id": "read-things:a", "solution_id": "read-things", "uses_solution_ids": "sub-thing"}]}
 NET = SolutionNetwork.from_rows(TABLES)
 SPECS = [agents.SolutionSpec("read-things", "gather", agents.READ_TOOLS), agents.SolutionSpec("judge-things", "review", agents.READ_TOOLS),
          agents.SolutionSpec("sub-thing", "work"), agents.SolutionSpec("not-in-records")]
@@ -88,8 +89,10 @@ def test_a_few_long_files_are_a_large_folder_by_their_size_together():
 
 
 def test_a_solution_is_worked_through_its_children_and_their_own_up_to_the_limit():
-    rows = {"solutions": [{"solution_id": s, "name": s, "purpose": "p", "approach": "", "out_of_scope": "", "milestones": "", "delegates_to": d}
-                          for s, d in (("top", "mid; leaf-a"), ("mid", "leaf-b; leaf-c"), ("leaf-a", "none"), ("leaf-b", "none"), ("leaf-c", "none"))],
+    rows = {"solutions": [{"solution_id": s, "name": s, "purpose": "p", "approach": "", "out_of_scope": "", "milestones": ""}
+                          for s in ("top", "mid", "leaf-a", "leaf-b", "leaf-c")],
+            "implementations": [{"implementation_id": s + ":a", "solution_id": s, "uses_solution_ids": d}
+                                for s, d in (("top", "mid;leaf-a"), ("mid", "leaf-b;leaf-c"))],
             "intents": [{"intent_id": "i", "name": "Top"}]}
     net = SolutionNetwork.from_rows(rows)
     assert agents.with_delegates(["top"], net) == ["top", "mid", "leaf-a", "leaf-b", "leaf-c"]

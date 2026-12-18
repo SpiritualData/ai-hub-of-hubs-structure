@@ -6,14 +6,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from hubofhubs.self.role_understanding.roles import CheckedRole, RecordedRole, calls_in  # noqa: E402
 
-ROWS = [{"solution_id": "p", "purpose": "Does p.", "out_of_scope": "Other work.", "delegates_to": "q;none"},
-        {"solution_id": "q", "purpose": "Does q.", "out_of_scope": "", "delegates_to": ""}]
+ROWS = [{"solution_id": "p", "purpose": "Does p.", "out_of_scope": "Other work."},
+        {"solution_id": "q", "purpose": "Does q.", "out_of_scope": ""}]
+USES = [{"solution_id": "p", "uses_solution_ids": "q", "artifacts": ""}]
 
 
 def test_the_recorded_arm_states_the_row_and_says_when_no_record_knows_the_part():
-    arm = RecordedRole(solutions=ROWS, implementations=[], code={})
-    assert arm.state_role("p") == {"part": "p", "stated": True, "purpose": "Does p.", "out_of_scope": "Other work.", "delegates_to": ["q"]}
-    assert arm.state_role("q")["out_of_scope"] == "" and arm.state_role("q")["delegates_to"] == []
+    arm = RecordedRole(solutions=ROWS, implementations=USES, code={})
+    assert arm.state_role("p") == {"part": "p", "stated": True, "purpose": "Does p.", "out_of_scope": "Other work.", "hands_work_to": ["q"]}
+    assert arm.state_role("q")["out_of_scope"] == "" and arm.state_role("q")["hands_work_to"] == []
     assert arm.state_role("ghost") == {"part": "ghost", "stated": False}
     assert "contradictions" not in arm.state_role("p")
 
@@ -26,7 +27,7 @@ def test_the_checked_arm_reports_a_call_the_role_does_not_cover_and_an_owner_tha
     implementations = [{"solution_id": "p", "uses_solution_ids": "q", "artifacts": "p.py"}]
     arm = CheckedRole(solutions=ROWS, implementations=implementations, code={"p.py": 'take(a, "q")\ntake(a, "r")'})
     assert arm.state_role("p")["contradictions"] == [{"code": "undeclared-call", "detail": "r"}]
-    bad = CheckedRole(solutions=[dict(ROWS[0], delegates_to="ghost")], implementations=[], code={})
+    bad = CheckedRole(solutions=ROWS, implementations=[{"solution_id": "p", "uses_solution_ids": "ghost", "artifacts": ""}], code={})
     assert bad.state_role("p")["contradictions"] == [{"code": "unknown-owner", "detail": "ghost"}]
 
 

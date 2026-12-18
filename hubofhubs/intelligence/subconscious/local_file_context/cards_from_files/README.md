@@ -23,7 +23,7 @@ Part of [Provide local file context](../README.md)
 - **Entry call:** `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
 - **Selected implementation:** **[Import Graph Topic Cards](SPECS.md#cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-propose-cards-from-files):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

@@ -22,7 +22,7 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Entry call:** `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Vote of the Nearest Three](SPECS.md#example-matchingvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**

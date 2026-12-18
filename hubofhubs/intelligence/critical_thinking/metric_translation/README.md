@@ -25,7 +25,7 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Entry call:** `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Goal Record with Default Budget](SPECS.md#metric-translationgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 1)]
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
