@@ -1,0 +1,4 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-model-tier-chooser-1,"Chat prompting, evaluation and generation use the quality-tier model from configuration.",lesson,"person:the author, 2026-04-11, 2026-05-11 (said 2 times)",,,model-tier-chooser,active,,2026-12-18,,
+k-model-tier-chooser-2,"The runner supports every provider, with the model set per organisation and per team.",lesson,"person:the author, 2026-10-07 (said once)",,,model-tier-chooser,active,,2026-12-18,,
+k-model-tier-chooser-3,"The planner honours a model the person asks for, since they may ask for a specific purpose.",lesson,"person:the author, 2026-11-11 (said once)",,,model-tier-chooser,active,,2026-12-18,,

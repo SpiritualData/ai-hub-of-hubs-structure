@@ -1,0 +1,3 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-route-a-request-1,"A simple question about a quest, such as what to do next, is answered from existing context with no code and no deep run; multi-step operations stay, but the reply must come much faster.",lesson,"person:the author, 2026-04-11, 2026-05-15 (twice), 2026-10-28 (said 4 times)",,,route-a-request,active,,2026-12-18,,
+k-route-a-request-2,An external environment is a waste or a delay for a plain quest operation; a deep run matters when it is needed.,lesson,"person:the author, 2026-10-02 (said once)",,,route-a-request,active,,2026-12-18,,

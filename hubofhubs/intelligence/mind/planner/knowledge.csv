@@ -1,0 +1,3 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-planner-1,"When several executions are likely, the AI first plans what it will do, and the output of each execution is kept in the conversation's history so a follow-up question can use every earlier result.",lesson,"person:the author, 2026-04-11 (said once)",,,planner,active,,2026-12-18,,
+k-planner-2,"A retry prompt carries the previous error (at least the last three traces, or as many as needed) and the code of the previous attempt, not the error message alone.",lesson,"person:the author, 2026-04-18 (said 2 times)",,,planner,active,,2026-12-18,,
