@@ -18,11 +18,14 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Provide local file context<br/>(local-file-context)"]
-    s1["Propose cards from files<br/>(cards-from-files)"]
-    s2["Choose folder files to show first<br/>(folder-view)"]
-    s1 -->|"cards, changed_card_ids"| s0
-    s2 -->|"picks, left_out, pass_over_counts"| s0
+    s0["Find an applicable solution<br/>(find-applicable-solution)"]
+    s1["Measure solution applicability<br/>(measure-solution-applicability)"]
+    s2["Provide local file context<br/>(local-file-context)"]
+    s3["Propose cards from files<br/>(cards-from-files)"]
+    s4["Choose folder files to show first<br/>(folder-view)"]
+    s1 --> s0
+    s3 -->|"cards, changed_card_ids"| s2
+    s4 -->|"picks, left_out, pass_over_counts"| s2
 ```
 
 ## Code view
@@ -31,12 +34,13 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 hits = context_retriever(request, corpus, change_history, token_budget=token_budget, arm_settings=arm_settings)
+find_applicable_solution()
+measure_solution_applicability()
 notes_to_show, brief_text, screen_line = focus_context(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
 offered_items = intuition(request, limit, take_log, offer_limit=offer_limit)
 files_to_show, folder_cards = local_file_context(goal, working_folder, character_budget=character_budget)
 steps = neural_pathways(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
 solutions = relevant_solutions(request, records_source, limit=limit, depth=depth)
-spec_search()
 cards, changed_card_ids = cards_from_files(folder_root, files, kept_cards, model_provider=model_provider)
 picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, file_trail, character_budget=character_budget, scan_cap=scan_cap)
 ```
@@ -87,6 +91,24 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Find an applicable solution](find_applicable_solution/README.md) (`find-applicable-solution`)
+
+- **Uses:** [Measure solution applicability](find_applicable_solution/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+- **Metric:** **[Measure solution applicability](find_applicable_solution/SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.
+  - **Formula:** [(measure-solution-applicability, 1)]
+  - **Measured by:**
+    - **[Measure solution applicability](find_applicable_solution/README.md)**
+      - **Parameters:** Judges: two independent judges label every candidate any finder returned. Jobs: 30 solution purposes of ESOI, this hub and quest-ai-runner, plus function docstrings, each searched as if new against only what existed before it. Rank weights: D4 of the Weighing assumptions applied down the ranks.
+
+### [Measure solution applicability](find_applicable_solution/README.md) (`measure-solution-applicability`)
+
+- **Used by:** [Find an applicable solution](find_applicable_solution/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
 
 ### [Start from the person's focus](focus_context/README.md) (`focus-context`)
 
@@ -216,12 +238,6 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Search specifications](spec_search/README.md) (`spec-search`)
-
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
-
 ### [Propose cards from files](local_file_context/cards_from_files/README.md) (`cards-from-files`)
 
 **Purpose:** Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
@@ -278,20 +294,22 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Retrieve context within a token budget](context_retriever/README.md)** (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
+- **[Find an applicable solution](find_applicable_solution/README.md)** (solution with implementations)
+- **[Measure solution applicability](find_applicable_solution/README.md)** (solution with implementations)
 - **[Start from the person's focus](focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 - **[Surface useful information unasked](intuition/README.md)** (solution with implementations): Let useful information surface unasked.
 - **[Provide local file context](local_file_context/README.md)** (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 - **[Offer steps that similar requests needed](neural_pathways/README.md)** (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 - **[Find relevant solutions](relevant_solutions/README.md)** (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
-- **[Search specifications](spec_search/README.md)** (solution with implementations)
 
 ## Solutions from a library
 
-- [Search specifications](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`spec-search`): Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Adopted from the library `esoi`.
+- [Find an applicable solution](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`find-applicable-solution`): Purpose is the primary input, because an implementer often doesn't know yet which strategy they want and the solution they find can supply it. Adopted from the library `esoi`.
+- [Measure solution applicability](../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/README.md) (`measure-solution-applicability`): The job is described mainly by a purpose, from the drafted fields of a new solution or from any job an implementer faces, such as a function to write, since every implementation is an intent even before it's specified as one. Adopted from the library `esoi`.
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/spec_search](spec_search/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
+- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/find_applicable_solution](find_applicable_solution/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

@@ -107,6 +107,7 @@ at the repository root.
 | Learn from feedback, Correction Recognised and Traced (`feedback-learning:recognised_correction`) | none | none | none | none | no |
 | Learn from feedback, Scoped Record Edit (`feedback-learning:scoped_record_edit`) | none | none | none | none | no |
 | Edit files as asked, One-Call File Edit (`file-editing:fast_edit`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
+| Find an applicable solution, Fused Similarity (`find-applicable-solution:fused_similarity`) | none | none | none | none | no |
 | Start from the person's focus, The Configured Focus First (`focus-context:configured_focus_context`) | none | none | none | none | no |
 | Start from the person's focus, Notes Found by the Request's Words (`focus-context:filesystem_search`) | none | none | none | none | no |
 | Start from the person's focus, Candidates Ranked by Words, Relevance Judged by the Fast Tier (`focus-context:llm_judged_focus_context`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
@@ -189,7 +190,6 @@ at the repository root.
 | Route a request, One Cheap Classifier Call (`route-a-request:single_classifier`) | none | none | none | none | no |
 | Simulate people for measurement, Cast Spread over Stated Differences (`simulated-people:attribute_grid_cast`) | none | none | none | none | no |
 | Pass requests through every relevant solution, Network Passes (`solution-passes:network_passes`) | none | none | none | none | no |
-| Search specifications, Problems Then Ideals by Fused Retrieval (`spec-search:problems_then_ideals`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`structure-in-conversation:none`) | none | none | none | none | no |
 | Ground conversations in structure, Structure Move (`structure-in-conversation:structure_move`) | none | none | none | none | no |
 | Show which solutions the AI works on, Agents Arranged by Solution, Records Read on Request (`structure-in-view:event_tree`) | none | none | none | none | no |

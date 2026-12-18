@@ -5,12 +5,11 @@ such a list costs model calls for nothing. The default threshold was fixed from 
 measured, by one rule: the lowest records-index score at which a returned solution is gold at least half the time. The score is in the records
 index's own units and grows with the length of the specification text, so the value is derived data: it is fixed again by the same rule whenever
 the records' text has grown or been rewritten (73 on 2026-11-08, with 55 of the 63 gold solutions kept; 88 on 2026-12-14 after the specifications
-were rewritten; 10 on 2026-12-17 after the ranking behind the records index changed from ESOI's word ranking, which ESOI dropped, to the hub's ranking by
-problems and then ideals (``spec_search.ranking``), whose scores are on another scale: precision 0.55, 17 of the 78 gold solutions kept, 31 solutions returned). A
+were rewritten; 10 on 2026-12-17 after the ranking behind the records index changed from ESOI's word ranking, which ESOI dropped, to the hub's banded ranking, whose scores were on another scale; 6 on 2026-12-17 after the hub's banded ranking, with its invented constants, was replaced by the finders of Find an applicable solution (the records index now calls Fused Similarity), whose likelihoods are on yet another scale). A
 consumer whose records differ in size may fix its own threshold from its own cases by the same rule (``threshold_from_cases``). Standard library."""
 from typing import Any, Iterable, List, Mapping, Sequence, Tuple
 
-DEFAULT_MIN_SCORE = 10.0
+DEFAULT_MIN_SCORE = 6.0
 
 
 def selected(found: Sequence[Mapping[str, Any]], min_score: float = DEFAULT_MIN_SCORE) -> List[Mapping[str, Any]]:

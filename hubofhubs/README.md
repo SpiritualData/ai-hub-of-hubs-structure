@@ -151,7 +151,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 332 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](intelligence/critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](intelligence/critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](intelligence/critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](intelligence/critical_thinking/decision_check/remainder.py) and 336 more
 
 ### Top implementations of Turn a request into a response
 
@@ -238,12 +238,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Route a request](intelligence/mind/request_router/README.md)** (solution with implementations): Understand what a request asks for before the system answers, acts or writes, in one place.
 - **[Write the response](intelligence/mind/response_writer/README.md)** (solution with implementations): Write what the Mind outputs for its reader.
 - **[Retrieve context within a token budget](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
+- **[Find an applicable solution](intelligence/subconscious/find_applicable_solution/README.md)** (solution with implementations)
+- **[Measure solution applicability](intelligence/subconscious/find_applicable_solution/README.md)** (solution with implementations)
 - **[Start from the person's focus](intelligence/subconscious/focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 - **[Surface useful information unasked](intelligence/subconscious/intuition/README.md)** (solution with implementations): Let useful information surface unasked.
 - **[Provide local file context](intelligence/subconscious/local_file_context/README.md)** (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 - **[Offer steps that similar requests needed](intelligence/subconscious/neural_pathways/README.md)** (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 - **[Find relevant solutions](intelligence/subconscious/relevant_solutions/README.md)** (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
-- **[Search specifications](intelligence/subconscious/spec_search/README.md)** (solution with implementations)
 - **[Choose a model for each tier](world/model_plumbing/model_tier_chooser/README.md)** (solution with implementations): Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
 - **[Call a vendor's model](world/model_plumbing/vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 - **[Execute actions in the model's format](world/tools/agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
@@ -355,12 +356,12 @@ flowchart LR
 - Down: [hubofhubs/intelligence/mind/request_router](intelligence/mind/request_router/README.md)
 - Down: [hubofhubs/intelligence/mind/response_writer](intelligence/mind/response_writer/README.md)
 - Down: [hubofhubs/intelligence/subconscious/context_retriever](intelligence/subconscious/context_retriever/README.md)
+- Down: [hubofhubs/intelligence/subconscious/find_applicable_solution](intelligence/subconscious/find_applicable_solution/README.md)
 - Down: [hubofhubs/intelligence/subconscious/focus_context](intelligence/subconscious/focus_context/README.md)
 - Down: [hubofhubs/intelligence/subconscious/intuition](intelligence/subconscious/intuition/README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context](intelligence/subconscious/local_file_context/README.md)
 - Down: [hubofhubs/intelligence/subconscious/neural_pathways](intelligence/subconscious/neural_pathways/README.md)
 - Down: [hubofhubs/intelligence/subconscious/relevant_solutions](intelligence/subconscious/relevant_solutions/README.md)
-- Down: [hubofhubs/intelligence/subconscious/spec_search](intelligence/subconscious/spec_search/README.md)
 - Down: [hubofhubs/world/model_plumbing/model_tier_chooser](world/model_plumbing/model_tier_chooser/README.md)
 - Down: [hubofhubs/world/model_plumbing/vendor_model_caller](world/model_plumbing/vendor_model_caller/README.md)
 - Down: [hubofhubs/world/tools/agent_action_format](world/tools/agent_action_format/README.md)

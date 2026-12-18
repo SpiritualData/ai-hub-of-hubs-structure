@@ -16,9 +16,9 @@ from esoi import Assembly, AssemblyConfig, AssemblyError
 from hubofhubs.self.assembler.oneline import HubRunner, Result, needs
 from hubofhubs.self.assembler.resolution import HUB, assemble, assembler, choice, names, register, resolve
 
-from hubofhubs.intelligence.subconscious.spec_search.ranking import adopt_ranking
+from hubofhubs.intelligence.subconscious.find_applicable_solution.adopt import adopt_finder
 
-adopt_ranking()   # ESOI holds no ranking: with the hub installed, Specification search and Solution consideration rank by the hub's (problems first, then ideals)
+adopt_finder()   # ESOI specifies only Find an applicable solution's interface and measure: with the hub installed, Specification search and Solution consideration call the hub's Fused Similarity
 
 run = HubRunner(HUB)   # run(id, input): any solution or intent of the hub, the same call at every level (esoi.entry)
 

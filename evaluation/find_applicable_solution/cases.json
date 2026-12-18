@@ -1,0 +1,790 @@
+[
+ {
+  "id": "esoi:operate-esoi",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "operate-esoi",
+  "commit": "a6b20657309234974f043748bc99c32b915f937b",
+  "date": "2026-12-17T17:58:21-08:00",
+  "pool": [
+   [
+    "esoi",
+    "fd03a802cf6a9929346665aad7591ec98631ea8d"
+   ]
+  ],
+  "purpose": "Deliver every improvement to all who depend on a solution.",
+  "approach": "Establish stable interfaces through which end users are served the best implementation for their context automatically.",
+  "problems": "Contributions stay local: An improvement to a solution benefits only those who notice it and change what they do, so most who depend on the solution go without it.\nUnseen dependencies: Something changes, and the solutions that need to change their definition or implementation as a result are not known.",
+  "ideals": "Scaled value: The value of a contribution is the sum of all that benefits from it. A contribution made once, where many depend on it, can benefit them all."
+ },
+ {
+  "id": "esoi:measure-steps-followed",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "measure-steps-followed",
+  "commit": "62a4f88f3394f6d677e09be2acc90e277795c9c9",
+  "date": "2026-12-15T23:46:30-08:00",
+  "pool": [
+   [
+    "esoi",
+    "3eb273e2dbaf7c236e51f5a8789f0bdbbb1376e8"
+   ]
+  ],
+  "purpose": "Ensures anyone applying ESOI knows their next step at every point, and arrives at a correct application without help.",
+  "approach": "Have each person apply the standard through its order of steps with one change made partway, and count the steps completed without asking what comes next and without omitting one silently, scoring an incorrect application as zero.",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "esoi:epistemology",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "epistemology",
+  "commit": "6a9d3fcd4c172fed05ccbb182d438e340823c813",
+  "date": "2026-12-16T10:05:14-08:00",
+  "pool": [
+   [
+    "esoi",
+    "b727c1ef683861353174e1b090b69a72140b5d81"
+   ]
+  ],
+  "purpose": "Settle what counts as enough evidence, and what counts as the best alternative, for an intent's owner and for every solution that measures on the owner's behalf.",
+  "approach": "Judge on all the evidence reasonably reachable, compare alternatives by number and say how sure the comparison is, hear the views that would disagree, and name the context a result holds in.",
+  "problems": "Evidence standard left unsettled: How much data is enough, how sure a comparison must be, whose views count and what context a result holds in are settled separately for each measure, or left unsettled, instead of following from how the owner judges what is true.\nData coverage unchecked: Nothing records how much of the reachable data a judgement used (cases, sources, recorded outcomes, public results), so a metric or rating can rest on the data at hand while far more was reachable at reasonable cost.\nPerspectives unrecorded: Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.",
+  "ideals": "Whole evidence in context: A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from.\nWorthwhile measurement: A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most..."
+ },
+ {
+  "id": "esoi:weighing-metric-parts",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "weighing-metric-parts",
+  "commit": "c158180812bda8f1e468db817ff2535b33142f1f",
+  "date": "2026-12-16T07:59:08-08:00",
+  "pool": [
+   [
+    "esoi",
+    "7bc266edf2683b01f11f36f760860e16bf4717bd"
+   ]
+  ],
+  "purpose": "Give every value between 0 and 1 in a metric a meaning and a source.",
+  "approach": "Decide each value from the evidence its metric names (the solution's priorities, the owner's pairwise comparisons or recorded outcomes) and from the evidence standard, and keep no weight, step or bar without a recorded reason.",
+  "problems": "Metric measures a stand-in: A metric's result does not move with what its intent owner values, so an implementation can score higher without serving the owner better.\nMeasure priorities invented: How much each part of a solution's measures counts, and how sure each check must be before a costlier one is run, are set without the reasons the solution's ideals would give.\nLevel meaning misfits: A level does not state a degree of likelihood a rater can check for the role being rated: it was written for another kind of thing, or describes a fault rather than how likely the role is fulfilled, so raters guess what it means.",
+  "ideals": "Faithful measurement: The real thing, the problem solved in the wild, is what matters. A measurement has value to the degree that what it measures is what is truly used, in the conditions of its use, and that its result moves when the real outcome does.\nTrustworthy evidence: A decision is only as sound as the evidence beneath it. Evidence is trustworthy when what produced it is known, when it can be produced again, and when it is compared only with what is comparable. A metric remains a limited approximation,...\nRole reflected: What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.\nCheckable levels: Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level."
+ },
+ {
+  "id": "esoi:know-what-a-result-measures",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "know-what-a-result-measures",
+  "commit": "8a47c37acb50fea254858c1290cc980e8d69b660",
+  "date": "2026-11-03T20:15:52-08:00",
+  "pool": [
+   [
+    "esoi",
+    "c9c9b5343a656f34b08c3b55cdb25241289c6352"
+   ]
+  ],
+  "purpose": "Tell which results still describe what they measured.",
+  "approach": "Compare what changed since each result was produced with what that result measured, report as overtaken every result whose implementation, cases or circumstances changed, and name what changed.",
+  "problems": "Result freshness unknown: After a change, it is not known which results still describe what they measured, so everything is measured again, or results are relied on that no longer hold.",
+  "ideals": "Current evidence: A result is knowledge about exactly what it measured: it remains true for as long as that is unchanged, and once that has changed it no longer speaks for what is in use. Knowing which is the case is what lets past measurement keep its..."
+ },
+ {
+  "id": "esoi:esoi-for-ai",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "esoi-for-ai",
+  "commit": "bcffa64e3f17ef63d805ec43c4f9c13f41d13e47",
+  "date": "2026-10-17T16:15:03-07:00",
+  "pool": [
+   [
+    "esoi",
+    "3a7042b9e51c54eaeb6c8910715d059c02e869ea"
+   ]
+  ],
+  "purpose": "Ensure AI acts by ESOI's principles in its own work.",
+  "approach": "Give an AI that carries out an intent the framework's principles, and measure by one judge whether it acts by them.",
+  "problems": "AI behaviour drifts from principles: An AI given ESOI's principles applies them inconsistently in its own work, and whether a change to how it is given them made its behaviour better or worse is not known.",
+  "ideals": "Principled behaviour: A principle exists to the degree that it is acted on. Work by an AI that acts by ESOI's principles, where they call for action and where they call for restraint, can be trusted without being read."
+ },
+ {
+  "id": "esoi:measure-rating",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "measure-rating",
+  "commit": "ff5893d669a58f3bac0c6a91e1d3db5cc8cfd271",
+  "date": "2026-12-15T21:30:44-08:00",
+  "pool": [
+   [
+    "esoi",
+    "1f5bdaaa3a76986e8f51b7916f957d1429d6dfa3"
+   ]
+  ],
+  "purpose": "Hold every measure to reflecting the likelihood that the solution it measures fulfills its role toward its intent's ideals.",
+  "approach": "Rate the measure's specification, and its recorded runs where they exist, on the measurement-quality scale; fix what the reasons name before measuring with it. Alongside the three areas, record the measure's coverage: the reachable data (cases, sources, outcomes, public results) and the share used, and the perspectives considered and those named as missing that would judge differently.",
+  "problems": "Role left out of the metric: A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.\nMeasures not judged as measures: A metric or scale is used without anyone judging whether its result reflects how likely the measured solution fulfills its role toward its ideals, whether its results repeat, and whether its cost buys a distinction a decision needs.\nData coverage unchecked: Nothing records how much of the reachable data a judgement used (cases, sources, recorded outcomes, public results), so a metric or rating can rest on the data at hand while far more was reachable at reasonable cost.\nPerspectives unrecorded: Which perspectives were considered in specifying a solution or judging a measure, and which that would judge differently were missing, is not recorded, so a measure can reflect one position while appearing neutral.",
+  "ideals": "Checkable levels: Every level of every scale states a degree of the likelihood that the rated thing fulfills its role, in terms a rater can see, so two raters with the same evidence reach the same level.\nRole reflected: What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.\nWhole evidence in context: A judgement rests on as much of the reachable data as is reasonable, from every perspective that would judge differently, with each claim held in the context it was seen from."
+ },
+ {
+  "id": "esoi:measure-intent-fidelity",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "measure-intent-fidelity",
+  "commit": "62a4f88f3394f6d677e09be2acc90e277795c9c9",
+  "date": "2026-12-15T23:46:30-08:00",
+  "pool": [
+   [
+    "esoi",
+    "3eb273e2dbaf7c236e51f5a8789f0bdbbb1376e8"
+   ]
+  ],
+  "purpose": "Ensures those who carry out an intent act as its owner would, from the intent specification alone and with little attention from either.",
+  "approach": "Have delegates decide from the intent specification alone, have the owner judge each decision against what they would have decided, and divide the match rate by the attention both spent reaching understanding.",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "esoi:measure-provenance-completeness",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "measure-provenance-completeness",
+  "commit": "62a4f88f3394f6d677e09be2acc90e277795c9c9",
+  "date": "2026-12-15T23:46:30-08:00",
+  "pool": [
+   [
+    "esoi",
+    "3eb273e2dbaf7c236e51f5a8789f0bdbbb1376e8"
+   ]
+  ],
+  "purpose": "Ensures a result describes the implementation as those who depend on the solution experience it, and can be produced again by anyone.",
+  "approach": "Produce each result again from what was kept with it, by someone who did not make the first, and compare both with the outcome observed where the implementation is used.",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "esoi:measurement-philosophy",
+  "kind": "solution",
+  "repo": "esoi",
+  "source": "measurement-philosophy",
+  "commit": "6a9d3fcd4c172fed05ccbb182d438e340823c813",
+  "date": "2026-12-16T10:05:14-08:00",
+  "pool": [
+   [
+    "esoi",
+    "b727c1ef683861353174e1b090b69a72140b5d81"
+   ]
+  ],
+  "purpose": "Make a solution's measure priorities and each stage's required certainty follow what its ideals ask, so that no priority or stage threshold is set by hand.",
+  "approach": "Count each measure as much as the ideals it serves, and raise the certainty each stage requires with the stage's cost, up to a last stage set by the cost of a wrong result.",
+  "problems": "Measure priorities invented: How much each part of a solution's measures counts, and how sure each check must be before a costlier one is run, are set without the reasons the solution's ideals would give.\nRole left out of the metric: A metric is written from what is easy to count rather than from the solution's role and the ideals that role serves, so its result can rise while the likelihood that the solution fulfills its role does not.",
+  "ideals": "Role reflected: What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.\nWorthwhile measurement: A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most..."
+ },
+ {
+  "id": "hub:ai-session-experience",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "ai-session-experience",
+  "commit": "6981441a755958b59f0198589252e3deb5d47f91",
+  "date": "2026-11-10T09:41:30-08:00",
+  "pool": [
+   [
+    "hub",
+    "bbf5ea443aad2c69cdda83c11da69b02a5056dac"
+   ],
+   [
+    "esoi",
+    "4bd0f1a6d069d4f7a0a34c2ee632fd160f99d3a1"
+   ]
+  ],
+  "purpose": "Let a person watch, steer, stop and resume the AI while it works, and understand and trust what it did, on any surface and with any harness.",
+  "approach": "Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away.",
+  "problems": "A person cannot work with the AI while it works: While the AI works the person cannot see what it reads, changes and runs or which helper is acting, cannot stop it without losing the work, resume it, send a correction and see it taken up, or approve a risky step before it happens, and...",
+  "ideals": "Work with the AI while it works: A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness."
+ },
+ {
+  "id": "hub:goal-completion",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "goal-completion",
+  "commit": "cee8343ffc7199e01487d2e010af60d6256f90d7",
+  "date": "2026-11-04T16:32:29-08:00",
+  "pool": [
+   [
+    "hub",
+    "e363cbde7ec5ecf8138f07b38eca2d1a6b97568a"
+   ],
+   [
+    "esoi",
+    "e5e083a0ee2347ad5e1b52ede9d3db47519cd049"
+   ]
+  ],
+  "purpose": "Check that the goal was met, and that unasked iteration stops when it should.",
+  "approach": "Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it.",
+  "problems": "Goal not turned into a metric: Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.",
+  "ideals": "Every request has a target: For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves."
+ },
+ {
+  "id": "hub:hands",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "hands",
+  "commit": "29619c0f18a563c743f18fd0ec53cb4af21c8feb",
+  "date": "2026-11-14T18:29:29-08:00",
+  "pool": [
+   [
+    "hub",
+    "23ca30e9ad95caf5d9258c63d883f7340e2b3685"
+   ],
+   [
+    "esoi",
+    "506242325278aa1e9f1fba52a7ccad56c14ff403"
+   ]
+  ],
+  "purpose": "Make the integrations a system already depends on accessible to the AI and actually used.",
+  "approach": "Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.",
+  "problems": "App connections rebuilt by every product: Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.\nEnduring integrations unused: A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.\nParts not compared on the job at hand: Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.\nOne integration needs several hubs: An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.",
+  "ideals": "One-step assembly: Anyone gets a working system from the best parts without writing glue code.\nEnduring integrations reach the AI: The integrations a system already governs are accessible to the AI and used by it.\nEvery connected app fully usable: Each app a user connects offers everything the AI may do with it, and a new app needs no new code."
+ },
+ {
+  "id": "hub:neural-pathways",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "neural-pathways",
+  "commit": "7b9e2a6b51a898e68f5e7b8e053c38865506317b",
+  "date": "2026-12-08T14:27:57-08:00",
+  "pool": [
+   [
+    "hub",
+    "7dac2e66c04f700f7ded038f8928f872bc3f87d5"
+   ],
+   [
+    "esoi",
+    "c70558ef8ff79b86ea0b4ff016262f36c6cfcfdd"
+   ]
+  ],
+  "purpose": "Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.",
+  "approach": "Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.",
+  "problems": "Common steps are rediscovered for each request: A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps...",
+  "ideals": "Common steps are laid down by use: The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not."
+ },
+ {
+  "id": "hub:built-world",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "built-world",
+  "commit": "0111fcdaea040eae9dcd347aaa3b1900b8b799b3",
+  "date": "2026-12-16T01:37:38-08:00",
+  "pool": [
+   [
+    "hub",
+    "9f59031ccf90d6f5acab1b0537cbc28cc8730f63"
+   ],
+   [
+    "esoi",
+    "7147e2152aaefe6d215870645ed99f159c0ddab8"
+   ]
+  ],
+  "purpose": "Build the accounts, records and outside services a request acts on and run the request end to end in them.",
+  "approach": "Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply.",
+  "problems": "Requests judged by reply, not by what they changed: A request that acts on accounts, records or outside services is judged by what its reply says it did, because the world it acts on is not there to be read afterwards, so a change that should not have happened goes unseen.\nWhat a request did outside is taken from its reply: What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.",
+  "ideals": "Changes that match the request: What a request did is what changed in the world it acted on, and a measurement reads the change and not the claim."
+ },
+ {
+  "id": "hub:the-mind",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "the-mind",
+  "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
+  "date": "2026-11-04T17:43:56-08:00",
+  "pool": [
+   [
+    "hub",
+    "095e491727aa60b6ddc8c49ba241bbe7b0019725"
+   ],
+   [
+    "esoi",
+    "e5e083a0ee2347ad5e1b52ede9d3db47519cd049"
+   ]
+  ],
+  "purpose": "Turn one request and its context into a plan and a response.",
+  "approach": "Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step.",
+  "problems": "Parts not compared on the job at hand: Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.\nWired to one hub: When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.\nAgent harness costly and slow on a subscription: An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.\nTwo intakes wired by hand: What the Mind sees for a request comes from two sources, the system's internal context and the outside, and each product wires both to the Mind its own way.\nThe Mind sees too little or too much: What the planning and responding AI sees for a request is whatever was wired to it: earlier requests and goals are missing, the right information is not found, or too much of it is pasted in.",
+  "ideals": "The best option for each case is in use: The implementations selected for solutions always reflect the best alternative available across all known resources and methods.\nSwappable parts: When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.\nAgent work at the lowest cost that does it well: Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.\nThe Mind sees what the request needs: What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside."
+ },
+ {
+  "id": "hub:the-science",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "the-science",
+  "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
+  "date": "2026-11-04T17:43:56-08:00",
+  "pool": [
+   [
+    "hub",
+    "095e491727aa60b6ddc8c49ba241bbe7b0019725"
+   ],
+   [
+    "esoi",
+    "e5e083a0ee2347ad5e1b52ede9d3db47519cd049"
+   ]
+  ],
+  "purpose": "Bring in public science a reader can check.",
+  "approach": "Search the strongest sources available and return their findings as citable observations.",
+  "problems": "Parts not compared on the job at hand: Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.\nClaims without checkable sources: A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.",
+  "ideals": "The best option for each case is in use: The implementations selected for solutions always reflect the best alternative available across all known resources and methods."
+ },
+ {
+  "id": "hub:proactivity",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "proactivity",
+  "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
+  "date": "2026-11-04T17:43:56-08:00",
+  "pool": [
+   [
+    "hub",
+    "095e491727aa60b6ddc8c49ba241bbe7b0019725"
+   ],
+   [
+    "esoi",
+    "e5e083a0ee2347ad5e1b52ede9d3db47519cd049"
+   ]
+  ],
+  "purpose": "Let the system start its standing work when it is due, without being asked.",
+  "approach": "Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours).",
+  "problems": "The system only reacts: An AI that acts only when asked misses the standing work (a daily review, a weekly report) and the moment something changed, so people must remember to ask.\nRecurring work falls on days and times: Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not...\nStanding work spins its wheels: Work that repeats unattended drifts into re-reading a number that cannot move, writing briefs and drafts that no one acts on, staging every item for approval and reporting the same missing access each run, so each run looks busy while...\nStanding instructions grow long and stale: The standing instructions of recurring work collect details that are not its purpose: which menu items or links a site has, notes about a deploy or an uncommitted change, a line for each day's run, a copy of a rule that another file...",
+  "ideals": "The system acts on time: Standing work happens when it is due, in the person's own time, or when something happens that calls for it, without anyone having to ask.\nRecurring work keeps its days and times: Recurring work starts on the days and at the time of day its person keeps, in their own time zone, once per occasion, and a start that is a little late still counts.\nStanding work changes something outside itself: Each run of standing work changes something outside itself that its own acts can move within days, and leaves the next step ordered for the next run.\nStanding instructions stay short and true: The standing instructions of recurring work carry the human's intent first, in the person's own words, and only what a run needs to serve it: the metric the run's own acts move, its scope and who owns what, the rules each born of a problem..."
+ },
+ {
+  "id": "hub:resolve-a-reference",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "resolve-a-reference",
+  "commit": "ffb33f4cedbc254f72be9b4feea44eebd297bfc1",
+  "date": "2026-11-07T14:48:38-08:00",
+  "pool": [
+   [
+    "hub",
+    "c4e7452500b2f88d745688d4741cf8a23e0511c4"
+   ],
+   [
+    "esoi",
+    "c20b47887b4dba74eefab06f5cfbf5eb5c58b145"
+   ]
+  ],
+  "purpose": "Tie a phrase to the thing it names only when it is that thing.",
+  "approach": "Offer the phrase and the candidates to an arm that returns match with the one candidate's id, or abstain; a match is always a candidate offered, and the caller does nothing on an abstain except say it did not find the thing.",
+  "problems": "A reference is settled by shared words: A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.",
+  "ideals": "No match without the thing itself: A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing."
+ },
+ {
+  "id": "hub:frontend-interface",
+  "kind": "solution",
+  "repo": "hub",
+  "source": "frontend-interface",
+  "commit": "6981441a755958b59f0198589252e3deb5d47f91",
+  "date": "2026-11-10T09:41:30-08:00",
+  "pool": [
+   [
+    "hub",
+    "bbf5ea443aad2c69cdda83c11da69b02a5056dac"
+   ],
+   [
+    "esoi",
+    "4bd0f1a6d069d4f7a0a34c2ee632fd160f99d3a1"
+   ]
+  ],
+  "purpose": "Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.",
+  "approach": "Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.",
+  "problems": "A separate frontend cannot draw the AI session: A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the...",
+  "ideals": "Any frontend draws the session from plain data: Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal."
+ },
+ {
+  "id": "qar:search-cards-and-specs",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "search-cards-and-specs",
+  "commit": "259c7cd3e094f44f032398a9d54f4557e734ff56",
+  "date": "2026-10-22T12:46:25-07:00",
+  "pool": [
+   [
+    "qar",
+    "9503478c7b3c6bb1c94aa63e9565193f59754cdb"
+   ],
+   [
+    "esoi",
+    "66c3690ba919457f8667001db30169c94080e613"
+   ]
+  ],
+  "purpose": "Help each run see the cards and specification records it concerns in one ranked set, and see when no solution covers its request yet.",
+  "approach": "Select a run's cards and specification records from one combined search, labelled by kind and by source.",
+  "problems": "Unreliable Help With The App: Questions about how to use Quest, or what its AI can do for the person, are answered from guesses instead of the product's documentation and actual reach: the AI describes a capability it does not have, or says it cannot do something it...",
+  "ideals": "Self-Explaining App: Any question about how to use the app gets a correct answer from its own documentation, and the AI knows what it can do."
+ },
+ {
+  "id": "qar:choose-the-context",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "choose-the-context",
+  "commit": "5bb98650a5df49be1f12dd030164f92ca5934869",
+  "date": "2026-11-04T10:47:20-08:00",
+  "pool": [
+   [
+    "qar",
+    "161c822877fca5e7cfc87b49a1292f2b1e4ba0fb"
+   ],
+   [
+    "esoi",
+    "cfbf3c1ec723c96495286657c4507fe764112649"
+   ],
+   [
+    "hub",
+    "47ab490c04e892c2dc98f22632d4af3659674b36"
+   ]
+  ],
+  "purpose": "Gives the planner the right material at little cost, so a run starts grounded in the person's own knowledge without re-discovering it.",
+  "approach": "Composes the lane's context assembler, the resolver that follows a card's pointer to current text, the one ranking over cards and specification records, and the meaning index, each handed in as a seat and built on first use; a request that brings source groups is handed to digest-records-for-a-need.",
+  "problems": "Help That Does Not Know The Person: A general assistant answers from general knowledge. It does not know the person's quests, notes, decisions, past conversations, team or preferences, so its help is plausible but not theirs, and it can state things about their account that...",
+  "ideals": "Personally Grounded Help: Every answer and action rests on the person's own goals, material and preferences, and never on another person's."
+ },
+ {
+  "id": "qar:quest-self",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-self",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Hold the whole assistant to what a Quest user meets across a day, at a cost they can bear.",
+  "approach": "Judge the assistant from the person's seat by what happened in their Quest and what the reply claimed, weigh each passed request against what it cost, and keep here only what is Quest's own.",
+  "problems": "An intent carried alone: A person pursuing a transformative intention over months carries the whole of it alone: remembering what was decided, noticing what is due, doing the routine work and judging what is working.\nParts Pass While The Assistant Fails: Each part of QAR can pass its own test while the assistant, as a person meets it across a day, forgets what it knows, acts unasked, claims work it did not do, or answers a vague request with a generic plan, and the person is the one who...\nReliable help out of everyday reach: Help reliable enough to be trusted with what a person is pursuing costs more than most people can spend every day, and help they can afford fails often enough that they stop asking.\nShared intelligence kept in the product: Intelligence any product could use (how a common request is recognised, how context is chosen, how a reply is judged) is built inside one product, so improvements made elsewhere do not reach its users and its own reach nobody else.",
+  "ideals": "Accompanied growth: A person grows furthest when what helps them grows with them: knowing more of what they intend, doing more of what they would have done, and needing less of their attention each time.\nCapable From The User's Seat: The assistant is judged as the person meets it across a day: one capable assistant that gets real work done in the person's own quests, asks before it does anything outward or hard to undo, and says only what it did.\nPresent And Prompt: The assistant answers whenever the person asks, and quickly enough that asking it is easier than doing the thing alone.\nEveryday dependability: Help is worth having only when a person can count on it every day without counting its cost.\nFocused product: A product built on shared intelligence is strongest when it holds only what is its own, because everything else then improves without it."
+ },
+ {
+  "id": "qar:quest-account-truth",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-account-truth",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Make what the AI says about an account the account as it is now.",
+  "approach": "Read the account back at reply time, compare the reply's claims with it, and correct the claims that do not match.",
+  "problems": "Contradictory Account State: What the AI says about the person's own account (which quests exist, what changed, whether a change ran) is re-derived each turn from whatever slice it read, and a change it made is not read back, so within one session it can report the...",
+  "ideals": "Consistent Account State: What the AI says about the person's own account is true of the account when it says it, every time in a session."
+ },
+ {
+  "id": "qar:quest-consciousness",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-consciousness",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Make the assistant each Quest user's own: their requests taken in, the right representative acting, their decisions left to them and their aims kept moving.",
+  "approach": "Take in every request made in Quest once, hand it to the representative that fits, bring each person exactly the decisions that are theirs, and keep what they are working toward moving.",
+  "problems": "Lost Or Unreported Tasks: Quest tasks attached to goals can be lost, run twice, or end without an outcome the person sees.\nDifferent Answers On Different Surfaces: The same request can get a different answer depending on the Quest surface it came from.\nDecisions Not Reaching The Person: A step only a person on the quest may decide can be taken without them, reach the wrong teammate, or be dropped before they answer.\nWrong Or Inconsistent Representative: Which AI representative handles a message, a queued task, a newly assigned goal or an autopilot pass is decided in several places by different rules, with no shared definition of the right representative, no labelled measure of how often...\nAdvice Without A Way To Check It: Advice and plans are given as one answer, not as the option most likely to work for this person with a metric to check it, and when the better option is unknown the AI does not propose an experiment that would settle it, though the app has...\nLong-Term Goal Goes Quiet: The AI answers the request in front of it and lets the person's long-term goal go quiet, so each small task is done without the end in sight; a pointer to the goal in every reply nags, hijacks a simple question or lands on a person who is...\nAn intent carried alone: A person pursuing a transformative intention over months carries the whole of it alone: remembering what was decided, noticing what is due, doing the routine work and judging what is working.",
+  "ideals": "Dependable Delivery: What is handed to the system arrives once, in order, and is accounted for.\nSame Assistant Everywhere: A person gets the same assistant, with the same answer to the same request, on every Quest surface.\nTrusted Autonomy: The AI acts first on what it may decide and brings the person exactly the decisions that are theirs.\nRight Representative: Each request is handled by the representative whose role and assigned quests fit it, and work spawned from a thread keeps that thread's representative unless the person chooses another.\nMost-Likely Path: Every recommendation is the option most likely to move the person's own metric toward their intent, and what is not known becomes an experiment.\nMoves Me Forward Without Nagging: From the call: every reply answers what was asked first and, at a natural moment, keeps the person's next milestone in view, at the intent level they are working at.\nAccompanied growth: A person grows furthest when what helps them grows with them: knowing more of what they intend, doing more of what they would have done, and needing less of their attention each time."
+ },
+ {
+  "id": "qar:quest-autopilot",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-autopilot",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Run Quest work unasked only when the person allows it.",
+  "approach": "Ask the hub's Proactivity what is due, from the quest's own settings written as a schedule and the quest's asks pulled as events by a Quest events adapter of Intake Sources, ask the hub's Prioritization (through Quest's ordering arm, which calls the hub's arm for everything generic and adds only Quest's own rules) what matters first among the work waiting, then decide to run or skip before any goal is read or model called, from the grace of a scheduled run, the plan's cap, a pinned clock, backpressure per autopilot and holds. The work it orders is the asks to answer first, the goals of the periods running (period goals, by horizon then deadline) and the solution whose milestone is next; the day's goals are tasks and are not started by a pass. Whether a run happens is NOT decided here: the backend decides it once (quest-backend autopilot_decision.decide_run, for the schedule, an answered ask, an email reply and Run now; the once-per-window rule, the plan, the reactive_replies switch and the extra-runs budget live there only) and stores the decision on the task as run_decision, so a run that would be skipped is never created. This gate keeps only what is known at execution time: a scheduled run that waited past its grace because the lane was down, and opt-in backpressure and holds; a task with no run_decision is logged.",
+  "problems": "Unwanted Background Work: Recurring background passes can work when the person's settings say they should not: past the daily budget, on a day outside the roster, or without a cadence being due.",
+  "ideals": "Permitted Timing: Background work happens exactly when the person's settings allow and never otherwise."
+ },
+ {
+  "id": "qar:quest-intelligence",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-intelligence",
+  "commit": "ea3594c4452d4f249ad6d69d9c3e28eba9101f4e",
+  "date": "2026-11-05T17:35:57-08:00",
+  "pool": [
+   [
+    "qar",
+    "647661bd2f226613bc6d3cdaf264e5884de5bb76"
+   ],
+   [
+    "esoi",
+    "daefcc5c80a2ae109ba19bd63c62095951fa0e9e"
+   ],
+   [
+    "hub",
+    "2ebcdd3c866ff6c7f412d301aab55728a84da876"
+   ]
+  ],
+  "purpose": "Let every request be answered for what the person is working toward.",
+  "approach": "Place each request among the person's quests, answer it from the intent it serves, and run work unasked only when the person's settings allow.",
+  "problems": "Work Cut Off From Its Purpose: Replies, experiments and finished work are chosen and judged from the quest alone, not from the top intent and metrics the quest serves, so effort can drift from what the person cares about most and gaps under an intent can go unnoticed.\nMessages Not Placed On The Quest They Belong To: A message, a goal, a note or a task is attached to a quest by whichever surface received it, each with its own way of picking (the first quest by priority, a word match, an embedding search, a model asked about the quests it was shown), so...\nUnwanted Background Work: Recurring background passes can work when the person's settings say they should not: past the daily budget, on a day outside the roster, or without a cadence being due.\nAn intent carried alone: A person pursuing a transformative intention over months carries the whole of it alone: remembering what was decided, noticing what is due, doing the routine work and judging what is working.",
+  "ideals": "Purposeful Work: Every piece of work names the ideal or gap it serves and is judged by that intent's metric.\nMessage Served By Its Quest: Every message, goal, note and task is served by the quest it is about, or by none when no quest fits.\nPermitted Timing: Background work happens exactly when the person's settings allow and never otherwise."
+ },
+ {
+  "id": "qar:quest-context",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-context",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Give every request the person's own Quest material and nobody else's.",
+  "approach": "Gather evidence from the Quest account through its sources, keep those sources current with the account's activity, and resolve references to the person's quests.",
+  "problems": "Help That Does Not Know The Person: A general assistant answers from general knowledge. It does not know the person's quests, notes, decisions, past conversations, team or preferences, so its help is plausible but not theirs, and it can state things about their account that...\nUnreliable Help With The App: Questions about how to use Quest, or what its AI can do for the person, are answered from guesses instead of the product's documentation and actual reach: the AI describes a capability it does not have, or says it cannot do something it...\nPrivate Data Crossing Scope: Data from one user, team or quest reaches another one's prompt or store, through retrieval, caches, conversation recall, shared stores or the sources fed to the AI.",
+  "ideals": "Personally Grounded Help: Every answer and action rests on the person's own goals, material and preferences, and never on another person's.\nSelf-Explaining App: Any question about how to use the app gets a correct answer from its own documentation, and the AI knows what it can do.\nContained Scope: Data stays inside the user, team and quest it belongs to, on every read and write path."
+ },
+ {
+  "id": "qar:quest-intents",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-intents",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Make the AI work from the person's quests.",
+  "approach": "Hold the quests and their intents as the view each representative acts from, and frame work with the intent behind it. The goals under an intent are of three levels, each ordered by the hub's Prioritization (Quest's arm calls the hub's and adds only Quest's rules): a solution's milestones (the hub's concept), a quest's period goals (each for a particular solution or strategy on the quest) and the day's goals, which are tasks. One to one: a period goal is a milestone of the solution it is for, linked by Quest's spec_solution_id (a goal's spec_metric_id and metric_target_value are optional, so a goal with no metric value is still a milestone); its order is its milestone's, with no ranking of its own. A goal that names no solution yet is asked about once, never given a second milestone; the day's tasks sit under the period goal they serve.",
+  "problems": "Work Cut Off From Its Purpose: Replies, experiments and finished work are chosen and judged from the quest alone, not from the top intent and metrics the quest serves, so effort can drift from what the person cares about most and gaps under an intent can go unnoticed.\nAnswers Not Tied To The Person's Goal: Asked how Quest could help, what a feature is for, or whether it is worth it, Quest AI can answer with a list of everything Quest has, or with a generic description, instead of the few features that fit this person's goal and circumstance,...",
+  "ideals": "Purposeful Work: Every piece of work names the ideal or gap it serves and is judged by that intent's metric.\nGoal-Fitted Answer: When a person asks what Quest can do for them, the answer picks the few features that fit their own goal and circumstance and says why each helps, instead of listing everything."
+ },
+ {
+  "id": "qar:quest-work-shown",
+  "kind": "solution",
+  "repo": "qar",
+  "source": "quest-work-shown",
+  "commit": "fbe3a06d966cce7b6a6b5a06a01e89df76822219",
+  "date": "2026-11-05T03:03:45-08:00",
+  "pool": [
+   [
+    "qar",
+    "c562ab1c4464161186dfe7f550f54433a94b8556"
+   ],
+   [
+    "esoi",
+    "1909de817a1cf4ac6efa87e45d17cdf4479e0d4f"
+   ],
+   [
+    "hub",
+    "bcd42feb65ca7775fc7fc180979173d62536cbc3"
+   ]
+  ],
+  "purpose": "Let a person see what their AI is doing for them and what an answer rests on.",
+  "approach": "Show events by the mode the person is in, from the structure of the turn, and keep private titles out of shared team threads.",
+  "problems": "Unreadable Work: A person cannot see what their AI is doing for them: whether background work is moving, or what an answer rests on.",
+  "ideals": "Legible Work: A person can see what their AI is doing for them and what an answer rests on, as much as they need and no more, for the mode they are in."
+ },
+ {
+  "id": "esoi:implementations/python/esoi/optimization/measurement_harness/interface.py::stale",
+  "kind": "function",
+  "repo": "esoi",
+  "source": "implementations/python/esoi/optimization/measurement_harness/interface.py::stale",
+  "commit": "532ba10b303a167252fbdad4764ef1584e4cf597",
+  "date": "2026-11-05T00:24:29-08:00",
+  "pool": [
+   [
+    "esoi",
+    "35d399965afcba7f1e536d39143ededf0a3b2347"
+   ]
+  ],
+  "purpose": "Per staleness rule, which implementations' recorded rows a change has made stale (what ``esoi stale --count`` prints).",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "esoi:implementations/python/esoi/structure/flow.py::copies_of",
+  "kind": "function",
+  "repo": "esoi",
+  "source": "implementations/python/esoi/structure/flow.py::copies_of",
+  "commit": "a6b20657309234974f043748bc99c32b915f937b",
+  "date": "2026-12-17T17:58:21-08:00",
+  "pool": [
+   [
+    "esoi",
+    "fd03a802cf6a9929346665aad7591ec98631ea8d"
+   ]
+  ],
+  "purpose": "The copies of the guidance a project keeps; a project that keeps none (no ``[skill]`` table) reports that and is not an error.",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "hub:hubofhubs/intelligence/proactivity/recurrence.py::next_starts",
+  "kind": "function",
+  "repo": "hub",
+  "source": "hubofhubs/intelligence/proactivity/recurrence.py::next_starts",
+  "commit": "624f00434c6e59e4d239237c450c57902a0c8244",
+  "date": "2026-11-15T10:28:07-08:00",
+  "pool": [
+   [
+    "hub",
+    "6fdfb09bb1e8f645f7f47b2bb5f3c0c5bb57aecd"
+   ],
+   [
+    "esoi",
+    "506242325278aa1e9f1fba52a7ccad56c14ff403"
+   ]
+  ],
+  "purpose": "The next ``count`` moments an occasion opens, strictly after ``now`` (UTC).",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "hub:hubofhubs/intelligence/nervous_system/class_detector.py::classes",
+  "kind": "function",
+  "repo": "hub",
+  "source": "hubofhubs/intelligence/nervous_system/class_detector.py::classes",
+  "commit": "dcbd7bfa16135e9a6f5edd4be86ec795c9aa2956",
+  "date": "2026-11-17T14:16:14-08:00",
+  "pool": [
+   [
+    "hub",
+    "877f8a4e1ac56d3bc548a5fec5c1e36ec2a67fc1"
+   ],
+   [
+    "esoi",
+    "506242325278aa1e9f1fba52a7ccad56c14ff403"
+   ]
+  ],
+  "purpose": "The class names the model found, in the model's order; None when it could not answer (no model, an error, an answer that is not a list). Never raises.",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "qar:quest_ai_runner/body/muscle_memory/reply_presentation.py::note",
+  "kind": "function",
+  "repo": "qar",
+  "source": "quest_ai_runner/body/muscle_memory/reply_presentation.py::note",
+  "commit": "aa959ddbba5826fc10df7cce81c51409f723244a",
+  "date": "2026-12-14T19:46:19-08:00",
+  "pool": [
+   [
+    "qar",
+    "bbd368bacda9825f8fdf96f392625bdf1e502a28"
+   ],
+   [
+    "esoi",
+    "9e22b416341df3dc64e07d1a7223317d193acd73"
+   ],
+   [
+    "hub",
+    "c00928a602936d0dadd7e282906db5c754e154e7"
+   ]
+  ],
+  "purpose": "Keep the names in a step's result: its structured rows, else the lines of its text (``- <quest id>: <name> (<outcome>)`` and ``- <goal id> [<state>] due ... for <who>: <title> | <text>``).",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ },
+ {
+  "id": "qar:quest_ai_runner/body/internal_context/quest/client/quest_client_read_cache.py::tokens_for",
+  "kind": "function",
+  "repo": "qar",
+  "source": "quest_ai_runner/body/internal_context/quest/client/quest_client_read_cache.py::tokens_for",
+  "commit": "ff1b31f2df2d6d2254b9faa2e9847004b0f8223d",
+  "date": "2026-11-20T15:00:54-08:00",
+  "pool": [
+   [
+    "qar",
+    "a42ec1ca481a416a080c03ab1317acb41100e56d"
+   ],
+   [
+    "esoi",
+    "5241967668a536359a72e46142faa444f6c1267c"
+   ],
+   [
+    "hub",
+    "89e1d531e3f39f20ff8545e39901f2e1ad89ae00"
+   ]
+  ],
+  "purpose": "Current tokens, from memory when checked within ``TOKEN_FRESH_SECONDS``, else one call for all the ids; {} when unavailable.",
+  "approach": "",
+  "problems": "",
+  "ideals": ""
+ }
+]

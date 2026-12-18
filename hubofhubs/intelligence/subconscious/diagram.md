@@ -8,9 +8,12 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Provide local file context<br/>(local-file-context)"]
-    s1["Propose cards from files<br/>(cards-from-files)"]
-    s2["Choose folder files to show first<br/>(folder-view)"]
-    s1 -->|"cards, changed_card_ids"| s0
-    s2 -->|"picks, left_out, pass_over_counts"| s0
+    s0["Find an applicable solution<br/>(find-applicable-solution)"]
+    s1["Measure solution applicability<br/>(measure-solution-applicability)"]
+    s2["Provide local file context<br/>(local-file-context)"]
+    s3["Propose cards from files<br/>(cards-from-files)"]
+    s4["Choose folder files to show first<br/>(folder-view)"]
+    s1 --> s0
+    s3 -->|"cards, changed_card_ids"| s2
+    s4 -->|"picks, left_out, pass_over_counts"| s2
 ```

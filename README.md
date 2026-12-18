@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**85 solutions** in the full hierarchy, with **229 alternative implementations** and **101 metrics**; 70 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**86 solutions** in the full hierarchy, with **231 alternative implementations** and **102 metrics**; 70 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
