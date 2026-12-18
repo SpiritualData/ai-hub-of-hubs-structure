@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Pins esoi v0.17.0 (Apply philosophy `provider` option and framework used by the applicability judge).
+
 Follows the ESOI library's restructure of 2026-12-17 (template 12, `delegates_to`, `change_driver` and rule S48 retired, a measuring hierarchy, Word ranking removed, names as verb phrases, interface fields as `name (description)` items).
 
 - **Finders of applicable solutions replace the banded ranking.** `hubofhubs/intelligence/subconscious/find_applicable_solution/` (was `spec_search/`) holds two implementations of ESOI's Find an applicable solution that compete on its metric, Fused Similarity (lexical and dense similarity fused, no model) and Judged Top of the Fused Similarity (a model judges the fused candidates), and the Model Judge that implements Measure solution applicability. The banded ranking and its invented constants (band, ideal weight, dense floor, damping) are gone; anything numeric is a parameter valued by the metric or by the Weighing assumptions. `evaluation/find_applicable_solution/` holds the case set (30 solution purposes and 6 function docstrings, each searched against only what existed before it), the judgements of every model call and every run. The 62 routing cases belong to Relevant Solutions only; its gate threshold is derived again by its own rule on them (6).
