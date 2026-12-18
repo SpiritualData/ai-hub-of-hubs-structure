@@ -1,0 +1,2 @@
+knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
+k-delegation-1,"A run creates tasks for other AIs and chooses the relevant context for each, so a person never has to say again that a later run must know something.",lesson,"person:the author, 2026-12-03 (said once)",,,delegation,active,,2026-12-17,,
