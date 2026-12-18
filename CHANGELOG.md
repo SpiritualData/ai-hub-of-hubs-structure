@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.14 (2026-12-18)
 
 Elicit asks again about a value that is present but too thin (a `sufficient(item, value)` check the caller passes), takes who supplies an item from the item's own prompt instead of two word lists, and reads several interfaces in one pass (`elicit_together`), asking everything missing together, drafts first. New solution Judge whether context is sufficient (Critical Thinking): a consumer's scorers turned into the check Elicit takes, at a line read from labelled cases (`line_from_cases`). The case set of Find an applicable solution gains 20 jobs from a consumer's labelled fixture (kind `vision`). Behaviour change: an item written in a specification cell with no prompt is now asked when missing unless marked `user_can_supply` false (11 of 229 inputs were held back by a word list before).
 
