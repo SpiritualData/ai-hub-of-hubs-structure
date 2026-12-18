@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.13 (2026-12-17)
+
+Pins esoi v0.18.0 (the applied-solution record and rule S70, four foundational measuring solutions), so the hub, Quest AI Runner and every consumer install one esoi tag. No other change.
+
 ## 0.7.12 (2026-12-17)
 
 Released so the finder of applicable solutions is in a tagged release: v0.7.11 predates it, so a build pinned to v0.7.11 failed at quest-ai-runner's guidance ranking.

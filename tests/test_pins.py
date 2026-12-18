@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 BARE = re.compile(r"^[A-Za-z0-9_.-]+(\[[^\]]*\])?$")
 PINNED = re.compile(r"(@\s*git\+https://\S+@(v?\d|main\b)|==|~=|>=|<=|<|>)")
-CONSUMER_ESOI = "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure.git@v0.17.0#subdirectory=implementations/python"
+CONSUMER_ESOI = "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure.git@v0.18.0#subdirectory=implementations/python"
 
 
 def declared():
