@@ -4,7 +4,9 @@ For one job (a purpose, and optionally its approach, problems and ideals) and a 
 job as it is or with a parameter, a one-sentence reason, and the parameter that would adapt it: the candidate's own parameters, by the names of its interface, with the
 values that would fit the job. The candidate is read through its origin: its purpose and approach, and the problems and ideals connected to it in the intent that created it,
 and the judge weighs the problems the job and the candidate share first and then the ideals (the measurement philosophy of the library; no weight is coded). Tags and similar
-words are not evidence. The model is the hub's fast tier on the operator's Claude CLI login (the path of Focus Context's judge), named and recorded with every judgement.
+words are not evidence. The judgement is made through the library's Apply philosophy, inside the interpretive framework the call carries (the caller's, else the project's, else the author's): the job and
+candidates are the decision, the reply of the model is the judgement, and the assumptions it applied are recorded with the judge's result under ``__applied__``. The model is the hub's
+fast tier on the operator's Claude CLI login (the path of Focus Context's judge), named and recorded with every judgement.
 
 Likelihood is one of the five equally spaced levels of the library's rating scale (0, 0.25, 0.5, 0.75, 1; equal spacing follows from D2 of the Weighing assumptions, and 0.75 is
 the library's pass bar), described below in terms of this judgement. A reply that is not the JSON asked for, a level that is not one of the five, or an adapting parameter that
@@ -14,12 +16,13 @@ chosen to fit a score."""
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import random
 import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from esoi import implementation
+from esoi import implementation, resolve
 
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json, run_parallel
 
@@ -50,7 +53,7 @@ For every candidate give a likelihood that it does the job, as it is or with one
 {levels}
 Give a one-sentence reason that names what is shared or what is missing. When a parameter of the candidate would adapt it to the job, give adapting_parameter as
 "name=value" pairs separated by semicolons, using only the names listed for that candidate and the values that fit the job; otherwise give an empty string.
-Reply with JSON only, no markdown, and use no em dashes:
+Write your answer as the judgement, as this JSON object in text (no markdown), and use no em dashes:
 {{"judgements": [{{"candidate": "<the candidate id exactly as given>", "likelihood": <one of the levels>, "reason": "<one sentence>", "adapting_parameter": "<name=value; ... or empty>"}}]}}"""
 
 
@@ -114,6 +117,26 @@ def read_reply(text: Any, candidates: Sequence[Mapping[str, Any]]) -> Dict[str, 
     return out
 
 
+SOLUTION = "measure-solution-applicability"
+
+
+class AskProvider:
+    """The hub's model call as the provider Apply philosophy asks: the system text and the decision go out as one prompt."""
+
+    def __init__(self, ask: Callable[[str], str]) -> None:
+        self.ask = ask
+
+    def answer(self, messages: Sequence[Mapping[str, str]], model: Optional[str] = None, system: Optional[str] = None) -> str:
+        user = "\n\n".join(m["content"] for m in messages if m.get("role") == "user")
+        return self.ask((f"{system}\n\n---\n\n" if system else "") + user)
+
+
+def apply_philosophy(ask: Callable[[str], str], decision: str) -> Dict[str, Any]:
+    """The judgement of one decision through Apply philosophy, under the interpretive framework the call carries (``esoi.runtime.implementation_selection.call_context``)."""
+    importlib.import_module("esoi.standards.apply_philosophy.interface")     # where the library declares it
+    return resolve("apply-philosophy", scope="esoi")(provider=AskProvider(ask)).apply(decision, SOLUTION)
+
+
 def judge_once(ask: Callable[[str], str], seed: str, purpose: str, candidates: Sequence[Mapping[str, Any]], by_id: Mapping[str, Mapping[str, Any]], approach: str = "",
                problems: str = "", ideals: str = "", attempts: int = 2) -> Dict[str, Dict[str, Any]]:
     """One judge's judgements of the candidates, in the order the seed gives; a candidate the reply did not judge validly is asked once more (``attempts``)."""
@@ -124,11 +147,12 @@ def judge_once(ask: Callable[[str], str], seed: str, purpose: str, candidates: S
         if not left:
             break
         try:
-            reply = ask(prompt_for(purpose, left, by_id, approach, problems, ideals))
+            applied = apply_philosophy(ask, prompt_for(purpose, left, by_id, approach, problems, ideals))
         except Exception as error:   # noqa: BLE001  a call that fails leaves its candidates unjudged; the caller records it
             done.setdefault("__error__", {"reason": str(error)[:200]})
             continue
-        done.update(read_reply(reply, left))
+        done.update(read_reply(applied["judgement"], left))
+        done.setdefault("__applied__", []).extend(a["id"] for a in applied["assumptions_applied"] if a["id"] not in done.get("__applied__", []))
     return done
 
 

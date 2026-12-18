@@ -113,11 +113,11 @@
 
 ### measure-solution-applicability:model_judge
 
-<!-- esoi-base: name=8dc7574f description=b03eb75b advantages=4bc3cb55 disadvantages=da7e4b36 artifacts=51b27a69 solution_id=eb739b62 -->
+<!-- esoi-base: name=8dc7574f description=249e06d9 advantages=4bc3cb55 disadvantages=da7e4b36 artifacts=51b27a69 solution_id=eb739b62 -->
 
 **Name:** Model Judge of Applicability
 
-**Description:** A model of the hub's fast tier reads the job (the purpose, and the approach, problems and ideals when given) and each candidate with its purpose, approach, parameters and the problems and ideals connected to it in the intent that created it, and gives each a likelihood on five equally spaced levels, a one-sentence reason and the parameters of the candidate, by name, with the values that would fit the job. With more than one judge, each reads the candidates in its own order and sees no other judge's answer, and the judges are compared by Second reading. A reply that is not the JSON asked for, a level that is not one of the five, or a parameter the candidate does not have is not accepted.
+**Description:** A model of the hub's fast tier reads the job (the purpose, and the approach, problems and ideals when given) and each candidate with its purpose, approach, parameters and the problems and ideals connected to it in the intent that created it, and gives each a likelihood on five equally spaced levels, a one-sentence reason and the parameters of the candidate, by name, with the values that would fit the job. With more than one judge, each reads the candidates in its own order and sees no other judge's answer, and the judges are compared by Second reading. A reply that is not the JSON asked for, a level that is not one of the five, or a parameter the candidate does not have is not accepted. The judgement is made through the library's Apply philosophy, inside the interpretive framework the call carries (the caller's, else the project's, else the author's), and the assumptions the judge applied are recorded with its result.
 
 **Advantages:** Weighs the problems the job and the candidate share first and then the ideals, as the measurement philosophy asks, from the specifications themselves; a cheap tier makes enough samples affordable; every call is kept with its prompt and reply for spot checks.
 

@@ -63,11 +63,19 @@ def test_the_prompt_carries_the_origin_problems_and_ideals_of_each_candidate_and
     assert "Existing solutions go unfound" in text and "Each need is met once" in text and "result_count" in text and "—" not in text
 
 
-def test_the_judged_finder_orders_by_the_judges_likelihood_and_returns_the_adapting_parameter():
-    ask = lambda prompt: reply(**{"keep-specifications-beside-code": (0.25, ""), "search-specifications": (1.0, "result_count=3"), "provide-measuring-solutions": (0.0, "")})
+def applied(text):
+    """What the model answers when asked through Apply philosophy: the judgement (the hub's JSON as text) and the assumptions it applied."""
+    return json.dumps({"judgement": text, "assumptions_applied": [{"id": "epistemology-diverse-coverage", "how": "each candidate is read through its own problems and ideals"}]})
+
+
+def test_the_judged_finder_orders_by_the_judges_likelihood_and_returns_the_adapting_parameter(tmp_path, monkeypatch):
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
+    seen = []
+    ask = lambda prompt: seen.append(prompt) or applied(reply(**{"keep-specifications-beside-code": (0.25, ""), "search-specifications": (1.0, "result_count=3"), "provide-measuring-solutions": (0.0, "")}))
     found = judged.find(ask, ENTRIES, "bring the reader the specifications", count=2, pool=3)
     assert [c["id"] for c in found][0] == "search-specifications" and len(found) == 2
     assert found[0]["adapting_parameter"] == "result_count=3"
+    assert "Interpretive framework" in seen[0] and "ontology-structure" in seen[0]      # the judge judges inside the framework the call carries, through Apply philosophy
 
 
 def test_esoi_calls_the_hubs_finder_once_the_hub_is_imported():
