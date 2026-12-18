@@ -9,7 +9,7 @@
 
 ### critical_thinking
 
-<!-- esoi-base: name=313a2bc6 vision_statement=641779e0 opportunities=762b3b73 solution_coherence=21b32bc8 implements=4a87aa2f artifacts=816ec755 disadvantages=fdc252da advantages=e0eab558 description=8d8fe639 -->
+<!-- esoi-base: name=313a2bc6 vision_statement=641779e0 opportunities=762b3b73 solution_coherence=3fd5058a implements=4a87aa2f artifacts=816ec755 disadvantages=fdc252da advantages=e0eab558 description=8d8fe639 -->
 
 **Name:** Holding a Request to a Measure by Reasoned Judgement
 
@@ -17,7 +17,7 @@
 
 **Opportunities:** Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
 
-**Solution coherence:** Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
+**Solution coherence:** Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Judge whether context is sufficient says whether what a person gave or the system holds for an item of an interface is enough to act on, by the consumer's score for that item read at a line fixed from labelled cases; ESOI Application's Elicit takes it as its sufficiency check, so a value that is present but too thin is asked again and one that is enough is not. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
 
 **Implements:** [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
@@ -162,6 +162,30 @@
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Workarounds, Parent problem ids.
 
+### hprob-thin-context-taken-as-enough
+
+<!-- esoi-base: name=7b0002a1 description=2071b558 who_has_it=d95236af significance=50e4050a impediment=fb11e003 workarounds=5ce3f48e solution_ids=9b56499b ideal_ids=bdf35c56 -->
+
+**Name:** Thin context taken as enough
+
+**Description:** A value is accepted because something was given, though it is too thin to act on ("get fit" for a vision), so the work that follows rests on a guess, or the person is asked about what they already answered well.
+
+**Who has it:** Anyone whose AI fills the items of an interface from what they said.
+
+**Significance:** Work built on a thin value goes the wrong way and costs a redo; asking again about a good value costs the person's patience.
+
+**Impediment:** Presence is easy to check and sufficiency is not: it needs rules for the item and a score against them, and a line that separates enough from not enough.
+
+**Workarounds:** Ask a fixed set of follow-up questions whatever was given, or accept whatever was given.
+
+**Solution ids:**
+- [judge-whether-context-is-sufficient](context_sufficiency/SPECS.md#judge-whether-context-is-sufficient) (Judge whether context is sufficient)
+
+**Ideal ids:**
+- [hideal-ask-only-what-is-still-thin](#hideal-ask-only-what-is-still-thin) (Ask only what is still thin)
+
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent problem ids.
+
 ## Ideals
 
 ### hideal-every-request-has-a-target
@@ -269,3 +293,25 @@
 - [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
+
+### hideal-ask-only-what-is-still-thin
+
+<!-- esoi-base: name=9ded9763 principle=f8fb45b9 state_description=589708f0 hints_of_measurement=1a0f6682 problem_ids=c2af4f5d solution_ids=8887d23e parent_ideal_ids=1293bc8f -->
+
+**Name:** Ask only what is still thin
+
+**Principle:** A person is asked about an item only when what is held for it is missing or too thin to act on, and never about what is already enough.
+
+**State description:** Nobody answers a question twice, and nothing thin is acted on.
+
+**Hints of measurement:** Verdicts that equal the labels on labelled values; questions asked per application.
+
+**Problem ids:**
+- [hprob-thin-context-taken-as-enough](#hprob-thin-context-taken-as-enough) (Thin context taken as enough)
+
+**Solution ids:**
+- [judge-whether-context-is-sufficient](context_sufficiency/SPECS.md#judge-whether-context-is-sufficient) (Judge whether context is sufficient)
+- [esoi-application](esoi_application/SPECS.md#esoi-application) (Apply changes to ESOI specifications)
+
+**Parent ideal ids:**
+- [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)

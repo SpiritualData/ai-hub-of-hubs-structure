@@ -1,0 +1,373 @@
+[
+ {
+  "id": "line-scores-that-separate-the-labels",
+  "args": {
+   "kind": "line",
+   "points": [
+    [
+     20,
+     false
+    ],
+    [
+     35,
+     false
+    ],
+    [
+     54,
+     false
+    ],
+    [
+     70,
+     true
+    ],
+    [
+     75,
+     true
+    ],
+    [
+     90,
+     true
+    ]
+   ]
+  },
+  "expect": {
+   "line": 70.0,
+   "agree": 6,
+   "of": 6
+  }
+ },
+ {
+  "id": "line-scores-that-overlap-take-the-lowest-line-with-most-agreements",
+  "args": {
+   "kind": "line",
+   "points": [
+    [
+     30,
+     false
+    ],
+    [
+     60,
+     true
+    ],
+    [
+     60,
+     false
+    ],
+    [
+     80,
+     true
+    ],
+    [
+     90,
+     true
+    ]
+   ]
+  },
+  "expect": {
+   "line": 60.0,
+   "agree": 4,
+   "of": 5
+  }
+ },
+ {
+  "id": "line-one-sufficient-case",
+  "args": {
+   "kind": "line",
+   "points": [
+    [
+     55,
+     true
+    ]
+   ]
+  },
+  "expect": {
+   "line": 55.0,
+   "agree": 1,
+   "of": 1
+  }
+ },
+ {
+  "id": "line-no-cases-gives-no-line",
+  "args": {
+   "kind": "line",
+   "points": []
+  },
+  "expect": {
+   "line": "inf",
+   "agree": 0,
+   "of": 0
+  }
+ },
+ {
+  "id": "line-the-hand-set-80-is-not-assumed",
+  "args": {
+   "kind": "line",
+   "points": [
+    [
+     75,
+     true
+    ],
+    [
+     75,
+     true
+    ],
+    [
+     40,
+     false
+    ],
+    [
+     79,
+     false
+    ],
+    [
+     85,
+     true
+    ]
+   ]
+  },
+  "expect": {
+   "line": 75.0,
+   "agree": 4,
+   "of": 5
+  }
+ },
+ {
+  "id": "judge-below-the-line-is-not-sufficient",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "vision"
+   },
+   "value": "get fit",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": false,
+   "score": 0.4
+  }
+ },
+ {
+  "id": "judge-above-the-line-is-sufficient",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "vision"
+   },
+   "value": "run a marathon in under four hours by October",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": true,
+   "score": 0.9
+  }
+ },
+ {
+  "id": "judge-at-the-line-is-sufficient",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "vision"
+   },
+   "value": "x",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": true,
+   "score": 0.8
+  }
+ },
+ {
+  "id": "judge-an-item-with-no-scorer-is-sufficient-with-no-score",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "budget"
+   },
+   "value": "anything",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": true,
+   "score": null
+  }
+ },
+ {
+  "id": "judge-a-scorers-own-verdict-is-believed-over-the-line",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "state"
+   },
+   "value": "fine",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": true,
+   "score": 0.5
+  }
+ },
+ {
+  "id": "judge-a-score-above-100-stays-at-1",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "state"
+   },
+   "value": "huge",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": true,
+   "score": 1.0
+  }
+ },
+ {
+  "id": "judge-no-line-and-no-verdict-refuses-and-never-invents-a-line",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "vision"
+   },
+   "value": "get fit",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": null
+  },
+  "expect": {
+   "raises": "ValueError"
+  }
+ },
+ {
+  "id": "judge-a-low-score-below-zero-stays-at-zero",
+  "args": {
+   "kind": "judge",
+   "item": {
+    "name": "state"
+   },
+   "value": "none",
+   "answers": {
+    "vision": {
+     "get fit": 40,
+     "run a marathon in under four hours by October": 90,
+     "x": 80
+    },
+    "state": {
+     "fine": {
+      "score": 50,
+      "sufficient": true
+     },
+     "huge": 250,
+     "none": -5
+    }
+   },
+   "line": 80
+  },
+  "expect": {
+   "sufficient": false,
+   "score": 0.0
+  }
+ }
+]

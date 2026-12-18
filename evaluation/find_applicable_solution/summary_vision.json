@@ -1,0 +1,915 @@
+{
+ "when": "2026-12-18T07:31:08+00:00",
+ "case_set": "bb7b824e90ef",
+ "jobs": 20,
+ "agreement": {
+  "pairs": 14,
+  "labelled": 19,
+  "unjudged_by_either": 5,
+  "exact": 1.0,
+  "within_one_level": 1.0,
+  "pass_bar_agreement": 1.0,
+  "kappa": 1.0,
+  "kappa_range": [
+   1.0,
+   1.0
+  ]
+ },
+ "arms": [
+  {
+   "finder": "fused_similarity||purpose",
+   "jobs": 20,
+   "score": 1.0,
+   "raw": 0.1,
+   "jobs_with_applicable": 1,
+   "found_applicable": 1.0,
+   "solution_jobs": null,
+   "function_jobs": null,
+   "top1_applicable": 0.05
+  },
+  {
+   "finder": "judged_top_fused|pool=15|purpose",
+   "jobs": 20,
+   "score": 1.0,
+   "raw": 0.1,
+   "jobs_with_applicable": 1,
+   "found_applicable": 1.0,
+   "solution_jobs": null,
+   "function_jobs": null,
+   "top1_applicable": 0.05
+  },
+  {
+   "finder": "judged_top_fused|pool=5|purpose",
+   "jobs": 20,
+   "score": 1.0,
+   "raw": 0.1,
+   "jobs_with_applicable": 1,
+   "found_applicable": 1.0,
+   "solution_jobs": null,
+   "function_jobs": null,
+   "top1_applicable": 0.05
+  }
+ ],
+ "fixture_labels": {
+  "fused_similarity||purpose": {
+   "jobs": 20,
+   "agree": 17,
+   "agree_firm": 14,
+   "firm_jobs": 15,
+   "matching_found": 7,
+   "matching": 9,
+   "not_matching_wrongly_said": 1,
+   "not_matching": 11,
+   "judges_agree_with_label": 12
+  },
+  "judged_top_fused|pool=15|purpose": {
+   "jobs": 20,
+   "agree": 12,
+   "agree_firm": 9,
+   "firm_jobs": 15,
+   "matching_found": 1,
+   "matching": 9,
+   "not_matching_wrongly_said": 0,
+   "not_matching": 11,
+   "judges_agree_with_label": 12
+  },
+  "judged_top_fused|pool=5|purpose": {
+   "jobs": 20,
+   "agree": 12,
+   "agree_firm": 9,
+   "firm_jobs": 15,
+   "matching_found": 1,
+   "matching": 9,
+   "not_matching_wrongly_said": 0,
+   "not_matching": 11,
+   "judges_agree_with_label": 12
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "spend_usd_this_run": 0.0127,
+ "calls_this_run": 10,
+ "per_job": [
+  {
+   "id": "quest-fixture:01",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the job's subject of developing psychic abilities with measurable improvement, which is a real part of the job, but it is a map for developing abilities and says nothing about reliable on-demand use, so the job needs changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the job's subject of developing psychic abilities with measurable improvement, which is a real part of the job, but it is a map for developing abilities and says nothing about reliable on-demand use, so the job needs changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:02",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "The candidate's purpose is personal marathon training to run strong and uninjured, which shares no purpose, problem, or ideal with running a software product that has ten thousand paying users, and it has no parameters that would change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "The candidate's purpose is personal marathon training to run strong and uninjured, which shares no purpose, problem, or ideal with running a software product that has ten thousand paying users, and it has no parameters that would change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:03",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "label": null
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:04",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "The candidate is a training plan for running a marathon and shares no problem, ideal, or purpose with a REST API serving a million requests a day, so no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "The candidate is a training plan for running a marathon and shares no problem, ideal, or purpose with a REST API serving a million requests a day, so no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:05",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "label": null
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:06",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the marathon and the goal of finishing healthy, which is a real part of the job, but it names no sub-four-hour target, so speed training and pacing would need changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the marathon and the goal of finishing healthy, which is a real part of the job, but it names no sub-four-hour target, so speed training and pacing would need changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.5
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:07",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [],
+    "judged_top_fused|pool=5|purpose": [],
+    "judged_top_fused|pool=15|purpose": []
+   },
+   "deep": [],
+   "labels": {},
+   "likelihood": {
+    "fused_similarity||purpose": {},
+    "judged_top_fused|pool=5|purpose": {},
+    "judged_top_fused|pool=15|purpose": {}
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:08",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "label": null
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:09",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the psychic-ability subject and measurable improvement, which are a real part of demonstrating potential, but it maps development rather than demonstrating the full range, no parameter it has would change that, and no problems or ideals are recorded for it.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the psychic-ability subject and measurable improvement, which are a real part of demonstrating potential, but it maps development rather than demonstrating the full range, no parameter it has would change that, and no problems or ideals are recorded for it.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:10",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "Shares no problem, ideal, or purpose with the job: marathon-base trains a runner to finish a marathon without injury, while the job is conversational fluency in Spanish, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "Shares no problem, ideal, or purpose with the job: marathon-base trains a runner to finish a marathon without injury, while the job is conversational fluency in Spanish, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:11",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the job's subject by naming mediumship among the abilities it develops and aiming at measurable improvement, but it is a developmental map that does not itself deliver accurate impressions in readings and records no problem or ideal, so it covers a real part of the job only.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the job's subject by naming mediumship among the abilities it develops and aiming at measurable improvement, but it is a developmental map that does not itself deliver accurate impressions in readings and records no problem or ideal, so it covers a real part of the job only.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:12",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "The candidate serves a different job, getting a runner through a marathon without injury, and it records no problem or ideal and no parameter that connects it to running a profitable online candle store.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "The candidate serves a different job, getting a runner through a marathon without injury, and it records no problem or ideal and no parameter that connects it to running a profitable online candle store.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:13",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "Marathon base serves the job of building up to run a marathon without injury, and it shares no problem, ideal, or purpose with sensing who is calling before the phone is picked up, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "Marathon base serves the job of building up to run a marathon without injury, and it shares no problem, ideal, or purpose with sensing who is calling before the phone is picked up, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:14",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "label": null
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:15",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the subject of psychic abilities and the aim of measurable improvement, which is a real part of the job, but it records no blind-trial validation and has no parameters that would add it, so the job needs changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the subject of psychic abilities and the aim of measurable improvement, which is a real part of the job, but it records no blind-trial validation and has no parameters that would add it, so the job needs changes beyond its parameters.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.5
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:16",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "The candidate's purpose is developing psychic abilities such as telepathy, clairvoyance and mediumship, which shares no purpose, problem or ideal with daily meditation for a calm and focused mind, and it has no parameters that could change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "The candidate's purpose is developing psychic abilities such as telepathy, clairvoyance and mediumship, which shares no purpose, problem or ideal with daily meditation for a calm and focused mind, and it has no parameters that could change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:17",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "developmental-map-for-psychic-abilities"
+    ]
+   },
+   "deep": [
+    "developmental-map-for-psychic-abilities"
+   ],
+   "labels": {
+    "developmental-map-for-psychic-abilities": {
+     "A": {
+      "likelihood": 1.0,
+      "reason": "The candidate names telepathy and clairvoyance as its target abilities and gives a measurable map so a practitioner can build a practice and check improvement, which is the job as stated.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 1.0,
+      "reason": "The candidate names telepathy and clairvoyance as its target abilities and gives a measurable map so a practitioner can build a practice and check improvement, which is the job as stated.",
+      "adapting_parameter": ""
+     },
+     "label": 1.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "developmental-map-for-psychic-abilities": 1.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:18",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "label": null
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:19",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.0,
+      "reason": "The candidate serves the job of running a marathon strong and uninjured, which shares no problem or ideal with helping hypnotherapy clients quit smoking, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.0,
+      "reason": "The candidate serves the job of running a marathon strong and uninjured, which shares no problem or ideal with helping hypnotherapy clients quit smoking, and no parameter of it would change that.",
+      "adapting_parameter": ""
+     },
+     "label": 0.0
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.0
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.0
+    }
+   },
+   "notes": []
+  },
+  {
+   "id": "quest-fixture:20",
+   "pool_size": 2,
+   "found": {
+    "fused_similarity||purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=5|purpose": [
+     "marathon-base"
+    ],
+    "judged_top_fused|pool=15|purpose": [
+     "marathon-base"
+    ]
+   },
+   "deep": [
+    "marathon-base"
+   ],
+   "labels": {
+    "marathon-base": {
+     "A": {
+      "likelihood": 0.5,
+      "reason": "It shares the marathon target and the injury-free build-up phase of training, but its approach is only a goal statement with no workouts, progression, or race preparation, so most of the training would still need to be written.",
+      "adapting_parameter": ""
+     },
+     "B": {
+      "likelihood": 0.5,
+      "reason": "It shares the marathon target and the injury-free build-up phase of training, but its approach is only a goal statement with no workouts, progression, or race preparation, so most of the training would still need to be written.",
+      "adapting_parameter": ""
+     },
+     "label": 0.5
+    }
+   },
+   "likelihood": {
+    "fused_similarity||purpose": {
+     "marathon-base": 1.0
+    },
+    "judged_top_fused|pool=5|purpose": {
+     "marathon-base": 0.5
+    },
+    "judged_top_fused|pool=15|purpose": {
+     "marathon-base": 0.5
+    }
+   },
+   "notes": []
+  }
+ ]
+}

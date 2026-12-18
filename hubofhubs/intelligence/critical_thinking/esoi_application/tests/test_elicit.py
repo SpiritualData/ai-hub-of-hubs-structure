@@ -6,7 +6,7 @@ import pytest
 from hubofhubs.intelligence.critical_thinking.esoi_application import certainty as certainty_module
 from hubofhubs.intelligence.critical_thinking.esoi_application.tests.standin_scale import StandIn
 
-from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import elicit, interface_of, clarify_first, open_to_experiment, safe_to_act, use_record, what_follows
+from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import elicit, elicit_together, interface_of, clarify_first, open_to_experiment, safe_to_act, use_record, what_follows
 from hubofhubs.intelligence.critical_thinking.esoi_application.certainty import certainty_from_words
 
 @pytest.fixture(autouse=True)
@@ -98,12 +98,13 @@ def test_a_model_that_cannot_say_which_clause_asks_gets_the_full_question():
     assert out["question"] == INTERFACE["application_question"]
 
 
-def test_interface_of_reads_defaults_names_and_unsuppliable_inputs():
+def test_interface_of_reads_defaults_names_and_the_request_input():
     row = {"solution_id": "s", "parameters": "limit (solutions before their chains, default 5); depth (levels of the chain, default 3).",
            "inputs": "The request; where the consumer's records are kept; optionally one person.", "application_question": "What do you want?"}
     face = interface_of(row)
     assert [(p["name"], p["default"]) for p in face["parameters"]] == [("limit", "5"), ("depth", "3")]
-    assert [i["user_can_supply"] for i in face["inputs"]] == [False, False, True] and face["inputs"][2]["optional"]
+    # nothing is guessed from an input's other words: only the request itself is not the person's to supply, and an item with no prompt is judged by elicit's rule
+    assert [i["user_can_supply"] for i in face["inputs"]] == [False, True, True] and face["inputs"][2]["optional"]
     two = interface_of({"parameters": "How many steps are offered (4 when none is given) and how many of them may run ahead (3 when none is given).", "inputs": "None."})
     assert [p["default"] for p in two["parameters"]] == ["4", "3"] and two["inputs"] == []
 
@@ -153,3 +154,62 @@ def test_clarify_first_puts_unseen_drafts_then_the_lowest_certainty_first():
     drafts = use_record("draft", {}, None, "ai draft")
     low, mid, high = (use_record(name, {}, level, "person") for name, level in (("low", 0), ("mid", 0.5), ("high", 1)))
     assert [r["solution_id"] for r in clarify_first([high, mid, drafts, low])] == ["draft", "low", "mid", "high"]
+
+
+OWN = {"solution_id": "own", "application_question": "What do you want, where are you, how do you work?", "parameters": [],
+       "inputs": [{"name": "vision", "what": "the end state", "prompt": "What do you want to achieve?"}, {"name": "state", "what": "where they are", "prompt": "Where are you now?"},
+                  {"name": "kept", "what": "earlier quests the system keeps"}]}
+
+
+def thin_if(*thin):
+    return lambda item, value: value not in thin
+
+
+def test_a_known_value_that_is_too_thin_is_still_asked_and_a_default_is_never_checked():
+    calls = []
+    out = elicit("x", OWN, scripted({}, calls), known={"vision": "get fit", "state": "I walk twice a week and my knee hurts on stairs"}, sufficient=thin_if("get fit"))
+    assert calls == [] and out["missing"] == ["vision"] and out["thin"] == ["vision"] and out["question"] == "What do you want to achieve?"
+    assert out["values"]["vision"] == {"value": "get fit", "source": "known"}
+    days = elicit("x", INTERFACE, scripted({"values": {"place": {"value": "Lisbon", "how": "stated"}}}), sufficient=lambda item, value: False if value == "7" else True)
+    assert days["thin"] == [] and days["values"]["days"]["source"] == "default"
+
+
+def test_a_check_may_return_a_score_none_or_raise_and_an_optional_item_is_never_asked_for_being_thin():
+    scored = elicit_together("x", [OWN], scripted({}), {"own": {"vision": "get fit", "state": "ok"}}, lambda item, value: {"sufficient": False, "score": 0.2})
+    assert [(q["name"], q["certainty"]) for q in scored["questions"]] == [("vision", 0.2), ("state", 0.2)]
+    assert elicit("x", OWN, scripted({}), known={"vision": "v", "state": "s"}, sufficient=lambda item, value: None)["missing"] == []
+
+    def broken(item, value):
+        raise RuntimeError("down")
+    out = elicit("x", OWN, scripted({}), known={"vision": "v", "state": "s"}, sufficient=broken)
+    assert out["missing"] == [] and out["findings"][0]["kind"] == "sufficiency_check_failed"
+    assert elicit("x", INTERFACE, scripted({"values": {"place": {"value": "Lisbon", "how": "stated"}}}), known={"budget": "low"}, sufficient=lambda i, v: False)["thin"] == ["place"]
+
+
+def test_an_item_with_a_prompt_is_the_persons_and_one_without_is_not_when_the_interface_has_prompts():
+    out = elicit("hello", OWN, scripted({"values": {}}))
+    assert out["missing"] == ["vision", "state"] and out["question"] == "What do you want to achieve? Where are you now?" and "kept" not in out["values"]
+    legacy = {"solution_id": "t", "application_question": "Where to?", "parameters": [], "inputs": [{"name": "place", "what": "the place"}, {"name": "kept", "what": "kept trips", "user_can_supply": False}]}
+    assert elicit("hello", legacy, scripted({"values": {}}))["missing"] == ["place"]
+
+
+def test_interface_of_reads_a_prompt_written_in_quotes_and_guesses_nothing_from_other_words():
+    face = interface_of({"solution_id": "s", "parameters": "None.", "inputs": "The request; the place to visit \"Where do you want to go?\"; records the system keeps."})
+    assert [(i["name"], i["user_can_supply"], i.get("prompt", "")) for i in face["inputs"]] == [("request", False, ""), ("place_visit", True, "Where do you want to go?"), ("records_system_keeps", True, "")]
+    assert elicit("hi", face, scripted({"values": {}}))["missing"] == ["place_visit"]
+
+
+def test_several_interfaces_are_read_in_one_call_and_asked_together_drafts_then_unknown_then_thin():
+    calls = []
+    reply = {"values": {"own.state": {"value": "I run twice a week", "how": "inferred"}}}
+    out = elicit_together("I run twice a week", [OWN, INTERFACE], scripted(reply, calls), {"own": {"vision": "get fit"}}, lambda item, value: {"sufficient": value != "get fit", "score": 0.3})
+    assert len(calls) == 1 and "own.state" in calls[0] and "plan-a-trip.place" in calls[0] and out["model_calls"] == 1
+    assert [(q["solution_id"], q["name"], q["reason"]) for q in out["questions"]] == [("own", "state", "draft"), ("plan-a-trip", "", "missing"), ("own", "vision", "thin")]
+    assert out["question"] == "Where are you now? " + INTERFACE["application_question"] + " What do you want to achieve?"
+    assert elicit_together("x", [OWN], scripted({}, calls), {"own": {"vision": "a plan", "state": "now"}})["questions"] == []
+    assert len(calls) == 1      # nothing was open, so nothing was asked of the model
+
+
+    def down(prompt):
+        raise RuntimeError("down")
+    assert elicit_together("x", [OWN], down)["questions"][0]["reason"] == "missing"

@@ -132,6 +132,7 @@ at the repository root.
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`internal-context:composition`) | none | none | none | none | no |
 | Surface useful information unasked, What Was Taken for Similar Requests (`intuition:co_taken`) | none | none | none | none | no |
 | Surface useful information unasked, Nearest Items by Wording (`intuition:nearest_cards`) | none | none | none | none | no |
+| Judge whether context is sufficient, Scored Against a Line (`judge-whether-context-is-sufficient:scored_against_a_line`) | none | none | none | none | no |
 | Decide when to ask a person, Ask about Every Risk (`judgment-calls:ask_every_time`) | none | none | none | none | no |
 | Decide when to ask a person, Per-Person Severity Policy (`judgment-calls:severity_policy`) | none | none | none | none | no |
 | Keep recommendations current, Recorded and Reused Research (`learning:recorded_research`) | none | none | none | none | no |

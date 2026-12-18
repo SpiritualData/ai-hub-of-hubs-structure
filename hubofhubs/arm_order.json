@@ -93,6 +93,12 @@
   "record_field_edit",
   "append_to_description"
  ],
+ "example-matching": [
+  "voted_examples",
+  "fused_masked_examples",
+  "masked_examples",
+  "nearest_example"
+ ],
  "feedback-learning": [
   "scoped_record_edit",
   "kept_note",
@@ -155,6 +161,7 @@
  ],
  "muscle-memory": [
   "declared_operations",
+  "carried_out",
   "confirmed_recall",
   "labeled_examples"
  ],
@@ -163,6 +170,7 @@
   "ranked_report"
  ],
  "neural-pathways": [
+  "matched_paths",
   "strengthened_paths",
   "no_pathway"
  ],
@@ -209,7 +217,9 @@
  "route-a-request": [
   "single_classifier",
   "majority_floor",
-  "plan_derived"
+  "plan_derived",
+  "examples_classifier",
+  "nearest_vote"
  ],
  "structure-in-conversation": [
   "structure_move",

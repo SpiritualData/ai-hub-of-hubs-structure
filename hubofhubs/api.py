@@ -355,7 +355,7 @@ NAMES = {
         "EsoiApplying", "RecordsSource",
     ),
     "hubofhubs.intelligence.critical_thinking.esoi_application.elicit": (
-        "clarify_first", "elicit", "interface_of", "open_to_experiment", "safe_to_act", "use_record", "what_follows",
+        "clarify_first", "elicit", "elicit_together", "interface_of", "open_to_experiment", "safe_to_act", "use_record", "what_follows",
     ),
     "hubofhubs.intelligence.critical_thinking.esoi_application.certainty": (
         "certainty_from_words",
@@ -397,6 +397,12 @@ NAMES = {
     ),
     "hubofhubs.intelligence.critical_thinking.metric_upkeep.upkeep": (
         "RecordFieldUpkeep", "state_of",
+    ),
+    "hubofhubs.intelligence.critical_thinking.context_sufficiency.interface": (
+        "ContextSufficiency",
+    ),
+    "hubofhubs.intelligence.critical_thinking.context_sufficiency.judge": (
+        "ScoredAgainstALine", "agreement", "line_from_cases",
     ),
     "hubofhubs.intelligence.critical_thinking.esoi_application.repo_records": (
         "RepoRecords",

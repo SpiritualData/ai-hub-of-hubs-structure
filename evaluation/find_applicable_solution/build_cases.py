@@ -91,7 +91,35 @@ def function_jobs(repo: str, rng: random.Random) -> List[Dict[str, Any]]:
     return jobs
 
 
+FIXTURE = {"repo": "quest", "folder": "tests/fixtures/spec_match", "file": "tests/fixtures/spec_match/cases.json"}
+
+
+def fixture_jobs() -> List[Dict[str, Any]]:
+    """The jobs of a consumer's labelled fixture (Quest's ``spec_match``: 18 labelled visions and 2 searches, each against a library of two specifications, one of them the one the labels
+    are about). The label is the consumer's own, made before any finder was scored: ``expect_map`` is whether the labelled specification applies to the text, ``borderline`` whether the
+    labeller called it a close call. The jobs are ordered matching and not matching alternately, so a pilot of a few shows both. Nothing is copied from the fixture but the sentences; the
+    specifications are read at the commit with ``git show`` when a job runs."""
+    repo = FIXTURE["repo"]
+    sha = sn.git_fixture_sha(repo, FIXTURE["folder"])
+    data = sn.fixture_json(repo, sha, FIXTURE["file"])
+    texts = [(c["vision"], c["matchesDevelopmentalMap"], c["borderline"], "vision") for c in data["labelled"]] + [(c["query"], c["topSpec"] == "map", False, "search") for c in data["searches"]]
+    yes, no = [t for t in texts if t[1]], [t for t in texts if not t[1]]
+    ordered: List[Any] = []
+    while yes or no:
+        for pool in (yes, no):
+            if pool:
+                ordered.append(pool.pop(0))
+    date = sn.fixture_date(repo, sha)
+    return [{"id": f"{repo}-fixture:{n + 1:02d}", "kind": "vision", "repo": repo, "source": f"{FIXTURE['folder']}#{n}", "commit": sha, "date": date, "pool": [], "pool_fixture": {"repo": repo, "commit": sha, "folder": FIXTURE["folder"]},
+             "purpose": text, "approach": "", "problems": "", "ideals": "", "expect_map": matches, "borderline": border, "text_kind": kind} for n, (text, matches, border, kind) in enumerate(ordered)]
+
+
 def main() -> None:
+    if "--fixture" in sys.argv:       # replace only the fixture jobs of the existing case set, keeping every other job as it was
+        cases = [c for c in json.loads((HERE / "cases.json").read_text()) if c["kind"] != "vision"] + fixture_jobs()
+        (HERE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n")
+        print(sum(c["kind"] == "vision" for c in cases), "fixture jobs;", len(cases), "jobs in all")
+        return
     rng = random.Random(SEED)
     cases: List[Dict[str, Any]] = []
     for repo in sn.REPOS:

@@ -14,7 +14,7 @@ evaluation_dir = "evaluation"
 results = "esoi/results.csv"
 # The coverage of the whole assembly is recorded by `esoi run assemble_the_whole --impl zero_config --record`; the solution has no arm to select, so it is a shared
 # evaluation folder and not the command of a metric.
-shared_eval_dirs = ["__pycache__", "assemble_the_whole", "find_applicable_solution"]   # find_applicable_solution: run by its own runner (run.py), because a finder is scored by a graded, rank-weighted likelihood from model judges and `esoi run` records pass or fail per case; every run is in its runs.csv
+shared_eval_dirs = ["__pycache__", "assemble_the_whole", "find_applicable_solution", "context_sufficiency"]   # find_applicable_solution: run by its own runner (run.py), because a finder is scored by a graded, rank-weighted likelihood from model judges and `esoi run` records pass or fail per case; every run is in its runs.csv
 # The records beside the code (see [records] beside_code) are not measured code either.
 code_paths = ["hubofhubs", "evaluation", ":(exclude,glob)**/*.md", ":(exclude,glob)hubofhubs/**/problems.csv",
               ":(exclude,glob)hubofhubs/**/ideals.csv", ":(exclude,glob)hubofhubs/**/solutions.csv", ":(exclude,glob)hubofhubs/**/implementations.csv",
@@ -405,6 +405,18 @@ seconds_per_case = 1
 
 # esoi-application: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
 [balance.esoi_application]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# context-sufficiency: the arm is free and offline (a score turned into a verdict, no model call of its own; a consumer's scorer is the consumer's), so one case is worth at most a tenth of a cent and one second. Fixed before the arm was scored, like structure_watch.
+[balance.context_sufficiency]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+# elicit: the written cases call no model (the reply is part of the case), so one case is worth at most a tenth of a cent and one second. Fixed before the change was scored.
+[balance.elicit]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1

@@ -4,7 +4,11 @@ fills what a stated default or earlier knowledge covers, drafts nothing silently
 It belongs to ESOI Application (the solution that carries a specification into use), as a function beside the arm and not as a method of the seat, so a
 second caller (a practiced operation with a missing argument) can pass its own interface. Standard library only: no ESOI file, no model of its own; the
 one model call is the ``ask`` the caller hands in. The per-use record of an answer (``use_record``) is stored by the consumer with its task, quest or
-request, never in a solutions.csv."""
+request, never in a solutions.csv.
+
+Three things beyond presence (design 12 of the applied-solution design): a ``sufficient(item, value)`` check the caller passes in, so a known, stated or drafted value that is too
+thin is still asked; who supplies an item comes from the interface's own words (an item's ``prompt``), not from a list of words; and ``elicit_together`` takes several interfaces
+(the intent's own and each applied solution's) in one pass and asks everything missing together, the least clear first."""
 import json
 import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -16,8 +20,7 @@ AUTHORS = ("person", "ai draft")
 EM_DASH = "\u2014"
 ABSENT = frozenset({"", "none", "null", "n/a", "na", "unknown", "not stated", "not given", "unspecified"})
 THE_REQUEST = re.compile(r"^(?:an?|the|one)\s+(?:request|request in words)$", re.I)
-NOT_FROM_THE_PERSON = re.compile(r"\b(kept|held|stored|scope tags|vector search|embedder|the specification itself|the spec itself|records held|records root|system's log|system's own|the system's)\b", re.I)
-PERSONAL = re.compile(r"\b(request|person|goal|question|intent|text|answer|words)\b", re.I)
+QUOTED_PROMPT = re.compile(r'\s*"([^"]*\?)"\s*')
 OPTIONAL = re.compile(r"\boptional(?:ly)?\b", re.I)
 DEFAULT = (re.compile(r"\(\s*([^()]*?)\s+when none is given\s*\)", re.I), re.compile(r"\bdefaults?(?:\s+to|\s+is|\s+of)?\s+([^,;()]+?)\s*(?=[,;)]|$)", re.I))
 QUESTION_START = ("what", "who", "whom", "whose", "where", "when", "how", "which", "why", "should", "do", "does", "is", "are", "will", "would", "can", "could", "if")
@@ -80,26 +83,42 @@ def named(item: str) -> Tuple[str, str]:
     return slug(re.sub(r"\([^)]*\)", "", item)), item
 
 
+def prompt_of(item: str) -> Tuple[str, str]:
+    """``(the item without its prompt, its prompt)``: a question written in double quotes inside a cell item is that item's own prompt, the words the person is asked it in
+    (``the place to visit "Where do you want to go?"``). An item with no such question has no prompt. Write a cell with semicolons between items when a prompt holds a comma."""
+    found = QUOTED_PROMPT.search(item)
+    if not found:
+        return item, ""
+    rest = (item[:found.start()] + " " + item[found.end():]).strip(" ,:-")
+    return " ".join(rest.split()), found.group(1).strip()
+
+
 def interface_of(row: Mapping[str, Any]) -> Dict[str, Any]:
     """The interface a caller hands ``elicit``, built from one solution specification's Parameters, Inputs and Application Question cells (free text).
 
     Deterministic, so its limits are these: the cells are cut into items at semicolons, new lines and sentence ends (a one-sentence cell is also cut at
     commas and "and" when every part is six words or fewer; prefer semicolons when writing a cell). A parameter's default is read from "default X", "defaults
     to X" or "(X when none is given)"; with none stated the parameter has no default. A name is the identifier before a parenthesis (``limit (...)``), else a
-    slug of the item's first words. An input is not asked of the person when its words say the system keeps or holds it (kept, held, stored, the system's own,
-    records root, scope tags, vector search) and name nothing the person says (request, person, goal, question, intent, text, answer, words); it is optional when it says "optional" or "optionally". A cell that lists its items another way, or an interface written in prose, yields
-    coarser items: the Application Question is still asked in its own words, and ``elicit`` reports such a spec as a finding. ``solution_id`` comes from
-    ``solution_id`` or ``id``."""
+    slug of the item's first words. An item's own prompt is a question the cell writes in double quotes inside the item (see ``prompt_of``); it is the item's ``prompt``
+    and what says the person supplies it. Nothing is guessed from an item's other words: an input with no prompt is marked ``user_can_supply`` true unless it is the
+    request itself (the words the elicitation reads), and ``elicit`` then decides who supplies it by its own rule (an interface in which some item has a prompt asks
+    only the items that have one; an interface with no prompt at all asks every input not marked false). An input is optional when it says "optional" or "optionally". A cell
+    that lists its items another way, or an interface written in prose, yields coarser items: the Application Question is still asked in its own words, and ``elicit``
+    reports such a spec as a finding. ``solution_id`` comes from ``solution_id`` or ``id``."""
+    def entry(item: str) -> Dict[str, Any]:
+        bare, prompt = prompt_of(item)
+        name, what = named(bare)
+        return {"name": name, "what": what, **({"prompt": prompt} if prompt else {})}, bare
+
     parameters = []
     for item in items_of(row.get("parameters")):
-        name, what = named(item)
-        entry: Dict[str, Any] = {"name": name, "what": what}
-        default = default_of(item)
-        if default:
-            entry["default"] = default
-        parameters.append(entry)
-    inputs = [{"name": named(item)[0], "what": named(item)[1], "user_can_supply": not THE_REQUEST.match(item.strip()) and (bool(PERSONAL.search(item)) or not NOT_FROM_THE_PERSON.search(item)), **({"optional": True} if OPTIONAL.search(item) else {})}
-              for item in items_of(row.get("inputs"))]
+        made, bare = entry(item)
+        default = default_of(bare)
+        parameters.append(dict(made, **({"default": default} if default else {})))
+    inputs = []
+    for item in items_of(row.get("inputs")):
+        made, bare = entry(item)
+        inputs.append(dict(made, user_can_supply=not THE_REQUEST.match(bare.strip()), **({"optional": True} if OPTIONAL.search(bare) else {})))
     return {"solution_id": str(row.get("solution_id") or row.get("id") or ""), "parameters": parameters, "inputs": inputs,
             "application_question": " ".join(str(row.get("application_question") or "").split())}
 
@@ -158,66 +177,58 @@ def levels_text() -> str:
         return "(none)"
 
 
-def full(interface: Mapping[str, Any], names: Sequence[str], values: Mapping[str, Any], findings: List[Dict[str, str]], certainty: Optional[str] = None) -> Dict[str, Any]:
-    return {"values": dict(values), "missing": list(names), "question": str(interface.get("application_question") or ""), "drafts": [], "certainty": certainty,
-            "findings": findings}
+def prompt_text(item: Mapping[str, Any]) -> str:
+    return " ".join(str(item.get("prompt") or "").split())
 
 
-def elicit(request: str, interface: Mapping[str, Any], ask: Callable[[str], str], known: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
-    """What a request already gives of a solution's interface, and the one question that asks for the rest.
-
-    ``interface``: ``{"solution_id", "parameters": [{"name", "what", "default" (optional)}], "inputs": [{"name", "what", "user_can_supply": bool, "optional": bool
-    (optional)}], "application_question"}`` (``interface_of`` builds it from a specification; an operation may pass its own). ``ask`` is the one model call, a
-    prompt in and text out; at most one call is made, none when ``known`` covers every value the person could give. ``known`` maps a name to a value the system
-    already holds for this use.
-
-    Returns ``values`` (``{name: {"value", "source"}}``, source ``stated`` (the person said it), ``known``, ``default`` (the interface's stated default) or
-    ``inferred``), ``missing`` (names still needed, in interface order), ``question`` (the Application Question cut to the clauses that ask for the missing
-    names, in its own words; the whole question when its clauses cannot be matched to them; "" when nothing is missing), ``drafts`` (names whose value was inferred, or
-    claimed as stated with no word of it in the request: shown to the person before they count), ``certainty`` (a number of ESOI's ``certainty`` scale, 1 to 0, when the
-    person sounded so, else None) and ``findings`` (what the specification lacks for this to be asked: no Application Question when something is missing,
-    no listed parameter or input, something the person said that no value takes). An input the person cannot supply is never asked for; an optional input is
-    never missing; a parameter with no default and no answer is missing. An unreadable reply, an error from ``ask`` or an interface that is not a mapping returns
-    every value the model would have given as missing with the full question; this never raises."""
-    try:
-        return build(str(request or ""), interface, ask, known)
-    except Exception as error:      # noqa: BLE001  eliciting never fails the flow it informs: everything is asked instead
-        names = [str(p.get("name")) for p in (interface or {}).get("parameters", []) if isinstance(p, Mapping)] if isinstance(interface, Mapping) else []
-        return full(interface if isinstance(interface, Mapping) else {}, names, {}, [{"kind": "error", "what": f"{type(error).__name__}: {error}"}])
+def is_prompted(interface: Mapping[str, Any]) -> bool:
+    """Whether any item of the interface carries its own prompt."""
+    return any(isinstance(i, Mapping) and prompt_text(i) for i in list(interface.get("parameters") or []) + list(interface.get("inputs") or []))
 
 
-def build(request: str, interface: Mapping[str, Any], ask: Callable[[str], str], known: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
+def person_supplies(item: Mapping[str, Any], prompted: bool) -> bool:
+    """Whether the person is asked for this item when it is missing. The rule, in one place: an item with a ``prompt`` is the person's. An item without one is not, when the
+    interface is prompted (some other item has a prompt: its author said who supplies what by writing prompts). An interface with no prompt at all is a legacy interface and
+    keeps the rule its callers already used: its items are the person's unless the caller wrote ``user_can_supply`` false on them."""
+    if prompt_text(item):
+        return True
+    return False if prompted else bool(item.get("user_can_supply", True))
+
+
+def reading(verdict: Any) -> Tuple[bool, Optional[float]]:
+    """``(sufficient, score)`` of what a ``sufficient`` check returned: a bool, or ``{"sufficient": bool, "score": 0 to 1}``, or None (no opinion: sufficient)."""
+    if isinstance(verdict, Mapping):
+        score = verdict.get("score")
+        ok = verdict.get("sufficient", True)
+        return bool(ok), float(score) if isinstance(score, (int, float)) and not isinstance(score, bool) and 0.0 <= float(score) <= 1.0 else None
+    return (True, None) if verdict is None else (bool(verdict), None)
+
+
+def plan(interface: Mapping[str, Any], known: Optional[Mapping[str, Any]], prefix: str = "") -> Dict[str, Any]:
+    """What an interface asks for before any model call: its items (parameters, and the inputs the person supplies), the values already known, the items still open."""
     sid = str(interface.get("solution_id") or "")
-    question = " ".join(str(interface.get("application_question") or "").split())
+    prompted = is_prompted(interface)
     parameters = [p for p in interface.get("parameters") or [] if isinstance(p, Mapping) and p.get("name")]
-    inputs = [i for i in interface.get("inputs") or [] if isinstance(i, Mapping) and i.get("name") and i.get("user_can_supply", True)]
-    asked = [{"name": str(p["name"]), "what": str(p.get("what") or p["name"]), "default": text_of(p.get("default")), "optional": False} for p in parameters] \
-        + [{"name": str(i["name"]), "what": str(i.get("what") or i["name"]), "default": "", "optional": bool(i.get("optional"))} for i in inputs]
-    order = [a["name"] for a in asked]
+    inputs = [i for i in interface.get("inputs") or [] if isinstance(i, Mapping) and i.get("name") and person_supplies(i, prompted)]
+    items = [{"name": str(p["name"]), "what": str(p.get("what") or p["name"]), "default": text_of(p.get("default")), "optional": False, "prompt": prompt_text(p),
+              "ask": person_supplies(p, prompted), "key": prefix + str(p["name"])} for p in parameters] \
+        + [{"name": str(i["name"]), "what": str(i.get("what") or i["name"]), "default": "", "optional": bool(i.get("optional")), "prompt": prompt_text(i), "ask": True,
+            "key": prefix + str(i["name"])} for i in inputs]
     held = {str(k): text_of(v) for k, v in dict(known or {}).items() if text_of(v)}
-    findings: List[Dict[str, str]] = []
-    if not parameters and not (interface.get("inputs") or []):
-        findings.append({"kind": "no_interface", "what": f"{sid or 'the solution'} lists no parameter and no input, so its Application Question asks for nothing a value can be placed in"})
-    values: Dict[str, Dict[str, str]] = {n: {"value": held[n], "source": "known"} for n in order if n in held}
-    open_names = [a for a in asked if a["name"] not in values]
-    reply: Optional[Dict[str, Any]] = None
-    clauses = clauses_of(question)
-    certainty: Optional[str] = None
-    if open_names and request.strip():
-        try:
-            reply = parsed(ask(prompt_for(request, interface, open_names, clauses)))
-        except Exception:      # noqa: BLE001  a failed call is an unreadable reply
-            reply = None
-        if reply is None:
-            for a in open_names:
-                if a["default"]:
-                    values[a["name"]] = {"value": a["default"], "source": "default"}
-            missing = [a["name"] for a in asked if a["name"] not in values and not a["optional"]]
-            return full(interface, missing, values, findings)
+    values = {a["name"]: {"value": held[a["name"]], "source": "known"} for a in items if a["name"] in held}
+    question = " ".join(str(interface.get("application_question") or "").split())
+    return {"sid": sid, "interface": interface, "prompted": prompted, "items": items, "values": values, "open": [a for a in items if a["name"] not in values],
+            "question": question, "clauses": clauses_of(question), "no_interface": not parameters and not (interface.get("inputs") or [])}
+
+
+def settle(p: Mapping[str, Any], said: Mapping[str, Any], request: str, sufficient: Optional[Callable[[Mapping[str, Any], str], Any]]) -> Dict[str, Any]:
+    """The values, drafts, missing and thin items of one interface, given what the model said of its open items (``said``: ``{key: {"value", "how"}}``, empty when there was no
+    readable reply). Defaults fill what is still open; a value that is not a default is checked with ``sufficient``; a thin value stays in ``values`` and is also ``missing``."""
+    values = dict(p["values"])
     drafts: List[str] = []
-    said = (reply or {}).get("values") or {}
-    for a in open_names:
-        got = said.get(a["name"])
+    findings: List[Dict[str, str]] = []
+    for a in p["open"]:
+        got = said.get(a["key"])
         value = text_of(got.get("value") if isinstance(got, Mapping) else got)
         if value.lower() in ABSENT or re.search(r"\b(not (?:stated|given|said)|default)\b", value, re.I):
             continue
@@ -226,24 +237,168 @@ def build(request: str, interface: Mapping[str, Any], ask: Callable[[str], str],
         values[a["name"]] = {"value": value, "source": source}
         if source == "inferred":
             drafts.append(a["name"])
-    for a in open_names:
+    for a in p["open"]:
         if a["name"] not in values and a["default"]:
             values[a["name"]] = {"value": a["default"], "source": "default"}
-    missing = [a["name"] for a in asked if a["name"] not in values and not a["optional"]]
+    scores: Dict[str, Optional[float]] = {}
+    if sufficient is not None:
+        for a in p["items"]:
+            entry = values.get(a["name"])
+            if entry is None or entry["source"] == "default" or a["optional"] or not a["ask"]:
+                continue
+            try:
+                ok, score = reading(sufficient(a, entry["value"]))
+            except Exception as error:      # noqa: BLE001  a check that fails cannot say the value is too thin: the value stays, and the failure is reported
+                findings.append({"kind": "sufficiency_check_failed", "what": f"the check of {a['name']} of {p['sid'] or 'the solution'} raised {type(error).__name__}, so its value was kept"})
+                continue
+            if not ok:
+                scores[a["name"]] = score
+    missing = [a["name"] for a in p["items"] if a["ask"] and not a["optional"] and (a["name"] not in values or a["name"] in scores)]
+    return {"values": values, "missing": missing, "thin": [n for n in missing if n in scores], "scores": scores, "drafts": sorted(drafts), "findings": findings}
+
+
+def question_of(p: Mapping[str, Any], missing: Sequence[str], asked_by: Mapping[str, Any], findings: List[Dict[str, str]]) -> str:
+    """The question for the names still needed: a prompted interface asks each item in its own prompt, in interface order; a legacy one asks its Application Question trimmed to the
+    clauses that ask for them (the whole question when the model did not say which)."""
+    if not missing:
+        return ""
+    if p["prompted"]:
+        return " ".join(a["prompt"] for a in p["items"] if a["name"] in missing and a["prompt"])
+    if not p["question"]:
+        findings.append({"kind": "no_application_question", "what": f"{p['sid'] or 'the solution'} needs {', '.join(missing)} from the person and has no Application Question to ask for it"})
+        return ""
+    return trim(p["question"], p["clauses"], missing, asked_by)
+
+
+def elicit(request: str, interface: Mapping[str, Any], ask: Callable[[str], str], known: Optional[Mapping[str, Any]] = None,
+           sufficient: Optional[Callable[[Mapping[str, Any], str], Any]] = None) -> Dict[str, Any]:
+    """What a request already gives of a solution's interface, and the one question that asks for the rest.
+
+    ``interface``: ``{"solution_id", "parameters": [{"name", "what", "default" (optional), "prompt" (optional)}], "inputs": [{"name", "what", "prompt" (optional),
+    "user_can_supply": bool (optional), "optional": bool (optional)}], "application_question"}`` (``interface_of`` builds it from a specification; an operation may pass its own).
+    ``ask`` is the one model call, a prompt in and text out; at most one call is made, none when ``known`` covers every value the person could give. ``known`` maps a name to a
+    value the system already holds for this use.
+
+    Who supplies an item (``person_supplies``): an item with a ``prompt`` is asked of the person when missing and is asked in that prompt; an interface in which some item has a prompt
+    asks only the items that have one; an interface with no prompt at all (legacy) asks every input unless its ``user_can_supply`` is false, as before.
+
+    ``sufficient(item, value)``, when given, is the caller's check of a value that is not a default (known, stated or inferred): it returns a bool, or ``{"sufficient": bool,
+    "score": 0 to 1}`` (the score orders what to ask first), or None for no opinion. A value that is too thin stays in ``values`` and is listed in ``thin`` and in ``missing``, so it
+    is asked again; an optional item is never asked for being thin; a check that raises keeps the value and is reported in ``findings`` (``sufficiency_check_failed``).
+
+    Returns ``values`` (``{name: {"value", "source"}}``, source ``stated`` (the person said it), ``known``, ``default`` (the interface's stated default) or
+    ``inferred``), ``missing`` (names still needed, absent or thin, in interface order), ``thin`` (the part of ``missing`` that has a value too thin), ``question`` (a prompted
+    interface: the prompts of the missing items; a legacy one: the Application Question cut to the clauses that ask for the missing names, the whole question when its clauses
+    cannot be matched to them; "" when nothing is missing), ``drafts`` (names whose value was inferred, or claimed as stated with no word of it in the request: shown to the person
+    before they count), ``certainty`` (a number of ESOI's ``certainty`` scale, 1 to 0, when the person sounded so, else None) and ``findings`` (what the specification lacks for this
+    to be asked: no Application Question when something is missing and nothing prompts it, no listed parameter or input, something the person said that no value takes, a failed
+    check). An input the person does not supply is never asked for; an optional input is never missing; a parameter with no default and no answer is missing. An unreadable reply, an
+    error from ``ask`` or an interface that is not a mapping returns every value the model would have given as missing; this never raises."""
+    try:
+        return build(str(request or ""), interface, ask, known, sufficient)
+    except Exception as error:      # noqa: BLE001  eliciting never fails the flow it informs: everything is asked instead
+        names = [str(p.get("name")) for p in (interface or {}).get("parameters", []) if isinstance(p, Mapping)] if isinstance(interface, Mapping) else []
+        face = interface if isinstance(interface, Mapping) else {}
+        return {"values": {}, "missing": names, "thin": [], "question": str(face.get("application_question") or ""), "drafts": [], "certainty": None,
+                "findings": [{"kind": "error", "what": f"{type(error).__name__}: {error}"}]}
+
+
+def build(request: str, interface: Mapping[str, Any], ask: Callable[[str], str], known: Optional[Mapping[str, Any]], sufficient: Optional[Callable[[Mapping[str, Any], str], Any]] = None) -> Dict[str, Any]:
+    p = plan(interface, known)
+    findings: List[Dict[str, str]] = []
+    if p["no_interface"]:
+        findings.append({"kind": "no_interface", "what": f"{p['sid'] or 'the solution'} lists no parameter and no input, so its Application Question asks for nothing a value can be placed in"})
+    reply: Optional[Dict[str, Any]] = None
+    if p["open"] and request.strip():
+        try:
+            reply = parsed(ask(prompt_for(request, interface, [a for a in p["open"] if a["ask"]], [] if p["prompted"] else p["clauses"])))
+        except Exception:      # noqa: BLE001  a failed call is an unreadable reply
+            reply = None
+    got = settle(p, (reply or {}).get("values") or {}, request, sufficient)
+    findings += got["findings"]
     try:
         certainty = certainty_scale.number_of((reply or {}).get("certainty")) if (reply or {}).get("certainty") else None
     except Exception:      # noqa: BLE001  a phrase the scale does not define, or no scale, is no certainty
         certainty = None
     for stray in (reply or {}).get("unplaced") or []:
         if text_of(stray):
-            findings.append({"kind": "unplaced", "what": f"the person said \"{text_of(stray)}\" and no parameter or input of {sid or 'the solution'} takes it"})
-    trimmed = ""
-    if missing:
-        if not question:
-            findings.append({"kind": "no_application_question", "what": f"{sid or 'the solution'} needs {', '.join(missing)} from the person and has no Application Question to ask for it"})
-        else:
-            trimmed = trim(question, clauses, missing, (reply or {}).get("asked_by") or {})
-    return {"values": values, "missing": missing, "question": trimmed, "drafts": drafts, "certainty": certainty, "findings": findings}
+            findings.append({"kind": "unplaced", "what": f"the person said \"{text_of(stray)}\" and no parameter or input of {p['sid'] or 'the solution'} takes it"})
+    question = question_of(p, got["missing"], (reply or {}).get("asked_by") or {}, findings)
+    return {"values": got["values"], "missing": got["missing"], "thin": got["thin"], "question": question, "drafts": got["drafts"], "certainty": certainty, "findings": findings}
+
+
+def elicit_together(request: str, interfaces: Sequence[Mapping[str, Any]], ask: Callable[[str], str], known: Optional[Mapping[str, Mapping[str, Any]]] = None,
+                    sufficient: Optional[Callable[[Mapping[str, Any], str], Any]] = None) -> Dict[str, Any]:
+    """One pass over several interfaces (an intent's own and each applied solution's): one model call reads the request for every open item of every interface, and everything
+    still to ask is asked together, the least clear first.
+
+    ``interfaces`` are the interfaces ``elicit`` takes, each with its own ``solution_id``; ``known`` maps a solution id to that interface's known values (a name may repeat across
+    interfaces: the model is asked for ``solution_id.name``). ``sufficient`` is the same check ``elicit`` takes, called for the item of the interface the value belongs to.
+
+    Returns ``applications`` (``{solution_id: {values, missing, thin, drafts, question, findings}}``, each as ``elicit`` gives it, with the one certainty the request showed),
+    ``questions`` (one entry for each thing to ask, in the order of ``clarify_first``: an unseen draft first, then what nothing is known of, then the thinnest value by its score;
+    each ``{"solution_id", "name", "reason": "draft" | "missing" | "thin", "question", "value", "certainty", "by"}``, a prompted interface giving one entry for each item and a legacy
+    interface one entry, named "", for its Application Question), ``question`` (the questions' words in that order, each once), ``model_calls`` (0 or 1) and ``findings``. Never
+    raises: an unreadable reply or a failed call asks for everything that is open."""
+    try:
+        return together(str(request or ""), [i for i in interfaces if isinstance(i, Mapping)], ask, known or {}, sufficient)
+    except Exception as error:      # noqa: BLE001
+        return {"applications": {}, "questions": [], "question": "", "model_calls": 0, "findings": [{"kind": "error", "what": f"{type(error).__name__}: {error}"}]}
+
+
+def together(request: str, interfaces: Sequence[Mapping[str, Any]], ask: Callable[[str], str], known: Mapping[str, Mapping[str, Any]],
+             sufficient: Optional[Callable[[Mapping[str, Any], str], Any]]) -> Dict[str, Any]:
+    plans = []
+    for n, interface in enumerate(interfaces):
+        sid = str(interface.get("solution_id") or f"interface-{n + 1}")
+        plans.append(plan(dict(interface, solution_id=sid), known.get(sid), prefix=f"{sid}."))
+    wanted = [dict(a, name=a["key"], what=f"{a['what']} (for {p['sid']})") for p in plans for a in p["open"] if a["ask"]]
+    reply: Optional[Dict[str, Any]] = None
+    calls = 0
+    if wanted and request.strip():
+        calls = 1
+        try:
+            reply = parsed(ask(prompt_for(request, {}, wanted, [])))
+        except Exception:      # noqa: BLE001
+            reply = None
+    said = (reply or {}).get("values") or {}
+    findings: List[Dict[str, str]] = []
+    try:
+        certainty = certainty_scale.number_of((reply or {}).get("certainty")) if (reply or {}).get("certainty") else None
+    except Exception:      # noqa: BLE001
+        certainty = None
+    for stray in (reply or {}).get("unplaced") or []:
+        if text_of(stray):
+            findings.append({"kind": "unplaced", "what": f"the person said \"{text_of(stray)}\" and no item of these interfaces takes it"})
+    applications: Dict[str, Any] = {}
+    records: List[Dict[str, Any]] = []
+    for p in plans:
+        got = settle(p, said, request, sufficient)
+        sid = p["sid"]
+        question = question_of(p, got["missing"], {}, got["findings"])
+        applications[sid] = {"values": got["values"], "missing": got["missing"], "thin": got["thin"], "drafts": got["drafts"], "question": question, "certainty": certainty,
+                             "findings": got["findings"]}
+        pending = [(a, "draft") if a["name"] in got["drafts"] else (a, "thin" if a["name"] in got["thin"] else "missing") for a in p["items"]
+                   if a["name"] in got["drafts"] or a["name"] in got["missing"]]
+        if p["prompted"]:
+            records += [{"solution_id": sid, "name": a["name"], "reason": why, "question": a["prompt"], "value": got["values"].get(a["name"], {}).get("value", ""),
+                         "certainty": got["scores"].get(a["name"]) if why == "thin" else None, "by": "ai draft" if why == "draft" else "person"} for a, why in pending]
+        elif pending:
+            for a, why in pending:
+                if why == "draft":
+                    records.append({"solution_id": sid, "name": a["name"], "reason": why, "question": p["question"], "value": got["values"][a["name"]]["value"], "certainty": None, "by": "ai draft"})
+            rest = [(a, why) for a, why in pending if why != "draft"]
+            if rest:
+                scores = [got["scores"].get(a["name"]) for a, why in rest if why == "thin"]
+                known_score = min(scores) if scores and len(scores) == len(rest) and all(s is not None for s in scores) else None
+                records.append({"solution_id": sid, "name": "", "reason": "missing" if any(why == "missing" for _, why in rest) else "thin", "question": question,
+                                "value": "", "certainty": known_score, "by": "person"})
+    ordered = clarify_first(records)
+    texts: List[str] = []
+    for r in ordered:
+        if r["question"] and r["question"] not in texts:
+            texts.append(r["question"])
+    return {"applications": applications, "questions": ordered, "question": " ".join(texts), "model_calls": calls, "findings": findings}
 
 
 def trim(question: str, clauses: Sequence[str], missing: Sequence[str], asked_by: Mapping[str, Any]) -> str:

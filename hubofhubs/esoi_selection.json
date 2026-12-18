@@ -82,6 +82,7 @@
    "intake-sources": "hubofhubs",
    "internal-context": "hubofhubs",
    "intuition": "hubofhubs",
+   "judge-whether-context-is-sufficient": "hubofhubs",
    "judgment-calls": "hubofhubs",
    "learning": "hubofhubs",
    "live-objectives": "hubofhubs",
@@ -472,6 +473,12 @@
   "modules": {
    "co_taken": "hubofhubs.intelligence.subconscious.intuition.co_taken",
    "nearest_cards": "hubofhubs.intelligence.subconscious.intuition.nearest_cards"
+  }
+ },
+ "judge-whether-context-is-sufficient": {
+  "default": "scored_against_a_line",
+  "modules": {
+   "scored_against_a_line": "hubofhubs.intelligence.critical_thinking.context_sufficiency.judge"
   }
  },
  "judgment-calls": {

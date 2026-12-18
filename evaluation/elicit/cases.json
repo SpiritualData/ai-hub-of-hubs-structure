@@ -1,0 +1,1217 @@
+[
+ {
+  "id": "kept-stated-values-are-taken",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "I want to go to Lisbon for 5 days",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "place": {
+      "value": "Lisbon",
+      "how": "stated"
+     },
+     "days": {
+      "value": "5",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "question": "",
+   "drafts": [],
+   "sources": {
+    "place": "stated",
+    "days": "stated"
+   },
+   "calls": 1
+  }
+ },
+ {
+  "id": "kept-a-default-is-not-missing-and-the-question-is-trimmed",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "plan a trip",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": {
+    "values": {},
+    "asked_by": {
+     "place": 1,
+     "days": 2
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "place"
+   ],
+   "question": "Where do you want to go?",
+   "sources": {
+    "days": "default"
+   },
+   "calls": 1
+  }
+ },
+ {
+  "id": "kept-an-input-the-caller-marks-not-the-persons-is-never-asked",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "go to Lisbon",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "place": {
+      "value": "Lisbon",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "sources": {
+    "place": "stated",
+    "days": "default"
+   },
+   "calls": 1
+  }
+ },
+ {
+  "id": "kept-known-values-skip-the-call",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "anything",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": {},
+   "known": {
+    "place": "Oslo",
+    "days": "3",
+    "budget": "low"
+   },
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "calls": 0,
+   "sources": {
+    "place": "known",
+    "days": "known",
+    "budget": "known"
+   }
+  }
+ },
+ {
+  "id": "kept-an-inferred-or-unsupported-value-is-a-draft",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "somewhere warm for a week",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "place": {
+      "value": "Lisbon",
+      "how": "inferred"
+     },
+     "days": {
+      "value": "seven",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "drafts": [
+    "days",
+    "place"
+   ],
+   "sources": {
+    "place": "inferred",
+    "days": "inferred"
+   }
+  }
+ },
+ {
+  "id": "kept-an-unreadable-reply-asks-for-everything",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "go somewhere",
+   "interface": {
+    "solution_id": "plan-a-trip",
+    "application_question": "Where do you want to go, and how many days can you stay?",
+    "parameters": [
+     {
+      "name": "days",
+      "what": "how many days",
+      "default": "7"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place to visit",
+      "user_can_supply": true
+     },
+     {
+      "name": "saved_trips",
+      "what": "kept earlier trips",
+      "user_can_supply": false
+     },
+     {
+      "name": "budget",
+      "what": "money to spend",
+      "user_can_supply": true,
+      "optional": true
+     }
+    ]
+   },
+   "reply": "not json at all",
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "place"
+   ],
+   "question": "Where do you want to go, and how many days can you stay?",
+   "sources": {
+    "days": "default"
+   },
+   "drafts": []
+  }
+ },
+ {
+  "id": "kept-no-application-question-is-a-finding",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "hello",
+   "interface": {
+    "solution_id": "s",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "thing",
+      "what": "a thing"
+     }
+    ],
+    "application_question": ""
+   },
+   "reply": {
+    "values": {}
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "thing"
+   ],
+   "question": "",
+   "finding_kinds": [
+    "no_application_question"
+   ]
+  }
+ },
+ {
+  "id": "new-a-known-value-that-is-too-thin-is-still-asked",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "x",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {},
+   "known": {
+    "vision": "get fit",
+    "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+    "preferences": "short sessions, mornings, no gym"
+   },
+   "thin": [
+    "get fit"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "vision"
+   ],
+   "thin": [
+    "vision"
+   ],
+   "question": "What do you want to achieve?",
+   "calls": 0,
+   "sources": {
+    "vision": "known"
+   }
+  }
+ },
+ {
+  "id": "new-a-known-value-that-is-enough-is-not-asked",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "x",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {},
+   "known": {
+    "vision": "run a marathon in under four hours by October",
+    "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+    "preferences": "short sessions"
+   },
+   "thin": [
+    "get fit"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "thin": [],
+   "question": "",
+   "calls": 0
+  }
+ },
+ {
+  "id": "new-a-stated-value-that-is-too-thin-is-asked-again",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "I want to get fit",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "vision": {
+      "value": "get fit",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {
+    "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+    "preferences": "short sessions"
+   },
+   "thin": [
+    "get fit"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "vision"
+   ],
+   "thin": [
+    "vision"
+   ],
+   "drafts": [],
+   "sources": {
+    "vision": "stated"
+   },
+   "question": "What do you want to achieve?"
+  }
+ },
+ {
+  "id": "new-a-drafted-value-that-is-too-thin-is-a-draft-and-asked",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "something about my health",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "vision": {
+      "value": "improve my health",
+      "how": "inferred"
+     }
+    }
+   },
+   "known": {
+    "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+    "preferences": "short sessions"
+   },
+   "thin": [
+    "improve my health"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "vision"
+   ],
+   "thin": [
+    "vision"
+   ],
+   "drafts": [
+    "vision"
+   ],
+   "sources": {
+    "vision": "inferred"
+   }
+  }
+ },
+ {
+  "id": "new-a-default-is-never-checked",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "develop telepathy",
+   "interface": {
+    "solution_id": "ability-map",
+    "application_question": "Which ability do you want to develop?",
+    "parameters": [
+     {
+      "name": "depth",
+      "what": "how deep",
+      "default": "3"
+     }
+    ],
+    "inputs": [
+     {
+      "name": "ability",
+      "what": "the ability to develop",
+      "prompt": "Which ability do you want to develop?"
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "ability": {
+      "value": "telepathy",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": [
+    "3"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [],
+   "thin": [],
+   "sources": {
+    "depth": "default",
+    "ability": "stated"
+   }
+  }
+ },
+ {
+  "id": "new-a-check-that-raises-keeps-the-value-and-says-so",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "x",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {},
+   "known": {
+    "vision": "run a marathon by October",
+    "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+    "preferences": "short sessions"
+   },
+   "thin": null,
+   "scores": {},
+   "raises": [
+    "vision"
+   ]
+  },
+  "expect": {
+   "missing": [],
+   "thin": [],
+   "finding_kinds": [
+    "sufficiency_check_failed"
+   ],
+   "sources": {
+    "vision": "known"
+   }
+  }
+ },
+ {
+  "id": "new-an-item-with-a-prompt-is-asked-in-its-own-words",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "I want to run a marathon",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {
+    "values": {
+     "vision": {
+      "value": "run a marathon",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "current_state",
+    "preferences"
+   ],
+   "question": "Where are you now? How do you like to work?",
+   "calls": 1
+  }
+ },
+ {
+  "id": "new-an-item-without-a-prompt-is-not-asked-when-others-have-one",
+  "group": "new",
+  "args": {
+   "mode": "one",
+   "request": "hello",
+   "interface": {
+    "solution_id": "own-intent",
+    "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "vision",
+      "what": "the end state wanted",
+      "prompt": "What do you want to achieve?"
+     },
+     {
+      "name": "current_state",
+      "what": "where they are now",
+      "prompt": "Where are you now?"
+     },
+     {
+      "name": "preferences",
+      "what": "how they like to work",
+      "prompt": "How do you like to work?"
+     },
+     {
+      "name": "kept_quests",
+      "what": "the person's earlier quests the system keeps"
+     }
+    ]
+   },
+   "reply": {
+    "values": {}
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "vision",
+    "current_state",
+    "preferences"
+   ],
+   "question": "What do you want to achieve? Where are you now? How do you like to work?"
+  }
+ },
+ {
+  "id": "kept-without-any-prompt-the-callers-flag-decides-and-an-unflagged-item-is-asked",
+  "group": "kept",
+  "args": {
+   "mode": "one",
+   "request": "plan a trip",
+   "interface": {
+    "solution_id": "t",
+    "application_question": "Where to?",
+    "parameters": [],
+    "inputs": [
+     {
+      "name": "place",
+      "what": "the place"
+     },
+     {
+      "name": "kept",
+      "what": "kept trips",
+      "user_can_supply": false
+     }
+    ]
+   },
+   "reply": {
+    "values": {}
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "missing": [
+    "place"
+   ],
+   "question": "Where to?"
+  }
+ },
+ {
+  "id": "new-interface-of-reads-an-items-own-prompt-and-guesses-nothing-from-its-words",
+  "group": "new",
+  "args": {
+   "mode": "interface_of",
+   "row": {
+    "solution_id": "s",
+    "parameters": "None.",
+    "inputs": "The request; where the consumer's records are kept; the place to visit \"Where do you want to go?\"; optionally one person.",
+    "application_question": "Where to?"
+   }
+  },
+  "expect": {
+   "inputs": [
+    [
+     "request",
+     false,
+     ""
+    ],
+    [
+     "where_consumer_records_are",
+     true,
+     ""
+    ],
+    [
+     "place_visit",
+     true,
+     "Where do you want to go?"
+    ],
+    [
+     "optionally_one_person",
+     true,
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "new-several-interfaces-are-elicited-in-one-call-and-asked-together-drafts-first",
+  "group": "new",
+  "args": {
+   "mode": "many",
+   "request": "I want to develop telepathy and get fit",
+   "interfaces": [
+    {
+     "solution_id": "own-intent",
+     "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+     "parameters": [],
+     "inputs": [
+      {
+       "name": "vision",
+       "what": "the end state wanted",
+       "prompt": "What do you want to achieve?"
+      },
+      {
+       "name": "current_state",
+       "what": "where they are now",
+       "prompt": "Where are you now?"
+      },
+      {
+       "name": "preferences",
+       "what": "how they like to work",
+       "prompt": "How do you like to work?"
+      },
+      {
+       "name": "kept_quests",
+       "what": "the person's earlier quests the system keeps"
+      }
+     ]
+    },
+    {
+     "solution_id": "ability-map",
+     "application_question": "Which ability do you want to develop?",
+     "parameters": [
+      {
+       "name": "depth",
+       "what": "how deep",
+       "default": "3"
+      }
+     ],
+     "inputs": [
+      {
+       "name": "ability",
+       "what": "the ability to develop",
+       "prompt": "Which ability do you want to develop?"
+      }
+     ]
+    }
+   ],
+   "reply": {
+    "values": {
+     "ability-map.ability": {
+      "value": "telepathy",
+      "how": "stated"
+     },
+     "own-intent.preferences": {
+      "value": "short sessions",
+      "how": "inferred"
+     }
+    }
+   },
+   "known": {
+    "own-intent": {
+     "vision": "get fit"
+    }
+   },
+   "thin": [
+    "get fit"
+   ],
+   "scores": {
+    "get fit": 0.3
+   },
+   "raises": []
+  },
+  "expect": {
+   "calls": 1,
+   "order": [
+    "own-intent.preferences",
+    "own-intent.current_state",
+    "own-intent.vision"
+   ],
+   "reasons": [
+    "draft",
+    "missing",
+    "thin"
+   ]
+  }
+ },
+ {
+  "id": "new-several-interfaces-with-everything-known-and-enough-make-no-call",
+  "group": "new",
+  "args": {
+   "mode": "many",
+   "request": "anything",
+   "interfaces": [
+    {
+     "solution_id": "own-intent",
+     "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+     "parameters": [],
+     "inputs": [
+      {
+       "name": "vision",
+       "what": "the end state wanted",
+       "prompt": "What do you want to achieve?"
+      },
+      {
+       "name": "current_state",
+       "what": "where they are now",
+       "prompt": "Where are you now?"
+      },
+      {
+       "name": "preferences",
+       "what": "how they like to work",
+       "prompt": "How do you like to work?"
+      },
+      {
+       "name": "kept_quests",
+       "what": "the person's earlier quests the system keeps"
+      }
+     ]
+    },
+    {
+     "solution_id": "ability-map",
+     "application_question": "Which ability do you want to develop?",
+     "parameters": [
+      {
+       "name": "depth",
+       "what": "how deep",
+       "default": "3"
+      }
+     ],
+     "inputs": [
+      {
+       "name": "ability",
+       "what": "the ability to develop",
+       "prompt": "Which ability do you want to develop?"
+      }
+     ]
+    }
+   ],
+   "reply": {},
+   "known": {
+    "own-intent": {
+     "vision": "run a marathon by October",
+     "current_state": "I walk twice a week, my left knee hurts on stairs, and I have tried a gym and two apps and stopped after a month each.",
+     "preferences": "short sessions"
+    },
+    "ability-map": {
+     "ability": "telepathy"
+    }
+   },
+   "thin": [
+    "get fit"
+   ],
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "calls": 0,
+   "order": [],
+   "reasons": []
+  }
+ },
+ {
+  "id": "new-the-same-item-name-in-two-interfaces-is-kept-apart",
+  "group": "new",
+  "args": {
+   "mode": "many",
+   "request": "I want to learn Spanish and run a marathon",
+   "interfaces": [
+    {
+     "solution_id": "left",
+     "application_question": "What is your goal?",
+     "parameters": [],
+     "inputs": [
+      {
+       "name": "goal",
+       "what": "the goal",
+       "prompt": "What is your goal on the left?"
+      }
+     ]
+    },
+    {
+     "solution_id": "right",
+     "application_question": "What is your goal?",
+     "parameters": [],
+     "inputs": [
+      {
+       "name": "goal",
+       "what": "the goal",
+       "prompt": "What is your goal on the right?"
+      }
+     ]
+    }
+   ],
+   "reply": {
+    "values": {
+     "left.goal": {
+      "value": "learn Spanish",
+      "how": "stated"
+     },
+     "right.goal": {
+      "value": "run a marathon",
+      "how": "stated"
+     }
+    }
+   },
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "calls": 1,
+   "order": [],
+   "values_by": {
+    "left": {
+     "goal": "learn Spanish"
+    },
+    "right": {
+     "goal": "run a marathon"
+    }
+   }
+  }
+ },
+ {
+  "id": "new-an-unreadable-reply-over-several-interfaces-asks-for-everything",
+  "group": "new",
+  "args": {
+   "mode": "many",
+   "request": "go somewhere",
+   "interfaces": [
+    {
+     "solution_id": "own-intent",
+     "application_question": "What do you want to achieve, where are you now, and how do you like to work?",
+     "parameters": [],
+     "inputs": [
+      {
+       "name": "vision",
+       "what": "the end state wanted",
+       "prompt": "What do you want to achieve?"
+      },
+      {
+       "name": "current_state",
+       "what": "where they are now",
+       "prompt": "Where are you now?"
+      },
+      {
+       "name": "preferences",
+       "what": "how they like to work",
+       "prompt": "How do you like to work?"
+      },
+      {
+       "name": "kept_quests",
+       "what": "the person's earlier quests the system keeps"
+      }
+     ]
+    },
+    {
+     "solution_id": "plan-a-trip",
+     "application_question": "Where do you want to go, and how many days can you stay?",
+     "parameters": [
+      {
+       "name": "days",
+       "what": "how many days",
+       "default": "7"
+      }
+     ],
+     "inputs": [
+      {
+       "name": "place",
+       "what": "the place to visit",
+       "user_can_supply": true
+      },
+      {
+       "name": "saved_trips",
+       "what": "kept earlier trips",
+       "user_can_supply": false
+      },
+      {
+       "name": "budget",
+       "what": "money to spend",
+       "user_can_supply": true,
+       "optional": true
+      }
+     ]
+    }
+   ],
+   "reply": "not json at all",
+   "known": {},
+   "thin": null,
+   "scores": {},
+   "raises": []
+  },
+  "expect": {
+   "calls": 1,
+   "order": [
+    "own-intent.vision",
+    "own-intent.current_state",
+    "own-intent.preferences",
+    "plan-a-trip"
+   ],
+   "reasons": [
+    "missing",
+    "missing",
+    "missing",
+    "missing"
+   ]
+  }
+ }
+]

@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 LAUNCH = Path(__file__).resolve().parents[3]
 REPOS = {"esoi": LAUNCH / "evolvable-structure", "hub": LAUNCH / "ai-hub-of-hubs-structure", "qar": LAUNCH / "quest-ai-runner"}
 BUILDS_ON = {"esoi": (), "hub": ("esoi",), "qar": ("esoi", "hub")}
+FIXTURE_REPOS = {"quest": LAUNCH / "quest-backend"}     # a consumer's labelled fixtures, only read with ``git show`` (never added to REPOS: those are the repositories jobs are drawn from)
 NAMES = ("intent.csv", "problems.csv", "ideals.csv", "solutions.csv", "implementations.csv", "metrics.csv")
 SKIP = re.compile(r"(^|/)(tracker|evaluation|tests?|docs|examples|scratch|build|node_modules|archive[^/]*|backup[^/]*)(/|$)")
 SLUG = re.compile(r"^[a-z][a-z0-9-]+$")
@@ -103,3 +104,55 @@ def pool_for(repo: str, sha: str) -> Tuple[List[Tuple[str, str]], str]:
     pairs = [(repo, parent)] if parent else []
     pairs += [(b, before(b, date)) for b in BUILDS_ON[repo]]
     return [p for p in pairs if p[1]], date
+
+
+def fixture_json(repo: str, sha: str, path: str) -> Any:
+    """A JSON file of a consumer's fixture folder at a commit, read from git."""
+    import json
+    done = subprocess.run(["git", "-C", str(FIXTURE_REPOS[repo]), "show", f"{sha}:{path}"], capture_output=True, text=True, errors="replace")
+    if done.returncode:
+        raise RuntimeError(f"git show {sha}:{path} failed in {repo}: {done.stderr[:200]}")
+    return json.loads(done.stdout)
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def library_from_fixture(repo: str, sha: str, folder: str) -> List[Dict[str, Any]]:
+    """The solution entries a consumer's labelled-vision fixture stands for: its library spec (a ``*_spec.json`` file, the whole spec being one solution whose purpose is the spec's vision
+    and approach its summary, linked to every problem and ideal in it) and the ``other_spec`` of ``cases.json``, so a job is searched against a small library of two specifications."""
+    from esoi.structure.intent_registry.tables import SEP
+    from esoi.understanding.spec_search import spec_index
+    names = [n for n in git_fixture_names(repo, sha, folder) if n.endswith("_spec.json")]
+    specs = [fixture_json(repo, sha, f"{folder}/{n}") for n in names]
+    specs = [(s.get("seedKey") or slug(s["name"]), s["name"], s["vision"], s["summary"], s["content"]["records"]) for s in specs]
+    other = fixture_json(repo, sha, f"{folder}/cases.json")["other_spec"]
+    specs.append((slug(other["intentName"]), other["intentName"], other["vision"], other["summary"], other["records"]))
+    tables: Dict[str, List[Dict[str, str]]] = {"solutions": [], "problems": [], "ideals": []}
+    for ident, name, vision, summary, records in specs:
+        fields = lambda r: r.get("fields") or {}
+        problems = [r for r in records if r["type"] == "problem"]
+        ideals = [r for r in records if r["type"] == "ideal"]
+        tables["solutions"].append({"solution_id": ident, "name": name, "purpose": vision, "approach": summary,
+                                    "problem_ids": SEP.join(f"{ident}-{r['key']}" for r in problems), "ideal_ids": SEP.join(f"{ident}-{r['key']}" for r in ideals)})
+        tables["problems"] += [{"problem_id": f"{ident}-{r['key']}", "name": fields(r).get("description", ""), "description": fields(r).get("description", ""),
+                                "significance": fields(r).get("significance", "")} for r in problems]
+        tables["ideals"] += [{"ideal_id": f"{ident}-{r['key']}", "name": fields(r).get("name", ""), "principle": fields(r).get("principle", ""),
+                              "state_description": fields(r).get("state_description", ""),
+                              "problem_ids": SEP.join(f"{ident}-{k}" for k in fields(r).get("problem_ids", []))} for r in ideals]
+    return [dict(e, library=repo) for e in spec_index.build_from_rows(tables)["entries"]]
+
+
+def git_fixture_names(repo: str, sha: str, folder: str) -> List[str]:
+    done = subprocess.run(["git", "-C", str(FIXTURE_REPOS[repo]), "ls-tree", "--name-only", sha, f"{folder}/"], capture_output=True, text=True)
+    return [Path(n).name for n in done.stdout.split()]
+
+
+def git_fixture_sha(repo: str, folder: str) -> str:
+    """The last commit that changed the fixture folder."""
+    return subprocess.run(["git", "-C", str(FIXTURE_REPOS[repo]), "log", "-1", "--format=%H", "--", folder], capture_output=True, text=True).stdout.strip()
+
+
+def fixture_date(repo: str, sha: str) -> str:
+    return subprocess.run(["git", "-C", str(FIXTURE_REPOS[repo]), "show", "-s", "--format=%cI", sha], capture_output=True, text=True).stdout.strip()

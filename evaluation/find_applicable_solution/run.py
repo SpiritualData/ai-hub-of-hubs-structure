@@ -107,6 +107,9 @@ class Calls:
 
 
 def pool_entries(case: Dict[str, Any]) -> List[Dict[str, Any]]:
+    if case.get("pool_fixture"):       # a consumer's labelled fixture: its specifications are the library the job is searched in
+        f = case["pool_fixture"]
+        return sn.library_from_fixture(f["repo"], f["commit"], f["folder"])
     return sn.index_at([tuple(p) for p in case["pool"]])
 
 
@@ -147,19 +150,22 @@ def run_case(case: Dict[str, Any], calls: Calls) -> Dict[str, Any]:
     entries = [e for e in pool_entries(case)]
     solutions = [e for e in entries if e.get("kind") == "solution"]
     found: Dict[str, List[str]] = {}
+    likelihood: Dict[str, Dict[str, float]] = {}
     notes: List[str] = []
     for name, params, run in arms(calls, case):
         for mode in (("purpose", "all") if case["kind"] == "solution" else ("purpose",)):
             key = f"{name}|{params}|{mode}"
             try:
-                found[key] = [c["id"] for c in run(solutions, mode)]
+                got = run(solutions, mode)
+                found[key] = [c["id"] for c in got]
+                likelihood[key] = {c["id"]: c.get("likelihood", 0.0) for c in got}
             except RuntimeError as error:
                 found[key] = []
                 notes.append(f"{key}: {error}")
     deep = [c["id"] for c in fused.find(solutions, case["purpose"], count=DEPTH)]
     union = list(dict.fromkeys(deep + [i for ids in found.values() for i in ids]))
     labels = label_all(case, solutions, union, calls) if union else {}
-    return {"id": case["id"], "pool_size": len(solutions), "found": found, "deep": deep, "labels": labels, "notes": notes}
+    return {"id": case["id"], "pool_size": len(solutions), "found": found, "deep": deep, "labels": labels, "likelihood": likelihood, "notes": notes}
 
 
 def agreement(done: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
@@ -182,6 +188,28 @@ def agreement(done: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
             "pass_bar_agreement": round(bar, 3), "kappa": weighted_kappa(ranked, ordinal), "kappa_range": bootstrap_interval(ranked, ordinal)}
 
 
+def fixture_check(done: Sequence[Dict[str, Any]], cases: Sequence[Dict[str, Any]], key: str) -> Dict[str, Any]:
+    """A consumer's own labels against a finder, over the fixture jobs it ran: for the labelled specification (the first of the library), does the finder say it applies when the label says it
+    does and not when the label says it does not? A finder that only orders (the plain one) says the labelled specification applies when it ranks it first; the model-assisted one when its
+    own likelihood is at the pass bar. ``judges`` is the same question put to the two labelling judges (their mean at the pass bar), the check that the hub's judges agree with the consumer's labels."""
+    by_case = {c["id"]: c for c in cases if c.get("pool_fixture")}
+    rows = []
+    for d in done:
+        case = by_case.get(d["id"])
+        if case is None or key not in d["found"]:
+            continue
+        target = [e for e in pool_entries(case) if e["kind"] == "solution"][0]["id"]      # the labelled specification is the first of the library
+        ranked, likely = d["found"][key], d["likelihood"].get(key, {})
+        says = (ranked[:1] == [target]) if "judged" not in key else (likely.get(target, 0.0) >= applicability.PASS_BAR)
+        judged = (d["labels"].get(target, {}).get("label") or 0.0) >= applicability.PASS_BAR
+        rows.append({"expect": bool(case["expect_map"]), "borderline": bool(case["borderline"]), "says": says, "judges": judged})
+    count = lambda pick, sub=rows: sum(1 for r in sub if pick(r))
+    firm = [r for r in rows if not r["borderline"]]
+    return {"jobs": len(rows), "agree": count(lambda r: r["says"] == r["expect"]), "agree_firm": count(lambda r: r["says"] == r["expect"], firm), "firm_jobs": len(firm),
+            "matching_found": count(lambda r: r["expect"] and r["says"]), "matching": count(lambda r: r["expect"]), "not_matching_wrongly_said": count(lambda r: not r["expect"] and r["says"]), "not_matching": count(lambda r: not r["expect"]),
+            "judges_agree_with_label": count(lambda r: r["judges"] == r["expect"])}
+
+
 def sha(repo: str) -> str:
     return subprocess.run(["git", "-C", str(sn.REPOS[repo]), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 
@@ -189,11 +217,15 @@ def sha(repo: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--jobs", type=int, default=0, help="run only the first N jobs of each kind (a pilot)")
+    parser.add_argument("--kind", default="", help="run only the jobs of this kind (solution, function or vision, the consumer fixture); the summary is then written to summary_<kind>.json")
     parser.add_argument("--stop-usd", type=float, default=10.0)
     parser.add_argument("--note", default="")
     args = parser.parse_args()
     cases = json.loads((HERE / "cases.json").read_text())
-    if args.jobs:
+    if args.kind:
+        cases = [c for c in cases if c["kind"] == args.kind]
+        cases = cases[:args.jobs] if args.jobs else cases
+    elif args.jobs:
         cases = [c for kind in ("solution", "function") for c in [c for c in cases if c["kind"] == kind][:args.jobs]]
     case_hash = hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest()[:12]
     spend = Spend(args.stop_usd)
@@ -212,9 +244,10 @@ def main() -> None:
         rows.append({"finder": key, "jobs": len(per), "score": mean(list(per.values())), "raw": mean(raw), "jobs_with_applicable": len(has), "found_applicable": mean([1.0 if hit(d) else 0.0 for d in has]),
                      "solution_jobs": mean([v for i, v in per.items() if kinds[i] == "solution"]), "function_jobs": mean([v for i, v in per.items() if kinds[i] == "function"]),
                      "top1_applicable": mean([1.0 if (d["labels"].get((d["found"].get(key) or [None])[0], {}).get("label") or 0) >= applicability.PASS_BAR else 0.0 for d in done if key in d["found"]])})
+    checks = {key: fixture_check(done, cases, key) for key in keys} if any(c.get("pool_fixture") for c in cases) else {}
     second = agreement(done)
     when = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    (HERE / "summary.json").write_text(json.dumps({"when": when, "case_set": case_hash, "jobs": len(cases), "agreement": second, "arms": rows, "model": calls.model,
+    (HERE / (f"summary_{args.kind}.json" if args.kind else "summary.json")).write_text(json.dumps({"when": when, "case_set": case_hash, "jobs": len(cases), "agreement": second, "arms": rows, "fixture_labels": checks, "model": calls.model,
                                                     "spend_usd_this_run": round(spend.cost, 4), "calls_this_run": spend.calls,
                                                     "per_job": done}, indent=1) + "\n")
     header = ["when", "hub_sha", "esoi_sha", "case_set", "finder", "jobs", "score", "solution_jobs", "function_jobs", "top1_applicable", "judge_kappa", "judge_pass_bar_agreement", "model",
@@ -226,8 +259,8 @@ def main() -> None:
         w.writerows(r + [""] * (len(header) - len(r)) for r in old[1:])
         for r in rows:
             w.writerow([when, sha("hub"), sha("esoi"), case_hash, r["finder"], r["jobs"], r["score"], r["solution_jobs"], r["function_jobs"], r["top1_applicable"], second.get("kappa"),
-                        second.get("pass_bar_agreement"), calls.model, round(spend.cost, 4), spend.calls, args.note, r["raw"], r["jobs_with_applicable"], r["found_applicable"]])
-    print(json.dumps({"agreement": second, "arms": rows, "spend_usd": round(spend.cost, 4), "calls": spend.calls}, indent=1))
+                        second.get("pass_bar_agreement"), calls.model, round(spend.cost, 4), spend.calls, (args.note + " " + json.dumps(checks.get(r["finder"], ""), separators=(",", ":"))).strip() if checks else args.note, r["raw"], r["jobs_with_applicable"], r["found_applicable"]])
+    print(json.dumps({"agreement": second, "arms": rows, "fixture_labels": checks, "spend_usd": round(spend.cost, 4), "calls": spend.calls}, indent=1))
 
 
 if __name__ == "__main__":
