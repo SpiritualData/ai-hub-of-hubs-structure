@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.12 (2026-12-17)
+
+Released so the finder of applicable solutions is in a tagged release: v0.7.11 predates it, so a build pinned to v0.7.11 failed at quest-ai-runner's guidance ranking.
+
 Pins esoi v0.17.0 (Apply philosophy `provider` option and framework used by the applicability judge).
 
 Follows the ESOI library's restructure of 2026-12-17 (template 12, `delegates_to`, `change_driver` and rule S48 retired, a measuring hierarchy, Word ranking removed, names as verb phrases, interface fields as `name (description)` items).
