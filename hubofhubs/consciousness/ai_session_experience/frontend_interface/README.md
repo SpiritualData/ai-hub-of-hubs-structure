@@ -1,51 +1,66 @@
-# Frontend Interface
+# Connect a frontend to an AI session
 
 **Purpose:** Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Adapting to the humans the system works with](../../README.md) > [Working with the AI while it works](../README.md) > Frontend Interface
+Breadcrumb: [Top](../../../../esoi/README.md) > [Adapting to the Humans the System Works with](../../README.md) > [Working with the AI While It Works](../README.md) > Connect a frontend to an AI session
 
-Part of [Working with the AI while it works](../README.md)
+Part of [Working with the AI While It Works](../README.md)
 
-## Frontend Interface (`frontend-interface`)
+## [Connect a frontend to an AI session](README.md) (`frontend-interface`)
 
-- Out of scope: How a screen looks, the transport (a socket, a stream, polling), a consumer's data model and settings, drawing as text (Terminal Experience), and choosing which structure to show (Structure In View, whose result it carries).
-- Entry call: `hubofhubs.run("frontend-interface", ...)`
-- Selected implementation: Plain JSON picture of the session (`json_wire`)
-- Metric: none yet
+**Approach:** Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.
+
+**Application question:** What is happening in the AI session you want to show, and what controls should a person have over it?
+
+**Out of scope:** How a screen looks, the transport (a socket, a stream, polling), a consumer's data model and settings, drawing as text (Terminal Experience), and choosing which structure to show (Structure In View, whose result it carries).
+
+- **Problems:**
+  - **[A separate frontend cannot draw the AI session](SPECS.md#hprob-a-separate-frontend-cannot-draw-the-ai-session):** A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
+- **Ideals:**
+  - **[Any frontend draws the session from plain data](SPECS.md#hideal-any-frontend-draws-the-session-from-plain-data):** Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
+- **Used by:** [Work with the AI during a session](../../SPECS.md#ai-session-experience)
+- **Entry call:** `hubofhubs.run("frontend-interface", ...)`
+- **Selected implementation:** **[Plain JSON Picture of the Session](SPECS.md#frontend-interfacejson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../acp_agent/tests/test_acp_agent.py) and 191 more
 
-### Top implementations of Frontend Interface
+### Top implementations of Connect a frontend to an AI session
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Plain JSON picture of the session (`json_wire`) | score 1.00 (28 of 28 cases) | free | selected |
+| 1 | Plain JSON Picture of the Session (`json_wire`) | score 1.00 (28 of 28 cases) | free | selected |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-connect-a-frontend-to-an-ai-session)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Plain JSON picture of the session | `frontend-interface:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`wire.py`](wire.py) | selected |
-| Event deltas for a live stream (not built) | `frontend-interface:event_deltas` | Would send each event once as it happens with the change it makes to the picture, so a live page redraws only what changed. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Plain JSON Picture of the Session](SPECS.md#frontend-interfacejson_wire)** | `frontend-interface:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`wire.py`](wire.py) | selected | none |
+| **[Event Deltas for a Live Stream (not built)](SPECS.md#frontend-interfaceevent_deltas)** | `frontend-interface:event_deltas` | Would send each event once as it happens with the change it makes to the picture, so a live page redraws only what changed. | no code yet |  | none |
 
 ## Metrics
 
-- Real measurement (`metric-frontend-interface`): Measure every implementation as it is truly used. (leader `json_wire`, 28 of 28 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `json_wire`, 28 of 28 cases)
 
 ## Problems
 
-- A separate frontend cannot draw the AI session (`hprob-a-separate-frontend-cannot-draw-the-ai-session`): A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
+- **[A separate frontend cannot draw the AI session](SPECS.md#hprob-a-separate-frontend-cannot-draw-the-ai-session):** A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
 
 ## Ideals
 
-- Any frontend draws the session from plain data (`hideal-any-frontend-draws-the-session-from-plain-data`): Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
+- **[Any frontend draws the session from plain data](SPECS.md#hideal-any-frontend-draws-the-session-from-plain-data):** Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Working with the AI while it works](../README.md)
+- Intent: [Working with the AI While It Works](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

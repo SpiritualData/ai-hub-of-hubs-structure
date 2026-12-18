@@ -1,41 +1,55 @@
-# Context Intake
+# Merge context into one view
 
 **Purpose:** Give the Planner one view of what is known for a request, whatever its source.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [What the Mind sees and does for one request](../README.md) > Context Intake
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Merge context into one view
 
-Part of [What the Mind sees and does for one request](../README.md)
+Part of [What the Mind Sees and Does for One Request](../README.md)
 
-## Context Intake (`context-intake`)
+## [Merge context into one view](README.md) (`context-intake`)
 
-- Out of scope: Finding or preparing the information, which is the Subconscious and the World.
-- Delegates to: the-subconscious, the-world
-- Entry call: `hubofhubs.run("context-intake", {'request': 'what is the latest Rust version?'})`
-- Selected implementation: Merge into one labelled view (`one_view`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
+**Approach:** Merge what was prepared, what the world brought and the instructions chosen for the request within a token budget into one labelled view, each line naming where it came from; picking information stays with the Subconscious.
 
-### Top implementations of Context Intake
+**Application question:** What are you asking, and where should its background be gathered from?
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+**Out of scope:** Finding or preparing the information, which is the Subconscious and the World.
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+- **Problems:**
+  - **[Two intakes wired by hand](../SPECS.md#hprob-mind-has-two-intakes-wired-by-hand):** What the Mind sees for a request comes from two sources, the system's internal context and the outside, and each product wires both to the Mind its own way.
+- **Ideals:**
+  - **[Answers draw on inside and outside together](../../SPECS.md#hideal-one-intake-two-sources):** Every request is answered from the best of what the system knows and what the outside offers, weighed together.
+  - **[The Mind sees what the request needs](../../SPECS.md#hideal-the-mind-sees-what-the-request-needs):** What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
+- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
+- **Entry call:** `hubofhubs.run("context-intake", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Merge into One Labelled View](SPECS.md#context-intakeone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 332 more
+
+### Top implementations of Merge context into one view
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Merge into one labelled view | `context-intake:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`intake.py`](intake.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Merge into One Labelled View](SPECS.md#context-intakeone_view)** | `context-intake:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`intake.py`](intake.py) | selected | none |
 
 ## Metrics
 
-- Real measurement (`metric-context-intake`): Measure every implementation as it is truly used.
+- **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind sees and does for one request](../README.md)
+- Intent: [What the Mind Sees and Does for One Request](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

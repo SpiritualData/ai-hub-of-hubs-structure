@@ -1,4 +1,4 @@
-# The best parts for AI intelligence, assembled and proven
+# The Best Parts for AI Intelligence, Assembled and Proven
 
 **Vision statement:** AI builders have consistent interfaces for whatever the current best AI solutions are, to adapt only what is unique to their project.
 
@@ -12,19 +12,31 @@ The AI Hub of Hubs holds every AI call and every judgement an AI makes that more
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["World<br/><i>the-world</i>"]
-    s1["The Self<br/><i>the-self</i>"]
-    s2["Body<br/><i>the-body</i>"]
-    s3["Intelligence<br/><i>the-intelligence</i>"]
-    s4["Consciousness<br/><i>the-consciousness</i>"]
-    s0 -->|"What the outside returned, with where it came from"| s1
-    s2 -->|"Where the system's data lives, where its requests arrive, what the AI may use there and what the system already practices"| s1
-    s3 -->|"A response that meets the measure of its request, or an honest account of what is left"| s1
-    s4 -->|"Who the system acts for and with what authority, the order of what awaits them, whether to ask them, and what their feedback changed"| s1
+    s0["Bring in the outside world<br/>(the-world)"]
+    s1["Run the parts as one whole<br/>(the-self)"]
+    s2["Fit the hub to a system<br/>(the-body)"]
+    s3["Turn a request into a response<br/>(the-intelligence)"]
+    s4["Align with the people served<br/>(the-consciousness)"]
+    s0 -->|"outside_result"| s1
+    s2 -->|"data_location, request_arrival, allowed_tools, practiced_operations"| s1
+    s3 -->|"response"| s1
+    s4 -->|"acting_for, order, whether_to_ask, feedback_changes"| s1
+```
+
+## Code view
+
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
+
+```python
+outside_result = the_world(outside_request)
+response, part_steps = the_self(request, person)
+data_location, request_arrival, allowed_tools, practiced_operations = the_body(system_declarations)
+response = the_intelligence(request, known_context, person)
+acting_for, order, whether_to_ask, feedback_changes = the_consciousness(person, ask, feedback)
 ```
 
 ## Running experiments
@@ -33,136 +45,195 @@ flowchart LR
 2. `exp-watch-model-releases` (intent `model_plumbing`) Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-08)
 3. `exp-watch-agent-harnesses` (intent `tools`) Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08)
 
-## One level below
-
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
-
-- [The form and internal context of a system](../hubofhubs/body/README.md) (sub-intent): The AI system fits the particular system it lives in.
-- [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md) (sub-intent): The AI system works in alignment with the humans it serves.
-- [How the AI processes information](../hubofhubs/intelligence/README.md) (sub-intent): AI requests are handled in the best way possible, given all relevant information.
-- [The parts working as one whole](../hubofhubs/self/README.md) (sub-intent): The parts of the AI system work together as one whole.
-- [Awareness of the outside and interaction with it](../hubofhubs/world/README.md) (sub-intent): The AI system optimally learns and interacts with the world outside of it.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | `hubofhubs.run("the-world", 'latest Rust version')` | Awareness of the outside and interaction with it (`world`) | none yet |
-| The Self: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did. | `the-self` | `hubofhubs.run("the-self", ...)` | The parts working as one whole (`self`) | none yet |
-| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | `hubofhubs.run("the-body", '')` | The form and internal context of a system (`body`) | none yet |
-| Intelligence: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request. | `the-intelligence` | `hubofhubs.run("the-intelligence", ...)` | How the AI processes information (`intelligence`) | none yet |
-| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | `hubofhubs.run("the-consciousness", '')` | Adapting to the humans the system works with (`consciousness`) | none yet |
-
 ## Problems and ideals
 
 **Problems**
 
-- Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
-- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
-- Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
-- Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
-- Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
-- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
-- Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
-- Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
-- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
+- **[Parts re-glued by every team](../hubofhubs/SPECS.md#hp1):** Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
+- **[Parts not compared on the job at hand](../hubofhubs/SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+- **[Wired to one hub](../hubofhubs/SPECS.md#hp4):** When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
+- **[Parts not judged by what they add to the whole](../hubofhubs/SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+- **[Form wired to one product](../hubofhubs/SPECS.md#hprob-system-form-wired-to-one-product):** AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
+- **[Too much or too little context](../hubofhubs/SPECS.md#hprob-one-request-answered-from-too-much-or-too-little):** A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
+- **[Every person treated alike](../hubofhubs/SPECS.md#hprob-ai-treats-every-person-alike):** Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- **[Judgement built into each method and product](../hubofhubs/SPECS.md#hprob-judgement-built-into-each-method-and-product):** A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- **[Picks go out of date](../hubofhubs/SPECS.md#hp3):** A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
 
 **Ideals**
 
-- The best option for each case is in use (`HI1`): The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- One-step assembly (`HI2`): Anyone gets a working system from the best parts without writing glue code.
-- Always current (`HI3`): What the hub recommends reflects the best parts available now.
-- Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
-- Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
-- Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
-- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
-- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
+- **[The best option for each case is in use](../hubofhubs/SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **[One-step assembly](../hubofhubs/SPECS.md#hi2):** Anyone gets a working system from the best parts without writing glue code.
+- **[Always current](../hubofhubs/SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
+- **[Swappable parts](../hubofhubs/SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **[Every part earns its place in the whole](../hubofhubs/SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
+- **[Generic and thin](../hubofhubs/SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
+- **[Shared, measured judgement](../hubofhubs/SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- **[Common-sense metrics, sourced stages](../hubofhubs/SPECS.md#hideal-common-sense-metrics-with-sourced-stages):** Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+- **[Best in each circumstance, with variants](../hubofhubs/SPECS.md#hideal-best-in-circumstance-with-variants):** Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- **[Agent work at the lowest cost that does it well](../hubofhubs/SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-the-world`): Measure every implementation as it is truly used.
-- Real measurement (`metric-the-self`): Measure every implementation as it is truly used.: leader `whole_hub`, 0 of 6 cases
-- Real measurement (`metric-the-body`): Measure every implementation as it is truly used.
-- Real measurement (`metric-the-intelligence`): Measure every implementation as it is truly used.
-- Real measurement (`metric-the-consciousness`): Measure every implementation as it is truly used.
-- Real measurement (`metric-integrated-efficiency`): Measure every implementation as it is truly used.: leader `whole_hub`, 0 of 6 cases
-- Real measurement (`metric-plain-install`): Measure every implementation as it is truly used.: leader `front_door`, 10 of 10 cases
+### [Bring in the outside world](../hubofhubs/README.md) (`the-world`)
 
-## Where to go next
+**Purpose:** Bring in what is outside the system and let the AI act on it through the best available tool.
 
-- Sub-intent: [The form and internal context of a system](../hubofhubs/body/README.md): The AI system fits the particular system it lives in.
-- Sub-intent: [Adapting to the humans the system works with](../hubofhubs/consciousness/README.md): The AI system works in alignment with the humans it serves.
-- Sub-intent: [How the AI processes information](../hubofhubs/intelligence/README.md): AI requests are handled in the best way possible, given all relevant information.
-- Sub-intent: [The parts working as one whole](../hubofhubs/self/README.md): The parts of the AI system work together as one whole.
-- Sub-intent: [Awareness of the outside and interaction with it](../hubofhubs/world/README.md): The AI system optimally learns and interacts with the world outside of it.
-- Repository: [top README](../README.md)
+**Approach:** Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
+
+**Application question:** What do you need from outside the system, and what may be done there on your behalf?
+
+**Out of scope:** What the system itself keeps (its own data and its records), and what a particular system declares as its own.
+
+- **Problems:**
+  - **[Parts not compared on the job at hand](../hubofhubs/SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Wired to one hub](../hubofhubs/SPECS.md#hp4):** When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
+  - **[Two intakes wired by hand](../hubofhubs/intelligence/mind/SPECS.md#hprob-mind-has-two-intakes-wired-by-hand):** What the Mind sees for a request comes from two sources, the system's internal context and the outside, and each product wires both to the Mind its own way.
+- **Ideals:**
+  - **[The best option for each case is in use](../hubofhubs/SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+  - **[Swappable parts](../hubofhubs/SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+  - **[The best of the outside is in use](../hubofhubs/world/SPECS.md#hideal-the-outside-is-adopted-by-measurement):** A better model or tool outside the system is adopted because it measured better, with no part rewritten.
+- **Uses:** [Send model calls through one path](../hubofhubs/world/SPECS.md#model-plumbing), [Bring in public science](../hubofhubs/world/SPECS.md#the-science), [Use the best tool of each category](../hubofhubs/world/SPECS.md#the-tools), [Keep recommendations current](../hubofhubs/world/learning/README.md), [Report research freshness](../hubofhubs/world/learning/research_freshness_reader/README.md)
+- **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
+- **Entry call:** `hubofhubs.run("the-world", 'latest Rust version')`
+- **Selected implementation:** **Awareness of the Outside and Interaction with It:** Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[resource-metering](../hubofhubs/self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Run the parts as one whole](../hubofhubs/README.md) (`the-self`)
+
+**Purpose:** Keep every part working as one whole for one request.
+
+**Approach:** Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did.
+
+**Application question:** What is your request, and who is it for?
+
+**Out of scope:** How any part does its own work.
+
+- **Problems:**
+  - **[Parts re-glued by every team](../hubofhubs/SPECS.md#hp1):** Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
+  - **[Wired to one hub](../hubofhubs/SPECS.md#hp4):** When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
+  - **[Parts not judged by what they add to the whole](../hubofhubs/SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+- **Ideals:**
+  - **[One-step assembly](../hubofhubs/SPECS.md#hi2):** Anyone gets a working system from the best parts without writing glue code.
+  - **[Always current](../hubofhubs/SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
+  - **[Every part earns its place in the whole](../hubofhubs/SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
+- **Uses:** [Fit the hub to a system](../hubofhubs/README.md), [Align with the people served](../hubofhubs/README.md), [Turn a request into a response](../hubofhubs/README.md), [Bring in the outside world](../hubofhubs/README.md), [Assemble the whole hub](../hubofhubs/self/assembler/README.md), [Verify system integrity](../hubofhubs/self/integrity/README.md), [Define each part's role](../hubofhubs/self/role_understanding/README.md)
+- **Entry call:** `hubofhubs.run("the-self", ...)`
+- **Selected implementation:** **The Parts Working as One Whole:** Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Build a world for a request to act on](../hubofhubs/self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+    - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[Judge response quality](../hubofhubs/intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Build a world for a request to act on](../hubofhubs/self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+    - **[resource-metering](../hubofhubs/self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../hubofhubs/self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[when-metrics-are-run](../hubofhubs/self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Fit the hub to a system](../hubofhubs/README.md) (`the-body`)
+
+**Purpose:** Fit the hub to one particular system from that system's own declarations.
+
+**Approach:** Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
+
+**Application question:** Where does your system keep its data, where do its requests arrive, and what can it already do?
+
+**Out of scope:** Reading or changing a system's data, and choosing what a request needs from it.
+
+- **Problems:**
+  - **[Form wired to one product](../hubofhubs/SPECS.md#hprob-system-form-wired-to-one-product):** AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
+- **Ideals:**
+  - **[Swappable parts](../hubofhubs/SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+  - **[Generic and thin](../hubofhubs/SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
+- **Uses:** [Match requests to labeled examples](../hubofhubs/body/example_matching/README.md), [Make integrations accessible to the AI](../hubofhubs/body/hands/README.md), [Declare and read request sources](../hubofhubs/body/intake_sources/README.md), [Give the AI a system's internal context](../hubofhubs/body/internal_context/README.md), [Answer requests with practiced operations](../hubofhubs/body/muscle_memory/README.md), [Store and find cards](../hubofhubs/body/internal_context/card_store/README.md)
+- **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
+- **Entry call:** `hubofhubs.run("the-body", '')`
+- **Selected implementation:** **The Form and Internal Context of a System:** Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Turn a request into a response](../hubofhubs/README.md) (`the-intelligence`)
+
+**Purpose:** Turn one request and what is known into a response that meets its goal.
+
+**Approach:** Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request.
+
+**Application question:** What do you want answered or done, and what should be taken as already known?
+
+**Out of scope:** Where a system's data lives, what lies outside the system, and what the person a request is for would want.
+
+- **Problems:**
+  - **[Too much or too little context](../hubofhubs/SPECS.md#hprob-one-request-answered-from-too-much-or-too-little):** A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
+- **Ideals:**
+  - **[The best option for each case is in use](../hubofhubs/SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+  - **[The context a task needs, and little else](../hubofhubs/intelligence/SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Decide when to ask a person](../hubofhubs/consciousness/judgment_calls/README.md), [Prioritize what competes for attention](../hubofhubs/consciousness/prioritization/README.md), [Think critically about a request](../hubofhubs/intelligence/SPECS.md#critical-thinking), [Prepare information for the Mind](../hubofhubs/intelligence/SPECS.md#the-subconscious), [Plan and respond to a request](../hubofhubs/intelligence/SPECS.md#the-mind), [Keep working toward what matters beyond the request](../hubofhubs/intelligence/SPECS.md#higher-mind), [Signal risks before risky steps](../hubofhubs/intelligence/nervous_system/README.md), [Start standing work when due](../hubofhubs/intelligence/proactivity/README.md), [Watch the structure](../hubofhubs/intelligence/nervous_system/structure_watch/README.md)
+- **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
+- **Entry call:** `hubofhubs.run("the-intelligence", ...)`
+- **Selected implementation:** **How the AI Processes Information:** Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+
+### [Align with the people served](../hubofhubs/README.md) (`the-consciousness`)
+
+**Purpose:** Keep the system aligned with the humans and policies it works for.
+
+**Approach:** Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
+
+**Application question:** Who does the system work for, and what have they said about the work?
+
+**Out of scope:** Noticing that a step is risky, judging a piece of work, and keeping what the system remembers.
+
+- **Problems:**
+  - **[Every person treated alike](../hubofhubs/SPECS.md#hprob-ai-treats-every-person-alike):** Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- **Ideals:**
+  - **[Asked only when wanted](../hubofhubs/consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Uses:** [Apply changes to ESOI specifications](../hubofhubs/intelligence/critical_thinking/esoi_application/README.md), [Work with the AI during a session](../hubofhubs/consciousness/SPECS.md#ai-session-experience), [Learn from feedback](../hubofhubs/consciousness/feedback_learning/README.md), [Decide when to ask a person](../hubofhubs/consciousness/judgment_calls/README.md), [Prioritize what competes for attention](../hubofhubs/consciousness/prioritization/README.md), [Act as a representative](../hubofhubs/consciousness/representatives/README.md), [Take in requests once](../hubofhubs/consciousness/request_intake/README.md), [Simulate people for measurement](../hubofhubs/consciousness/simulated_people/README.md)
+- **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
+- **Entry call:** `hubofhubs.run("the-consciousness", '')`
+- **Selected implementation:** **Adapting to the Humans the System Works with:** Represents a person, resolves priorities and learns from feedback.
+- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[The Form and Internal Context of a System](../hubofhubs/body/README.md)** (sub-intent): The AI system fits the particular system it lives in.
+- **[Adapting to the Humans the System Works with](../hubofhubs/consciousness/README.md)** (sub-intent): The AI system works in alignment with the humans it serves.
+- **[How the AI Processes Information](../hubofhubs/intelligence/README.md)** (sub-intent): AI requests are handled in the best way possible, given all relevant information.
+- **[The Parts Working as One Whole](../hubofhubs/self/README.md)** (sub-intent): The parts of the AI system work together as one whole.
+- **[Awareness of the Outside and Interaction with It](../hubofhubs/world/README.md)** (sub-intent): The AI system optimally learns and interacts with the world outside of it.
+
+## Specification files
+
 - Specifications beside the code: [hubofhubs](../hubofhubs/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- Parts re-glued by every team (`HP1`): Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
-- Parts not compared on the job at hand (`HP2`): Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
-- Wired to one hub (`HP4`): When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
-- Parts not judged by what they add to the whole (`HP5`): Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
-- Form wired to one product (`hprob-system-form-wired-to-one-product`): AI systems are usually built around one product's data, so another system cannot give the hub its own APIs, databases and files without rewriting parts.
-- Too much or too little context (`hprob-one-request-answered-from-too-much-or-too-little`): A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
-- Every person treated alike (`hprob-ai-treats-every-person-alike`): Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
-- Judgement built into each method and product (`hprob-judgement-built-into-each-method-and-product`): A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
-- Picks go out of date (`HP3`): A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
-
-### Ideals
-
-- The best option for each case is in use (`HI1`): The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- One-step assembly (`HI2`): Anyone gets a working system from the best parts without writing glue code.
-- Always current (`HI3`): What the hub recommends reflects the best parts available now.
-- Swappable parts (`HI4`): When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- Every part earns its place in the whole (`HI5`): The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
-- Generic and thin (`HI6`): Any team can use the hub as it is, and can change any default without forking it.
-- Shared, measured judgement (`hideal-shared-measured-judgement`): A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- Common-sense metrics, sourced stages (`hideal-common-sense-metrics-with-sourced-stages`): Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
-- Best in each circumstance, with variants (`hideal-best-in-circumstance-with-variants`): Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
-- Agent work at the lowest cost that does it well (`hideal-cheap-fast-harness-with-ideal-context`): Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| World: Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks. | `the-world` | Awareness of the outside and interaction with it (`world`) | none yet |
-| The Self: Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did. | `the-self` | The parts working as one whole (`self`) | none yet |
-| Body: Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there. | `the-body` | The form and internal context of a system (`body`) | none yet |
-| Intelligence: Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request. | `the-intelligence` | How the AI processes information (`intelligence`) | none yet |
-| Consciousness: Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does. | `the-consciousness` | Adapting to the humans the system works with (`consciousness`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Hand-wired general agent framework | `the-self:hand_wired_agent_framework` |  |  |
-| The form and internal context of a system | `the-body:body` | [hubofhubs/body/flow.py](../hubofhubs/body/flow.py) | [body](../hubofhubs/body/README.md) |
-| Adapting to the humans the system works with | `the-consciousness:consciousness` | [hubofhubs/consciousness/flow.py](../hubofhubs/consciousness/flow.py) | [consciousness](../hubofhubs/consciousness/README.md) |
-| How the AI processes information | `the-intelligence:intelligence` | [hubofhubs/intelligence/flow.py](../hubofhubs/intelligence/flow.py) | [intelligence](../hubofhubs/intelligence/README.md) |
-| The parts working as one whole | `the-self:self` | [hubofhubs/self/respond.py](../hubofhubs/self/respond.py) | [self](../hubofhubs/self/README.md) |
-| Awareness of the outside and interaction with it | `the-world:world` | [hubofhubs/world/flow.py](../hubofhubs/world/flow.py) | [world](../hubofhubs/world/README.md) |
-
-### Metrics
-
-- Real measurement (`metric-the-world`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-the-self`): Measure every implementation as it is truly used.; `esoi run integrated_efficiency --impl whole_hub`
-- Real measurement (`metric-the-body`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-the-intelligence`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-the-consciousness`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-integrated-efficiency`): Measure every implementation as it is truly used.; `esoi run integrated_efficiency --impl whole_hub`
-- Real measurement (`metric-plain-install`): Measure every implementation as it is truly used.; `esoi run plain_install --impl front_door --max-calls 60; esoi run plain_install --impl real_login --max-calls 60`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

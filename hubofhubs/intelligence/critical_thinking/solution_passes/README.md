@@ -1,44 +1,67 @@
-# Solution Passes
+# Pass requests through every relevant solution
 
 **Purpose:** Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure by reasoned judgement](../README.md) > Solution Passes
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Pass requests through every relevant solution
 
-Part of [Holding a request to a measure by reasoned judgement](../README.md)
+Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 
-## Solution Passes (`solution-passes`)
+## [Pass requests through every relevant solution](README.md) (`solution-passes`)
 
-- Out of scope: Choosing which solutions are relevant and forming their prompts (Relevant Solutions and the Subconscious do that), turning findings into the goal's target (Metric Translation does that), checking the work (Goal Completion does that) and writing records (ESOI Application does that).
-- Delegates to: model-plumbing
-- Entry call: `hubofhubs.run("solution-passes", ...)`
-- Selected implementation: Network passes (`network_passes`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
+**Approach:** Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass.
 
-### Top implementations of Solution Passes
+**Application question:** What request do you want weighed by every solution it touches, and how many calls may that take?
+
+**Out of scope:** Choosing which solutions are relevant and forming their prompts (Relevant Solutions and the Subconscious do that), turning findings into the goal's target (Metric Translation does that), checking the work (Goal Completion does that) and writing records (ESOI Application does that).
+
+- **Problems:**
+  - **[Solution skipped or judged broadly](../SPECS.md#hprob-solution-skipped-or-judged-broadly):** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
+- **Ideals:**
+  - **[Each solution considered on its own records](../SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
+- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
+- **Entry call:** `hubofhubs.run("solution-passes", ...)`
+- **Selected implementation:** **[Network Passes](SPECS.md#solution-passesnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Judge response quality](../response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+    - **[Check a decision with independent views](../decision_check/README.md):** Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 332 more
+
+### Top implementations of Pass requests through every relevant solution
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Network passes (`network_passes`) | 91% (10 of 11 cases) | free | selected |
+| 1 | Network Passes (`network_passes`) | 91% (10 of 11 cases) | free | selected |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Network passes | `solution-passes:network_passes` | One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names. | [`passes.py`](passes.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Network Passes](SPECS.md#solution-passesnetwork_passes)** | `solution-passes:network_passes` | One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names. | [`passes.py`](passes.py) | selected | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
 
 ## Metrics
 
-- Real measurement (`metric-solution-passes`): Measure every implementation as it is truly used. (leader `network_passes`, 10 of 11 cases)
-- Real measurement (`metric-solution-passes-work-outcome`): Measure every implementation as it is truly used. (leader `network_passes`, 10 of 11 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `network_passes`, 10 of 11 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-pass-requests-through-every-relevant-solution-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `network_passes`, 10 of 11 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a request to a measure by reasoned judgement](../README.md)
+- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

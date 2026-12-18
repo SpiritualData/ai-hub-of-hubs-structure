@@ -1,91 +1,173 @@
-# Naming the ways of measuring that the hub's metrics use
+# Measuring Solutions
 
-**Vision statement:** Each metric of the hub says how it is measured by naming the shared ways of measuring that carry it out and answering their questions, so no way of measuring is written again for each metric.
+**Vision statement:** Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [The parts working as one whole](../../README.md) > Naming the ways of measuring that the hub's metrics use
+Breadcrumb: [Top](../../../../esoi/README.md) > [The Parts Working as One Whole](../../README.md) > Measuring Solutions
 
-This sub-intent is an implementation of the solution `system-integrity` of its parent intent [`self`](../../README.md). Opportunities: A metric that scores cases, runs scripted checks or reads a set of returned items reuses the way of measuring that ESOI already defines for it, and a change to that way of measuring reaches every metric that names it.
+This sub-intent is an implementation of the solution `system-integrity` of its parent intent [`self`](../../README.md).
+
+Opportunities: A measure improved once reaches every metric that applies it, and a measure that many metrics apply can be found by what it measures. A request that acts on accounts, records or outside services can be measured end to end in a built world with no real system touched.
 
 ## How the solutions fit together
 
-Measuring Methods adopts, by reference to ESOI, the ways of measuring that the hub's metrics name: Real measurement runs a metric's cases, Scripted check, Labelled-answer check and Reference-set check decide each case, Resource metering counts what a case costs, Real-use replay, Outcome observation and Second reading read what people really asked and did, Public evidence pools others' results, Parent confirmation holds a part to the whole it serves, Measurement policy bounds what a run may spend and Measurement quality rates a measure on a scale. Integrity keeps them true to the metrics that name them.
+Measuring Solutions adopts, by reference to ESOI, the ways of measuring that the hub's metrics name: Measure implementations on real cases runs a metric's cases, Check promises with scripts, Check answers against labels and Check returned sets against references decide each case, Meter case resources counts what a case costs, Replay real use, Observe outcomes of results and Compare second readings read what people really asked and did, Grade public evidence pools others' results, Confirm against the parent metric holds a part to the whole it serves, Run metrics when they can change a decision bounds what a run may spend and Measure measurement quality rates a measure on a scale. Build a world for a request to act on is the hub's own measure: it builds the accounts, records and outside services a case acts on, so what a request changed can be read from the built state and judged by the scripted checks. Response Quality and Decision Check measure a piece of work and a decision with the judge and the independent checks the hub also uses to guard its answers. System integrity keeps them true to the metrics that name them.
+
+## Code view
+
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
+
+```python
+measurement_harness()
+scripted_check()
+labelled_answer_check()
+reference_set_check()
+resource_metering()
+real_use_replay()
+outcome_observation()
+second_reading()
+public_evidence()
+parent_confirmation()
+when_metrics_are_run()
+measure_measurement_quality()
+case_changes, case_reply = built_world(implementation, case_state=case_state, earlier_turns=earlier_turns, expected_changes=expected_changes, forbidden_changes=forbidden_changes, recorded_services=recorded_services, fixed_day=fixed_day)
+```
+
+## Solutions
+
+### [measurement-harness](SPECS.md#measurement-harness) (`measurement-harness`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [scripted-check](SPECS.md#scripted-check) (`scripted-check`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [labelled-answer-check](SPECS.md#labelled-answer-check) (`labelled-answer-check`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [reference-set-check](SPECS.md#reference-set-check) (`reference-set-check`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [resource-metering](SPECS.md#resource-metering) (`resource-metering`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [real-use-replay](SPECS.md#real-use-replay) (`real-use-replay`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [outcome-observation](SPECS.md#outcome-observation) (`outcome-observation`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [second-reading](SPECS.md#second-reading) (`second-reading`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [public-evidence](SPECS.md#public-evidence) (`public-evidence`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [parent-confirmation](SPECS.md#parent-confirmation) (`parent-confirmation`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [when-metrics-are-run](SPECS.md#when-metrics-are-run) (`when-metrics-are-run`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [measure-measurement-quality](SPECS.md#measure-measurement-quality) (`measure-measurement-quality`)
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Build a world for a request to act on](SPECS.md#built-world) (`built-world`)
+
+**Purpose:** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+
+**Approach:** Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply.
+
+**Application question:** What does each request act on, and what must and must not change?
+
+**Out of scope:** Deciding whether the change was right (a scripted check does that), judging the reply, and reaching a real outside system.
+
+- **Problems:**
+  - **[Requests judged by reply, not by what they changed](built_world/SPECS.md#hprob-requests-judged-without-the-world-they-act-on):** A request that acts on accounts, records or outside services is judged by what its reply says it did, because the world it acts on is not there to be read afterwards, so a change that should not have happened goes unseen.
+  - **[What a request did outside is taken from its reply](../../../world/SPECS.md#hprob-what-a-request-did-outside-is-taken-from-its-reply):** What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
+- **Ideals:**
+  - **[Changes that match the request](built_world/SPECS.md#hideal-what-changed-is-what-was-meant):** What a request did is what changed in the world it acted on, and a measurement reads the change and not the claim.
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** **Standing in for the World a Request Acts on:** Builds the accounts, records and outside services a request acts on and runs the request in them.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-build-a-world-for-a-request-to-act-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](SPECS.md#measurement-harness)**
+      - **Parameters:** Draft, no cases or runs yet. Intended pass rule: what a request changes in the world built for it matches what must change and nothing that must not.
+    - **[scripted-check](SPECS.md#scripted-check)**
+      - **Parameters:** Promise: the changes the built state shows equal the expected changes and include no forbidden change. No scripts are written yet. A request that needs a real outside system is measured only against recorded responses.
 
 ## One level below
 
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper. A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there.
 
-- measurement-harness (solution with no page of its own, its implementations are in this intent's specifications)
-- scripted-check (solution with no page of its own, its implementations are in this intent's specifications)
-- labelled-answer-check (solution with no page of its own, its implementations are in this intent's specifications)
-- reference-set-check (solution with no page of its own, its implementations are in this intent's specifications)
-- resource-metering (solution with no page of its own, its implementations are in this intent's specifications)
-- real-use-replay (solution with no page of its own, its implementations are in this intent's specifications)
-- outcome-observation (solution with no page of its own, its implementations are in this intent's specifications)
-- second-reading (solution with no page of its own, its implementations are in this intent's specifications)
-- public-evidence (solution with no page of its own, its implementations are in this intent's specifications)
-- parent-confirmation (solution with no page of its own, its implementations are in this intent's specifications)
-- when-metrics-are-run (solution with no page of its own, its implementations are in this intent's specifications)
-- measure-measurement-quality (solution with no page of its own, its implementations are in this intent's specifications)
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| measurement-harness | `measurement-harness` | no entry declared | none selected | none yet |
-| scripted-check | `scripted-check` | no entry declared | none selected | none yet |
-| labelled-answer-check | `labelled-answer-check` | no entry declared | none selected | none yet |
-| reference-set-check | `reference-set-check` | no entry declared | none selected | none yet |
-| resource-metering | `resource-metering` | no entry declared | none selected | none yet |
-| real-use-replay | `real-use-replay` | no entry declared | none selected | none yet |
-| outcome-observation | `outcome-observation` | no entry declared | none selected | none yet |
-| second-reading | `second-reading` | no entry declared | none selected | none yet |
-| public-evidence | `public-evidence` | no entry declared | none selected | none yet |
-| parent-confirmation | `parent-confirmation` | no entry declared | none selected | none yet |
-| when-metrics-are-run | `when-metrics-are-run` | no entry declared | none selected | none yet |
-| measure-measurement-quality | `measure-measurement-quality` | no entry declared | none selected | none yet |
+- **[Standing in for the World a Request Acts on](built_world/README.md)** (sub-intent): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
+- **[measurement-harness](SPECS.md#measurement-harness)**
+- **[scripted-check](SPECS.md#scripted-check)**
+- **[labelled-answer-check](SPECS.md#labelled-answer-check)**
+- **[reference-set-check](SPECS.md#reference-set-check)**
+- **[resource-metering](SPECS.md#resource-metering)**
+- **[real-use-replay](SPECS.md#real-use-replay)**
+- **[outcome-observation](SPECS.md#outcome-observation)**
+- **[second-reading](SPECS.md#second-reading)**
+- **[public-evidence](SPECS.md#public-evidence)**
+- **[parent-confirmation](SPECS.md#parent-confirmation)**
+- **[when-metrics-are-run](SPECS.md#when-metrics-are-run)**
+- **[measure-measurement-quality](SPECS.md#measure-measurement-quality)**
 
 ## Solutions from a library
 
-- [Real measurement](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`measurement-harness`): A metric informs a choice only when its value comes from the implementation as it is truly used. Adopted from the library `esoi`.
-- [Scripted check](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`scripted-check`): Decides, for each situation, whether what is run (a component, the workspace an agent finished, or the built world after a request has run) keeps its written promise (a contract, or a task's proof). Adopted from the library `esoi`.
-- [Labelled-answer check](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`labelled-answer-check`): Scores an implementation's answers against labelled cases and the answers the labellers accept, and, for one that learns from labelled cases, only on cases it did not learn from, so the result predicts new cases. Adopted from the library `esoi`.
-- [Reference-set check](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`reference-set-check`): Decides whether a returned set holds every item that was needed, nothing that is forbidden, and no more than can be used. Adopted from the library `esoi`.
-- [Resource metering](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`resource-metering`): Counts what each case costs in time, model calls and money, and fails a case that exceeds the bounds a person will wait and pay for. Adopted from the library `esoi`.
-- [Real-use replay](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`real-use-replay`): Judges a system's handling of what people really asked, request by request, without moving their words outside the deployment that holds them. Adopted from the library `esoi`.
-- [Outcome observation](../../../../../evolvable-structure/implementations/python/esoi/optimization/metric_refinement/measurement-quality/likelihood_calibration/README.md) (`outcome-observation`): Records what a person actually did with a result (kept it, edited it, undid it, asked again), as the real-use ground truth a measure is tested against. Adopted from the library `esoi`.
-- [Second reading](../../../../../evolvable-structure/implementations/python/esoi/optimization/metric_refinement/measurement-quality/README.md) (`second-reading`): Shows how far a reading (a label, a grade, a verdict) repeats, by how often a second, independent reader gives the same one. Adopted from the library `esoi`.
-- [Public evidence](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`public-evidence`): Others have often already measured what one is about to pay to measure, and what they found is evidence when it is weighed for what it is. Adopted from the library `esoi`.
-- [Parent confirmation](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`parent-confirmation`): Holds a part to the whole it serves, so a part's gain that costs the whole is never selected. Adopted from the library `esoi`.
-- [Measurement policy](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`when-metrics-are-run`): A measurement is worth making only where what may be learned from it is worth more than it costs, so whether and when each metric is run is itself decided with care. Adopted from the library `esoi`.
-- [Measurement quality](../../../../../evolvable-structure/implementations/python/esoi/optimization/metric_refinement/measurement-quality/README.md) (`measure-measurement-quality`): Carries out metric-measurement-quality for measure-rating. Adopted from the library `esoi`.
+- [Measure implementations on real cases](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`measurement-harness`): A metric informs a choice only when its value comes from the implementation as it is truly used. Adopted from the library `esoi`.
+- [Check promises with scripts](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`scripted-check`): Gives a fast, free and repeatable pass or fail on whether a built thing keeps a written promise, with no AI model's judgement involved. Adopted from the library `esoi`.
+- [Check answers against labels](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`labelled-answer-check`): Gives an honest, repeatable accuracy figure for an implementation that answers questions with known correct answers. Adopted from the library `esoi`.
+- [Check returned sets against references](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`reference-set-check`): Gives a pass or fail for each case, so a step that returns a set is judged on what it returned instead of on a general impression. Adopted from the library `esoi`.
+- [Meter case resources](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`resource-metering`): Keeps every case within the time and money the owner accepts, and shows which results were cheap only by chance. Adopted from the library `esoi`.
+- [Replay real use](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`real-use-replay`): Judges a system on requests people really made, taken from a deployment's own record. Adopted from the library `esoi`.
+- [Observe outcomes of results](../../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/README.md) (`outcome-observation`): Gives every measure a ground truth from real use by linking each result to what the person did next: kept it, edited it, undid it or asked again. Adopted from the library `esoi`.
+- [Compare second readings](../../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/README.md) (`second-reading`): Shows whether a reading is reproducible, not whether it is right, so no known correct answer is needed. Adopted from the library `esoi`.
+- [Grade public evidence](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`public-evidence`): Others have often already measured what is about to be paid for, and their findings are evidence once weighed for what they are. Adopted from the library `esoi`.
+- [Confirm against the parent metric](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`parent-confirmation`): Checks the leading implementations of a part against the whole it serves, because the part's own measure can rank them differently from the whole. Adopted from the library `esoi`.
+- [Run metrics when they can change a decision](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`when-metrics-are-run`): Measures only where what may be learned is worth more than the cost, so a measurement that cannot change a decision is declined: one whose outcome is already known, one of an implementation that cannot surpass a result already kept, or one that others have measured well enough. Adopted from the library `esoi`.
+- [Measure measurement quality](../../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/README.md) (`measure-measurement-quality`): A measure is relied on only as far as its result shows whether the solution it measures fulfils its role, and that can be judged from the measure's written specification before anyone runs it. Adopted from the library `esoi`.
 
-## Where to go next
+## Specification files
 
-- Parent intent: [The parts working as one whole](../../README.md)
-- Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
-- Specifications: [intent.csv](intent.csv), [solutions.csv](solutions.csv)
-
----
-
-## The full specifications
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| measurement-harness | `measurement-harness` | none selected | none yet |
-| scripted-check | `scripted-check` | none selected | none yet |
-| labelled-answer-check | `labelled-answer-check` | none selected | none yet |
-| reference-set-check | `reference-set-check` | none selected | none yet |
-| resource-metering | `resource-metering` | none selected | none yet |
-| real-use-replay | `real-use-replay` | none selected | none yet |
-| outcome-observation | `outcome-observation` | none selected | none yet |
-| second-reading | `second-reading` | none selected | none yet |
-| public-evidence | `public-evidence` | none selected | none yet |
-| parent-confirmation | `parent-confirmation` | none selected | none yet |
-| when-metrics-are-run | `when-metrics-are-run` | none selected | none yet |
-| measure-measurement-quality | `measure-measurement-quality` | none selected | none yet |
-
+- Specifications: [intent.csv](intent.csv), [solutions.csv](solutions.csv), [metrics.csv](metrics.csv)
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

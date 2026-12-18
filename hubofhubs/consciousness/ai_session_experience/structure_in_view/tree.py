@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation, split_ids
+from hubofhubs.self.role_understanding.owners import delegates as owners_of
 from hubofhubs.consciousness.ai_session_experience.session_events import (
     MAIN, AgentEnded, AgentStarted, Finished, RunStarted, SessionEvent, Step, event_from_dict)
 
@@ -106,7 +107,9 @@ def detail_of(tables: Optional[Mapping[str, Sequence[Mapping[str, str]]]], solut
               "selected": {"id": row.get("selected", ""), "name": (selected or {}).get("name", "")},
               "milestones": milestones_of(row.get("milestones", ""))}
     delegates = []
-    for each in named(tables, "solutions", "solution_id", row.get("delegates_to", ""), ("name", "purpose", "approach", "selected")):
+    by_id = {r.get("solution_id"): r for r in tables.get("solutions", ())}
+    owners = owners_of(solution_id, by_id, tables.get("implementations", ()))
+    for each in named(tables, "solutions", "solution_id", ";".join(owners), ("name", "purpose", "approach", "selected")):
         delegates.append(each)
     return {"known": True, "fields": fields,
             "connections": {"problems": named(tables, "problems", "problem_id", row.get("problem_ids", ""), ("name", "description", "who_has_it", "significance")),

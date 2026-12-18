@@ -1,51 +1,77 @@
-# Integrity
+# Verify system integrity
 
 **Purpose:** Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The parts working as one whole](../README.md) > Integrity
+Breadcrumb: [Top](../../../esoi/README.md) > [The Parts Working as One Whole](../README.md) > Verify system integrity
 
-Part of [The parts working as one whole](../README.md)
+Part of [The Parts Working as One Whole](../README.md)
 
-## Integrity (`system-integrity`)
+## [Verify system integrity](README.md) (`system-integrity`)
 
-- Out of scope: Judging whether an answer to a person is good (Response Quality does that), fixing what it finds, and choosing which arm is best.
-- Delegates to: assembler
-- Entry call: `hubofhubs.run("system-integrity", ['examplevendor'])`
-- Selected implementation: Audit of vendor wording, staleness and configuration (`prompts_as_data`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 34 more
+**Approach:** Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
 
-### Top implementations of Integrity
+**Application question:** What names or terms belong only to your system and should never appear in the shared parts?
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+**Out of scope:** Judging whether an answer to a person is good (Response Quality does that), fixing what it finds, and choosing which arm is best.
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+- **Problems:**
+  - **[Parts re-glued by every team](../../SPECS.md#hp1):** Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
+  - **[One product leaks into shared code](SPECS.md#hp6):** One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
+  - **[Parts forget their role](../SPECS.md#hprob-parts-forget-their-role):** Parts assembled together drift: one does another part's work, hides its own failure or claims more than its evidence shows, and no part is responsible for the coherence of the whole.
+- **Ideals:**
+  - **[Generic and thin](../../SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
+- **Uses:** [Keep recommendations current](../../world/learning/README.md), [Judge response quality](../../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](measuring_methods/SPECS.md#measurement-harness), [scripted-check](measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](measuring_methods/SPECS.md#reference-set-check), [resource-metering](measuring_methods/SPECS.md#resource-metering), [real-use-replay](measuring_methods/SPECS.md#real-use-replay), [outcome-observation](measuring_methods/SPECS.md#outcome-observation), [second-reading](measuring_methods/SPECS.md#second-reading), [public-evidence](measuring_methods/SPECS.md#public-evidence), [parent-confirmation](measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](measuring_methods/SPECS.md#built-world)
+- **Used by:** [Run the parts as one whole](../../README.md)
+- **Entry call:** `hubofhubs.run("system-integrity", ['examplevendor'])`
+- **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
+    - **[Judge response quality](../../intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+- **Metric:** **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
+  - **Formula:** [(measure-measurement-quality, 1)]
+  - **Measured by:**
+    - **[measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality)**
+- Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 35 more
+
+### Top implementations of Verify system integrity
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [Naming the ways of measuring that the hub's metrics use](measuring_methods/README.md) (sub-intent): Each metric of the hub says how it is measured by naming the shared ways of measuring that carry it out and answering their questions, so no way of measuring is written again for each metric.
+- **[Measuring Solutions](measuring_methods/README.md)** (sub-intent): Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Audit of vendor wording, staleness and configuration | `system-integrity:prompts_as_data` | Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration. | [`audit.py`](audit.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#system-integrityprompts_as_data)** | `system-integrity:prompts_as_data` | Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration. | [`audit.py`](audit.py) | selected | [Keep recommendations current](../../world/learning/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-system-integrity`): Measure every implementation as it is truly used.
-- Real measurement (`metric-solution-coherence`): Measure every implementation as it is truly used.
-- Measurement quality (`metric-specification-quality`): Ensures a measure's result reflects the likelihood that the solution measured fulfills its role to bring about its intent's ideals, repeatably and economically.
+- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
 ## Problems
 
-- One product leaks into shared code (`HP6`): One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
+- **[One product leaks into shared code](SPECS.md#hp6):** One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The parts working as one whole](../README.md)
+- Intent: [The Parts Working as One Whole](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

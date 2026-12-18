@@ -1,179 +1,276 @@
-# Awareness of the outside and interaction with it
+# Awareness of the Outside and Interaction with It
 
 **Vision statement:** The AI system optimally learns and interacts with the world outside of it.
 
-Breadcrumb: [Top](../../esoi/README.md) > Awareness of the outside and interaction with it
+Breadcrumb: [Top](../../esoi/README.md) > Awareness of the Outside and Interaction with It
 
-This sub-intent is an implementation of the solution `the-world` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
+This sub-intent is an implementation of the solution `the-world` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
+
+Opportunities: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
 
 ## How the solutions fit together
 
-World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader. Built World stands in for the accounts, records and outside services a request acts on, so a request can be run end to end in a built copy and what it changed can be checked.
+World is how the system learns what is outside it and acts on it. Science returns observations of public research that a reader can cite. Tools lets the AI use the tool of a category through Web Search, File Reading, File Editing, Connected System Operations or Delegated Agent Sessions, and refuses a category the authority does not allow. File Editing makes its one-call edit through Vendor Model Caller at the tier that Model Tier Chooser picks. Model Plumbing is how every part asks a model, through Model Tier Chooser and Vendor Model Caller. Vendor Model Caller steps to the next provider when one fails. Learning keeps the research current by reading dates through Research Freshness Reader.
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Model Plumbing<br/><i>model-plumbing</i>"]
-    s1["Science<br/><i>the-science</i>"]
-    s2["learning"]
-    s3["Research Freshness Reader<br/><i>research-freshness-reader</i>"]
-    s0 -->|"The model's answer to a prompt at a tier"| s1
-    s0 -->|"The model's answer to a prompt at a tier"| s2
-    s1 -->|"Observations of papers, with their sources"| s2
-    s3 -->|"Days since the date, or the combined freshness reading with the stale areas named"| s2
+    s0["Send model calls through one path<br/>(model-plumbing)"]
+    s1["Bring in public science<br/>(the-science)"]
+    s2["Keep recommendations current<br/>(learning)"]
+    s3["Report research freshness<br/>(research-freshness-reader)"]
+    s0 -->|"answer"| s1
+    s0 -->|"answer"| s2
+    s1 -->|"paper_observations"| s2
+    s3 -->|"days_since, freshness_reading"| s2
+```
+
+## Code view
+
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
+
+```python
+answer = model_plumbing(prompt, tier=tier, spend_limit=spend_limit)
+paper_observations = the_science(queries, result_limit, fresh_flag, page_address, focus, part, full_flag, result_limit=result_limit, require_fresh=require_fresh, web_search=web_search, api_key=api_key, contact_address=contact_address, timeout=timeout)
+tool_result = the_tools(category, request)
+investigation_record, stale_areas, learning_due = learning(research_question, decision, known_leads, subject, iso_date, decision_weight=decision_weight, keep_criteria=keep_criteria, refresh_days=refresh_days, use_model=use_model, reuse_investigations=reuse_investigations, today=today)
+days_since, freshness_reading = research_freshness_reader(iso_date, registry_facts, consumer_connections, today=today)
 ```
 
 ## Running experiments
 
 1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-08)
 
-## One level below
-
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
-
-- [Standing in for the world a request acts on](built_world/README.md) (sub-intent): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
-- [Asking a model through one measured path](model_plumbing/README.md) (sub-intent): Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
-- [Using the tools of the outside world](tools/README.md) (sub-intent): The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
-- Science (solution with no page of its own, its implementations are in this intent's specifications): Bring in public science a reader can check.
-- [Learning](learning/README.md) (solution with implementations and parts below it): Keep what the hub recommends current with the outside.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | `hubofhubs.run("model-plumbing", ...)` | Asking a model through one measured path (`model_plumbing`) | none yet |
-| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | `hubofhubs.run("the-science", 'meditation and attention')` | OpenAlex semantic search (`openalex_semantic`) | none yet |
-| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | `hubofhubs.run("the-tools", ...)` | Using the tools of the outside world (`tools`) | none yet |
-| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | no entry declared | Standing in for the world a request acts on (`built_world`) | none yet |
-| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | `hubofhubs.run("learning", '2026-11-03')` | Systematic review (`systematic_review`) | none yet |
-| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | `hubofhubs.run("research-freshness-reader", '2026-10-01')` | Registry date scan (`registry_scan`) | none yet |
-
-### Top implementations of Science
-
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | OpenAlex semantic search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
-| 2 | Semantic and web paper search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
-| 3 | Web research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
-
-3 more compared; the full list is in the results log.
-
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
-Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
-
 ## Problems and ideals
 
 **Problems**
 
-- One public benchmark trusted alone (`hprob-public-evals-relied-on-singly`): One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
-- Best pick ignores circumstance (`hprob-one-best-pick-ignores-circumstance`): A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
-- Agent harness costly and slow on a subscription (`hprob-harness-dear-and-slow-on-the-subscription`): An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
-- Claims without checkable sources (`hprob-claims-without-checkable-sources`): A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
-- The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`): Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
-- Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`): A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
-- What a request did outside is taken from its reply (`hprob-what-a-request-did-outside-is-taken-from-its-reply`): What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
-- Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
+- **[One public benchmark trusted alone](SPECS.md#hprob-public-evals-relied-on-singly):** One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
+- **[Best pick ignores circumstance](SPECS.md#hprob-one-best-pick-ignores-circumstance):** A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
+- **[Agent harness costly and slow on a subscription](SPECS.md#hprob-harness-dear-and-slow-on-the-subscription):** An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
+- **[Claims without checkable sources](SPECS.md#hprob-claims-without-checkable-sources):** A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
+- **[The outside is wired into each part by hand](SPECS.md#hprob-the-outside-is-wired-into-each-part-by-hand):** Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
+- **[Research that decides a part is left in the chat](SPECS.md#hprob-research-is-left-in-the-chat):** A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+- **[What a request did outside is taken from its reply](SPECS.md#hprob-what-a-request-did-outside-is-taken-from-its-reply):** What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
+- **[Research dates read by hand](learning/research_freshness_reader/SPECS.md#hprob-research-dates-are-read-by-hand):** How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
 
 **Ideals**
 
-- The best tool for each kind of task (`hideal-tools-chosen-by-category`): For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
-- The best of the outside is in use (`hideal-the-outside-is-adopted-by-measurement`): A better model or tool outside the system is adopted because it measured better, with no part rewritten.
+- **[The best tool for each kind of task](SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **[The best of the outside is in use](SPECS.md#hideal-the-outside-is-adopted-by-measurement):** A better model or tool outside the system is adopted because it measured better, with no part rewritten.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-model-plumbing`): Measure every implementation as it is truly used.: leader `model_plumbing`, 30 of 30 cases
-- Real measurement (`metric-the-science`): Measure every implementation as it is truly used.: leader `openalex_semantic`, 52 of 150 cases
-- Real measurement (`metric-the-tools`): Measure every implementation as it is truly used.
-- Real measurement (`metric-built-world`): Measure every implementation as it is truly used.
-- Real measurement (`metric-learning`): Measure every implementation as it is truly used.: leader `systematic_review`, 30 of 30 cases
-- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.
-- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.
-- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used.: leader `recorded_research`, 33 of 33 cases
-- Real measurement (`metric-research-freshness-reader`): Measure every implementation as it is truly used.: leader `registry_scan`, 41 of 41 cases
+### [Send model calls through one path](SPECS.md#model-plumbing) (`model-plumbing`)
 
-## Where to go next
+**Purpose:** Give every part one measured path to a model, so cost and failover are chosen once, and spend the model calls of the goal record's budget.
 
-- Sub-intent: [Standing in for the world a request acts on](built_world/README.md): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
-- Sub-intent: [Asking a model through one measured path](model_plumbing/README.md): Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
-- Sub-intent: [Using the tools of the outside world](tools/README.md): The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
-- Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/README.md)
-- Repository: [top README](../../README.md)
+**Approach:** Choose the measured model for the tier, ask it through the vendor caller and report the text.
+
+**Application question:** What do you want to ask a model, and how much may the answer cost?
+
+**Out of scope:** What to ask the model (each part does that), writing the response (the Response Writer does that) and the language models themselves, which are the vendors'.
+
+- **Problems:**
+  - **[Every part picks its own model](model_plumbing/SPECS.md#hprob-every-part-picks-its-own-model):** When each part that needs a model chooses and calls it its own way, tier choice, cost and failover are repeated in each part and drift apart.
+  - **[The outside is wired into each part by hand](SPECS.md#hprob-the-outside-is-wired-into-each-part-by-hand):** Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
+- **Ideals:**
+  - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+  - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Uses:** [Choose a model for each tier](model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](model_plumbing/vendor_model_caller/README.md)
+- **Used by:** [Learn from feedback](../consciousness/feedback_learning/README.md), [Simulate people for measurement](../consciousness/simulated_people/README.md), [Keep recommendations current](learning/README.md), [Bring in public science](SPECS.md#the-science), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [Check goal completion](../intelligence/critical_thinking/goal_completion/README.md), [Translate success into metrics](../intelligence/critical_thinking/metric_translation/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](../intelligence/critical_thinking/solution_passes/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Plan a request into pieces](../intelligence/mind/planner/README.md), [Resolve a reference](../intelligence/mind/reference_resolver/README.md), [Route a request](../intelligence/mind/request_router/README.md), [Write the response](../intelligence/mind/response_writer/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md), [Bring in the outside world](../README.md)
+- **Entry call:** `hubofhubs.run("model-plumbing", ...)`
+- **Selected implementation:** **Asking a Model Through One Measured Path:** Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-send-model-calls-through-one-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Bring in public science](SPECS.md#the-science) (`the-science`)
+
+**Purpose:** Bring in public science a reader can check.
+
+**Approach:** Search the strongest sources available and return their findings as citable observations.
+
+**Application question:** What question do you want public science to answer, and how recent must it be?
+
+**Out of scope:** Searching the web in general (Web Search does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
+
+- **Problems:**
+  - **[Parts not compared on the job at hand](../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Claims without checkable sources](SPECS.md#hprob-claims-without-checkable-sources):** A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
+- **Ideals:**
+  - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Uses:** [Search the web](tools/web_search/README.md), [Send model calls through one path](SPECS.md#model-plumbing)
+- **Used by:** [Keep recommendations current](learning/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
+- **Entry call:** `hubofhubs.run("the-science", 'meditation and attention')`
+- **Selected implementation:** **[OpenAlex Semantic Search](science/SPECS.md#the-scienceopenalex_semantic):** Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+#### Top implementations of Bring in public science
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | OpenAlex Semantic Search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
+| 2 | Semantic and Web Paper Search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
+| 3 | Web Research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
+
+3 more compared; the full list is in the results log.
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+### [Use the best tool of each category](SPECS.md#the-tools) (`the-tools`)
+
+**Purpose:** Let the AI use the best tool of each category (web search, reading files, editing files, connected systems, agent sessions) without a product wiring each one, refusing a category the Representative's authority does not allow and data outside its data scope.
+
+**Approach:** Choose the best integration of each category by measurement, and keep the long tail as registry entries.
+
+**Application question:** What do you want done with a tool, and what is the AI allowed to reach?
+
+**Out of scope:** Which tool the system's own data uses (Internal Context declares that), judging whether a goal was met (Goal Completion does that) and the system's enduring integrations (Hands does that).
+
+- **Problems:**
+  - **[Every product wires its own tools](tools/SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+  - **[The outside is wired into each part by hand](SPECS.md#hprob-the-outside-is-wired-into-each-part-by-hand):** Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
+- **Ideals:**
+  - **[The best tool for each kind of task](SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+  - **[The best of the outside is in use](SPECS.md#hideal-the-outside-is-adopted-by-measurement):** A better model or tool outside the system is adopted because it measured better, with no part rewritten.
+- **Uses:** [Execute actions in the model's format](tools/agent_action_format/README.md), [Run commands safely](tools/command_execution/README.md), [Operate connected systems](tools/connected_system_operations/README.md), [Delegate work to agent sessions](tools/delegated_agent_sessions/README.md), [Edit files as asked](tools/file_editing/README.md), [Read files within a folder](tools/file_reading/README.md), [Search the web](tools/web_search/README.md)
+- **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
+- **Entry call:** `hubofhubs.run("the-tools", ...)`
+- **Selected implementation:** **Using the Tools of the Outside World:** Uses a tool by its category and calls the category's entry point.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-added-with-zero-code):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Build a world for a request to act on](../self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-served-by-combined-hubs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-availability-lag):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-credential-isolation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Build a world for a request to act on](../self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](tools/SPECS.md#metric-for-use-the-best-tool-of-each-category-connection-config-share):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Keep recommendations current](learning/README.md) (`learning`)
+
+**Purpose:** Keep what the hub recommends current with the outside.
+
+**Approach:** Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
+
+**Application question:** What do you need to find out, what decision will it inform, and how much rides on it?
+
+**Out of scope:** Judging whether a recommendation is still best (the metric of each solution does that), and acting on a finding (the applied part names what changes; the owner of the record changes it).
+
+- **Problems:**
+  - **[Picks go out of date](../SPECS.md#hp3):** A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
+  - **[One public benchmark trusted alone](SPECS.md#hprob-public-evals-relied-on-singly):** One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
+  - **[Best pick ignores circumstance](SPECS.md#hprob-one-best-pick-ignores-circumstance):** A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
+  - **[Research that decides a part is left in the chat](SPECS.md#hprob-research-is-left-in-the-chat):** A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+- **Ideals:**
+  - **[Always current](../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
+  - **[Common-sense metrics, sourced stages](../SPECS.md#hideal-common-sense-metrics-with-sourced-stages):** Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+  - **[Best in each circumstance, with variants](../SPECS.md#hideal-best-in-circumstance-with-variants):** Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- **Uses:** [Report research freshness](learning/research_freshness_reader/README.md), [Bring in public science](SPECS.md#the-science), [Send model calls through one path](SPECS.md#model-plumbing), [Search the web](tools/web_search/README.md)
+- **Used by:** [Verify system integrity](../self/integrity/README.md), [Bring in the outside world](../README.md)
+- **Entry call:** `hubofhubs.run("learning", '2026-11-03')`
+- **Selected implementation:** **[Systematic Review](learning/SPECS.md#learningsystematic_review):** Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due.
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[public-evidence](../self/integrity/measuring_methods/SPECS.md#public-evidence)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[real-use-replay](../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Report research freshness](learning/research_freshness_reader/README.md) (`research-freshness-reader`)
+
+**Purpose:** Read the registry's recorded dates and report how old each area's research is.
+
+**Approach:** Read the recorded research dates and report the days since each.
+
+**Application question:** What connections does your system use, and from what date should their research be judged?
+
+**Out of scope:** Deciding which areas to research again (Learning does that) and doing the research.
+
+- **Problems:**
+  - **[Picks go out of date](../SPECS.md#hp3):** A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
+  - **[Research dates read by hand](learning/research_freshness_reader/SPECS.md#hprob-research-dates-are-read-by-hand):** How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
+- **Ideals:**
+  - **[Always current](../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
+- **Used by:** [Keep recommendations current](learning/README.md), [Bring in the outside world](../README.md)
+- **Entry call:** `hubofhubs.run("research-freshness-reader", '2026-10-01')`
+- **Selected implementation:** **[Registry Date Scan](learning/research_freshness_reader/SPECS.md#research-freshness-readerregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
+- **Metric:** **[Measure implementations on real cases](learning/research_freshness_reader/SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper. A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there.
+
+- **[Asking a Model Through One Measured Path](model_plumbing/README.md)** (sub-intent): Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
+- **[Using the Tools of the Outside World](tools/README.md)** (sub-intent): The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
+- **[Bring in public science](SPECS.md#the-science)**: Bring in public science a reader can check.
+- **[Keep recommendations current](learning/README.md)** (solution with implementations and parts below it): Keep what the hub recommends current with the outside.
+
+## Specification files
+
 - Specifications beside the code: [hubofhubs/world/learning](learning/README.md), [hubofhubs/world/science](science/README.md), [hubofhubs/world/learning/research_freshness_reader](learning/research_freshness_reader/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- One public benchmark trusted alone (`hprob-public-evals-relied-on-singly`): One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
-- Best pick ignores circumstance (`hprob-one-best-pick-ignores-circumstance`): A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
-- Agent harness costly and slow on a subscription (`hprob-harness-dear-and-slow-on-the-subscription`): An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
-- Claims without checkable sources (`hprob-claims-without-checkable-sources`): A factual or research answer often cites a web page, or nothing, instead of the papers and data that bear on it, so the reader cannot check it.
-- The outside is wired into each part by hand (`hprob-the-outside-is-wired-into-each-part-by-hand`): Each part that needs a model or a tool is wired to one vendor or one integration directly, so a better model or tool outside the system cannot be adopted without rewriting parts.
-- Research that decides a part is left in the chat (`hprob-research-is-left-in-the-chat`): A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
-- What a request did outside is taken from its reply (`hprob-what-a-request-did-outside-is-taken-from-its-reply`): What the AI did to accounts, records and outside services is read from its own reply, because no built copy of the world it acted on is there to be read afterwards.
-- Research dates read by hand (`hprob-research-dates-are-read-by-hand`): How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.
-
-### Ideals
-
-- The best tool for each kind of task (`hideal-tools-chosen-by-category`): For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
-- The best of the outside is in use (`hideal-the-outside-is-adopted-by-measurement`): A better model or tool outside the system is adopted because it measured better, with no part rewritten.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Model Plumbing: Choose the measured model for the tier, ask it through the vendor caller and report the text. | `model-plumbing` | Asking a model through one measured path (`model_plumbing`) | none yet |
-| Science: Search the strongest sources available and return their findings as citable observations. | `the-science` | OpenAlex semantic search (`openalex_semantic`) | none yet |
-| Tools: Choose the best integration of each category by measurement, and keep the long tail as registry entries. | `the-tools` | Using the tools of the outside world (`tools`) | none yet |
-| Built World: Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. | `built-world` | Standing in for the world a request acts on (`built_world`) | none yet |
-| Learning: Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date. | `learning` | Systematic review (`systematic_review`) | none yet |
-| Research Freshness Reader: Read the recorded research dates and report the days since each. | `research-freshness-reader` | Registry date scan (`registry_scan`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Web research | `the-science:web_research` | [hubofhubs/world/tools/web_search/research.py](tools/web_search/research.py) |  |
-| Stale areas and one search | `learning:registry_research` | [hubofhubs/world/learning/registry_research.py](learning/registry_research.py) |  |
-| Systematic review | `learning:systematic_review` | [hubofhubs/world/learning/systematic_review.py](learning/systematic_review.py) |  |
-| Recorded and reused research | `learning:recorded_research` | [hubofhubs/world/learning/recorded_research.py](learning/recorded_research.py) |  |
-| OpenAlex keyword search | `the-science:openalex` | [hubofhubs/world/science/openalex.py](science/openalex.py) |  |
-| OpenAlex semantic search | `the-science:openalex_semantic` | [hubofhubs/world/science/openalex_semantic.py](science/openalex_semantic.py) |  |
-| OpenAlex keywords, rule rewrite | `the-science:openalex_keywords` | [hubofhubs/world/science/openalex_keywords.py](science/openalex_keywords.py) |  |
-| OpenAlex keywords, model rewrite | `the-science:openalex_keywords_model` | [hubofhubs/world/science/openalex_keywords.py](science/openalex_keywords.py) |  |
-| Semantic and web paper search | `the-science:openalex_semantic_and_web` | [hubofhubs/world/science/openalex_semantic_and_web.py](science/openalex_semantic_and_web.py) |  |
-| Registry date scan | `research-freshness-reader:registry_scan` | [hubofhubs/world/learning/research_freshness_reader/registry.py](learning/research_freshness_reader/registry.py) |  |
-| Standing in for the world a request acts on | `built-world:built_world` | hubofhubs/world/built_world/ | [built_world](built_world/README.md) |
-| Asking a model through one measured path | `model-plumbing:model_plumbing` | [hubofhubs/world/model_plumbing/via_vendor.py](model_plumbing/via_vendor.py) | [model_plumbing](model_plumbing/README.md) |
-| Using the tools of the outside world | `the-tools:tools` | [hubofhubs/world/tools/flow.py](tools/flow.py) | [tools](tools/README.md) |
-
-### Experiments
-
-- `exp-review-search-quality` (running, from 2026-11-16, reevaluate 2026-12-08): How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? Held fixed: search arm = claude_login; model caller = claude_cli; size = quick; no paid model or search call.
-- `exp-keyless-review-path` (ended, from 2026-11-16, reevaluate 2026-11-16): Can an unattended review run through the hub's own review with no paid search or model call when a paid search key is present in the environment? Held fixed: size = quick; one real question; paid keys removed from the trial process.
-- `exp-watch-tool-registries` (planned, from 2026-11-20, reevaluate 2026-11-27): Which tool registries, connectors and MCP servers were newly released or materially changed in the last 7 days, and is any worth connecting? Held fixed: refresh every 7 days; size = quick.
-- `exp-science-dense-recall` (planned, from 2026-11-25, reevaluate 2026-12-01): Does a dense embedding retriever over paper titles and abstracts, as in the public literature-search benchmark, beat the selected meaning-based arm (12 of 40 offline) on the same 40 questions? Held fixed: the same 40 questions; offline stage; no paid call.
-
-### Metrics
-
-- Real measurement (`metric-model-plumbing`): Measure every implementation as it is truly used.; `esoi run model_call --impl model_plumbing`
-- Real measurement (`metric-the-science`): Measure every implementation as it is truly used.; `esoi run know_the_world --impl openalex_semantic_and_web; esoi run know_the_world --impl openalex_semantic; esoi run know_the_world --impl web_research; esoi run know_the_world --impl openalex; esoi run know_the_world --impl openalex_keywords; esoi run know_the_world --impl openalex_keywords_model`
-- Real measurement (`metric-the-tools`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-built-world`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-learning`): Measure every implementation as it is truly used.; `esoi run learning_review --impl systematic_review; esoi run learning_review --impl registry_research`
-- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.; `python3 -m pytest tests/test_public_benchmarks.py`
-- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tests/test_tiers.py`
-- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used.; `esoi run research_recorded --impl systematic_review; esoi run research_recorded --impl recorded_research`
-- Real measurement (`metric-research-freshness-reader`): Measure every implementation as it is truly used.; `esoi run stay_current --impl registry_scan`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

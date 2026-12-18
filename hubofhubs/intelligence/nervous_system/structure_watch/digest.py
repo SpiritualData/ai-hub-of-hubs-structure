@@ -8,6 +8,7 @@ import re
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 from esoi.understanding.solution_consideration.experiments import as_date, commitments, parts
+from hubofhubs.self.role_understanding.owners import delegates
 
 INPUT_TOKENS = 3000          # the whole prompt, instruction included
 CHARS_PER_TOKEN = 4          # a safe average for English: a cap in characters is a cap in tokens
@@ -156,7 +157,7 @@ def findings_of(structure: Mapping[str, Any], changes: Sequence[Mapping[str, str
     for change in changes:
         sid = solution_of(structure, change["key"])
         if change["what"] == "changed" and sid and sid in latest and since and latest[sid] < since:
-            dependents = [o for o, r in solutions.items() if sid in (r.get("delegates_to") or "").split(";")]
+            dependents = [o for o in solutions if sid in delegates(o, solutions, rows_of(structure, "implementations"))]
             out.append(finding("changed_without_rerun", change["key"], "medium", f"changed since its metric last ran ({latest[sid]})" + (f"; {len(dependents)} solution(s) delegate to it" if dependents else ""), "rerun-metric", [sid] + dependents[:3]))
     started = min((str(r.get("at") or "")[:10] for r in structure.get("runs") or () if r.get("at")), default="")
     for sid in sorted(touched & set(solutions)):

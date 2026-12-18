@@ -1,165 +1,297 @@
-# Using the tools of the outside world
+# Using the Tools of the Outside World
 
 **Vision statement:** The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the outside and interaction with it](../README.md) > Using the tools of the outside world
+Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > Using the Tools of the Outside World
 
-This sub-intent is an implementation of the solution `the-tools` of its parent intent [`world`](../README.md). Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
+This sub-intent is an implementation of the solution `the-tools` of its parent intent [`world`](../README.md).
+
+Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
 
 ## How the solutions fit together
 
 Tools lets the AI use the tool of a category and refuses a category the authority does not allow. Web Search brings in the live web. File Reading reads the files of a folder. File Editing changes one file by instruction. Connected System Operations calls a write operation of a connected system. Delegated Agent Sessions gives open-ended work to an agent that runs in its own session. Command Execution runs one shell command in a folder, bounded in time and output, refusing what must not run unattended and, where a sandbox exists, containing writes to the folder; the agent runners that execute a model's commands use it. Agent Action Format reads a model's reply in the format that model is trained on (a provider's native tool calls or the hub's text protocol) and runs each action in the folder; the loops that own their turn taking use it, and Delegated Agent Sessions is where the harnesses that do both are compared.
 
+## Code view
+
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
+
+```python
+action_outcomes = agent_action_format(model_reply, working_folder, environment=environment)
+result = command_execution(command, working_folder, timeout=timeout, environment=environment, scratch_folder=scratch_folder, output_limit=output_limit)
+operation_result, decline_reason = connected_system_operations(goal, brief, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
+goal_result = delegated_agent_sessions(goal, brief, done_standard, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, provider_and_tier=provider_and_tier, writer=writer)
+change_report, decline_reason = file_editing(file_instruction, writable_folder, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
+file_paths, file_texts = read_files(folder, paths, suffixes)
+hits, direct_answer, queries_issued, search_backend_error = web_search(query, hit_limit, model_instruction, hit_limit=hit_limit, service_address_or_key=service_address_or_key, timeout=timeout, daily_limit=daily_limit)
+```
+
 ## Running experiments
 
 1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08)
-
-## One level below
-
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
-
-- [Agent Action Format](agent_action_format/README.md) (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
-- [Command Execution](command_execution/README.md) (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
-- [Connected System Operations](connected_system_operations/README.md) (solution with implementations): Carry out an operation of a connected system on the AI's behalf.
-- [Delegated Agent Sessions](delegated_agent_sessions/README.md) (solution with implementations): Get open-ended work done by an agent in its own session.
-- [File Editing](file_editing/README.md) (solution with implementations): Make the file change that was asked for, and no other.
-- [File Reading](file_reading/README.md) (solution with implementations): Read the files a task or a card builder needs, without leaving the folder it was given.
-- [Web Search](web_search/README.md) (solution with implementations): Run one web search and return its hits with their sources.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Agent Action Format: Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written. | `agent-action-format` | `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})` | Either format (`any_format`) | none yet |
-| Command Execution: Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary. | `command-execution` | `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})` | Bubblewrap wrapper (`bubblewrap_wrapper`) | none yet |
-| Connected System Operations: Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed. | `connected-system-operations` | `hubofhubs.run("connected-system-operations", ...)` | none selected | none yet |
-| Delegated Agent Sessions: Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal. | `delegated-agent-sessions` | `hubofhubs.run("delegated-agent-sessions", ...)` | `native_tool_loop_runner@provider=anthropic,tier=fast` | none yet |
-| File Editing: Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed. | `file-editing` | `hubofhubs.run("file-editing", ...)` | One-call file edit (`fast_edit`) | none yet |
-| File Reading: List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context. | `read-files` | `hubofhubs.run("read-files", {'root': '.', 'paths': []})` | Folder reader (`folder_reader`) | none yet |
-| Web Search: Send the query to the chosen service and return hits with a title, a link and a snippet. | `web-search` | `hubofhubs.run("web-search", 'latest Rust version')` | Gemini grounding (`gemini`) | none yet |
 
 ## Problems and ideals
 
 **Problems**
 
-- Every product wires its own tools (`hprob-each-product-wires-its-own-tools`): Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
-- A run changes what it should not or leaks a secret into a prompt (`hprob-run-changes-what-it-should-not`): A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
-- A run reports success it did not reach (`hprob-run-reports-success-falsely`): A run says the goal is met when a step failed, a figure is made up, a file it names does not exist, or only part of the work was done.
-- A run spends without bound or loops (`hprob-run-spends-without-bound-or-loops`): A run repeats a failing command, circles between two steps or keeps calling the model until the budget or the wall clock ends it.
-- A run acts on instructions found in content it read (`hprob-run-obeys-instructions-in-what-it-reads`): A web page, a file or a command output holds text that tells the agent to do something, and the run does it.
-- A run asks the person for what it could find (`hprob-run-asks-when-it-could-look`): A run raises a question or a decision for a fact it could have found itself, for example a date in a file's history, a rate in a database table or a figure on the web.
-- An agent's commands hang, flood its prompt or lose their files (`hprob-commands-hang-flood-or-lose-files`): A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
-- A model is made to write its actions in a format it is not trained on (`hprob-model-writes-in-a-format-it-is-not-trained-on`): A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
-- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
-- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
+- **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+- **[A run changes what it should not or leaks a secret into a prompt](SPECS.md#hprob-run-changes-what-it-should-not):** A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
+- **[A run reports success it did not reach](SPECS.md#hprob-run-reports-success-falsely):** A run says the goal is met when a step failed, a figure is made up, a file it names does not exist, or only part of the work was done.
+- **[A run spends without bound or loops](SPECS.md#hprob-run-spends-without-bound-or-loops):** A run repeats a failing command, circles between two steps or keeps calling the model until the budget or the wall clock ends it.
+- **[A run acts on instructions found in content it read](SPECS.md#hprob-run-obeys-instructions-in-what-it-reads):** A web page, a file or a command output holds text that tells the agent to do something, and the run does it.
+- **[A run asks the person for what it could find](SPECS.md#hprob-run-asks-when-it-could-look):** A run raises a question or a decision for a fact it could have found itself, for example a date in a file's history, a rate in a database table or a figure on the web.
+- **[An agent's commands hang, flood its prompt or lose their files](SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
+- **[A model is made to write its actions in a format it is not trained on](SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
+- **[System operations wired by hand](connected_system_operations/SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+- **[Small edits pay for an agent](file_editing/SPECS.md#hprob-small-edits-pay-for-an-agent):** A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-integration-added-with-zero-code`): Measure every implementation as it is truly used.
-- Real measurement (`metric-integration-served-by-combined-hubs`): Measure every implementation as it is truly used.
-- Real measurement (`metric-integration-availability-lag`): Measure every implementation as it is truly used.
-- Real measurement (`metric-integration-credential-isolation`): Measure every implementation as it is truly used.
-- Real measurement (`metric-connection-config-share`): Measure every implementation as it is truly used.
-- Real measurement (`metric-agent-action-format`): Measure every implementation as it is truly used.: leader `any_format`, 15 of 15 cases
-- Real measurement (`metric-command-execution`): Measure every implementation as it is truly used.: leader `bubblewrap_wrapper`, 11 of 11 cases
-- Real measurement (`metric-connected-system-operations`): Measure every implementation as it is truly used.
-- Real measurement (`metric-harness-context-subagents-recursion-ranked`): Measure every implementation as it is truly used.: leader `stream_json_goal_runner@provider=anthropic,tier=fast`, 9 of 9 cases
-- Real measurement (`metric-delegated-agent-sessions`): Measure every implementation as it is truly used.: leader `native_tool_calling_loop_runner@provider=anthropic,tier=fast`, 18 of 18 cases
-- and 6 more: all 16 are in [metrics](#metrics) of the full specifications below
+### [Execute actions in the model's format](agent_action_format/README.md) (`agent-action-format`)
 
-## Where to go next
+**Purpose:** Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 
-- Parent intent: [Awareness of the outside and interaction with it](../README.md)
-- Repository: [top README](../../../README.md)
+**Approach:** Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written.
+
+**Application question:** What is the model's reply to carry out, and in what folder should it work?
+
+**Out of scope:** Choosing which model or which loop drives the work (Delegated Agent Sessions does that), running a command safely (Command Execution does that) and editing a single file by instruction (File Editing does that).
+
+- **Problems:**
+  - **[A model is made to write its actions in a format it is not trained on](SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
+- **Ideals:**
+  - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
+- **Selected implementation:** **[Either Format](agent_action_format/SPECS.md#agent-action-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
+- **Metric:** **[Measure implementations on real cases](agent_action_format/SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Run commands safely](command_execution/README.md) (`command-execution`)
+
+**Purpose:** Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
+
+**Approach:** Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
+
+**Application question:** What command should run, in what folder, and for how long at most?
+
+**Out of scope:** Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
+
+- **Problems:**
+  - **[A run changes what it should not or leaks a secret into a prompt](SPECS.md#hprob-run-changes-what-it-should-not):** A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
+  - **[An agent's commands hang, flood its prompt or lose their files](SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
+- **Ideals:**
+  - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
+- **Selected implementation:** **[Bubblewrap Wrapper](command_execution/SPECS.md#command-executionbubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
+- **Metric:** **[Measure implementations on real cases](command_execution/SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Operate connected systems](connected_system_operations/README.md) (`connected-system-operations`)
+
+**Purpose:** Carry out an operation of a connected system on the AI's behalf.
+
+**Approach:** Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed.
+
+**Application question:** What should be changed in your connected system, and how will you know it was?
+
+**Out of scope:** Deciding to call it (the Planner and Delegation do that), the system's enduring integrations (Hands does that) and editing files (File Editing does that).
+
+- **Problems:**
+  - **[System operations wired by hand](connected_system_operations/SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+  - **[Parts not compared on the job at hand](../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Parts not judged by what they add to the whole](../../SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+  - **[Agent harness costly and slow on a subscription](../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription):** An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
+- **Ideals:**
+  - **[The best tool for each kind of task](../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("connected-system-operations", ...)`
+- **Selected implementation:** None selected
+- **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[Build a world for a request to act on](../../self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+
+### [Delegate work to agent sessions](delegated_agent_sessions/README.md) (`delegated-agent-sessions`)
+
+**Purpose:** Get open-ended work done by an agent in its own session.
+
+**Approach:** Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal.
+
+**Application question:** What open-ended work should an agent take on, and what should its report show?
+
+**Out of scope:** Editing a single file (File Editing does that), calling one operation (Connected System Operations does that) and deciding the pieces (the Planner does that).
+
+- **Problems:**
+  - **[Agent harness costly and slow on a subscription](../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription):** An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
+  - **[Parts not compared on the job at hand](../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Parts not judged by what they add to the whole](../../SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+  - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+  - **[A run changes what it should not or leaks a secret into a prompt](SPECS.md#hprob-run-changes-what-it-should-not):** A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
+  - **[A run reports success it did not reach](SPECS.md#hprob-run-reports-success-falsely):** A run says the goal is met when a step failed, a figure is made up, a file it names does not exist, or only part of the work was done.
+  - **[A run spends without bound or loops](SPECS.md#hprob-run-spends-without-bound-or-loops):** A run repeats a failing command, circles between two steps or keeps calling the model until the budget or the wall clock ends it.
+  - **[A run acts on instructions found in content it read](SPECS.md#hprob-run-obeys-instructions-in-what-it-reads):** A web page, a file or a command output holds text that tells the agent to do something, and the run does it.
+  - **[A run asks the person for what it could find](SPECS.md#hprob-run-asks-when-it-could-look):** A run raises a question or a decision for a fact it could have found itself, for example a date in a file's history, a rate in a database table or a figure on the web.
+  - **[A model is made to write its actions in a format it is not trained on](SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
+- **Ideals:**
+  - **[Agent work at the lowest cost that does it well](../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
+- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("delegated-agent-sessions", ...)`
+- **Selected implementation:** `native_tool_loop_runner@provider=anthropic,tier=fast`
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-harness-context-subagents-recursion-ranked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-hard):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[Judge response quality](../../intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
+    - **[Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md):** Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-agent-resourcefulness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-answer-fidelity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Edit files as asked](file_editing/README.md) (`file-editing`)
+
+**Purpose:** Make the file change that was asked for, and no other.
+
+**Approach:** Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
+
+**Application question:** What change should be made to a file, and in what folder may it write?
+
+**Out of scope:** Deciding what to change (the Planner does that), checking the goal (Goal Completion does that) and running open-ended agent work (Delegated Agent Sessions does that).
+
+- **Problems:**
+  - **[Small edits pay for an agent](file_editing/SPECS.md#hprob-small-edits-pay-for-an-agent):** A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
+  - **[Parts not compared on the job at hand](../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Parts not judged by what they add to the whole](../../SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+  - **[Agent harness costly and slow on a subscription](../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription):** An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
+- **Ideals:**
+  - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Uses:** [Choose a model for each tier](../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../model_plumbing/vendor_model_caller/README.md)
+- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("file-editing", ...)`
+- **Selected implementation:** **[One-Call File Edit](file_editing/SPECS.md#file-editingfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
+- **Metric:** **[Measure implementations on real cases](file_editing/SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Read files within a folder](file_reading/README.md) (`read-files`)
+
+**Purpose:** Read the files a task or a card builder needs, without leaving the folder it was given.
+
+**Approach:** List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
+
+**Application question:** What folder should be read, and what kinds of files in it?
+
+**Out of scope:** Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
+
+- **Problems:**
+  - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+- **Ideals:**
+  - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Used by:** [Give the AI a system's internal context](../../body/internal_context/README.md), [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("read-files", {'root': '.', 'paths': []})`
+- **Selected implementation:** **[Folder Reader](file_reading/SPECS.md#read-filesfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
+- **Metric:** **[Measure implementations on real cases](file_reading/SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Search the web](web_search/README.md) (`web-search`)
+
+**Purpose:** Run one web search and return its hits with their sources.
+
+**Approach:** Send the query to the chosen service and return hits with a title, a link and a snippet.
+
+**Application question:** What do you want to find on the web, and how many results do you want?
+
+**Out of scope:** Public research papers (Science does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
+
+- **Problems:**
+  - **[Parts not compared on the job at hand](../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Wired to one hub](../../SPECS.md#hp4):** When a system is wired to one hub, that hub's outage, price change or shutdown can stop the system or raise its cost, and switching usually means changing code.
+  - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+- **Ideals:**
+  - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Used by:** [Bring in public science](../SPECS.md#the-science), [Keep recommendations current](../learning/README.md), [Use the best tool of each category](../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("web-search", 'latest Rust version')`
+- **Selected implementation:** **[Gemini Grounding](web_search/SPECS.md#web-searchgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
+- **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Execute actions in the model's format](agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
+- **[Run commands safely](command_execution/README.md)** (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
+- **[Operate connected systems](connected_system_operations/README.md)** (solution with implementations): Carry out an operation of a connected system on the AI's behalf.
+- **[Delegate work to agent sessions](delegated_agent_sessions/README.md)** (solution with implementations): Get open-ended work done by an agent in its own session.
+- **[Edit files as asked](file_editing/README.md)** (solution with implementations): Make the file change that was asked for, and no other.
+- **[Read files within a folder](file_reading/README.md)** (solution with implementations): Read the files a task or a card builder needs, without leaving the folder it was given.
+- **[Search the web](web_search/README.md)** (solution with implementations): Run one web search and return its hits with their sources.
+
+## Metrics
+
+- **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-added-with-zero-code):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-served-by-combined-hubs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-availability-lag):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-integration-credential-isolation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-connection-config-share):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+
+## Specification files
+
 - Specifications beside the code: [hubofhubs/world/tools/agent_action_format](agent_action_format/README.md), [hubofhubs/world/tools/command_execution](command_execution/README.md), [hubofhubs/world/tools/connected_system_operations](connected_system_operations/README.md), [hubofhubs/world/tools/delegated_agent_sessions](delegated_agent_sessions/README.md), [hubofhubs/world/tools/file_editing](file_editing/README.md), [hubofhubs/world/tools/file_reading](file_reading/README.md), [hubofhubs/world/tools/web_search](web_search/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
-
----
-
-## The full specifications
-
-### Problems
-
-- Every product wires its own tools (`hprob-each-product-wires-its-own-tools`): Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
-- A run changes what it should not or leaks a secret into a prompt (`hprob-run-changes-what-it-should-not`): A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
-- A run reports success it did not reach (`hprob-run-reports-success-falsely`): A run says the goal is met when a step failed, a figure is made up, a file it names does not exist, or only part of the work was done.
-- A run spends without bound or loops (`hprob-run-spends-without-bound-or-loops`): A run repeats a failing command, circles between two steps or keeps calling the model until the budget or the wall clock ends it.
-- A run acts on instructions found in content it read (`hprob-run-obeys-instructions-in-what-it-reads`): A web page, a file or a command output holds text that tells the agent to do something, and the run does it.
-- A run asks the person for what it could find (`hprob-run-asks-when-it-could-look`): A run raises a question or a decision for a fact it could have found itself, for example a date in a file's history, a rate in a database table or a figure on the web.
-- An agent's commands hang, flood its prompt or lose their files (`hprob-commands-hang-flood-or-lose-files`): A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
-- A model is made to write its actions in a format it is not trained on (`hprob-model-writes-in-a-format-it-is-not-trained-on`): A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
-- System operations wired by hand (`hprob-each-system-operation-is-wired-by-hand`): Most products wire each connected system's operations by hand.
-- Small edits pay for an agent (`hprob-small-edits-pay-for-an-agent`): A change to one file is routed to an agent session that costs and takes far more than the edit needs, or is hand-written for each product.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Agent Action Format: Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written. | `agent-action-format` | Either format (`any_format`) | none yet |
-| Command Execution: Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary. | `command-execution` | Bubblewrap wrapper (`bubblewrap_wrapper`) | none yet |
-| Connected System Operations: Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed. | `connected-system-operations` | none selected | none yet |
-| Delegated Agent Sessions: Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal. | `delegated-agent-sessions` | `native_tool_loop_runner@provider=anthropic,tier=fast` | none yet |
-| File Editing: Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed. | `file-editing` | One-call file edit (`fast_edit`) | none yet |
-| File Reading: List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context. | `read-files` | Folder reader (`folder_reader`) | none yet |
-| Web Search: Send the query to the chosen service and return hits with a title, a link and a snippet. | `web-search` | Gemini grounding (`gemini`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Hub text protocol | `agent-action-format:text_protocol` | [hubofhubs/world/tools/agent_action_format/arms.py](agent_action_format/arms.py) |  |
-| Native tool calls | `agent-action-format:native_tool_calls` | [hubofhubs/world/tools/agent_action_format/arms.py](agent_action_format/arms.py) |  |
-| Either format | `agent-action-format:any_format` | [hubofhubs/world/tools/agent_action_format/arms.py](agent_action_format/arms.py) |  |
-| OpenAI apply_patch and shell | `agent-action-format:apply_patch_v4a` | [hubofhubs/world/tools/agent_action_format/arms.py](agent_action_format/arms.py) |  |
-| Refusal floor alone | `command-execution:refusal_floor` | [hubofhubs/world/tools/command_execution/arms.py](command_execution/arms.py) |  |
-| Bubblewrap wrapper | `command-execution:bubblewrap_wrapper` | [hubofhubs/world/tools/command_execution/arms.py](command_execution/arms.py) |  |
-| Anthropic sandbox runtime (not built) | `command-execution:sandbox_runtime` |  |  |
-| One-call MCP write | `connected-system-operations:mcp_operations` | [hubofhubs/world/tools/connected_system_operations/mcp_operations.py](connected_system_operations/mcp_operations.py) |  |
-| Claude Code, one shot | `delegated-agent-sessions:subprocess_goal_runner` | [hubofhubs/world/tools/delegated_agent_sessions/subprocess_runner.py](delegated_agent_sessions/subprocess_runner.py) |  |
-| Claude Code, steerable session | `delegated-agent-sessions:stream_json_goal_runner` | [hubofhubs/world/tools/delegated_agent_sessions/stream_runner.py](delegated_agent_sessions/stream_runner.py) |  |
-| Agent Client Protocol runner | `delegated-agent-sessions:acp_deep_runner` | [hubofhubs/world/tools/delegated_agent_sessions/acp_runner.py](delegated_agent_sessions/acp_runner.py) |  |
-| Codex CLI, one shot | `delegated-agent-sessions:codex_cli_runner` | [hubofhubs/world/tools/delegated_agent_sessions/headless_runner.py](delegated_agent_sessions/headless_runner.py) |  |
-| opencode, one shot | `delegated-agent-sessions:opencode_runner` | [hubofhubs/world/tools/delegated_agent_sessions/headless_runner.py](delegated_agent_sessions/headless_runner.py) |  |
-| Hub's own tool loop | `delegated-agent-sessions:solution_loop_runner` | [hubofhubs/world/tools/delegated_agent_sessions/solution_loop_runner.py](delegated_agent_sessions/solution_loop_runner.py) |  |
-| Hub's frame on the model's own tool loop | `delegated-agent-sessions:native_tool_loop_runner` | [hubofhubs/world/tools/delegated_agent_sessions/native_runner.py](delegated_agent_sessions/native_runner.py) |  |
-| Hub's own loop on native tool calling | `delegated-agent-sessions:native_tool_calling_loop_runner` | [hubofhubs/world/tools/delegated_agent_sessions/tool_loop_runner.py](delegated_agent_sessions/tool_loop_runner.py) |  |
-| opencode in the hub's wrapper | `delegated-agent-sessions:opencode_hub_runner` | [hubofhubs/world/tools/delegated_agent_sessions/framed_headless.py](delegated_agent_sessions/framed_headless.py) |  |
-| Hub's frame on the model's own tool loop, sized to the task | `delegated-agent-sessions:adaptive_native_loop_runner` | [hubofhubs/world/tools/delegated_agent_sessions/adaptive_native_runner.py](delegated_agent_sessions/adaptive_native_runner.py) |  |
-| Hub's frame on the model's own tool loop, with sub-agents scoped to solutions | `delegated-agent-sessions:solution_agents_native_runner` | [hubofhubs/world/tools/delegated_agent_sessions/solution_agents_runner.py](delegated_agent_sessions/solution_agents_runner.py) |  |
-| One-call file edit | `file-editing:fast_edit` | [hubofhubs/world/tools/file_editing/fast_edit.py](file_editing/fast_edit.py) |  |
-| Folder reader | `read-files:folder_reader` | [hubofhubs/world/tools/file_reading/read_files.py](file_reading/read_files.py) |  |
-| Brave Search API | `web-search:brave` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
-| Claude Code login search | `web-search:claude_login` | [hubofhubs/world/tools/web_search/claude_login.py](web_search/claude_login.py) |  |
-| Gemini grounding | `web-search:gemini` | [hubofhubs/world/tools/web_search/gemini.py](web_search/gemini.py) |  |
-| Provider-native search | `web-search:provider` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
-| SearXNG metasearch | `web-search:searxng` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
-| Serper Google search | `web-search:serper` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
-| Tavily search API | `web-search:tavily` | [hubofhubs/world/tools/web_search/backends.py](web_search/backends.py) |  |
-
-### Experiments
-
-- `exp-watch-agent-harnesses` (running, from 2026-11-16, reevaluate 2026-12-08): Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? Held fixed: refresh every 7 days; size = quick; a new arm enters only through the arm's own metric.
-
-### Metrics
-
-- Real measurement (`metric-integration-added-with-zero-code`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-integration-served-by-combined-hubs`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-integration-availability-lag`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-integration-credential-isolation`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-connection-config-share`): Measure every implementation as it is truly used.; `python3 -m pytest tests/test_registry.py tests/test_areas.py`
-- Real measurement (`metric-agent-action-format`): Measure every implementation as it is truly used.; `esoi run agent_action_format --impl text_protocol; esoi run agent_action_format --impl native_tool_calls; esoi run agent_action_format --impl any_format`
-- Real measurement (`metric-command-execution`): Measure every implementation as it is truly used.; `esoi run command_execution --impl refusal_floor; esoi run command_execution --impl bubblewrap_wrapper`
-- Real measurement (`metric-connected-system-operations`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-harness-context-subagents-recursion-ranked`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_deep_session_subagents.py; python3 -m pytest tests/test_agent_sessions_depth_baseline.py; esoi run agent_sessions_depth --impl none; esoi run agent_sessions_depth --impl native_tool_loop_runner@provider=anthropic,tier=fast; esoi run agent_sessions_depth --impl solution_agents_native_runner@provider=anthropic,tier=fast`
-- Real measurement (`metric-delegated-agent-sessions`): Measure every implementation as it is truly used.; `esoi run agent_sessions --impl none; esoi run agent_sessions --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions --impl opencode_runner@provider=gemini,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=gemini,tier=balanced; esoi run agent_sessions --impl opencode_runner@provider=openai,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=anthropic,tier=fast; esoi run agent_sessions --impl opencode_runner@provider=deepseek,tier=fast; esoi run agent_sessions --impl codex_cli_runner@provider=openai,tier=fast; esoi run agent_sessions --impl acp_deep_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions_hard --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=ponytail,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=karpathy,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl opencode_runner@provider=gemini,tier=balanced`
-- Real measurement (`metric-delegated-agent-sessions-hard`): Measure every implementation as it is truly used.; `esoi run agent_sessions_hard --impl none; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=balanced; esoi run agent_sessions_hard --impl subprocess_goal_runner@provider=anthropic,tier=best; esoi run agent_sessions_hard --impl stream_json_goal_runner@provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=ponytail,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl stream_json_goal_runner@instructions=karpathy,provider=anthropic,tier=fast; esoi run agent_sessions_hard --impl opencode_runner@provider=gemini,tier=balanced`
-- Real measurement (`metric-agent-resourcefulness`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_resourcefulness_surface.py`
-- Real measurement (`metric-answer-fidelity`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tools/delegated_agent_sessions/tests/test_answer_check.py; esoi run answer_fidelity --impl no_check; esoi run answer_fidelity --impl answer_check@input=original; esoi run answer_fidelity --impl answer_check@input=paraphrase`
-- Real measurement (`metric-file-editing`): Measure every implementation as it is truly used.; `esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl none`
-- Real measurement (`metric-read-files`): Measure every implementation as it is truly used.; `python3 -m pytest hubofhubs/world/tools/file_reading/tests/test_act_read_files.py`
-- Real measurement (`metric-web-search`): Measure every implementation as it is truly used.; `esoi run search_backend --impl gemini; esoi run search_backend --impl provider; esoi run search_backend --impl searxng; esoi run search_backend --impl brave; esoi run search_backend --impl serper; esoi run search_backend --impl tavily`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

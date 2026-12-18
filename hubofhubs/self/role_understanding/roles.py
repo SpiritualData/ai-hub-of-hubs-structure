@@ -9,6 +9,7 @@ from esoi import implementation, read_implementations, read_tree, split_ids
 from esoi.structure.intent_registry.artifacts import code_reference
 
 import hubofhubs
+from hubofhubs.self.role_understanding.owners import delegates
 
 ROLE_FIELDS = ("purpose", "out_of_scope")
 UNKNOWN_OWNER, SELF_OWNER, UNDECLARED_CALL = "unknown-owner", "self-owner", "undeclared-call"
@@ -32,7 +33,7 @@ def calls_in(text: str) -> List[str]:
 
 @implementation("role-understanding", "recorded_role")
 class RecordedRole:
-    """The role of a part as its row in ``solutions.csv`` states it: purpose, out of scope and the owners named in ``delegates_to``. A part the records
+    """The role of a part as its row in ``solutions.csv`` states it: purpose, out of scope and the solutions it hands work to (``delegates_to`` in the result: those its implementations use). A part the records
     do not know is ``stated: False``, and an empty field stays empty. It says nothing of contradictions: the bound the checking arm has to beat."""
     REQUIRES = ()     # reads the records folder it is given
 
@@ -54,14 +55,14 @@ class RecordedRole:
         if row is None:
             return {"part": part_id, "stated": False}
         role: Dict[str, Any] = {"part": part_id, "stated": True, **{field: (row.get(field) or "").strip() for field in ROLE_FIELDS}}
-        role["delegates_to"] = [owner for owner in split_ids(row.get("delegates_to", "")) if owner != "none"]
+        role["delegates_to"] = delegates(part_id, self.solutions, self.implementations)
         return role
 
 
 @implementation("role-understanding", "checked_role")
 class CheckedRole(RecordedRole):
     """The recorded role plus ``contradictions``: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution
-    that its role neither delegates to nor lists as one it uses. The part's code is every file named in the ``filepath`` of its implementations."""
+    that its role neither delegates to nor its implementations list as one they use. The part's code is every file named in the ``filepath`` of its implementations."""
     REQUIRES = ()     # reads the records folder and the part's own code
 
     def contradictions(self, part_id: str, role: Mapping[str, Any]) -> List[Dict[str, str]]:

@@ -1,45 +1,61 @@
-# Command Execution
+# Run commands safely
 
 **Purpose:** Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the outside and interaction with it](../../README.md) > [Using the tools of the outside world](../README.md) > Command Execution
+Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Using the Tools of the Outside World](../README.md) > Run commands safely
 
-Part of [Using the tools of the outside world](../README.md)
+Part of [Using the Tools of the Outside World](../README.md)
 
-## Command Execution (`command-execution`)
+## [Run commands safely](README.md) (`command-execution`)
 
-- Out of scope: Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
-- Entry call: `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
-- Selected implementation: Bubblewrap wrapper (`bubblewrap_wrapper`)
-- Metric: none yet
+**Approach:** Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
+
+**Application question:** What command should run, in what folder, and for how long at most?
+
+**Out of scope:** Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
+
+- **Problems:**
+  - **[A run changes what it should not or leaks a secret into a prompt](../SPECS.md#hprob-run-changes-what-it-should-not):** A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
+  - **[An agent's commands hang, flood its prompt or lose their files](../SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
+- **Ideals:**
+  - **[The best option for each case is in use](../../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
+- **Selected implementation:** **[Bubblewrap Wrapper](SPECS.md#command-executionbubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
-### Top implementations of Command Execution
+### Top implementations of Run commands safely
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Bubblewrap wrapper (`bubblewrap_wrapper`) | 100% (11 of 11 cases) | free | selected |
-| 2 | Refusal floor alone (`refusal_floor`) | 82% (9 of 11 cases) | free |  |
+| 1 | Bubblewrap Wrapper (`bubblewrap_wrapper`) | 100% (11 of 11 cases) | free | selected |
+| 2 | Refusal Floor Alone (`refusal_floor`) | 82% (9 of 11 cases) | free |  |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Refusal floor alone | `command-execution:refusal_floor` | Runs the command with bash after a floor that refuses sudo, removing the disk or home folder, git push, shutdown, a download piped into a shell and any path word that leads outside the folder. | [`arms.py`](arms.py) |  |
-| Bubblewrap wrapper | `command-execution:bubblewrap_wrapper` | Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside. | [`arms.py`](arms.py) | selected |
-| Anthropic sandbox runtime (not built) | `command-execution:sandbox_runtime` | Would run the command under Anthropic's sandbox runtime, which enforces filesystem and network restrictions at the operating system level without a container (bubblewrap on Linux, sandbox-exec on macOS) with a proxy that filters network access by domain. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Refusal Floor Alone](SPECS.md#command-executionrefusal_floor)** | `command-execution:refusal_floor` | Runs the command with bash after a floor that refuses sudo, removing the disk or home folder, git push, shutdown, a download piped into a shell and any path word that leads outside the folder. | [`arms.py`](arms.py) |  | none |
+| **[Bubblewrap Wrapper](SPECS.md#command-executionbubblewrap_wrapper)** | `command-execution:bubblewrap_wrapper` | Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside. | [`arms.py`](arms.py) | selected | none |
+| **[Anthropic Sandbox Runtime (not built)](SPECS.md#command-executionsandbox_runtime)** | `command-execution:sandbox_runtime` | Would run the command under Anthropic's sandbox runtime, which enforces filesystem and network restrictions at the operating system level without a container (bubblewrap on Linux, sandbox-exec on macOS) with a proxy that filters network access by domain. | no code yet |  | none |
 
 ## Metrics
 
-- Real measurement (`metric-command-execution`): Measure every implementation as it is truly used. (leader `bubblewrap_wrapper`, 11 of 11 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `bubblewrap_wrapper`, 11 of 11 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Using the tools of the outside world](../README.md)
+- Intent: [Using the Tools of the Outside World](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

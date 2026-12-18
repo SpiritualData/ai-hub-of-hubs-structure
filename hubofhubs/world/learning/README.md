@@ -1,64 +1,102 @@
-# Learning
+# Keep recommendations current
 
 **Purpose:** Keep what the hub recommends current with the outside.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the outside and interaction with it](../README.md) > Learning
+Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > Keep recommendations current
 
-Part of [Awareness of the outside and interaction with it](../README.md)
+Part of [Awareness of the Outside and Interaction with It](../README.md)
 
-## Learning (`learning`)
+## [Keep recommendations current](README.md) (`learning`)
 
-- Out of scope: Judging whether a recommendation is still best (the metric of each solution does that), and acting on a finding (the applied part names what changes; the owner of the record changes it).
-- Delegates to: research-freshness-reader, web-search, the-science
-- Entry call: `hubofhubs.run("learning", '2026-11-03')`
-- Selected implementation: Systematic review (`systematic_review`)
-- Metric: none yet
+**Approach:** Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
+
+**Application question:** What do you need to find out, what decision will it inform, and how much rides on it?
+
+**Out of scope:** Judging whether a recommendation is still best (the metric of each solution does that), and acting on a finding (the applied part names what changes; the owner of the record changes it).
+
+- **Problems:**
+  - **[Picks go out of date](../../SPECS.md#hp3):** A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
+  - **[One public benchmark trusted alone](../SPECS.md#hprob-public-evals-relied-on-singly):** One public benchmark is trusted alone to rank parts, although it may measure a different task, be saturated or leaked into training data, and its source is rarely checked.
+  - **[Best pick ignores circumstance](../SPECS.md#hprob-one-best-pick-ignores-circumstance):** A part is ranked best overall, but which part is best depends on the circumstance (a cost limit, a speed limit, a language, the size of the input), so the single winner can be wrong for many users.
+  - **[Research that decides a part is left in the chat](../SPECS.md#hprob-research-is-left-in-the-chat):** A choice between parts rests on a web lookup whose queries, sources, exclusions and reasons stay in a conversation or a commit message, so the next person cannot see what was read, what was left out or when to redo it.
+- **Ideals:**
+  - **[Always current](../../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
+  - **[Common-sense metrics, sourced stages](../../SPECS.md#hideal-common-sense-metrics-with-sourced-stages):** Every metric is a plain check anyone would accept, and its stages come from public evaluations whose sources are named and compared with each other.
+  - **[Best in each circumstance, with variants](../../SPECS.md#hideal-best-in-circumstance-with-variants):** Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
+- **Uses:** [Report research freshness](research_freshness_reader/README.md), [Bring in public science](../SPECS.md#the-science), [Send model calls through one path](../SPECS.md#model-plumbing), [Search the web](../tools/web_search/README.md)
+- **Used by:** [Verify system integrity](../../self/integrity/README.md), [Bring in the outside world](../../README.md)
+- **Entry call:** `hubofhubs.run("learning", '2026-11-03')`
+- **Selected implementation:** **[Systematic Review](SPECS.md#learningsystematic_review):** Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - Implemented by: [`hubofhubs/world/__init__.py`](../__init__.py), [`hubofhubs/world/flow.py`](../flow.py), [`hubofhubs/world/interface.py`](../interface.py), [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py) and 215 more
 
-### Top implementations of Learning
+### Top implementations of Keep recommendations current
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Systematic review (`systematic_review`) | 100% (30 of 30 cases) | free | selected |
-| 2 | Stale areas and one search (`registry_research`) | 3% (1 of 30 cases) | free |  |
+| 1 | Systematic Review (`systematic_review`) | 100% (30 of 30 cases) | free | selected |
+| 2 | Stale Areas and One Search (`registry_research`) | 3% (1 of 30 cases) | free |  |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [Research Freshness Reader](research_freshness_reader/README.md) (solution with implementations): Read the registry's recorded dates and report how old each area's research is.
+- **[Report research freshness](research_freshness_reader/README.md)** (solution with implementations): Read the registry's recorded dates and report how old each area's research is.
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["learning"]
-    s1["Research Freshness Reader<br/><i>research-freshness-reader</i>"]
-    s1 -->|"Days since the date, or the combined freshness reading with the stale areas named"| s0
+    s0["Keep recommendations current<br/>(learning)"]
+    s1["Report research freshness<br/>(research-freshness-reader)"]
+    s1 -->|"days_since, freshness_reading"| s0
 ```
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Stale areas and one search | `learning:registry_research` | Lists the areas whose last research is older than the ninety day bar, and, asked for a review, runs one search through The Science and lists the hits as they came: no protocol, no screening, no counts, no grades, no decisions. | [`registry_research.py`](registry_research.py) |  |
-| Systematic review | `learning:systematic_review` | Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due. | [`systematic_review.py`](systematic_review.py) | selected |
-| Recorded and reused research | `learning:recorded_research` | Does the systematic review behind a memory in the structure: before searching it finds the earlier investigations linked to the solutions the request serves (and the ones above them), reuses a fresh one with its date and limits cited, or searches only the gap of a stale or smaller one and updates the same investigation in place; after searching it records the investigation through a store the consumer supplies, adds each kept finding as a knowledge item of the solution it informs (once, never over a person's text, held as proposed where the location holds it for a person) and puts one scope-fenced context item per investigation. A question that informs no decision is a quick fact: not looked up, not recorded. | [`recorded_research.py`](recorded_research.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Stale Areas and One Search](SPECS.md#learningregistry_research)** | `learning:registry_research` | Lists the areas whose last research is older than the ninety day bar, and, asked for a review, runs one search through The Science and lists the hits as they came: no protocol, no screening, no counts, no grades, no decisions. | [`registry_research.py`](registry_research.py) |  | [Report research freshness](research_freshness_reader/README.md), [Bring in public science](../SPECS.md#the-science) |
+| **[Systematic Review](SPECS.md#learningsystematic_review)** | `learning:systematic_review` | Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due. | [`systematic_review.py`](systematic_review.py) | selected | [Send model calls through one path](../SPECS.md#model-plumbing), [Report research freshness](research_freshness_reader/README.md), [Bring in public science](../SPECS.md#the-science), [Search the web](../tools/web_search/README.md) |
+| **[Recorded and Reused Research](SPECS.md#learningrecorded_research)** | `learning:recorded_research` | Does the systematic review behind a memory in the structure: before searching it finds the earlier investigations linked to the solutions the request serves (and the ones above them), reuses a fresh one with its date and limits cited, or searches only the gap of a stale or smaller one and updates the same investigation in place; after searching it records the investigation through a store the consumer supplies, adds each kept finding as a knowledge item of the solution it informs (once, never over a person's text, held as proposed where the location holds it for a person) and puts one scope-fenced context item per investigation. A question that informs no decision is a quick fact: not looked up, not recorded. | [`recorded_research.py`](recorded_research.py) |  | [Send model calls through one path](../SPECS.md#model-plumbing), [Report research freshness](research_freshness_reader/README.md), [Bring in public science](../SPECS.md#the-science), [Search the web](../tools/web_search/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-learning`): Measure every implementation as it is truly used. (leader `systematic_review`, 30 of 30 cases)
-- Real measurement (`metric-public-stage-sourced-and-triangulated`): Measure every implementation as it is truly used.
-- Real measurement (`metric-best-in-circumstance-with-variants`): Measure every implementation as it is truly used.
-- Real measurement (`metric-research-recorded-and-reused`): Measure every implementation as it is truly used. (leader `recorded_research`, 33 of 33 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `systematic_review`, 30 of 30 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-public-stage-sourced-and-triangulated):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-best-in-circumstance-with-variants):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-research-recorded-and-reused):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `recorded_research`, 33 of 33 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Awareness of the outside and interaction with it](../README.md)
+- Intent: [Awareness of the Outside and Interaction with It](../README.md)
 - Down: [hubofhubs/world/learning/research_freshness_reader](research_freshness_reader/README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)

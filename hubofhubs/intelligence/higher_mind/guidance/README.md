@@ -1,47 +1,61 @@
-# Guidance
+# Guide toward longer-term outcomes
 
 **Purpose:** Keep the Planner pointed at the longer-term outcome without taking over the request.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [The long view across requests](../README.md) > Guidance
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [The Long View Across Requests](../README.md) > Guide toward longer-term outcomes
 
-Part of [The long view across requests](../README.md)
+Part of [The Long View Across Requests](../README.md)
 
-## Guidance (`guidance`)
+## [Guide toward longer-term outcomes](README.md) (`guidance`)
 
-- Out of scope: Planning (the Planner does that), a person's own preferences (the Representative carries those) and translating implied priorities (Prioritization does that).
-- Delegates to: planner, representatives, prioritization
-- Entry call: `hubofhubs.run("guidance", ...)`
-- Selected implementation: Rule gate (`rule_gate`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
+**Approach:** Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
 
-### Top implementations of Guidance
+**Application question:** What longer-term goals should this request be pointed toward, and how close is each?
+
+**Out of scope:** Planning (the Planner does that), a person's own preferences (the Representative carries those) and translating implied priorities (Prioritization does that).
+
+- **Problems:**
+  - **[Long view lost between requests](../SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+- **Ideals:**
+  - **[The long view is kept](../../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
+- **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#higher-mind)
+- **Entry call:** `hubofhubs.run("guidance", ...)`
+- **Selected implementation:** **[Rule Gate](SPECS.md#guidancerule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 332 more
+
+### Top implementations of Guide toward longer-term outcomes
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Rule gate (`rule_gate`) | score 1.00 (24 of 24 cases) | free | selected |
-| 2 | Overlap only (`overlap_only`) | score 0.59 (10 of 24 cases) | free |  |
-| 3 | Always nudge (`always_nudge`) | score 0.47 (6 of 24 cases) | free |  |
+| 1 | Rule Gate (`rule_gate`) | score 1.00 (24 of 24 cases) | free | selected |
+| 2 | Overlap Only (`overlap_only`) | score 0.59 (10 of 24 cases) | free |  |
+| 3 | Always Nudge (`always_nudge`) | score 0.47 (6 of 24 cases) | free |  |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Rule gate | `guidance:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`nudging.py`](nudging.py) | selected |
-| Overlap only | `guidance:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`nudging.py`](nudging.py) |  |
-| Always nudge | `guidance:always_nudge` | Points at the first objective with a next target on every request. | [`nudging.py`](nudging.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Rule Gate](SPECS.md#guidancerule_gate)** | `guidance:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`nudging.py`](nudging.py) | selected | none |
+| **[Overlap Only](SPECS.md#guidanceoverlap_only)** | `guidance:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`nudging.py`](nudging.py) |  | none |
+| **[Always Nudge](SPECS.md#guidancealways_nudge)** | `guidance:always_nudge` | Points at the first objective with a next target on every request. | [`nudging.py`](nudging.py) |  | none |
 
 ## Metrics
 
-- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used. (leader `rule_gate`, 24 of 24 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `rule_gate`, 24 of 24 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [The long view across requests](../README.md)
+- Intent: [The Long View Across Requests](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

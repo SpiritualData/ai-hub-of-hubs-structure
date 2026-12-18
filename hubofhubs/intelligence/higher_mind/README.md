@@ -1,87 +1,123 @@
-# The long view across requests
+# The Long View Across Requests
 
 **Vision statement:** The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI processes information](../README.md) > The long view across requests
+Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > The Long View Across Requests
 
-This sub-intent is an implementation of the solution `higher-mind` of its parent intent [`intelligence`](../README.md). Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
+This sub-intent is an implementation of the solution `higher-mind` of its parent intent [`intelligence`](../README.md).
+
+Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
 
 ## How the solutions fit together
 
 Higher Mind is the long view across requests. Objectives keeps the live hierarchy of intents and goals and their state, as the solution milestones of the person's intents. Which of those matter most to the person is read from Prioritization, so the order of the goals is known to the rest of the system. Long-Term Memory keeps what is remembered and says what bears on a request. Guidance gives an infrequent, longer-term nudge to the planning of a request, and the quality criteria that belong to the context.
 
-## One level below
+## Code view
 
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
-- [Guidance](guidance/README.md) (solution with implementations): Keep the Planner pointed at the longer-term outcome without taking over the request.
-- [Long-Term Memory](long_term_memory/README.md) (solution with implementations): Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
-- [Objectives](objectives/README.md) (solution with implementations): Let the AI keep working toward a goal over many requests and know which objective a request serves.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | `hubofhubs.run("guidance", ...)` | Rule gate (`rule_gate`) | none yet |
-| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})` | File recall (`file_recall`) | none yet |
-| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | `hubofhubs.run("live-objectives", '')` | Rolled-up hierarchy and word placement (`rolled_up`) | none yet |
+```python
+no_nudge, nudge, nudged_objective, quality_criteria = guidance(request, objectives)
+recalled_items = long_term_memory(query, subject, turn_scope, affinity_tags, item_to_retain, scope_tags, recall_limit=recall_limit, time=time)
+hierarchy, served_objective = live_objectives(person, objectives, request)
+```
 
 ## Problems and ideals
 
 **Problems**
 
-- Long view lost between requests (`hprob-long-view-lost-between-requests`): In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+- **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used.: leader `rule_gate`, 24 of 24 cases
-- Real measurement (`metric-long-term-memory`): Measure every implementation as it is truly used.: leader `file_recall`, 24 of 25 cases
-- Real measurement (`metric-live-objectives`): Measure every implementation as it is truly used.: leader `rolled_up`, 20 of 20 cases
+### [Guide toward longer-term outcomes](guidance/README.md) (`guidance`)
 
-## Where to go next
+**Purpose:** Keep the Planner pointed at the longer-term outcome without taking over the request.
 
-- Parent intent: [How the AI processes information](../README.md)
-- Repository: [top README](../../../README.md)
+**Approach:** Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
+
+**Application question:** What longer-term goals should this request be pointed toward, and how close is each?
+
+**Out of scope:** Planning (the Planner does that), a person's own preferences (the Representative carries those) and translating implied priorities (Prioritization does that).
+
+- **Problems:**
+  - **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+- **Ideals:**
+  - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
+- **Entry call:** `hubofhubs.run("guidance", ...)`
+- **Selected implementation:** **[Rule Gate](guidance/SPECS.md#guidancerule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
+- **Metric:** **[Measure implementations on real cases](guidance/SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Remember across requests](long_term_memory/README.md) (`long-term-memory`)
+
+**Purpose:** Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
+
+**Approach:** Keep dated records of what happened and recall them by relevance and recency.
+
+**Application question:** What do you want the AI to remember or recall, and who may see it?
+
+**Out of scope:** Where the data is stored (Internal Context declares that) and finding information for one request (Subconscious does that).
+
+- **Problems:**
+  - **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+  - **[A representative forgets its own past](../../consciousness/SPECS.md#hprob-a-representative-forgets-its-own-past):** An AI representative that works for several people across many projects keeps no history of its own (what it was asked, what it produced, which sources it used, how it was corrected), so each request meets a stranger; and what it does keep can reach an asker who may not see the project it came from.
+- **Ideals:**
+  - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
+  - **[One continuous representative](../../consciousness/SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
+- **Uses:** [Store and find cards](../../body/internal_context/card_store/README.md)
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
+- **Entry call:** `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})`
+- **Selected implementation:** **[File Recall](long_term_memory/SPECS.md#long-term-memoryfile_recall):** One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled.
+- **Metric:** **[Measure implementations on real cases](long_term_memory/SPECS.md#metric-for-remember-across-requests):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Track live objectives](objectives/README.md) (`live-objectives`)
+
+**Purpose:** Let the AI keep working toward a goal over many requests and know which objective a request serves.
+
+**Approach:** Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most.
+
+**Application question:** What are you working toward over many requests, and what shows each step is met?
+
+**Out of scope:** Turning a request into a metric (Metric Translation does that) nudging the Planner (Guidance does that) and deciding which milestones matter most to the person (Prioritization does that).
+
+- **Problems:**
+  - **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
+- **Ideals:**
+  - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
+- **Entry call:** `hubofhubs.run("live-objectives", '')`
+- **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](objectives/SPECS.md#live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
+- **Metric:** **[Measure implementations on real cases](objectives/SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Guide toward longer-term outcomes](guidance/README.md)** (solution with implementations): Keep the Planner pointed at the longer-term outcome without taking over the request.
+- **[Remember across requests](long_term_memory/README.md)** (solution with implementations): Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
+- **[Track live objectives](objectives/README.md)** (solution with implementations): Let the AI keep working toward a goal over many requests and know which objective a request serves.
+
+## Specification files
+
 - Specifications beside the code: [hubofhubs/intelligence/higher_mind/guidance](guidance/README.md), [hubofhubs/intelligence/higher_mind/long_term_memory](long_term_memory/README.md), [hubofhubs/intelligence/higher_mind/objectives](objectives/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
-
----
-
-## The full specifications
-
-### Problems
-
-- Long view lost between requests (`hprob-long-view-lost-between-requests`): In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Guidance: Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states. | `guidance` | Rule gate (`rule_gate`) | none yet |
-| Long-Term Memory: Keep dated records of what happened and recall them by relevance and recency. | `long-term-memory` | File recall (`file_recall`) | none yet |
-| Objectives: Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most. | `live-objectives` | Rolled-up hierarchy and word placement (`rolled_up`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| Rule gate | `guidance:rule_gate` | [hubofhubs/intelligence/higher_mind/guidance/nudging.py](guidance/nudging.py) |  |
-| Overlap only | `guidance:overlap_only` | [hubofhubs/intelligence/higher_mind/guidance/nudging.py](guidance/nudging.py) |  |
-| Always nudge | `guidance:always_nudge` | [hubofhubs/intelligence/higher_mind/guidance/nudging.py](guidance/nudging.py) |  |
-| File recall | `long-term-memory:file_recall` | [hubofhubs/intelligence/higher_mind/long_term_memory/recall.py](long_term_memory/recall.py) |  |
-| Card Store recall | `long-term-memory:card_store_recall` | [hubofhubs/intelligence/higher_mind/long_term_memory/recall.py](long_term_memory/recall.py) |  |
-| Recent window | `long-term-memory:recent_window` | [hubofhubs/intelligence/higher_mind/long_term_memory/recall.py](long_term_memory/recall.py) |  |
-| Rolled-up hierarchy and word placement | `live-objectives:rolled_up` | [hubofhubs/intelligence/higher_mind/objectives/hierarchy.py](objectives/hierarchy.py) |  |
-| Flat list | `live-objectives:flat_list` | [hubofhubs/intelligence/higher_mind/objectives/hierarchy.py](objectives/hierarchy.py) |  |
-| Next unmet milestone | `live-objectives:next_milestone` | [hubofhubs/intelligence/higher_mind/objectives/next_milestone.py](objectives/next_milestone.py) |  |
-
-### Metrics
-
-- Real measurement (`metric-planner-guidance`): Measure every implementation as it is truly used.; `esoi run guidance --impl rule_gate; esoi run guidance --impl overlap_only; esoi run guidance --impl always_nudge`
-- Real measurement (`metric-long-term-memory`): Measure every implementation as it is truly used.; `esoi run long_term_memory --impl file_recall; esoi run long_term_memory --impl card_store_recall; esoi run long_term_memory --impl recent_window`
-- Real measurement (`metric-live-objectives`): Measure every implementation as it is truly used.; `esoi run live_objectives --impl rolled_up; esoi run live_objectives --impl flat_list`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

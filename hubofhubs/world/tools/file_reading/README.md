@@ -1,41 +1,54 @@
-# File Reading
+# Read files within a folder
 
 **Purpose:** Read the files a task or a card builder needs, without leaving the folder it was given.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the outside and interaction with it](../../README.md) > [Using the tools of the outside world](../README.md) > File Reading
+Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Using the Tools of the Outside World](../README.md) > Read files within a folder
 
-Part of [Using the tools of the outside world](../README.md)
+Part of [Using the Tools of the Outside World](../README.md)
 
-## File Reading (`read-files`)
+## [Read files within a folder](README.md) (`read-files`)
 
-- Out of scope: Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
-- Delegates to: internal-context
-- Entry call: `hubofhubs.run("read-files", {'root': '.', 'paths': []})`
-- Selected implementation: Folder reader (`folder_reader`)
-- Metric: none yet
+**Approach:** List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
+
+**Application question:** What folder should be read, and what kinds of files in it?
+
+**Out of scope:** Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
+
+- **Problems:**
+  - **[Every product wires its own tools](../SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
+- **Ideals:**
+  - **[Swappable parts](../../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Used by:** [Give the AI a system's internal context](../../../body/internal_context/README.md), [Use the best tool of each category](../../SPECS.md#the-tools)
+- **Entry call:** `hubofhubs.run("read-files", {'root': '.', 'paths': []})`
+- **Selected implementation:** **[Folder Reader](SPECS.md#read-filesfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 - Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 215 more
 
-### Top implementations of File Reading
+### Top implementations of Read files within a folder
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Folder reader | `read-files:folder_reader` | Lists and reads the text files of one folder, never outside it, skipping what is not text or too large. | [`read_files.py`](read_files.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Folder Reader](SPECS.md#read-filesfolder_reader)** | `read-files:folder_reader` | Lists and reads the text files of one folder, never outside it, skipping what is not text or too large. | [`read_files.py`](read_files.py) | selected | none |
 
 ## Metrics
 
-- Real measurement (`metric-read-files`): Measure every implementation as it is truly used.
+- **[Measure implementations on real cases](SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Using the tools of the outside world](../README.md)
+- Intent: [Using the Tools of the Outside World](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

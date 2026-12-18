@@ -1,10 +1,12 @@
-# The form and internal context of a system
+# The Form and Internal Context of a System
 
 **Vision statement:** The AI system fits the particular system it lives in.
 
-Breadcrumb: [Top](../../esoi/README.md) > The form and internal context of a system
+Breadcrumb: [Top](../../esoi/README.md) > The Form and Internal Context of a System
 
-This sub-intent is an implementation of the solution `the-body` of its parent intent [`hub-of-hubs`](../../esoi/README.md). Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
+This sub-intent is an implementation of the solution `the-body` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
+
+Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
 
 ## How the solutions fit together
 
@@ -12,132 +14,218 @@ Body is the form of the system and the context that belongs to it, and it lets a
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Internal Context<br/><i>internal-context</i>"]
-    s1["Card Store<br/><i>card-store</i>"]
-    s1 -->|"The id of an added card, a card or nothing for an id, the cards matching a query or a tag, whether a delete removed one, and the count"| s0
+    s0["Give the AI a system's internal context<br/>(internal-context)"]
+    s1["Store and find cards<br/>(card-store)"]
+    s1 -->|"added_card_id, card, matching_cards, deleted, card_count"| s0
 ```
 
-## One level below
+## Code view
 
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
-- [Example Matching](example_matching/README.md) (solution with implementations): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
-- [Hands](hands/README.md) (solution with implementations): Make the integrations a system already depends on accessible to the AI and actually used.
-- [Intake Sources](intake_sources/README.md) (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
-- [Internal Context](internal_context/README.md) (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
-- [Muscle Memory](muscle_memory/README.md) (solution with implementations): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})` | Vote of the nearest three (`voted_examples`) | none yet |
-| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | `hubofhubs.run("hands", '')` | Declared and used (`declared_and_used`) | none yet |
-| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})` | Folder of queued requests (`folder_queue`) | none yet |
-| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | `hubofhubs.run("internal-context", 'rust release')` | Declared sources, cards kept and built from files (`composition`) | none yet |
-| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})` | Declared operations by wording (`declared_operations`) | none yet |
-| Card Store: Store each card under its id and search by every word of the query. | `card-store` | `hubofhubs.run("card-store", 'rust release')` | Local card store (`local_card_store`) | none yet |
+```python
+candidates, report, misses, confused_label_pairs, thin_labels, labeled_logged_requests, reworded_requests = example_matching(request, labeled_examples, vector_search, embedder, test_requests, logged_requests, label_purposes, candidate_limit=candidate_limit)
+integration_status = hands(declared_integrations)
+declared_sources, waiting_requests = intake_sources(source_name, read_limit=read_limit)
+declared_sources, matching_cards, readable_items, run_record_id = internal_context(query, cards_to_keep, data_declaration, read_limit=read_limit, run_list_limit=run_list_limit)
+carried_out_operation, held_operation, missing_value_question, not_practiced = muscle_memory(request, declared_operations, step_runner, confirmation_candidates=confirmation_candidates, approval_mode=approval_mode)
+added_card_id, card, matching_cards, deleted, card_count = card_store(card, card_id, query, tag, store_location=store_location, search_limit=search_limit)
+```
 
 ## Problems and ideals
 
 **Problems**
 
-- System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
-- A request is matched to examples with nothing measured (`hprob-request-matched-to-examples-unmeasured`): A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
-- App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
-- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
-- Enduring integrations unused (`hprob-enduring-integrations-unused`): A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
-- A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`): A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
+- **[System context not declared](SPECS.md#hprob-system-context-not-declared):** A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
+- **[A request is matched to examples with nothing measured](example_matching/SPECS.md#hprob-request-matched-to-examples-unmeasured):** A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
+- **[App connections rebuilt by every product](hands/SPECS.md#hp7):** Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
+- **[One integration needs several hubs](hands/SPECS.md#hprob-one-integration-needs-several-hubs):** An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
+- **[Enduring integrations unused](hands/SPECS.md#hprob-enduring-integrations-unused):** A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+- **[A common request is planned from scratch each time](muscle_memory/SPECS.md#hprob-common-request-replanned-each-time):** A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 
 **Ideals**
 
-- A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
-- Dependable candidates (`hideal-dependable-candidates`): The label a request asks for is among the few candidates nearest it in meaning.
-- Every connected app fully usable (`hideal-hubs-combined-per-integration`): Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
-- Enduring integrations reach the AI (`hideal-enduring-integrations-reach-the-ai`): The integrations a system already governs are accessible to the AI and used by it.
-- A common request runs its practiced operation (`hideal-a-common-request-runs-its-practiced-operation`): A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
+- **[A system offers its own context](SPECS.md#hideal-a-system-offers-its-own-context):** The AI can draw on everything a system knows, in any system, without code written for that system.
+- **[Dependable candidates](example_matching/SPECS.md#hideal-dependable-candidates):** The label a request asks for is among the few candidates nearest it in meaning.
+- **[Every connected app fully usable](hands/SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
+- **[Enduring integrations reach the AI](hands/SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
+- **[A common request runs its practiced operation](muscle_memory/SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-example-matching`): Measure every implementation as it is truly used.: leader `voted_examples`, 94 of 96 cases
-- Real measurement (`metric-hands-integrations-used`): Measure every implementation as it is truly used.: leader `declared_and_used`, 8 of 8 cases
-- Real measurement (`metric-intake-sources`): Measure every implementation as it is truly used.
-- Real measurement (`metric-internal-context`): Measure every implementation as it is truly used.
-- Real measurement (`metric-muscle-memory`): Measure every implementation as it is truly used.: leader `declared_operations`, 20 of 20 cases
-- Real measurement (`metric-card-store`): Measure every implementation as it is truly used.: leader `local_card_store`, 35 of 35 cases
+### [Match requests to labeled examples](example_matching/README.md) (`example-matching`)
 
-## Where to go next
+**Purpose:** Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 
-- Parent intent: [The best parts for AI intelligence, assembled and proven](../../esoi/README.md)
-- Repository: [top README](../../README.md)
+**Approach:** Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them.
+
+**Application question:** What do people ask your system for, and where are the requests they have already made?
+
+**Out of scope:** Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
+
+- **Problems:**
+  - **[A request is matched to examples with nothing measured](example_matching/SPECS.md#hprob-request-matched-to-examples-unmeasured):** A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
+- **Ideals:**
+  - **[Dependable candidates](example_matching/SPECS.md#hideal-dependable-candidates):** The label a request asks for is among the few candidates nearest it in meaning.
+- **Used by:** [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#example-matchingvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
+- **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Make integrations accessible to the AI](hands/README.md) (`hands`)
+
+**Purpose:** Make the integrations a system already depends on accessible to the AI and actually used.
+
+**Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
+
+**Application question:** What outside services does your system depend on, and what should the AI be able to use?
+
+**Out of scope:** Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
+
+- **Problems:**
+  - **[App connections rebuilt by every product](hands/SPECS.md#hp7):** Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
+  - **[Enduring integrations unused](hands/SPECS.md#hprob-enduring-integrations-unused):** A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+  - **[Parts not compared on the job at hand](../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[One integration needs several hubs](hands/SPECS.md#hprob-one-integration-needs-several-hubs):** An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
+- **Ideals:**
+  - **[One-step assembly](../SPECS.md#hi2):** Anyone gets a working system from the best parts without writing glue code.
+  - **[Enduring integrations reach the AI](hands/SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
+  - **[Every connected app fully usable](hands/SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
+- **Used by:** [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("hands", '')`
+- **Selected implementation:** **[Declared and Used](hands/SPECS.md#handsdeclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
+- **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Declare and read request sources](intake_sources/README.md) (`intake-sources`)
+
+**Purpose:** Let a system say where its requests come from and read them, without the hub being written for that system.
+
+**Approach:** Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
+
+**Application question:** What places do your system's requests come from, and how many should be read at once?
+
+**Out of scope:** Deciding who a request is from and what to do with it (Request Intake and the flow do that) and reading or writing the system's other data (Internal Context does that).
+
+- **Problems:**
+  - **[Requests from unseen places](../consciousness/SPECS.md#hprob-requests-come-from-places-the-system-cannot-see):** People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
+  - **[System context not declared](SPECS.md#hprob-system-context-not-declared):** A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
+- **Ideals:**
+  - **[Every request taken in once](../consciousness/SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
+- **Used by:** [Take in requests once](../consciousness/request_intake/README.md), [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
+- **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#intake-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
+- **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Give the AI a system's internal context](internal_context/README.md) (`internal-context`)
+
+**Purpose:** Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
+
+**Approach:** Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
+
+**Application question:** What do you want to look up in your system's own data, and does each source belong to the system or to a person?
+
+**Out of scope:** Reading or writing files and operations (World tools do that), retaining or recalling memories (Long-Term Memory does that), choosing the context a request needs (Subconscious does that) and proposing cards from files (Cards From Files does that).
+
+- **Problems:**
+  - **[System context not declared](SPECS.md#hprob-system-context-not-declared):** A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
+- **Ideals:**
+  - **[A system offers its own context](SPECS.md#hideal-a-system-offers-its-own-context):** The AI can draw on everything a system knows, in any system, without code written for that system.
+- **Uses:** [Store and find cards](internal_context/card_store/README.md), [Read files within a folder](../world/tools/file_reading/README.md)
+- **Used by:** [Surface useful information unasked](../intelligence/subconscious/intuition/README.md), [Fit the hub to a system](../README.md), [Prepare information for the Mind](../intelligence/SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("internal-context", 'rust release')`
+- **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
+- **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Answer requests with practiced operations](muscle_memory/README.md) (`muscle-memory`)
+
+**Purpose:** Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
+
+**Approach:** Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind.
+
+**Application question:** What requests does your system get every day, and what does it already do for each?
+
+**Out of scope:** Running a step (the system's own governed path does that, with its consent and guards), anything a request asks beyond one practiced operation (the Mind does that), and saying where a system's data lives or where its requests arrive.
+
+- **Problems:**
+  - **[A common request is planned from scratch each time](muscle_memory/SPECS.md#hprob-common-request-replanned-each-time):** A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
+- **Ideals:**
+  - **[A common request runs its practiced operation](muscle_memory/SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
+- **Used by:** [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#muscle-memorydeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
+- **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Store and find cards](internal_context/card_store/README.md) (`card-store`)
+
+**Purpose:** Keep cards and find them again.
+
+**Approach:** Store each card under its id and search by every word of the query.
+
+**Application question:** Where should your cards be kept, and what do you want to save or look up in them?
+
+**Out of scope:** Building the cards from files (Cards From Files does that) and choosing which cards a request needs (the Context Retriever does that).
+
+- **Problems:**
+  - **[Parts not compared on the job at hand](../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Parts not judged by what they add to the whole](../SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+  - **[System context not declared](SPECS.md#hprob-system-context-not-declared):** A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
+- **Ideals:**
+  - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Used by:** [Give the AI a system's internal context](internal_context/README.md), [Remember across requests](../intelligence/higher_mind/long_term_memory/README.md), [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("card-store", 'rust release')`
+- **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#card-storelocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
+- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Match requests to labeled examples](example_matching/README.md)** (solution with implementations): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
+- **[Make integrations accessible to the AI](hands/README.md)** (solution with implementations): Make the integrations a system already depends on accessible to the AI and actually used.
+- **[Declare and read request sources](intake_sources/README.md)** (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
+- **[Give the AI a system's internal context](internal_context/README.md)** (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
+- **[Answer requests with practiced operations](muscle_memory/README.md)** (solution with implementations): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
+
+## Specification files
+
 - Specifications beside the code: [hubofhubs/body/example_matching](example_matching/README.md), [hubofhubs/body/hands](hands/README.md), [hubofhubs/body/intake_sources](intake_sources/README.md), [hubofhubs/body/internal_context](internal_context/README.md), [hubofhubs/body/muscle_memory](muscle_memory/README.md), [hubofhubs/body/internal_context/card_store](internal_context/card_store/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- System context not declared (`hprob-system-context-not-declared`): A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
-- A request is matched to examples with nothing measured (`hprob-request-matched-to-examples-unmeasured`): A product matches a person's request to labeled example requests by nearness in meaning, yet whether the right label is among the candidates stays unknown until a person is served wrongly.
-- App connections rebuilt by every product (`HP7`): Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
-- One integration needs several hubs (`hprob-one-integration-needs-several-hubs`): An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
-- Enduring integrations unused (`hprob-enduring-integrations-unused`): A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
-- A common request is planned from scratch each time (`hprob-common-request-replanned-each-time`): A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
-
-### Ideals
-
-- A system offers its own context (`hideal-a-system-offers-its-own-context`): The AI can draw on everything a system knows, in any system, without code written for that system.
-- Dependable candidates (`hideal-dependable-candidates`): The label a request asks for is among the few candidates nearest it in meaning.
-- Every connected app fully usable (`hideal-hubs-combined-per-integration`): Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
-- Enduring integrations reach the AI (`hideal-enduring-integrations-reach-the-ai`): The integrations a system already governs are accessible to the AI and used by it.
-- A common request runs its practiced operation (`hideal-a-common-request-runs-its-practiced-operation`): A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Example Matching: Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them. | `example-matching` | Vote of the nearest three (`voted_examples`) | none yet |
-| Hands: Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused. | `hands` | Declared and used (`declared_and_used`) | none yet |
-| Intake Sources: Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue. | `intake-sources` | Folder of queued requests (`folder_queue`) | none yet |
-| Internal Context: Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store. | `internal-context` | Declared sources, cards kept and built from files (`composition`) | none yet |
-| Muscle Memory: Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind. | `muscle-memory` | Declared operations by wording (`declared_operations`) | none yet |
-| Card Store: Store each card under its id and search by every word of the query. | `card-store` | Local card store (`local_card_store`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| One nearest example | `example-matching:nearest_example` | [hubofhubs/body/example_matching/nearest_example.py](example_matching/nearest_example.py) |  |
-| Vote of the nearest three | `example-matching:voted_examples` | [hubofhubs/body/example_matching/voted_examples.py](example_matching/voted_examples.py) |  |
-| Nearest example over masked requests | `example-matching:masked_examples` | [hubofhubs/body/example_matching/masked_examples.py](example_matching/masked_examples.py) |  |
-| Plain and masked rankings fused | `example-matching:fused_masked_examples` | [hubofhubs/body/example_matching/masked_examples.py](example_matching/masked_examples.py) |  |
-| Declaration only | `hands:declaration_only` | [hubofhubs/body/hands/integrations.py](hands/integrations.py) |  |
-| Declared and used | `hands:declared_and_used` | [hubofhubs/body/hands/integrations.py](hands/integrations.py) |  |
-| Folder of queued requests | `intake-sources:folder_queue` | [hubofhubs/body/intake_sources/queue.py](intake_sources/queue.py) |  |
-| Declared sources, cards kept and built from files | `internal-context:composition` | [hubofhubs/body/internal_context/flow.py](internal_context/flow.py) |  |
-| Declared operations by wording | `muscle-memory:declared_operations` | [hubofhubs/body/muscle_memory/declared_operations.py](muscle_memory/declared_operations.py) |  |
-| Nearest labeled examples | `muscle-memory:labeled_examples` | [hubofhubs/body/muscle_memory/labeled_examples.py](muscle_memory/labeled_examples.py) |  |
-| Candidates confirmed by a model | `muscle-memory:confirmed_recall` | [hubofhubs/body/muscle_memory/confirmed_recall.py](muscle_memory/confirmed_recall.py) |  |
-| Confirmed operation carried out directly | `muscle-memory:carried_out` | [hubofhubs/body/muscle_memory/carried_out.py](muscle_memory/carried_out.py) |  |
-| Local card store | `card-store:local_card_store` | [hubofhubs/body/internal_context/card_store/cardstore.py](internal_context/card_store/cardstore.py) |  |
-
-### Metrics
-
-- Real measurement (`metric-example-matching`): Measure every implementation as it is truly used.; `esoi run example_matching --impl nearest_example`
-- Real measurement (`metric-hands-integrations-used`): Measure every implementation as it is truly used.; `esoi run hands --impl declared_and_used; esoi run hands --impl declaration_only`
-- Real measurement (`metric-intake-sources`): Measure every implementation as it is truly used.; `python3 -m pytest tests/test_intake.py`
-- Real measurement (`metric-internal-context`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-muscle-memory`): Measure every implementation as it is truly used.; `esoi run muscle_memory --impl declared_operations`
-- Real measurement (`metric-card-store`): Measure every implementation as it is truly used.; `esoi run card_store --impl local_card_store`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

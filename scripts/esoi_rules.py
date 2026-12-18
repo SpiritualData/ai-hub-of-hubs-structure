@@ -18,6 +18,12 @@ from esoi import RuleContext as Context
 
 FINDINGS = "hub_findings.csv"
 
+try:   # the esoi command run in this repository ranks specifications with the hub's ranking (problems first, then ideals), as an installed hub does for every importer
+    from hubofhubs.intelligence.subconscious.spec_search.ranking import adopt_ranking
+    adopt_ranking()
+except ImportError:
+    pass
+
 
 def read_findings(root) -> List[dict]:
     import csv

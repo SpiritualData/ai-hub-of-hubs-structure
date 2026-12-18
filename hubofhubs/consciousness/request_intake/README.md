@@ -1,41 +1,55 @@
-# Request Intake
+# Take in requests once
 
 **Purpose:** Take in every request a person makes, once, from wherever the system listens.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the humans the system works with](../README.md) > Request Intake
+Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Take in requests once
 
-Part of [Adapting to the humans the system works with](../README.md)
+Part of [Adapting to the Humans the System Works with](../README.md)
 
-## Request Intake (`request-intake`)
+## [Take in requests once](README.md) (`request-intake`)
 
-- Out of scope: Where requests come from (Body's Intake Sources define the adapters), answering them (the flow does that) and what each person is allowed (Representatives do that).
-- Delegates to: intake-sources, representatives
-- Entry call: `hubofhubs.run("request-intake", {'person': ''})`
-- Selected implementation: Every declared source (`every_declared_source`)
-- Metric: none yet
+**Approach:** For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow.
+
+**Application question:** Where do people make requests to your system, and whose requests do you want read?
+
+**Out of scope:** Where requests come from (Body's Intake Sources define the adapters), answering them (the flow does that) and what each person is allowed (Representatives do that).
+
+- **Problems:**
+  - **[Requests from unseen places](../SPECS.md#hprob-requests-come-from-places-the-system-cannot-see):** People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
+- **Ideals:**
+  - **[Every request taken in once](../SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
+- **Uses:** [Declare and read request sources](../../body/intake_sources/README.md)
+- **Used by:** [Align with the people served](../../README.md)
+- **Entry call:** `hubofhubs.run("request-intake", {'person': ''})`
+- **Selected implementation:** **[Every Declared Source](SPECS.md#request-intakeevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../ai_session_experience/acp_agent/tests/test_acp_agent.py) and 191 more
 
-### Top implementations of Request Intake
+### Top implementations of Take in requests once
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-take-in-requests-once)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Every declared source | `request-intake:every_declared_source` | Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order. | [`intake.py`](intake.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Every Declared Source](SPECS.md#request-intakeevery_declared_source)** | `request-intake:every_declared_source` | Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order. | [`intake.py`](intake.py) | selected | [Declare and read request sources](../../body/intake_sources/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-request-intake`): Measure every implementation as it is truly used.
+- **[Measure implementations on real cases](SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Adapting to the humans the system works with](../README.md)
+- Intent: [Adapting to the Humans the System Works with](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

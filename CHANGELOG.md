@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Follows the ESOI library's restructure of 2026-12-17 (template 12, `delegates_to`, `change_driver` and rule S48 retired, a measuring hierarchy, Word ranking removed, names as verb phrases, interface fields as `name (description)` items).
+
+- **The hub owns the ranking of specifications.** `hubofhubs/intelligence/subconscious/spec_search/ranking.py` is the hub's implementation of ESOI's Specification search and of the ranking Solution consideration lists candidates by: the lexical and dense rankings fused by the Context Retriever's reciprocal rank fusion, then each specification ordered by the similarity of the problems it links to first and of its ideals second. Importing `hubofhubs` (or running `esoi` in this repository, through the plugin) adopts it, so the library's `RankingNotAdopted` no longer reaches hub users. Relevant Solutions, which relied on ESOI's word ranking, works again; its gate threshold was derived again by its own rule (10, from 88).
+- **Names.** 295 renames (72 solutions as sentence-case verb phrases, 208 implementations and 15 intents in title case), ids unchanged; recorded in `esoi/corrections.csv` as AI corrections.
+- **Interface fields** are `name (description)` items; `delegates_to` and `change_driver` are gone from the records, and what a part hands work to is read from its implementations' `uses_solution_ids` (a row that still carries the column is read as it says).
+- **Measuring Solutions.** The Measuring Methods sub-intent of Integrity is the hub's measuring hierarchy, mirroring ESOI's; Built World moves into it from World.
+
 ## 0.7.11 (2026-12-16)
 
 Still pins esoi v0.16.0. Released so quest-ai-runner v0.7.13 can import what it needs from `hubofhubs.api`.

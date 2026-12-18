@@ -1,7 +1,7 @@
 """Solution workers: the hub's own sub-agents, arranged as the hierarchy of the solutions being worked on, with no model call of its own.
 
 Role: work is specified as solutions, each with its own specifications, a metric and milestones, and a solution delegates to child solutions
-(``delegates_to``). Handing a task to ad hoc sub-agents with ad hoc briefs loses that structure. ``work_solution`` follows it instead: one worker
+(the solutions its implementations use). Handing a task to ad hoc sub-agents with ad hoc briefs loses that structure. ``work_solution`` follows it instead: one worker
 per solution, each briefed only with its own solution's frame and the one line its parent hands down (the parent's frame and the siblings' output
 never reach it, which is the isolation), each with its own done-standard (the solution's next milestone not yet met) checked by something other
 than the worker. Children go first, in parallel up to ``width``, and report up compactly (``SolutionReport.compact``); the parent then does its own
@@ -80,14 +80,17 @@ class Counter:
 
 
 def delegates_of(records: Any) -> Callable[[str, str], List[str]]:
-    """A ``children`` callable from the hub's own specifications: the ids a solution row names in ``delegates_to`` (``none`` and ids the specifications do not know
-    left out), whatever the task; a consumer that filters by relevance supplies its own. ``records`` is a records root or a network."""
+    """A ``children`` callable from the hub's own specifications: the solutions a solution's implementations use (``delegates`` in role understanding: a row that still carries a ``delegates_to``
+    column is read as it says; ``none`` and ids the specifications do not know are left out), whatever the task; a consumer that filters by relevance supplies its own. ``records`` is a records root or a network."""
     from esoi import split_ids
     from hubofhubs.intelligence.subconscious.relevant_solutions.network import network_of
     net = network_of(records)
 
     def children(solution_id: str, task: str = "") -> List[str]:
-        return [c for c in split_ids(net.row(solution_id).get("delegates_to", "")) if c != "none" and net.has(c)]
+        row = net.row(solution_id)
+        if "delegates_to" in row:
+            return [c for c in split_ids(row.get("delegates_to", "")) if c != "none" and net.has(c)]
+        return [c for c in net.prompts.dependencies_of(net.net, solution_id) if net.has(c)]
     return children
 
 

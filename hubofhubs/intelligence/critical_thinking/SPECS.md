@@ -1,36 +1,36 @@
 # Specifications of critical_thinking
 
-**Holding a request to a measure by reasoned judgement**
+**Holding a Request to a Measure by Reasoned Judgement**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [How the AI processes information](../SPECS.md#intelligence)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [How the AI Processes Information](../SPECS.md#intelligence)
 
 ## Intent
 
 ### critical_thinking
 
-<!-- esoi-base: name=3a3b8494 vision_statement=641779e0 implements=4a87aa2f opportunities=762b3b73 artifacts=816ec755 disadvantages=fdc252da advantages=e0eab558 description=8d8fe639 solution_coherence=21b32bc8 -->
+<!-- esoi-base: name=313a2bc6 vision_statement=641779e0 opportunities=762b3b73 solution_coherence=21b32bc8 implements=4a87aa2f artifacts=816ec755 disadvantages=fdc252da advantages=e0eab558 description=8d8fe639 -->
 
-**Name**: Holding a request to a measure by reasoned judgement
+**Name:** Holding a Request to a Measure by Reasoned Judgement
 
-**Vision statement**: Every request is held to a measure until its goal is met, by judgements reasoned to hold.
+**Vision statement:** Every request is held to a measure until its goal is met, by judgements reasoned to hold.
 
-**Implements**: [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+**Opportunities:** Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
 
-**Opportunities**: Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
+**Solution coherence:** Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
 
-**Artifacts**:
+**Implements:** [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
+
+**Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/flow.py](flow.py)
 
-**Disadvantages**: Only the evidence check has an arm. No step weighs a judgement on the critical-thinking scale yet, and Approach Choice is adopted but not yet called.
+**Disadvantages:** Only the evidence check has an arm. No step weighs a judgement on the critical-thinking scale yet, and Approach Choice is adopted but not yet called.
 
-**Advantages**: The flow is real code and reports what has no arm.
+**Advantages:** The flow is real code and reports what has no arm.
 
-**Description**: Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
+**Description:** Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
 
-**Solution coherence**: Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
-
-> Not filled in (add a line such as `**Solution diagram**: text` to fill one): Solution diagram.
+> Not filled in (add a line such as `**Solution diagram:** text` to fill one): Solution diagram.
 
 ## Problems
 
@@ -38,129 +38,129 @@
 
 <!-- esoi-base: name=d56dd76d description=b16f8f39 who_has_it=0a301efc significance=30d43c28 impediment=9ce53e01 workarounds=a85a6644 solution_ids=6cc646e3 ideal_ids=bd0f7f38 parent_problem_ids=65c534e6 -->
 
-**Name**: Goal not turned into a metric
+**Name:** Goal not turned into a metric
 
-**Description**: Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
+**Description:** Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
 
-**Who has it**: Anyone who asks an AI for a result.
+**Who has it:** Anyone who asks an AI for a result.
 
-**Significance**: Without a target, the AI stops when its own answer looks finished to it.
+**Significance:** Without a target, the AI stops when its own answer looks finished to it.
 
-**Impediment**: Requests state intent in words, and success depends on the person and the goal above it.
+**Impediment:** Requests state intent in words, and success depends on the person and the goal above it.
 
-**Workarounds**: A final check by the same model that did the work.
+**Workarounds:** A final check by the same model that did the work.
 
-**Solution ids**:
-- [metric-translation](metric_translation/SPECS.md#metric-translation) (Metric Translation)
-- [goal-completion](goal_completion/SPECS.md#goal-completion) (Goal Completion)
-- [esoi-application](esoi_application/SPECS.md#esoi-application) (ESOI Application)
-- [metric-upkeep](metric_upkeep/SPECS.md#metric-upkeep) (Metric Upkeep)
+**Solution ids:**
+- [metric-translation](metric_translation/SPECS.md#metric-translation) (Translate success into metrics)
+- [goal-completion](goal_completion/SPECS.md#goal-completion) (Check goal completion)
+- [esoi-application](esoi_application/SPECS.md#esoi-application) (Apply changes to ESOI specifications)
+- [metric-upkeep](metric_upkeep/SPECS.md#metric-upkeep) (Keep milestones measurable)
 
-**Ideal ids**:
+**Ideal ids:**
 - [hideal-every-request-has-a-target](#hideal-every-request-has-a-target) (Every request has a target)
 
-**Parent problem ids**:
+**Parent problem ids:**
 - [HP5](../../SPECS.md#hp5) (Parts not judged by what they add to the whole)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
 
 ### hprob-answer-sent-while-goal-unmet
 
 <!-- esoi-base: name=686398fe description=15085fca who_has_it=0a301efc significance=52cf3d78 impediment=3d5a7da3 workarounds=635f802a solution_ids=4a87aa2f ideal_ids=071a7a63 parent_problem_ids=65c534e6 -->
 
-**Name**: Answer sent while the goal is unmet
+**Name:** Answer sent while the goal is unmet
 
-**Description**: A draft that does not meet the goal condition is sent as final after one pass, or gives the work back to the person, although means that could meet it were never tried.
+**Description:** A draft that does not meet the goal condition is sent as final after one pass, or gives the work back to the person, although means that could meet it were never tried.
 
-**Who has it**: Anyone who asks an AI for a result.
+**Who has it:** Anyone who asks an AI for a result.
 
-**Significance**: The person must do work the AI could have done, or concludes it cannot, and asks again.
+**Significance:** The person must do work the AI could have done, or concludes it cannot, and asks again.
 
-**Impediment**: Whether means remain, whether the remaining work is short enough to wait for, and whether a try is safe are different facts, and a write must never be repeated.
+**Impediment:** Whether means remain, whether the remaining work is short enough to wait for, and whether a try is safe are different facts, and a write must never be repeated.
 
-**Workarounds**: A single regenerate pass with the same material, and a question to the person.
+**Workarounds:** A single regenerate pass with the same material, and a question to the person.
 
-**Solution ids**:
-- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+**Solution ids:**
+- [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
-**Ideal ids**:
+**Ideal ids:**
 - [hideal-a-goal-is-pursued-until-met-or-honestly-reported](#hideal-a-goal-is-pursued-until-met-or-honestly-reported) (A goal is pursued until met or honestly reported)
 
-**Parent problem ids**:
+**Parent problem ids:**
 - [HP5](../../SPECS.md#hp5) (Parts not judged by what they add to the whole)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints.
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
 
 ### hprob-solution-skipped-or-judged-broadly
 
 <!-- esoi-base: name=476f91d5 description=5e053656 who_has_it=ab90ba32 significance=b5b9f6f2 impediment=ebd6ee27 workarounds=191fa4b2 solution_ids=9336567f ideal_ids=46e4c6e7 -->
 
-**Name**: Solution skipped or judged broadly
+**Name:** Solution skipped or judged broadly
 
-**Description**: Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
+**Description:** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
 
-**Who has it**: Anyone whose AI acts on a system described by ESOI records.
+**Who has it:** Anyone whose AI acts on a system described by ESOI records.
 
-**Significance**: What a solution's own records hold (a measured loss, a milestone, a lesson) is missed, so the AI repeats a known mistake or breaks how parts combine.
+**Significance:** What a solution's own records hold (a measured loss, a milestone, a lesson) is missed, so the AI repeats a known mistake or breaks how parts combine.
 
-**Impediment**: Which solutions a request concerns is a classification of its own, and giving each one its own pass costs more calls.
+**Impediment:** Which solutions a request concerns is a classification of its own, and giving each one its own pass costs more calls.
 
-**Workarounds**: One prompt with the whole records tree, or retrieval of records by similarity with no pass per solution.
+**Workarounds:** One prompt with the whole records tree, or retrieval of records by similarity with no pass per solution.
 
-**Solution ids**:
-- [solution-passes](solution_passes/SPECS.md#solution-passes) (Solution Passes)
-- [relevant-solutions](../subconscious/relevant_solutions/SPECS.md#relevant-solutions) (Relevant Solutions)
+**Solution ids:**
+- [solution-passes](solution_passes/SPECS.md#solution-passes) (Pass requests through every relevant solution)
+- [relevant-solutions](../subconscious/relevant_solutions/SPECS.md#relevant-solutions) (Find relevant solutions)
 
-**Ideal ids**:
+**Ideal ids:**
 - [hideal-each-solution-considered-on-its-own-records](#hideal-each-solution-considered-on-its-own-records) (Each solution considered on its own records)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids.
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent problem ids.
 
 ### hprob-reply-ignores-the-structure-held
 
 <!-- esoi-base: name=1c5c1d5c description=1f970fb8 who_has_it=93a8032d significance=8e2c752f impediment=4b34d9b5 workarounds=a8d3c835 solution_ids=af0ddf07 ideal_ids=ae8b2816 -->
 
-**Name**: Reply ignores the structure held
+**Name:** Reply ignores the structure held
 
-**Description**: A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
+**Description:** A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
 
-**Who has it**: Anyone who asks an AI for help with something that matters to them.
+**Who has it:** Anyone who asks an AI for help with something that matters to them.
 
-**Significance**: Without it every conversation starts over, an option is never tested against a measure, and the person stays uncertain or overwhelmed where a small amount of structure would give confidence.
+**Significance:** Without it every conversation starts over, an option is never tested against a measure, and the person stays uncertain or overwhelmed where a small amount of structure would give confidence.
 
-**Impediment**: Many turns need no structure at all (small talk, a quick fact, a readback), the person may not know the framework, and an offer that is too eager, repeats a declined one or duplicates a record already held is worse than none.
+**Impediment:** Many turns need no structure at all (small talk, a quick fact, a readback), the person may not know the framework, and an offer that is too eager, repeats a declined one or duplicates a record already held is worse than none.
 
-**Workarounds**: A longer general instruction to the writer to mention goals and measures, which lengthens every reply, and a question back asking the person to write the structure themselves.
+**Workarounds:** A longer general instruction to the writer to mention goals and measures, which lengthens every reply, and a question back asking the person to write the structure themselves.
 
-**Solution ids**:
-- [structure-in-conversation](structure_in_conversation/SPECS.md#structure-in-conversation) (Structure in conversation)
+**Solution ids:**
+- [structure-in-conversation](structure_in_conversation/SPECS.md#structure-in-conversation) (Ground conversations in structure)
 
-**Ideal ids**:
+**Ideal ids:**
 - [hideal-a-reply-builds-on-the-structure-held](#hideal-a-reply-builds-on-the-structure-held) (A reply builds on the structure held)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Parent problem ids.
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent problem ids.
 
 ### hprob-judgements-by-impression
 
 <!-- esoi-base: name=65b9debf description=73ea47b6 who_has_it=7824b696 significance=7058a3ad impediment=359dc510 solution_ids=4a87aa2f ideal_ids=66508d9f -->
 
-**Name**: Judgements made by impression
+**Name:** Judgements made by impression
 
-**Description**: The AI takes an approach, proposes alternatives, keeps a decision or calls a goal met because it seems right, with no stated likelihood, so a confident mistake looks the same as a well-founded call and outcomes teach nothing about which reasoning holds.
+**Description:** The AI takes an approach, proposes alternatives, keeps a decision or calls a goal met because it seems right, with no stated likelihood, so a confident mistake looks the same as a well-founded call and outcomes teach nothing about which reasoning holds.
 
-**Who has it**: A person who acts on the AI's calls, and the system, which cannot learn which of its reasoning holds.
+**Who has it:** A person who acts on the AI's calls, and the system, which cannot learn which of its reasoning holds.
 
-**Significance**: Every later step builds on these calls; a wrong one stated as certain is acted on and repeated.
+**Significance:** Every later step builds on these calls; a wrong one stated as certain is acted on and repeated.
 
-**Impediment**: A stated likelihood needs reasons in defined parts and recorded outcomes to test it, and neither existed.
+**Impediment:** A stated likelihood needs reasons in defined parts and recorded outcomes to test it, and neither existed.
 
-**Solution ids**:
-- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+**Solution ids:**
+- [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
-**Ideal ids**:
+**Ideal ids:**
 - [hideal-reasoned-calibrated-judgement](#hideal-reasoned-calibrated-judgement) (Reasoned, calibrated judgement)
 
-> Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Workarounds, Parent problem ids.
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Workarounds, Parent problem ids.
 
 ## Ideals
 
@@ -168,104 +168,104 @@
 
 <!-- esoi-base: name=f19e343f principle=ce09cb99 state_description=84b45d5a hints_of_measurement=1c57e93c problem_ids=e761637b solution_ids=85f0a6cf parent_ideal_ids=1293bc8f -->
 
-**Name**: Every request has a target
+**Name:** Every request has a target
 
-**Principle**: For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
+**Principle:** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
 
-**State description**: The AI knows when a goal is met and how far it is.
+**State description:** The AI knows when a goal is met and how far it is.
 
-**Hints of measurement**: Requests with a named metric and target.
+**Hints of measurement:** Requests with a named metric and target.
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-goal-not-turned-into-a-metric](#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 
-**Solution ids**:
-- [esoi-application](esoi_application/SPECS.md#esoi-application) (ESOI Application)
-- [goal-completion](goal_completion/SPECS.md#goal-completion) (Goal Completion)
-- [metric-translation](metric_translation/SPECS.md#metric-translation) (Metric Translation)
-- [metric-upkeep](metric_upkeep/SPECS.md#metric-upkeep) (Metric Upkeep)
+**Solution ids:**
+- [esoi-application](esoi_application/SPECS.md#esoi-application) (Apply changes to ESOI specifications)
+- [goal-completion](goal_completion/SPECS.md#goal-completion) (Check goal completion)
+- [metric-translation](metric_translation/SPECS.md#metric-translation) (Translate success into metrics)
+- [metric-upkeep](metric_upkeep/SPECS.md#metric-upkeep) (Keep milestones measurable)
 
-**Parent ideal ids**:
+**Parent ideal ids:**
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
 
 ### hideal-a-goal-is-pursued-until-met-or-honestly-reported
 
 <!-- esoi-base: name=30185bcb principle=9899a0c6 state_description=a4bcb577 hints_of_measurement=b4f2fe32 problem_ids=8de9032d solution_ids=4a87aa2f parent_ideal_ids=1293bc8f -->
 
-**Name**: A goal is pursued until met or honestly reported
+**Name:** A goal is pursued until met or honestly reported
 
-**Principle**: A request is worked on until its goal is met, and when it cannot be, the person is told exactly what was tried and what is missing.
+**Principle:** A request is worked on until its goal is met, and when it cannot be, the person is told exactly what was tried and what is missing.
 
-**State description**: No draft is sent as final while untried means could meet its goal, long work is announced as still going, and an unmet goal comes with its account.
+**State description:** No draft is sent as final while untried means could meet its goal, long work is announced as still going, and an unmet goal comes with its account.
 
-**Hints of measurement**: Scripted unmet goals: met after a replan, announced once, or reported with what was tried.
+**Hints of measurement:** Scripted unmet goals: met after a replan, announced once, or reported with what was tried.
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-answer-sent-while-goal-unmet](#hprob-answer-sent-while-goal-unmet) (Answer sent while the goal is unmet)
 
-**Solution ids**:
-- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+**Solution ids:**
+- [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
-**Parent ideal ids**:
+**Parent ideal ids:**
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
 
 ### hideal-each-solution-considered-on-its-own-records
 
 <!-- esoi-base: name=d3c7a30c principle=41c3a418 state_description=f34ce147 hints_of_measurement=f09d7eb5 problem_ids=79f5c2f6 solution_ids=9336567f -->
 
-**Name**: Each solution considered on its own records
+**Name:** Each solution considered on its own records
 
-**Principle**: Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
+**Principle:** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
 
-**State description**: No answer contradicts what a relevant solution's records already hold, and no level of the hierarchy is skipped.
+**State description:** No answer contradicts what a relevant solution's records already hold, and no level of the hierarchy is skipped.
 
-**Hints of measurement**: On cases whose answer depends on a record, the record reaches the right pass and the verdict follows it.
+**Hints of measurement:** On cases whose answer depends on a record, the record reaches the right pass and the verdict follows it.
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-solution-skipped-or-judged-broadly](#hprob-solution-skipped-or-judged-broadly) (Solution skipped or judged broadly)
 
-**Solution ids**:
-- [solution-passes](solution_passes/SPECS.md#solution-passes) (Solution Passes)
-- [relevant-solutions](../subconscious/relevant_solutions/SPECS.md#relevant-solutions) (Relevant Solutions)
+**Solution ids:**
+- [solution-passes](solution_passes/SPECS.md#solution-passes) (Pass requests through every relevant solution)
+- [relevant-solutions](../subconscious/relevant_solutions/SPECS.md#relevant-solutions) (Find relevant solutions)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
 ### hideal-a-reply-builds-on-the-structure-held
 
 <!-- esoi-base: name=9f1dd5ef principle=7e8f457a state_description=9b6f0b0b hints_of_measurement=8e5652e0 problem_ids=f9ad9988 solution_ids=af0ddf07 -->
 
-**Name**: A reply builds on the structure held
+**Name:** A reply builds on the structure held
 
-**Principle**: A reply that serves a person's intent uses the problem, ideal, solution, alternatives, metric and milestone the system already holds, in sentences that stand on their own, proposes only what is missing, offers at most one way to keep it, and stays plain where structure would only get in the way.
+**Principle:** A reply that serves a person's intent uses the problem, ideal, solution, alternatives, metric and milestone the system already holds, in sentences that stand on their own, proposes only what is missing, offers at most one way to keep it, and stays plain where structure would only get in the way.
 
-**State description**: The person finishes a reply knowing what it serves, what good looks like, how the options compare, how they would tell which works and the next small step, and is offered at most one way to keep it.
+**State description:** The person finishes a reply knowing what it serves, what good looks like, how the options compare, how they would tell which works and the next small step, and is offered at most one way to keep it.
 
-**Hints of measurement**: Turns labelled with the move they call for: the move made, the parts shown, existing records reused, no duplicate added, one offer at most (metric-structure-in-conversation).
+**Hints of measurement:** Turns labelled with the move they call for: the move made, the parts shown, existing records reused, no duplicate added, one offer at most (metric-structure-in-conversation).
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-reply-ignores-the-structure-held](#hprob-reply-ignores-the-structure-held) (Reply ignores the structure held)
 
-**Solution ids**:
-- [structure-in-conversation](structure_in_conversation/SPECS.md#structure-in-conversation) (Structure in conversation)
+**Solution ids:**
+- [structure-in-conversation](structure_in_conversation/SPECS.md#structure-in-conversation) (Ground conversations in structure)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.
 
 ### hideal-reasoned-calibrated-judgement
 
 <!-- esoi-base: name=940f7ef1 principle=cf10ac32 state_description=9fdc79c3 hints_of_measurement=7cabeea5 problem_ids=3793a9a6 solution_ids=4a87aa2f -->
 
-**Name**: Reasoned, calibrated judgement
+**Name:** Reasoned, calibrated judgement
 
-**Principle**: A judgement is worth what its reasoning is worth, and its reasoning is worth what its outcomes have shown.
+**Principle:** A judgement is worth what its reasoning is worth, and its reasoning is worth what its outcomes have shown.
 
-**State description**: Each call the AI makes for a request carries how likely it is to hold and why: the evidence, read for this person's context, and the views weighed; once outcomes arrive, the calls stated as probable held about as often as they said.
+**State description:** Each call the AI makes for a request carries how likely it is to hold and why: the evidence, read for this person's context, and the views weighed; once outcomes arrive, the calls stated as probable held about as often as they said.
 
-**Hints of measurement**: For each stated level, the share of judgements that held lies within that level's interval; a second reader gives the same reasons.
+**Hints of measurement:** For each stated level, the share of judgements that held lies within that level's interval; a second reader gives the same reasons.
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-judgements-by-impression](#hprob-judgements-by-impression) (Judgements made by impression)
 
-**Solution ids**:
-- [critical-thinking](../SPECS.md#critical-thinking) (Critical Thinking)
+**Solution ids:**
+- [critical-thinking](../SPECS.md#critical-thinking) (Think critically about a request)
 
-> Not filled in (add a line such as `**Parent ideal ids**: text` to fill one): Parent ideal ids.
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.

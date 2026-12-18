@@ -1,10 +1,12 @@
-# Finding and preparing information for the Mind
+# Finding and Preparing Information for the Mind
 
 **Vision statement:** The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI processes information](../README.md) > Finding and preparing information for the Mind
+Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > Finding and Preparing Information for the Mind
 
-This sub-intent is an implementation of the solution `the-subconscious` of its parent intent [`intelligence`](../README.md). Opportunities: How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
+This sub-intent is an implementation of the solution `the-subconscious` of its parent intent [`intelligence`](../README.md).
+
+Opportunities: How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
 
 ## How the solutions fit together
 
@@ -12,202 +14,287 @@ This part finds and prepares information before it is asked for. Local File Cont
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Local File Context<br/><i>local-file-context</i>"]
-    s1["Cards From Files<br/><i>cards-from-files</i>"]
-    s2["Folder View<br/><i>folder-view</i>"]
-    s1 -->|"Cards in the card-store record shape (grouping, summary, keywords, files with their hashes), and the ids of kept cards whose files changed"| s0
-    s2 -->|"Picks best first (relative path, reason, size; named when the goal names it; flagged when it names a file inside a risky folder), the folders and risky files left out with the reason of each, and counts of the files passed over one by one"| s0
+    s0["Provide local file context<br/>(local-file-context)"]
+    s1["Propose cards from files<br/>(cards-from-files)"]
+    s2["Choose folder files to show first<br/>(folder-view)"]
+    s1 -->|"cards, changed_card_ids"| s0
+    s2 -->|"picks, left_out, pass_over_counts"| s0
 ```
 
-## One level below
+## Code view
 
-This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
-- [Context Retriever](context_retriever/README.md) (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
-- [Focus Context](focus_context/README.md) (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
-- [Intuition](intuition/README.md) (solution with implementations): Let useful information surface unasked.
-- [Local File Context](local_file_context/README.md) (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
-- [Neural Pathways](neural_pathways/README.md) (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
-- [Relevant Solutions](relevant_solutions/README.md) (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
-
-## Solutions at a glance
-
-| Solution | Handle | Entry call | Selected implementation | Metric |
-|---|---|---|---|---|
-| Context Retriever: Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number. | `context-retriever` | `hubofhubs.run("context-retriever", ...)` | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | none yet |
-| Focus Context: Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen. Relevance is decided by a fast-tier judge, never by a word count: the ranking (words, affinity, recency) only orders the candidates, the judge reviews them top down in pages and stops at the first page with nothing relevant, and a judge that cannot answer adds nothing. | `focus-context` | `hubofhubs.run("focus-context", ...)` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | none yet |
-| Intuition: Offer the closest items to a request, within a budget, and let the Mind take or ignore them. | `intuition` | `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})` | What was taken for similar requests (`co_taken`) | none yet |
-| Local File Context: Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own. | `local-file-context` | `hubofhubs.run("local-file-context", ...)` | Folder view and card builder, called as they are selected (`composition`) | none yet |
-| Neural Pathways: Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing. | `neural-pathways` | `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})` | Paths matched by meaning (`matched_paths`) | none yet |
-| Relevant Solutions: Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents. | `relevant-solutions` | `hubofhubs.run("relevant-solutions", ...)` | Records index (`records_index`) | none yet |
-| Cards From Files: Group the files that belong together, describe each group, and report which cards an edit has made stale. | `cards-from-files` | `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})` | Import graph topic cards (`import_graph_topic_cards`) | none yet |
-| Folder View: Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number. | `folder-view` | `hubofhubs.run("folder-view", ...)` | Folders judged by evidence, files ranked by what the work points at (`evidence_ranked`) | none yet |
+```python
+hits = context_retriever(request, corpus, change_history, token_budget=token_budget, arm_settings=arm_settings)
+notes_to_show, brief_text, screen_line = focus_context(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
+offered_items = intuition(request, limit, take_log, offer_limit=offer_limit)
+files_to_show, folder_cards = local_file_context(goal, working_folder, character_budget=character_budget)
+steps = neural_pathways(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
+solutions = relevant_solutions(request, records_source, limit=limit, depth=depth)
+spec_search()
+cards, changed_card_ids = cards_from_files(folder_root, files, kept_cards, model_provider=model_provider)
+picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, file_trail, character_budget=character_budget, scan_cap=scan_cap)
+```
 
 ## Problems and ideals
 
 **Problems**
 
-- Context too broad or missing (`hprob-context-too-broad-or-missing`): A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
-- Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`): A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
-- Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
-- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
-- Files without cards (`hprob-files-without-cards`): A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
-- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
+- **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+- **[Work starts without the person's own context](focus_context/SPECS.md#hprob-work-starts-without-the-persons-own-context):** A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
+- **[Local files are not yet context](local_file_context/SPECS.md#hprob-local-files-are-not-yet-context):** A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
+- **[Common steps are rediscovered for each request](neural_pathways/SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
+- **[Files without cards](local_file_context/cards_from_files/SPECS.md#hprob-files-without-cards):** A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
+- **[Work starts on noise or risky files](local_file_context/folder_view/SPECS.md#hprob-work-starts-on-noise-or-risky-files):** A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
 
 **Ideals**
 
-- The person's own context first (`hideal-the-persons-own-context-first`): A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
-- A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
-- Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
-- Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- The right files in view, nothing risky read (`hideal-the-right-files-in-view-nothing-risky-read`): A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
+- **[The person's own context first](focus_context/SPECS.md#hideal-the-persons-own-context-first):** A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
+- **[A working folder is ready as context](local_file_context/SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- **[Proportionate, current cards](local_file_context/SPECS.md#hideal-cards-proportionate-and-current):** A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
+- **[Common steps are laid down by use](neural_pathways/SPECS.md#hideal-common-steps-are-laid-down-by-use):** The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
+- **[The right files in view, nothing risky read](local_file_context/folder_view/SPECS.md#hideal-the-right-files-in-view-nothing-risky-read):** A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
 
-## Metrics and their leaders
+## Solutions
 
-- Real measurement (`metric-context-retriever`): Measure every implementation as it is truly used.: leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases
-- Real measurement (`metric-focus-context`): Measure every implementation as it is truly used.: leader `llm_judged_focus_context`, 48 of 52 cases
-- Real measurement (`metric-intuition`): Measure every implementation as it is truly used.: leader `co_taken`, 20 of 20 cases
-- Real measurement (`metric-local-file-context`): Measure every implementation as it is truly used.
-- Real measurement (`metric-neural-pathways`): Measure every implementation as it is truly used.: leader `matched_paths`, 43 of 48 cases
-- Real measurement (`metric-relevant-solutions`): Measure every implementation as it is truly used.: leader `records_index`, 49 of 62 cases
-- Real measurement (`metric-cards-from-files`): Measure every implementation as it is truly used.: leader `import_graph_topic_cards`, 112 of 252 cases
-- Real measurement (`metric-folder-view`): Measure every implementation as it is truly used.: leader `evidence_ranked`, 39 of 41 cases
+### [Retrieve context within a token budget](context_retriever/README.md) (`context-retriever`)
 
-## Where to go next
+**Purpose:** Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
 
-- Parent intent: [How the AI processes information](../README.md)
-- Repository: [top README](../../../README.md)
-- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
+**Approach:** Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number.
+
+**Application question:** What are you trying to find, where should it look, and how much text can be read?
+
+**Out of scope:** Formatting the picked text (the renderer where the picks are used does that) and offering what is not asked for (Intuition does that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+- **Ideals:**
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("context-retriever", ...)`
+- **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#context-retrieverbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
+- **Metric:** **[Measure implementations on real cases](context_retriever/SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Start from the person's focus](focus_context/README.md) (`focus-context`)
+
+**Purpose:** Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
+
+**Approach:** Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen. Relevance is decided by a fast-tier judge, never by a word count: the ranking (words, affinity, recency) only orders the candidates, the judge reviews them top down in pages and stops at the first page with nothing relevant, and a judge that cannot answer adds nothing.
+
+**Application question:** What are you focused on, and what notes of yours may be read for it?
+
+**Out of scope:** Ranking pieces of text for an answer within a token budget (Context Retriever does that), building cards from files (Cards From Files), choosing the files of a working folder to show (Folder View), what a consumer's data model calls a focus (the consumer maps it onto the focus tag).
+
+- **Problems:**
+  - **[Work starts without the person's own context](focus_context/SPECS.md#hprob-work-starts-without-the-persons-own-context):** A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
+- **Ideals:**
+  - **[The person's own context first](focus_context/SPECS.md#hideal-the-persons-own-context-first):** A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("focus-context", ...)`
+- **Selected implementation:** **[Candidates Ranked by Words, Relevance Judged by the Fast Tier](focus_context/SPECS.md#focus-contextllm_judged_focus_context):** The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged.
+- **Metric:** **[Measure implementations on real cases](focus_context/SPECS.md#metric-for-start-from-the-persons-focus):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Surface useful information unasked](intuition/README.md) (`intuition`)
+
+**Purpose:** Let useful information surface unasked.
+
+**Approach:** Offer the closest items to a request, within a budget, and let the Mind take or ignore them.
+
+**Application question:** What are you working on, and how many suggestions do you want unasked?
+
+**Out of scope:** Answering a query (the Context Retriever does that).
+
+- **Problems:**
+  - **[Too much or too little context](../../SPECS.md#hprob-one-request-answered-from-too-much-or-too-little):** A request is often answered from whatever context is at hand (the recent chat, a fixed set of files), so the AI sees too much to use well or too little to answer.
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+- **Ideals:**
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Give the AI a system's internal context](../../body/internal_context/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[What Was Taken for Similar Requests](intuition/SPECS.md#intuitionco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
+- **Metric:** **[Measure implementations on real cases](intuition/SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Provide local file context](local_file_context/README.md) (`local-file-context`)
+
+**Purpose:** Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
+
+**Approach:** Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
+
+**Application question:** What work are you doing, and where do its files sit?
+
+**Out of scope:** Ranking text for an answer within a token budget from a corpus already read (Context Retriever), keeping cards (Card Store) and reading or writing files in general (Read Files and File Editing).
+
+- **Problems:**
+  - **[Local files are not yet context](local_file_context/SPECS.md#hprob-local-files-are-not-yet-context):** A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
+- **Ideals:**
+  - **[A working folder is ready as context](local_file_context/SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- **Uses:** [Propose cards from files](local_file_context/cards_from_files/README.md), [Choose folder files to show first](local_file_context/folder_view/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("local-file-context", ...)`
+- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](local_file_context/SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
+- **Metric:** **[Measure implementations on real cases](local_file_context/SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+
+### [Offer steps that similar requests needed](neural_pathways/README.md) (`neural-pathways`)
+
+**Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
+
+**Approach:** Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.
+
+**Application question:** Where is the record of what earlier requests needed, and what can your system read without changing anything?
+
+**Out of scope:** Running the steps (the consumer runs reads through its own read executor, and a mutating tool call is never run by this part, only offered), storing the log (the consumer passes it in), offering items such as cards (Intuition does that), answering a query with cards and file units (Context Retriever does that), declaring operations (Muscle Memory does that) and deciding whether to use a step (the Mind does that). Justification against each sibling: Intuition offers items for a request, this part offers steps to take; Context Retriever answers a query with cards and file units, this part says which reads and tool calls were usually made; Focus Context picks the notes of a named focus, this part has no focus; Local File Context makes the files of a working folder usable, this part reads no file; Relevant Solutions names the solutions a request concerns, this part names steps. Outside the Subconscious, Learning is the hub's own research upkeep, and Muscle Memory declares operations where this part learns them.
+
+- **Problems:**
+  - **[Common steps are rediscovered for each request](neural_pathways/SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
+- **Ideals:**
+  - **[Common steps are laid down by use](neural_pathways/SPECS.md#hideal-common-steps-are-laid-down-by-use):** The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#neural-pathwaysmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
+- **Metric:** **[Measure implementations on real cases](neural_pathways/SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Find relevant solutions](relevant_solutions/README.md) (`relevant-solutions`)
+
+**Purpose:** Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
+
+**Approach:** Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents.
+
+**Application question:** What are you asking about, and where are your specification records?
+
+**Out of scope:** Forming each solution's prompt and picking its knowledge (the Subconscious composition does that with Cards From Files and Context Retriever), judging the request against a solution (Solution Passes does that) and ranking cards for an answer (Context Retriever does that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Solution skipped or judged broadly](../critical_thinking/SPECS.md#hprob-solution-skipped-or-judged-broadly):** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
+- **Ideals:**
+  - **[Each solution considered on its own records](../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("relevant-solutions", ...)`
+- **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
+- **Metric:** **[Measure implementations on real cases](relevant_solutions/SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Search specifications](spec_search/README.md) (`spec-search`)
+
+- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+### [Propose cards from files](local_file_context/cards_from_files/README.md) (`cards-from-files`)
+
+**Purpose:** Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
+
+**Approach:** Group the files that belong together, describe each group, and report which cards an edit has made stale.
+
+**Application question:** What folder do you want turned into cards, and what files in it should be read?
+
+**Out of scope:** Keeping the cards (Card Store does that) and reading or writing files in general (Read Files and File Editing do that).
+
+- **Problems:**
+  - **[Files without cards](local_file_context/cards_from_files/SPECS.md#hprob-files-without-cards):** A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
+- **Ideals:**
+  - **[Proportionate, current cards](local_file_context/SPECS.md#hideal-cards-proportionate-and-current):** A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
+- **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
+- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
+- **Selected implementation:** **[Import Graph Topic Cards](local_file_context/cards_from_files/SPECS.md#cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
+- **Metric:** **[Measure implementations on real cases](local_file_context/cards_from_files/SPECS.md#metric-for-propose-cards-from-files):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+### [Choose folder files to show first](local_file_context/folder_view/README.md) (`folder-view`)
+
+**Purpose:** Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
+
+**Approach:** Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number.
+
+**Application question:** What are you trying to find out in your working folder, and how many characters of it may be shown first?
+
+**Out of scope:** Ranking pieces of text for an answer within a token budget from a corpus already read (Context Retriever does that), building cards from the files (Cards From Files does that), offering what was not asked for (Intuition does that), naming the consumer's ESOI solutions a request concerns (Relevant Solutions does that), and reading or editing the files (Read Files and File Editing do that).
+
+- **Problems:**
+  - **[Work starts on noise or risky files](local_file_context/folder_view/SPECS.md#hprob-work-starts-on-noise-or-risky-files):** A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
+- **Ideals:**
+  - **[The right files in view, nothing risky read](local_file_context/folder_view/SPECS.md#hideal-the-right-files-in-view-nothing-risky-read):** A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
+- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("folder-view", ...)`
+- **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](local_file_context/folder_view/SPECS.md#folder-viewevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
+- **Metric:** **[Measure implementations on real cases](local_file_context/folder_view/SPECS.md#metric-for-choose-folder-files-to-show-first):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+
+## One level below
+
+This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
+
+- **[Retrieve context within a token budget](context_retriever/README.md)** (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
+- **[Start from the person's focus](focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
+- **[Surface useful information unasked](intuition/README.md)** (solution with implementations): Let useful information surface unasked.
+- **[Provide local file context](local_file_context/README.md)** (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
+- **[Offer steps that similar requests needed](neural_pathways/README.md)** (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
+- **[Find relevant solutions](relevant_solutions/README.md)** (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
+- **[Search specifications](spec_search/README.md)** (solution with implementations)
+
+## Solutions from a library
+
+- [Search specifications](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`spec-search`): Understanding stays pragmatic as an intent specification grows only if each reader receives the few specifications that bear on their task. Adopted from the library `esoi`.
+
+## Specification files
+
+- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/spec_search](spec_search/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
-
----
-
-## The full specifications
-
-### Problems
-
-- Context too broad or missing (`hprob-context-too-broad-or-missing`): A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
-- Work starts without the person's own context (`hprob-work-starts-without-the-persons-own-context`): A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
-- Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
-- Common steps are rediscovered for each request (`hprob-common-steps-rediscovered-each-request`): A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
-- Files without cards (`hprob-files-without-cards`): A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
-- Work starts on noise or risky files (`hprob-work-starts-on-noise-or-risky-files`): A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
-
-### Ideals
-
-- The person's own context first (`hideal-the-persons-own-context-first`): A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
-- A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
-- Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
-- Common steps are laid down by use (`hideal-common-steps-are-laid-down-by-use`): The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- The right files in view, nothing risky read (`hideal-the-right-files-in-view-nothing-risky-read`): A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
-
-### Solutions
-
-| Solution | Handle | Selected | Metric |
-|---|---|---|---|
-| Context Retriever: Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number. | `context-retriever` | Silent BM25 with a cap of units per file (`bm25_body_silent_capped`) | none yet |
-| Focus Context: Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen. Relevance is decided by a fast-tier judge, never by a word count: the ranking (words, affinity, recency) only orders the candidates, the judge reviews them top down in pages and stops at the first page with nothing relevant, and a judge that cannot answer adds nothing. | `focus-context` | Candidates ranked by words, relevance judged by the fast tier (`llm_judged_focus_context`) | none yet |
-| Intuition: Offer the closest items to a request, within a budget, and let the Mind take or ignore them. | `intuition` | What was taken for similar requests (`co_taken`) | none yet |
-| Local File Context: Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own. | `local-file-context` | Folder view and card builder, called as they are selected (`composition`) | none yet |
-| Neural Pathways: Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing. | `neural-pathways` | Paths matched by meaning (`matched_paths`) | none yet |
-| Relevant Solutions: Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents. | `relevant-solutions` | Records index (`records_index`) | none yet |
-| Cards From Files: Group the files that belong together, describe each group, and report which cards an edit has made stale. | `cards-from-files` | Import graph topic cards (`import_graph_topic_cards`) | none yet |
-| Folder View: Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number. | `folder-view` | Folders judged by evidence, files ranked by what the work points at (`evidence_ranked`) | none yet |
-
-### Implementations
-
-| Implementation | Handle | Where | Sub-intent |
-|---|---|---|---|
-| BM25 over chunk text | `context-retriever:bm25_body` | [hubofhubs/intelligence/subconscious/context_retriever/lexical.py](context_retriever/lexical.py) |  |
-| BM25F over path, title and body | `context-retriever:bm25_fielded` | [hubofhubs/intelligence/subconscious/context_retriever/lexical.py](context_retriever/lexical.py) |  |
-| BM25F over whole files | `context-retriever:bm25_whole_files` | [hubofhubs/intelligence/subconscious/context_retriever/lexical.py](context_retriever/lexical.py) |  |
-| Latent semantic index | `context-retriever:lsi` | [hubofhubs/intelligence/subconscious/context_retriever/dense.py](context_retriever/dense.py) |  |
-| Dense bge-small vectors | `context-retriever:dense_bge_small` | [hubofhubs/intelligence/subconscious/context_retriever/dense.py](context_retriever/dense.py) |  |
-| BM25F and dense by rank fusion | `context-retriever:hybrid_rrf` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
-| Local feature reranker | `context-retriever:feature_rerank` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
-| Feature reranker without priors | `context-retriever:feature_rerank_no_priors` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
-| Learned reranker | `context-retriever:learned_rerank` | [hubofhubs/intelligence/subconscious/context_retriever/learned.py](context_retriever/learned.py) |  |
-| Hybrid that can say nothing | `context-retriever:abstaining_hybrid` | [hubofhubs/intelligence/subconscious/context_retriever/abstain.py](context_retriever/abstain.py) |  |
-| Learned reranker that can say nothing | `context-retriever:abstaining_learned` | [hubofhubs/intelligence/subconscious/context_retriever/abstain.py](context_retriever/abstain.py) |  |
-| Model reranker | `context-retriever:llm_rerank` | [hubofhubs/intelligence/subconscious/context_retriever/abstain.py](context_retriever/abstain.py) |  |
-| Hybrid that prefers newer items | `context-retriever:abstaining_recency` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
-| Hybrid with soft affinity to the request's focus | `context-retriever:abstaining_affinity` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
-| Hybrid with recency, affinity and supersession | `context-retriever:abstaining_aware` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
-| Hybrid behind a hard focus fence | `context-retriever:abstaining_fenced` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
-| Scan of the live sources | `context-retriever:live_scan` | [hubofhubs/intelligence/subconscious/context_retriever/aware.py](context_retriever/aware.py) |  |
-| Whole-item BM25F with the request's focus first | `context-retriever:focus_first` | [hubofhubs/intelligence/subconscious/context_retriever/focus_first.py](context_retriever/focus_first.py) |  |
-| Body BM25 and dense by convex combination | `context-retriever:hybrid_convex` | [hubofhubs/intelligence/subconscious/context_retriever/fusion.py](context_retriever/fusion.py) |  |
-| BM25 over chunk text that can say nothing | `context-retriever:bm25_body_silent` | [hubofhubs/intelligence/subconscious/context_retriever/silent.py](context_retriever/silent.py) |  |
-| Silent BM25 with a cap of units per file | `context-retriever:bm25_body_silent_capped` | [hubofhubs/intelligence/subconscious/context_retriever/capped.py](context_retriever/capped.py) |  |
-| Capped silent BM25 over contextual units | `context-retriever:bm25_contextual_capped` | [hubofhubs/intelligence/subconscious/context_retriever/contextual.py](context_retriever/contextual.py) |  |
-| Capped silent BM25 that stops at a share of the best score | `context-retriever:bm25_body_silent_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/trimmed.py](context_retriever/trimmed.py) |  |
-| Capped silent BM25 shown without blank and comment lines | `context-retriever:bm25_body_silent_compact` | [hubofhubs/intelligence/subconscious/context_retriever/compact.py](context_retriever/compact.py) |  |
-| Capped silent BM25 trimmed at a learned score share and shown compacted | `context-retriever:bm25_compact_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/compact_trimmed.py](context_retriever/compact_trimmed.py) |  |
-| Capped silent BM25 shown compacted and dedented | `context-retriever:bm25_compact_dedent` | [hubofhubs/intelligence/subconscious/context_retriever/compact_dedent.py](context_retriever/compact_dedent.py) |  |
-| Capped silent BM25 trimmed at a learned score share and shown dedented | `context-retriever:bm25_dedent_trimmed` | [hubofhubs/intelligence/subconscious/context_retriever/dedent_trimmed.py](context_retriever/dedent_trimmed.py) |  |
-| Compact dedented capped silent BM25 with an outline tail | `context-retriever:bm25_outline_tail` | [hubofhubs/intelligence/subconscious/context_retriever/outline_tail.py](context_retriever/outline_tail.py) |  |
-| Capped silent BM25 with files ordered by summed evidence | `context-retriever:bm25_file_evidence` | [hubofhubs/intelligence/subconscious/context_retriever/file_evidence.py](context_retriever/file_evidence.py) |  |
-| Capped silent BM25 that shows the unit covering most request words | `context-retriever:bm25_unit_coverage` | [hubofhubs/intelligence/subconscious/context_retriever/unit_coverage.py](context_retriever/unit_coverage.py) |  |
-| Capped silent BM25 with an outline tail on its own units | `context-retriever:bm25_capped_outline` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline.py](context_retriever/capped_outline.py) |  |
-| Capped outline search that keeps the rarest request word's units in full | `context-retriever:bm25_capped_outline_rare` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_rare.py](context_retriever/capped_outline_rare.py) |  |
-| Capped outline search that keeps each request word's first tail unit in full | `context-retriever:bm25_capped_outline_novel` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_novel.py](context_retriever/capped_outline_novel.py) |  |
-| Capped search that fills the room left with outlines | `context-retriever:bm25_capped_outline_fallback` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_fallback.py](context_retriever/capped_outline_fallback.py) |  |
-| Capped search that outlines only files not yet shown | `context-retriever:bm25_capped_outline_newfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_newfile.py](context_retriever/capped_outline_newfile.py) |  |
-| Fallback outline search with a per-unit floor | `context-retriever:bm25_capped_outline_floor` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floor.py](context_retriever/capped_outline_floor.py) |  |
-| Fallback outline search with a per-file floor | `context-retriever:bm25_capped_outline_floorfile` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorfile.py](context_retriever/capped_outline_floorfile.py) |  |
-| Fallback outline search with a floor and named files | `context-retriever:bm25_capped_outline_floorpath` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpath.py](context_retriever/capped_outline_floorpath.py) |  |
-| Fallback outline search with a floor and rare named files | `context-retriever:bm25_capped_outline_floorpathrare` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare.py](context_retriever/capped_outline_floorpathrare.py) |  |
-| Fallback outline search with a floor per file kind | `context-retriever:bm25_capped_outline_floorkind` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorkind.py](context_retriever/capped_outline_floorkind.py) |  |
-| Floor outline search that stays silent in a corpus with no history | `context-retriever:bm25_capped_outline_floorgeneric` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorgeneric.py](context_retriever/capped_outline_floorgeneric.py) |  |
-| Floor outline search that learns a silence floor from the corpus's own files | `context-retriever:bm25_capped_outline_floorself` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorself.py](context_retriever/capped_outline_floorself.py) |  |
-| Floor outline search that learns a silence floor from each file asking for the next | `context-retriever:bm25_capped_outline_floorturn` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorturn.py](context_retriever/capped_outline_floorturn.py) |  |
-| Rare named file floor search shown without blank and comment lines | `context-retriever:bm25_capped_outline_floorpathrare_compact` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_compact.py](context_retriever/capped_outline_floorpathrare_compact.py) |  |
-| Rare named file floor search whose outline fill stops once the request words are shown | `context-retriever:bm25_capped_outline_floorpathrare_stop` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_stop.py](context_retriever/capped_outline_floorpathrare_stop.py) |  |
-| Rare named file floor search with a mean units per file cap where no cap can be learned | `context-retriever:bm25_capped_outline_floorpathrare_memcap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_memcap.py](context_retriever/capped_outline_floorpathrare_memcap.py) |  |
-| Rare named file floor search that stops at the largest score drop where no floor can be learned | `context-retriever:bm25_capped_outline_floorpathrare_gap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_gap.py](context_retriever/capped_outline_floorpathrare_gap.py) |  |
-| Rare named file floor search that keeps the files above the largest drop between file scores where no floor can be learned | `context-retriever:bm25_capped_outline_floorpathrare_filegap` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_filegap.py](context_retriever/capped_outline_floorpathrare_filegap.py) |  |
-| Outline search with full units only near the leading file | `context-retriever:bm25_capped_outline_floorpathrare_focus` | [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_focus.py](context_retriever/capped_outline_floorpathrare_focus.py) |  |
-| Nothing gathered | `focus-context:no_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
-| Notes found by the request's words | `focus-context:filesystem_search` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
-| The configured focus first | `focus-context:configured_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
-| Candidates ranked by words, relevance judged by the fast tier | `focus-context:llm_judged_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
-| Window and status first, rare words, then representatives | `focus-context:ranked_window_focus_context` | [hubofhubs/intelligence/subconscious/focus_context/arms.py](focus_context/arms.py) |  |
-| Nearest items by wording | `intuition:nearest_cards` | [hubofhubs/intelligence/subconscious/intuition/nearest_cards.py](intuition/nearest_cards.py) |  |
-| What was taken for similar requests | `intuition:co_taken` | [hubofhubs/intelligence/subconscious/intuition/co_taken.py](intuition/co_taken.py) |  |
-| Folder view and card builder, called as they are selected | `local-file-context:composition` | [hubofhubs/intelligence/subconscious/local_file_context/flow.py](local_file_context/flow.py) |  |
-| No pathway | `neural-pathways:no_pathway` | [hubofhubs/intelligence/subconscious/neural_pathways/no_pathway.py](neural_pathways/no_pathway.py) |  |
-| Strengthened paths | `neural-pathways:strengthened_paths` | [hubofhubs/intelligence/subconscious/neural_pathways/strengthened_paths.py](neural_pathways/strengthened_paths.py) |  |
-| Paths matched by meaning | `neural-pathways:matched_paths` | [hubofhubs/intelligence/subconscious/neural_pathways/matched_paths.py](neural_pathways/matched_paths.py) |  |
-| Records index | `relevant-solutions:records_index` | [hubofhubs/intelligence/subconscious/relevant_solutions/records_index.py](relevant_solutions/records_index.py) |  |
-| Records index, then a cheap model | `relevant-solutions:records_then_model` | [hubofhubs/intelligence/subconscious/relevant_solutions/records_then_model.py](relevant_solutions/records_then_model.py) |  |
-| Model-written topic cards | `cards-from-files:llm_topic_cards` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py](local_file_context/cards_from_files/cards_from_files.py) |  |
-| One card per file | `cards-from-files:per_file_symbols` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py](local_file_context/cards_from_files/cards_from_files.py) |  |
-| Graphify file groups | `cards-from-files:graphify_files` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_graphify.py](local_file_context/cards_from_files/cards_from_graphify.py) |  |
-| File plus topic cards | `cards-from-files:file_plus_topic_cards` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py](local_file_context/cards_from_files/cards_from_files.py) |  |
-| Topic cards replay | `cards-from-files:topic_cards_replay` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py](local_file_context/cards_from_files/cards_from_files.py) |  |
-| Cochange topic cards | `cards-from-files:cochange_topic_cards` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_topics.py](local_file_context/cards_from_files/cards_from_topics.py) |  |
-| Import graph topic cards | `cards-from-files:import_graph_topic_cards` | [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_topics.py](local_file_context/cards_from_files/cards_from_topics.py) |  |
-| Names, whole folder, shared words (the harness as it was) | `folder-view:ported_baseline` | [hubofhubs/intelligence/subconscious/local_file_context/folder_view/ported_baseline.py](local_file_context/folder_view/ported_baseline.py) |  |
-| Folders judged by evidence, files ranked by what the work points at | `folder-view:evidence_ranked` | [hubofhubs/intelligence/subconscious/local_file_context/folder_view/evidence_ranked.py](local_file_context/folder_view/evidence_ranked.py) |  |
-| Evidence candidates, then one cheap model call | `folder-view:model_pick` | [hubofhubs/intelligence/subconscious/local_file_context/folder_view/model_pick.py](local_file_context/folder_view/model_pick.py) |  |
-
-### Metrics
-
-- Real measurement (`metric-context-retriever`): Measure every implementation as it is truly used.; `esoi run context_retrieval --impl bm25_body; esoi run context_retrieval --impl bm25_fielded; esoi run context_retrieval --impl bm25_whole_files; esoi run context_retrieval --impl lsi; esoi run context_retrieval --impl dense_bge_small; esoi run context_retrieval --impl hybrid_rrf; esoi run context_retrieval --impl feature_rerank; esoi run context_retrieval --impl feature_rerank_no_priors; esoi run context_retrieval --impl learned_rerank; esoi run context_retrieval --impl abstaining_hybrid; esoi run context_retrieval --impl abstaining_learned; esoi run context_retrieval --impl abstaining_recency; esoi run context_retrieval --impl abstaining_affinity; esoi run context_retrieval --impl abstaining_aware; esoi run context_retrieval --impl abstaining_fenced; esoi run context_retrieval --impl live_scan; esoi run context_retrieval --impl llm_rerank`
-- Real measurement (`metric-focus-context`): Measure every implementation as it is truly used.; `esoi run focus_context --impl no_context; esoi run focus_context --impl filesystem_search; esoi run focus_context --impl configured_focus_context; esoi run focus_context --impl llm_judged_focus_context --max-calls 700 (FOCUS_CONTEXT_JUDGE=scripted for the model-free plumbing stage)`
-- Real measurement (`metric-intuition`): Measure every implementation as it is truly used.; `esoi run intuition --impl nearest_cards; esoi run intuition --impl co_taken`
-- Real measurement (`metric-local-file-context`): Measure every implementation as it is truly used.; `none`
-- Real measurement (`metric-neural-pathways`): Measure every implementation as it is truly used.; `esoi run neural_pathways --impl no_pathway; esoi run neural_pathways --impl strengthened_paths`
-- Real measurement (`metric-relevant-solutions`): Measure every implementation as it is truly used.; `esoi run relevant_solutions --impl records_index; esoi run relevant_solutions --impl records_then_model`
-- Real measurement (`metric-cards-from-files`): Measure every implementation as it is truly used.; `esoi run cards_from_files --impl llm_topic_cards; esoi run cards_from_files --impl topic_cards_replay; esoi run cards_from_files --impl cochange_topic_cards; esoi run cards_from_files --impl import_graph_topic_cards; esoi run cards_from_files --impl file_plus_topic_cards; esoi run cards_from_files --impl per_file_symbols; esoi run cards_from_files --impl graphify_files`
-- Real measurement (`metric-folder-view`): Measure every implementation as it is truly used.; `esoi run folder_view --impl ported_baseline; esoi run folder_view --impl evidence_ranked; esoi run folder_view --impl model_pick`
-
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

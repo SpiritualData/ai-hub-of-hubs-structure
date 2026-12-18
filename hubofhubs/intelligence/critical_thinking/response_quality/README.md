@@ -1,62 +1,81 @@
-# Response Quality
+# Judge response quality
 
 **Purpose:** Judge a piece of work against the criteria that apply to it.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure by reasoned judgement](../README.md) > Response Quality
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Judge response quality
 
-Part of [Holding a request to a measure by reasoned judgement](../README.md)
+Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 
-## Response Quality (`response-quality`)
+## [Judge response quality](README.md) (`response-quality`)
 
-- Out of scope: Deciding what the criteria should be, and whether a goal was met.
-- Delegates to: representatives, guidance, prioritization, feedback-learning, goal-completion, decision-check
-- Entry call: `hubofhubs.run("response-quality", ...)`
-- Selected implementation: Links held to their evidence (`evidence_check`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 329 more
+**Approach:** Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
 
-### Top implementations of Response Quality
+**Application question:** What do you want judged, what makes it good, and whose view should the judge take?
+
+**Out of scope:** Deciding what the criteria should be, and whether a goal was met.
+
+- **Problems:**
+  - **[Answers outrun their evidence](../../SPECS.md#hprob-answers-outrun-their-evidence):** AI answers often claim more than the evidence behind them supports, and the reader cannot tell which claim is unsupported.
+  - **[Quality judged by one fixed standard](SPECS.md#hprob-one-quality-standard-for-everyone):** Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
+  - **[Judgement built into each method and product](../../../SPECS.md#hprob-judgement-built-into-each-method-and-product):** A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- **Ideals:**
+  - **[Answers stay within their evidence](../../SPECS.md#hideal-answers-stay-within-evidence):** Every claim in an answer is supported by evidence the reader can open, or is marked as unsupported.
+  - **[Quality is judged per profile](SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
+  - **[Shared, measured judgement](../../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing), [Check a decision with independent views](../decision_check/README.md)
+- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking), [Verify system integrity](../../../self/integrity/README.md)
+- **Entry call:** `hubofhubs.run("response-quality", ...)`
+- **Selected implementation:** **[Links Held to Their Evidence](SPECS.md#response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../decision_check/remainder.py) and 332 more
+
+### Top implementations of Judge response quality
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Day counts that match the calendar (`date_arithmetic`) | score 1.00 (15 of 15 cases) | free |  |
-| 2 | No em dash (`em_dash_free`) | score 1.00 (15 of 15 cases) | free |  |
-| 3 | Links held to their evidence (`evidence_check`) | score 1.00 (15 of 15 cases) | free | selected |
+| 1 | Day Counts That Match the Calendar (`date_arithmetic`) | score 1.00 (15 of 15 cases) | free |  |
+| 2 | No Em Dash (`em_dash_free`) | score 1.00 (15 of 15 cases) | free |  |
+| 3 | Links Held to Their Evidence (`evidence_check`) | score 1.00 (15 of 15 cases) | free | selected |
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 1 more compared; the full list is in the results log.
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Links held to their evidence | `response-quality:evidence_check` | Finds every link in an answer and reports each one the evidence text does not contain. | [`evidence_check.py`](evidence_check.py) | selected |
-| Day counts that match the calendar | `response-quality:date_arithmetic` | Checks each 'N days from today' and each 'N days before/after an event (date)' against the dates the text itself states and the turn's own today. | [`date_arithmetic.py`](date_arithmetic.py) |  |
-| No em dash | `response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  |
-| Figures held to their evidence | `response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  |
-| Rating on a stated scale | `response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  |
-| Claim-support check | `response-quality:claim_support` | Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Links Held to Their Evidence](SPECS.md#response-qualityevidence_check)** | `response-quality:evidence_check` | Finds every link in an answer and reports each one the evidence text does not contain. | [`evidence_check.py`](evidence_check.py) | selected | none |
+| **[Day Counts That Match the Calendar](SPECS.md#response-qualitydate_arithmetic)** | `response-quality:date_arithmetic` | Checks each 'N days from today' and each 'N days before/after an event (date)' against the dates the text itself states and the turn's own today. | [`date_arithmetic.py`](date_arithmetic.py) |  | none |
+| **[No Em Dash](SPECS.md#response-qualityem_dash_free)** | `response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  | none |
+| **[Figures Held to Their Evidence](SPECS.md#response-qualitygrounded_figures)** | `response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  | none |
+| **[Rating on a Stated Scale](SPECS.md#response-qualitylevelled_rating)** | `response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[Claim-Support Check](SPECS.md#response-qualityclaim_support)** | `response-quality:claim_support` | Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it. | no code yet |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing), [Check a decision with independent views](../decision_check/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-response-quality`): Measure every implementation as it is truly used. (leader `date_arithmetic`, 15 of 15 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `date_arithmetic`, 15 of 15 cases)
 
 ## Problems
 
-- Quality judged by one fixed standard (`hprob-one-quality-standard-for-everyone`): Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
+- **[Quality judged by one fixed standard](SPECS.md#hprob-one-quality-standard-for-everyone):** Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
 
 ## Ideals
 
-- Quality is judged per profile (`hideal-quality-is-per-profile`): A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
+- **[Quality is judged per profile](SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a request to a measure by reasoned judgement](../README.md)
+- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

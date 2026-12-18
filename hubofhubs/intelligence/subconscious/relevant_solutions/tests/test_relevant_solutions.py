@@ -16,7 +16,7 @@ def test_a_request_about_one_solution_names_it_with_its_chain_and_dependents():
     found = RecordsIndex().relevant(REQUEST, str(ROOT))["solutions"]
     assert found[0]["solution_id"] == "cards-from-files"
     assert found[0]["chain"] == ["the-subconscious", "the-intelligence"]
-    assert "card-store" in found[0]["dependents"]
+    assert "local-file-context" in found[0]["dependents"]   # what relies on it is read from the implementations that use it (the delegates_to column is retired)
 
 
 def test_the_prompt_holds_the_recorded_loss_and_knowledge_is_apart_from_the_stable_part():
@@ -75,4 +75,4 @@ def test_the_gate_keeps_only_solutions_at_or_above_the_threshold_fixed_from_the_
     cases = json.loads((ROOT / "evaluation" / "relevant_solutions" / "cases.json").read_text())
     arm = RecordsIndex()
     points = [(f["score"], f["solution_id"] in set(c["expect"]["gold"])) for c in cases for f in arm.relevant(c["args"]["text"], str(ROOT))["solutions"]]
-    assert abs(threshold_from_cases(points) - DEFAULT_MIN_SCORE) <= 2      # the default is the rule's answer on the hub's own cases, give or take the point the records' growth since it was fixed moved it; when specification text is rewritten it is derived again (73 on 2026-11-08, 88 on 2026-12-14)
+    assert abs(threshold_from_cases(points) - DEFAULT_MIN_SCORE) <= 2      # the default is the rule's answer on the hub's own cases, give or take the point the records' growth since it was fixed moved it; when specification text is rewritten or the ranking changes it is derived again (73 on 2026-11-08, 88 on 2026-12-14, 10 on 2026-12-17 with the hub's own ranking)

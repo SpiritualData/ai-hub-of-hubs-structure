@@ -32,7 +32,7 @@ A question that needs the live web (for example `what is the latest Rust version
 You do not choose a framework, a model or a search service and then keep rewiring when something better appears. You ask for a job by its id, and the hub runs whichever alternative that job's metric currently picks on its own cases. When a new tool is measured and wins clearly, the selection changes and your code stays the same. Nothing is chosen on reputation: every row below is a recorded run.
 
 <!-- counts:start -->
-**70 solutions** in the full hierarchy, with **221 alternative implementations** and **100 metrics**; 69 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
+**85 solutions** in the full hierarchy, with **229 alternative implementations** and **101 metrics**; 70 of the solutions have an implementation selected, and where rivals have been measured the selection follows the metric.
 <!-- counts:end -->
 
 ### Alternatives compared where people ask most
@@ -46,14 +46,14 @@ The loop that carries out a long task: Claude Code, opencode, the hub's own loop
 
 | # | Alternative | Model | Result | Cost per case | In use |
 |---|---|---|---|---|---|
-| 1 | Claude Code, steerable session (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 1.00, 9 of 9 cases | $0.0086 |  |
-| 2 | opencode in the hub's wrapper (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0072 |  |
-| 3 | opencode, one shot (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0081 |  |
-| 4 | Hub's frame on the model's own tool loop (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0075 | selected |
+| 1 | Claude Code, Steerable Session (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 1.00, 9 of 9 cases | $0.0086 |  |
+| 2 | Opencode in the Hub's Wrapper (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0072 |  |
+| 3 | Opencode, One Shot (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0081 |  |
+| 4 | Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast) | claude-haiku-5-5 | score 0.89, 8 of 9 cases | $0.0075 | selected |
 
 7 compared on the same 9 cases; latest run 2026-11-11.
 
-In use: Hub's frame on the model's own tool loop (provider=anthropic, tier=fast). On the 27 pooled cases that decide it, the leader passed 25 and this one 24, a gap that is not significant, and this one costs less per case, so it stays until a rival wins clearly.
+In use: Hub's Frame on the Model's Own Tool Loop (provider=anthropic, tier=fast). On the 27 pooled cases that decide it, the leader passed 25 and this one 24, a gap that is not significant, and this one costs less per case, so it stays until a rival wins clearly.
 
 #### Terminal UIs
 
@@ -61,9 +61,9 @@ The screen a person works in: how a session is drawn and steered. Score: Scripte
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | opencode client session (the stock opencode terminal draws the hub over its own HTTP API) | score 0.96, 5 of 6 cases | free | selected |
-| 2 | ACP client session (an existing agent terminal draws the hub) | score 0.92, 5 of 6 cases | free |  |
-| 3 | Live session (reference terminal) | score 0.89, 5 of 6 cases | free |  |
+| 1 | Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API) | score 0.96, 5 of 6 cases | free | selected |
+| 2 | ACP Client Session (an existing agent terminal draws the hub) | score 0.92, 5 of 6 cases | free |  |
+| 3 | Live Session (reference terminal) | score 0.89, 5 of 6 cases | free |  |
 
 6 compared on the same 6 cases; latest run 2026-11-12.
 
@@ -73,14 +73,11 @@ The Subconscious picks what a request needs from the files, cards and memory. Sc
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | Rare named file floor search with a mean units per file cap where no cap can be learned | score 0.72, 235 of 395 cases | free |  |
-| 2 | Fallback outline search with a floor per file kind | score 0.71, 235 of 395 cases | free |  |
-| 3 | Fallback outline search with a floor and rare named files | score 0.71, 235 of 395 cases | free |  |
-| 22 | Silent BM25 with a cap of units per file | score 0.70, 225 of 395 cases | free | selected |
+| 1 | Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned | score 0.72, 235 of 395 cases | free | selected |
+| 2 | Fallback Outline Search with a Floor per File Kind | score 0.71, 235 of 395 cases | free |  |
+| 3 | Fallback Outline Search with a Floor and Rare Named Files | score 0.71, 235 of 395 cases | free |  |
 
 47 compared on the same 395 cases; latest run 2026-12-01.
-
-In use: Silent BM25 with a cap of units per file.
 
 #### Context management: cards built from files
 
@@ -88,9 +85,9 @@ The cards that let the Subconscious recall a folder. Score: The file a task need
 
 | # | Alternative | Result | Cost per case | In use |
 |---|---|---|---|---|
-| 1 | Import graph topic cards | score 0.61, 112 of 252 cases | free | selected |
-| 2 | Cochange topic cards | score 0.58, 102 of 252 cases | free |  |
-| 3 | Topic cards replay | score 0.42, 42 of 252 cases | free |  |
+| 1 | Import Graph Topic Cards | score 0.61, 112 of 252 cases | free | selected |
+| 2 | Cochange Topic Cards | score 0.58, 102 of 252 cases | free |  |
+| 3 | Topic Cards Replay | score 0.42, 42 of 252 cases | free |  |
 
 9 compared on the same 252 cases; latest run 2026-11-04.
 
@@ -106,7 +103,7 @@ Which model does the fast roles (classification, choosing files) as well as the 
 
 3 compared on the same 112 cases; latest run 2026-11-10.
 
-In use: none of these rows directly; Model Tier Chooser picks among them by its own metric, and these rows are the hub's own check of the candidates.
+In use: none of these rows directly; Choose a model for each tier picks among them by its own metric, and these rows are the hub's own check of the candidates.
 
 #### Models for the tiers: hard reasoning
 
@@ -120,7 +117,7 @@ How current models do exact-answer competition maths, one prompt for all. Score:
 
 8 compared on the same 30 cases; latest run 2026-10-31.
 
-In use: none of these rows directly; Model Tier Chooser picks among them by its own metric, and these rows are the hub's own check of the candidates.
+In use: none of these rows directly; Choose a model for each tier picks among them by its own metric, and these rows are the hub's own check of the candidates.
 <!-- compared:end -->
 
 ## The hub as a being

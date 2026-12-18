@@ -114,75 +114,75 @@ The table below is generated from the specifications. Names lead, each part says
 <!-- seats:start -->
 | Part | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |
 |---|---|---|---|---|---|---|
-| The Self | the hub | 0 | 0 | 0 | none | `the-self` |
-| Integrity | The Self | 3 | 2 | 12 | 2026-10-30 | `system-integrity` |
-| Role Understanding | The Self | 0 | 0 | 0 | none | `role-understanding` |
-| Assembler | The Self | 3 | 1 | 6 | 2026-10-30 | `assembler` |
-| Body | the hub | 0 | 0 | 0 | none | `the-body` |
-| Internal Context | Body | 0 | 0 | 0 | none | `internal-context` |
-| Card Store | Internal Context | 0 | 0 | 0 | none | `card-store` |
-| Intake Sources | Body | 0 | 0 | 0 | none | `intake-sources` |
-| Hands | Body | 0 | 0 | 0 | none | `hands` |
-| Muscle Memory | Body | 0 | 0 | 0 | none | `muscle-memory` |
-| Intelligence | the hub | 0 | 0 | 0 | none | `the-intelligence` |
-| Mind | Intelligence | 7 | 1 | 58 | 2026-10-30 | `the-mind` |
-| Context Intake | Mind | 0 | 0 | 0 | none | `context-intake` |
-| Planner | Mind | 0 | 0 | 0 | none | `planner` |
-| Delegation | Mind | 1 | 0 | 11 | 2026-10-30 | `delegation` |
-| Response Writer | Mind | 0 | 0 | 0 | none | `response-writer` |
-| Route a Request | Mind | 0 | 0 | 0 | none | `route-a-request` |
-| Resolve a Reference | Mind | 0 | 0 | 0 | none | `resolve-a-reference` |
-| Higher Mind | Intelligence | 0 | 0 | 0 | none | `higher-mind` |
-| Long-Term Memory | Higher Mind | 0 | 0 | 0 | none | `long-term-memory` |
-| Objectives | Higher Mind | 0 | 0 | 0 | none | `live-objectives` |
-| Guidance | Higher Mind | 0 | 0 | 0 | none | `guidance` |
-| Subconscious | Intelligence | 11 | 8 | 79 | 2026-10-30 | `the-subconscious` |
-| Intuition | Subconscious | 0 | 0 | 0 | none | `intuition` |
-| Cards From Files | Local File Context | 0 | 0 | 0 | none | `cards-from-files` |
-| Context Retriever | Subconscious | 0 | 0 | 0 | none | `context-retriever` |
-| Relevant Solutions | Subconscious | 0 | 0 | 0 | none | `relevant-solutions` |
-| Local File Context | Subconscious | 0 | 0 | 0 | none | `local-file-context` |
-| Folder View | Local File Context | 0 | 0 | 0 | none | `folder-view` |
-| Focus Context | Subconscious | 0 | 0 | 0 | none | `focus-context` |
-| Neural Pathways | Subconscious | 1 | 1 | 2 | 2026-12-08 | `neural-pathways` |
-| Critical Thinking | Intelligence | 0 | 0 | 0 | none | `critical-thinking` |
-| ESOI Application | Critical Thinking | 0 | 0 | 0 | none | `esoi-application` |
-| Metric Translation | Critical Thinking | 0 | 0 | 0 | none | `metric-translation` |
-| Goal Completion | Critical Thinking | 0 | 0 | 0 | none | `goal-completion` |
-| Response Quality | Critical Thinking | 5 | 5 | 32 | 2026-10-30 | `response-quality` |
-| Decision Check | Critical Thinking | 0 | 0 | 0 | none | `decision-check` |
-| Metric Upkeep | Critical Thinking | 0 | 0 | 0 | none | `metric-upkeep` |
-| Solution Passes | Critical Thinking | 0 | 0 | 0 | none | `solution-passes` |
-| Structure in conversation | Critical Thinking | 0 | 0 | 0 | none | `structure-in-conversation` |
-| Nervous System | Intelligence | 4 | 4 | 26 | 2026-10-30 | `nervous-system` |
-| Structure Watch | Nervous System | 0 | 0 | 0 | none | `structure-watch` |
-| Proactivity | Intelligence | 0 | 0 | 0 | none | `proactivity` |
-| World | the hub | 7 | 1 | 38 | 2026-10-30 | `the-world` |
-| Science | World | 10 | 2 | 74 | 2026-10-30 | `the-science` |
-| Tools | World | 0 | 0 | 0 | none | `the-tools` |
-| Web Search | Tools | 0 | 0 | 0 | none | `web-search` |
-| File Reading | Tools | 0 | 0 | 0 | none | `read-files` |
-| File Editing | Tools | 2 | 2 | 10 | 2026-10-30 | `file-editing` |
-| Connected System Operations | Tools | 10 | 2 | 62 | 2026-10-30 | `connected-system-operations` |
-| Delegated Agent Sessions | Tools | 7 | 1 | 64 | 2026-10-30 | `delegated-agent-sessions` |
-| Command Execution | Tools | 1 | 0 | 7 | 2026-10-30 | `command-execution` |
-| Agent Action Format | Tools | 1 | 1 | 6 | 2026-11-10 | `agent-action-format` |
-| Model Plumbing | World | 0 | 0 | 0 | none | `model-plumbing` |
-| Model Tier Chooser | Model Plumbing | 0 | 0 | 0 | none | `model-tier-chooser` |
-| Vendor Model Caller | Model Plumbing | 0 | 0 | 0 | none | `vendor-model-caller` |
-| Learning | World | 3 | 2 | 17 | 2026-10-30 | `learning` |
-| Research Freshness Reader | Learning | 0 | 0 | 0 | none | `research-freshness-reader` |
-| Consciousness | the hub | 0 | 0 | 0 | none | `the-consciousness` |
-| Representatives | Consciousness | 0 | 0 | 0 | none | `representatives` |
-| Simulated People | Consciousness | 0 | 0 | 0 | none | `simulated-people` |
-| Judgment Calls | Consciousness | 1 | 1 | 4 | 2026-10-30 | `judgment-calls` |
-| Feedback Learning | Consciousness | 0 | 0 | 0 | none | `feedback-learning` |
-| Prioritization | Consciousness | 0 | 0 | 0 | none | `prioritization` |
-| Request Intake | Consciousness | 0 | 0 | 0 | none | `request-intake` |
-| AI Session Experience | Consciousness | 0 | 0 | 0 | none | `ai-session-experience` |
-| Terminal Experience | AI Session Experience | 2 | 2 | 24 | 2026-11-11 | `terminal-session` |
-| Frontend Interface | AI Session Experience | 0 | 0 | 0 | none | `frontend-interface` |
-| Structure In View | AI Session Experience | 0 | 0 | 0 | none | `structure-in-view` |
+| Run the parts as one whole | the hub | 0 | 0 | 0 | none | `the-self` |
+| Verify system integrity | Run the parts as one whole | 3 | 2 | 12 | 2026-10-30 | `system-integrity` |
+| Define each part's role | Run the parts as one whole | 0 | 0 | 0 | none | `role-understanding` |
+| Assemble the whole hub | Run the parts as one whole | 3 | 1 | 6 | 2026-10-30 | `assembler` |
+| Fit the hub to a system | the hub | 0 | 0 | 0 | none | `the-body` |
+| Give the AI a system's internal context | Fit the hub to a system | 0 | 0 | 0 | none | `internal-context` |
+| Store and find cards | Give the AI a system's internal context | 0 | 0 | 0 | none | `card-store` |
+| Declare and read request sources | Fit the hub to a system | 0 | 0 | 0 | none | `intake-sources` |
+| Make integrations accessible to the AI | Fit the hub to a system | 0 | 0 | 0 | none | `hands` |
+| Answer requests with practiced operations | Fit the hub to a system | 0 | 0 | 0 | none | `muscle-memory` |
+| Turn a request into a response | the hub | 0 | 0 | 0 | none | `the-intelligence` |
+| Plan and respond to a request | Turn a request into a response | 7 | 1 | 58 | 2026-10-30 | `the-mind` |
+| Merge context into one view | Plan and respond to a request | 0 | 0 | 0 | none | `context-intake` |
+| Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `planner` |
+| Delegate work with its authority | Plan and respond to a request | 1 | 0 | 11 | 2026-10-30 | `delegation` |
+| Write the response | Plan and respond to a request | 0 | 0 | 0 | none | `response-writer` |
+| Route a request | Plan and respond to a request | 0 | 0 | 0 | none | `route-a-request` |
+| Resolve a reference | Plan and respond to a request | 0 | 0 | 0 | none | `resolve-a-reference` |
+| Keep working toward what matters beyond the request | Turn a request into a response | 0 | 0 | 0 | none | `higher-mind` |
+| Remember across requests | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `long-term-memory` |
+| Track live objectives | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `live-objectives` |
+| Guide toward longer-term outcomes | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `guidance` |
+| Prepare information for the Mind | Turn a request into a response | 11 | 8 | 79 | 2026-10-30 | `the-subconscious` |
+| Surface useful information unasked | Prepare information for the Mind | 0 | 0 | 0 | none | `intuition` |
+| Propose cards from files | Provide local file context | 0 | 0 | 0 | none | `cards-from-files` |
+| Retrieve context within a token budget | Prepare information for the Mind | 0 | 0 | 0 | none | `context-retriever` |
+| Find relevant solutions | Prepare information for the Mind | 0 | 0 | 0 | none | `relevant-solutions` |
+| Provide local file context | Prepare information for the Mind | 0 | 0 | 0 | none | `local-file-context` |
+| Choose folder files to show first | Provide local file context | 0 | 0 | 0 | none | `folder-view` |
+| Start from the person's focus | Prepare information for the Mind | 0 | 0 | 0 | none | `focus-context` |
+| Offer steps that similar requests needed | Prepare information for the Mind | 1 | 1 | 2 | 2026-12-08 | `neural-pathways` |
+| Think critically about a request | Turn a request into a response | 0 | 0 | 0 | none | `critical-thinking` |
+| Apply changes to ESOI specifications | Think critically about a request | 0 | 0 | 0 | none | `esoi-application` |
+| Translate success into metrics | Think critically about a request | 0 | 0 | 0 | none | `metric-translation` |
+| Check goal completion | Think critically about a request | 0 | 0 | 0 | none | `goal-completion` |
+| Judge response quality | Think critically about a request | 5 | 5 | 32 | 2026-10-30 | `response-quality` |
+| Check a decision with independent views | Think critically about a request | 0 | 0 | 0 | none | `decision-check` |
+| Keep milestones measurable | Think critically about a request | 0 | 0 | 0 | none | `metric-upkeep` |
+| Pass requests through every relevant solution | Think critically about a request | 0 | 0 | 0 | none | `solution-passes` |
+| Ground conversations in structure | Think critically about a request | 0 | 0 | 0 | none | `structure-in-conversation` |
+| Signal risks before risky steps | Turn a request into a response | 4 | 4 | 26 | 2026-10-30 | `nervous-system` |
+| Watch the structure | Signal risks before risky steps | 0 | 0 | 0 | none | `structure-watch` |
+| Start standing work when due | Turn a request into a response | 0 | 0 | 0 | none | `proactivity` |
+| Bring in the outside world | the hub | 7 | 1 | 38 | 2026-10-30 | `the-world` |
+| Bring in public science | Bring in the outside world | 10 | 2 | 74 | 2026-10-30 | `the-science` |
+| Use the best tool of each category | Bring in the outside world | 0 | 0 | 0 | none | `the-tools` |
+| Search the web | Use the best tool of each category | 0 | 0 | 0 | none | `web-search` |
+| Read files within a folder | Use the best tool of each category | 0 | 0 | 0 | none | `read-files` |
+| Edit files as asked | Use the best tool of each category | 2 | 2 | 10 | 2026-10-30 | `file-editing` |
+| Operate connected systems | Use the best tool of each category | 10 | 2 | 62 | 2026-10-30 | `connected-system-operations` |
+| Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 64 | 2026-10-30 | `delegated-agent-sessions` |
+| Run commands safely | Use the best tool of each category | 1 | 0 | 7 | 2026-10-30 | `command-execution` |
+| Execute actions in the model's format | Use the best tool of each category | 1 | 1 | 6 | 2026-11-10 | `agent-action-format` |
+| Send model calls through one path | Bring in the outside world | 0 | 0 | 0 | none | `model-plumbing` |
+| Choose a model for each tier | Send model calls through one path | 0 | 0 | 0 | none | `model-tier-chooser` |
+| Call a vendor's model | Send model calls through one path | 0 | 0 | 0 | none | `vendor-model-caller` |
+| Keep recommendations current | Bring in the outside world | 3 | 2 | 17 | 2026-10-30 | `learning` |
+| Report research freshness | Keep recommendations current | 0 | 0 | 0 | none | `research-freshness-reader` |
+| Align with the people served | the hub | 0 | 0 | 0 | none | `the-consciousness` |
+| Act as a representative | Align with the people served | 0 | 0 | 0 | none | `representatives` |
+| Simulate people for measurement | Align with the people served | 0 | 0 | 0 | none | `simulated-people` |
+| Decide when to ask a person | Align with the people served | 1 | 1 | 4 | 2026-10-30 | `judgment-calls` |
+| Learn from feedback | Align with the people served | 0 | 0 | 0 | none | `feedback-learning` |
+| Prioritize what competes for attention | Align with the people served | 0 | 0 | 0 | none | `prioritization` |
+| Take in requests once | Align with the people served | 0 | 0 | 0 | none | `request-intake` |
+| Work with the AI during a session | Align with the people served | 0 | 0 | 0 | none | `ai-session-experience` |
+| Run an AI session in a terminal | Work with the AI during a session | 2 | 2 | 24 | 2026-11-11 | `terminal-session` |
+| Connect a frontend to an AI session | Work with the AI during a session | 0 | 0 | 0 | none | `frontend-interface` |
+| Show which solutions the AI works on | Work with the AI during a session | 0 | 0 | 0 | none | `structure-in-view` |
 
 79 areas and 532 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

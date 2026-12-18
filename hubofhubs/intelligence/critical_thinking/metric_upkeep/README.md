@@ -1,41 +1,55 @@
-# Metric Upkeep
+# Keep milestones measurable
 
 **Purpose:** Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Holding a request to a measure by reasoned judgement](../README.md) > Metric Upkeep
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Keep milestones measurable
 
-Part of [Holding a request to a measure by reasoned judgement](../README.md)
+Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 
-## Metric Upkeep (`metric-upkeep`)
+## [Keep milestones measurable](README.md) (`metric-upkeep`)
 
-- Out of scope: Choosing a request's metric (Metric Translation does that), writing the records (ESOI Application does that), checking a decision (Decision Check does that) and doing the work the metric counts (the consumer's work step does that).
-- Delegates to: esoi-application, decision-check
-- Entry call: `hubofhubs.run("metric-upkeep", ...)`
-- Selected implementation: Record fields (`record_fields`)
-- Metric: none yet
+**Approach:** Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person.
+
+**Application question:** What milestone do you want kept measurable, and where can its numbers be read from?
+
+**Out of scope:** Choosing a request's metric (Metric Translation does that), writing the records (ESOI Application does that), checking a decision (Decision Check does that) and doing the work the metric counts (the consumer's work step does that).
+
+- **Problems:**
+  - **[Goal not turned into a metric](../SPECS.md#hprob-goal-not-turned-into-a-metric):** Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
+- **Ideals:**
+  - **[Every request has a target](../SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
+- **Uses:** [Check a decision with independent views](../decision_check/README.md), [Apply changes to ESOI specifications](../esoi_application/README.md)
+- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
+- **Entry call:** `hubofhubs.run("metric-upkeep", ...)`
+- **Selected implementation:** **[Record Fields](SPECS.md#metric-upkeeprecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 - Implemented by: [`hubofhubs/intelligence/critical_thinking/metric_upkeep/upkeep.py`](upkeep.py)
 
-### Top implementations of Metric Upkeep
+### Top implementations of Keep milestones measurable
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-milestones-measurable)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Record fields | `metric-upkeep:record_fields` | Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test. | [`upkeep.py`](upkeep.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Record Fields](SPECS.md#metric-upkeeprecord_fields)** | `metric-upkeep:record_fields` | Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test. | [`upkeep.py`](upkeep.py) | selected | [Check a decision with independent views](../decision_check/README.md), [Apply changes to ESOI specifications](../esoi_application/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-metric-upkeep`): Measure every implementation as it is truly used.
+- **[Measure implementations on real cases](SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a request to a measure by reasoned judgement](../README.md)
+- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -1,46 +1,60 @@
-# Planner
+# Plan a request into pieces
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [What the Mind sees and does for one request](../README.md) > Planner
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Plan a request into pieces
 
-Part of [What the Mind sees and does for one request](../README.md)
+Part of [What the Mind Sees and Does for One Request](../README.md)
 
-## Planner (`planner`)
+## [Plan a request into pieces](README.md) (`planner`)
 
-- Out of scope: Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
-- Delegates to: delegation, metric-translation
-- Entry call: `hubofhubs.run("planner", {'request': 'what is the latest Rust version?'})`
-- Selected implementation: Split and route by cues (`cue_router`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
+**Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
 
-### Top implementations of Planner
+**Application question:** What do you want done, and what must the plan achieve?
+
+**Out of scope:** Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
+
+- **Problems:**
+  - **[One prompt carries every instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction):** As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
+- **Ideals:**
+  - **[Only the instructions a task needs](../SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
+- **Used by:** [Route a request](../request_router/README.md), [Plan and respond to a request](../../SPECS.md#the-mind)
+- **Entry call:** `hubofhubs.run("planner", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Split and Route by Cues](SPECS.md#plannercue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 332 more
+
+### Top implementations of Plan a request into pieces
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Split and route by cues (`cue_router`) | 64% (67 of 105 cases) | free | selected |
-| 2 | One piece, no worker (`one_piece`) | 23% (24 of 105 cases) | free |  |
+| 1 | Split and Route by Cues (`cue_router`) | 64% (67 of 105 cases) | free | selected |
+| 2 | One Piece, No Worker (`one_piece`) | 23% (24 of 105 cases) | free |  |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Split and route by cues | `planner:cue_router` | Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed. | [`planning.py`](planning.py) | selected |
-| One piece, no worker | `planner:one_piece` | The whole request as one piece with no worker. | [`planning.py`](planning.py) |  |
-| Plan by a model | `planner:model_planner` | Asks one model call, through Model Plumbing, to break the request into pieces and name the worker category of each from a closed list, reading the request, the context view, the target, the guidance and what failed last time; a reply that is not a usable plan raises an error and is never repaired by guessing. | [`model_planner.py`](model_planner.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Split and Route by Cues](SPECS.md#plannercue_router)** | `planner:cue_router` | Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed. | [`planning.py`](planning.py) | selected | none |
+| **[One Piece, No Worker](SPECS.md#plannerone_piece)** | `planner:one_piece` | The whole request as one piece with no worker. | [`planning.py`](planning.py) |  | none |
+| **[Plan by a Model](SPECS.md#plannermodel_planner)** | `planner:model_planner` | Asks one model call, through Model Plumbing, to break the request into pieces and name the worker category of each from a closed list, reading the request, the context view, the target, the guidance and what failed last time; a reply that is not a usable plan raises an error and is never repaired by guessing. | [`model_planner.py`](model_planner.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
 
 ## Metrics
 
-- Real measurement (`metric-request-planner`): Measure every implementation as it is truly used. (leader `cue_router`, 67 of 105 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `cue_router`, 67 of 105 cases)
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind sees and does for one request](../README.md)
+- Intent: [What the Mind Sees and Does for One Request](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

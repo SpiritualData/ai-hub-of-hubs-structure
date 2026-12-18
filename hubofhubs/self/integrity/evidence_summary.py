@@ -117,7 +117,7 @@ def claims(config: Config, registry: Registry, root: Path, today: Optional[datet
         if found:
             deciding.setdefault(found[0][0], sol["solution_id"])
     try:
-        graded = evidence.estimates(evidence.load_for(config), today)
+        graded = evidence.estimates(evidence.load_for(config), today, evidence.params_for(config))
     except evidence.EvidenceError:
         graded = {}
     described = {x["key"]: x for x in labels(root) if x["kind"] == "check"}
@@ -263,7 +263,7 @@ def arms_block(config: Config, registry: Registry, today: Optional[datetime.date
     selected_of = leaderboard.selected_impls(config, registry.solutions, registry)
     owner = component_solutions(config, registry)
     try:
-        graded = evidence.estimates(evidence.load_for(config), today)
+        graded = evidence.estimates(evidence.load_for(config), today, evidence.params_for(config))
     except evidence.EvidenceError:
         graded = {}
     lines = ["| Component | Arm | Cases (held-out part when split) | Pass rate (95% Wilson) | Cost per passing case | Seconds per case | Versus the selected arm | Public evidence (not in our numbers) |",

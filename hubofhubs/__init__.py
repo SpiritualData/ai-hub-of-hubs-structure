@@ -16,6 +16,10 @@ from esoi import Assembly, AssemblyConfig, AssemblyError
 from hubofhubs.self.assembler.oneline import HubRunner, Result, needs
 from hubofhubs.self.assembler.resolution import HUB, assemble, assembler, choice, names, register, resolve
 
+from hubofhubs.intelligence.subconscious.spec_search.ranking import adopt_ranking
+
+adopt_ranking()   # ESOI holds no ranking: with the hub installed, Specification search and Solution consideration rank by the hub's (problems first, then ideals)
+
 run = HubRunner(HUB)   # run(id, input): any solution or intent of the hub, the same call at every level (esoi.entry)
 
 __all__ = ["Binding", "evaluate", "evaluate_seats", "check", "metrics", "AssemblyConfig", "AssemblyError", "choice", "names", "resolve", "register", "assemble", "assembler", "Assembly", "run", "needs", "Result"]

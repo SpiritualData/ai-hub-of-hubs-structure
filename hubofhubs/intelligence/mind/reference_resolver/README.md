@@ -1,54 +1,70 @@
-# Resolve a Reference
+# Resolve a reference
 
 **Purpose:** Tie a phrase to the thing it names only when it is that thing.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [What the Mind sees and does for one request](../README.md) > Resolve a Reference
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Resolve a reference
 
-Part of [What the Mind sees and does for one request](../README.md)
+Part of [What the Mind Sees and Does for One Request](../README.md)
 
-## Resolve a Reference (`resolve-a-reference`)
+## [Resolve a reference](README.md) (`resolve-a-reference`)
 
-- Out of scope: Deciding whether the matched thing may be changed (the caller's own safety rule decides that) and finding the candidates (the caller supplies them).
-- Delegates to: model-plumbing
-- Entry call: `hubofhubs.run("resolve-a-reference", ...)`
-- Selected implementation: Id and exact match (`exact_match`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
+**Approach:** Offer the phrase and the candidates to an arm that returns match with the one candidate's id, or abstain; a match is always a candidate offered, and the caller does nothing on an abstain except say it did not find the thing.
 
-### Top implementations of Resolve a Reference
+**Application question:** What are you referring to, and what are the things it could mean?
+
+**Out of scope:** Deciding whether the matched thing may be changed (the caller's own safety rule decides that) and finding the candidates (the caller supplies them).
+
+- **Problems:**
+  - **[A reference is settled by shared words](SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
+- **Ideals:**
+  - **[No match without the thing itself](SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
+- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
+- **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
+- **Selected implementation:** **[ID and Exact Match](SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
+    - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 332 more
+
+### Top implementations of Resolve a reference
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Id and exact match (`exact_match`) | 88% (28 of 32 cases) | free | selected |
-| 2 | Most shared words (`shared_words`) | 62% (20 of 32 cases) | free |  |
+| 1 | ID and Exact Match (`exact_match`) | 88% (28 of 32 cases) | free | selected |
+| 2 | Most Shared Words (`shared_words`) | 62% (20 of 32 cases) | free |  |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Id and exact match | `resolve-a-reference:exact_match` | Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain. | [`resolving.py`](resolving.py) | selected |
-| A model judges sameness | `resolve-a-reference:model_judged` | One model call is shown the phrase and the candidates and says which is the very same thing, or none; an answer outside the candidates offered raises. | [`resolving.py`](resolving.py) |  |
-| Most shared words | `resolve-a-reference:shared_words` | The candidate sharing the most words with the phrase wins; it abstains only when no word is shared. | [`resolving.py`](resolving.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[ID and Exact Match](SPECS.md#resolve-a-referenceexact_match)** | `resolve-a-reference:exact_match` | Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain. | [`resolving.py`](resolving.py) | selected | none |
+| **[A Model Judges Sameness](SPECS.md#resolve-a-referencemodel_judged)** | `resolve-a-reference:model_judged` | One model call is shown the phrase and the candidates and says which is the very same thing, or none; an answer outside the candidates offered raises. | [`resolving.py`](resolving.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[Most Shared Words](SPECS.md#resolve-a-referenceshared_words)** | `resolve-a-reference:shared_words` | The candidate sharing the most words with the phrase wins; it abstains only when no word is shared. | [`resolving.py`](resolving.py) |  | none |
 
 ## Metrics
 
-- Real measurement (`metric-resolve-a-reference`): Measure every implementation as it is truly used. (leader `exact_match`, 28 of 32 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `exact_match`, 28 of 32 cases)
 
 ## Problems
 
-- A reference is settled by shared words (`hprob-reference-settled-by-shared-words`): A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
+- **[A reference is settled by shared words](SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 
 ## Ideals
 
-- No match without the thing itself (`hideal-no-reference-without-the-thing-itself`): A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
+- **[No match without the thing itself](SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind sees and does for one request](../README.md)
+- Intent: [What the Mind Sees and Does for One Request](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

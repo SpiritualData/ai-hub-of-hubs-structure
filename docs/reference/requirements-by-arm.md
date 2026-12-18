@@ -14,221 +14,222 @@ at the repository root.
 
 | Part and arm | Environment variables | Accounts and APIs | Python (extra of `hubofhubs`) | Programs, services, downloads | Can run out of process |
 |---|---|---|---|---|---|
-| Agent Action Format, Either format (`agent-action-format:any_format`) | none | none | none | none | no |
-| Agent Action Format, OpenAI apply_patch and shell (`agent-action-format:apply_patch_v4a`) | none | none | none | none | no |
-| Agent Action Format, Native tool calls (`agent-action-format:native_tool_calls`) | none | none | none | none | no |
-| Agent Action Format, Hub text protocol (`agent-action-format:text_protocol`) | none | none | none | none | no |
-| AI Session Experience, Working with the AI while it works (`ai-session-experience:ai_session_experience`) | none | none | none | none | no |
-| Assembler, One-call assembly of the whole hub (`assembler:zero_config`) | none | none | none | none | no |
-| Card Store, Local card store (`card-store:local_card_store`) | none | none | none | none | no |
-| Cards From Files, Cochange topic cards (`cards-from-files:cochange_topic_cards`) | none | none | none | none | no |
-| Cards From Files, File plus topic cards (`cards-from-files:file_plus_topic_cards`) | none | none | none | none | no |
-| Cards From Files, Graphify file groups (`cards-from-files:graphify_files`) | none | none | `graphify` via extra `graphify` | none | no |
-| Cards From Files, Import graph topic cards (`cards-from-files:import_graph_topic_cards`) | none | none | none | none | no |
-| Cards From Files, Model-written topic cards (`cards-from-files:llm_topic_cards`) | none | none | none | none | no |
-| Cards From Files, One card per file (`cards-from-files:per_file_symbols`) | none | none | none | none | no |
-| Cards From Files, Topic cards replay (`cards-from-files:topic_cards_replay`) | none | none | none | none | no |
-| Command Execution, Bubblewrap wrapper (`command-execution:bubblewrap_wrapper`) | none | none | none | program `bwrap` (optional) | no |
-| Command Execution, Refusal floor alone (`command-execution:refusal_floor`) | none | none | none | none | no |
-| Connected System Operations, One-call MCP write (`connected-system-operations:mcp_operations`) | none | none | `mcp` via extra `mcp` | none | no |
-| Context Intake, Merge into one labelled view (`context-intake:one_view`) | none | none | none | none | no |
-| Context Retriever, Hybrid with soft affinity to the request's focus (`context-retriever:abstaining_affinity`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Hybrid with recency, affinity and supersession (`context-retriever:abstaining_aware`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Hybrid behind a hard focus fence (`context-retriever:abstaining_fenced`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Hybrid that can say nothing (`context-retriever:abstaining_hybrid`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Learned reranker that can say nothing (`context-retriever:abstaining_learned`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Hybrid that prefers newer items (`context-retriever:abstaining_recency`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, BM25 over chunk text (`context-retriever:bm25_body`) | none | none | none | none | no |
-| Context Retriever, BM25 over chunk text that can say nothing (`context-retriever:bm25_body_silent`) | none | none | none | none | no |
-| Context Retriever, Silent BM25 with a cap of units per file (`context-retriever:bm25_body_silent_capped`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 shown without blank and comment lines (`context-retriever:bm25_body_silent_compact`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 that stops at a share of the best score (`context-retriever:bm25_body_silent_trimmed`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 with an outline tail on its own units (`context-retriever:bm25_capped_outline`) | none | none | none | none | no |
-| Context Retriever, Capped search that fills the room left with outlines (`context-retriever:bm25_capped_outline_fallback`) | none | none | none | none | no |
-| Context Retriever, Fallback outline search with a per-unit floor (`context-retriever:bm25_capped_outline_floor`) | none | none | none | none | no |
-| Context Retriever, Fallback outline search with a per-file floor (`context-retriever:bm25_capped_outline_floorfile`) | none | none | none | none | no |
-| Context Retriever, Floor outline search that stays silent in a corpus with no history (`context-retriever:bm25_capped_outline_floorgeneric`) | none | none | none | none | no |
-| Context Retriever, Fallback outline search with a floor per file kind (`context-retriever:bm25_capped_outline_floorkind`) | none | none | none | none | no |
-| Context Retriever, Fallback outline search with a floor and named files (`context-retriever:bm25_capped_outline_floorpath`) | none | none | none | none | no |
-| Context Retriever, Fallback outline search with a floor and rare named files (`context-retriever:bm25_capped_outline_floorpathrare`) | none | none | none | none | no |
-| Context Retriever, Rare named file floor search shown without blank and comment lines (`context-retriever:bm25_capped_outline_floorpathrare_compact`) | none | none | none | none | no |
-| Context Retriever, Rare named file floor search that keeps the files above the largest drop between file scores where no floor can be learned (`context-retriever:bm25_capped_outline_floorpathrare_filegap`) | none | none | none | none | no |
-| Context Retriever, Outline search with full units only near the leading file (`context-retriever:bm25_capped_outline_floorpathrare_focus`) | none | none | none | none | no |
-| Context Retriever, Rare named file floor search that stops at the largest score drop where no floor can be learned (`context-retriever:bm25_capped_outline_floorpathrare_gap`) | none | none | none | none | no |
-| Context Retriever, Rare named file floor search with a mean units per file cap where no cap can be learned (`context-retriever:bm25_capped_outline_floorpathrare_memcap`) | none | none | none | none | no |
-| Context Retriever, Rare named file floor search whose outline fill stops once the request words are shown (`context-retriever:bm25_capped_outline_floorpathrare_stop`) | none | none | none | none | no |
-| Context Retriever, Floor outline search that learns a silence floor from the corpus's own files (`context-retriever:bm25_capped_outline_floorself`) | none | none | none | none | no |
-| Context Retriever, Floor outline search that learns a silence floor from each file asking for the next (`context-retriever:bm25_capped_outline_floorturn`) | none | none | none | none | no |
-| Context Retriever, Capped search that outlines only files not yet shown (`context-retriever:bm25_capped_outline_newfile`) | none | none | none | none | no |
-| Context Retriever, Capped outline search that keeps each request word's first tail unit in full (`context-retriever:bm25_capped_outline_novel`) | none | none | none | none | no |
-| Context Retriever, Capped outline search that keeps the rarest request word's units in full (`context-retriever:bm25_capped_outline_rare`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 shown compacted and dedented (`context-retriever:bm25_compact_dedent`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 trimmed at a learned score share and shown compacted (`context-retriever:bm25_compact_trimmed`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 over contextual units (`context-retriever:bm25_contextual_capped`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 trimmed at a learned score share and shown dedented (`context-retriever:bm25_dedent_trimmed`) | none | none | none | none | no |
-| Context Retriever, BM25F over path, title and body (`context-retriever:bm25_fielded`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 with files ordered by summed evidence (`context-retriever:bm25_file_evidence`) | none | none | none | none | no |
-| Context Retriever, Compact dedented capped silent BM25 with an outline tail (`context-retriever:bm25_outline_tail`) | none | none | none | none | no |
-| Context Retriever, Capped silent BM25 that shows the unit covering most request words (`context-retriever:bm25_unit_coverage`) | none | none | none | none | no |
-| Context Retriever, BM25F over whole files (`context-retriever:bm25_whole_files`) | none | none | none | none | no |
-| Context Retriever, Dense bge-small vectors (`context-retriever:dense_bge_small`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Local feature reranker (`context-retriever:feature_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Feature reranker without priors (`context-retriever:feature_rerank_no_priors`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Whole-item BM25F with the request's focus first (`context-retriever:focus_first`) | none | none | none | none | no |
-| Context Retriever, Body BM25 and dense by convex combination (`context-retriever:hybrid_convex`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, BM25F and dense by rank fusion (`context-retriever:hybrid_rrf`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Learned reranker (`context-retriever:learned_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Scan of the live sources (`context-retriever:live_scan`) | none | none | none | none | no |
-| Context Retriever, Model reranker (`context-retriever:llm_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
-| Context Retriever, Latent semantic index (`context-retriever:lsi`) | none | none | `sklearn` via extra `retrieval` | none | no |
-| Critical Thinking, Holding a request to a measure (`critical-thinking:critical_thinking`) | none | none | none | none | no |
-| Decision Check, Independent views, adjudicated on disagreement (`decision-check:agreement_check`) | none | none | none | none | no |
-| Decision Check, Independent views with known mistakes (`decision-check:agreement_with_known_mistakes`) | none | none | none | none | no |
-| Decision Check, Draft as given (`decision-check:draft_as_given`) | none | none | none | none | no |
-| Decision Check, Independent views, decided by majority (`decision-check:majority_vote`) | none | none | none | none | no |
-| Decision Check, One verify call over all the evidence (`decision-check:single_verify`) | none | none | none | none | no |
-| Delegated Agent Sessions, Agent Client Protocol runner (`delegated-agent-sessions:acp_deep_runner`) | none | none | `acp` via extra `acp` | program `claude-agent-acp`<br>program `node`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | subprocess |
-| Delegated Agent Sessions, Hub's frame on the model's own tool loop, sized to the task (`delegated-agent-sessions:adaptive_native_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegated Agent Sessions, Codex CLI, one shot (`delegated-agent-sessions:codex_cli_runner`) | `OPENAI_API_KEY` (secret)<br>`HUBOFHUBS_WRITE_ROOT` | OpenAI | none | program `codex` | cli |
-| Delegated Agent Sessions, Hub's own loop on native tool calling (`delegated-agent-sessions:native_tool_calling_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |
-| Delegated Agent Sessions, Hub's frame on the model's own tool loop (`delegated-agent-sessions:native_tool_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegated Agent Sessions, opencode in the hub's wrapper (`delegated-agent-sessions:opencode_hub_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `opencode`<br>account note: a key for the provider the arm names (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or DEEPSEEK_API_KEY); a run bills that provider's account | cli |
-| Delegated Agent Sessions, opencode, one shot (`delegated-agent-sessions:opencode_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `opencode`<br>account note: a key for the provider the arm names (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or DEEPSEEK_API_KEY); a run bills that provider's account | cli |
-| Delegated Agent Sessions, Hub's frame on the model's own tool loop, with sub-agents scoped to solutions (`delegated-agent-sessions:solution_agents_native_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegated Agent Sessions, Hub's own tool loop (`delegated-agent-sessions:solution_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegated Agent Sessions, Claude Code, steerable session (`delegated-agent-sessions:stream_json_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegated Agent Sessions, Claude Code, one shot (`delegated-agent-sessions:subprocess_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Delegation, Route to Tools and Science (`delegation:to_tools`) | none | none | none | none | no |
-| ESOI Application, Append to description (`esoi-application:append_to_description`) | none | none | none | none | no |
-| ESOI Application, Record field edit (`esoi-application:record_field_edit`) | none | none | none | none | no |
-| Example Matching, One nearest example (`example-matching:nearest_example`) | none | none | none | none | no |
-| Example Matching, Vote of the nearest three (`example-matching:voted_examples`) | none | none | none | none | no |
-| Feedback Learning, Kept note (`feedback-learning:kept_note`) | none | none | none | none | no |
-| Feedback Learning, Correction recognised and traced (`feedback-learning:recognised_correction`) | none | none | none | none | no |
-| Feedback Learning, Scoped record edit (`feedback-learning:scoped_record_edit`) | none | none | none | none | no |
-| File Editing, One-call file edit (`file-editing:fast_edit`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
-| Focus Context, The configured focus first (`focus-context:configured_focus_context`) | none | none | none | none | no |
-| Focus Context, Notes found by the request's words (`focus-context:filesystem_search`) | none | none | none | none | no |
-| Focus Context, Candidates ranked by words, relevance judged by the fast tier (`focus-context:llm_judged_focus_context`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Focus Context, Nothing gathered (`focus-context:no_context`) | none | none | none | none | no |
-| Focus Context, Window and status first, rare words, then representatives (`focus-context:ranked_window_focus_context`) | none | none | none | none | no |
-| Folder View, Folders judged by evidence, files ranked by what the work points at (`folder-view:evidence_ranked`) | none | none | none | none | no |
-| Folder View, Evidence candidates, then one cheap model call (`folder-view:model_pick`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
-| Folder View, Names, whole folder, shared words (the harness as it was) (`folder-view:ported_baseline`) | none | none | none | none | no |
-| Frontend Interface, Plain JSON picture of the session (`frontend-interface:json_wire`) | none | none | none | none | no |
-| Goal Completion, Evidence standard (`goal-completion:evidence_standard`) | none | none | none | none | no |
-| Goal Completion, Fast-tier model judgment of the stop (`goal-completion:fast_tier_stop`) | none | none | none | none | no |
-| Goal Completion, Independent review, then the stop rule (`goal-completion:independent_review`) | none | none | none | none | no |
-| Goal Completion, Outcome is not empty (`goal-completion:nonempty`) | none | none | none | none | no |
-| Goal Completion, Pragmatic stop rule (`goal-completion:pragmatic_stop`) | none | none | none | none | no |
-| Guidance, Always nudge (`guidance:always_nudge`) | none | none | none | none | no |
-| Guidance, Overlap only (`guidance:overlap_only`) | none | none | none | none | no |
-| Guidance, Rule gate (`guidance:rule_gate`) | none | none | none | none | no |
-| Hands, Declaration only (`hands:declaration_only`) | none | none | none | none | no |
-| Hands, Declared and used (`hands:declared_and_used`) | none | none | none | none | no |
-| Higher Mind, The long view across requests (`higher-mind:higher_mind`) | none | none | none | none | no |
-| Intake Sources, Folder of queued requests (`intake-sources:folder_queue`) | none | none | none | none | no |
-| Internal Context, Declared sources, cards kept and built from files (`internal-context:composition`) | none | none | none | none | no |
-| Intuition, What was taken for similar requests (`intuition:co_taken`) | none | none | none | none | no |
-| Intuition, Nearest items by wording (`intuition:nearest_cards`) | none | none | none | none | no |
-| Judgment Calls, Ask about every risk (`judgment-calls:ask_every_time`) | none | none | none | none | no |
-| Judgment Calls, Per-person severity policy (`judgment-calls:severity_policy`) | none | none | none | none | no |
-| Learning, Recorded and reused research (`learning:recorded_research`) | none | none | none | none | no |
-| Learning, Stale areas and one search (`learning:registry_research`) | none | none | none | none | no |
-| Learning, Systematic review (`learning:systematic_review`) | none | none | none | none | no |
-| Objectives, Flat list (`live-objectives:flat_list`) | none | none | none | none | no |
-| Objectives, Next unmet milestone (`live-objectives:next_milestone`) | none | none | none | none | no |
-| Objectives, Rolled-up hierarchy and word placement (`live-objectives:rolled_up`) | none | none | none | none | no |
-| Local File Context, Folder view and card builder, called as they are selected (`local-file-context:composition`) | none | none | none | none | no |
-| Long-Term Memory, Card Store recall (`long-term-memory:card_store_recall`) | none | none | none | none | no |
-| Long-Term Memory, File recall (`long-term-memory:file_recall`) | none | none | none | none | no |
-| Long-Term Memory, Recent window (`long-term-memory:recent_window`) | none | none | none | none | no |
-| Metric Translation, Goal record with default budget (`metric-translation:goal_record`) | none | none | none | none | no |
-| Metric Translation, Milestone sentence to metric and tier (`metric-translation:milestone_tier`) | none | none | none | none | no |
-| Metric Upkeep, Record fields (`metric-upkeep:record_fields`) | none | none | none | none | no |
-| Model Plumbing, Asking a model through one measured path (`model-plumbing:model_plumbing`) | none | none | none | none | no |
-| Model Tier Chooser, Tier metric selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
-| Muscle Memory, Candidates confirmed by a model (`muscle-memory:confirmed_recall`) | none | none | none | none | no |
-| Muscle Memory, Declared operations by wording (`muscle-memory:declared_operations`) | none | none | none | none | no |
-| Muscle Memory, Nearest labeled examples (`muscle-memory:labeled_examples`) | none | none | none | none | no |
-| Nervous System, Consent gate (`nervous-system:consent_gate`) | none | none | none | none | no |
-| Nervous System, Ranked risk report (`nervous-system:ranked_report`) | none | none | none | none | no |
-| Neural Pathways, Paths matched by meaning (`neural-pathways:matched_paths`) | none | none | none | none | no |
-| Neural Pathways, No pathway (`neural-pathways:no_pathway`) | none | none | none | none | no |
-| Neural Pathways, Strengthened paths (`neural-pathways:strengthened_paths`) | none | none | none | none | no |
-| Planner, Split and route by cues (`planner:cue_router`) | none | none | none | none | no |
-| Planner, Plan by a model (`planner:model_planner`) | none | none | none | none | no |
-| Planner, One piece, no worker (`planner:one_piece`) | none | none | none | none | no |
-| Prioritization, As given (`prioritization:as_given`) | none | none | none | none | no |
-| Prioritization, Stated and carried fields (`prioritization:stated_fields`) | none | none | none | none | no |
-| Proactivity, Calendar periods and events (`proactivity:calendar_and_events`) | none | none | none | none | no |
-| Proactivity, Elapsed hours (`proactivity:elapsed_hours`) | none | none | none | none | no |
-| Proactivity, Incoming items standard (`proactivity:incoming_items_standard`) | none | none | none | none | no |
-| Proactivity, Standing instructions standard (`proactivity:standing_instructions_standard`) | none | none | none | none | no |
-| Proactivity, Standing work standard (`proactivity:standing_work_standard`) | none | none | none | none | no |
-| File Reading, Folder reader (`read-files:folder_reader`) | none | none | none | none | no |
-| Relevant Solutions, Records index (`relevant-solutions:records_index`) | none | none | none | none | no |
-| Relevant Solutions, Records index, then a cheap model (`relevant-solutions:records_then_model`) | none | none | none | none | no |
-| Representatives, Declared authority (`representatives:declared_authority`) | none | none | none | none | no |
-| Request Intake, Every declared source (`request-intake:every_declared_source`) | none | none | none | none | no |
-| Research Freshness Reader, Registry date scan (`research-freshness-reader:registry_scan`) | none | none | none | none | no |
-| Resolve a Reference, Id and exact match (`resolve-a-reference:exact_match`) | none | none | none | none | no |
-| Resolve a Reference, A model judges sameness (`resolve-a-reference:model_judged`) | none | none | none | none | no |
-| Resolve a Reference, Most shared words (`resolve-a-reference:shared_words`) | none | none | none | none | no |
-| Response Quality, Day counts that match the calendar (`response-quality:date_arithmetic`) | none | none | none | none | no |
-| Response Quality, No em dash (`response-quality:em_dash_free`) | none | none | none | none | no |
-| Response Quality, Links held to their evidence (`response-quality:evidence_check`) | none | none | none | none | no |
-| Response Quality, Figures held to their evidence (`response-quality:grounded_figures`) | none | none | none | none | no |
-| Response Quality, Rating on a stated scale (`response-quality:levelled_rating`) | none | none | none | none | no |
-| Response Writer, Cited results (`response-writer:cited_results`) | none | none | none | none | no |
-| Response Writer, Model synthesis (`response-writer:model_synthesis`) | none | none | none | none | no |
-| Role Understanding, Role checked against the part's calls (`role-understanding:checked_role`) | none | none | none | none | no |
-| Role Understanding, Role as the record states it (`role-understanding:recorded_role`) | none | none | none | none | no |
-| Route a Request, Always information (`route-a-request:majority_floor`) | none | none | none | none | no |
-| Route a Request, Route read off the plan (`route-a-request:plan_derived`) | none | none | none | none | no |
-| Route a Request, One cheap classifier call (`route-a-request:single_classifier`) | none | none | none | none | no |
-| Simulated People, Cast spread over stated differences (`simulated-people:attribute_grid_cast`) | none | none | none | none | no |
-| Solution Passes, Network passes (`solution-passes:network_passes`) | none | none | none | none | no |
-| Structure in conversation, No structure (`structure-in-conversation:none`) | none | none | none | none | no |
-| Structure in conversation, Structure move (`structure-in-conversation:structure_move`) | none | none | none | none | no |
-| Structure In View, Agents arranged by solution, records read on request (`structure-in-view:event_tree`) | none | none | none | none | no |
-| Structure Watch, Best tier call (`structure-watch:best_tier_call`) | none | none | none | none | no |
-| Structure Watch, Findings only (`structure-watch:findings_only`) | none | none | none | none | no |
-| Integrity, Audit of vendor wording, staleness and configuration (`system-integrity:prompts_as_data`) | none | none | none | none | no |
-| Terminal Experience, ACP client session (an existing agent terminal draws the hub) (`terminal-session:acp_client_session`) | none | none | `acp` via extra `acp` | program `toad` | no |
-| Terminal Experience, Adopted session (the interface of an existing terminal agent) (`terminal-session:adopted_session`) | none | none | `textual` via extra `textual`<br>`pydantic` via extra `adopted_ui` | none | no |
-| Terminal Experience, Line REPL (ahohs chat) (`terminal-session:line_repl`) | none | none | none | none | no |
-| Terminal Experience, Live session (reference terminal) (`terminal-session:live_session`) | none | none | none | none | no |
-| Terminal Experience, opencode client session (the stock opencode terminal draws the hub over its own HTTP API) (`terminal-session:opencode_client_session`) | none | none | none | program `opencode` | no |
-| Terminal Experience, Polished session (full-screen terminal with the settled screen rules) (`terminal-session:polished_session`) | none | none | `textual` via extra `textual` | none | no |
-| Terminal Experience, Textual session (full-screen terminal) (`terminal-session:textual_session`) | none | none | `textual` via extra `textual` | none | no |
-| Body, The form and internal context of a system (`the-body:body`) | none | none | none | none | no |
-| Consciousness, Adapting to the humans the system works with (`the-consciousness:consciousness`) | none | none | none | none | no |
-| Intelligence, How the AI processes information (`the-intelligence:intelligence`) | none | none | none | none | no |
-| Mind, What the Mind sees and does for one request (`the-mind:mind`) | none | none | none | none | no |
-| Science, OpenAlex keyword search (`the-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
-| Science, OpenAlex keywords, rule rewrite (`the-science:openalex_keywords`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
-| Science, OpenAlex keywords, model rewrite (`the-science:openalex_keywords_model`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
-| Science, OpenAlex semantic search (`the-science:openalex_semantic`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
-| Science, Semantic and web paper search (`the-science:openalex_semantic_and_web`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`httpx` via extra `web`<br>`filelock` via extra `locks` (optional)<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
-| Science, Web research (`the-science:web_research`) | none | none | `httpx` via extra `web`<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
-| The Self, The parts working as one whole (`the-self:self`) | none | none | none | none | no |
-| Subconscious, Finding and preparing information for the Mind (`the-subconscious:subconscious`) | none | none | none | none | no |
-| Tools, Using the tools of the outside world (`the-tools:tools`) | none | none | none | none | no |
-| World, Awareness of the outside and interaction with it (`the-world:world`) | none | none | none | none | no |
-| Vendor Model Caller, Anthropic provider (`vendor-model-caller:anthropic`) | none | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |
-| Vendor Model Caller, Claude Code CLI (`vendor-model-caller:claude_cli`) | none | none | none | program `claude` | no |
-| Vendor Model Caller, DeepSeek provider (`vendor-model-caller:deepseek`) | `DEEPSEEK_BASE_URL` (optional) | DeepSeek (`DEEPSEEK_API_KEY`) | `openai` via extra `openai` | none | no |
-| Vendor Model Caller, Gemini provider (`vendor-model-caller:gemini`) | none | Gemini (`GOOGLE_API_KEY` or `GEMINI_API_KEY` or `GOOGLE_AI_API_KEY`) | `google.genai` via extra `gemini` | none | no |
-| Vendor Model Caller, Multi-provider router (`vendor-model-caller:multi_provider`) | none | none | none | none | no |
-| Vendor Model Caller, OpenAI provider (`vendor-model-caller:openai`) | `OPENAI_API_KEY` (secret)<br>`OPENAI_BASE_URL` | OpenAI | `openai` via extra `openai` | none | no |
-| Web Search, Brave Search API (`web-search:brave`) | none | Brave Search (`BRAVE_SEARCH_API_KEY` or `BRAVE_API_KEY`) | `httpx` via extra `web` | none | no |
-| Web Search, Claude Code login search (`web-search:claude_login`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | no |
-| Web Search, Gemini grounding (`web-search:gemini`) | none | Gemini (`GEMINI_API_KEY` or `GOOGLE_API_KEY` or `GOOGLE_AI_API_KEY`) | `google.genai` via extra `gemini`<br>`httpx` via extra `web`<br>`filelock` via extra `locks` (optional) | none | no |
-| Web Search, Provider-native search (`web-search:provider`) | none | none | none | none | no |
-| Web Search, SearXNG metasearch (`web-search:searxng`) | `SEARXNG_URL` | none | `httpx` via extra `web` | service SearXNG (`SEARXNG_URL`) | no |
-| Web Search, Serper Google search (`web-search:serper`) | none | Serper (`SERPER_API_KEY`) | `httpx` via extra `web` | none | no |
-| Web Search, Tavily search API (`web-search:tavily`) | none | Tavily (`TAVILY_API_KEY` or `WEB_SEARCH_API_KEY`) | `httpx` via extra `web` | none | no |
+| Execute actions in the model's format, Either Format (`agent-action-format:any_format`) | none | none | none | none | no |
+| Execute actions in the model's format, OpenAI Apply_patch and Shell (`agent-action-format:apply_patch_v4a`) | none | none | none | none | no |
+| Execute actions in the model's format, Native Tool Calls (`agent-action-format:native_tool_calls`) | none | none | none | none | no |
+| Execute actions in the model's format, Hub Text Protocol (`agent-action-format:text_protocol`) | none | none | none | none | no |
+| Work with the AI during a session, Working with the AI While It Works (`ai-session-experience:ai_session_experience`) | none | none | none | none | no |
+| Assemble the whole hub, One-Call Assembly of the Whole Hub (`assembler:zero_config`) | none | none | none | none | no |
+| Store and find cards, Local Card Store (`card-store:local_card_store`) | none | none | none | none | no |
+| Propose cards from files, Cochange Topic Cards (`cards-from-files:cochange_topic_cards`) | none | none | none | none | no |
+| Propose cards from files, File Plus Topic Cards (`cards-from-files:file_plus_topic_cards`) | none | none | none | none | no |
+| Propose cards from files, Graphify File Groups (`cards-from-files:graphify_files`) | none | none | `graphify` via extra `graphify` | none | no |
+| Propose cards from files, Import Graph Topic Cards (`cards-from-files:import_graph_topic_cards`) | none | none | none | none | no |
+| Propose cards from files, Model-Written Topic Cards (`cards-from-files:llm_topic_cards`) | none | none | none | none | no |
+| Propose cards from files, One Card per File (`cards-from-files:per_file_symbols`) | none | none | none | none | no |
+| Propose cards from files, Topic Cards Replay (`cards-from-files:topic_cards_replay`) | none | none | none | none | no |
+| Run commands safely, Bubblewrap Wrapper (`command-execution:bubblewrap_wrapper`) | none | none | none | program `bwrap` (optional) | no |
+| Run commands safely, Refusal Floor Alone (`command-execution:refusal_floor`) | none | none | none | none | no |
+| Operate connected systems, One-Call MCP Write (`connected-system-operations:mcp_operations`) | none | none | `mcp` via extra `mcp` | none | no |
+| Merge context into one view, Merge into One Labelled View (`context-intake:one_view`) | none | none | none | none | no |
+| Retrieve context within a token budget, Hybrid with Soft Affinity to the Request's Focus (`context-retriever:abstaining_affinity`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Hybrid with Recency, Affinity and Supersession (`context-retriever:abstaining_aware`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Hybrid Behind a Hard Focus Fence (`context-retriever:abstaining_fenced`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Hybrid That Can Say Nothing (`context-retriever:abstaining_hybrid`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Learned Reranker That Can Say Nothing (`context-retriever:abstaining_learned`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Hybrid That Prefers Newer Items (`context-retriever:abstaining_recency`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, BM25 over Chunk Text (`context-retriever:bm25_body`) | none | none | none | none | no |
+| Retrieve context within a token budget, BM25 over Chunk Text That Can Say Nothing (`context-retriever:bm25_body_silent`) | none | none | none | none | no |
+| Retrieve context within a token budget, Silent BM25 with a Cap of Units per File (`context-retriever:bm25_body_silent_capped`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 Shown Without Blank and Comment Lines (`context-retriever:bm25_body_silent_compact`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 That Stops at a Share of the Best Score (`context-retriever:bm25_body_silent_trimmed`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 with an Outline Tail on Its Own Units (`context-retriever:bm25_capped_outline`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Search That Fills the Room Left with Outlines (`context-retriever:bm25_capped_outline_fallback`) | none | none | none | none | no |
+| Retrieve context within a token budget, Fallback Outline Search with a Per-Unit Floor (`context-retriever:bm25_capped_outline_floor`) | none | none | none | none | no |
+| Retrieve context within a token budget, Fallback Outline Search with a Per-File Floor (`context-retriever:bm25_capped_outline_floorfile`) | none | none | none | none | no |
+| Retrieve context within a token budget, Floor Outline Search That Stays Silent in a Corpus with No History (`context-retriever:bm25_capped_outline_floorgeneric`) | none | none | none | none | no |
+| Retrieve context within a token budget, Fallback Outline Search with a Floor per File Kind (`context-retriever:bm25_capped_outline_floorkind`) | none | none | none | none | no |
+| Retrieve context within a token budget, Fallback Outline Search with a Floor and Named Files (`context-retriever:bm25_capped_outline_floorpath`) | none | none | none | none | no |
+| Retrieve context within a token budget, Fallback Outline Search with a Floor and Rare Named Files (`context-retriever:bm25_capped_outline_floorpathrare`) | none | none | none | none | no |
+| Retrieve context within a token budget, Rare Named File Floor Search Shown Without Blank and Comment Lines (`context-retriever:bm25_capped_outline_floorpathrare_compact`) | none | none | none | none | no |
+| Retrieve context within a token budget, Rare Named File Floor Search That Keeps the Files Above the Largest Drop Between File Scores Where No Floor Can Be Learned (`context-retriever:bm25_capped_outline_floorpathrare_filegap`) | none | none | none | none | no |
+| Retrieve context within a token budget, Outline Search with Full Units Only Near the Leading File (`context-retriever:bm25_capped_outline_floorpathrare_focus`) | none | none | none | none | no |
+| Retrieve context within a token budget, Rare Named File Floor Search That Stops at the Largest Score Drop Where No Floor Can Be Learned (`context-retriever:bm25_capped_outline_floorpathrare_gap`) | none | none | none | none | no |
+| Retrieve context within a token budget, Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned (`context-retriever:bm25_capped_outline_floorpathrare_memcap`) | none | none | none | none | no |
+| Retrieve context within a token budget, Rare Named File Floor Search Whose Outline Fill Stops Once the Request Words are Shown (`context-retriever:bm25_capped_outline_floorpathrare_stop`) | none | none | none | none | no |
+| Retrieve context within a token budget, Floor Outline Search That Learns a Silence Floor from the Corpus's Own Files (`context-retriever:bm25_capped_outline_floorself`) | none | none | none | none | no |
+| Retrieve context within a token budget, Floor Outline Search That Learns a Silence Floor from Each File Asking for the Next (`context-retriever:bm25_capped_outline_floorturn`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Search That Outlines Only Files Not Yet Shown (`context-retriever:bm25_capped_outline_newfile`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Outline Search That Keeps Each Request Word's First Tail Unit in Full (`context-retriever:bm25_capped_outline_novel`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Outline Search That Keeps the Rarest Request Word's Units in Full (`context-retriever:bm25_capped_outline_rare`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 Shown Compacted and Dedented (`context-retriever:bm25_compact_dedent`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 Trimmed at a Learned Score Share and Shown Compacted (`context-retriever:bm25_compact_trimmed`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 over Contextual Units (`context-retriever:bm25_contextual_capped`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 Trimmed at a Learned Score Share and Shown Dedented (`context-retriever:bm25_dedent_trimmed`) | none | none | none | none | no |
+| Retrieve context within a token budget, BM25F over Path, Title and Body (`context-retriever:bm25_fielded`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 with Files Ordered by Summed Evidence (`context-retriever:bm25_file_evidence`) | none | none | none | none | no |
+| Retrieve context within a token budget, Compact Dedented Capped Silent BM25 with an Outline Tail (`context-retriever:bm25_outline_tail`) | none | none | none | none | no |
+| Retrieve context within a token budget, Capped Silent BM25 That Shows the Unit Covering Most Request Words (`context-retriever:bm25_unit_coverage`) | none | none | none | none | no |
+| Retrieve context within a token budget, BM25F over Whole Files (`context-retriever:bm25_whole_files`) | none | none | none | none | no |
+| Retrieve context within a token budget, Dense BGE-Small Vectors (`context-retriever:dense_bge_small`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Local Feature Reranker (`context-retriever:feature_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Feature Reranker Without Priors (`context-retriever:feature_rerank_no_priors`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Whole-Item BM25F with the Request's Focus First (`context-retriever:focus_first`) | none | none | none | none | no |
+| Retrieve context within a token budget, Body BM25 and Dense by Convex Combination (`context-retriever:hybrid_convex`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, BM25F and Dense by Rank Fusion (`context-retriever:hybrid_rrf`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Learned Reranker (`context-retriever:learned_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Scan of the Live Sources (`context-retriever:live_scan`) | none | none | none | none | no |
+| Retrieve context within a token budget, Model Reranker (`context-retriever:llm_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Latent Semantic Index (`context-retriever:lsi`) | none | none | `sklearn` via extra `retrieval` | none | no |
+| Think critically about a request, Holding a Request to a Measure by Reasoned Judgement (`critical-thinking:critical_thinking`) | none | none | none | none | no |
+| Check a decision with independent views, Independent Views, Adjudicated on Disagreement (`decision-check:agreement_check`) | none | none | none | none | no |
+| Check a decision with independent views, Independent Views with Known Mistakes (`decision-check:agreement_with_known_mistakes`) | none | none | none | none | no |
+| Check a decision with independent views, Draft as Given (`decision-check:draft_as_given`) | none | none | none | none | no |
+| Check a decision with independent views, Independent Views, Decided by Majority (`decision-check:majority_vote`) | none | none | none | none | no |
+| Check a decision with independent views, One Verify Call over All the Evidence (`decision-check:single_verify`) | none | none | none | none | no |
+| Delegate work to agent sessions, Agent Client Protocol Runner (`delegated-agent-sessions:acp_deep_runner`) | none | none | `acp` via extra `acp` | program `claude-agent-acp`<br>program `node`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | subprocess |
+| Delegate work to agent sessions, Hub's Frame on the Model's Own Tool Loop, Sized to the Task (`delegated-agent-sessions:adaptive_native_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work to agent sessions, Codex CLI, One Shot (`delegated-agent-sessions:codex_cli_runner`) | `OPENAI_API_KEY` (secret)<br>`HUBOFHUBS_WRITE_ROOT` | OpenAI | none | program `codex` | cli |
+| Delegate work to agent sessions, Hub's Own Loop on Native Tool Calling (`delegated-agent-sessions:native_tool_calling_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |
+| Delegate work to agent sessions, Hub's Frame on the Model's Own Tool Loop (`delegated-agent-sessions:native_tool_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work to agent sessions, Opencode in the Hub's Wrapper (`delegated-agent-sessions:opencode_hub_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `opencode`<br>account note: a key for the provider the arm names (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or DEEPSEEK_API_KEY); a run bills that provider's account | cli |
+| Delegate work to agent sessions, Opencode, One Shot (`delegated-agent-sessions:opencode_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `opencode`<br>account note: a key for the provider the arm names (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY or DEEPSEEK_API_KEY); a run bills that provider's account | cli |
+| Delegate work to agent sessions, Hub's Frame on the Model's Own Tool Loop, with Sub-Agents Scoped to Solutions (`delegated-agent-sessions:solution_agents_native_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work to agent sessions, Hub's Own Tool Loop (`delegated-agent-sessions:solution_loop_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work to agent sessions, Claude Code, Steerable Session (`delegated-agent-sessions:stream_json_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work to agent sessions, Claude Code, One Shot (`delegated-agent-sessions:subprocess_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Delegate work with its authority, Route to Tools and Science (`delegation:to_tools`) | none | none | none | none | no |
+| Apply changes to ESOI specifications, Append to Description (`esoi-application:append_to_description`) | none | none | none | none | no |
+| Apply changes to ESOI specifications, Record Field Edit (`esoi-application:record_field_edit`) | none | none | none | none | no |
+| Match requests to labeled examples, One Nearest Example (`example-matching:nearest_example`) | none | none | none | none | no |
+| Match requests to labeled examples, Vote of the Nearest Three (`example-matching:voted_examples`) | none | none | none | none | no |
+| Learn from feedback, Kept Note (`feedback-learning:kept_note`) | none | none | none | none | no |
+| Learn from feedback, Correction Recognised and Traced (`feedback-learning:recognised_correction`) | none | none | none | none | no |
+| Learn from feedback, Scoped Record Edit (`feedback-learning:scoped_record_edit`) | none | none | none | none | no |
+| Edit files as asked, One-Call File Edit (`file-editing:fast_edit`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
+| Start from the person's focus, The Configured Focus First (`focus-context:configured_focus_context`) | none | none | none | none | no |
+| Start from the person's focus, Notes Found by the Request's Words (`focus-context:filesystem_search`) | none | none | none | none | no |
+| Start from the person's focus, Candidates Ranked by Words, Relevance Judged by the Fast Tier (`focus-context:llm_judged_focus_context`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Start from the person's focus, Nothing Gathered (`focus-context:no_context`) | none | none | none | none | no |
+| Start from the person's focus, Window and Status First, Rare Words, Then Representatives (`focus-context:ranked_window_focus_context`) | none | none | none | none | no |
+| Choose folder files to show first, Folders Judged by Evidence, Files Ranked by What the Work Points at (`folder-view:evidence_ranked`) | none | none | none | none | no |
+| Choose folder files to show first, Evidence Candidates, Then One Cheap Model Call (`folder-view:model_pick`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
+| Choose folder files to show first, Names, Whole Folder, Shared Words (the harness as it was) (`folder-view:ported_baseline`) | none | none | none | none | no |
+| Connect a frontend to an AI session, Plain JSON Picture of the Session (`frontend-interface:json_wire`) | none | none | none | none | no |
+| Check goal completion, Evidence Standard (`goal-completion:evidence_standard`) | none | none | none | none | no |
+| Check goal completion, Fast-Tier Model Judgment of the Stop (`goal-completion:fast_tier_stop`) | none | none | none | none | no |
+| Check goal completion, Independent Review, Then the Stop Rule (`goal-completion:independent_review`) | none | none | none | none | no |
+| Check goal completion, Outcome is Not Empty (`goal-completion:nonempty`) | none | none | none | none | no |
+| Check goal completion, Pragmatic Stop Rule (`goal-completion:pragmatic_stop`) | none | none | none | none | no |
+| Guide toward longer-term outcomes, Always Nudge (`guidance:always_nudge`) | none | none | none | none | no |
+| Guide toward longer-term outcomes, Overlap Only (`guidance:overlap_only`) | none | none | none | none | no |
+| Guide toward longer-term outcomes, Rule Gate (`guidance:rule_gate`) | none | none | none | none | no |
+| Make integrations accessible to the AI, Declaration Only (`hands:declaration_only`) | none | none | none | none | no |
+| Make integrations accessible to the AI, Declared and Used (`hands:declared_and_used`) | none | none | none | none | no |
+| Keep working toward what matters beyond the request, The Long View Across Requests (`higher-mind:higher_mind`) | none | none | none | none | no |
+| Declare and read request sources, Folder of Queued Requests (`intake-sources:folder_queue`) | none | none | none | none | no |
+| Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`internal-context:composition`) | none | none | none | none | no |
+| Surface useful information unasked, What Was Taken for Similar Requests (`intuition:co_taken`) | none | none | none | none | no |
+| Surface useful information unasked, Nearest Items by Wording (`intuition:nearest_cards`) | none | none | none | none | no |
+| Decide when to ask a person, Ask about Every Risk (`judgment-calls:ask_every_time`) | none | none | none | none | no |
+| Decide when to ask a person, Per-Person Severity Policy (`judgment-calls:severity_policy`) | none | none | none | none | no |
+| Keep recommendations current, Recorded and Reused Research (`learning:recorded_research`) | none | none | none | none | no |
+| Keep recommendations current, Stale Areas and One Search (`learning:registry_research`) | none | none | none | none | no |
+| Keep recommendations current, Systematic Review (`learning:systematic_review`) | none | none | none | none | no |
+| Track live objectives, Flat List (`live-objectives:flat_list`) | none | none | none | none | no |
+| Track live objectives, Next Unmet Milestone (`live-objectives:next_milestone`) | none | none | none | none | no |
+| Track live objectives, Rolled-Up Hierarchy and Word Placement (`live-objectives:rolled_up`) | none | none | none | none | no |
+| Provide local file context, Folder View and Card Builder, Called as They are Selected (`local-file-context:composition`) | none | none | none | none | no |
+| Remember across requests, Card Store Recall (`long-term-memory:card_store_recall`) | none | none | none | none | no |
+| Remember across requests, File Recall (`long-term-memory:file_recall`) | none | none | none | none | no |
+| Remember across requests, Recent Window (`long-term-memory:recent_window`) | none | none | none | none | no |
+| Translate success into metrics, Goal Record with Default Budget (`metric-translation:goal_record`) | none | none | none | none | no |
+| Translate success into metrics, Milestone Sentence to Metric and Tier (`metric-translation:milestone_tier`) | none | none | none | none | no |
+| Keep milestones measurable, Record Fields (`metric-upkeep:record_fields`) | none | none | none | none | no |
+| Send model calls through one path, Asking a Model Through One Measured Path (`model-plumbing:model_plumbing`) | none | none | none | none | no |
+| Choose a model for each tier, Tier Metric Selector (`model-tier-chooser:tier_selector`) | none | none | none | none | no |
+| Answer requests with practiced operations, Candidates Confirmed by a Model (`muscle-memory:confirmed_recall`) | none | none | none | none | no |
+| Answer requests with practiced operations, Declared Operations by Wording (`muscle-memory:declared_operations`) | none | none | none | none | no |
+| Answer requests with practiced operations, Nearest Labeled Examples (`muscle-memory:labeled_examples`) | none | none | none | none | no |
+| Signal risks before risky steps, Consent Gate (`nervous-system:consent_gate`) | none | none | none | none | no |
+| Signal risks before risky steps, Ranked Risk Report (`nervous-system:ranked_report`) | none | none | none | none | no |
+| Offer steps that similar requests needed, Paths Matched by Meaning (`neural-pathways:matched_paths`) | none | none | none | none | no |
+| Offer steps that similar requests needed, No Pathway (`neural-pathways:no_pathway`) | none | none | none | none | no |
+| Offer steps that similar requests needed, Strengthened Paths (`neural-pathways:strengthened_paths`) | none | none | none | none | no |
+| Plan a request into pieces, Split and Route by Cues (`planner:cue_router`) | none | none | none | none | no |
+| Plan a request into pieces, Plan by a Model (`planner:model_planner`) | none | none | none | none | no |
+| Plan a request into pieces, One Piece, No Worker (`planner:one_piece`) | none | none | none | none | no |
+| Prioritize what competes for attention, As Given (`prioritization:as_given`) | none | none | none | none | no |
+| Prioritize what competes for attention, Stated and Carried Fields (`prioritization:stated_fields`) | none | none | none | none | no |
+| Start standing work when due, Calendar Periods and Events (`proactivity:calendar_and_events`) | none | none | none | none | no |
+| Start standing work when due, Elapsed Hours (`proactivity:elapsed_hours`) | none | none | none | none | no |
+| Start standing work when due, Incoming Items Standard (`proactivity:incoming_items_standard`) | none | none | none | none | no |
+| Start standing work when due, Standing Instructions Standard (`proactivity:standing_instructions_standard`) | none | none | none | none | no |
+| Start standing work when due, Standing Work Standard (`proactivity:standing_work_standard`) | none | none | none | none | no |
+| Read files within a folder, Folder Reader (`read-files:folder_reader`) | none | none | none | none | no |
+| Find relevant solutions, Records Index (`relevant-solutions:records_index`) | none | none | none | none | no |
+| Find relevant solutions, Records Index, Then a Cheap Model (`relevant-solutions:records_then_model`) | none | none | none | none | no |
+| Act as a representative, Declared Authority (`representatives:declared_authority`) | none | none | none | none | no |
+| Take in requests once, Every Declared Source (`request-intake:every_declared_source`) | none | none | none | none | no |
+| Report research freshness, Registry Date Scan (`research-freshness-reader:registry_scan`) | none | none | none | none | no |
+| Resolve a reference, ID and Exact Match (`resolve-a-reference:exact_match`) | none | none | none | none | no |
+| Resolve a reference, A Model Judges Sameness (`resolve-a-reference:model_judged`) | none | none | none | none | no |
+| Resolve a reference, Most Shared Words (`resolve-a-reference:shared_words`) | none | none | none | none | no |
+| Judge response quality, Day Counts That Match the Calendar (`response-quality:date_arithmetic`) | none | none | none | none | no |
+| Judge response quality, No Em Dash (`response-quality:em_dash_free`) | none | none | none | none | no |
+| Judge response quality, Links Held to Their Evidence (`response-quality:evidence_check`) | none | none | none | none | no |
+| Judge response quality, Figures Held to Their Evidence (`response-quality:grounded_figures`) | none | none | none | none | no |
+| Judge response quality, Rating on a Stated Scale (`response-quality:levelled_rating`) | none | none | none | none | no |
+| Write the response, Cited Results (`response-writer:cited_results`) | none | none | none | none | no |
+| Write the response, Model Synthesis (`response-writer:model_synthesis`) | none | none | none | none | no |
+| Define each part's role, Role Checked against the Part's Calls (`role-understanding:checked_role`) | none | none | none | none | no |
+| Define each part's role, Role as the Record States It (`role-understanding:recorded_role`) | none | none | none | none | no |
+| Route a request, Always Information (`route-a-request:majority_floor`) | none | none | none | none | no |
+| Route a request, Route Read Off the Plan (`route-a-request:plan_derived`) | none | none | none | none | no |
+| Route a request, One Cheap Classifier Call (`route-a-request:single_classifier`) | none | none | none | none | no |
+| Simulate people for measurement, Cast Spread over Stated Differences (`simulated-people:attribute_grid_cast`) | none | none | none | none | no |
+| Pass requests through every relevant solution, Network Passes (`solution-passes:network_passes`) | none | none | none | none | no |
+| Search specifications, Problems Then Ideals by Fused Retrieval (`spec-search:problems_then_ideals`) | none | none | none | none | no |
+| Ground conversations in structure, No Structure (`structure-in-conversation:none`) | none | none | none | none | no |
+| Ground conversations in structure, Structure Move (`structure-in-conversation:structure_move`) | none | none | none | none | no |
+| Show which solutions the AI works on, Agents Arranged by Solution, Records Read on Request (`structure-in-view:event_tree`) | none | none | none | none | no |
+| Watch the structure, Best Tier Call (`structure-watch:best_tier_call`) | none | none | none | none | no |
+| Watch the structure, Findings Only (`structure-watch:findings_only`) | none | none | none | none | no |
+| Verify system integrity, Audit of Vendor Wording, Staleness and Configuration (`system-integrity:prompts_as_data`) | none | none | none | none | no |
+| Run an AI session in a terminal, ACP Client Session (an existing agent terminal draws the hub) (`terminal-session:acp_client_session`) | none | none | `acp` via extra `acp` | program `toad` | no |
+| Run an AI session in a terminal, Adopted Session (the interface of an existing terminal agent) (`terminal-session:adopted_session`) | none | none | `textual` via extra `textual`<br>`pydantic` via extra `adopted_ui` | none | no |
+| Run an AI session in a terminal, Line REPL (ahohs chat) (`terminal-session:line_repl`) | none | none | none | none | no |
+| Run an AI session in a terminal, Live Session (reference terminal) (`terminal-session:live_session`) | none | none | none | none | no |
+| Run an AI session in a terminal, Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API) (`terminal-session:opencode_client_session`) | none | none | none | program `opencode` | no |
+| Run an AI session in a terminal, Polished Session (full-screen terminal with the settled screen rules) (`terminal-session:polished_session`) | none | none | `textual` via extra `textual` | none | no |
+| Run an AI session in a terminal, Textual Session (full-screen terminal) (`terminal-session:textual_session`) | none | none | `textual` via extra `textual` | none | no |
+| Fit the hub to a system, The Form and Internal Context of a System (`the-body:body`) | none | none | none | none | no |
+| Align with the people served, Adapting to the Humans the System Works with (`the-consciousness:consciousness`) | none | none | none | none | no |
+| Turn a request into a response, How the AI Processes Information (`the-intelligence:intelligence`) | none | none | none | none | no |
+| Plan and respond to a request, What the Mind Sees and Does for One Request (`the-mind:mind`) | none | none | none | none | no |
+| Bring in public science, OpenAlex Keyword Search (`the-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
+| Bring in public science, OpenAlex Keywords, Rule Rewrite (`the-science:openalex_keywords`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
+| Bring in public science, OpenAlex Keywords, Model Rewrite (`the-science:openalex_keywords_model`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
+| Bring in public science, OpenAlex Semantic Search (`the-science:openalex_semantic`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
+| Bring in public science, Semantic and Web Paper Search (`the-science:openalex_semantic_and_web`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`httpx` via extra `web`<br>`filelock` via extra `locks` (optional)<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
+| Bring in public science, Web Research (`the-science:web_research`) | none | none | `httpx` via extra `web`<br>`trafilatura` via extra `pages` (optional)<br>`pypdf` via extra `pages` (optional) | none | no |
+| Run the parts as one whole, The Parts Working as One Whole (`the-self:self`) | none | none | none | none | no |
+| Prepare information for the Mind, Finding and Preparing Information for the Mind (`the-subconscious:subconscious`) | none | none | none | none | no |
+| Use the best tool of each category, Using the Tools of the Outside World (`the-tools:tools`) | none | none | none | none | no |
+| Bring in the outside world, Awareness of the Outside and Interaction with It (`the-world:world`) | none | none | none | none | no |
+| Call a vendor's model, Anthropic Provider (`vendor-model-caller:anthropic`) | none | Anthropic (`ANTHROPIC_API_KEY`) | `anthropic` via extra `anthropic` | none | no |
+| Call a vendor's model, Claude Code CLI (`vendor-model-caller:claude_cli`) | none | none | none | program `claude` | no |
+| Call a vendor's model, DeepSeek Provider (`vendor-model-caller:deepseek`) | `DEEPSEEK_BASE_URL` (optional) | DeepSeek (`DEEPSEEK_API_KEY`) | `openai` via extra `openai` | none | no |
+| Call a vendor's model, Gemini Provider (`vendor-model-caller:gemini`) | none | Gemini (`GOOGLE_API_KEY` or `GEMINI_API_KEY` or `GOOGLE_AI_API_KEY`) | `google.genai` via extra `gemini` | none | no |
+| Call a vendor's model, Multi-Provider Router (`vendor-model-caller:multi_provider`) | none | none | none | none | no |
+| Call a vendor's model, OpenAI Provider (`vendor-model-caller:openai`) | `OPENAI_API_KEY` (secret)<br>`OPENAI_BASE_URL` | OpenAI | `openai` via extra `openai` | none | no |
+| Search the web, Brave Search API (`web-search:brave`) | none | Brave Search (`BRAVE_SEARCH_API_KEY` or `BRAVE_API_KEY`) | `httpx` via extra `web` | none | no |
+| Search the web, Claude Code Login Search (`web-search:claude_login`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | no |
+| Search the web, Gemini Grounding (`web-search:gemini`) | none | Gemini (`GEMINI_API_KEY` or `GOOGLE_API_KEY` or `GOOGLE_AI_API_KEY`) | `google.genai` via extra `gemini`<br>`httpx` via extra `web`<br>`filelock` via extra `locks` (optional) | none | no |
+| Search the web, Provider-Native Search (`web-search:provider`) | none | none | none | none | no |
+| Search the web, SearXNG Metasearch (`web-search:searxng`) | `SEARXNG_URL` | none | `httpx` via extra `web` | service SearXNG (`SEARXNG_URL`) | no |
+| Search the web, Serper Google Search (`web-search:serper`) | none | Serper (`SERPER_API_KEY`) | `httpx` via extra `web` | none | no |
+| Search the web, Tavily Search API (`web-search:tavily`) | none | Tavily (`TAVILY_API_KEY` or `WEB_SEARCH_API_KEY`) | `httpx` via extra `web` | none | no |
 
 ### External services and accounts
 

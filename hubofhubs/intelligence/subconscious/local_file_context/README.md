@@ -1,68 +1,82 @@
-# Local File Context
+# Provide local file context
 
 **Purpose:** Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI processes information](../../README.md) > [Finding and preparing information for the Mind](../README.md) > Local File Context
+Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Finding and Preparing Information for the Mind](../README.md) > Provide local file context
 
-Part of [Finding and preparing information for the Mind](../README.md)
+Part of [Finding and Preparing Information for the Mind](../README.md)
 
-## Local File Context (`local-file-context`)
+## [Provide local file context](README.md) (`local-file-context`)
 
-- Out of scope: Ranking text for an answer within a token budget from a corpus already read (Context Retriever), keeping cards (Card Store) and reading or writing files in general (Read Files and File Editing).
-- Delegates to: cards-from-files, folder-view
-- Entry call: `hubofhubs.run("local-file-context", ...)`
-- Selected implementation: Folder view and card builder, called as they are selected (`composition`)
-- Metric: none yet
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 329 more
+**Approach:** Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
 
-### Top implementations of Local File Context
+**Application question:** What work are you doing, and where do its files sit?
 
-No implementation has a recorded result yet, so the choice is not backed by a measurement.
+**Out of scope:** Ranking text for an answer within a token budget from a corpus already read (Context Retriever), keeping cards (Card Store) and reading or writing files in general (Read Files and File Editing).
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+- **Problems:**
+  - **[Local files are not yet context](SPECS.md#hprob-local-files-are-not-yet-context):** A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
+- **Ideals:**
+  - **[A working folder is ready as context](SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- **Uses:** [Propose cards from files](cards_from_files/README.md), [Choose folder files to show first](folder_view/README.md)
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#the-subconscious)
+- **Entry call:** `hubofhubs.run("local-file-context", ...)`
+- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](../../critical_thinking/decision_check/checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](../../critical_thinking/decision_check/interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](../../critical_thinking/decision_check/mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](../../critical_thinking/decision_check/remainder.py) and 332 more
+
+### Top implementations of Provide local file context
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- [Cards From Files](cards_from_files/README.md) (solution with implementations): Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
-- [Folder View](folder_view/README.md) (solution with implementations): Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
+- **[Propose cards from files](cards_from_files/README.md)** (solution with implementations): Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
+- **[Choose folder files to show first](folder_view/README.md)** (solution with implementations): Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
 
 ## Diagram
 
-An arrow runs from the solution that provides to the solution that builds on it; its label is what the provider outputs.
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
 
 ```mermaid
 flowchart LR
-    s0["Local File Context<br/><i>local-file-context</i>"]
-    s1["Cards From Files<br/><i>cards-from-files</i>"]
-    s2["Folder View<br/><i>folder-view</i>"]
-    s1 -->|"Cards in the card-store record shape (grouping, summary, keywords, files with their hashes), and the ids of kept cards whose files changed"| s0
-    s2 -->|"Picks best first (relative path, reason, size; named when the goal names it; flagged when it names a file inside a risky folder), the folders and risky files left out with the reason of each, and counts of the files passed over one by one"| s0
+    s0["Provide local file context<br/>(local-file-context)"]
+    s1["Propose cards from files<br/>(cards-from-files)"]
+    s2["Choose folder files to show first<br/>(folder-view)"]
+    s1 -->|"cards, changed_card_ids"| s0
+    s2 -->|"picks, left_out, pass_over_counts"| s0
 ```
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Folder view and card builder, called as they are selected | `local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`flow.py`](flow.py) | selected |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Folder View and Card Builder, Called as They are Selected](SPECS.md#local-file-contextcomposition)** | `local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`flow.py`](flow.py) | selected | [Propose cards from files](cards_from_files/README.md), [Choose folder files to show first](folder_view/README.md) |
 
 ## Metrics
 
-- Real measurement (`metric-local-file-context`): Measure every implementation as it is truly used.
+- **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Problems
 
-- Local files are not yet context (`hprob-local-files-are-not-yet-context`): A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
+- **[Local files are not yet context](SPECS.md#hprob-local-files-are-not-yet-context):** A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
 
 ## Ideals
 
-- A working folder is ready as context (`hideal-a-working-folder-is-ready-as-context`): A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
-- Proportionate, current cards (`hideal-cards-proportionate-and-current`): A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
+- **[A working folder is ready as context](SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
+- **[Proportionate, current cards](SPECS.md#hideal-cards-proportionate-and-current):** A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Finding and preparing information for the Mind](../README.md)
+- Intent: [Finding and Preparing Information for the Mind](../README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](cards_from_files/README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/folder_view](folder_view/README.md)
 - Repository: [top README](../../../../README.md)

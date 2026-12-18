@@ -1,36 +1,36 @@
 # science
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the outside and interaction with it](../README.md) > science
+Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > science
 
-Part of [Awareness of the outside and interaction with it](../README.md)
+Part of [Awareness of the Outside and Interaction with It](../README.md)
 
-### Top implementations of Science
+### Top implementations of Bring in public science
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | OpenAlex semantic search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
-| 2 | Semantic and web paper search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
-| 3 | Web research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
+| 1 | OpenAlex Semantic Search (`openalex_semantic`) | score 0.53 (52 of 150 cases) | free | selected |
+| 2 | Semantic and Web Paper Search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
+| 3 | Web Research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
 
 3 more compared; the full list is in the results log.
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](../SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| OpenAlex keyword search | `the-science:openalex` | Searches scholarly works in OpenAlex by keyword and looks up a DOI. | [`openalex.py`](openalex.py) |  |
-| OpenAlex semantic search | `the-science:openalex_semantic` | Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings. | [`openalex_semantic.py`](openalex_semantic.py) | selected |
-| OpenAlex keywords, rule rewrite | `the-science:openalex_keywords` | Cuts the question to a short keyword query by rule, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  |
-| OpenAlex keywords, model rewrite | `the-science:openalex_keywords_model` | Has a cheap model write the keyword query through the model-call seat, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  |
-| Semantic and web paper search | `the-science:openalex_semantic_and_web` | Finds papers by meaning through OpenAlex and adds a web search for what the index lacks. | [`openalex_semantic_and_web.py`](openalex_semantic_and_web.py) |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[OpenAlex Keyword Search](SPECS.md#the-scienceopenalex)** | `the-science:openalex` | Searches scholarly works in OpenAlex by keyword and looks up a DOI. | [`openalex.py`](openalex.py) |  | none |
+| **[OpenAlex Semantic Search](SPECS.md#the-scienceopenalex_semantic)** | `the-science:openalex_semantic` | Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings. | [`openalex_semantic.py`](openalex_semantic.py) | selected | none |
+| **[OpenAlex Keywords, Rule Rewrite](SPECS.md#the-scienceopenalex_keywords)** | `the-science:openalex_keywords` | Cuts the question to a short keyword query by rule, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | none |
+| **[OpenAlex Keywords, Model Rewrite](SPECS.md#the-scienceopenalex_keywords_model)** | `the-science:openalex_keywords_model` | Has a cheap model write the keyword query through the model-call seat, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | [Send model calls through one path](../SPECS.md#model-plumbing) |
+| **[Semantic and Web Paper Search](SPECS.md#the-scienceopenalex_semantic_and_web)** | `the-science:openalex_semantic_and_web` | Finds papers by meaning through OpenAlex and adds a web search for what the index lacks. | [`openalex_semantic_and_web.py`](openalex_semantic_and_web.py) |  | [Search the web](../tools/web_search/README.md) |
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Awareness of the outside and interaction with it](../README.md)
+- Intent: [Awareness of the Outside and Interaction with It](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -1,52 +1,70 @@
-# Simulated People
+# Simulate people for measurement
 
 **Purpose:** Stand in for the people a measurement needs when the real ones cannot be asked.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the humans the system works with](../README.md) > Simulated People
+Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Simulate people for measurement
 
-Part of [Adapting to the humans the system works with](../README.md)
+Part of [Adapting to the Humans the System Works with](../README.md)
 
-## Simulated People (`simulated-people`)
+## [Simulate people for measurement](README.md) (`simulated-people`)
 
-- Out of scope: Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
-- Delegates to: representatives, response-quality
-- Entry call: `hubofhubs.run("simulated-people", ...)`
-- Selected implementation: Cast spread over stated differences (`attribute_grid_cast`)
-- Metric: none yet
+**Approach:** Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own.
+
+**Application question:** Who are the people you cannot ask directly, how many do you need, and what should each do?
+
+**Out of scope:** Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
+
+- **Problems:**
+  - **[Measurements that need people are not run](SPECS.md#hprob-measurement-waits-for-people):** A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
+  - **[Judgement built into each method and product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product):** A method or a product that needs an AI's judgement (a rating against criteria, a person simulated, a correction recognised) builds its own model calls for it, so the same judgement is made differently in each place and improves in none.
+- **Ideals:**
+  - **[Present people](SPECS.md#hideal-present-people):** A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
+  - **[Shared, measured judgement](../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
+- **Used by:** [Align with the people served](../../README.md)
+- **Entry call:** `hubofhubs.run("simulated-people", ...)`
+- **Selected implementation:** **[Cast Spread over Stated Differences](SPECS.md#simulated-peopleattribute_grid_cast):** Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-simulate-people-for-measurement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 1)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../ai_session_experience/acp_agent/tests/test_acp_agent.py) and 191 more
 
-### Top implementations of Simulated People
+### Top implementations of Simulate people for measurement
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Cast spread over stated differences (`attribute_grid_cast`) | score 0.99 (20 of 20 cases) | free | selected |
+| 1 | Cast Spread over Stated Differences (`attribute_grid_cast`) | score 0.99 (20 of 20 cases) | free | selected |
 
-**How it is scored:** Real measurement. Measure every implementation as it is truly used.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-simulate-people-for-measurement)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## Implementations
 
-| Implementation | Handle | Purpose | Code | Selected |
-|---|---|---|---|---|
-| Cast spread over stated differences | `simulated-people:attribute_grid_cast` | Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given. | [`attribute_grid_cast.py`](attribute_grid_cast.py) | selected |
-| Cast written in one pass | `simulated-people:free_cast` | One model call writes the whole set of people from the description of the population, asked to make them differ. | no code yet |  |
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Cast Spread over Stated Differences](SPECS.md#simulated-peopleattribute_grid_cast)** | `simulated-people:attribute_grid_cast` | Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given. | [`attribute_grid_cast.py`](attribute_grid_cast.py) | selected | [Send model calls through one path](../../world/SPECS.md#model-plumbing) |
+| **[Cast Written in One Pass](SPECS.md#simulated-peoplefree_cast)** | `simulated-people:free_cast` | One model call writes the whole set of people from the description of the population, asked to make them differ. | no code yet |  | none |
 
 ## Metrics
 
-- Real measurement (`metric-simulated-people`): Measure every implementation as it is truly used. (leader `attribute_grid_cast`, 20 of 20 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-simulate-people-for-measurement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `attribute_grid_cast`, 20 of 20 cases)
 
 ## Problems
 
-- Measurements that need people are not run (`hprob-measurement-waits-for-people`): A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
+- **[Measurements that need people are not run](SPECS.md#hprob-measurement-waits-for-people):** A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
 
 ## Ideals
 
-- Present people (`hideal-present-people`): A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
+- **[Present people](SPECS.md#hideal-present-people):** A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Adapting to the humans the system works with](../README.md)
+- Intent: [Adapting to the Humans the System Works with](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 
