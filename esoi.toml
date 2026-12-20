@@ -138,6 +138,12 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
+# asks-and-answers: one written conversation is a few calls to a stand-in source in memory, so a conversation is worth at most a tenth of a cent and one second. The weights are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/asks_and_answers/build_cases.py.
+[balance.asks_and_answers]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
 # terminal-session: one scripted session is a handful of lines through a stub front door in memory, so a session is worth at most a tenth of a cent and one second. The weights
 # are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/terminal_session/build_cases.py.
 [balance.terminal_session]

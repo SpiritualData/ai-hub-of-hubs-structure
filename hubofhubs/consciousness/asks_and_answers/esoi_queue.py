@@ -1,0 +1,145 @@
+"""ESOI Queue: the hub's implementation of Carry an ask to a person and the answer back, over ESOI's own queue of open acts.
+
+ESOI says what a person should decide next as data (an act with an id, a kind and choices). This arm fetches the open acts of one person (``esoi next --json --person KEY``, after checking
+the pinned contract), gives each as a neutral ask, and applies a button: the open act is read again with ``esoi pending --json``, the choice is found by id, the command is rebuilt from that
+record (only ``esoi`` and an allowlisted subcommand, ``--apply`` once, ``--person`` and ``--by`` the caller's key), and it runs once; a second answer to the same ask returns the first
+result and runs nothing. Everything a deployment varies is a constructor parameter: the command, the import path, the folder, the time limit, the runner, the base environment, the answers
+store and the classifier. Nothing is read from the process environment. No model call. Standard library plus the hub."""
+import json
+import os
+import threading
+from typing import Any, Dict, Mapping, Optional, Sequence
+
+from esoi import implementation
+
+from hubofhubs.consciousness.asks_and_answers.acts import (
+    CONTRACT_VERSION, DIFFERENT_TOPIC, check_next, check_pending, choices_of, plain, rebuild, route_reply, to_ask, valid_person)
+from hubofhubs.consciousness.asks_and_answers.answers import FileAnswers, MemoryAnswers
+from hubofhubs.consciousness.asks_and_answers.interface import AnswersStore, Classifier, Runner
+
+LOCK = threading.Lock()
+
+
+class RunResult:
+    """What a runner returns: a status and the text of both streams."""
+
+    def __init__(self, returncode: int, stdout: str = "", stderr: str = "") -> None:
+        self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
+
+
+def subprocess_runner(argv: Sequence[str], base_env: Optional[Mapping[str, str]], timeout: int) -> RunResult:
+    """Run one argument list, no shell, with a time limit; a timeout or a missing program is a result, not a traceback. ``base_env`` None inherits the caller's environment."""
+    import subprocess
+    try:
+        done = subprocess.run(list(argv), capture_output=True, text=True, timeout=timeout, env=dict(base_env) if base_env is not None else None, check=False, shell=False)
+    except subprocess.TimeoutExpired:
+        return RunResult(124, "", f"esoi did not answer within {timeout} seconds")
+    except OSError as exc:
+        return RunResult(127, "", f"esoi could not be started: {exc}")
+    return RunResult(done.returncode, done.stdout or "", done.stderr or "")
+
+
+def refuse(message: str, **more: Any) -> Dict[str, Any]:
+    return {"ok": False, "status": "refused", "message": plain(message), **more}
+
+
+@implementation("asks-and-answers", "esoi_queue")
+class EsoiQueue:
+    """Fetch, apply once and route, over ``esoi``. ``command`` starts ESOI (default ``python3 -m esoi``), ``pythonpath`` is an ESOI checkout's import path when it is not installed, ``folder``
+    the project holding ``esoi.toml``, ``base_env`` the environment the program runs in (None inherits; with a ``pythonpath`` and no ``base_env`` the program is started through ``env``,
+    which adds the variable to the inherited environment), ``answers`` an AnswersStore (else a file at ``answers_path``, else in memory), ``classifier`` the caller's fast-tier model call."""
+    REQUIRES = ()     # standard library; ESOI is a program the command starts
+
+    def __init__(self, command: Sequence[str] = ("python3", "-m", "esoi"), pythonpath: str = "", folder: str = "", timeout: int = 60, runner: Optional[Runner] = None,
+                 base_env: Optional[Mapping[str, str]] = None, answers: Optional[AnswersStore] = None, answers_path: str = "", classifier: Optional[Classifier] = None) -> None:
+        self.command, self.pythonpath, self.folder, self.timeout = tuple(command), pythonpath, folder, int(timeout)
+        self.runner, self.base_env, self.classifier = runner or subprocess_runner, base_env, classifier
+        self.answers: AnswersStore = answers or (FileAnswers(answers_path) if answers_path else MemoryAnswers())
+
+    def run(self, args: Sequence[str]) -> Any:
+        argv = list(self.command) + (["--config", self.folder] if self.folder else []) + list(args)
+        env = self.base_env
+        if self.pythonpath:
+            if env is not None:
+                env = dict(env, PYTHONPATH=self.pythonpath + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""))
+            else:
+                argv = ["env", f"PYTHONPATH={self.pythonpath}"] + argv
+        return self.runner(argv, env, self.timeout)
+
+    def json(self, args: Sequence[str]) -> Any:
+        """Parsed JSON of a call, or an ``{"error": text}`` object."""
+        done = self.run(args)
+        if done.returncode != 0:
+            return {"error": plain(done.stderr or done.stdout) or f"esoi stopped with status {done.returncode}"}
+        try:
+            return json.loads(done.stdout)
+        except ValueError:
+            return {"error": "esoi did not return JSON"}
+
+    def offer(self, person: str, focus: str = "") -> Dict[str, Any]:
+        """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. Never raises."""
+        if not valid_person(person):
+            return {"ok": False, "error": "No person key was supplied, so nothing was asked of ESOI.", "asks": []}
+        payload = self.json(["next", "--json", "--person", person] + (["--focus", focus] if focus else []))
+        problem = check_next(payload)
+        if problem:
+            return {"ok": False, "error": plain(problem), "asks": []}
+        ask = to_ask(payload["act"]) if payload.get("act") else None
+        return {"ok": True, "asks": [ask] if ask else [], "contract": CONTRACT_VERSION}
+
+    def answer(self, person: str, ask_id: str, choice_id: str) -> Dict[str, Any]:
+        """What a button does. ``person`` is the authenticated person's key from the caller; it is never read from the act or from request text. Never raises."""
+        if not valid_person(person):
+            return refuse("No person key was supplied, so nothing was applied.")
+        if choice_id == DIFFERENT_TOPIC:
+            return {"ok": True, "status": DIFFERENT_TOPIC, "message": "Understood, that is a different topic. Nothing was changed."}
+        if not isinstance(ask_id, str) or not ask_id or not isinstance(choice_id, str) or not choice_id:
+            return refuse("An ask id and a choice id are both needed.")
+        with LOCK:
+            done = self.answers.read().get(ask_id)
+            if isinstance(done, dict):
+                if done.get("status") == "running":
+                    return refuse("That answer is already being applied.", ask_id=ask_id)
+                return {**done, "repeat": True}
+            listed = self.json(["pending", "--json", "--person", person])
+            problem = check_pending(listed)
+            if problem:
+                return refuse(problem, ask_id=ask_id)
+            entry = next((r for r in listed if r["id"] == ask_id and r.get("status") in ("open", "deferred")), None)
+            if entry is None:
+                return refuse("That question is no longer open, so the answer was not applied. Ask again to see what is open now.", ask_id=ask_id)
+            act = entry["act"]
+            picked = next((c for c in choices_of(act) if c["id"] == choice_id), None)
+            if picked is None:
+                return refuse("That is not one of the choices of this question.", ask_id=ask_id)
+            if act.get("kind") == "choose-intent":
+                return {"ok": True, "status": "focus", "focus": choice_id, "ask_id": ask_id, "message": "Focus chosen. Ask for the next question with this focus."}
+            owners = [str(o) for o in act.get("owners") or []]
+            if picked["owner_only"] and person not in owners:
+                return refuse("That choice is the owner's to make" + (f": {', '.join(owners)}." if owners else "."), ask_id=ask_id)
+            plan = ["reply", "--person", person, "--act", ask_id, "--choice", choice_id, "--apply"]
+            close = None
+            if picked["command"] and act.get("kind") != "place-intent":
+                built = rebuild(picked["command"], person)
+                if built.get("error"):
+                    return refuse(built["error"], ask_id=ask_id)
+                plan, close = built["args"], ["reply", "--person", person, "--act", ask_id, "--choice", choice_id, "--apply"]
+            book = dict(self.answers.read())
+            book[ask_id] = {"status": "running", "person": person}
+            self.answers.write(book)
+            ran = self.run(plan)
+            closed = self.run(close) if close and ran.returncode == 0 else None
+            book = dict(self.answers.read())
+            if ran.returncode != 0:
+                book.pop(ask_id, None)
+                self.answers.write(book)
+                return refuse(ran.stderr or ran.stdout or "ESOI did not apply that answer.", ask_id=ask_id)
+            result = {"ok": True, "status": "applied", "ask_id": ask_id, "choice_id": choice_id, "person": person,
+                      "message": plain(ran.stdout) or "Applied.", "closed": None if closed is None else closed.returncode == 0}
+            book[ask_id] = result
+            self.answers.write(book)
+            return result
+
+    def route(self, text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
+              focus_candidates: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:
+        return route_reply(text, choice_id=choice_id, ask_id=ask_id, focus=focus, open_asks=open_asks, focus_candidates=focus_candidates, classifier=self.classifier)

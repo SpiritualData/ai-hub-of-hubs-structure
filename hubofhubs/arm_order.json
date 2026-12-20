@@ -5,6 +5,10 @@
   "native_tool_calls",
   "apply_patch_v4a"
  ],
+ "asks-and-answers": [
+  "esoi_queue",
+  "as_text"
+ ],
  "cards-from-files": [
   "import_graph_topic_cards",
   "cochange_topic_cards",

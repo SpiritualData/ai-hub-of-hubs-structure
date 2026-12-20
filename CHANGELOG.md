@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+New solution Carry an ask to a person and the answer back (`asks-and-answers`, Consciousness; arms `esoi_queue` and the comparison arm `as_text`): fetches `esoi next` acts under a pinned contract, gives each as a neutral ask with id-only buttons, applies a pressed button once from ESOI's own record under an allowlist, keeps answers in a pluggable store and routes replies. Written metric: `esoi_queue` 26 of 26 cases, `as_text` 14 of 26. See `docs/how-to/carry-an-ask-to-a-person-and-the-answer-back.md`.
+
 ## 0.7.15 (2026-12-18)
 
 Pins esoi v0.18.1, which ships the JSON data file that Apply philosophy needs (v0.18.0 left it out of the wheel).

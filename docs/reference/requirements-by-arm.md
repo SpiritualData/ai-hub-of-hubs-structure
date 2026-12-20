@@ -19,6 +19,8 @@ at the repository root.
 | Execute actions in the model's format, Native Tool Calls (`agent-action-format:native_tool_calls`) | none | none | none | none | no |
 | Execute actions in the model's format, Hub Text Protocol (`agent-action-format:text_protocol`) | none | none | none | none | no |
 | Work with the AI during a session, Working with the AI While It Works (`ai-session-experience:ai_session_experience`) | none | none | none | none | no |
+| Carry an ask to a person and the answer back, As Text (`asks-and-answers:as_text`) | none | none | none | none | no |
+| Carry an ask to a person and the answer back, ESOI Queue (`asks-and-answers:esoi_queue`) | none | none | none | none | no |
 | Assemble the whole hub, One-Call Assembly of the Whole Hub (`assembler:zero_config`) | none | none | none | none | no |
 | Store and find cards, Local Card Store (`card-store:local_card_store`) | none | none | none | none | no |
 | Propose cards from files, Cochange Topic Cards (`cards-from-files:cochange_topic_cards`) | none | none | none | none | no |

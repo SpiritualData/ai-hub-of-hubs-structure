@@ -1,0 +1,1103 @@
+[
+ {
+  "id": "asks-offer-buttons",
+  "kind": "offer",
+  "origin": "rule: an open act is one ask with a button per choice, the later choice and a different-topic button last",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": true,
+     "asks": [
+      {
+       "id": "a-1",
+       "buttons": [
+        "one",
+        "two",
+        "later",
+        "different-topic"
+       ]
+      }
+     ]
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-nothing-open",
+  "kind": "offer",
+  "origin": "rule: no open act is an empty list and not an error",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": true,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-kind-not-carried",
+  "kind": "offer",
+  "origin": "rule: an act of a kind this arm does not carry is not offered",
+  "args": {
+   "acts": [
+    {
+     "kind": "something-new",
+     "act_id": "a-9",
+     "choice_ids": []
+    }
+   ],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": true,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-bad-person",
+  "kind": "offer",
+  "origin": "rule: no valid person key means nothing is asked of the source",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "offer",
+     "person": "x; rm"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": false,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-contract-broken",
+  "kind": "offer",
+  "origin": "rule: a shape outside the pinned contract is a plain refusal",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ],
+   "raw": "[\"not\", \"an\", \"object\"]"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": false,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-act-without-id",
+  "kind": "offer",
+  "origin": "rule: an act with no id is a refusal and not a guess",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ],
+   "raw": "{\"kind\": \"intent\", \"act\": {\"kind\": \"place-intent\"}}"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": false,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-not-json",
+  "kind": "offer",
+  "origin": "rule: text that is not JSON is a plain refusal",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ],
+   "raw": "not json"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": false,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-offer-source-fails",
+  "kind": "offer",
+  "origin": "rule: a source that exits with an error is a plain refusal",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "offer"
+    }
+   ],
+   "fail": true
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "offer",
+     "ok": false,
+     "asks": []
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-once",
+  "kind": "answer",
+  "origin": "rule: a button applies once and a second answer to the same ask returns the first result and runs nothing",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-1",
+     "choice_id": "one"
+    },
+    {
+     "op": "answer",
+     "ask_id": "a-1",
+     "choice_id": "two"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "applied",
+     "repeat": false
+    },
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "applied",
+     "repeat": true
+    }
+   ],
+   "applied": 1
+  }
+ },
+ {
+  "id": "asks-answer-stale",
+  "kind": "answer",
+  "origin": "rule: an ask that is no longer open is refused and nothing runs",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-gone",
+     "choice_id": "one"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-unknown-choice",
+  "kind": "answer",
+  "origin": "rule: a choice the ask does not hold is refused",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-1",
+     "choice_id": "nope"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-different-topic",
+  "kind": "answer",
+  "origin": "rule: a different topic changes nothing and calls nothing",
+  "args": {
+   "acts": [
+    {
+     "kind": "place-intent",
+     "intent": "sub",
+     "owners": [
+      "alice"
+     ],
+     "act_id": "a-1",
+     "choice_ids": [
+      "one",
+      "two",
+      "later"
+     ],
+     "question": "Which one does it help carry out?",
+     "choices": [
+      {
+       "id": "one",
+       "name": "First",
+       "command": "esoi place sub --solution one --apply --by alice"
+      },
+      {
+       "id": "two",
+       "name": "Second",
+       "command": "esoi place sub --solution two --apply --by alice"
+      }
+     ],
+     "later": {
+      "id": "later",
+      "label": "Decide later",
+      "command": null
+     }
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-1",
+     "choice_id": "different-topic"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "different-topic",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-refuses-not-esoi",
+  "kind": "answer",
+  "origin": "rule: a command that is not one plain allowed esoi command without a placeholder is refused",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-2",
+     "choice_ids": [
+      "x"
+     ],
+     "choices": [
+      {
+       "id": "x",
+       "name": "X",
+       "command": "rm -rf /tmp/x"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-2",
+     "choice_id": "x"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-refuses-subcommand-not-allowed",
+  "kind": "answer",
+  "origin": "rule: a command that is not one plain allowed esoi command without a placeholder is refused",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-2",
+     "choice_ids": [
+      "x"
+     ],
+     "choices": [
+      {
+       "id": "x",
+       "name": "X",
+       "command": "esoi why sub"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-2",
+     "choice_id": "x"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-refuses-two-commands",
+  "kind": "answer",
+  "origin": "rule: a command that is not one plain allowed esoi command without a placeholder is refused",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-2",
+     "choice_ids": [
+      "x"
+     ],
+     "choices": [
+      {
+       "id": "x",
+       "name": "X",
+       "command": "esoi place a ; esoi place b"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-2",
+     "choice_id": "x"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-refuses-placeholder",
+  "kind": "answer",
+  "origin": "rule: a command that is not one plain allowed esoi command without a placeholder is refused",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-2",
+     "choice_ids": [
+      "x"
+     ],
+     "choices": [
+      {
+       "id": "x",
+       "name": "X",
+       "command": "esoi specs set sub field \"YOUR TEXT\""
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-2",
+     "choice_id": "x"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-answer-owner-only",
+  "kind": "answer",
+  "origin": "rule: an owner-only choice is refused for another person and applied for the owner",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-3",
+     "choice_ids": [
+      "accept"
+     ],
+     "choices": [
+      {
+       "id": "accept",
+       "label": "Accept",
+       "owner_only": true,
+       "command": "esoi accept thing"
+      }
+     ],
+     "owners": [
+      "alice"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "person": "bob",
+     "ask_id": "a-3",
+     "choice_id": "accept"
+    },
+    {
+     "op": "answer",
+     "ask_id": "a-3",
+     "choice_id": "accept"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": false,
+     "status": "refused",
+     "repeat": false
+    },
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "applied",
+     "repeat": false
+    }
+   ],
+   "applied": 2
+  }
+ },
+ {
+  "id": "asks-answer-person-is-the-callers",
+  "kind": "answer",
+  "origin": "rule: the person key in the run command is the caller's, never one the act names",
+  "args": {
+   "acts": [
+    {
+     "kind": "recover",
+     "act_id": "a-4",
+     "choice_ids": [
+      "go"
+     ],
+     "choices": [
+      {
+       "id": "go",
+       "name": "Go",
+       "command": "esoi accept sub --by mallory --person mallory"
+      }
+     ],
+     "owners": [
+      "mallory"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-4",
+     "choice_id": "go"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "applied",
+     "repeat": false
+    }
+   ],
+   "applied": 2
+  }
+ },
+ {
+  "id": "asks-answer-focus",
+  "kind": "answer",
+  "origin": "rule: choosing among intents is a focus and runs nothing",
+  "args": {
+   "acts": [
+    {
+     "kind": "choose-intent",
+     "act_id": "a-5",
+     "choice_ids": [
+      "x"
+     ],
+     "candidates": [
+      {
+       "id": "x",
+       "name": "X"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "op": "answer",
+     "ask_id": "a-5",
+     "choice_id": "x"
+    }
+   ]
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "answer",
+     "ok": true,
+     "status": "focus",
+     "repeat": false
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-button-first",
+  "kind": "route",
+  "origin": "rule: an explicit button wins over focus and text",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "x",
+     "ask_id": "a-1",
+     "choice_id": "one",
+     "focus": "f"
+    }
+   ],
+   "classifier": "pick:a-1:two"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "button",
+     "choice_id": "one",
+     "focus": ""
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-focus-second",
+  "kind": "route",
+  "origin": "rule: an explicit focus wins over free text",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "x",
+     "focus": "sub"
+    }
+   ],
+   "classifier": "pick:a-1:two"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "focus",
+     "choice_id": "",
+     "focus": "sub"
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-classified",
+  "kind": "route",
+  "origin": "rule: free text goes to the one candidate the classifier names",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "the second one",
+     "open_asks": [
+      {
+       "id": "a-1",
+       "buttons": [
+        {
+         "choice_id": "one",
+         "label": "First"
+        },
+        {
+         "choice_id": "two",
+         "label": "Second"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "classifier": "pick:a-1:two"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "classified-choice",
+     "choice_id": "two",
+     "focus": ""
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-classified-focus",
+  "kind": "route",
+  "origin": "rule: free text can name a focus candidate",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "work on sub",
+     "focus_candidates": [
+      {
+       "id": "sub",
+       "name": "Sub"
+      }
+     ]
+    }
+   ],
+   "classifier": "pick:focus:sub"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "classified-focus",
+     "choice_id": "",
+     "focus": "sub"
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-unsure-no-classifier",
+  "kind": "route",
+  "origin": "rule: with no classifier the reply is asked about",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "hmm",
+     "open_asks": [
+      {
+       "id": "a-1",
+       "buttons": [
+        {
+         "choice_id": "one",
+         "label": "First"
+        },
+        {
+         "choice_id": "two",
+         "label": "Second"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "classifier": "none"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "ask",
+     "choice_id": "",
+     "focus": ""
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-unsure-not-a-candidate",
+  "kind": "route",
+  "origin": "rule: an answer that is not a candidate id is not used",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "hmm",
+     "open_asks": [
+      {
+       "id": "a-1",
+       "buttons": [
+        {
+         "choice_id": "one",
+         "label": "First"
+        },
+        {
+         "choice_id": "two",
+         "label": "Second"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "classifier": "pick:zzz"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "ask",
+     "choice_id": "",
+     "focus": ""
+    }
+   ],
+   "applied": 0
+  }
+ },
+ {
+  "id": "asks-route-unsure-classifier-fails",
+  "kind": "route",
+  "origin": "rule: a classifier that fails means unsure",
+  "args": {
+   "acts": [],
+   "steps": [
+    {
+     "op": "route",
+     "text": "hmm",
+     "open_asks": [
+      {
+       "id": "a-1",
+       "buttons": [
+        {
+         "choice_id": "one",
+         "label": "First"
+        },
+        {
+         "choice_id": "two",
+         "label": "Second"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "classifier": "broken"
+  },
+  "expect": {
+   "steps": [
+    {
+     "op": "route",
+     "route": "ask",
+     "choice_id": "",
+     "focus": ""
+    }
+   ],
+   "applied": 0
+  }
+ }
+]

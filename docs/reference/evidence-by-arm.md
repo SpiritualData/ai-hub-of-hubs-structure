@@ -44,6 +44,8 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | answer_fidelity | no_check (selected) | 18 | 44.4% (24.6% to 66.3%), 8/18 | $0 | 0 (median) | selected | none recorded |
 | answer_fidelity | answer_check@input=original | 18 | 94.4% (74.2% to 99.0%), 17/18 | $0.0005176 | 3.35 (median) | answer_check@input=original beats it (two-sided Fisher p=0.00273; 17/18, $0.0005176 per pass) | none recorded |
 | answer_fidelity | answer_check@input=paraphrase | 18 | 44.4% (24.6% to 66.3%), 8/18 | $0.001075 | 3.45 (median) | not compared: no run on the same cases as the selected arm | none recorded |
+| asks_and_answers | esoi_queue (selected) | 26 | 100.0% (87.1% to 100.0%), 26/26 | $0 | 0 (median) | selected | none recorded |
+| asks_and_answers | as_text | 26 | 53.8% (35.5% to 71.2%), 14/26 | $0 | 0 (median) | ahead of as_text (two-sided sign test p=0.000488) | none recorded |
 | assemble_the_whole | zero_config | 68 | 100.0% (94.7% to 100.0%), 68/68 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | call_a_model | gemini (selected) | 50 | 100.0% (92.9% to 100.0%), 50/50 | $0.000158 | 0.85 (median) | complementary arm, not ranked | none recorded |
 | call_a_model | claude_cli | 3 | 100.0% (43.9% to 100.0%), 3/3 | $0.0002333 | 2.6 (median) | complementary arm, not ranked | none recorded |

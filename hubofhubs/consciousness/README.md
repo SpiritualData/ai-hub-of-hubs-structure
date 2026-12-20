@@ -10,7 +10,7 @@ Opportunities: Learning when to ask, per person, ordering what reaches the perso
 
 ## How the solutions fit together
 
-Consciousness is where the system adapts to the humans and policies it works for. Each AI rep is a consciousness of its own, real or imagined, and the rest of the system serves it the way it serves a person. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it.
+Consciousness is where the system adapts to the humans and policies it works for. Each AI rep is a consciousness of its own, real or imagined, and the rest of the system serves it the way it serves a person. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Asks and Answers then carries an ask to the person as a plain mapping with one button per choice and carries the pressed button back to the source of the decision, applied once, from the source's own record. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it.
 
 ## Code view
 
@@ -18,6 +18,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 structure_view, frontend_data, structure_lines, exit_code = ai_session_experience(session_events, controls, esoi_records, line_width=line_width, prompt_text=prompt_text, open_solution_ids=open_solution_ids)
+result = asks_and_answers(..., command=command, pythonpath=pythonpath, folder=folder, timeout=timeout, runner=runner, answers=answers, classifier=classifier)
 is_correction, proposed_change, attributed_solution, neutral_case, grouped_mistakes, landing_places = feedback_learning(person_feedback, stated_correction, mistake_record, noticing_kind, candidate_solutions, private_terms)
 decision, report_decision, person_needed, question, ask_policy = judgment_calls(risk_signal, risk_report, handled_classes, person, finished_work, standing, asks, ask)
 ordered_items, held_back_items, quality_profile_weights = prioritization(person, request, items, stated_preferences, item_kind=item_kind, ask_batch_size=ask_batch_size, time=time)
@@ -35,11 +36,12 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **[Requests from unseen places](SPECS.md#hprob-requests-come-from-places-the-system-cannot-see):** People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
 - **[A person cannot work with the AI while it works](SPECS.md#hprob-a-person-cannot-work-with-the-ai-while-it-works):** While the AI works the person cannot see what it reads, changes and runs or which helper is acting, cannot stop it without losing the work, resume it, send a correction and see it taken up, or approve a risky step before it happens, and each surface and harness does this differently.
 - **[A representative forgets its own past](SPECS.md#hprob-a-representative-forgets-its-own-past):** An AI representative that works for several people across many projects keeps no history of its own (what it was asked, what it produced, which sources it used, how it was corrected), so each request meets a stranger; and what it does keep can reach an asker who may not see the project it came from.
+- **[Decisions wait where the person is not](asks_and_answers/SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
 - **[Priorities implied, not stated](prioritization/SPECS.md#hprob-priorities-are-implied-not-stated):** People often imply their priorities instead of stating them, so an AI weighs everything the same or guesses.
 - **[Asks reach a person in arrival order](prioritization/SPECS.md#hprob-asks-arrive-in-arrival-order):** The questions, decisions and approvals an AI puts to a person reach them in the order they arrived, whatever each one unblocks, so the answer that would free five waiting tasks sits behind a question nothing waits on, and a person with many open asks is shown all of them at once.
 - **[A person's milestones are a flat list](prioritization/SPECS.md#hprob-goals-are-a-flat-list):** The milestones of the solutions of a person's intents (what each solution is to reach next, with its target time and what it depends on) are held as a flat list, so the AI cannot tell which matters most to the person: a milestone others depend on, one with a near target time and one the person said they care most about look alike, and the AI orders its own work and its questions without knowing.
 - **[Unasked work starts in the order it became due](prioritization/SPECS.md#hprob-unasked-work-starts-in-due-order):** The work the AI is about to start unasked is started in the order it became due, so a daily chore can run before the report the person is waiting for.
-- **[Measurements that need people are not run](simulated_people/SPECS.md#hprob-measurement-waits-for-people):** A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
+- and 1 more: all 11 are in [simulated_people/SPECS.md](simulated_people/SPECS.md#problems)
 
 **Ideals**
 
@@ -49,10 +51,11 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **[Every request taken in once](SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
 - **[Work with the AI while it works](SPECS.md#hideal-a-person-can-work-with-the-ai-while-it-works):** A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness.
 - **[One continuous representative](SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
+- **[A decision reaches the person and is applied once](asks_and_answers/SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
 - **[Effort follows what the person cares about](prioritization/SPECS.md#hideal-implied-priorities-reach-esoi):** The system's effort follows what the person cares about most, including what they only imply.
 - **[A person's attention goes to what frees the most work](prioritization/SPECS.md#hideal-scarce-attention-goes-to-what-unblocks-most):** A person's attention is scarce, so the AI puts first in front of them the question whose answer frees the most work, and no more at once than they welcome.
 - **[The AI knows which goals matter most](prioritization/SPECS.md#hideal-the-ai-knows-which-goals-matter-most):** The AI knows which of a person's goals matters most to them, and why, from what they stated, how they reacted, deadlines and what depends on what.
-- **[Present people](simulated_people/SPECS.md#hideal-present-people):** A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
+- and 1 more: all 11 are in [simulated_people/SPECS.md](simulated_people/SPECS.md#ideals)
 
 ## Solutions
 
@@ -78,6 +81,30 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Carry an ask to a person and the answer back](asks_and_answers/README.md) (`asks-and-answers`)
+
+**Purpose:** Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
+
+**Approach:** Fetch what a person should decide next from its source, give it as a neutral ask whose buttons carry only a choice id, and apply the pressed button once from the source's own record, never from the button or the request text.
+
+**Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
+
+**Out of scope:** Ordering the asks (Prioritization does that), deciding whether anyone is asked at all (Judgment Calls does that), taking in what a person asks of the system (Request Intake does that), drawing the ask in a terminal or a frontend (AI Session Experience does that), changing the system's own specifications from feedback (ESOI Application does that) and mapping an ask to a consumer's own request or notification type (the consumer does that).
+
+- **Problems:**
+  - **[Decisions wait where the person is not](asks_and_answers/SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
+- **Ideals:**
+  - **[A decision reaches the person and is applied once](asks_and_answers/SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
+- **Used by:** [Align with the people served](../README.md)
+- **Entry call:** `hubofhubs.run("asks-and-answers", {'person': 'person-1'})`
+- **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#asks-and-answersesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+- **Metric:** **[Measure implementations on real cases](asks_and_answers/SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
 ### [Learn from feedback](feedback_learning/README.md) (`feedback-learning`)
 
@@ -246,6 +273,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Working with the AI While It Works](ai_session_experience/README.md)** (sub-intent): A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
+- **[Carry an ask to a person and the answer back](asks_and_answers/README.md)** (solution with implementations): Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 - **[Learn from feedback](feedback_learning/README.md)** (solution with implementations): Make what went wrong once change behaviour afterwards.
 - **[Decide when to ask a person](judgment_calls/README.md)** (solution with implementations): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 - **[Prioritize what competes for attention](prioritization/README.md)** (solution with implementations): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
@@ -255,7 +283,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md)
+- Specifications beside the code: [hubofhubs/consciousness/asks_and_answers](asks_and_answers/README.md), [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

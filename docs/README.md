@@ -12,6 +12,7 @@ The pages are in four folders by what they are for. Start with the tutorial.
 
 - [Connect a hub, do not re-wire its services](how-to/connect-a-hub.md)
 - [Install what your seats need](how-to/install-what-your-seats-need.md)
+- [Carry an ask to a person and the answer back](how-to/carry-an-ask-to-a-person-and-the-answer-back.md)
 - [Refresh the registry](how-to/refresh-the-registry.md)
 - [Register a second consumer](how-to/register-a-second-consumer.md)
 - [Adopt the hub](how-to/adopt-the-hub.md)

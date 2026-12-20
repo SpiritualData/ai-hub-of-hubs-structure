@@ -1,0 +1,174 @@
+"""The shared, pure part of Asks and Answers: the pinned contract of ESOI's JSON, the neutral ask built from an act, the command rebuilt from ESOI's own record, and reply routing.
+Standard library only; no environment read, no model call."""
+import re
+import shlex
+from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+from hubofhubs.consciousness.asks_and_answers.interface import Classifier
+
+CONTRACT_VERSION = 1
+"""The pinned shape of ESOI's JSON, checked by ``check_next`` and ``check_pending``. Version 1 is ESOI 0.18 (2026-12-20):
+
+* ``esoi next --json --person KEY`` is an object. With an act open it holds ``act``: an object with ``kind`` (text), ``act_id`` (text) and ``choice_ids`` (a list of text);
+  ``act.choices`` is a list of objects with ``id`` and optionally ``label``, ``name``, ``command``, ``owner_only``; ``act.later`` is an object with ``id`` and ``label``. With no act
+  open it has no ``act`` and still has ``kind``.
+* ``esoi pending --json --person KEY`` is a list of objects with ``id``, ``status`` and ``act`` (the same act).
+A change to any of this raises ``CONTRACT_VERSION`` here and in the tests, never a silent guess."""
+
+ALLOWED_COMMANDS = ("place", "specs", "intent", "reply", "defer", "accept", "override", "run-flow", "retire", "away")
+NO_APPLY_COMMANDS = ("defer",)     # these write when run and have no --apply flag
+SUPPORTED_KINDS = ("place-intent", "choose-intent", "owners-disagree", "waiting-for-person", "recover")
+DIFFERENT_TOPIC = "different-topic"
+ANSWER_OPEN_QUESTION = "answer-open-question"
+PERSON_KEY = re.compile(r"^[A-Za-z0-9_.@:-]{1,128}$")
+PLACEHOLDER = re.compile(r"(^|=)[A-Z][A-Z_0-9 ]{2,}$")
+SEPARATORS = ("&&", "||", ";", "|", ">", ">>", "<", "&")
+EM_DASH = re.compile("\\s*[\u2014\u2013]\\s*")
+CODE_SPAN = re.compile(r"\s*\(?`[^`]*`\)?")
+OTHER_LABEL = "Something else, a different topic"
+
+
+def plain(text: Any) -> str:
+    """Words a person reads: no em or en dash, no code span."""
+    return EM_DASH.sub(", ", CODE_SPAN.sub("", str(text or ""))).strip()
+
+
+def valid_person(person: Any) -> bool:
+    return isinstance(person, str) and bool(PERSON_KEY.match(person))
+
+
+def act_shape_ok(act: Any) -> bool:
+    return isinstance(act, dict) and isinstance(act.get("kind"), str) and isinstance(act.get("act_id"), str) and isinstance(act.get("choice_ids"), list)
+
+
+def check_next(payload: Any) -> Optional[str]:
+    """None when ``payload`` has the pinned shape of ``esoi next --json``, else a plain reason."""
+    if isinstance(payload, dict) and payload.get("error"):
+        return str(payload["error"])
+    if not isinstance(payload, dict) or not isinstance(payload.get("kind"), str):
+        return f"ESOI answered in a shape this arm does not know (contract {CONTRACT_VERSION}); nothing was offered"
+    if "act" in payload and not act_shape_ok(payload["act"]):
+        return f"ESOI returned an act without an id and choices (contract {CONTRACT_VERSION}); nothing was offered"
+    return None
+
+
+def check_pending(payload: Any) -> Optional[str]:
+    if isinstance(payload, dict) and payload.get("error"):
+        return str(payload["error"])
+    if not isinstance(payload, list) or not all(isinstance(r, dict) and isinstance(r.get("id"), str) and isinstance(r.get("act"), dict) for r in payload):
+        return f"ESOI listed its open acts in a shape this arm does not know (contract {CONTRACT_VERSION})"
+    return None
+
+
+def choices_of(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """Every answer the act accepts, as ``{"id", "label", "command", "owner_only", "later"}``: its choices, then ``later``, then candidates of a choose-intent act, then any id ESOI lists that carries no record."""
+    found: List[Dict[str, Any]] = []
+    for item in act.get("choices") or []:
+        if isinstance(item, dict) and (item.get("solution_id") or item.get("id")):
+            ident = str(item.get("solution_id") or item.get("id"))
+            found.append({"id": ident, "label": plain(item.get("name") or item.get("label") or ident), "command": item.get("command") if isinstance(item.get("command"), str) else "",
+                          "owner_only": bool(item.get("owner_only")), "later": False})
+    later = act.get("later")
+    if isinstance(later, dict) and later.get("id") and not any(c["id"] == later["id"] for c in found):
+        found.append({"id": str(later["id"]), "label": plain(later.get("label") or later["id"]), "command": "", "owner_only": False, "later": True})
+    if act.get("kind") == "choose-intent":
+        for item in act.get("candidates") or []:
+            if isinstance(item, dict) and item.get("id") and not any(c["id"] == str(item["id"]) for c in found):
+                found.append({"id": str(item["id"]), "label": plain(item.get("name") or item["id"]), "command": "", "owner_only": False, "later": False})
+    for ident in act.get("choice_ids") or []:
+        if str(ident) not in {c["id"] for c in found} and act.get("kind") != "choose-intent":
+            found.append({"id": str(ident), "label": plain(str(ident).replace("-", " ")), "command": "", "owner_only": False, "later": False})
+    return found
+
+
+def to_ask(act: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+    """The neutral ask of an act, or None for a kind this arm does not carry: ``{"id", "kind", "text", "buttons": [{"choice_id", "label"[, "later": True]}]}``, with one "different topic" button last.
+    A button carries only the choice id and the words shown on it, never a command; ``answer`` finds the choice by the ask id and the choice id and rebuilds the command from the source's own record."""
+    if not act_shape_ok(act) or act.get("kind") not in SUPPORTED_KINDS:
+        return None
+    buttons: List[Dict[str, Any]] = []
+    for c in choices_of(act):
+        button: Dict[str, Any] = {"choice_id": c["id"], "label": c["label"][:120]}
+        if c["later"]:
+            button["later"] = True
+        buttons.append(button)
+    buttons.append({"choice_id": DIFFERENT_TOPIC, "label": OTHER_LABEL})
+    text = plain(act.get("question") or str(act.get("text") or "").split("\n")[0])[:700] or "A decision is needed from you."
+    return {"id": str(act["act_id"]), "kind": str(act["kind"]), "text": text, "buttons": buttons}
+
+
+def rebuild(command: str, person: str) -> Dict[str, Any]:
+    """The argument list (after the program name) of a command text from ESOI's record, or ``{"error": reason}``. Only ``esoi`` and an allowlisted subcommand pass; a placeholder ESOI left for a
+    person to fill, a second command or anything that is not one plain command is refused; ``--person`` and ``--by`` are the caller's person key; ``--apply`` appears once."""
+    try:
+        tokens = shlex.split(command)
+    except ValueError:
+        return {"error": "that command could not be read as one command"}
+    if not tokens or tokens[0] != "esoi":
+        return {"error": "only esoi commands are run here"}
+    if len(tokens) < 2 or tokens[1] not in ALLOWED_COMMANDS:
+        return {"error": f"the esoi subcommand {tokens[1] if len(tokens) > 1 else ''!r} is not one this arm runs"}
+    if any(t in SEPARATORS or t.startswith("(") or "$(" in t or "`" in t for t in tokens):
+        return {"error": "that command is more than one plain esoi command"}
+    if any(PLACEHOLDER.search(t) for t in tokens[2:]):
+        return {"error": "that choice needs words from a person, which a button does not carry"}
+    args: List[str] = []
+    skip = False
+    for token in tokens[1:]:
+        if skip:
+            skip = False
+        elif token == "--apply":
+            continue
+        elif token in ("--person", "--by"):
+            skip = True
+        elif token.startswith(("--person=", "--by=")):
+            continue
+        else:
+            args.append(token)
+    sub = args[0]
+    if sub in ("reply", "defer") or any(t == "--person" or t.startswith("--person=") for t in tokens[1:]):
+        args += ["--person", person]
+    if any(t == "--by" or t.startswith("--by=") for t in tokens[1:]):
+        args += ["--by", person]
+    if sub not in NO_APPLY_COMMANDS:
+        args.append("--apply")
+    return {"args": args}
+
+
+def classify_free_text(text: str, candidates: Sequence[Mapping[str, str]], classifier: Optional[Classifier] = None) -> Optional[str]:
+    """The id of the one candidate (``{"id", "label"}``) the text is about, or None. With no classifier, or an answer that is not a candidate id, the result is None, never a guess."""
+    if not classifier or not str(text or "").strip() or not candidates:
+        return None
+    try:
+        picked = classifier(text, candidates)
+    except Exception:  # noqa: BLE001 -- an unusable classifier means unsure
+        return None
+    return picked if picked in {str(c.get("id")) for c in candidates} else None
+
+
+def route_reply(text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
+                focus_candidates: Sequence[Mapping[str, str]] = (), classifier: Optional[Classifier] = None) -> Dict[str, Any]:
+    """What a reply is about, in order: an explicit button (``ask_id`` and ``choice_id``), an explicit ``focus``, a classification of the free text among the open asks' buttons and the focus
+    candidates, else one question with two buttons. ``different_topic`` is in every result. ``open_asks`` are neutral asks (``to_ask``)."""
+    other = {"label": OTHER_LABEL, "ask_id": ask_id, "choice_id": DIFFERENT_TOPIC}
+    if choice_id:
+        return {"route": "button", "ask_id": ask_id, "choice_id": choice_id, "different_topic": other}
+    if focus:
+        return {"route": "focus", "focus": focus, "different_topic": other}
+    candidates: List[Dict[str, str]] = []
+    for ask in open_asks:
+        for button in ask.get("buttons") or []:
+            if button.get("choice_id") != DIFFERENT_TOPIC:
+                candidates.append({"id": f"{ask.get('id')}:{button.get('choice_id')}", "label": str(button.get("label") or ""), "kind": "choice"})
+    for item in focus_candidates:
+        candidates.append({"id": f"focus:{item.get('id')}", "label": str(item.get("name") or item.get("id")), "kind": "focus"})
+    picked = classify_free_text(text, candidates, classifier)
+    if picked and picked.startswith("focus:"):
+        return {"route": "classified-focus", "focus": picked[6:], "different_topic": other}
+    if picked:
+        picked_ask, _, picked_choice = picked.partition(":")
+        return {"route": "classified-choice", "ask_id": picked_ask, "choice_id": picked_choice, "different_topic": other}
+    first = open_asks[0] if open_asks else {}
+    return {"route": "ask", "question": "Is this an answer to the open question, or something else?",
+            "buttons": [{"label": "Answer the open question", "ask_id": str(first.get("id") or ask_id), "choice_id": ANSWER_OPEN_QUESTION}, other],
+            "different_topic": other}

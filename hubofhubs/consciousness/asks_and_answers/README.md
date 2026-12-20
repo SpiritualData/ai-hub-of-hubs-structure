@@ -1,0 +1,68 @@
+# Carry an ask to a person and the answer back
+
+**Purpose:** Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
+
+Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Carry an ask to a person and the answer back
+
+Part of [Adapting to the Humans the System Works with](../README.md)
+
+## [Carry an ask to a person and the answer back](README.md) (`asks-and-answers`)
+
+**Approach:** Fetch what a person should decide next from its source, give it as a neutral ask whose buttons carry only a choice id, and apply the pressed button once from the source's own record, never from the button or the request text.
+
+**Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
+
+**Out of scope:** Ordering the asks (Prioritization does that), deciding whether anyone is asked at all (Judgment Calls does that), taking in what a person asks of the system (Request Intake does that), drawing the ask in a terminal or a frontend (AI Session Experience does that), changing the system's own specifications from feedback (ESOI Application does that) and mapping an ask to a consumer's own request or notification type (the consumer does that).
+
+- **Problems:**
+  - **[Decisions wait where the person is not](SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
+- **Ideals:**
+  - **[A decision reaches the person and is applied once](SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
+- **Used by:** [Align with the people served](../../README.md)
+- **Entry call:** `hubofhubs.run("asks-and-answers", {'person': 'person-1'})`
+- **Selected implementation:** **[ESOI Queue](SPECS.md#asks-and-answersesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+- Implemented by: [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](../ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](../ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](../ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](../ai_session_experience/acp_agent/tests/test_acp_agent.py) and 199 more
+
+### Top implementations of Carry an ask to a person and the answer back
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | ESOI Queue (`esoi_queue`) | score 0.99 (26 of 26 cases) | free | selected |
+| 2 | As Text (`as_text`) | score 0.67 (14 of 26 cases) | free |  |
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[ESOI Queue](SPECS.md#asks-and-answersesoi_queue)** | `asks-and-answers:esoi_queue` | Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons. | [`esoi_queue.py`](esoi_queue.py) | selected | none |
+| **[As Text](SPECS.md#asks-and-answersas_text)** | `asks-and-answers:as_text` | Reads the next question from the same source but offers its words only, with a different-topic button, applies nothing, and reads a reply only as text. | [`as_text.py`](as_text.py) |  | none |
+
+## Metrics
+
+- **[Measure implementations on real cases](SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `esoi_queue`, 26 of 26 cases)
+
+## Problems
+
+- **[Decisions wait where the person is not](SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
+
+## Ideals
+
+- **[A decision reaches the person and is applied once](SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
+
+## Where to go next
+
+- Up: [hubofhubs](../../README.md)
+- Intent: [Adapting to the Humans the System Works with](../README.md)
+- Repository: [top README](../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

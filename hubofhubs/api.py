@@ -223,6 +223,18 @@ NAMES = {
         "ANNOUNCE_KEY", "CommunicationPolicy", "DEFAULT_COMMUNICATION_POLICY", "DELIVER_ASK", "DELIVER_DURABLE", "DELIVER_NOTHING", "DELIVER_STATUS",
         "Delivery", "LONG_STRETCH_SECONDS", "TurnCommunicator", "TurnSoFar", "communicate",
     ),
+    "hubofhubs.consciousness.asks_and_answers.interface": (
+        "AskCarrying", "AnswersStore", "Classifier", "Runner",
+    ),
+    "hubofhubs.consciousness.asks_and_answers.acts": (
+        "CONTRACT_VERSION", "route_reply", "to_ask",
+    ),
+    "hubofhubs.consciousness.asks_and_answers.answers": (
+        "FileAnswers", "MemoryAnswers",
+    ),
+    "hubofhubs.consciousness.asks_and_answers.esoi_queue": (
+        "EsoiQueue",
+    ),
     "hubofhubs.consciousness.feedback_learning.interface": (
         "FeedbackLearning",
     ),

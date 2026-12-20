@@ -57,6 +57,7 @@
   "scopes": {
    "agent-action-format": "hubofhubs",
    "ai-session-experience": "hubofhubs",
+   "asks-and-answers": "hubofhubs",
    "assembler": "hubofhubs",
    "card-store": "hubofhubs",
    "cards-from-files": "hubofhubs",
@@ -146,6 +147,13 @@
   "default": "ai_session_experience",
   "modules": {
    "ai_session_experience": "hubofhubs.consciousness.ai_session_experience.flow"
+  }
+ },
+ "asks-and-answers": {
+  "default": "esoi_queue",
+  "modules": {
+   "as_text": "hubofhubs.consciousness.asks_and_answers.as_text",
+   "esoi_queue": "hubofhubs.consciousness.asks_and_answers.esoi_queue"
   }
  },
  "assembler": {

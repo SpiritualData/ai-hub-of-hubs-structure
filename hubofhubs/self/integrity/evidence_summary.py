@@ -334,7 +334,7 @@ HUB_TREE = (
     ("learning", "the-world"), ("research-freshness-reader", "learning"),
     ("the-consciousness", ""),
     ("representatives", "the-consciousness"), ("simulated-people", "the-consciousness"), ("judgment-calls", "the-consciousness"), ("feedback-learning", "the-consciousness"),
-    ("prioritization", "the-consciousness"), ("request-intake", "the-consciousness"),
+    ("prioritization", "the-consciousness"), ("request-intake", "the-consciousness"), ("asks-and-answers", "the-consciousness"),
     ("ai-session-experience", "the-consciousness"), ("terminal-session", "ai-session-experience"), ("frontend-interface", "ai-session-experience"),
     ("structure-in-view", "ai-session-experience"),
 )

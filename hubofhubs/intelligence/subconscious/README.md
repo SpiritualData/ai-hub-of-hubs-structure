@@ -304,7 +304,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Solutions from a library
 
-- [Find an applicable solution](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`find-applicable-solution`): Purpose is the primary input, because an implementer often doesn't know yet which strategy they want and the solution they find can supply it. Adopted from the library `esoi`.
+- [Find an applicable solution](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`find-applicable-solution`): A metric is a solution, so the same search by purpose finds measuring solutions, foundational measures first. Adopted from the library `esoi`.
 - [Measure solution applicability](../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/README.md) (`measure-solution-applicability`): The job is described mainly by a purpose, from the drafted fields of a new solution or from any job an implementer faces, such as a function to write, since every implementation is an intent even before it's specified as one. Adopted from the library `esoi`.
 
 ## Specification files
