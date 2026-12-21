@@ -20,7 +20,7 @@ def adapt(implementation, meter):
         done = implementation().draft("Classify a request as urgent or not.", lambda p: sent.append(p) or json.dumps(reply), args.get("existing"), args.get("feedback", ""))
         row = done["row"]
         return {"ok": done["ok"], "specializes": row.get("specializes"), "inputs": row.get("inputs"), "parameters": row.get("parameters"),
-                "problems": len(done["problems"]), "asks_spec_standards": "k-specification-writing" in sent[0] or "Knowledge that bears on" in sent[0]}
+                "problems": len(done["problems"]), "asks_spec_standards": "k-specification-writing" in sent[0] or "Known about this solution" in sent[0]}
     return run
 
 

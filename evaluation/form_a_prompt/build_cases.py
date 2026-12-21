@@ -14,7 +14,7 @@ def case(cid, kind, args, expect):
 
 
 cases = [
-    case("question-first-and-every-slot-explained", "render", {"solution": SID, "values": {"budget": "500"}, "look": LOOK, "never": ["Limitations", "Metric formula"]},
+    case("question-first-and-every-slot-explained", "render", {"solution": SID, "values": {"budget": "500"}, "options": {"fields": ["purpose", "approach", "measures_of_success", "problems", "ideals", "parameters", "inputs", "outputs", "application_question"]}, "look": LOOK, "never": ["Limitations", "Metric formula"]},
          {"first": Q, "slots": ["days", "place"], "given": ["budget"], "present": True, "absent": True}),
     case("parameters-asked-when-integrating", "render", {"solution": SID, "options": {"fills": "parameters"}, "look": ["the time of year"]},
          {"first": Q, "slots": ["season"], "given": [], "present": True, "absent": True}),
@@ -32,7 +32,7 @@ cases = [
     case("reply-that-is-not-json-is-not-ok", "parse", {"solution": SID, "values": {"budget": "5"}, "reply": "sure, five days"}, {"ok": False, "values": {}, "certainty": {}, "missing": ["days"], "extra": []}),
     case("a-supplied-slot-is-named-with-its-provenance-and-not-asked", "supply", {"solution": SID, "values": {"days": "3"}, "suppliers": {"daily-prices": {"budget": "40"}}, "look": ['<given name="budget" source="daily-prices">40</given>']},
          {"first": Q, "slots": ["place"], "given": ["days", "budget"], "present": True, "absent": True, "provenance": {"days": "given", "budget": "daily-prices"}}),
-    case("only-a-recorded-override-replaces-a-section", "override", {"solution": SID, "rows": [{"knowledge_id": "k-over", "claim": "Approach: budget first.", "kind": "override", "source": "chosen", "solution_ids": SID, "status": "active", "context": "section:approach"}],
+    case("only-a-recorded-override-replaces-a-section", "override", {"solution": SID, "options": {"fields": ["purpose", "approach", "measures_of_success", "problems", "ideals", "parameters", "inputs", "outputs", "application_question"]}, "rows": [{"knowledge_id": "k-over", "claim": "Approach: budget first.", "kind": "override", "source": "chosen", "solution_ids": SID, "status": "active", "context": "section:approach"}],
                                                                   "look": ["Approach: budget first."], "never": ["Weigh the budget against"]},
          {"first": Q, "slots": ["budget", "days", "place"], "given": [], "present": True, "absent": True, "overrides": ["k-over"]}),
 ]

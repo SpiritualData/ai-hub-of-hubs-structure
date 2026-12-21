@@ -6,7 +6,7 @@ import pytest
 from hubofhubs.world.model_plumbing.solution_prompts import knowledge as kn
 from hubofhubs.world.model_plumbing.solution_prompts.rating import deterministic_checks
 from hubofhubs.world.model_plumbing.solution_prompts.records import CORE, PromptSolutionError, is_prompt_solution, prompt_solutions
-from hubofhubs.world.model_plumbing.solution_prompts.render import EXISTING, INTEGRATING, parse, render, run_prompt
+from hubofhubs.world.model_plumbing.solution_prompts.render import EXISTING, FULL_FIELDS, INTEGRATING, LEAN_FIELDS, parse, render, run_prompt
 from hubofhubs.world.model_plumbing.solution_prompts.tests.support import item, records, reply
 
 SID = "pick-a-trip-length"
@@ -20,7 +20,7 @@ def test_only_a_solution_that_specializes_the_core_is_a_prompt_solution():
 
 
 def test_the_application_question_is_first_and_every_slot_carries_its_phrase():
-    text = render(records(), SID, {"budget": "500"}).text
+    text = render(records(), SID, {"budget": "500"}, fields=FULL_FIELDS).text
     assert text.startswith("Question: How many days should the trip last?")
     for phrase in ("the time of year the trip happens", "what the person can spend, as a number", "the number of days to stay", "the trip as a day count and a reason", "Choose how many days"):
         assert phrase in text
@@ -75,7 +75,7 @@ def test_few_items_go_in_directly_and_no_retriever_is_touched():
             raise AssertionError("a place at the threshold must not be ranked")
     for n in range(0, kn.DEFAULT_THRESHOLD + 1):
         r = records([item(i, "days") for i in range(n)])
-        shown = render(r, SID, {"budget": "5"}, knowledge=kn.DirectThenRanked(retriever=Forbidden()))
+        shown = render(r, SID, {"budget": "5"}, fields=LEAN_FIELDS + ("solution_knowledge",), knowledge=kn.DirectThenRanked(retriever=Forbidden()))
         places = {k["slot"]: k for k in shown.knowledge}
         assert places[""]["mode"] == "direct" and places[""]["total"] == 2          # the core's two lessons reach every prompt solution
         assert (places["days"]["mode"], places["days"]["total"]) == ("direct", n) if n else "days" not in places
@@ -179,10 +179,10 @@ def test_the_template_is_derived_and_only_a_recorded_override_replaces_a_section
     plain = template_of(r, SID, fills="parameters")
     assert "{budget}" in plain and "{knowledge}" in plain and plain.startswith("Question: How many days") and "500" not in plain
     row = {"knowledge_id": "k-over-1", "claim": "Approach: use the budget first.", "kind": "override", "source": "chosen", "solution_ids": SID, "status": "active", "context": "section:approach"}
-    shown = render(records([row]), SID)
+    shown = render(records([row]), SID, fields=FULL_FIELDS)
     assert "Approach: use the budget first." in shown.text and "Weigh the budget against the places named." not in shown.text and shown.overrides == ("k-over-1",)
     assert "k-over-1" not in [i for k in shown.knowledge for i in k["picked"]]      # an override is never carried as knowledge
-    assert "Approach: Weigh the budget" in render(records(), SID).text
+    assert "Approach: Weigh the budget" in render(records(), SID, fields=FULL_FIELDS).text
 
 
 def test_a_verifier_checks_a_slot_after_the_reply():
@@ -210,3 +210,14 @@ def test_a_revision_keeps_what_it_was_given_and_asks_only_the_rest():
     existing = {"name": "Classify", "purpose": "Say whether urgent.", "approach": "Read.", "application_question": "How urgent?", "parameters": "None.", "inputs": "request (words)"}
     done = SpecDraft().draft("x", lambda p: asked.append(p) or reply(spec_outputs=[{"name": "urgent", "what": "yes or no"}]), existing=existing)
     assert "spec_outputs" in asked[0] and done["row"]["outputs"] == "urgent (yes or no)" and done["row"]["name"] == "Classify"
+
+
+def test_the_default_is_lean_and_a_recorded_fields_parameter_changes_it_for_one_solution():
+    lean = render(records(), SID, {"budget": "500"})
+    assert lean.fields == LEAN_FIELDS and "Purpose" not in lean.text and "Measures of success" not in lean.text and "applying the solution" not in lean.text
+    assert "- days: the number of days to stay [you supply this]" in lean.text and "Outputs" not in lean.text and "Lesson" not in lean.text
+    assert all(level in lean.text for level in ("Open", "Guessing", "Between a few", "Leaning", "Decided")) and "the person does not know" not in lean.text
+    row = {"knowledge_id": "k-fields", "claim": "application_question, slots, purpose, certainty_levels", "kind": "override", "source": "chosen", "solution_ids": SID, "status": "active", "context": "parameter:fields"}
+    recorded = render(records([row]), SID, {"budget": "500"})
+    assert recorded.fields == ("application_question", "slots", "purpose", "certainty_levels") and "Purpose: Choose how many days" in recorded.text and "the person does not know" in recorded.text
+    assert render(records([row]), SID, {"budget": "500"}, fields=LEAN_FIELDS).fields == LEAN_FIELDS and lean.tokens < render(records(), SID, {"budget": "500"}, fields=FULL_FIELDS).tokens // 2

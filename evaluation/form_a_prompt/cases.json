@@ -7,6 +7,19 @@
    "values": {
     "budget": "500"
    },
+   "options": {
+    "fields": [
+     "purpose",
+     "approach",
+     "measures_of_success",
+     "problems",
+     "ideals",
+     "parameters",
+     "inputs",
+     "outputs",
+     "application_question"
+    ]
+   },
    "look": [
     "the time of year the trip happens",
     "what the person can spend, as a number",
@@ -282,6 +295,19 @@
   "kind": "override",
   "args": {
    "solution": "pick-a-trip-length",
+   "options": {
+    "fields": [
+     "purpose",
+     "approach",
+     "measures_of_success",
+     "problems",
+     "ideals",
+     "parameters",
+     "inputs",
+     "outputs",
+     "application_question"
+    ]
+   },
    "rows": [
     {
      "knowledge_id": "k-over",

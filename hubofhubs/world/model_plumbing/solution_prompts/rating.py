@@ -56,17 +56,18 @@ def modes_of(spec: Any) -> List[str]:
 def check_one_render(records: Any, spec: Any, mode: str, budget: int) -> Tuple[List[Check], int]:
     tag = f"[{mode}] "
     try:
-        shown = forming.render(records, spec.solution_id, fills=mode, fields=forming.DEFAULT_FIELDS)
+        shown = forming.render(records, spec.solution_id, fills=mode)
     except PromptSolutionError as error:
         return [Check(tag + "renders", False, str(error))], 0
     text = shown.text
     kind = PARAMETER if mode == forming.INTEGRATING else INPUT
-    missing = [f"{s.name}" for k in (PARAMETER, INPUT, "output") for s in spec.slots(k) if s.name not in text or (s.what and s.what not in text)]
+    shown_slots = set(shown.slots) | set(shown.given)
+    missing = [f"{s.name}" for k in (PARAMETER, INPUT, "output") for s in spec.slots(k) if (s.name in shown_slots or "outputs" in shown.fields) and (s.name not in text or (s.what and s.what not in text))]
     levels = forming.level_names()
     fields = {"purpose": spec.purpose, "approach": spec.approach, "measures_of_success": spec.field("measures_of_success")}
-    absent = [n for n, v in fields.items() if v and v not in text]
+    absent = [n for n, v in fields.items() if v and n in shown.fields and v not in text]
     linked = one_liners_of(records, spec.row)
-    absent += [f"{table}: {name}" for table in ("problems", "ideals") for name, line in linked[table] if line and f"- {name}: {line}" not in text]
+    absent += [f"{table}: {name}" for table in ("problems", "ideals") for name, line in linked[table] if table in shown.fields and line and f"- {name}: {line}" not in text]
     schema_slots = sorted(shown.schema["properties"]["values"]["properties"])
     checks = [
         Check(tag + "renders", True),

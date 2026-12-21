@@ -79,7 +79,7 @@
 
 ### read-how-sure-a-person-is-from-their-words
 
-<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=cb1d5e19 milestones=6d9b4142 knowledge=4edd9561 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
+<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=cb1d5e19 milestones=6d9b4142 knowledge=639db427 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
 
 > Chosen now: [Formed Prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
@@ -100,8 +100,8 @@
   - **Sentence:** The level a person's words express is read through the core path and reads as no level when the reply is not one of the scale's phrases (metric-read-certainty).
 
 **Knowledge:**
-- A plain statement of fact or a bare answer with no hedge and no word of sureness says nothing about how sure the person is, so the level is null; a level needs words that express it. *(lesson; result:read_certainty/formed_prompt@2026-12-21: the first formed prompt read a plain fact as Decided where the hand-written prompt read none)* [context: slot:level] <!-- k-read-certainty-1 -->
-- A person who names what they prefer and admits a doubt ('I think the red one, but I am not sure') is Leaning, because the scale's Leaning is a preference with a better answer likely; Guessing is for an answer given only because it was asked for. *(lesson; result:read_certainty/formed_prompt@2026-12-21: the second formed prompt read this as Guessing where the hand-written prompt read Leaning; reading follows the scale's own meanings)* [context: slot:level] <!-- k-read-certainty-2 -->
+- A plain fact with no word of sureness has no level (null). *(lesson; result:read_certainty/formed_prompt@2026-12-21: the first formed prompt read a plain fact as Decided where the hand-written prompt read none)* [context: slot:level] <!-- k-read-certainty-1 -->
+- 'I think X, but I am not sure' is Leaning; Guessing is only for an answer given because it was asked. *(lesson; result:read_certainty/formed_prompt@2026-12-21: the second formed prompt read this as Guessing where the hand-written prompt read Leaning; reading follows the scale's own meanings)* [context: slot:level] <!-- k-read-certainty-2 -->
 
 **Parameters:** None.
 
