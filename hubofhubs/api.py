@@ -1125,7 +1125,7 @@ NAMES = {
         "CompositeRetrievalAdapter",
     ),
     "hubofhubs.world.tools.connected_system_operations.mcp_retrieval_adapter": (
-        "DEFAULT_MAX_BYTES", "MCPRetrievalAdapter",
+        "MCPRetrievalAdapter",
     ),
 }
 
