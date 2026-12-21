@@ -18,7 +18,7 @@ Part of [The Body](../README.md)
   - **[A common request is planned from scratch each time](SPECS.md#hprob-common-request-replanned-each-time):** A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 - **Ideals:**
   - **[A common request runs its practiced operation](SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
-- **Used by:** [Fit the hub to a system](../../README.md)
+- **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Fit the hub to a system](../../README.md)
 - **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

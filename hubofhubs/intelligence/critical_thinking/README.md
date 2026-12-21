@@ -36,6 +36,7 @@ choose_approaches_by_likelihood()
 verdict = judge_whether_context_is_sufficient(item, value, scorers, line=line)
 outcome, result, calls_used, agreement, findings = check_a_decision_with_independent_views(draft, draft_kind, options, views, call_cap=call_cap, parallelism=parallelism, mistake_tokens=mistake_tokens, model_call=model_call)
 change_made, pending_approval, refusal_reason = apply_changes_to_esoi_specifications(proposed_change, subject)
+level_number = read_how_sure_a_person_is_from_their_words(words, level)
 goal_met, stop_decision, facts_used, what_is_left = check_goal_completion(goal, done_standard, outcome, iteration_history)
 metric = translate_success_into_metrics(request, parent_target)
 metric_actions = keep_milestones_measurable(milestone, metric_records, readers, model_call, today=today)
@@ -54,6 +55,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **[Reply ignores the structure held](SPECS.md#hprob-reply-ignores-the-structure-held):** A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
 - **[Judgements made by impression](SPECS.md#hprob-judgements-by-impression):** The AI takes an approach, proposes alternatives, keeps a decision or calls a goal met because it seems right, with no stated likelihood, so a confident mistake looks the same as a well-founded call and outcomes teach nothing about which reasoning holds.
 - **[Thin context taken as enough](SPECS.md#hprob-thin-context-taken-as-enough):** A value is accepted because something was given, though it is too thin to act on ("get fit" for a vision), so the work that follows rests on a guess, or the person is asked about what they already answered well.
+- **[Sureness lost in an answer](SPECS.md#hprob-sureness-lost-in-an-answer):** A person words an answer with how sure they are ('probably', 'no idea'), and what is stored is the value alone, so a guess is acted on like a decision.
 - **[Cheap model decisions are unreliable](decision_check/SPECS.md#hprob-cheap-model-decisions-unreliable):** A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
 - **[The same mistakes repeat](decision_check/SPECS.md#hprob-same-mistakes-repeat):** A check makes the same kind of mistake again and again, though each one was found (an eval failure, a person's correction, a disagreement that was settled), because the lesson stays in a log and does not reach the prompt.
 - **[Quality judged by one fixed standard](response_quality/SPECS.md#hprob-one-quality-standard-for-everyone):** Response quality is usually judged by one fixed standard, though what counts as high quality depends on the person, the situation and the goals above the request.
@@ -66,6 +68,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **[A reply builds on the structure held](SPECS.md#hideal-a-reply-builds-on-the-structure-held):** A reply that serves a person's intent uses the problem, ideal, solution, alternatives, metric and milestone the system already holds, in sentences that stand on their own, proposes only what is missing, offers at most one way to keep it, and stays plain where structure would only get in the way.
 - **[Reasoned, calibrated judgement](SPECS.md#hideal-reasoned-calibrated-judgement):** A judgement is worth what its reasoning is worth, and its reasoning is worth what its outcomes have shown.
 - **[Ask only what is still thin](SPECS.md#hideal-ask-only-what-is-still-thin):** A person is asked about an item only when what is held for it is missing or too thin to act on, and never about what is already enough.
+- **[Sureness kept with the answer](SPECS.md#hideal-sureness-kept-with-the-answer):** An answer is kept with how sure the person is of it, on the one scale ESOI defines.
 - **[Decisions held by independent checks](decision_check/SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
 - **[Found mistakes not repeated](decision_check/SPECS.md#hideal-found-mistakes-not-repeated):** A mistake found once becomes a short lesson in the check that made it, kept only while the metric says it pays.
 - **[Quality is judged per profile](response_quality/SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
@@ -157,6 +160,32 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+
+### [Read how sure a person is from their words](esoi_application/README.md) (`read-how-sure-a-person-is-from-their-words`)
+
+**Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
+
+**Approach:** Give the model the person's words as data and ESOI's certainty levels, and have it fill one input: the level that fits, or none when the words say nothing about sureness.
+
+**Application question:** How sure does the person sound about their answer?
+
+**Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
+
+- **Problems:**
+  - **[Sureness lost in an answer](SPECS.md#hprob-sureness-lost-in-an-answer):** A person words an answer with how sure they are ('probably', 'no idea'), and what is stored is the value alone, so a guess is acted on like a decision.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[Sureness kept with the answer](SPECS.md#hideal-sureness-kept-with-the-answer):** An answer is kept with how sure the person is of it, on the one scale ESOI defines.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("read-how-sure-a-person-is-from-their-words", {'words': 'probably Lisbon'})`
+- **Selected implementation:** **[Formed Prompt](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-wordsformed_prompt):** The prompt is formed from this solution's own row by the core, with the words given and the level asked.
+- **Metric:** **[Check promises with scripts](esoi_application/SPECS.md#metric-for-read-how-sure-a-person-is-from-their-words):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
 ### [Check goal completion](goal_completion/README.md) (`check-goal-completion`)
 
@@ -331,6 +360,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Judge whether context is sufficient](context_sufficiency/README.md)** (solution with implementations): Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 - **[Check a decision with independent views](decision_check/README.md)** (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 - **[Apply changes to ESOI specifications](esoi_application/README.md)** (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
+- **[Read how sure a person is from their words](esoi_application/README.md)** (solution with implementations): Turn how a person words an answer into a level of ESOI's certainty scale.
 - **[Check goal completion](goal_completion/README.md)** (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
 - **[Translate success into metrics](metric_translation/README.md)** (solution with implementations): Make what success means explicit and measurable, for a request or for a milestone.
 - **[Keep milestones measurable](metric_upkeep/README.md)** (solution with implementations): Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.

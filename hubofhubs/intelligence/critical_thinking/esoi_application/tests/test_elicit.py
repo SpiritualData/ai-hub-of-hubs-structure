@@ -128,11 +128,13 @@ def test_an_unseen_ai_draft_has_no_certainty_of_the_person():
 
 
 def test_certainty_from_words_reads_a_level_and_fails_closed():
-    assert certainty_from_words("probably Lisbon", scripted({"level": "Leaning"})) == "Leaning"
-    assert certainty_from_words("no idea", scripted('```json\n{"level": "open"}\n```')) == "Open"
-    assert certainty_from_words("Lisbon", scripted({"level": None})) is None
-    assert certainty_from_words("Lisbon", scripted({"level": "Maybe"})) is None and certainty_from_words("x", scripted("garbage")) is None
-    assert certainty_from_words("", scripted({"level": "Decided"})) is None
+    def said(level):
+        return {"values": {"level": {"value": level, "certainty": "Leaning"}}}
+    assert certainty_from_words("probably Lisbon", scripted(said("Leaning"))) == "Leaning"
+    assert certainty_from_words("no idea", scripted('```json\n' + json.dumps(said("open")) + '\n```')) == "Open"
+    assert certainty_from_words("Lisbon", scripted(said(None))) is None
+    assert certainty_from_words("Lisbon", scripted(said("Maybe"))) is None and certainty_from_words("x", scripted("garbage")) is None
+    assert certainty_from_words("", scripted(said("Decided"))) is None
 
     def broken(prompt):
         raise RuntimeError("down")

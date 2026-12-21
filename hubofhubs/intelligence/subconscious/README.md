@@ -81,7 +81,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Ideals:**
   - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
 - **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("retrieve-context-within-a-token-budget", ...)`
 - **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
 - **Metric:** **[Measure implementations on real cases](context_retriever/SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -200,7 +200,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
   - **[Common steps are rediscovered for each request](neural_pathways/SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - **Ideals:**
   - **[Common steps are laid down by use](neural_pathways/SPECS.md#hideal-common-steps-are-laid-down-by-use):** The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("offer-steps-that-similar-requests-needed", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#offer-steps-that-similar-requests-neededmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
 - **Metric:** **[Measure implementations on real cases](neural_pathways/SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

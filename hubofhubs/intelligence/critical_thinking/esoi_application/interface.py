@@ -24,3 +24,12 @@ class EsoiApplying(typing.Protocol):
     def apply(self, change: Mapping[str, Any]) -> Mapping[str, Any]: ...
 
     def read(self, subject: str = "") -> Mapping[str, Mapping[str, Mapping[str, Any]]]: ...
+
+
+@solution("read-how-sure-a-person-is-from-their-words", kind="event", entry="read", example={"words": "probably Lisbon"})
+@runtime_checkable
+class CertaintyReading(typing.Protocol):
+    """Reads, by one small model call formed from its own record, the level of ESOI's certainty scale that a person's words express about their answer, or None
+    when the words say nothing about it."""
+
+    def read(self, words: str, ask: Any) -> Any: ...

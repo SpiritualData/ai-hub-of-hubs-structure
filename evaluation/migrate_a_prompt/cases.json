@@ -1,0 +1,375 @@
+[
+ {
+  "id": "every-unit-has-one-real-home",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    }
+   ]
+  },
+  "expect": {
+   "ok": true,
+   "problems": [],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-unit-without-a-home-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 2 has no home"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-unit-with-two-homes-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    },
+    {
+     "unit": 1,
+     "home": "spec_field",
+     "target": "purpose"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 1 has 2 homes, it needs exactly one"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-spec-place-the-spec-lacks-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "metric_formula"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 0"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "an-unknown-knowledge-id-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-nothing"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 1"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-rule-outside-the-standard-reply-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "be_polite"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 2"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-drop-needs-a-reason",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": ""
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "unit 3"
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "a-row-for-a-unit-the-prompt-lacks-fails",
+  "kind": "account",
+  "args": {
+   "homes": [
+    {
+     "unit": 0,
+     "home": "spec_field",
+     "target": "application_question"
+    },
+    {
+     "unit": 1,
+     "home": "knowledge",
+     "target": "k-t-1"
+    },
+    {
+     "unit": 2,
+     "home": "response_format",
+     "target": "json_only"
+    },
+    {
+     "unit": 3,
+     "home": "drop",
+     "target": "",
+     "reason": "the scaffold already states this rule"
+    },
+    {
+     "unit": 9,
+     "home": "drop",
+     "target": "",
+     "reason": "there is no such unit at all"
+    }
+   ]
+  },
+  "expect": {
+   "ok": false,
+   "problems": [
+    "a row names unit 9, which the "
+   ],
+   "units": 4
+  }
+ },
+ {
+  "id": "the-new-prompt-must-score-at-least-the-old",
+  "kind": "gate",
+  "args": {
+   "gold": [
+    "a",
+    "b",
+    "c"
+   ],
+   "scores": {
+    "old": [
+     1,
+     1,
+     0
+    ],
+    "new": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "expect": {
+   "ok": true,
+   "difference": 0.3333
+  }
+ },
+ {
+  "id": "equal-scores-pass",
+  "kind": "gate",
+  "args": {
+   "gold": [
+    "a",
+    "b"
+   ],
+   "scores": {
+    "old": [
+     1,
+     0
+    ],
+    "new": [
+     0,
+     1
+    ]
+   }
+  },
+  "expect": {
+   "ok": true,
+   "difference": 0.0
+  }
+ },
+ {
+  "id": "a-worse-new-prompt-is-refused",
+  "kind": "gate",
+  "args": {
+   "gold": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "scores": {
+    "old": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "new": [
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  "expect": {
+   "ok": false,
+   "difference": -0.25
+  }
+ }
+]

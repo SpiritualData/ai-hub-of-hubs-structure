@@ -1,0 +1,154 @@
+[
+ {
+  "id": "0-items-go-in-directly-with-no-retrieval",
+  "kind": "direct",
+  "args": {
+   "items": 0
+  },
+  "expect": {
+   "mode": "none",
+   "total": 0,
+   "picked": 0,
+   "first": "",
+   "retriever_calls": 0,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "1-items-go-in-directly-with-no-retrieval",
+  "kind": "direct",
+  "args": {
+   "items": 1
+  },
+  "expect": {
+   "mode": "direct",
+   "total": 1,
+   "picked": 1,
+   "first": "k-t-0",
+   "retriever_calls": 0,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "3-items-go-in-directly-with-no-retrieval",
+  "kind": "direct",
+  "args": {
+   "items": 3
+  },
+  "expect": {
+   "mode": "direct",
+   "total": 3,
+   "picked": 3,
+   "first": "k-t-0",
+   "retriever_calls": 0,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "four-items-are-ranked",
+  "kind": "ranked",
+  "args": {
+   "items": 4,
+   "request": "weekend city breaks small budgets",
+   "patch": {
+    "2": {
+     "claim": "Weekend city breaks suit small budgets."
+    }
+   }
+  },
+  "expect": {
+   "mode": "ranked",
+   "total": 4,
+   "picked": 4,
+   "first": "k-t-2",
+   "retriever_calls": 1,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "thousand-items-are-cut-to-the-limit",
+  "kind": "ranked",
+  "args": {
+   "items": 1000,
+   "request": "weekend city breaks small budgets",
+   "patch": {
+    "417": {
+     "claim": "Weekend city breaks suit small budgets."
+    }
+   }
+  },
+  "expect": {
+   "mode": "ranked",
+   "total": 1000,
+   "picked": 8,
+   "first": "k-t-417",
+   "retriever_calls": 1,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "a-persons-item-comes-first",
+  "kind": "ranked",
+  "args": {
+   "items": 200,
+   "request": "weekend city breaks small budgets",
+   "patch": {
+    "17": {
+     "claim": "Weekend city breaks suit small budgets."
+    },
+    "5": {
+     "source": "person:the owner, 2026-12-01: \"keep it short\""
+    }
+   }
+  },
+  "expect": {
+   "mode": "ranked",
+   "total": 200,
+   "picked": 8,
+   "first": "k-t-5",
+   "retriever_calls": 1,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "an-inactive-item-is-left-out",
+  "kind": "direct",
+  "args": {
+   "items": 3,
+   "patch": {
+    "1": {
+     "status": "superseded"
+    }
+   }
+  },
+  "expect": {
+   "mode": "direct",
+   "total": 2,
+   "picked": 2,
+   "first": "k-t-0",
+   "retriever_calls": 0,
+   "whole_mode": "direct"
+  }
+ },
+ {
+  "id": "an-override-row-is-not-knowledge",
+  "kind": "direct",
+  "args": {
+   "items": 2,
+   "patch": {
+    "0": {
+     "kind": "override",
+     "context": "section:approach"
+    }
+   }
+  },
+  "expect": {
+   "mode": "direct",
+   "total": 1,
+   "picked": 1,
+   "first": "k-t-1",
+   "retriever_calls": 0,
+   "whole_mode": "direct"
+  }
+ }
+]

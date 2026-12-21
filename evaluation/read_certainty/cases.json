@@ -1,0 +1,121 @@
+[
+ {
+  "id": "a-level-phrase-is-read",
+  "kind": "reads",
+  "args": {
+   "words": "probably Lisbon",
+   "reply": {
+    "values": {
+     "level": {
+      "value": "Leaning",
+      "certainty": "Leaning"
+     }
+    }
+   }
+  },
+  "expect": {
+   "level": "Leaning",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "the-phrase-is-matched-in-any-case-and-fence",
+  "kind": "reads",
+  "args": {
+   "words": "no idea",
+   "reply": "```json\n{\"values\": {\"level\": {\"value\": \"open\", \"certainty\": \"Leaning\"}}}\n```"
+  },
+  "expect": {
+   "level": "Open",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "null-means-the-words-say-nothing",
+  "kind": "none",
+  "args": {
+   "words": "Lisbon",
+   "reply": {
+    "values": {
+     "level": {
+      "value": null,
+      "certainty": "Leaning"
+     }
+    }
+   }
+  },
+  "expect": {
+   "level": null,
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "an-unknown-phrase-is-no-level",
+  "kind": "none",
+  "args": {
+   "words": "Lisbon",
+   "reply": {
+    "values": {
+     "level": {
+      "value": "Maybe",
+      "certainty": "Leaning"
+     }
+    }
+   }
+  },
+  "expect": {
+   "level": null,
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "a-reply-that-is-not-the-standard-shape-is-no-level",
+  "kind": "none",
+  "args": {
+   "words": "x",
+   "reply": "garbage"
+  },
+  "expect": {
+   "level": null,
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "empty-words-ask-nothing",
+  "kind": "none",
+  "args": {
+   "words": "",
+   "reply": {
+    "values": {
+     "level": {
+      "value": "Decided",
+      "certainty": "Leaning"
+     }
+    }
+   }
+  },
+  "expect": {
+   "level": null,
+   "calls": 0
+  }
+ },
+ {
+  "id": "a-failing-call-is-no-level",
+  "kind": "none",
+  "args": {
+   "words": "sure",
+   "reply": "",
+   "raises": true
+  },
+  "expect": {
+   "level": null,
+   "calls": 1,
+   "prompt_ok": true
+  }
+ }
+]

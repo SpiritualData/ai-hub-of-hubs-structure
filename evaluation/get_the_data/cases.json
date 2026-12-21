@@ -1,0 +1,108 @@
+[
+ {
+  "id": "a-declared-slot-is-supplied-with-its-provenance",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget",
+    "days"
+   ]
+  },
+  "expect": {
+   "supplied": {
+    "budget": "daily-prices"
+   },
+   "calls": 1,
+   "problems": 0,
+   "largest": 0
+  }
+ },
+ {
+  "id": "a-given-slot-is-never-supplied",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget"
+   ],
+   "given": {
+    "budget": "5"
+   }
+  },
+  "expect": {
+   "supplied": {},
+   "calls": 0,
+   "problems": 0,
+   "largest": 0
+  }
+ },
+ {
+  "id": "a-failing-supplier-leaves-the-slot-and-says-so",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget"
+   ],
+   "raises": true
+  },
+  "expect": {
+   "supplied": {},
+   "calls": 1,
+   "problems": 1,
+   "largest": 0
+  }
+ },
+ {
+  "id": "an-omitted-slot-is-said",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget"
+   ],
+   "omit": [
+    "budget"
+   ]
+  },
+  "expect": {
+   "supplied": {},
+   "calls": 1,
+   "problems": 1,
+   "largest": 0
+  }
+ },
+ {
+  "id": "a-long-list-is-cut-to-the-limit",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget"
+   ],
+   "long": 500
+  },
+  "expect": {
+   "supplied": {
+    "budget": "daily-prices"
+   },
+   "calls": 1,
+   "problems": 0,
+   "largest": 8
+  }
+ },
+ {
+  "id": "a-short-list-goes-in-whole",
+  "kind": "supply",
+  "args": {
+   "slots": [
+    "budget"
+   ],
+   "long": 3
+  },
+  "expect": {
+   "supplied": {
+    "budget": "daily-prices"
+   },
+   "calls": 1,
+   "problems": 0,
+   "largest": 3
+  }
+ }
+]

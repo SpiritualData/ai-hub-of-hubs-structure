@@ -31,7 +31,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 215 more
+- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 230 more
 
 ### Top implementations of Bring in the outside world
 
@@ -225,6 +225,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Judge whether context is sufficient](intelligence/critical_thinking/context_sufficiency/README.md)** (solution with implementations): Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 - **[Check a decision with independent views](intelligence/critical_thinking/decision_check/README.md)** (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 - **[Apply changes to ESOI specifications](intelligence/critical_thinking/esoi_application/README.md)** (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
+- **[Read how sure a person is from their words](intelligence/critical_thinking/esoi_application/README.md)** (solution with implementations): Turn how a person words an answer into a level of ESOI's certainty scale.
 - **[Check goal completion](intelligence/critical_thinking/goal_completion/README.md)** (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
 - **[Translate success into metrics](intelligence/critical_thinking/metric_translation/README.md)** (solution with implementations): Make what success means explicit and measurable, for a request or for a milestone.
 - **[Keep milestones measurable](intelligence/critical_thinking/metric_upkeep/README.md)** (solution with implementations): Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
@@ -251,6 +252,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Offer steps that similar requests needed](intelligence/subconscious/neural_pathways/README.md)** (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 - **[Find relevant solutions](intelligence/subconscious/relevant_solutions/README.md)** (solution with implementations): Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 - **[Choose a model for each tier](world/model_plumbing/model_tier_chooser/README.md)** (solution with implementations): Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
+- **[Form a prompt from its solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Make every model prompt the application of a solution, formed the same way from its record.
+- **[Select knowledge for a slot](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Give each parameter or input the knowledge that bears on it, without a cost that grows with the knowledge kept.
+- **[Rate a prompt solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Help an agent give the Tier 1 rating of one prompt, cheap checks before judgement.
+- **[Write a prompt solution spec](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
+- **[specification-writing](world/model_plumbing/solution_prompts/README.md)** (solution with implementations)
+- **[Get the data for named slots](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Make every datum of a prompt a named slot with a known source.
+- **[Migrate a prompt to a solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Move a hand-written prompt into a prompt solution without losing any instruction or quality.
 - **[Call a vendor's model](world/model_plumbing/vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 - **[Execute actions in the model's format](world/tools/agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 - **[Run commands safely](world/tools/command_execution/README.md)** (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
@@ -371,6 +379,7 @@ flowchart LR
 - Down: [hubofhubs/intelligence/subconscious/neural_pathways](intelligence/subconscious/neural_pathways/README.md)
 - Down: [hubofhubs/intelligence/subconscious/relevant_solutions](intelligence/subconscious/relevant_solutions/README.md)
 - Down: [hubofhubs/world/model_plumbing/model_tier_chooser](world/model_plumbing/model_tier_chooser/README.md)
+- Down: [hubofhubs/world/model_plumbing/solution_prompts](world/model_plumbing/solution_prompts/README.md)
 - Down: [hubofhubs/world/model_plumbing/vendor_model_caller](world/model_plumbing/vendor_model_caller/README.md)
 - Down: [hubofhubs/world/tools/agent_action_format](world/tools/agent_action_format/README.md)
 - Down: [hubofhubs/world/tools/command_execution](world/tools/command_execution/README.md)

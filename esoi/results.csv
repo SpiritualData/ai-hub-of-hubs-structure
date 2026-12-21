@@ -774,3 +774,11 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-20,who_answers,ask_every_person,40,7,7/40,0/0,0,0,0,0.0,0.0,0.4225,8c14b9ce-dirty,884cf558,,none,confirm-default_passed=0/7; never-ask_passed=0/14; offer-buttons_passed=0/12; only-a-person_passed=7/7 | forced past unsolved failures: comparison arm: records the bound the arm with judgment has to beat
 2026-12-20,who_answers,by_what_only_a_person_holds,40,40,40/40,0/0,0,0,0,0.0,1.7,0.9936,8c14b9ce,884cf558,,none,confirm-default_passed=7/7; never-ask_passed=14/14; offer-buttons_passed=12/12; only-a-person_passed=7/7
 2026-12-20,who_answers,ask_every_person,40,7,7/40,0/0,0,0,0,0.0,0.0,0.4225,8c14b9ce,884cf558,,none,confirm-default_passed=0/7; never-ask_passed=0/14; offer-buttons_passed=0/12; only-a-person_passed=7/7
+2026-12-21,form_a_prompt,records_render,13,13,13/13,0/0,0,0,0,0.0,0.0,1.0,21511494,50002333,,none,override_passed=1/1; parse_passed=3/3; refuse_passed=3/3; render_passed=5/5; supply_passed=1/1
+2026-12-21,select_knowledge,direct_then_ranked,8,8,8/8,0/0,0,0,0,0.0,0.0,1.0,21511494,3cf122d2,,none,direct_passed=5/5; ranked_passed=3/3
+2026-12-21,rate_a_prompt_solution,checks_then_tier_one,9,9,9/9,0/0,0,0,0,0.0,0.1,0.9983,21511494,d6b7ee0a,,none,badly-formed_passed=6/6; formed_passed=1/1; registered_passed=2/2
+2026-12-21,read_certainty,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,21511494-dirty,9cebf6f8,,none,none_passed=5/5; reads_passed=2/2
+2026-12-21,get_the_data,threaded_suppliers,6,6,6/6,0/0,0,0,0,0.0,0.0,1.0,21511494,22421bc6,,none,supply_passed=6/6
+2026-12-21,migrate_a_prompt,accounted_gate,11,11,11/11,0/0,0,0,0,0.0,0.0,1.0,21511494,bc13c844,,none,account_passed=8/8; gate_passed=3/3
+2026-12-21,write_a_prompt_solution_spec,formed_prompt,4,4,4/4,0/0,0,0,0,0.0,0.0,1.0,21511494,7be74d4e,,none,draft_passed=3/3; revise_passed=1/1
+2026-12-21,migrate_a_prompt,accounted_gate,11,11,11/11,0/0,0,0,0,0.0,0.0,1.0,21511494,bc13c844,,none,account_passed=8/8; gate_passed=3/3 | reused 11 case(s) already run for this implementation version

@@ -1,0 +1,145 @@
+[
+ {
+  "id": "registered-read-how-sure-a-person-is-from-their-words",
+  "kind": "registered",
+  "args": {
+   "solution": "read-how-sure-a-person-is-from-their-words"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-write-a-prompt-solution-spec",
+  "kind": "registered",
+  "args": {
+   "solution": "write-a-prompt-solution-spec"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "well-formed-with-replies",
+  "kind": "formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "cases": [
+    {
+     "values": {
+      "budget": "5"
+     },
+     "reply": "{\"values\": {\"days\": {\"value\": \"5\", \"certainty\": \"Leaning\"}}}"
+    },
+    {
+     "values": {
+      "budget": "5"
+     },
+     "reply": "no",
+     "expect_ok": false
+    }
+   ]
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "slot-without-an-explanatory-phrase",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "trip": {
+    "inputs": "budget\nday_count (how long)"
+   }
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "slot_phrases"
+   ]
+  }
+ },
+ {
+  "id": "no-application-question",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "trip": {
+    "application_question": ""
+   }
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "[parameters] question_first",
+    "[inputs] question_first"
+   ]
+  }
+ },
+ {
+  "id": "not-a-prompt-solution",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "count-things"
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "registered"
+   ]
+  }
+ },
+ {
+  "id": "blown-token-budget",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "budget": 60
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "[parameters] within_token_budget",
+    "[inputs] within_token_budget"
+   ]
+  }
+ },
+ {
+  "id": "reply-leaves-a-slot-unfilled",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "cases": [
+    {
+     "values": {
+      "budget": "5"
+     },
+     "reply": "{\"values\": {}}"
+    }
+   ]
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "case_1_reply_fills_every_slot"
+   ]
+  }
+ },
+ {
+  "id": "unknown-solution",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "nothing-here"
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "registered"
+   ]
+  }
+ }
+]

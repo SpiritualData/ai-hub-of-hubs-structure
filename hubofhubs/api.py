@@ -370,7 +370,7 @@ NAMES = {
         "RecordFieldEdit", "TableRecords",
     ),
     "hubofhubs.intelligence.critical_thinking.esoi_application.interface": (
-        "EsoiApplying", "RecordsSource",
+        "CertaintyReading", "EsoiApplying", "RecordsSource",
     ),
     "hubofhubs.intelligence.critical_thinking.esoi_application.elicit": (
         "clarify_first", "elicit", "elicit_together", "interface_of", "open_to_experiment", "safe_to_act", "use_record", "what_follows",
@@ -822,6 +822,33 @@ NAMES = {
     ),
     "hubofhubs.world.learning.research_freshness_reader.interface": (
         "FreshnessReading",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.interface": (
+        "KnowledgeSelecting", "PromptForming", "PromptMigration", "PromptRating", "SlotSupplying", "SpecWriting",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.records": (
+        "PromptSolution", "PromptSolutionError", "csv_records", "is_prompt_solution", "own_records", "prompt_solution", "prompt_solutions", "repo_records",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.render": (
+        "EXISTING", "INTEGRATING", "RecordsRender", "RenderedPrompt", "Filled", "parse_reply", "render_prompt", "response_schema", "run_prompt", "template_of",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.knowledge": (
+        "DirectThenRanked", "offers_from", "items_for",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.supply": (
+        "Datum", "ThreadedSuppliers", "suppliers_of", "supply",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.rating": (
+        "ChecksThenTierOne", "deterministic_checks", "record_tier_one", "tier_one_brief", "verify_reply",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.spec_writer": (
+        "SpecDraft", "esoi_check",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.migrate": (
+        "AccountedGate", "compare", "guard", "migration_check", "propose_homes", "segment", "spec_digest", "verify_accounting",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.call_sites": (
+        "scan_model_calls", "ratchet",
     ),
     "hubofhubs.world.model_plumbing.interface": (
         "ModelPlumbing",

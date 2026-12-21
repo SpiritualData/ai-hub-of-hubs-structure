@@ -186,6 +186,32 @@
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Parent problem ids.
 
+### hprob-sureness-lost-in-an-answer
+
+<!-- esoi-base: name=a512cfc9 description=b80b4597 who_has_it=ff51154f significance=617130ec impediment=97c5afc0 constraints=cf69e97a workarounds=e842be95 solution_ids=23368899 ideal_ids=0f6f1645 -->
+
+**Name:** Sureness lost in an answer
+
+**Description:** A person words an answer with how sure they are ('probably', 'no idea'), and what is stored is the value alone, so a guess is acted on like a decision.
+
+**Who has it:** People whose answers choose what the system does next.
+
+**Significance:** A guess treated as a decision is acted on and measured as if settled, and a settled answer is asked again.
+
+**Impediment:** Sureness is in the manner of the words, not in a field the person fills.
+
+**Constraints:** A person is never asked how sure they are when their words already say.
+
+**Workarounds:** Asking for a number.
+
+**Solution ids:**
+- [read-how-sure-a-person-is-from-their-words](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+
+**Ideal ids:**
+- [hideal-sureness-kept-with-the-answer](#hideal-sureness-kept-with-the-answer) (Sureness kept with the answer)
+
+> Not filled in (add a line such as `**Parent problem ids:** text` to fill one): Parent problem ids.
+
 ## Ideals
 
 ### hideal-every-request-has-a-target
@@ -315,3 +341,23 @@
 
 **Parent ideal ids:**
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
+
+### hideal-sureness-kept-with-the-answer
+
+<!-- esoi-base: name=a442d9f0 principle=a42f5a00 state_description=d6dd4991 hints_of_measurement=1d34a626 problem_ids=f5c54143 solution_ids=23368899 -->
+
+**Name:** Sureness kept with the answer
+
+**Principle:** An answer is kept with how sure the person is of it, on the one scale ESOI defines.
+
+**State description:** You say 'probably Lisbon' and the system treats Lisbon as a leaning, safe to act on and still worth comparing, without asking you for a level.
+
+**Hints of measurement:** Words that express a level are read as that level, and words that express none are read as none.
+
+**Problem ids:**
+- [hprob-sureness-lost-in-an-answer](#hprob-sureness-lost-in-an-answer) (Sureness lost in an answer)
+
+**Solution ids:**
+- [read-how-sure-a-person-is-from-their-words](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+
+> Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.

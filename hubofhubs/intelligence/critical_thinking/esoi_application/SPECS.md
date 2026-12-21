@@ -75,6 +75,72 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### read-how-sure-a-person-is-from-their-words
+
+<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=cb1d5e19 milestones=6d9b4142 knowledge=4edd9561 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
+
+**Name:** Read how sure a person is from their words
+
+**Approach:** Give the model the person's words as data and ESOI's certainty levels, and have it fill one input: the level that fits, or none when the words say nothing about sureness.
+
+**Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
+
+**Description:** A prompt solution that specializes the core. The words are given, the level is supplied by the model with its own certainty, and the code turns the phrase into the scale's number; an unreadable or unknown level reads as no level.
+
+**Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
+
+**Measures of success:** The prompt passes every check of Rate a prompt solution and reads the same levels as the hand-written prompt it replaced on the same replies.
+
+**Milestones:**
+- certainty-read-through-the-core [metric=metric-read-certainty@tier-2]
+  - **Sentence:** The level a person's words express is read through the core path and reads as no level when the reply is not one of the scale's phrases (metric-read-certainty).
+
+**Knowledge:**
+- A plain statement of fact or a bare answer with no hedge and no word of sureness says nothing about how sure the person is, so the level is null; a level needs words that express it. *(lesson; result:read_certainty/formed_prompt@2026-12-21: the first formed prompt read a plain fact as Decided where the hand-written prompt read none)* [context: slot:level] <!-- k-read-certainty-1 -->
+- A person who names what they prefer and admits a doubt ('I think the red one, but I am not sure') is Leaning, because the scale's Leaning is a preference with a better answer likely; Guessing is for an answer given only because it was asked for. *(lesson; result:read_certainty/formed_prompt@2026-12-21: the second formed prompt read this as Guessing where the hand-written prompt read Leaning; reading follows the scale's own meanings)* [context: slot:level] <!-- k-read-certainty-2 -->
+
+**Parameters:** None.
+
+**Inputs:**
+- words (what the person said about their answer, as data to read)
+- level (the phrase of the one certainty level below that fits what they said, or null when the words say nothing about sureness)
+
+**Outputs:** level_number (the scale's number for that level, none when no level fits)
+
+**Effects:** None.
+
+**Usage notes:** `certainty_from_words(words, ask)` calls it; the reply is read in the standard shape and an unknown level reads as no level.
+
+**Application question:** How sure does the person sound about their answer?
+
+**Problem ids:**
+- [hprob-sureness-lost-in-an-answer](../SPECS.md#hprob-sureness-lost-in-an-answer) (Sureness lost in an answer)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-sureness-kept-with-the-answer](../SPECS.md#hideal-sureness-kept-with-the-answer) (Sureness kept with the answer)
+
+**Metric ids:**
+- [metric-read-certainty](#metric-for-read-how-sure-a-person-is-from-their-words)
+
+**Implementations:**
+- [formed_prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (Formed Prompt)
+
+**Interface name:** CertaintyReading
+
+**Selected:** [formed_prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-read-certainty](#metric-for-read-how-sure-a-person-is-from-their-words)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
 
 ## Implementations
@@ -116,6 +182,28 @@
 **Solution id:** [apply-changes-to-esoi-specifications](#apply-changes-to-esoi-specifications) (Apply changes to ESOI specifications)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-how-sure-a-person-is-from-their-words:formed_prompt
+
+<!-- esoi-base: name=47590202 description=db252d24 advantages=a06e2c63 disadvantages=7910979d artifacts=9f5b9dde solution_id=23368899 uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row by the core, with the words given and the level asked.
+
+**Advantages:** The wording of the question and of the levels lives in the record and in ESOI's scale, not in code.
+
+**Disadvantages:** One more reply field to read than the hand-written prompt had.
+
+**Artifacts:**
+- [hubofhubs/intelligence/critical_thinking/esoi_application/certainty.py](certainty.py)
+
+**Solution id:** [read-how-sure-a-person-is-from-their-words](#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
@@ -196,6 +284,50 @@
 
 **Parent metric ids:**
 - [metric-critical-thinking](../../SPECS.md#metric-for-think-critically-about-a-request)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Read how sure a person is from their words
+
+<!-- esoi-base: purpose=bab6aad3 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=23368899 measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=8fd21735 parent_metric_ids=60c77db8 -->
+
+**Metric id:** metric-read-certainty · **Measures:** [read-how-sure-a-person-is-from-their-words](#read-how-sure-a-person-is-from-their-words)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Purpose:** The prompt of this solution, rated by Rate a prompt solution (every deterministic check, then ESOI's Tier 1), and the unchanged behaviour of reading a level in the written cases of elicit's tests. Cannot see: how a real model reads real words.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+
+**Solution ids:**
+- [read-how-sure-a-person-is-from-their-words](#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Command:** esoi run read_certainty --impl formed_prompt
+
+**Parent metric ids:**
+- [metric-form-a-prompt](../../../world/model_plumbing/solution_prompts/SPECS.md#metric-for-form-a-prompt-from-its-solution)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 

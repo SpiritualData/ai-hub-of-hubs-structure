@@ -1,0 +1,318 @@
+[
+ {
+  "id": "question-first-and-every-slot-explained",
+  "kind": "render",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "budget": "500"
+   },
+   "look": [
+    "the time of year the trip happens",
+    "what the person can spend, as a number",
+    "the number of days to stay",
+    "the trip as a day count and a reason",
+    "Choose how many days",
+    "Measures of success: A day count that fits the budget.",
+    "- Trips too short: People pick a length",
+    "- Length fits the budget: A trip lasts as long as the money allows."
+   ],
+   "never": [
+    "Limitations",
+    "Metric formula"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "days",
+    "place"
+   ],
+   "given": [
+    "budget"
+   ],
+   "present": true,
+   "absent": true
+  }
+ },
+ {
+  "id": "parameters-asked-when-integrating",
+  "kind": "render",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "options": {
+    "fills": "parameters"
+   },
+   "look": [
+    "the time of year"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "season"
+   ],
+   "given": [],
+   "present": true,
+   "absent": true
+  }
+ },
+ {
+  "id": "fields-chosen-leave-the-rest-out",
+  "kind": "render",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "options": {
+    "fields": [
+     "application_question",
+     "inputs"
+    ]
+   },
+   "look": [
+    "- days:"
+   ],
+   "never": [
+    "Purpose:",
+    "Outputs",
+    "Measures of success"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "budget",
+    "days",
+    "place"
+   ],
+   "given": [],
+   "present": true,
+   "absent": true
+  }
+ },
+ {
+  "id": "limitations-and-metric-formula-only-when-chosen",
+  "kind": "render",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "options": {
+    "limitations": true,
+    "fields": [
+     "purpose",
+     "inputs",
+     "metric_formula"
+    ]
+   },
+   "look": [
+    "Limitations: Knows no prices.",
+    "Metric formula: [(scripted-check, 1)]"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "budget",
+    "days",
+    "place"
+   ],
+   "given": [],
+   "present": true,
+   "absent": true
+  }
+ },
+ {
+  "id": "tags-name-their-risks-and-can-be-left-out",
+  "kind": "render",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "options": {
+    "tags": false
+   },
+   "never": [
+    "assumed-prices"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "budget",
+    "days",
+    "place"
+   ],
+   "given": [],
+   "present": true,
+   "absent": true
+  }
+ },
+ {
+  "id": "a-solution-that-does-not-specialize-the-core-is-refused",
+  "kind": "refuse",
+  "args": {
+   "solution": "count-things"
+  },
+  "expect": {
+   "refused": "PromptSolutionError"
+  }
+ },
+ {
+  "id": "nothing-to-ask-is-refused",
+  "kind": "refuse",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "budget": "1",
+    "days": "2",
+    "place": "x"
+   }
+  },
+  "expect": {
+   "refused": "PromptSolutionError"
+  }
+ },
+ {
+  "id": "a-slot-the-spec-lacks-is-refused",
+  "kind": "refuse",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "nonsense": "1"
+   }
+  },
+  "expect": {
+   "refused": "PromptSolutionError"
+  }
+ },
+ {
+  "id": "reply-filled-with-certainty-per-slot",
+  "kind": "parse",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "budget": "5"
+   },
+   "reply": "{\"values\": {\"days\": {\"value\": \"5\", \"certainty\": \"Leaning\"}}}"
+  },
+  "expect": {
+   "ok": true,
+   "values": {
+    "days": "5"
+   },
+   "certainty": {
+    "days": 0.75
+   },
+   "missing": [],
+   "extra": []
+  }
+ },
+ {
+  "id": "reply-with-a-slot-missing-is-not-ok",
+  "kind": "parse",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "budget": "5"
+   },
+   "reply": "{\"values\": {}}"
+  },
+  "expect": {
+   "ok": false,
+   "values": {},
+   "certainty": {},
+   "missing": [
+    "days"
+   ],
+   "extra": []
+  }
+ },
+ {
+  "id": "reply-that-is-not-json-is-not-ok",
+  "kind": "parse",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "budget": "5"
+   },
+   "reply": "sure, five days"
+  },
+  "expect": {
+   "ok": false,
+   "values": {},
+   "certainty": {},
+   "missing": [
+    "days"
+   ],
+   "extra": []
+  }
+ },
+ {
+  "id": "a-supplied-slot-is-named-with-its-provenance-and-not-asked",
+  "kind": "supply",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "values": {
+    "days": "3"
+   },
+   "suppliers": {
+    "daily-prices": {
+     "budget": "40"
+    }
+   },
+   "look": [
+    "<given name=\"budget\" source=\"daily-prices\">40</given>"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "place"
+   ],
+   "given": [
+    "days",
+    "budget"
+   ],
+   "present": true,
+   "absent": true,
+   "provenance": {
+    "days": "given",
+    "budget": "daily-prices"
+   }
+  }
+ },
+ {
+  "id": "only-a-recorded-override-replaces-a-section",
+  "kind": "override",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "rows": [
+    {
+     "knowledge_id": "k-over",
+     "claim": "Approach: budget first.",
+     "kind": "override",
+     "source": "chosen",
+     "solution_ids": "pick-a-trip-length",
+     "status": "active",
+     "context": "section:approach"
+    }
+   ],
+   "look": [
+    "Approach: budget first."
+   ],
+   "never": [
+    "Weigh the budget against"
+   ]
+  },
+  "expect": {
+   "first": "Question: How many days should the trip last?",
+   "slots": [
+    "budget",
+    "days",
+    "place"
+   ],
+   "given": [],
+   "present": true,
+   "absent": true,
+   "overrides": [
+    "k-over"
+   ]
+  }
+ }
+]

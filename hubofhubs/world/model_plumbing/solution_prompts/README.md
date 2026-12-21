@@ -1,0 +1,267 @@
+# solution_prompts
+
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [Model Plumbing](../README.md) > solution_prompts
+
+Part of [Model Plumbing](../README.md)
+
+## [Form a prompt from its solution](README.md) (`form-a-prompt-from-its-solution`)
+
+**Purpose:** Make every model prompt the application of a solution, formed the same way from its record.
+
+**Approach:** Read the prompt solution's own record and put into the prompt the application question first, then each chosen spec field with every slot's explanatory phrase, the risks of its tags, the knowledge for each slot and the given values, and ask for one standard reply: a value and a certainty per slot of the parameters or the inputs.
+
+**Application question:** What do you want the model to work out, and which of the solution's parameters or inputs should it supply?
+
+**Out of scope:** Choosing the model or tier (Model Tier Chooser), calling the vendor (Vendor Model Caller), choosing which knowledge bears on a slot (Select knowledge for a slot) and rating a prompt (Rate a prompt solution).
+
+- **Problems:**
+  - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Uses:** [Select knowledge for a slot](README.md), [Get the data for named slots](README.md)
+- **Used by:** [Read how sure a person is from their words](../../../intelligence/critical_thinking/esoi_application/README.md), [Rate a prompt solution](README.md), [Write a prompt solution spec](README.md), [Migrate a prompt to a solution](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("form-a-prompt-from-its-solution", ...)`
+- **Selected implementation:** **[Records Render](SPECS.md#form-a-prompt-from-its-solutionrecords_render):** Forms the prompt from the solution's row and the knowledge rows beside it, one section per chosen field, with the standard reply schema generated from the slots asked and ESOI's certainty scale for each value.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Form a prompt from its solution
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Records Render (`records_render`) | score 1.00 (13 of 13 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Select knowledge for a slot](README.md) (`select-knowledge-for-a-slot`)
+
+**Purpose:** Give each parameter or input the knowledge that bears on it, without a cost that grows with the knowledge kept.
+
+**Approach:** Group a solution's active knowledge items (and those of the solutions it specializes) by the slot they hold for; include a place's items directly when it holds a threshold number or fewer, otherwise rank them for the request through the Context Retriever with the offers of Neural Pathways and Muscle Memory and keep the best few.
+
+**Application question:** Which solution and which of its parameters or inputs do you need knowledge for?
+
+**Out of scope:** Writing or retiring knowledge items (Learn from feedback) and ranking files or cards for other purposes (Retrieve context within a token budget, which this solution uses).
+
+- **Problems:**
+  - **[Prompt knowledge is all or nothing](../SPECS.md#hprob-prompt-knowledge-all-or-nothing):** Knowledge for a prompt is either left out or put in whole, so a prompt with a few lessons is fine and a prompt with hundreds either grows without bound or loses them.
+- **Ideals:**
+  - **[Prompt knowledge fits the slot](../SPECS.md#hideal-prompt-knowledge-fits-the-slot):** Each parameter or input is asked about with the knowledge that bears on it, and the cost of a prompt does not depend on how much knowledge exists.
+- **Uses:** [Retrieve context within a token budget](../../../intelligence/subconscious/context_retriever/README.md), [Offer steps that similar requests needed](../../../intelligence/subconscious/neural_pathways/README.md), [Answer requests with practiced operations](../../../body/muscle_memory/README.md)
+- **Used by:** [Form a prompt from its solution](README.md), [Get the data for named slots](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("select-knowledge-for-a-slot", ...)`
+- **Selected implementation:** **[Direct Then Ranked Knowledge](SPECS.md#select-knowledge-for-a-slotdirect_then_ranked):** Includes a place's items as they are when there are a threshold number or fewer, and otherwise ranks them with the selected Context Retriever, the person's own items first and the offers of Neural Pathways and Muscle Memory next, cut to a limit.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Select knowledge for a slot
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Direct Then Ranked Knowledge (`direct_then_ranked`) | score 1.00 (8 of 8 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Rate a prompt solution](README.md) (`rate-a-prompt-solution`)
+
+**Purpose:** Help an agent give the Tier 1 rating of one prompt, cheap checks before judgement.
+
+**Approach:** Run deterministic checks on the prompt as formed first (registered, every slot explained, question first, spec coverage, schema, certainty levels, no em dash, token budget, replies that fill every slot), and only when they all pass give the agent ESOI's first-tier questions for the prompt solution and record its levels and reasons through ESOI.
+
+**Application question:** Which prompt solution do you want to rate, and how many tokens may its prompt take?
+
+**Out of scope:** Rating anything that is not a prompt solution, running a prompt against a model for a higher tier, and choosing which prompt solution is selected (the metric of each does that).
+
+- **Problems:**
+  - **[Prompt quality is unrated](../SPECS.md#hprob-prompt-quality-unrated):** A prompt is judged by whether the one reply seen worked, so a prompt that leaves a slot unexplained, grows past its budget or is never read by a rater passes unnoticed.
+- **Ideals:**
+  - **[Prompt quality known before use](../SPECS.md#hideal-prompt-quality-known-before-use):** A prompt is rated, cheaply first and then by judgement, before it is relied on.
+- **Uses:** [Form a prompt from its solution](README.md)
+- **Used by:** [Migrate a prompt to a solution](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("rate-a-prompt-solution", ...)`
+- **Selected implementation:** **[Checks Then Tier One](SPECS.md#rate-a-prompt-solutionchecks_then_tier_one):** Runs the deterministic checks on the formed prompt, blocks the rating while one fails, and then hands the agent ESOI's first-tier questions and records its answers through ESOI.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Rate a prompt solution
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Checks Then Tier One (`checks_then_tier_one`) | score 1.00 (9 of 9 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Write a prompt solution spec](README.md) (`write-a-prompt-solution-spec`)
+
+**Purpose:** Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
+
+**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with its specialization of the core set.
+
+**Application question:** What should the new prompt do, and what should change in the spec you have?
+
+**Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
+
+- **Problems:**
+  - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Uses:** [Form a prompt from its solution](README.md), [specification-writing](README.md)
+- **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("write-a-prompt-solution-spec", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#write-a-prompt-solution-specformed_prompt):** The prompt of this solution is formed from its own row by the core, with the new spec's parts as its inputs.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Write a prompt solution spec
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (4 of 4 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [specification-writing](README.md) (`specification-writing`)
+
+- **Used by:** [Write a prompt solution spec](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
+
+## [Get the data for named slots](README.md) (`get-the-data-for-named-slots`)
+
+**Purpose:** Make every datum of a prompt a named slot with a known source.
+
+**Approach:** Resolve each named slot of a prompt solution through the spec's own declarations: the slot is given by the caller, or supplied by a used solution whose Outputs cell names it; run each supplier once for all its slots, independent suppliers in parallel, and carry each datum with its name, value, certainty and provenance.
+
+**Application question:** Which prompt solution do you need data for, and which slots do you already have?
+
+**Out of scope:** Choosing which knowledge bears on a slot (Select knowledge for a slot, which this uses for large sources) and forming the prompt (Form a prompt from its solution).
+
+- **Problems:**
+  - **[Prompt data is an unnamed blob](../SPECS.md#hprob-prompt-data-unnamed):** Data that reaches a prompt as text pasted into a string has no name, no source and no certainty, so the prompt cannot say what it is, and a new source means a change to the prompt's code.
+- **Ideals:**
+  - **[Every datum has a name and a source](../SPECS.md#hideal-every-datum-has-a-name-and-source):** Every value in a prompt is a named slot whose source is known: given, or supplied by a solution that declares it.
+- **Uses:** [Select knowledge for a slot](README.md)
+- **Used by:** [Form a prompt from its solution](README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("get-the-data-for-named-slots", ...)`
+- **Selected implementation:** **[Threaded Suppliers](SPECS.md#get-the-data-for-named-slotsthreaded_suppliers):** Reads each used solution's Outputs cell for the slot names, runs each supplier once on a thread pool and merges the results by name with their provenance.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Get the data for named slots
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Threaded Suppliers (`threaded_suppliers`) | score 1.00 (6 of 6 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Migrate a prompt to a solution](README.md) (`migrate-a-prompt-to-a-solution`)
+
+**Purpose:** Move a hand-written prompt into a prompt solution without losing any instruction or quality.
+
+**Approach:** Capture the old prompt's score and tokens on real cases, account for every instruction of the old text in exactly one home (a spec field, a knowledge item, the standard reply, or a written drop), render the new prompt from the spec through the one path, run the same cases and migrate only when the new score is at least the old one, then guard the prompt when its spec or knowledge changes.
+
+**Application question:** Which old prompt do you want to move into a solution, and which cases show how well it works?
+
+**Out of scope:** Choosing which prompts to migrate first (the prompt inventory does that) and writing the new spec (Write a prompt solution spec does that).
+
+- **Problems:**
+  - **[Migration loses instructions](../SPECS.md#hprob-migration-loses-instructions):** When a prompt is rebuilt from a specification, a rule written only in the old text is dropped without anyone noticing, and the new prompt reads well while doing the job worse.
+- **Ideals:**
+  - **[Migration loses nothing](../SPECS.md#hideal-migration-loses-nothing):** Every instruction of an old prompt lives on in exactly one place of its solution, and the new prompt does the job at least as well.
+- **Uses:** [Form a prompt from its solution](README.md), [Rate a prompt solution](README.md)
+- **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("migrate-a-prompt-to-a-solution", ...)`
+- **Selected implementation:** **[Accounted Gate](SPECS.md#migrate-a-prompt-to-a-solutionaccounted_gate):** Cuts the old text into numbered units, verifies a proposed home for each against the spec, the knowledge rows and the rules of the standard reply, compares old and new scores on the same cases in pairs, and keeps the accounting with a digest of the spec and its knowledge.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+
+### Top implementations of Migrate a prompt to a solution
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Accounted Gate (`accounted_gate`) | score 1.00 (11 of 11 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Diagram
+
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
+
+```mermaid
+flowchart LR
+    s0["Form a prompt from its solution<br/>(form-a-prompt-from-its-solution)"]
+    s1["Select knowledge for a slot<br/>(select-knowledge-for-a-slot)"]
+    s2["Rate a prompt solution<br/>(rate-a-prompt-solution)"]
+    s3["Write a prompt solution spec<br/>(write-a-prompt-solution-spec)"]
+    s4["specification-writing"]
+    s5["Get the data for named slots<br/>(get-the-data-for-named-slots)"]
+    s6["Migrate a prompt to a solution<br/>(migrate-a-prompt-to-a-solution)"]
+    s0 -->|"prompt, schema, filled"| s2
+    s0 -->|"prompt, schema, filled"| s3
+    s0 -->|"prompt, schema, filled"| s6
+    s1 -->|"selection"| s0
+    s1 -->|"selection"| s5
+    s2 -->|"checks, brief, rating"| s6
+    s4 --> s3
+    s5 -->|"data, selections, problems"| s0
+```
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[Records Render](SPECS.md#form-a-prompt-from-its-solutionrecords_render)** | `form-a-prompt-from-its-solution:records_render` | Forms the prompt from the solution's row and the knowledge rows beside it, one section per chosen field, with the standard reply schema generated from the slots asked and ESOI's certainty scale for each value. | [`render.py`](render.py) | selected | [Select knowledge for a slot](README.md), [Get the data for named slots](README.md) |
+| **[Direct Then Ranked Knowledge](SPECS.md#select-knowledge-for-a-slotdirect_then_ranked)** | `select-knowledge-for-a-slot:direct_then_ranked` | Includes a place's items as they are when there are a threshold number or fewer, and otherwise ranks them with the selected Context Retriever, the person's own items first and the offers of Neural Pathways and Muscle Memory next, cut to a limit. | [`knowledge.py`](knowledge.py) | selected | [Retrieve context within a token budget](../../../intelligence/subconscious/context_retriever/README.md), [Offer steps that similar requests needed](../../../intelligence/subconscious/neural_pathways/README.md), [Answer requests with practiced operations](../../../body/muscle_memory/README.md) |
+| **[Checks Then Tier One](SPECS.md#rate-a-prompt-solutionchecks_then_tier_one)** | `rate-a-prompt-solution:checks_then_tier_one` | Runs the deterministic checks on the formed prompt, blocks the rating while one fails, and then hands the agent ESOI's first-tier questions and records its answers through ESOI. | [`rating.py`](rating.py) | selected | [Form a prompt from its solution](README.md) |
+| **[Formed Prompt](SPECS.md#write-a-prompt-solution-specformed_prompt)** | `write-a-prompt-solution-spec:formed_prompt` | The prompt of this solution is formed from its own row by the core, with the new spec's parts as its inputs. | [`spec_writer.py`](spec_writer.py) | selected | [Form a prompt from its solution](README.md), [specification-writing](README.md) |
+| **[Threaded Suppliers](SPECS.md#get-the-data-for-named-slotsthreaded_suppliers)** | `get-the-data-for-named-slots:threaded_suppliers` | Reads each used solution's Outputs cell for the slot names, runs each supplier once on a thread pool and merges the results by name with their provenance. | [`supply.py`](supply.py) | selected | [Select knowledge for a slot](README.md) |
+| **[Accounted Gate](SPECS.md#migrate-a-prompt-to-a-solutionaccounted_gate)** | `migrate-a-prompt-to-a-solution:accounted_gate` | Cuts the old text into numbered units, verifies a proposed home for each against the spec, the knowledge rows and the rules of the standard reply, compares old and new scores on the same cases in pairs, and keeps the accounting with a digest of the spec and its knowledge. | [`migrate.py`](migrate.py) | selected | [Form a prompt from its solution](README.md), [Rate a prompt solution](README.md) |
+
+## Metrics
+
+- **[Check promises with scripts](SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `records_render`, 13 of 13 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `direct_then_ranked`, 8 of 8 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-rate-a-prompt-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `checks_then_tier_one`, 9 of 9 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-write-a-prompt-solution-spec):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `formed_prompt`, 4 of 4 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-get-the-data-for-named-slots):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `threaded_suppliers`, 6 of 6 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `accounted_gate`, 11 of 11 cases)
+
+## Where to go next
+
+- Up: [hubofhubs](../../../README.md)
+- Intent: [Model Plumbing](../README.md)
+- Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*
