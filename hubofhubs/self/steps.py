@@ -97,4 +97,4 @@ def step_action_of(solution_id: str, default: str = DEFAULT_STEP_ACTION) -> str:
     from hubofhubs.self.assembler.resolution import HUB  # late: the hub's records and seats load only when a flow runs
     HUB.prepare()      # the interface modules are imported, so every declared field is there
     found = declared(HUB, solution_id)
-    return str(getattr(getattr(found, "interface", None), "step_action", "") or default)
+    return str(getattr(getattr(found, "interface", None), "__step_action__", "") or default)

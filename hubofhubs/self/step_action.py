@@ -9,6 +9,6 @@ def declares_step_action(action: str):
     Mind reads it from the solution it picked and keeps no table of its own. Set on the class after it is made, so it is a declared field and not a
     member an arm must carry."""
     def declare(interface: Any) -> Any:
-        setattr(interface, "step_action", action)
+        setattr(interface, "__step_action__", action)   # a dunder, so a Protocol's required members (esoi.protocol_members) never include it
         return interface
     return declare
