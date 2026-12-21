@@ -58,7 +58,7 @@ NAMES = {
         "Connecting",
     ),
     "hubofhubs.body.muscle_memory.declared_operations": (
-        "DeclaredOperations",
+        "DeclaredOperations", "documentation_for",
     ),
     "hubofhubs.body.muscle_memory.interface": (
         "Practicing",

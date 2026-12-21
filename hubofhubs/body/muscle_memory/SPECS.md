@@ -148,7 +148,7 @@
 
 **Name:** Declared Operations by Wording
 
-**Description:** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
+**Description:** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. An operation also declares its documentation as named documents (some always handed, the rest ranked against the request by the same cosine and cut to a limit, never the whole set) and its variables, so what a reader needs to use the operation well travels with it instead of in a prompt.
 
 **Advantages:** Free, local, deterministic, needs no log or model; an operation the system adds is recalled as soon as it is declared.
 
