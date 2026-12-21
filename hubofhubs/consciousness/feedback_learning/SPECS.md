@@ -8,7 +8,7 @@
 
 ### learn-from-feedback
 
-<!-- esoi-base: name=7d5a12a1 approach=643d6ead purpose=70d5e7c3 description=ad2a5a2d out_of_scope=1fc1f09a measures_of_success=5903a338 milestones=9398f58f parameters=903ea500 inputs=6d4bab3e outputs=a0751a24 effects=3e1185de usage_notes=593abc31 application_question=939dd80d problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=d8692181 interface_name=ae16767a selected=b7962c08 authoritative_metric_id=7da834f6 milestones_sentence=d294993d -->
+<!-- esoi-base: name=7d5a12a1 approach=643d6ead purpose=70d5e7c3 description=ad2a5a2d out_of_scope=1fc1f09a measures_of_success=5903a338 milestones=9398f58f parameters=903ea500 inputs=6d4bab3e outputs=a0751a24 effects=3e1185de usage_notes=593abc31 application_question=939dd80d problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=3e6085a5 interface_name=82f8fb1e selected=b7962c08 authoritative_metric_id=7da834f6 milestones_sentence=d294993d -->
 
 > Chosen now: [Scoped Record Edit](#learn-from-feedbackscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
@@ -71,8 +71,9 @@
 - [scoped_record_edit](#learn-from-feedbackscoped_record_edit) (Scoped Record Edit)
 - [kept_note](#learn-from-feedbackkept_note) (Kept Note)
 - [recognised_correction](#learn-from-feedbackrecognised_correction) (Correction Recognised and Traced)
+- [ledger](#learn-from-feedbackledger) (File-Backed Feedback Ledger)
 
-**Interface name:** FeedbackLearning
+**Interface name:** FeedbackLearning;FeedbackKeeping;FeedbackStore
 
 **Selected:** [scoped_record_edit](#learn-from-feedbackscoped_record_edit) (Scoped Record Edit)
 
@@ -143,6 +144,25 @@
 - [send-model-calls-through-one-path](../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### learn-from-feedback:ledger
+
+<!-- esoi-base: name=83e70e47 description=d579f04b advantages=bfc5e24e disadvantages=7cb0b4b5 artifacts=b6ec7101 solution_id=3921d114 -->
+
+**Name:** File-Backed Feedback Ledger
+
+**Description:** Keeps every tracked item in one small JSON document beside the lane's state, locked across threads and processes and written atomically, with a state machine of open, in progress, partially applied, needs reapplying and done. It exposes a two-method store seam so another store can replace the file, and offers standing rules to a guidance writer.
+
+**Advantages:** Needs no database, survives restarts, keeps the person's words intact, and the vocabulary and state machine are shared by any store behind the seam.
+
+**Disadvantages:** Whole-document read and replace does not scale to very large histories, and the file is single-host. Correctness of status rests on the run reporting its disposition honestly.
+
+**Artifacts:**
+- [hubofhubs/consciousness/feedback_learning/feedback_ledger.py](feedback_ledger.py)
+
+**Solution id:** [learn-from-feedback](#learn-from-feedback) (Learn from feedback)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 

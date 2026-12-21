@@ -53,6 +53,15 @@ MODULES = (
     "hubofhubs.intelligence.subconscious.context_retriever.card_scoped_learning",
     "hubofhubs.world.tools.connected_system_operations.composite_retrieval_adapter",
     "hubofhubs.world.tools.connected_system_operations.mcp_retrieval_adapter",
+    "hubofhubs.consciousness.feedback_learning.feedback_ledger",
+    "hubofhubs.intelligence.subconscious.intuition.anticipation_learner",
+    "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.context_card_dedup",
+    "hubofhubs.intelligence.subconscious.context_retriever.card_learning",
+    "hubofhubs.intelligence.subconscious.context_retriever.personal_lexicon",
+    "hubofhubs.intelligence.subconscious.context_retriever.english_word_bands",
+    "hubofhubs.body.internal_context.card_store.context_store_origins",
+    "hubofhubs.body.internal_context.card_store.context_store_cards",
+    "hubofhubs.body.intake_sources.drive_comments",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1129,6 +1138,46 @@ NAMES = {
     ),
     "hubofhubs.world.tools.connected_system_operations.mcp_retrieval_adapter": (
         "MCPRetrievalAdapter",
+    ),
+    "hubofhubs.consciousness.feedback_learning.feedback_ledger": (
+        "ACCEPTED", "AWAITING_ACCEPTANCE", "AWAITING_ANSWER", "BLOCKED", "DECLINED", "DISPOSITIONS", "DONE", "FeedbackItem", "FeedbackKeeping",
+        "FeedbackLedger", "FeedbackStore", "IN_FORCE", "IN_PROGRESS", "KIND_CONTEXT", "KIND_QUESTION", "KIND_REQUEST", "KIND_STANDING",
+        "KIND_UNKNOWN", "MAX_HISTORY", "MAX_REMEMBERED_OFFERS", "NEEDS_REAPPLYING", "NOTED", "OPEN", "OPEN_STATES", "PARTIALLY_APPLIED",
+        "SUPERSEDED", "ask_id", "build_ledger", "disposition_vocabulary", "guidance_writer_for", "ledger_path_for", "normalize_disposition",
+        "open_items_block", "record_run_account",
+    ),
+    "hubofhubs.intelligence.subconscious.intuition.anticipation_learner": (
+        "ALPHA", "AskFeatures", "CONF_FLOOR", "DRAFT_CONF", "K", "MATCH_SERVE", "MAX_FOLLOWUPS", "MAX_PATTERNS_PER_SCOPE", "PREDICTION_TTL_SECONDS",
+        "PRUNE_AGE_DAYS", "PRUNE_WEIGHT", "Pattern", "Prediction", "REFRESH_SYSTEM_PROMPT", "SIM_REINFORCE", "apply_refresh", "build_refresh_prompt",
+        "chip_id", "chips_for_now", "extract_features", "generate_predictions", "match_actual", "parse_refresh_response", "rank_patterns",
+        "reinforce_or_create", "score_outcome", "similarity", "update_weight",
+    ),
+    "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.context_card_dedup": (
+        "dedup_topic_cards", "first_substantive_line", "is_prompt_echo", "record_summary",
+    ),
+    "hubofhubs.intelligence.subconscious.context_retriever.card_learning": (
+        "DEFAULT_MAX_BLOCK_CHARS", "DEFAULT_MAX_OBSERVATION_CHARS", "DEFAULT_MAX_OBSERVATION_LINES", "NO_OBSERVATIONS_TEXT", "OBSERVATIONS_HEADING",
+        "changed_nothing", "deep_observation_lines", "narrow_edits_to_removals", "observations_reported", "one_line", "read_observation_lines",
+        "render_observations_block", "run_verdict_allows_learning", "turn_observations", "turn_teaches_new_facts", "verdict_allows_learning",
+    ),
+    "hubofhubs.intelligence.subconscious.context_retriever.personal_lexicon": (
+        "BAND_IDF", "BackgroundFrequency", "CombinedBackground", "CorpusBackground", "DEFAULT_MAX_PHRASE_WORDS", "DEFAULT_MAX_TERMS",
+        "DEFAULT_MIN_DOCUMENTS", "DEFAULT_MIN_OCCURRENCES", "DEFAULT_MIN_WORD_CHARS", "DEFAULT_SUBSUMPTION_RATIO", "EDGE_WORDS", "LanguageBaseline",
+        "LexiconTerm", "MAX_IDF", "PHRASE_IDF_BONUS", "WORD_RE", "build_personal_lexicon", "candidate_terms", "drop_subsumed_terms",
+        "lexicon_term_strings", "phrase_idf", "terms_within_budget", "word_idf",
+    ),
+    "hubofhubs.intelligence.subconscious.context_retriever.english_word_bands": (
+        "BAND_COMMON", "BAND_FREQUENT", "BAND_ORDINARY", "WORD_BANDS", "band_of",
+    ),
+    "hubofhubs.body.internal_context.card_store.context_store_origins": (
+        "NOT_PREPARED", "OriginsMixin",
+    ),
+    "hubofhubs.body.internal_context.card_store.context_store_cards": (
+        "CardsMixin", "MOVED_CARD_HOPS", "RANK_SLICE", "card_seed_key", "cards_in_seed_order",
+    ),
+    "hubofhubs.body.intake_sources.drive_comments": (
+        "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
+        "MAX_QUOTE_CHARS", "ReplyResult", "TokenProvider", "render_comments", "unanswered",
     ),
 }
 
