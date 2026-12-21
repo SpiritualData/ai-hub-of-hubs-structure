@@ -66,7 +66,7 @@
 
 ### hprob-prompts-written-by-hand
 
-<!-- esoi-base: name=c204af21 description=86e2a854 who_has_it=f24c8a6d significance=24b7d517 impediment=73cc634f constraints=111377ac workarounds=d1b10083 solution_ids=d1b4501a ideal_ids=d5456260 parent_problem_ids=bc98d611 -->
+<!-- esoi-base: name=c204af21 description=86e2a854 who_has_it=f24c8a6d significance=24b7d517 impediment=73cc634f constraints=111377ac workarounds=d1b10083 solution_ids=2da1fbe4 ideal_ids=d5456260 parent_problem_ids=bc98d611 -->
 
 **Name:** Prompts written by hand at each call site
 
@@ -86,6 +86,7 @@
 - [form-a-prompt-from-its-solution](solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
 - [write-a-prompt-solution-spec](solution_prompts/SPECS.md#write-a-prompt-solution-spec) (Write a prompt solution spec)
 - [read-how-sure-a-person-is-from-their-words](../../intelligence/critical_thinking/esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+- [brief-a-worker-session](solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
 
 **Ideal ids:**
 - [hideal-every-prompt-is-a-solution](#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
@@ -205,7 +206,7 @@
 
 ### hideal-every-prompt-is-a-solution
 
-<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8eb99ed9 hints_of_measurement=ba93cdba problem_ids=f1d33b65 solution_ids=d1b4501a parent_ideal_ids=f52f1be1 -->
+<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8eb99ed9 hints_of_measurement=ba93cdba problem_ids=f1d33b65 solution_ids=2da1fbe4 parent_ideal_ids=f52f1be1 -->
 
 **Name:** Every prompt is a solution
 
@@ -222,6 +223,7 @@
 - [form-a-prompt-from-its-solution](solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
 - [write-a-prompt-solution-spec](solution_prompts/SPECS.md#write-a-prompt-solution-spec) (Write a prompt solution spec)
 - [read-how-sure-a-person-is-from-their-words](../../intelligence/critical_thinking/esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+- [brief-a-worker-session](solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
 
 **Parent ideal ids:**
 - [HI4](../../SPECS.md#hi4) (Swappable parts)

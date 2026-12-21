@@ -824,7 +824,10 @@ NAMES = {
         "FreshnessReading",
     ),
     "hubofhubs.world.model_plumbing.solution_prompts.interface": (
-        "KnowledgeSelecting", "PromptForming", "PromptMigration", "PromptRating", "SlotSupplying", "SpecWriting",
+        "KnowledgeSelecting", "PromptForming", "PromptMigration", "PromptRating", "SlotSupplying", "SpecWriting", "WorkerBriefing",
+    ),
+    "hubofhubs.world.model_plumbing.solution_prompts.brief": (
+        "BriefError", "RecordedLines", "RenderedBrief", "brief_text", "render_brief",
     ),
     "hubofhubs.world.model_plumbing.solution_prompts.records": (
         "PromptSolution", "PromptSolutionError", "csv_records", "is_prompt_solution", "own_records", "prompt_solution", "prompt_solutions", "repo_records",

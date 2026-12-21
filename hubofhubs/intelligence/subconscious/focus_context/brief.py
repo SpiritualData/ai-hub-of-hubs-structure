@@ -4,11 +4,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Sequence
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.intelligence.subconscious.focus_context.notes import Note
 
-RULE = ("Background only: it is not part of the request and is never the answer. Answer exactly what was asked. Use a note only when it helps with that, and never list, "
-        "summarize or mention notes the request did not ask about. When the request is about the person's own practice, work or interests (\"my ...\"), start from these notes "
-        "and search files only for what they do not say. When you hand work to a helper, put the notes that bear on its task in the helper's description.")
+RULE = brief_text("focus_notes_rule")
 
 
 @dataclass(frozen=True)

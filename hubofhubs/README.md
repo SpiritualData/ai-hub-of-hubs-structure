@@ -31,7 +31,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 230 more
+- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 233 more
 
 ### Top implementations of Bring in the outside world
 
@@ -259,6 +259,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[specification-writing](world/model_plumbing/solution_prompts/README.md)** (solution with implementations)
 - **[Get the data for named slots](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Make every datum of a prompt a named slot with a known source.
 - **[Migrate a prompt to a solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Move a hand-written prompt into a prompt solution without losing any instruction or quality.
+- **[Brief a worker session](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 - **[Call a vendor's model](world/model_plumbing/vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 - **[Execute actions in the model's format](world/tools/agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 - **[Run commands safely](world/tools/command_execution/README.md)** (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.

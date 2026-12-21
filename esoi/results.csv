@@ -795,3 +795,4 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-21,read_certainty,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,861050ff,9cebf6f8,,none,none_passed=5/5; reads_passed=2/2
 2026-12-21,form_a_prompt,records_render,13,13,13/13,0/0,0,0,0,0.0,0.0,1.0,861050ff-dirty,9c2c34e6,,none,override_passed=1/1; parse_passed=3/3; refuse_passed=3/3; render_passed=5/5; supply_passed=1/1
 2026-12-21,rate_a_prompt_solution,checks_then_tier_one,9,9,9/9,0/0,0,0,0,0.0,0.1,0.9983,861050ff-dirty,d6b7ee0a,,none,badly-formed_passed=6/6; formed_passed=1/1; registered_passed=2/2
+2026-12-21,brief_a_worker_session,recorded_lines,34,34,34/34,0/0,0,0,0,0.0,1.7,0.9925,518f5810-dirty,8eb8aee7,,none,equals_passed=29/29; refused_passed=5/5

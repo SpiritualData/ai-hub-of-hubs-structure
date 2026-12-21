@@ -29,6 +29,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi import implementation
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.body.internal_context.run_store.jsonl_ledger import private_directory
 from hubofhubs.world.tools.command_running import refusal, sandbox_wrap
 from hubofhubs.world.tools.deep import DeepResult, ProgressEvent
@@ -51,9 +52,7 @@ SESSION_FOLDER = "native-loop-sessions"
 #: Commands that only read (no flag of theirs writes), allowed by rule when the permission mode asks before running a command. ``find`` is here with its running and deleting flags denied.
 READ_ONLY_COMMANDS = ("ls", "cat", "head", "tail", "wc", "grep", "rg", "find", "sort", "uniq", "cut", "tr", "pwd", "file", "stat", "du", "tree", "basename", "dirname", "diff", "echo", "date")
 READ_ONLY_DENIED = ("Bash(find:*-exec*)", "Bash(find:*-execdir*)", "Bash(find:*-ok*)", "Bash(find:*-delete*)", "Bash(find:*-fprint*)")
-CHECK_MESSAGE = ("A code check of the files you wrote found these. It only reads the text files of the folder, so a figure you computed or read from a database, "
-                 "a command's output or a web page is not a finding: keep it and say in the file where it came from. Remove or correct a figure only when you cannot "
-                 "account for it, and name only files that exist. Then report again.\n")
+CHECK_MESSAGE = brief_text("code_check_message") + "\n"
 
 PERMISSION_MODES = ("skip", "acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan")
 WRITE_TOOLS = ("Write", "Edit", "MultiEdit", "NotebookEdit")

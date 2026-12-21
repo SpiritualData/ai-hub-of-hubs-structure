@@ -124,6 +124,19 @@ def compare(cases: Sequence[Mapping[str, Any]], old_prompt: Callable[[Mapping[st
             "new_tokens_per_case": round(tokens[1] / max(len(cases), 1), 1), "per_case": per_case}
 
 
+def compare_rendered(cases: Sequence[Mapping[str, Any]], new_text: Callable[[Mapping[str, Any]], str]) -> Dict[str, Any]:
+    """The rendered-text gate for a brief, which asks no model: each case holds the ``old_text`` the hand-written brief gave and ``new_text(case)`` forms the text from
+    the records. ``ok`` is every case identical, so the worker is handed the same words as before and no paired score is needed; ``tokens`` are both sizes."""
+    differing, old_tokens, new_tokens = [], 0, 0
+    for case in cases:
+        before, after = str(case.get("old_text", "")), new_text(case)
+        old_tokens, new_tokens = old_tokens + estimate_tokens(before), new_tokens + estimate_tokens(after)
+        if before != after:
+            differing.append(case.get("id") or case.get("part") or "")
+    return {"cases": len(cases), "identical": len(cases) - len(differing), "differing": differing, "ok": bool(cases) and not differing,
+            "old_tokens": old_tokens, "new_tokens": new_tokens, "ratio": round(new_tokens / old_tokens, 3) if old_tokens else 0.0}
+
+
 def spec_digest(records: Any, solution_id: str) -> str:
     """A short hash of the spec row and of the knowledge rows behind a prompt: it changes when a field or an item does."""
     spec = prompt_solution(records, solution_id)
@@ -175,6 +188,9 @@ class AccountedGate:
             problems = verify_accounting(self.records, solution_id, old_text, homes)
             return {"solution_id": solution_id, "ok": not problems, "problems": problems, "units": len(segment(old_text))}
         return migration_check(self.records, solution_id, self.folder)
+
+    def compare_rendered(self, cases: Sequence[Mapping[str, Any]], new_text: Callable[[Mapping[str, Any]], str]) -> Mapping[str, Any]:
+        return compare_rendered(cases, new_text)
 
     def compare(self, cases: Sequence[Mapping[str, Any]], old_prompt: Callable[[Mapping[str, Any]], str], new_prompt: Callable[[Mapping[str, Any]], str],
                 ask: Callable[[str], str], score: Callable[[Mapping[str, Any], str], float]) -> Mapping[str, Any]:

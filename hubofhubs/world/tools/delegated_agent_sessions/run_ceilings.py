@@ -19,6 +19,7 @@ import time
 import uuid
 from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.tools.events import EVENT_STATUS
 from hubofhubs.world.tools.delegated_agent_sessions.control import ControlMessage, RunControl
 from hubofhubs.world.tools.delegated_agent_sessions.session import claude_project_bases
@@ -28,8 +29,7 @@ DEFAULT_CEILING_USD = 20.0     # about 900 times the dearest hard case measured 
 DEFAULT_CEILING_SECONDS = 4 * 3600.0   # about 160 times the longest hard case measured (88 s)
 SOFT_FRACTION = 0.8            # the share of either ceiling at which the session is asked to reach a safe stopping point
 BACKSTOP_SECONDS = 120.0       # how long past the time ceiling the CLI's own wall-clock cap waits for the graceful stop
-WRAP_UP_MESSAGE = ("The time or spend allowed for this run is nearly used. Reach the next natural safe stopping point: finish the step in hand, leave every "
-                   "file and any store in a consistent state, do not start new work, and report what is done, what is left and how to resume.")
+WRAP_UP_MESSAGE = brief_text("wrap_up_message")
 MAX_RESUMES = 5   # a bound on the hub's own iteration whatever an injected decision says; the person's own session is not capped by it
 
 

@@ -599,3 +599,9 @@ seconds_per_case = 1
 # ESOI itself, whose solutions for applying ESOI (approach choice) the hub adopts by reference instead of copying.
 [adopts.esoi]
 repo = "../evolvable-structure"
+
+# Brief a worker session: every arm is free and offline (the text is formed from records, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like form_a_prompt.
+[balance.brief_a_worker_session]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1

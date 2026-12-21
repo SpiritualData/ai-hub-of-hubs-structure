@@ -48,6 +48,7 @@ row, certainty = write_a_prompt_solution_spec(request, feedback, spec_name, spec
 specification_writing()
 data, selections, problems = get_the_data_for_named_slots(solution_id, slots, given, request, max_workers=max_workers, threshold=threshold)
 accounting, comparison, guard = migrate_a_prompt_to_a_solution(old_prompt_units, new_spec_places, homes)
+brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, part=part, options=options)
 text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request, vendor_settings=vendor_settings)
 ```
 
@@ -313,6 +314,29 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
+### [Brief a worker session](solution_prompts/README.md) (`brief-a-worker-session`)
+
+**Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
+
+**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so the core's question and reply sections are not used; every other rule of the core holds: the wording is a record, never code.
+
+**Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
+
+**Out of scope:** Choosing which worker runs or when (Delegate work to agent sessions and Proactivity do that) and judging a worker's result (the judge solutions do that).
+
+- **Problems:**
+  - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
+- **Selected implementation:** **[Recorded Lines](solution_prompts/SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
+- **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-brief-a-worker-session):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
 ### [Call a vendor's model](vendor_model_caller/README.md) (`call-a-vendors-model`)
 
 **Purpose:** Reach one vendor's model, and step to the next provider when one fails.
@@ -351,6 +375,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[specification-writing](solution_prompts/README.md)** (solution with implementations)
 - **[Get the data for named slots](solution_prompts/README.md)** (solution with implementations): Make every datum of a prompt a named slot with a known source.
 - **[Migrate a prompt to a solution](solution_prompts/README.md)** (solution with implementations): Move a hand-written prompt into a prompt solution without losing any instruction or quality.
+- **[Brief a worker session](solution_prompts/README.md)** (solution with implementations): Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 - **[Call a vendor's model](vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 
 ## Solutions from a library

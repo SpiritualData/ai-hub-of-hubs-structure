@@ -18,6 +18,7 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, jsonable, tool_message, user_message
 from hubofhubs.world.tools.delegated_agent_sessions.hub_frame import build_frame
 from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import settle_check
@@ -29,12 +30,10 @@ COMPACT_AT_CHARS = 360_000      # the transcript passes this and the results of 
 KEEP_RECENT = 10                # messages at the end that are never shrunk
 OLD_RESULT_CHARS = 400
 MAX_HELPER_DEPTH = 1
-FINISH_MESSAGE = ("You stopped without a final report. Finish the work above with your tools if anything is left, then write the final report as plain text: what you "
-                  "found or changed, concretely.")
-PLAN_MESSAGE = "Your plan still has steps that are not completed. Finish them (or mark them cancelled with the reason), then write the final report."
-CONTINUE_MESSAGE = "Your reply was cut off. Continue from where it stopped."
-ENDING = ("When the work is done, reply with the final report as plain text and no tool call. Tools run in the order you call them, and several independent calls may be "
-          "made in one reply.")
+FINISH_MESSAGE = brief_text("finish_message")
+PLAN_MESSAGE = brief_text("plan_unfinished_message")
+CONTINUE_MESSAGE = brief_text("cut_off_message")
+ENDING = brief_text("tool_loop_ending")
 
 
 @dataclass

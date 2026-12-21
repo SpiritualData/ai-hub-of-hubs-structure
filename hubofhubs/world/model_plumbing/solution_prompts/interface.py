@@ -70,3 +70,13 @@ class PromptMigration(typing.Protocol):
 
     def compare(self, cases: Sequence[Mapping[str, Any]], old_prompt: Callable[[Mapping[str, Any]], str], new_prompt: Callable[[Mapping[str, Any]], str],
                 ask: Callable[[str], str], score: Callable[[Mapping[str, Any], str], float]) -> Mapping[str, Any]: ...
+
+
+@solution("brief-a-worker-session", kind="event", entry="render", example={"part": "wrap_up_message"})
+@runtime_checkable
+class WorkerBriefing(typing.Protocol):
+    """Forms the brief of a worker session (its rules of work, a message to continue, finish or wrap up, a standards text) from the recorded lines of one part: the lines
+    that fit the options given, joined in the order of their ids, with the named values put in. A brief asks no question and reads no reply. Returns the text and the ids
+    of the lines it holds."""
+
+    def render(self, part: str, values: Optional[Mapping[str, Any]] = None, options: Sequence[str] = ()) -> Any: ...

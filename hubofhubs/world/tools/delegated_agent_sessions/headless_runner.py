@@ -22,6 +22,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 
 from esoi import implementation
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.tools.deep import DeepResult, DeepRunnerBase, LAUNCH_MISSING_PROGRAM, LAUNCH_PERMISSION_DENIED
 from hubofhubs.world.tools.delegated_agent_sessions import providers
 from hubofhubs.world.tools.delegated_agent_sessions.contract import (
@@ -33,8 +34,7 @@ from hubofhubs.self.assembler import arm_needs as needs
 DEFAULT_TIER = "fast"
 DEFAULT_TIMEOUT_SECONDS = 1800.0   # a run with no configured cap still ends; the Claude Code runners have a liveness review instead
 ARGUMENT_LIMIT = 100_000           # longer prompts go in a file: one argument may not exceed 128 KiB on Linux
-CONTINUE_MESSAGE = ("You stopped before writing your final report. Finish the task above using your tools, then write the final report: "
-                    "what you found or changed, concretely.")
+CONTINUE_MESSAGE = brief_text("stopped_before_report")
 
 
 @dataclass
@@ -126,9 +126,7 @@ class HeadlessCliRunner(DeepRunnerBase):
 
     def prompt_for(self, goal: str, brief: str, preamble: str, working_dir: str, settings: GoalSettings) -> str:
         body = compose_goal_prompt(goal, brief, preamble=preamble, model=self.model, settings=with_instructions_pack(settings, self.instructions))
-        return (f"WORKING FOLDER: {working_dir}\nEvery file the task names is in this folder; read and write files by their path "
-                f"relative to it, and stay inside it. Nobody answers questions during this run: use your tools to list and read what "
-                f"you need, then finish with your report.\n\n{body}")
+        return brief_text("working_folder_header", {"working_dir": working_dir}) + "\n\n" + body
 
     def run_goal(self, *, goal: str, brief: str, model: Optional[str] = None, max_turns: Optional[int] = None,
                  emit: Optional[Callable[..., None]] = None, context_preamble: Optional[str] = None, run_id: Optional[str] = None,

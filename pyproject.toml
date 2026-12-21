@@ -50,4 +50,4 @@ testpaths = ["tests", "hubofhubs"]
 python_files = ["test_*.py"]
 
 [tool.setuptools.package-data]
-hubofhubs = ["consciousness/ai_session_experience/opencode_server/plugin/hub_session/tui.tsx", "registry/*.csv", "esoi_selection.json", "arm_order.json", "world/model_plumbing/model_tier_chooser/role_tiers.csv", "world/model_plumbing/model_tier_chooser/role_tier_metrics.csv", "world/model_plumbing/model_tier_chooser/tier_metrics.csv", "self/role_understanding/glossary.csv", "self/role_understanding/well_known_terms.csv"]
+hubofhubs = ["consciousness/ai_session_experience/opencode_server/plugin/hub_session/tui.tsx", "registry/*.csv", "esoi_selection.json", "arm_order.json", "world/model_plumbing/model_tier_chooser/role_tiers.csv", "world/model_plumbing/model_tier_chooser/role_tier_metrics.csv", "world/model_plumbing/model_tier_chooser/tier_metrics.csv", "self/role_understanding/glossary.csv", "self/role_understanding/well_known_terms.csv", "world/model_plumbing/solution_prompts/knowledge.csv", "world/model_plumbing/solution_prompts/solutions.csv"]

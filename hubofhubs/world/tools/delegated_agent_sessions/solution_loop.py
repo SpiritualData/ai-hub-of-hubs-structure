@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Collection, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.tools.command_running import clip, run_command
 from hubofhubs.world.tools.file_editing.editblock import (DIVIDER, HEAD, UPDATED, apply_edit, find_original_update_blocks,
                                                               find_similar_lines)
@@ -48,8 +49,8 @@ SYSTEM_CHARS = 300_000              # the stable content of a run (instructions,
 NOTHING_NEW = "(nothing has changed or been added since the start: the files shown at the start are current)"
 # The files in view at the start go in the system text, after the instructions: a model service keeps a long system text between calls, so the
 # second call of a run (and a review, and a helper) pays a fraction for them. The message then carries only what changed or was added.
-VIEW_FILES = "FILES IN VIEW (current):"
-CHANGED_FILES = "FILES IN VIEW CHANGED OR ADDED SINCE THE START (current):"
+VIEW_FILES = brief_text("loop_view_files_label")
+CHANGED_FILES = brief_text("loop_changed_files_label")
 START_FILES = "FILES IN VIEW AT THE START (each is current unless the message shows it again, which then replaces this copy):"
 REVIEW_PROSE = "prose"            # ``review`` value: review every written text, not only one in which the code check found something
 PROSE_SUFFIXES = ("", ".md", ".txt", ".rst", ".adoc", ".html", ".htm")
@@ -64,31 +65,9 @@ CANCEL_POLL_SECONDS = 0.05      # how often a stop is looked for while a model c
 REPORT_DELEGATE_CHARS = 600
 MESSAGE_LINE = "MESSAGE FROM THE PERSON (follow it; it overrides the plan so far): "
 MESSAGE_ADVICE = "A message from the person arrived while you worked, so your REPORT was not accepted. Answer the message, then report again."
-NO_ACTION_ADVICE = ("Your last reply used none of the actions. Reply with READ:, RUN:, CHECK:, edit blocks or DELEGATE: lines to do the work, "
-                    "or REPORT: when it is finished, or BLOCKED: when it cannot be done.")
+NO_ACTION_ADVICE = brief_text("no_action_advice")
 
-SYSTEM = """You work in one folder. The files in view are current and complete; the folder map lists the rest, and marks each file you have not seen. Never report on, summarise or cite a file that is not in view: READ it first. Act by writing these lines, each on its own line, anywhere in your reply:
-READ: <path>     show a file from the folder (several lines allowed)
-RUN: <command>   run a shell command in the folder (several allowed; function-call markup such as <invoke> is not needed and these plain lines are the form to use). A command of several lines is a fenced block (```bash then the lines then ```), or a RUN line that ends in a heredoc opener with its body after it: RUN: python3 - <<'EOF' then the code, then EOF alone on a line
-CHECK: <command> your acceptance check for the whole task, run after all other actions
-STATE: <your working memory>   REWRITE this in every reply that acts; the loop shows it at the top of every message and keeps only the latest (about 4,000 characters), older results are clipped. Write what is DONE, what you LEARNED that matters later (the facts themselves, paths, ids, values), what is NEXT, and what FAILED and must not be retried. Put it last in the reply, or end it with END STATE. Example:
-STATE: done: scanned the board, found 12 rows in /tmp/scan.json. learned: the sheet id is S-42, the assignee id is U-7. next: write rows to out.csv. failed: curl to the old URL (404), do not retry.
-END STATE
-NOTE: <one line> adds a line to your STATE
-REPORT: <text>   the final report; everything after it to the end of the reply (or to a line END REPORT) is the report
-BLOCKED: <reason> the task cannot be done
-{delegate}{tools}To change or create a file write an edit block, the path on its own line, then:
 
-src/app.py
-<<<<<<< SEARCH
-lines exactly as they are now
-=======
-the lines they become
->>>>>>> REPLACE
-
-A new file uses an empty SEARCH section. Copy SEARCH lines exactly from the files in view.
-
-How to work: several actions per reply are welcome and preferred. Read everything you need at once and make all edits at once. Do the work fully in as few replies as possible. When the task has a way to check itself (tests, or a rubric you can verify with a command), put that command in CHECK with your REPORT in the same reply; if CHECK exits 0 the work ends there. The REPORT states concretely what you found or changed and answers the goal directly, restating every fact the goal asks for. When the goal asks you to write a document, begin your reply with a section headed REQUIREMENTS: a numbered list of (a) each separate thing the goal asks for, in the form it asks for, and (b) each limit, deadline, rule or instruction any file states that the document has to respect (a word limit someone set, a date, a thing someone said not to do), naming the file. For each limit, find the current amount in the files and state the room left, with the arithmetic (a limit of 500 with 420 used leaves 80), and plan inside it. Read every file in view for these before you list them. Then write the document so that every number is met, and say in the REPORT how each one is met. Deliver every part the goal asks for: when the files do not settle a part, build it from what they do say and mark it as a proposal, and never invent a figure, name, date or source. Never change files the goal did not ask you to change. Never claim what you did not do."""
 REVIEW_ROLE = ("FOR THIS MESSAGE YOUR ROLE IS DIFFERENT FROM THE ONE DESCRIBED AT THE TOP: the work is finished and you are its reviewer. Of the "
                "actions listed at the top only edit blocks apply. ")
 REVIEW_SYSTEM = """You review finished work against its goal. You did not do the work. The files shown are current. Reply in this order:
@@ -107,7 +86,7 @@ the lines they become
 >>>>>>> REPLACE
 
 Copy SEARCH lines exactly. Keep everything that is right as it is."""
-DELEGATE_LINE = "DELEGATE: <subtask> hand one separate part of the work to a helper that starts fresh in the same folder; you get its short report back\n"
+DELEGATE_LINE = brief_text("loop_delegate_line") + "\n"
 
 MARKER = re.compile(r"^[\s>*`#-]*(READ|RUN|CHECK|DELEGATE|NOTE|BLOCKED)\s*:\**\s*(.*?)\s*$")
 TOOL_MARKER = re.compile(r"^[\s>*`#-]*(READ|RUN|CHECK|DELEGATE|USE|NOTE|BLOCKED)\s*:\**\s*(.*?)\s*$")
@@ -844,22 +823,22 @@ def build_prompt(goal: str, context: str, folder_map: str, files_text: str, entr
                  earlier_goal: str = "", since_start: bool = False, stable: bool = False, added: Sequence[str] = (), state: str = "", left: Optional[int] = None) -> str:
     """The message of one call. With ``stable`` the goal, context, folder map and start files are in the system text: the message holds the goal's title, the
     files added to the folder since the start, the files changed or added to the view since the start, the history and the note."""
-    parts = [f"GOAL:\n{goal.strip()}"]
+    parts = [f"{brief_text('loop_goal_label')}\n{goal.strip()}"]
     if earlier_goal.strip() and earlier_goal.strip() != goal.strip():
-        parts.append(f"EARLIER GOAL:\n{earlier_goal.strip()}")
+        parts.append(f"{brief_text('loop_earlier_goal_label')}\n{earlier_goal.strip()}")
     if state.strip():
-        parts.append("YOUR STATE (what you wrote last; rewrite it in every reply that acts" + (f"; {left} calls remain" if left is not None else "") + f"):\n{state.strip()}")
+        parts.append(f"{brief_text('loop_state_label', {'left': left}, ('left',)) if left is not None else brief_text('loop_state_label')}\n{state.strip()}")
     if stable:
         if added:
-            parts.append("NEW FILES IN THE FOLDER SINCE THE START (not in the map above; READ before relying on them):\n" + "\n".join(added[:MAP_ENTRIES]))
-        parts += [f"{CHANGED_FILES if since_start else VIEW_FILES}\n{files_text}", f"WHAT HAS HAPPENED SO FAR:\n{history_text(entries)}"]
+            parts.append(brief_text("loop_new_files_label") + "\n" + "\n".join(added[:MAP_ENTRIES]))
+        parts += [f"{CHANGED_FILES if since_start else VIEW_FILES}\n{files_text}", f"{brief_text('loop_history_label')}\n{history_text(entries)}"]
         if note:
             parts.append(note)
         return "\n\n".join(parts)
     if context.strip():
-        parts.append(f"CONTEXT:\n{context.strip()}")
-    parts += [f"FOLDER MAP (paths relative to the working folder):\n{folder_map}", f"{CHANGED_FILES if since_start else VIEW_FILES}\n{files_text}",
-              f"WHAT HAS HAPPENED SO FAR:\n{history_text(entries)}"]
+        parts.append(f"{brief_text('loop_context_label')}\n{context.strip()}")
+    parts += [f"{brief_text('loop_folder_map_label')}\n{folder_map}", f"{CHANGED_FILES if since_start else VIEW_FILES}\n{files_text}",
+              f"{brief_text('loop_history_label')}\n{history_text(entries)}"]
     if note:
         parts.append(note)
     return "\n\n".join(parts)
@@ -1004,7 +983,7 @@ def loop(result: LoopResult, goal: str, working_dir: str, complete, context: str
         changed.update((rel, None) for rel in state.changed)
         seen.update((rel, None) for rel in state.read)
     tool_lines = "".join(f"USE: {name} <input>   {' '.join(tool.description.split())}\n" for name, tool in (tools or {}).items())
-    system = SYSTEM.format(delegate=DELEGATE_LINE if depth > 0 else "", tools=tool_lines)
+    system = brief_text("loop_system", {"delegate": DELEGATE_LINE if depth > 0 else "", "tools": tool_lines})
     if wrap:
         system += "\n\nCommands can write inside the working folder and in /tmp, which is kept for the whole run (across a stop and a resume); everything else is read-only."
     # Everything that does not change during a run lives in the system text, in this order: the instructions, the goal, the context, the folder map as it was

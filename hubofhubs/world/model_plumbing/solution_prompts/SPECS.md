@@ -432,6 +432,83 @@
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Adopts.
 
+### brief-a-worker-session
+
+<!-- esoi-base: name=7efd3ced approach=14c566b8 purpose=7a90959f description=e0cfc6f9 out_of_scope=96ecdd27 measures_of_success=590ca313 milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e specializes=2b58f6fd -->
+
+> Chosen now: [Recorded Lines](#brief-a-worker-sessionrecorded_lines) (it is the one selected and the metric determines it best, 34 of 34 cases).
+
+**Name:** Brief a worker session
+
+**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so the core's question and reply sections are not used; every other rule of the core holds: the wording is a record, never code.
+
+**Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
+
+**Description:** A prompt solution that specializes the core. Each line of a brief is an override row of its knowledge (context part:<name>, optionally if:<option>, unless:<option>, gap); the render joins the lines of a part. The worker sessions, the standing work standards and the focus notes rule of the hub, and a consumer's own standing briefs, are parts of this one solution.
+
+**Out of scope:** Choosing which worker runs or when (Delegate work to agent sessions and Proactivity do that) and judging a worker's result (the judge solutions do that).
+
+**Measures of success:** Every brief is the text of its recorded lines, character for character the text of the hand-written constant it replaced for the same options and values, with no value left unfilled.
+
+**Milestones:**
+- briefs-rendered-from-records [metric=metric-brief-a-worker-session@tier-2]
+  - **Sentence:** Each brief is formed from its recorded lines and equals the text of the hand-written constant it replaced on the written cases (metric-brief-a-worker-session).
+
+**Knowledge:** knowledge.csv: k-brief-*
+
+**Parameters:**
+- part (which brief is formed: frame_rules, finish_message, wrap_up_message, standing_work_standard and the other parts the records hold)
+- options (the variants that apply, such as hub, stable, adaptive, plan or left; a line recorded for an option is used only when it is given)
+
+**Inputs:**
+- agent (the name of the review agent, as the agent tool lists it)
+- calls (how many agent calls the run may make, as a number)
+- children (the child solutions of the agent's solution, each by name and id, joined with semicolons)
+- delegate (the line that offers the delegate action, or nothing when the session may not delegate)
+- left (how many model calls remain, as a number)
+- name (the display name of the agent or of the solution it serves)
+- notes (the person's saved notes the run was given, as data)
+- original (the person's first message of the run, word for word, as data)
+- out_of_scope (what the agent's solution leaves to others)
+- purpose (what the agent's solution is for)
+- report_chars (the most characters of output an agent's report may hold, as a number)
+- solution_id (the id of the solution an agent serves)
+- tools (the lines that offer the tools the session has beyond the standard actions)
+- wait (the rule that every agent call runs in the foreground, a brief part itself)
+- working_dir (the folder a headless session works in)
+
+**Outputs:** brief (the text of the part and the ids of the recorded lines it holds)
+
+**Effects:** None.
+
+**Usage notes:** `render_brief(None, "brief-a-worker-session", part, values, options)` forms the brief and `brief_text(part, values, options)` returns its text. A missing, undeclared or unused value, an unknown part or an unknown option fails loudly. A consumer adds its own lines with a folder of its own records.
+
+**Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
+
+**Problem ids:**
+- [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Metric ids:**
+- [metric-brief-a-worker-session](#metric-for-brief-a-worker-session)
+
+**Implementations:**
+- [recorded_lines](#brief-a-worker-sessionrecorded_lines) (Recorded Lines)
+
+**Interface name:** WorkerBriefing
+
+**Selected:** [recorded_lines](#brief-a-worker-sessionrecorded_lines) (Recorded Lines)
+
+**Authoritative metric id:** [metric-brief-a-worker-session](#metric-for-brief-a-worker-session)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Adopts.
+
 ## Implementations
 
 ### form-a-prompt-from-its-solution:records_render
@@ -570,6 +647,25 @@
 - [rate-a-prompt-solution](#rate-a-prompt-solution) (Rate a prompt solution)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### brief-a-worker-session:recorded_lines
+
+<!-- esoi-base: name=d65edd00 description=d16e9a09 advantages=d1ee5f9a disadvantages=d4e34311 artifacts=83612186 solution_id=46a8323e -->
+
+**Name:** Recorded Lines
+
+**Description:** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
+
+**Advantages:** No wording of a brief is written in code: a rule is one record, shared by every option that uses it, and a missing or unused value fails loudly.
+
+**Disadvantages:** A brief is as good as its lines: a line recorded wrongly reaches every worker that uses its part, so a changed line is checked by the rendered-text cases.
+
+**Artifacts:**
+- [hubofhubs/world/model_plumbing/solution_prompts/brief.py](brief.py)
+
+**Solution id:** [brief-a-worker-session](#brief-a-worker-session) (Brief a worker session)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 
@@ -827,3 +923,44 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Brief a worker session
+
+<!-- esoi-base: purpose=ecbc42bb limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=11a16099 solution_ids=46a8323e measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=03ec8894 -->
+
+**Metric id:** metric-brief-a-worker-session · **Measures:** [brief-a-worker-session](#brief-a-worker-session)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Purpose:** Written cases (evaluation/brief_a_worker_session) of every brief the hub hands a worker session: the text formed from the recorded lines equals the text of the hand-written constant it replaced, for each option and value set, and a missing, undeclared or unused value, an unknown part and an unknown option are refused. Cannot see: how a worker behaves on the text.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real worker session runs on the subscription and its report is read
+
+**Solution ids:**
+- [brief-a-worker-session](#brief-a-worker-session) (Brief a worker session)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Command:** esoi run brief_a_worker_session --impl recorded_lines
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters, Parent metric ids.
