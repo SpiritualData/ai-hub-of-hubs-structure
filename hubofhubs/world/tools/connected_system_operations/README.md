@@ -1,12 +1,12 @@
-# Operate connected systems
+# connected_system_operations
 
-**Purpose:** Carry out an operation of a connected system on the AI's behalf.
-
-Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [The Tools](../README.md) > Operate connected systems
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [The Tools](../README.md) > connected_system_operations
 
 Part of [The Tools](../README.md)
 
 ## [Operate connected systems](README.md) (`operate-connected-systems`)
+
+**Purpose:** Carry out an operation of a connected system on the AI's behalf.
 
 **Approach:** Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed.
 
@@ -29,7 +29,7 @@ Part of [The Tools](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 252 more
 
 ### Top implementations of Operate connected systems
 
@@ -38,15 +38,53 @@ Part of [The Tools](../README.md)
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Read from a connected source](README.md) (`read-from-a-connected-source`)
+
+**Purpose:** Ground an answer in the material of a system the AI is connected to.
+
+**Approach:** Read one connected source through a shared vocabulary of read-a-part, search-by-pattern, query and discovery, with the credentials and settings handed in as data, and report what was found or why it could not be read.
+
+**Application question:** Which of your connected systems may your assistant read, and with whose access?
+
+**Out of scope:** Writing to a source (Operate connected systems does that), choosing which sources a request needs (Context Retriever and the Planner do that), storing cards (Card Store) and reading the public web (Search the web).
+
+- **Problems:**
+  - **[System operations wired by hand](SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+  - **[Parts not compared on the job at hand](../../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+- **Ideals:**
+  - **[The best tool for each kind of task](../../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("read-from-a-connected-source", 'notes/README.md')`
+- **Selected implementation:** **[Local File Tree Reader](SPECS.md#read-from-a-connected-sourcefiles):** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- Implemented by: [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/notion_adapter.py`](notion_adapter.py), [`hubofhubs/world/tools/file_reading/files_adapter.py`](../file_reading/files_adapter.py), [`hubofhubs/world/tools/file_reading/remote_files_adapter.py`](../file_reading/remote_files_adapter.py)
+
+### Top implementations of Read from a connected source
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[One-Call MCP Write](SPECS.md#operate-connected-systemsmcp_operations)** | `operate-connected-systems:mcp_operations` | Picks at most one writable operation of an MCP server and its arguments in one model call and runs it. | [`mcp_operations.py`](mcp_operations.py) |  | none |
+| **[Local File Tree Reader](SPECS.md#read-from-a-connected-sourcefiles)** | `read-from-a-connected-source:files` | Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget. | [`files_adapter.py`](../file_reading/files_adapter.py) | selected | none |
+| **[Remote File Server Reader](SPECS.md#read-from-a-connected-sourceremote_files_adapter)** | `read-from-a-connected-source:remote_files_adapter` | Reads files on another machine through a file-serving endpoint using the planner's ordinary file vocabulary, namespaced by alias. It refuses names without its alias before any network call, does not follow redirects, caps response size and never leaks the access token in errors. | [`remote_files_adapter.py`](../file_reading/remote_files_adapter.py) |  | none |
+| **[Chat Conversation Reader](SPECS.md#read-from-a-connected-sourcegoogle_chat)** | `read-from-a-connected-source:google_chat` | Lists spaces, pulls recent messages and groups them into conversations by thread or space, exposing them through read, search and query, with optional pre-flight assembly. Auth is injected and failures come back as error observations. | [`google_chat_adapter.py`](google_chat_adapter.py) |  | none |
+| **[Drive Document Reader](SPECS.md#read-from-a-connected-sourcegoogle_drive)** | `read-from-a-connected-source:google_drive` | Lists folders and reads file text from a workspace drive (documents, sheets, PDFs, plain text) through the standard retrieval surface, with injected auth and lazy PDF support. Unsupported types and permission errors return error observations. | [`google_drive_adapter.py`](google_drive_adapter.py) |  | none |
+| **[Notion Database Reader](SPECS.md#read-from-a-connected-sourcenotion)** | `read-from-a-connected-source:notion` | A read-only adapter over a configured set of Notion databases: list them, query rows with simple filters, read a page's properties and bounded block text, and search across rows. Auth is injected, only configured databases may be read, and only reads can be sent. | [`notion_adapter.py`](notion_adapter.py) |  | none |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Problems
 

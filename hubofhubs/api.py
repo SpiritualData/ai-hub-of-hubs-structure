@@ -43,7 +43,14 @@ MODULES = (
     "hubofhubs.world.tools.delegated_agent_sessions.subprocess_runner", "hubofhubs.world.tools.file_editing.editblock",
     "hubofhubs.world.tools.secret_redaction", "hubofhubs.world.tools.web_search.backends",
     "hubofhubs.world.tools.web_search.fetch", "hubofhubs.world.tools.web_search.link_access",
-    "hubofhubs.world.tools.web_search.page_extract", "hubofhubs.world.tools.web_search.research"
+    "hubofhubs.world.tools.web_search.page_extract", "hubofhubs.world.tools.web_search.research",
+    "hubofhubs.world.tools.connected_system_operations.google_chat_adapter",
+    "hubofhubs.world.tools.connected_system_operations.google_drive_adapter",
+    "hubofhubs.world.tools.connected_system_operations.notion_adapter", "hubofhubs.world.tools.file_reading.date_references",
+    "hubofhubs.world.tools.file_reading.document_text", "hubofhubs.world.tools.file_reading.files_adapter",
+    "hubofhubs.world.tools.file_reading.files_server", "hubofhubs.world.tools.file_reading.remote_files_adapter",
+    "hubofhubs.world.tools.web_search.google_link_reader",
+    "hubofhubs.intelligence.subconscious.context_retriever.card_scoped_learning",
 )
 
 # module -> the names it defines, each public under its own name
@@ -294,6 +301,9 @@ NAMES = {
     ),
     "hubofhubs.consciousness.ai_session_experience.structure_in_view.tree": (
         "load_tables", "structure_view",
+    ),
+    "hubofhubs.intelligence.subconscious.context_retriever.card_scoped_learning": (
+        "active_card_terms", "gate_terms", "learn_card_references", "learnable_candidates",
     ),
     "hubofhubs.intelligence.subconscious.local_file_context.interface": (
         "LocalFileContexting",
@@ -911,8 +921,14 @@ NAMES = {
     "hubofhubs.world.science.openalex": (
         "OpenAlexWorks", "observation_of",
     ),
+    "hubofhubs.world.tools.connected_system_operations.google_chat_adapter": (
+        "ChatReadError", "DEFAULT_CHAT_SCOPES", "GoogleChatAdapter", "service_account_token_provider", "space_label",
+    ),
+    "hubofhubs.world.tools.connected_system_operations.google_drive_adapter": (
+        "DEFAULT_DRIVE_SCOPES", "GoogleDriveAdapter", "parse_drive_url",
+    ),
     "hubofhubs.world.tools.connected_system_operations.interface": (
-        "ConnectedOperating",
+        "ConnectedOperating", "SourceReading",
     ),
     "hubofhubs.world.tools.connected_system_operations.mcp_client": (
         "MCPClient", "MCPResourceResult", "MCPServerSpec", "MCPToolResult",
@@ -926,6 +942,9 @@ NAMES = {
     ),
     "hubofhubs.world.tools.command_running": (
         "CommandResult", "refusal", "run_command", "sandbox_wrap",
+    ),
+    "hubofhubs.world.tools.connected_system_operations.notion_adapter": (
+        "NOTION_VERSION", "NotionAdapter", "NotionError", "build_notion_filter", "dashed", "env_token_provider", "file_token_provider", "normalize_id", "static_token_provider",
     ),
     "hubofhubs.world.tools.deep": (
         "DeepResult", "DeepRunner", "DeepRunnerBase", "FUTURE_CONTEXT_VIA_FIELD", "FUTURE_CONTEXT_VIA_OUTPUT", "FileWriter",
@@ -1028,8 +1047,26 @@ NAMES = {
     "hubofhubs.world.tools.command_execution.interface": (
         "CommandExecution",
     ),
+    "hubofhubs.world.tools.file_reading.date_references": (
+        "clamp_span", "date_references_in", "name_date", "name_in_span", "newest_dated", "resolve_date_reference", "span_text",
+    ),
+    "hubofhubs.world.tools.file_reading.document_text": (
+        "extract_docx", "extract_pdf", "extract_xlsx",
+    ),
+    "hubofhubs.world.tools.file_reading.files_adapter": (
+        "BINARY_EXTS", "FileReadingSettings", "FilesAdapter", "is_secretish", "resolve_in_tree",
+    ),
+    "hubofhubs.world.tools.file_reading.files_index": (
+        "VisibleIndex",
+    ),
+    "hubofhubs.world.tools.file_reading.files_server": (
+        "DEFAULT_MAX_HITS", "FileOperations", "MIN_TOKEN_LENGTH", "NOT_ALLOWED", "RequestHandler", "ServedFilesAdapter", "build_server", "dot_allowed", "hidden_component", "is_denied", "name_is_secret", "serve",
+    ),
     "hubofhubs.world.tools.file_reading.interface": (
         "FileReading",
+    ),
+    "hubofhubs.world.tools.file_reading.remote_files_adapter": (
+        "MAX_RESPONSE_BYTES", "RemoteFilesAdapter", "link_observation",
     ),
     "hubofhubs.world.tools.interface": (
         "Tooling",
@@ -1053,6 +1090,9 @@ NAMES = {
     ),
     "hubofhubs.world.tools.web_search.gemini": (
         "GeminiGroundingBackend",
+    ),
+    "hubofhubs.world.tools.web_search.google_link_reader": (
+        "GoogleLinkConfig", "GoogleLinkReader", "GoogleReadError", "KIND_DOC", "KIND_FILE", "KIND_FOLDER", "KIND_FORM", "KIND_SHEET", "KIND_SLIDES", "ReadOnlyGoogleClient", "build_link_reader", "is_allowed_read_url", "parse_google_link", "sheet_orientation",
     ),
     "hubofhubs.world.tools.web_search.interface": (
         "SearchBackend",

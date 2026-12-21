@@ -8,7 +8,7 @@
 
 ### hprob-each-system-operation-is-wired-by-hand
 
-<!-- esoi-base: name=f4ab81c4 description=c74cdb2f who_has_it=6b960c62 significance=8e9d7a1d impediment=671f31a2 workarounds=e0253512 solution_ids=dbb129a2 ideal_ids=218dc476 parent_problem_ids=64e5f6f4 -->
+<!-- esoi-base: name=f4ab81c4 description=c74cdb2f who_has_it=6b960c62 significance=8e9d7a1d impediment=671f31a2 workarounds=e0253512 solution_ids=882a2e8a ideal_ids=218dc476 parent_problem_ids=64e5f6f4 -->
 
 **Name:** System operations wired by hand
 
@@ -24,6 +24,7 @@
 
 **Solution ids:**
 - [operate-connected-systems](#operate-connected-systems) (Operate connected systems)
+- [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
 
 **Ideal ids:**
 - [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
@@ -105,6 +106,69 @@
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Selected.
 
+### read-from-a-connected-source
+
+<!-- esoi-base: name=abfdf61e approach=6da85b05 purpose=419ea7c5 description=865c6938 out_of_scope=83e47551 measures_of_success=3bc8f942 milestones=d085cf52 tags=51262688 parameters=4df89364 inputs=766ba46f outputs=0f1876bc effects=2852daab usage_notes=adb56897 application_question=9043c0ce problem_ids=1b140d9f ideal_ids=218dc476 metric_ids=c32010bf implementations=52ee760d interface_name=e848439e selected=3d7db37d authoritative_metric_id=c32010bf milestones_sentence=d4e711e2 -->
+
+> Chosen now: [Local File Tree Reader](#read-from-a-connected-sourcefiles) (it is the one selected).
+
+**Name:** Read from a connected source
+
+**Approach:** Read one connected source through a shared vocabulary of read-a-part, search-by-pattern, query and discovery, with the credentials and settings handed in as data, and report what was found or why it could not be read.
+
+**Purpose:** Ground an answer in the material of a system the AI is connected to.
+
+**Description:** One alternative per kind of source: a folder of files, a file server on another machine, a chat workspace, a notes database or a drive of documents. Each only reads, never raises, and returns observations the planner can cite.
+
+**Out of scope:** Writing to a source (Operate connected systems does that), choosing which sources a request needs (Context Retriever and the Planner do that), storing cards (Card Store) and reading the public web (Search the web).
+
+**Measures of success:** The offline conformance cases of each source pass: reads and searches stay inside the source, a credential is never printed, and a failure comes back as an error observation.
+
+**Milestones:**
+- reads-stay-in-the-source [metric=metric-read-connected-sources@tier-2]
+  - **Sentence:** Reads and searches stay inside the source, no credential is printed and a failure comes back as an error observation (authoritative metric metric-read-connected-sources).
+
+**Tags:** consumer-provided
+
+**Parameters:** token_provider (how the source's access token is obtained, a constructor argument), settings (limits and skip folders, handed in as data)
+
+**Inputs:** request (a read of a part, a pattern to find or a structured lookup)
+
+**Outputs:** observation (what was found, with where it came from)
+
+**Effects:** reads_only (reads of the source; no writes)
+
+**Usage notes:** Call hubofhubs.run('read-from-a-connected-source', ...) or build the arm with its settings and credentials; a consumer merges several sources with its own composite.
+
+**Application question:** Which of your connected systems may your assistant read, and with whose access?
+
+**Problem ids:**
+- [hprob-each-system-operation-is-wired-by-hand](#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)
+- [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
+
+**Ideal ids:**
+- [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+
+**Metric ids:**
+- [metric-read-connected-sources](#metric-for-read-from-a-connected-source)
+
+**Implementations:**
+- [files](#read-from-a-connected-sourcefiles) (Local File Tree Reader)
+- [remote_files_adapter](#read-from-a-connected-sourceremote_files_adapter) (Remote File Server Reader)
+- [google_chat](#read-from-a-connected-sourcegoogle_chat) (Chat Conversation Reader)
+- [google_drive](#read-from-a-connected-sourcegoogle_drive) (Drive Document Reader)
+- [notion](#read-from-a-connected-sourcenotion) (Notion Database Reader)
+
+**Interface name:** SourceReading
+
+**Selected:** [files](#read-from-a-connected-sourcefiles) (Local File Tree Reader)
+
+**Authoritative metric id:** [metric-read-connected-sources](#metric-for-read-from-a-connected-source)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge.
+
 ## Implementations
 
 ### operate-connected-systems:mcp_operations
@@ -123,6 +187,101 @@
 - [hubofhubs/world/tools/connected_system_operations/mcp_operations.py](mcp_operations.py)
 
 **Solution id:** [operate-connected-systems](#operate-connected-systems) (Operate connected systems)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:files
+
+<!-- esoi-base: name=4e825896 description=49778f25 advantages=617efe8e disadvantages=b27f224e artifacts=f88aef6b solution_id=0c36fe9c -->
+
+**Name:** Local File Tree Reader
+
+**Description:** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
+
+**Advantages:** Fast, dependency-free and strictly read-only, with a hard boundary that a write side can share, so there is one implementation of containment.
+
+**Disadvantages:** Keyword and regex only, so a paraphrase misses. Huge trees return partial hits when the time budget runs out.
+
+**Artifacts:**
+- [hubofhubs/world/tools/file_reading/files_adapter.py](../file_reading/files_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:remote_files_adapter
+
+<!-- esoi-base: name=7c29fb96 description=cc9377cd advantages=010a2642 disadvantages=e5f5d1f2 artifacts=604b6fdd solution_id=0c36fe9c -->
+
+**Name:** Remote File Server Reader
+
+**Description:** Reads files on another machine through a file-serving endpoint using the planner's ordinary file vocabulary, namespaced by alias. It refuses names without its alias before any network call, does not follow redirects, caps response size and never leaks the access token in errors.
+
+**Advantages:** Extends the same read vocabulary to other machines with safe failure and no credential leakage, and search results can be pasted straight into a read.
+
+**Disadvantages:** Every search costs a network round trip and so must be scoped. It depends on the remote server being reachable and, like the local reader, matches by pattern rather than meaning.
+
+**Artifacts:**
+- [hubofhubs/world/tools/file_reading/remote_files_adapter.py](../file_reading/remote_files_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:google_chat
+
+<!-- esoi-base: name=cca0e7ba description=c8d53387 advantages=7392c8dc disadvantages=a158ce3e artifacts=341bb92b solution_id=0c36fe9c -->
+
+**Name:** Chat Conversation Reader
+
+**Description:** Lists spaces, pulls recent messages and groups them into conversations by thread or space, exposing them through read, search and query, with optional pre-flight assembly. Auth is injected and failures come back as error observations.
+
+**Advantages:** Lets answers draw on discussion that never reached a document, and supports incremental fetch of messages since a point in time.
+
+**Disadvantages:** Chat is noisy, so relevance depends on good scoping, and it needs a delegated-access service identity. Reading is bounded by what the credential may see.
+
+**Artifacts:**
+- [hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py](google_chat_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:google_drive
+
+<!-- esoi-base: name=c1bd15fd description=b3f3cbc0 advantages=f5dc7f13 disadvantages=1aea6a74 artifacts=867cea89 solution_id=0c36fe9c -->
+
+**Name:** Drive Document Reader
+
+**Description:** Lists folders and reads file text from a workspace drive (documents, sheets, PDFs, plain text) through the standard retrieval surface, with injected auth and lazy PDF support. Unsupported types and permission errors return error observations.
+
+**Advantages:** Brings shared documents into the planner's reach without copying them, and failures never break the loop.
+
+**Disadvantages:** Drive offers no search here, so the policy is to list and read, which scales poorly on large folders. PDF text depends on an optional package.
+
+**Artifacts:**
+- [hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py](google_drive_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:notion
+
+<!-- esoi-base: name=6efb4e38 description=3307ea40 advantages=8f4ddf3f disadvantages=ee5b7514 artifacts=89ae36f5 solution_id=0c36fe9c -->
+
+**Name:** Notion Database Reader
+
+**Description:** A read-only adapter over a configured set of Notion databases: list them, query rows with simple filters, read a page's properties and bounded block text, and search across rows. Auth is injected, only configured databases may be read, and only reads can be sent.
+
+**Advantages:** Two locks make it incapable of writing, and it grounds answers in structured team records the other sources do not hold.
+
+**Disadvantages:** Locates rows by title and properties rather than body text, so content inside a page is hard to find. It depends on a pinned API version and the integration's access.
+
+**Artifacts:**
+- [hubofhubs/world/tools/connected_system_operations/notion_adapter.py](notion_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
@@ -166,3 +325,41 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters, Command.
+
+### Metric for Read from a connected source
+
+<!-- esoi-base: purpose=ef98ec9e limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c solution_ids=0c36fe9c measuring_solution_ids=ef3edf3e ideal_ids=218dc476 command=9b08f168 parent_metric_ids=dccdef10 -->
+
+**Metric id:** metric-read-connected-sources · **Measures:** [read-from-a-connected-source](#read-from-a-connected-source)
+
+**Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+
+**Purpose:** Conformance cases written here over fake servers and temporary folders: reads and searches stay inside the source, no credential is printed, a failure is an error observation. Cannot see: the live services themselves (a live check needs real credentials).
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:** offline [sample=full | real=no | gate=all-pass | tier=2]
+
+**Solution ids:**
+- [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+**Measuring solution ids:**
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Ideal ids:**
+- [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
+
+**Command:** python3 -m pytest hubofhubs/world/tools/file_reading/tests hubofhubs/world/tools/connected_system_operations/tests/test_notion_adapter.py hubofhubs/world/tools/connected_system_operations/tests/test_google_drive_adapter.py
+
+**Parent metric ids:**
+- [metric-the-tools](../../SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.

@@ -602,6 +602,16 @@
    "folder_reader": "hubofhubs.world.tools.file_reading.read_files"
   }
  },
+ "read-from-a-connected-source": {
+  "default": "files",
+  "modules": {
+   "files": "hubofhubs.world.tools.file_reading.files_adapter",
+   "google_chat": "hubofhubs.world.tools.connected_system_operations.google_chat_adapter",
+   "google_drive": "hubofhubs.world.tools.connected_system_operations.google_drive_adapter",
+   "notion": "hubofhubs.world.tools.connected_system_operations.notion_adapter",
+   "remote_files_adapter": "hubofhubs.world.tools.file_reading.remote_files_adapter"
+  }
+ },
  "remember-across-requests": {
   "default": "file_recall",
   "evidence": {

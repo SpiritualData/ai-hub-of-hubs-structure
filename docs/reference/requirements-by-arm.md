@@ -22,6 +22,7 @@ at the repository root.
 | Apply changes to ESOI specifications, Append to Description (`apply-changes-to-esoi-specifications:append_to_description`) | none | none | none | none | no |
 | Apply changes to ESOI specifications, Record Field Edit (`apply-changes-to-esoi-specifications:record_field_edit`) | none | none | none | none | no |
 | Assemble the whole hub, One-Call Assembly of the Whole Hub (`assemble-the-whole-hub:zero_config`) | none | none | none | none | no |
+| Brief a worker session, Recorded Lines (`brief-a-worker-session:recorded_lines`) | none | none | none | none | no |
 | Bring in public science, OpenAlex Keyword Search (`bring-in-public-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Bring in public science, OpenAlex Keywords, Rule Rewrite (`bring-in-public-science:openalex_keywords`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
 | Bring in public science, OpenAlex Keywords, Model Rewrite (`bring-in-public-science:openalex_keywords_model`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
@@ -80,7 +81,9 @@ at the repository root.
 | Find relevant solutions, Records Index (`find-relevant-solutions:records_index`) | none | none | none | none | no |
 | Find relevant solutions, Records Index, Then a Cheap Model (`find-relevant-solutions:records_then_model`) | none | none | none | none | no |
 | Fit the hub to a system, The Body (`fit-the-hub-to-a-system:body`) | none | none | none | none | no |
+| Form a prompt from its solution, Records Render (`form-a-prompt-from-its-solution:records_render`) | none | none | none | none | no |
 | Gate a piece before it is handed on, Risk Report Then Judgment (`gate-a-piece-before-it-is-handed-on:risk_then_judgment`) | none | none | none | none | no |
+| Get the data for named slots, Threaded Suppliers (`get-the-data-for-named-slots:threaded_suppliers`) | none | none | none | none | no |
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`give-the-ai-a-systems-internal-context:composition`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`ground-conversations-in-structure:none`) | none | none | none | none | no |
 | Ground conversations in structure, Structure Move (`ground-conversations-in-structure:structure_move`) | none | none | none | none | no |
@@ -106,6 +109,7 @@ at the repository root.
 | Match requests to labeled examples, One Nearest Example (`match-requests-to-labeled-examples:nearest_example`) | none | none | none | none | no |
 | Match requests to labeled examples, Vote of the Nearest Three (`match-requests-to-labeled-examples:voted_examples`) | none | none | none | none | no |
 | Merge context into one view, Merge into One Labelled View (`merge-context-into-one-view:one_view`) | none | none | none | none | no |
+| Migrate a prompt to a solution, Accounted Gate (`migrate-a-prompt-to-a-solution:accounted_gate`) | none | none | none | none | no |
 | Offer steps that similar requests needed, Paths Matched by Meaning (`offer-steps-that-similar-requests-needed:matched_paths`) | none | none | none | none | no |
 | Offer steps that similar requests needed, No Pathway (`offer-steps-that-similar-requests-needed:no_pathway`) | none | none | none | none | no |
 | Offer steps that similar requests needed, Strengthened Paths (`offer-steps-that-similar-requests-needed:strengthened_paths`) | none | none | none | none | no |
@@ -126,7 +130,13 @@ at the repository root.
 | Propose cards from files, One Card per File (`propose-cards-from-files:per_file_symbols`) | none | none | none | none | no |
 | Propose cards from files, Topic Cards Replay (`propose-cards-from-files:topic_cards_replay`) | none | none | none | none | no |
 | Provide local file context, Folder View and Card Builder, Called as They are Selected (`provide-local-file-context:composition`) | none | none | none | none | no |
+| Rate a prompt solution, Checks Then Tier One (`rate-a-prompt-solution:checks_then_tier_one`) | none | none | none | none | no |
 | Read files within a folder, Folder Reader (`read-files-within-a-folder:folder_reader`) | none | none | none | none | no |
+| Read from a connected source, Local File Tree Reader (`read-from-a-connected-source:files`) | none | none | none | none | no |
+| Read from a connected source, Chat Conversation Reader (`read-from-a-connected-source:google_chat`) | none | none | none | none | no |
+| Read from a connected source, Drive Document Reader (`read-from-a-connected-source:google_drive`) | none | none | `pypdf` via extra `pages` (optional) | none | no |
+| Read from a connected source, Notion Database Reader (`read-from-a-connected-source:notion`) | none | none | none | none | no |
+| Read how sure a person is from their words, Formed Prompt (`read-how-sure-a-person-is-from-their-words:formed_prompt`) | none | none | none | none | no |
 | Remember across requests, Card Store Recall (`remember-across-requests:card_store_recall`) | none | none | none | none | no |
 | Remember across requests, File Recall (`remember-across-requests:file_recall`) | none | none | none | none | no |
 | Remember across requests, Recent Window (`remember-across-requests:recent_window`) | none | none | none | none | no |
@@ -204,6 +214,7 @@ at the repository root.
 | Search the web, SearXNG Metasearch (`search-the-web:searxng`) | `SEARXNG_URL` | none | `httpx` via extra `web` | service SearXNG (`SEARXNG_URL`) | no |
 | Search the web, Serper Google Search (`search-the-web:serper`) | none | Serper (`SERPER_API_KEY`) | `httpx` via extra `web` | none | no |
 | Search the web, Tavily Search API (`search-the-web:tavily`) | none | Tavily (`TAVILY_API_KEY` or `WEB_SEARCH_API_KEY`) | `httpx` via extra `web` | none | no |
+| Select knowledge for a slot, Direct Then Ranked Knowledge (`select-knowledge-for-a-slot:direct_then_ranked`) | none | none | none | none | no |
 | Send model calls through one path, Model Plumbing (`send-model-calls-through-one-path:model_plumbing`) | none | none | none | none | no |
 | Show which solutions the AI works on, Agents Arranged by Solution, Records Read on Request (`show-which-solutions-the-ai-works-on:event_tree`) | none | none | none | none | no |
 | Signal risks before risky steps, Consent Gate (`signal-risks-before-risky-steps:consent_gate`) | none | none | none | none | no |
@@ -235,6 +246,7 @@ at the repository root.
 | Watch the structure, Best Tier Call (`watch-the-structure:best_tier_call`) | none | none | none | none | no |
 | Watch the structure, Findings Only (`watch-the-structure:findings_only`) | none | none | none | none | no |
 | Work with the AI during a session, AI Session Experience (`work-with-the-ai-during-a-session:ai_session_experience`) | none | none | none | none | no |
+| Write a prompt solution spec, Formed Prompt (`write-a-prompt-solution-spec:formed_prompt`) | none | none | none | none | no |
 | Write the response, Cited Results (`write-the-response:cited_results`) | none | none | none | none | no |
 | Write the response, Model Synthesis (`write-the-response:model_synthesis`) | none | none | none | none | no |
 
