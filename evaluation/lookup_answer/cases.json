@@ -45,6 +45,17 @@
   "answer": "National Snaffle Bit Association"
  },
  {
+  "id": "simpleqa-0460",
+  "area": "Science and technology",
+  "question": "Who was the recipient of the ISCB Accomplishment by a Senior Scientist Award in 2018?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/ISCB_Senior_Scientist_Award",
+   "https://www.iscb.org/iscb-awards/accomplishment-senior-scientist-award",
+   "https://www.iscb.org/iscb-awards/3494"
+  ],
+  "answer": "Ruth Nussinov"
+ },
+ {
   "id": "simpleqa-0599",
   "area": "Other",
   "question": "Who received an honorable mention at the 1996 Frank and Brennie Morgan Prize for Outstanding Research in Mathematics by an Undergraduate Student?",
@@ -65,6 +76,53 @@
    "http://www.kalingafoundationtrust.com/website/kalinga-prize-for-the-popularization-of-science.htm"
   ],
   "answer": "Konrad Lorenz"
+ },
+ {
+  "id": "simpleqa-0668",
+  "area": "Video games",
+  "question": "What is Vergil's battle quote about bedtime when he stabs the player playing as Nero in Devil May Cry 5?",
+  "gold_urls": [
+   "https://devilmaycry.fandom.com/wiki/Vergil/Quotes",
+   "https://www.youtube.com/watch?v=QcAmtUQDkRo",
+   "https://www.youtube.com/watch?v=a59vvygPjBE",
+   "https://www.youtube.com/watch?v=pzn7ASjlLqo"
+  ],
+  "answer": "It's past your bedtime"
+ },
+ {
+  "id": "simpleqa-0690",
+  "area": "Other",
+  "question": "In which year was a replacement pink donut with sprinkles sculpture unveiled in Springfield, New Zealand following arson?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Springfield_Doughnut\n\nhttps://www.bachcare.co.nz/blog/simpsons-donut-springfield-nz/",
+   "https://en.wikipedia.org/wiki/Springfield_Doughnut#History",
+   "https://www.atlasobscura.com/places/springfield-doughnut",
+   "https://www.bachcare.co.nz/blog/simpsons-donut-springfield-nz/"
+  ],
+  "answer": "2012"
+ },
+ {
+  "id": "simpleqa-0741",
+  "area": "Art",
+  "question": "What city was Richard Serra in when he created his work \"To Lift\"?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Richard_Serra",
+   "https://www.moma.org/artists/5349#works",
+   "https://www.dailyartmagazine.com/sculptures-richard-serra/",
+   "https://www.tate.org.uk/research/tate-papers/08/richard-serra-case-study"
+  ],
+  "answer": "New York"
+ },
+ {
+  "id": "simpleqa-0865",
+  "area": "Other",
+  "question": "What is the full name of the Ugandan woman who had given birth to 44 children by the age of 36?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Mariam_Nabatanzi",
+   "https://au.news.yahoo.com/mum-who-has-given-birth-to-44-kids-banned-from-having-more-babies-040813432.html?guccounter=1&guce_referrer=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8&guce_referrer_sig=AQAAAB8eQlD1Fl16t310padn7t1wIkDBlog1nNphqyrmvGlpDKFBB9p2if8QPVeD-8x6yA8FXKp6ph5U3JxvBUizX6Hhk-IFSW47gxr1Cr5SeY-N9yYEvV-nO6NMZOHx3xr7oCJPNkUMjTqBX3hFddRGtqxH-IUC3bhxW-IrbzAR7iB9#:~:text=Mariam%20Nabatanzi%20gave%20birth%20to,their%20surviving%2038%20children%20alone.",
+   "https://www.news18.com/buzz/meet-mama-uganda-the-woman-who-gave-birth-to-44-children-by-the-age-of-40-7517803.html"
+  ],
+  "answer": "Mariam Nabatanzi Babirye"
  },
  {
   "id": "simpleqa-0871",
@@ -99,6 +157,28 @@
    "https://web.archive.org/web/20100102091005/http://members.ift.org:80/IFT/Awards/AchievmentAwards/AwardWinners/pastawardwinners.htm"
   ],
   "answer": "Aaron Brody"
+ },
+ {
+  "id": "simpleqa-1247",
+  "area": "Science and technology",
+  "question": "What is the weight of the Sputnik 6 spacecraft in kilograms?",
+  "gold_urls": [
+   "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1960-017A",
+   "https://nextspaceflight.com/launches/details/1228",
+   "https://en.wikipedia.org/wiki/Korabl-Sputnik_3"
+  ],
+  "answer": "4,563"
+ },
+ {
+  "id": "simpleqa-1276",
+  "area": "Art",
+  "question": "In what year did Sir William Beechey (British Portraitist) retire to Hampstead?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/William_Beechey",
+   "https://www.nga.gov/collection/artist-info.900.html",
+   "https://www.anticstore.art/77559P"
+  ],
+  "answer": "1836"
  },
  {
   "id": "simpleqa-1303",
@@ -174,7 +254,7 @@
  {
   "id": "simpleqa-1880",
   "area": "Geography",
-  "question": "What year was the municipality of Paya, Boyac\u00e1, Colombia, founded?",
+  "question": "What year was the municipality of Paya, Boyacá, Colombia, founded?",
   "gold_urls": [
    "https://en.wikipedia.org/wiki/Paya,_Boyac%C3%A1",
    "https://en.wikipedia.org/wiki/Paya,_Boyac%C3%A1#:~:text=Before%20the%20Spanish%20conquest%20in,founded%20on%20September%2014%2C%201600.",
@@ -225,5 +305,381 @@
    "https://ias.hkust.edu.hk/news-media/news/prof-evelyn-hu-receives-the-2021-ieeerse-james-clerk-maxwell-medal"
   ],
   "answer": "Evelyn Lynn Hu"
+ },
+ {
+  "id": "simpleqa-2070",
+  "area": "History",
+  "question": "What did CSA Brigadier General James Lusk Alcorn denounce as \"a cancer upon the body of the nation\"?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/James_L._Alcorn",
+   "https://www.politico.com/story/2007/02/this-day-on-capitol-hill-february-23-002845",
+   "https://historybynicklin.wordpress.com/reconstruction-in-mississippi/"
+  ],
+  "answer": "slavery"
+ },
+ {
+  "id": "simpleqa-2136",
+  "area": "Science and technology",
+  "question": "Name the enzyme that has an enzyme commission number of 3.1.4.2.",
+  "gold_urls": [
+   "https://www.sigmaaldrich.com/IN/en/technical-documents/technical-article/protein-biology/enzyme-activity-assays/enzyme-commission-numbers",
+   "https://www.sigmaaldrich.com/ZA/en/technical-documents/technical-article/protein-biology/enzyme-activity-assays/enzyme-commission-numbers",
+   "https://en.wikipedia.org/wiki/List_of_EC_numbers_(EC_3)",
+   "https://iubmb.qmul.ac.uk/enzyme/EC3/1/4/2.html"
+  ],
+  "answer": "Glycerophosphocholine phosphodiesterase"
+ },
+ {
+  "id": "simpleqa-2225",
+  "area": "Sports",
+  "question": "Who was the first president of the Pakistan Cycling Federation?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Pakistan_Cycling_Federation",
+   "http://pcf.com.pk/",
+   "https://dastaangoi.substack.com/p/your-weekly-stories-from-pakistan-213"
+  ],
+  "answer": "Muhammad Ali Jinnah"
+ },
+ {
+  "id": "simpleqa-2244",
+  "area": "TV shows",
+  "question": "What was the original name of the show that conductor David Randolph hosted on the radio station WNYC?",
+  "gold_urls": [
+   "https://archives.nypl.org/mus/18559",
+   "https://en.wikipedia.org/wiki/David_Randolph",
+   "https://www.wnyc.org/story/137912-david-randolph-the-father-of-weekly-thematic-music-programming/",
+   "https://archives.nypl.org/mus/18559#:~:text=He%20began%20his%2033%20year,on%20the%20Columbia%20Broadcasting%20System."
+  ],
+  "answer": "Music for the Connoisseur"
+ },
+ {
+  "id": "simpleqa-2318",
+  "area": "Politics",
+  "question": "In which month and year was Somnath Bharti involved in the campaign against Kapil Sibal's alleged interference in the Joint Entrance Examination process for admission to the Indian Institutes of Technology?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Somnath_Bharti",
+   "https://en.wikipedia.org/wiki/Somnath_Bharti#Activism",
+   "https://www.elections.in/political-leaders/somnath-bharti.html",
+   "https://somnathbharti.com/bio/early-life-and-background/"
+  ],
+  "answer": " June 2012"
+ },
+ {
+  "id": "simpleqa-2415",
+  "area": "History",
+  "question": "In what year did Jacob Pieter Den Hartog become Professor Emeritus upon his retirement from the Massachusetts Institute of Technology?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Jacob_Pieter_Den_Hartog",
+   "https://archivesspace.mit.edu/repositories/2/resources/897"
+  ],
+  "answer": "1967"
+ },
+ {
+  "id": "simpleqa-2516",
+  "area": "Art",
+  "question": "What was the first and last name of the Swiss painter who murdered his landlady, Anne King?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Th%C3%A9odore_Gardelle",
+   "https://en.wikipedia.org/wiki/Th%C3%A9odore_Gardelle#cite_note-2",
+   "https://books.google.sc/books?printsec=frontcover&dq=related:LCCN2006584856&id=DnY0AQAAMAAJ&output=text"
+  ],
+  "answer": "Théodore Gardelle"
+ },
+ {
+  "id": "simpleqa-2621",
+  "area": "Art",
+  "question": "On what day, month, and year did Ignaz Alberti, an Austrian illustrator, engraver, and book printer, die?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Ignaz_Alberti",
+   "https://playback.fm/person/ignaz-alberti",
+   "https://www.wikidata.org/wiki/Q16198987"
+  ],
+  "answer": "31 August 1794"
+ },
+ {
+  "id": "simpleqa-2698",
+  "area": "Other",
+  "question": "In which year did Zhuo Qun Song get a perfect score at the IMO (International Mathematical Olympiad)?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/International_Mathematical_Olympiad",
+   "https://en.wikipedia.org/wiki/Zhuo_Qun_Song",
+   "http://www.imo-official.org/participant_r.aspx?id=19624",
+   "https://www.exeter.edu/news/alex-song-15-breaks-imo-record-five-golds"
+  ],
+  "answer": "2015"
+ },
+ {
+  "id": "simpleqa-2729",
+  "area": "Art",
+  "question": "Who was the first fashion designer to stream a runway show online?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Helmut_Lang_(artist)\n\n\nhttps://www.highsnobiety.com/tag/helmut-lang/",
+   "https://theaficionados.com/journal/makers/helmut-lang#:~:text=During%20his%20time%20in%20New,his%20revolutionary%20approach%20to%20fashion.",
+   "https://icon.ink/articles/helmut-lang-first-to-stream-runway-fall-winter-1998/",
+   "https://www.vogue.com/article/from-the-archives-helmut-lang-technology"
+  ],
+  "answer": "Helmut Lang"
+ },
+ {
+  "id": "simpleqa-2942",
+  "area": "Sports",
+  "question": "Who won the second set in the match between Jaume Munar and Stefanos Tsitsipas in the 2020 French Open Men's Singles?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/2020_French_Open_%E2%80%93_Men%27s_singles#Section_4",
+   "https://www.eurosport.com/tennis/roland-garros-men/2020/live-jaume-munar-stefanos-tsitsipas_mtc1195528/live-commentary.shtml",
+   "https://en.wikipedia.org/wiki/2020_French_Open_%E2%80%93_Men%27s_singles",
+   "https://www.reuters.com/article/sports/tsitsipas-survives-first-round-scare-in-five-set-win-over-munar-idUSKBN26L0G7/"
+  ],
+  "answer": "Jaume Munar"
+ },
+ {
+  "id": "simpleqa-2962",
+  "area": "Music",
+  "question": "In what year did conductor David Randolph marry Mildred Greenberg?",
+  "gold_urls": [
+   "https://archives.nypl.org/mus/18559",
+   "https://archives.nypl.org/mus/18559#overview",
+   "https://www.bach-cantatas.com/Bio/Randolph-David.htm",
+   "https://archives.nypl.org/admin/collections/1447#description"
+  ],
+  "answer": "1948"
+ },
+ {
+  "id": "simpleqa-2996",
+  "area": "Sports",
+  "question": "What team drafted Sonny Wade in 1969?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Emory_and_Henry_College",
+   "https://hof.ehc.edu/members/jesse-h-sonny-wade-jr/"
+  ],
+  "answer": "The Philadelphia Eagles"
+ },
+ {
+  "id": "simpleqa-3031",
+  "area": "Science and technology",
+  "question": "By which year was nitrous oxide the largest ozone-depleting substance (ODS) emitted through human activities?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Ozone_layer",
+   "https://www.sciencedaily.com/releases/2009/08/090827141344.htm",
+   "https://www.science.org/cms/asset/48f20a35-fe6d-4d0d-8bc4-fc605aea13b7/pap.pdf",
+   "https://pubmed.ncbi.nlm.nih.gov/19713491/"
+  ],
+  "answer": "2009"
+ },
+ {
+  "id": "simpleqa-3077",
+  "area": "Science and technology",
+  "question": "In what year did Dr. Paris Pismis found the astrophysics program at the National Autonomous University of Mexico?",
+  "gold_urls": [
+   "https://blogs.loc.gov/headlinesandheroes/2024/03/eclipsed-no-more-women-astronomers-you-should-know/",
+   "https://blogs.loc.gov/headlinesandheroes/2024/03/eclipsed-no-more-women-astronomers-you-should-know/#:~:text=Dr.,National%20Autonomous%20University%20of%20Mexico.",
+   "https://thisweekinarmenianhistory.blogspot.com/2017/01/birth-of-paris-marie-pishmish-january.html"
+  ],
+  "answer": "1955 "
+ },
+ {
+  "id": "simpleqa-3087",
+  "area": "Other",
+  "question": "What high school did Rodney Alcala graduate from?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Rodney_Alcala",
+   "https://prezi.com/occfzdufg_-y/rodney-alcala/",
+   "https://www.dailybreeze.com/2011/01/27/southland-serial-killer-alcala-linked-to-new-york-killings/"
+  ],
+  "answer": "Montebello High School"
+ },
+ {
+  "id": "simpleqa-3095",
+  "area": "Other",
+  "question": "How many spider monkeys escaped their enclosure at Orana Park in Christchurch, New Zealand, in November 2014?",
+  "gold_urls": [
+   "https://www.stuff.co.nz/the-press/10727195/Five-monkeys-escape-Orana-Park",
+   "https://www.stuff.co.nz/the-press/10727195/Five-monkeys-escape-Orana-Park#:~:text=Anderson%20said%20spider%20monkeys%20were,of%20them%20left%20the%20enclosure.",
+   "https://natlib.govt.nz/records/35326798?search%5Bil%5D%5Bsubject%5D=Orana+Park+Wildlife+Trust&search%5Bpath%5D=items",
+   "https://www.nzherald.co.nz/nz/child-climbed-barrier-to-pat-cheetah/JOI4ZAHOZLGH2QPRJBJMRA227M/"
+  ],
+  "answer": "5"
+ },
+ {
+  "id": "simpleqa-3114",
+  "area": "Science and technology",
+  "question": "What were the month and year when Telegram announced that the app had 60 million active users and delivered 12 billion daily messages?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Telegram_(software)",
+   "https://en.wikipedia.org/wiki/Telegram_(software)#:~:text=In%20September%202015%2C%20Telegram%20announced,delivering%2015%20billion%20messages%20daily.",
+   "https://sites.google.com/view/telegram-messenger--beldalls3",
+   "https://medium.com/@vaishnavmadhusoodanan/a-product-tear-down-on-telegram-b8869c3006f2"
+  ],
+  "answer": "September 2015."
+ },
+ {
+  "id": "simpleqa-3193",
+  "area": "Geography",
+  "question": "According to the 2011 census of India, after Hindi, which is the second fastest growing language of India, followed by Meitei (Manipuri) in third place and Bengali in fourth place?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Kashmiri_language",
+   "https://en.wikipedia.org/wiki/Languages_of_India#:~:text=Hindi%20is%20the%20fastest%20growing,the%202011%20census%20of%20India.",
+   "https://www.jagranjosh.com/general-knowledge/list-of-fastest-growing-languages-in-india-other-than-hindi-1708433736-1",
+   "https://commons.wikimedia.org/wiki/File:Fastest_growing_languages_of_India_%E2%80%94_Hindi_(first),_Kashmiri_(second),_Gujarati_%26_Meitei_alias_Manipuri_(third),_Bengali_(fourth)_%E2%80%94_based_on_2011_census_of_India.jpg"
+  ],
+  "answer": " Kashmiri"
+ },
+ {
+  "id": "simpleqa-3252",
+  "area": "Other",
+  "question": "What crime was Pedro López incarcerated for in 1969?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Pedro_L%C3%B3pez_(serial_killer)",
+   "https://www.yahoo.com/entertainment/pedro-lopez-did-monster-andes-082025408.html"
+  ],
+  "answer": "auto theft"
+ },
+ {
+  "id": "simpleqa-3419",
+  "area": "Geography",
+  "question": "What year was the municipality of San Andrés de Cuerquia, Antioquia, Colombia, founded?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/San_Andr%C3%A9s_de_Cuerquia",
+   "https://www.familysearch.org/es/wiki/San_Andr%C3%A9s_de_Cuerquia,_Norte,_Antioquia,_Colombia_-_Genealog%C3%ADa#:~:text=El%20municipio%20de%20San%20Andr%C3%A9s%20de%20Cuerquia%20fue%20creado%20a,13%20de%20junio%20de%201853.",
+   "https://www.colombiaturismoweb.com/DEPARTAMENTOS/ANTIOQUIA/MUNICIPIOS/SAN%20ANDRES%20DE%20CUERQUIA/SAN%20ANDRES%20DE%20CUERQUIA.htm"
+  ],
+  "answer": "1761"
+ },
+ {
+  "id": "simpleqa-3489",
+  "area": "Science and technology",
+  "question": "In what year was *Hemidactylus boavistensis* elevated from a subspecies of *Hemidactylus bouvieri* to a separate species?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Hemidactylus_boavistensis",
+   "https://kids.kiddle.co/Boa_Vista_leaf-toed_gecko#:~:text=It%20had%20long%20been%20considered%20a%20subspecies%20of%20Hemidactylus%20bouvieri%20but%20was%20re%2Delevated%20as%20a%20separate%20species%20in%202008."
+  ],
+  "answer": "2008"
+ },
+ {
+  "id": "simpleqa-3574",
+  "area": "TV shows",
+  "question": "What is the first name and surname of the actress who was the guest star that played the bride named Risa in Ally McBeal Season 3, Episode 1?",
+  "gold_urls": [
+   "https://allymcbeal.fandom.com/wiki/Car_Wash",
+   "https://www.imdb.com/title/tt0510281/?ref_=tt_ch",
+   "https://www.imdb.com/title/tt0510281/characters/nm0585429",
+   "https://allymcbeal.fandom.com/wiki/Risa_Helms"
+  ],
+  "answer": "Tracy Middendorf"
+ },
+ {
+  "id": "simpleqa-3595",
+  "area": "Video games",
+  "question": "Who is the voice actor of Sergeant Waters in the first Call of Duty?",
+  "gold_urls": [
+   "https://www.imdb.com/title/tt0382590/",
+   "https://screenrant.com/call-duty-actors-you-forgot-appeared-voices/#:~:text=Jason%20Statham%20%2D%20Sergeant%20Waters&text=He%20voiced%20Sergeant%20Waters%20in,as%20support%20until%20the%20end.",
+   "https://callofduty.fandom.com/wiki/Waters",
+   "https://www.imdb.com/title/tt0382590/fullcredits?ref_=tt_cl_sm"
+  ],
+  "answer": "Jason Statham"
+ },
+ {
+  "id": "simpleqa-3662",
+  "area": "Science and technology",
+  "question": "What's the DOI of the paper \"Articulatory constraints on stop insertion and elision in consonant clusters\" by Daniel Recasens?",
+  "gold_urls": [
+   "https://www.degruyter.com/document/doi/10.1515/ling.2011.031/html",
+   "https://www.researchgate.net/publication/273072358_Articulatory_constraints_on_stop_insertion_and_elision_in_consonant_clusters",
+   "https://portalrecerca.uab.cat/en/publications/articulatory-constraints-on-stop-insertion-and-elision-in-consona"
+  ],
+  "answer": "DOI:10.1515/ling.2011.031"
+ },
+ {
+  "id": "simpleqa-3678",
+  "area": "Politics",
+  "question": "How many hours of community service was W.V. Grant ordered to perform?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/W._V._Grant#Tax_evasion",
+   "https://en-academic.com/dic.nsf/enwiki/1076425",
+   "https://en.wikipedia.org/wiki/W._V._Grant",
+   "https://www.chicagotribune.com/1996/07/23/tv-minister-sentenced/"
+  ],
+  "answer": "100 hours."
+ },
+ {
+  "id": "simpleqa-3750",
+  "area": "Music",
+  "question": "How many people won the Arab Creativity Oscar before Mishary Alafasy?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Mishari_bin_Rashid_Alafasy",
+   "https://en.wikipedia.org/wiki/Mishari_bin_Rashid_Alafasy#Awards_and_recognition",
+   "https://thecognate.com/shaikh-mishary-bin-rashid-alafasy/",
+   "https://www.tuko.co.ke/facts-lifehacks/celebrity-biographies/503354-who-mishary-rashid-alafasy-wife-children-mosque/"
+  ],
+  "answer": "0"
+ },
+ {
+  "id": "simpleqa-3915",
+  "area": "Sports",
+  "question": "Which team was the first non-European team to enter the Battle of the Nations tournament?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Battle_of_the_Nations_(Medieval_Tournament)",
+   "https://botn.info/botn-story/"
+  ],
+  "answer": "Team Quebec"
+ },
+ {
+  "id": "simpleqa-3922",
+  "area": "Politics",
+  "question": "In which year did Sheikh Abdul Rashid, popularly known as Engineer Rashid (a Kashmiri politician), obtain a Bachelor of Science degree?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Engineer_Rashid",
+   "https://en.wikipedia.org/wiki/Engineer_Rashid#:~:text=Rashid%20obtained%20a%20Bachelor%20of,civil%20engineering%20two%20years%20later.",
+   "https://timesofindia.indiatimes.com/india/tihar-to-parliament-baramulla-mp-rashid-engineers-a-new-identity/articleshow/111522790.cms",
+   "https://theprint.in/opinion/security-code/engineer-rashids-election-victory-shows-kashmiri-secessionism-is-far-from-spent/2117896/"
+  ],
+  "answer": "1988"
+ },
+ {
+  "id": "simpleqa-3947",
+  "area": "Geography",
+  "question": "Which state of India was awarded the international honor for afforestation efforts at COP-28?",
+  "gold_urls": [
+   "https://www.indiatoday.in/environment/story/bihar-afforestation-jal-jeevan-hariyali-abhiyan-cop28-climate-summit-dubai-2471049-2023-12-02",
+   "https://currentaffairs.adda247.com/bihar-garners-international-recognition-at-cop-28-for-afforestation-efforts/",
+   "https://www.thehindu.com/news/national/bihar-receives-global-acclaim-at-cop-28-for-afforestation-initiatives/article67598694.ece"
+  ],
+  "answer": "Bihar"
+ },
+ {
+  "id": "simpleqa-4032",
+  "area": "Politics",
+  "question": "On what date, month, and year was Babar Awan suspended by the PPP, leading to the eventual dismissal of Zulfiqar Ali Bhutto's murder case following a series of hearings at the Supreme Court?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Zulfikar_Ali_Bhutto#Trial_and_execution",
+   "https://en.wikipedia.org/wiki/Zulfikar_Ali_Bhutto",
+   "https://en.wikipedia.org/wiki/Babar_Awan#:~:text=In%202011%2C%20he%20resigned%20as,PPP%20for%20another%20five%20years.",
+   "https://tribune.com.pk/story/372788/sidelined-babar-awan-stripped-of-all-ppp-posts/"
+  ],
+  "answer": "2 May 2012"
+ },
+ {
+  "id": "simpleqa-4206",
+  "area": "Science and technology",
+  "question": "What is the ChemSpider ID of Sitagliptin, an anti-diabetic medication used to treat Type 2 diabetes?",
+  "gold_urls": [
+   "https://www.chemspider.com/Chemical-Structure.3571948.html",
+   "https://www.mahirtech.com/sitagliptin.htm",
+   "https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-Athens_Univ-AU225701"
+  ],
+  "answer": "3571948"
+ },
+ {
+  "id": "simpleqa-4222",
+  "area": "Politics",
+  "question": "On what day, month, and year was Manuleleua Paletasala Tovale appointed Associate Minister for the Prime Minister and Cabinet?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Manuleleua_Paletasala_Tovale",
+   "https://en.wikipedia.org/wiki/Manuleleua_Paletasala_Tovale#:~:text=On%2028%20July%202021%20he,the%20Prime%20Minister%20and%20Cabinet.",
+   "https://dbpedia.org/page/Manuleleua_Paletasala_Tovale",
+   "https://www.samoaobserver.ws/category/samoa/88195"
+  ],
+  "answer": "28 July 2021"
  }
 ]

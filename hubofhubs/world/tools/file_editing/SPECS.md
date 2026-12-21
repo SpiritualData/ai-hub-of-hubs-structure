@@ -224,7 +224,7 @@
 
 ### Metric for Edit files as asked
 
-<!-- esoi-base: purpose=27f56ee4 limitations=13fd8892 cascading_conditionals=652c1745 formula=df28d84c cascading_conditionals_when=22ba423a solution_ids=ce8b3228 measuring_solution_ids=ef2fb41b ideal_ids=38294d4e command=f7d0db51 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: purpose=27f56ee4 limitations=13fd8892 cascading_conditionals=652c1745 formula=df28d84c cascading_conditionals_when=22ba423a solution_ids=ce8b3228 measuring_solution_ids=ef2fb41b ideal_ids=38294d4e command=44258b12 parent_metric_ids=dccdef10 -->
 
 **Metric id:** metric-file-editing · **Measures:** [edit-files-as-asked](#edit-files-as-asked)
 
@@ -269,7 +269,7 @@
 **Ideal ids:**
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
-**Command:** esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl none; esoi run file_edit_apply --impl fast_edit; esoi run file_edit_apply --impl str_replace; esoi run file_edit_apply --impl udiff; esoi run file_edit_apply --impl claude_code_edit; esoi run file_edit_apply --impl none
+**Command:** esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl str_replace; esoi run file_edit_goals --impl udiff; esoi run file_edit_goals --impl claude_code_edit; esoi run file_edit_goals --impl none; esoi run file_edit_apply --impl fast_edit; esoi run file_edit_apply --impl str_replace; esoi run file_edit_apply --impl udiff; esoi run file_edit_apply --impl claude_code_edit; esoi run file_edit_apply --impl none
 
 **Parent metric ids:**
 - [metric-the-tools](../../SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools)
