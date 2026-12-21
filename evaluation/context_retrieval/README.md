@@ -1,6 +1,6 @@
 # context_retrieval
 
-Which retrieval arm shows a task the context it needs and little else? One component, one number: the arms of the `context-retriever` seat
+Which retrieval arm shows a task the context it needs and little else? One component, one number: the arms of the `retrieve-context-within-a-token-budget` seat
 (`hubofhubs/retrieval`) are compared on the same corpus, the same token budget and the same requests, and every arm competes (no arm is
 excluded by a mark; the weakest ones are diagnostic bounds that show what a method adds).
 

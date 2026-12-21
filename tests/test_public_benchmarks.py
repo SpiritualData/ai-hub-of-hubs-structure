@@ -17,9 +17,9 @@ USES = {"metric-input", "run-subset", "run-full", "prior-only", "not-useful"}
 INDEPENDENT = {"yes", "no", "vendor"}
 COVERS = {"yes", "partly", "no"}
 USABLE_PREFIXES = ("yes:", "prior-only:", "no:")
-SEATS_THAT_MUST_APPEAR = ["the-world", "the-subconscious", "the-mind", "the-science",
-                          "response-quality", "file-editing", "connected-system-operations", "delegated-agent-sessions", "nervous-system", "assembler", "learning",
-                          "system-integrity", "hands"]
+SEATS_THAT_MUST_APPEAR = ["bring-in-the-outside-world", "prepare-information-for-the-mind", "plan-and-respond-to-a-request", "bring-in-public-science",
+                          "judge-response-quality", "edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions", "signal-risks-before-risky-steps", "assemble-the-whole-hub", "keep-recommendations-current",
+                          "verify-system-integrity", "make-integrations-accessible-to-the-ai"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 MACHINE_PATH = re.compile(r"(/home/|/Users/|/tmp/|C:\\)")
 ID_LIKE = re.compile(r"[0-9a-f]{24}|qsk_|sk-ant-|teamdec_")      # a database id, an API key or a decision id

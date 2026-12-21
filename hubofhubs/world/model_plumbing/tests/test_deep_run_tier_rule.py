@@ -51,7 +51,7 @@ def test_every_deep_run_role_lands_on_the_cheap_sufficient_tier_by_default():
 
 
 def test_the_constraints_of_the_per_call_roles_are_unchanged():
-    assert TABLE["request_classification"]["tier"] == "fast" and TABLE["response_writing"]["tier"] == "balanced" and TABLE["structure-watch"]["tier"] == "best"
+    assert TABLE["request_classification"]["tier"] == "fast" and TABLE["response_writing"]["tier"] == "balanced" and TABLE["watch-the-structure"]["tier"] == "best"
     assert not set(DEEP) & {r for r, row in TABLE.items() if row["constraint"]}
 
 

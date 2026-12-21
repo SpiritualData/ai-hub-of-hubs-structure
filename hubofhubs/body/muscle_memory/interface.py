@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("muscle-memory", kind="event", entry="recall", example={"request": "what is on my schedule tomorrow?"})
+@solution("answer-requests-with-practiced-operations", kind="event", entry="recall", example={"request": "what is on my schedule tomorrow?"})
 @runtime_checkable
 class Practicing(typing.Protocol):
     """The common operations a system supports and the response each one supports. ``recall`` offers, for a request, the declared operations closest to

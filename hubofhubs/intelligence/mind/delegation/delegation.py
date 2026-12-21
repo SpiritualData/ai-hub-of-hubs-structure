@@ -17,15 +17,15 @@ from hubofhubs.world.science.interface import WorldKnowing
 from hubofhubs.self.role_understanding.interface import RoleUnderstanding
 from hubofhubs.self.role_understanding.hub_description import describe_hub
 
-ROLE = "role-understanding"                   # the hub's own description of itself: a question about the hub is answered from its records, never searched
-READ_ONLY = ("web-search", "the-science", "read-files", ROLE)      # what a representative with no declared authority may use
-SCIENCE = "the-science"
-SEARCH = "web-search"
+ROLE = "define-each-parts-role"                   # the hub's own description of itself: a question about the hub is answered from its records, never searched
+READ_ONLY = ("search-the-web", "bring-in-public-science", "read-files-within-a-folder", ROLE)      # what a representative with no declared authority may use
+SCIENCE = "bring-in-public-science"
+SEARCH = "search-the-web"
 QUERY_LIMIT = 1500      # characters of a request handed to a search: a very long input is cut at a word, the search needs its gist
 # What only enriches an answer. A worker of one of these that cannot run is a result that says so (``unavailable``, with how to enable it), never an error
 # that fails the answer: the hub answers with what it has. Every other category is something the answer depends on, so its failure is an error.
-SUPPORTING = {"web-search": ("web search", "log in to the Claude CLI (run claude once), or set a search key such as SERPER_API_KEY or BRAVE_SEARCH_API_KEY"),
-              "the-science": ("the scholarly search", "check the network connection and try again")}
+SUPPORTING = {"search-the-web": ("web search", "log in to the Claude CLI (run claude once), or set a search key such as SERPER_API_KEY or BRAVE_SEARCH_API_KEY"),
+              "bring-in-public-science": ("the scholarly search", "check the network connection and try again")}
 
 
 def allowed(category: str, authority: Mapping[str, Any]) -> bool:
@@ -71,7 +71,7 @@ def worker_request(category: str, piece: Mapping[str, Any], terms: Sequence[Mapp
         text = with_meanings(text, terms)
     if category == SEARCH and len(text) > QUERY_LIMIT:
         text = text[:QUERY_LIMIT].rsplit(" ", 1)[0]
-    return {"goal": text, "brief": text} if category in ("file-editing", "connected-system-operations", "delegated-agent-sessions") else text
+    return {"goal": text, "brief": text} if category in ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions") else text
 
 
 def files_text(got: Mapping[str, str], limit: int = 6000) -> str:
@@ -81,7 +81,7 @@ def files_text(got: Mapping[str, str], limit: int = 6000) -> str:
 
 def outcome(category: str, got: Any) -> Dict[str, Any]:
     """A worker's return value as the fields every result carries: ``text``, ``items`` and ``met`` (None when the worker does not say)."""
-    if category == "read-files" and isinstance(got, Mapping):      # path to text
+    if category == "read-files-within-a-folder" and isinstance(got, Mapping):      # path to text
         return ({"text": files_text(got), "items": [], "met": True} if got else
                 {"text": "I could not find that file in this folder; check the name and run it again from the folder that holds it.", "items": [], "met": False,
                  "final": True})      # final: the message is the answer, and trying again would find the same
@@ -94,7 +94,7 @@ def outcome(category: str, got: Any) -> Dict[str, Any]:
     return {"text": str(getattr(got, "text", got) or ""), "items": [], "met": None}
 
 
-@implementation("delegation", "to_tools")
+@implementation("delegate-work-with-its-authority", "to_tools")
 class ToTools:
     """Routes a piece to Tools (web search, file editing, connected systems, agent sessions) or to Science for a literature lookup."""
     REQUIRES = ()     # the seats it is handed

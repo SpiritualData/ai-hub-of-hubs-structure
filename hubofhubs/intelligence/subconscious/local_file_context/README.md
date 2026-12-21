@@ -2,11 +2,11 @@
 
 **Purpose:** Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Finding and Preparing Information for the Mind](../README.md) > Provide local file context
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > Provide local file context
 
-Part of [Finding and Preparing Information for the Mind](../README.md)
+Part of [The Subconscious](../README.md)
 
-## [Provide local file context](README.md) (`local-file-context`)
+## [Provide local file context](README.md) (`provide-local-file-context`)
 
 **Approach:** Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
 
@@ -19,9 +19,9 @@ Part of [Finding and Preparing Information for the Mind](../README.md)
 - **Ideals:**
   - **[A working folder is ready as context](SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
 - **Uses:** [Propose cards from files](cards_from_files/README.md), [Choose folder files to show first](folder_view/README.md)
-- **Used by:** [Prepare information for the Mind](../../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("local-file-context", ...)`
-- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("provide-local-file-context", ...)`
+- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](SPECS.md#provide-local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
@@ -47,9 +47,9 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Provide local file context<br/>(local-file-context)"]
-    s1["Propose cards from files<br/>(cards-from-files)"]
-    s2["Choose folder files to show first<br/>(folder-view)"]
+    s0["Provide local file context<br/>(provide-local-file-context)"]
+    s1["Propose cards from files<br/>(propose-cards-from-files)"]
+    s2["Choose folder files to show first<br/>(choose-folder-files-to-show-first)"]
     s1 -->|"cards, changed_card_ids"| s0
     s2 -->|"picks, left_out, pass_over_counts"| s0
 ```
@@ -58,7 +58,7 @@ flowchart LR
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Folder View and Card Builder, Called as They are Selected](SPECS.md#local-file-contextcomposition)** | `local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`flow.py`](flow.py) | selected | [Propose cards from files](cards_from_files/README.md), [Choose folder files to show first](folder_view/README.md) |
+| **[Folder View and Card Builder, Called as They are Selected](SPECS.md#provide-local-file-contextcomposition)** | `provide-local-file-context:composition` | Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files. | [`flow.py`](flow.py) | selected | [Propose cards from files](cards_from_files/README.md), [Choose folder files to show first](folder_view/README.md) |
 
 ## Metrics
 
@@ -76,7 +76,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Finding and Preparing Information for the Mind](../README.md)
+- Intent: [The Subconscious](../README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](cards_from_files/README.md)
 - Down: [hubofhubs/intelligence/subconscious/local_file_context/folder_view](folder_view/README.md)
 - Repository: [top README](../../../../README.md)

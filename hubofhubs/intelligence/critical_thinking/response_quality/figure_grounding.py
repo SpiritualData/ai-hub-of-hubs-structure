@@ -160,7 +160,7 @@ def strip_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     return (result, removed) if result else (str(text or ""), [])
 
 
-@implementation("response-quality", "grounded_figures")
+@implementation("judge-response-quality", "grounded_figures")
 class GroundedFigures:
     """A response holds when every figure in it occurs in the evidence text; ``repair`` drops each sentence that states one that does not."""
     REQUIRES = ()     # pure functions

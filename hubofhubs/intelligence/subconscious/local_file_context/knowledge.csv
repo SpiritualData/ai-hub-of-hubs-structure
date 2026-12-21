@@ -1,2 +1,2 @@
 knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
-k-local-file-context-1,"One general piece of code turns files into AI context: it handles the common file types, and reads the raw data of an unknown extension as text, within a reasonable size limit, since it may simply be text.",lesson,"person:the author, 2026-11-27 (said once)",,,local-file-context,active,,2026-12-17,,
+k-local-file-context-1,"One general piece of code turns files into AI context: it handles the common file types, and reads the raw data of an unknown extension as text, within a reasonable size limit, since it may simply be text.",lesson,"person:the author, 2026-11-27 (said once)",,,provide-local-file-context,active,,2026-12-17,,

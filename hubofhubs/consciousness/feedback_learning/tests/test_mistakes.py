@@ -72,7 +72,7 @@ def test_grouping_puts_the_most_frequent_failing_solution_first():
 
 
 def test_outlets_follow_the_solution_and_kind_and_knowledge_needs_a_recurring_lesson():
-    assert [o["outlet"] for o in outlets({"solution_id": "example-matching", "kind": "declined_then_done"})] == ["example", "metric_case"]
+    assert [o["outlet"] for o in outlets({"solution_id": "match-requests-to-labeled-examples", "kind": "declined_then_done"})] == ["example", "metric_case"]
     assert [o["outlet"] for o in outlets({"solution_id": "sol-a", "kind": "declined_then_done"})] == ["metric_case"]
     one = outlets({"solution_id": "sol-a", "kind": "corrected", "lessons": ["Ask which list only when two exist."]})
     assert [o["outlet"] for o in one] == ["metric_case"]
@@ -142,7 +142,7 @@ def test_parts_fail_closed_on_cannot_tell_an_unknown_part_a_low_sure_or_no_parts
 
 
 def test_groups_and_outlets_key_on_the_part_and_keep_its_solutions():
-    items = [dict(MISTAKE, part_id="quick_path", solution_ids=["muscle-memory", "example-matching"], at="2026-01-01"), dict(MISTAKE, part_id="quick_path", solution_ids=["muscle-memory"], at="2026-01-02")]
+    items = [dict(MISTAKE, part_id="quick_path", solution_ids=["answer-requests-with-practiced-operations", "match-requests-to-labeled-examples"], at="2026-01-01"), dict(MISTAKE, part_id="quick_path", solution_ids=["answer-requests-with-practiced-operations"], at="2026-01-02")]
     group = grouped(items)[0]
-    assert group["part_id"] == "quick_path" and group["count"] == 2 and group["solution_id"] == "muscle-memory"
+    assert group["part_id"] == "quick_path" and group["count"] == 2 and group["solution_id"] == "answer-requests-with-practiced-operations"
     assert [o["outlet"] for o in outlets(group)] == ["example", "metric_case"]

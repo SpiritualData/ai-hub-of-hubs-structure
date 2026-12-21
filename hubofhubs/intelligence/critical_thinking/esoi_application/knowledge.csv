@@ -1,2 +1,2 @@
 knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
-k-esoi-application-1,"When a solution with several parameters is applied, the AI drafts the parameters from the person's answer to the application question and from other context, then lets the person edit them.",lesson,"person:the author, 2026-12-18 (said once)",,,esoi-application,active,,2026-12-18,,
+k-esoi-application-1,"When a solution with several parameters is applied, the AI drafts the parameters from the person's answer to the application question and from other context, then lets the person edit them.",lesson,"person:the author, 2026-12-18 (said once)",,,apply-changes-to-esoi-specifications,active,,2026-12-18,,

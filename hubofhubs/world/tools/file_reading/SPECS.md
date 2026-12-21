@@ -2,123 +2,130 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Using the tools of the outside world](../SPECS.md#tools)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [The Tools](../SPECS.md#tools)
 
 ## Solutions
 
-### read-files
+### read-files-within-a-folder
 
-<!-- esoi-base: name=0aa7047e description=29f0c03a purpose=ae7880f7 approach=1113c411 out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=37188192 outputs=5c9aa054 effects=f44ec15e usage_notes=35a1090b application_question=e4ead3a3 problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 delegates_to=4fe70674 milestones_sentence=a43a464f -->
+<!-- esoi-base: name=fc6c7233 approach=1113c411 purpose=ae7880f7 description=29f0c03a out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=9f6618aa outputs=5121628f effects=f6c56c02 usage_notes=453b3f91 application_question=e4ead3a3 problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 milestones_sentence=a43a464f -->
 
-> Chosen now: [Folder reader](#read-filesfolder_reader) (it is the one selected).
+> Chosen now: [Folder Reader](#read-files-within-a-folderfolder_reader) (it is the one selected).
 
-**Name**: File Reading
+**Name:** Read files within a folder
 
-**Description**: Lists and reads the text files of a folder, never outside it: the world-facing half of working with files that Cards From Files builds on.
+**Approach:** List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
 
-**Purpose**: Read the files a task or a card builder needs, without leaving the folder it was given.
+**Purpose:** Read the files a task or a card builder needs, without leaving the folder it was given.
 
-**Approach**: List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
+**Description:** Lists and reads the text files of a folder, never outside it: the world-facing half of working with files that Cards From Files builds on.
 
-**Out of scope**: Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
+**Out of scope:** Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
 
-**Measures of success**: Read the files a task or a card builder needs, without leaving the folder it was given.
+**Measures of success:** Read the files a task or a card builder needs, without leaving the folder it was given.
 
-**Milestones**:
+**Milestones:**
 - read-files-task [metric=metric-read-files@tier-2]
-  - **Sentence**: Read the files a task or a card builder needs, without leaving the folder it was given. (authoritative metric metric-read-files).
+  - **Sentence:** Read the files a task or a card builder needs, without leaving the folder it was given. (authoritative metric metric-read-files).
 
-**Parameters**: None.
+**Parameters:** None.
 
-**Inputs**: A folder, optionally paths and suffixes.
+**Inputs:**
+- folder (a folder)
+- paths (optionally, paths)
+- suffixes (optionally, suffixes)
 
-**Outputs**: The file paths of a folder, and the text of the files asked for.
+**Outputs:**
+- file_paths (the file paths of a folder)
+- file_texts (the text of the files asked for)
 
-**Effects**: Reads the folder; writes nothing.
+**Effects:** read_only (reads the folder; writes nothing)
 
-**Usage notes**: `hubofhubs.run("read-files", {"root": ".", "paths": []})` reads the text files of a folder.
+**Usage notes:** `hubofhubs.run("read-files-within-a-folder", {"root": ".", "paths": []})` reads the text files of a folder.
 
-**Application question**: What folder should be read, and what kinds of files in it?
+**Application question:** What folder should be read, and what kinds of files in it?
 
-**Problem ids**:
+**Problem ids:**
 - [hprob-each-product-wires-its-own-tools](../SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
 
-**Ideal ids**:
+**Ideal ids:**
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
-**Metric ids**:
-- [metric-read-files](#metric-read-files)
+**Metric ids:**
+- [metric-read-files](#metric-for-read-files-within-a-folder)
 
-**Implementations**:
-- [folder_reader](#read-filesfolder_reader) (Folder reader)
+**Implementations:**
+- [folder_reader](#read-files-within-a-folderfolder_reader) (Folder Reader)
 
-**Interface name**: FileReading
+**Interface name:** FileReading
 
-**Selected**: [folder_reader](#read-filesfolder_reader) (Folder reader)
+**Selected:** [folder_reader](#read-files-within-a-folderfolder_reader) (Folder Reader)
 
-**Authoritative metric id**: [metric-read-files](#metric-read-files)
+**Authoritative metric id:** [metric-read-files](#metric-for-read-files-within-a-folder)
 
-**Delegates to**:
-- [internal-context](../../../body/internal_context/SPECS.md#internal-context) (Internal Context)
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations**: text`.
-
-> Not filled in (add a line such as `**Knowledge**: text` to fill one): Knowledge, Tags, Change driver.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
-### read-files:folder_reader
+### read-files-within-a-folder:folder_reader
 
-<!-- esoi-base: solution_id=60168b97 name=8dd171e9 description=57232df9 advantages=03b9f1b8 disadvantages=706e9005 artifacts=a956bb9f -->
+<!-- esoi-base: name=4e3e2b94 description=57232df9 advantages=03b9f1b8 disadvantages=706e9005 artifacts=a956bb9f solution_id=cf7c5672 -->
 
-**Solution id**: [read-files](#read-files) (File Reading)
+**Name:** Folder Reader
 
-**Name**: Folder reader
+**Description:** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
 
-**Description**: Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
+**Advantages:** Local, free and safe by construction.
 
-**Advantages**: Local, free and safe by construction.
+**Disadvantages:** Local files only.
 
-**Disadvantages**: Local files only.
-
-**Artifacts**:
+**Artifacts:**
 - [hubofhubs/world/tools/file_reading/read_files.py](read_files.py)
 
-> Not filled in (add a line such as `**Uses solution ids**: text` to fill one): Uses solution ids, Sub intent.
+**Solution id:** [read-files-within-a-folder](#read-files-within-a-folder) (Read files within a folder)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
 ## Metrics
 
-### metric-read-files
+### Metric for Read files within a folder
 
-<!-- esoi-base: record=58a5d403 cascading_conditionals=4a64665a cascading_conditionals_when=bd1cb5e1 solution_ids=60168b97 measuring_solution_ids=ef3edf3e parameters=dc34c01f ideal_ids=f52f1be1 command=1bb1cce8 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: purpose=58a5d403 limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c cascading_conditionals_when=bd1cb5e1 solution_ids=cf7c5672 measuring_solution_ids=ef3edf3e ideal_ids=f52f1be1 command=1bb1cce8 parent_metric_ids=dccdef10 -->
 
-**Name**:
+**Metric id:** metric-read-files · **Measures:** [read-files-within-a-folder](#read-files-within-a-folder)
 
-**Purpose**:
+**Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
 
-**Record**: Conformance cases written here over a temporary folder. Cannot see: Local files only; a remote file system is a researched candidate with no arm yet.
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
 
-**Cascading conditionals**:
+**Purpose:** Conformance cases written here over a temporary folder. Cannot see: Local files only; a remote file system is a researched candidate with no arm yet.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
 - offline [sample=full | real=no | gate=all-pass | tier=2]
-  - **When**: hubofhubs/world/tools/file_reading/tests/test_act_read_files.py passes
+  - **When:** hubofhubs/world/tools/file_reading/tests/test_act_read_files.py passes
 
-**Solution ids**:
-- [read-files](#read-files) (File Reading)
+**Solution ids:**
+- [read-files-within-a-folder](#read-files-within-a-folder) (Read files within a folder)
 
-**Measuring solution ids**:
+**Measuring solution ids:**
 - [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
 - [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
 
-**Parameters**: {"measurement-harness": "A case passes when files of a folder are listed and read, a path outside the folder is refused, and what is not text or too large is skipped, over a temporary folder.", "scripted-check": "Promises: list and read inside the folder; refuse a path outside it; skip non-text and too-large files. The script is hubofhubs/world/tools/file_reading/tests/test_act_read_files.py. Held-out scripts, written after the implementation last changed by someone other than its implementer: none recorded yet. A script that involves timing, injected failure or concurrency is repeated and fails if its runs disagree. A clause with no script is reported."}
-
-**Ideal ids**:
+**Ideal ids:**
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
-**Command**: python3 -m pytest hubofhubs/world/tools/file_reading/tests/test_act_read_files.py
+**Command:** python3 -m pytest hubofhubs/world/tools/file_reading/tests/test_act_read_files.py
 
-**Parent metric ids**:
-- [metric-the-tools](../../SPECS.md#metric-the-tools)
+**Parent metric ids:**
+- [metric-the-tools](../../SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools)
 
-> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction**: text`.
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Expiration**: text` to fill one): Expiration.
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.

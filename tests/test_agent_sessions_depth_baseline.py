@@ -204,9 +204,9 @@ def test_the_small_lookup_case_is_offered_by_file_count_and_a_wrong_locker_fails
 def test_the_row_records_sub_agent_use_per_case_for_a_run_that_reports_it():
     from agent_sessions_hard import score as hard
     reply = module("reference").Reply("x")
-    reply.subagent_report = {"offered": ["read-files", "response-quality"], "ran": {"read-files": 2}, "refused": {"general-purpose": 1}}
+    reply.subagent_report = {"offered": ["read-files-within-a-folder", "judge-response-quality"], "ran": {"read-files-within-a-folder": 2}, "refused": {"general-purpose": 1}}
     fields = hard.run_fields(reply)
-    assert fields == {"turns": 1, "subagent_calls": 0, "agents_offered": 2, "subagent_refused": 1, "subagents": "read-files=2"}
+    assert fields == {"turns": 1, "subagent_calls": 0, "agents_offered": 2, "subagent_refused": 1, "subagents": "read-files-within-a-folder=2"}
     assert hard.run_fields(None) == {} and hard.run_fields(object()) == {}
 
 

@@ -24,7 +24,7 @@ def by_file_evidence(corpus: Corpus, ranked: Sequence[tuple]) -> List[tuple]:
     return [unit for name in sorted(groups, key=lambda n: (-total[n], order[n])) for unit in groups[name]]
 
 
-@implementation("context-retriever", "bm25_file_evidence")
+@implementation("retrieve-context-within-a-token-budget", "bm25_file_evidence")
 class Bm25FileEvidence(Bm25BodySilentCapped):
     """The selected capped silent search with files ordered by the sum of their kept units' scores instead of by their best unit, so a file the
     request touches in several places comes before one that matches once. Floor, cap and unit scores unchanged; only the order changes."""

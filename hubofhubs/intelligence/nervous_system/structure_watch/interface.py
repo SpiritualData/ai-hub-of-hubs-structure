@@ -4,7 +4,7 @@ from typing import Any, Mapping, runtime_checkable
 from esoi import solution
 
 
-@solution("structure-watch", kind="event", entry="watch", example={"intent": "example", "tables": {}, "runs": [], "now": "2026-11-10T09:00:00Z"})
+@solution("watch-the-structure", kind="event", entry="watch", example={"intent": "example", "tables": {}, "runs": [], "now": "2026-11-10T09:00:00Z"})
 @runtime_checkable
 class StructureWatching(typing.Protocol):
     """Reads a compact digest of the ESOI specifications of one intent against the recent and planned work and returns at most three items (what needs attention, why now,

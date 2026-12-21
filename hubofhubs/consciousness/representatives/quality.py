@@ -2,7 +2,7 @@
 
 What counts as a high quality response depends on the person, the situation and the goals above the request, so the profile is resolved for
 each request from the Representative (the person's preferences), Guidance (criteria for this situation) and Prioritization (weights from
-priorities the person implies), and falls back to the default profile. The default lists the criteria that public response-quality
+priorities the person implies), and falls back to the default profile. The default lists the criteria that public judge-response-quality
 recommendations and evaluations name (see the Response Quality area of the registry); it carries no weight or target, because those are fixed
 before any method is scored and none has been. A profile change is a new metric version, so scores under different profiles are never mixed.
 Standard library only."""

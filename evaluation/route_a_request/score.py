@@ -17,10 +17,10 @@ class Plumbing:
         import hubofhubs.api as hub
         from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
         caller = meter.wrap(ClaudeCliProvider(haiku_thinking_tokens=thinking), ("answer",))
-        self.hub, self.options = hub, {"vendor-model-caller": {"primary": caller}}
+        self.hub, self.options = hub, {"call-a-vendors-model": {"primary": caller}}
 
     def ask(self, prompt, tier=""):
-        return self.hub.run("model-plumbing", {"prompt": prompt, "tier": tier or "cheap"}, options=self.options)
+        return self.hub.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": tier or "cheap"}, options=self.options)
 
 
 def adapt(implementation, meter, thinking=0):

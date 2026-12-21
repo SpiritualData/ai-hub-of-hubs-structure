@@ -10,7 +10,7 @@ from hubofhubs.api import clarify_first, open_to_experiment, safe_to_act, use_re
 
 
 def record(certainty, by="person"):
-    return use_record("example-matching", {"limit": 5}, certainty, by)
+    return use_record("match-requests-to-labeled-examples", {"limit": 5}, certainty, by)
 
 
 def test_text_and_number_name_the_same_level():

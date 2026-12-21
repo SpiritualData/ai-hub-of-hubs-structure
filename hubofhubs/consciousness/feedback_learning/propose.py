@@ -15,7 +15,7 @@ SEVERITIES = ("none", "low", "medium", "high")
 SIGNALS = ("unmet", "error", "empty_reply", "pushed_back", "unhappy_followup")
 
 
-@implementation("feedback-learning", "scoped_record_edit")
+@implementation("learn-from-feedback", "scoped_record_edit")
 class ScopedRecordEdit:
     """A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the
     person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would
@@ -75,7 +75,7 @@ class ScopedRecordEdit:
                          "scope": person, "reason": case["reason"]}, "person": person}
 
 
-@implementation("feedback-learning", "kept_note")
+@implementation("learn-from-feedback", "kept_note")
 class KeptNote:
     """Keeps the feedback text as a note for the next reply: the common way, which changes the next answer and proposes no edit, so the person gives the
     correction again once the note is gone."""

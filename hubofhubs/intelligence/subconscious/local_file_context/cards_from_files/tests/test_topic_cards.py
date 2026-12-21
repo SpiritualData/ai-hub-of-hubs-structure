@@ -1,4 +1,4 @@
-"""The one mixed score of cards-from-files: its three kinds of case, the topic cases and their time split, the store term, the free topic
+"""The one mixed score of propose-cards-from-files: its three kinds of case, the topic cases and their time split, the store term, the free topic
 builders, and the proof that a card per file and a single giant card both lose.
 
 The corpus tests read Quest AI Runner at its pinned commit through ``git archive`` (as ``test_cards_from_files`` does) and are skipped,

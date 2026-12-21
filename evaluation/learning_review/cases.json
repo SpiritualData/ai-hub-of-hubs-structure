@@ -2721,12 +2721,12 @@
      "vendorkit"
     ],
     "weight": "quick",
-    "solution_id": "web-search"
+    "solution_id": "search-the-web"
    }
   },
   "expect": {
    "links": [
-    "solution:web-search"
+    "solution:search-the-web"
    ],
    "fallback": false,
    "recorded": false
@@ -2834,7 +2834,7 @@
   },
   "expect": {
    "links": [
-    "solution:the-self"
+    "solution:run-the-parts-as-one-whole"
    ],
    "fallback": true,
    "recorded": true
@@ -2916,7 +2916,7 @@
     "intent_id": "terminal",
     "today": "2026-11-10",
     "links": [
-     "solution:learning"
+     "solution:keep-recommendations-current"
     ],
     "criteria": {
      "exclude_terms": [
@@ -2943,7 +2943,7 @@
    },
    "prior": {
     "links": [
-     "solution:the-world"
+     "solution:bring-in-the-outside-world"
     ]
    }
   },
@@ -3202,7 +3202,7 @@
   "args": {
    "question": "Which open-source web search backends can run without a vendor key?",
    "decision": "adopt one as an arm, or keep the current ones",
-   "solution": "web-search"
+   "solution": "search-the-web"
   },
   "expect": {
    "complete": true,

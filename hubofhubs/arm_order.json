@@ -1,15 +1,135 @@
 {
- "agent-action-format": [
+ "answer-requests-with-practiced-operations": [
+  "declared_operations",
+  "carried_out",
+  "confirmed_recall",
+  "labeled_examples"
+ ],
+ "apply-changes-to-esoi-specifications": [
+  "record_field_edit",
+  "append_to_description"
+ ],
+ "bring-in-public-science": [
+  "openalex_semantic",
+  "openalex_semantic_and_web",
+  "web_research",
+  "openalex_keywords",
+  "openalex_keywords_model",
+  "openalex"
+ ],
+ "call-a-vendors-model": [
+  "multi_provider",
+  "anthropic",
+  "claude_cli",
+  "deepseek",
+  "gemini",
+  "openai"
+ ],
+ "carry-an-ask-to-a-person-and-the-answer-back": [
+  "esoi_queue",
+  "as_text"
+ ],
+ "check-a-decision-with-independent-views": [
+  "agreement_check",
+  "single_verify",
+  "draft_as_given",
+  "agreement_with_known_mistakes",
+  "majority_vote"
+ ],
+ "check-goal-completion": [
+  "independent_review",
+  "pragmatic_stop",
+  "evidence_standard",
+  "nonempty",
+  "fast_tier_stop"
+ ],
+ "choose-folder-files-to-show-first": [
+  "evidence_ranked",
+  "model_pick",
+  "ported_baseline"
+ ],
+ "decide-when-to-ask-a-person": [
+  "severity_policy",
+  "ask_every_time"
+ ],
+ "define-each-parts-role": [
+  "checked_role",
+  "recorded_role"
+ ],
+ "delegate-work-to-agent-sessions": [
+  "acp_deep_runner",
+  "adaptive_native_loop_runner",
+  "codex_cli_runner",
+  "native_tool_calling_loop_runner",
+  "native_tool_loop_runner",
+  "opencode_hub_runner",
+  "opencode_runner",
+  "solution_agents_native_runner",
+  "solution_loop_runner",
+  "stream_json_goal_runner",
+  "subprocess_goal_runner"
+ ],
+ "execute-actions-in-the-models-format": [
   "any_format",
   "text_protocol",
   "native_tool_calls",
   "apply_patch_v4a"
  ],
- "asks-and-answers": [
-  "esoi_queue",
-  "as_text"
+ "find-relevant-solutions": [
+  "records_index",
+  "records_then_model"
  ],
- "cards-from-files": [
+ "ground-conversations-in-structure": [
+  "structure_move",
+  "none"
+ ],
+ "guide-toward-longer-term-outcomes": [
+  "rule_gate",
+  "overlap_only",
+  "always_nudge"
+ ],
+ "judge-response-quality": [
+  "date_arithmetic",
+  "em_dash_free",
+  "evidence_check",
+  "grounded_figures",
+  "levelled_rating"
+ ],
+ "keep-recommendations-current": [
+  "systematic_review",
+  "registry_research",
+  "recorded_research"
+ ],
+ "learn-from-feedback": [
+  "scoped_record_edit",
+  "kept_note",
+  "recognised_correction"
+ ],
+ "make-integrations-accessible-to-the-ai": [
+  "declared_and_used",
+  "declaration_only"
+ ],
+ "match-requests-to-labeled-examples": [
+  "voted_examples",
+  "fused_masked_examples",
+  "masked_examples",
+  "nearest_example"
+ ],
+ "offer-steps-that-similar-requests-needed": [
+  "matched_paths",
+  "strengthened_paths",
+  "no_pathway"
+ ],
+ "plan-a-request-into-pieces": [
+  "cue_router",
+  "one_piece",
+  "model_planner"
+ ],
+ "prioritize-what-competes-for-attention": [
+  "stated_fields",
+  "as_given"
+ ],
+ "propose-cards-from-files": [
   "import_graph_topic_cards",
   "cochange_topic_cards",
   "topic_cards_replay",
@@ -18,11 +138,17 @@
   "file_plus_topic_cards",
   "per_file_symbols"
  ],
- "command-execution": [
-  "bubblewrap_wrapper",
-  "refusal_floor"
+ "remember-across-requests": [
+  "file_recall",
+  "card_store_recall",
+  "recent_window"
  ],
- "context-retriever": [
+ "resolve-a-reference": [
+  "exact_match",
+  "shared_words",
+  "model_judged"
+ ],
+ "retrieve-context-within-a-token-budget": [
   "bm25_capped_outline_floorpathrare_memcap",
   "bm25_capped_outline_floorkind",
   "bm25_capped_outline_floorpathrare",
@@ -73,151 +199,6 @@
   "focus_first",
   "llm_rerank"
  ],
- "decision-check": [
-  "agreement_check",
-  "single_verify",
-  "draft_as_given",
-  "agreement_with_known_mistakes",
-  "majority_vote"
- ],
- "delegated-agent-sessions": [
-  "acp_deep_runner",
-  "adaptive_native_loop_runner",
-  "codex_cli_runner",
-  "native_tool_calling_loop_runner",
-  "native_tool_loop_runner",
-  "opencode_hub_runner",
-  "opencode_runner",
-  "solution_agents_native_runner",
-  "solution_loop_runner",
-  "stream_json_goal_runner",
-  "subprocess_goal_runner"
- ],
- "esoi-application": [
-  "record_field_edit",
-  "append_to_description"
- ],
- "example-matching": [
-  "voted_examples",
-  "fused_masked_examples",
-  "masked_examples",
-  "nearest_example"
- ],
- "feedback-learning": [
-  "scoped_record_edit",
-  "kept_note",
-  "recognised_correction"
- ],
- "focus-context": [
-  "llm_judged_focus_context",
-  "ranked_window_focus_context",
-  "configured_focus_context",
-  "no_context",
-  "filesystem_search"
- ],
- "folder-view": [
-  "evidence_ranked",
-  "model_pick",
-  "ported_baseline"
- ],
- "goal-completion": [
-  "independent_review",
-  "pragmatic_stop",
-  "evidence_standard",
-  "nonempty",
-  "fast_tier_stop"
- ],
- "guidance": [
-  "rule_gate",
-  "overlap_only",
-  "always_nudge"
- ],
- "hands": [
-  "declared_and_used",
-  "declaration_only"
- ],
- "intuition": [
-  "co_taken",
-  "nearest_cards"
- ],
- "judgment-calls": [
-  "severity_policy",
-  "ask_every_time"
- ],
- "learning": [
-  "systematic_review",
-  "registry_research",
-  "recorded_research"
- ],
- "live-objectives": [
-  "rolled_up",
-  "flat_list",
-  "next_milestone"
- ],
- "long-term-memory": [
-  "file_recall",
-  "card_store_recall",
-  "recent_window"
- ],
- "metric-translation": [
-  "goal_record",
-  "milestone_tier"
- ],
- "muscle-memory": [
-  "declared_operations",
-  "carried_out",
-  "confirmed_recall",
-  "labeled_examples"
- ],
- "nervous-system": [
-  "consent_gate",
-  "ranked_report"
- ],
- "neural-pathways": [
-  "matched_paths",
-  "strengthened_paths",
-  "no_pathway"
- ],
- "planner": [
-  "cue_router",
-  "one_piece",
-  "model_planner"
- ],
- "prioritization": [
-  "stated_fields",
-  "as_given"
- ],
- "proactivity": [
-  "calendar_and_events",
-  "elapsed_hours",
-  "incoming_items_standard",
-  "standing_instructions_standard",
-  "standing_work_standard"
- ],
- "relevant-solutions": [
-  "records_index",
-  "records_then_model"
- ],
- "resolve-a-reference": [
-  "exact_match",
-  "shared_words",
-  "model_judged"
- ],
- "response-quality": [
-  "date_arithmetic",
-  "em_dash_free",
-  "evidence_check",
-  "grounded_figures",
-  "levelled_rating"
- ],
- "response-writer": [
-  "cited_results",
-  "model_synthesis"
- ],
- "role-understanding": [
-  "checked_role",
-  "recorded_role"
- ],
  "route-a-request": [
   "single_classifier",
   "majority_floor",
@@ -225,15 +206,7 @@
   "examples_classifier",
   "nearest_vote"
  ],
- "structure-in-conversation": [
-  "structure_move",
-  "none"
- ],
- "structure-watch": [
-  "best_tier_call",
-  "findings_only"
- ],
- "terminal-session": [
+ "run-an-ai-session-in-a-terminal": [
   "opencode_client_session",
   "acp_client_session",
   "live_session",
@@ -242,23 +215,11 @@
   "polished_session",
   "line_repl"
  ],
- "the-science": [
-  "openalex_semantic",
-  "openalex_semantic_and_web",
-  "web_research",
-  "openalex_keywords",
-  "openalex_keywords_model",
-  "openalex"
+ "run-commands-safely": [
+  "bubblewrap_wrapper",
+  "refusal_floor"
  ],
- "vendor-model-caller": [
-  "multi_provider",
-  "anthropic",
-  "claude_cli",
-  "deepseek",
-  "gemini",
-  "openai"
- ],
- "web-search": [
+ "search-the-web": [
   "gemini",
   "provider",
   "brave",
@@ -266,5 +227,44 @@
   "searxng",
   "serper",
   "tavily"
+ ],
+ "signal-risks-before-risky-steps": [
+  "consent_gate",
+  "ranked_report"
+ ],
+ "start-from-the-persons-focus": [
+  "llm_judged_focus_context",
+  "ranked_window_focus_context",
+  "configured_focus_context",
+  "no_context",
+  "filesystem_search"
+ ],
+ "start-standing-work-when-due": [
+  "calendar_and_events",
+  "elapsed_hours",
+  "incoming_items_standard",
+  "standing_instructions_standard",
+  "standing_work_standard"
+ ],
+ "surface-useful-information-unasked": [
+  "co_taken",
+  "nearest_cards"
+ ],
+ "track-live-objectives": [
+  "rolled_up",
+  "flat_list",
+  "next_milestone"
+ ],
+ "translate-success-into-metrics": [
+  "goal_record",
+  "milestone_tier"
+ ],
+ "watch-the-structure": [
+  "best_tier_call",
+  "findings_only"
+ ],
+ "write-the-response": [
+  "cited_results",
+  "model_synthesis"
  ]
 }

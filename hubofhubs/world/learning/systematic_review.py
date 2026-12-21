@@ -69,7 +69,7 @@ def licence_of(text: str) -> str:
     return ""
 
 
-@implementation("learning", "systematic_review")
+@implementation("keep-recommendations-current", "systematic_review")
 class SystematicReview:
     """Searches as a small systematic review and returns the investigation record; reports what is due."""
     REQUIRES = ()     # the seats it is handed

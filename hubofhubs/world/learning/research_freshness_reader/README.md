@@ -2,11 +2,11 @@
 
 **Purpose:** Read the registry's recorded dates and report how old each area's research is.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Keep recommendations current](../README.md) > Report research freshness
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [Keep recommendations current](../README.md) > Report research freshness
 
 Part of [Keep recommendations current](../README.md)
 
-## [Report research freshness](README.md) (`research-freshness-reader`)
+## [Report research freshness](README.md) (`report-research-freshness`)
 
 **Approach:** Read the recorded research dates and report the days since each.
 
@@ -20,8 +20,8 @@ Part of [Keep recommendations current](../README.md)
 - **Ideals:**
   - **[Always current](../../../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
 - **Used by:** [Keep recommendations current](../README.md), [Bring in the outside world](../../../README.md)
-- **Entry call:** `hubofhubs.run("research-freshness-reader", '2026-10-01')`
-- **Selected implementation:** **[Registry Date Scan](SPECS.md#research-freshness-readerregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
+- **Entry call:** `hubofhubs.run("report-research-freshness", '2026-10-01')`
+- **Selected implementation:** **[Registry Date Scan](SPECS.md#report-research-freshnessregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -43,7 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Registry Date Scan](SPECS.md#research-freshness-readerregistry_scan)** | `research-freshness-reader:registry_scan` | Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas. | [`registry.py`](registry.py) | selected | none |
+| **[Registry Date Scan](SPECS.md#report-research-freshnessregistry_scan)** | `report-research-freshness:registry_scan` | Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas. | [`registry.py`](registry.py) | selected | none |
 
 ## Metrics
 
@@ -56,7 +56,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs/world/learning](../README.md)
-- Intent: [Awareness of the Outside and Interaction with It](../../README.md)
+- Intent: [The World](../../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

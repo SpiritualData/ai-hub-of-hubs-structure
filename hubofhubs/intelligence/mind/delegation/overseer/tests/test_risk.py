@@ -1,4 +1,4 @@
-"""The nervous-system engine: digest, signal parsing, the safe default, and assembly with a consumer's prompt as data."""
+"""The signal-risks-before-risky-steps engine: digest, signal parsing, the safe default, and assembly with a consumer's prompt as data."""
 import hubofhubs
 from hubofhubs.intelligence.mind.delegation.overseer import risk
 
@@ -52,8 +52,8 @@ def test_the_consumers_prompt_is_the_only_prompt_and_the_call_names_the_judge_st
 
 
 def test_the_overseer_is_a_helper_of_delegation_and_not_an_arm_of_the_nervous_system():
-    assert "overseer" not in hubofhubs.names("nervous-system")
-    assert "consent_gate" in hubofhubs.names("nervous-system")
+    assert "overseer" not in hubofhubs.names("signal-risks-before-risky-steps")
+    assert "consent_gate" in hubofhubs.names("signal-risks-before-risky-steps")
     assert risk.RunOverseer(render).watch("d").severity in ("none", "low", "medium", "high")
 
 

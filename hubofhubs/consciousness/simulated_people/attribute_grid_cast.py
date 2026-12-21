@@ -142,7 +142,7 @@ def examples_block(examples: Sequence[Any]) -> str:
     return "Real examples to draw on, for tone only, never to copy word for word:\n" + "\n".join(f"- {example}" for example in examples)
 
 
-@implementation("simulated-people", "attribute_grid_cast")
+@implementation("simulate-people-for-measurement", "attribute_grid_cast")
 class AttributeGridCast:
     """Casts a grid-spread set of people and writes each with one model call in parallel; answers as a cast person with one call. See the module text."""
     REQUIRES = ()      # the model comes through Model Plumbing

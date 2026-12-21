@@ -5,13 +5,13 @@ from esoi import solution
 from hubofhubs.world.observation import Observation
 
 
-@solution("the-science", kind="event", entry="search", example="meditation and attention")
+@solution("bring-in-public-science", kind="event", entry="search", example="meditation and attention")
 @runtime_checkable
 class WorldKnowing(typing.Protocol):
     """Looks up what the world says now and returns it as ``Observation`` rows a reader can cite. ``search`` runs one or more queries
     and returns one compact observation (title, link and snippet per hit); ``fetch`` reads one page and returns the passages that bear
     on a focus, or the whole document one part at a time. Neither raises: a failure comes back as an observation of kind ``error``.
-    An arm's search need is the ``web-search`` seat, which the consumer chooses."""
+    An arm's search need is the ``search-the-web`` seat, which the consumer chooses."""
 
     def describe(self) -> str: ...
     def search(self, queries: Union[str, List[str]], *, max_results: Optional[int] = None, fresh: bool = False) -> Observation: ...

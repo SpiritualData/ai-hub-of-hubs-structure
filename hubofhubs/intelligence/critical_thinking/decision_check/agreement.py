@@ -264,18 +264,18 @@ class Arm:
                       dropped=raised - len(grounded), hedged=pool.hedged, cohered=cohered)
 
 
-@implementation("decision-check", "agreement_check")
+@implementation("check-a-decision-with-independent-views", "agreement_check")
 class AgreementCheck(Arm):
     """Independent views in parallel, reconciled by agreement, one adjudication only on a disagreement, targeted repair of a reply. See the module text."""
 
 
-@implementation("decision-check", "agreement_with_known_mistakes")
+@implementation("check-a-decision-with-independent-views", "agreement_with_known_mistakes")
 class AgreementWithKnownMistakes(Arm):
     """The agreement check with each view's known-mistake lines in its prompt and a twin view built on them while the call budget allows."""
     use_known = True
 
 
-@implementation("decision-check", "majority_vote")
+@implementation("check-a-decision-with-independent-views", "majority_vote")
 class MajorityVote(Arm):
     """The agreement check with a disagreement settled by the views' majority: each view's pick stands only with a quote code finds in its evidence, and the pick more than
     half of the opinions hold is the decision. Only a tie (no pick held by more than half) goes to the adjudication call. Several views of the same question, each a
@@ -291,7 +291,7 @@ class MajorityVote(Arm):
         return super().adjudicate(cast, picks, b, model, calls, report)
 
 
-@implementation("decision-check", "single_verify")
+@implementation("check-a-decision-with-independent-views", "single_verify")
 class SingleVerify(Arm):
     """One verify call shown all the evidence at once and the draft: the way it was tried before, kept as the bound. A pick is the call's pick when it quotes the evidence; a reply loses the spans the call lists."""
 
@@ -313,7 +313,7 @@ class SingleVerify(Arm):
         return result("repaired" if out != draft else "held", calls, "one call over all the evidence", 1.0, text=out, findings=[{"span": s} for s in spans])
 
 
-@implementation("decision-check", "draft_as_given")
+@implementation("check-a-decision-with-independent-views", "draft_as_given")
 class DraftAsGiven:
     """The draft stands as produced and no call is made: the floor every other arm must beat."""
     REQUIRES = ()     # nothing

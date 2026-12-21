@@ -55,7 +55,7 @@ def soft_limit_floor(facts: Mapping[str, Any]) -> Dict[str, Any]:
     return {"continue": True, "reason": "no_stop_decision"}
 
 
-@implementation("delegated-agent-sessions", "solution_loop_runner")
+@implementation("delegate-work-to-agent-sessions", "solution_loop_runner")
 class SolutionLoopRunner(DeepRunnerBase):
     """The hub's own tool loop: one pure completion per call, actions run by hub code, a folder map and the files in view rebuilt at each call."""
 

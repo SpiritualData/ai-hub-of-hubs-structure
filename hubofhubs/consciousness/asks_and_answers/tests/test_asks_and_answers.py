@@ -163,5 +163,5 @@ def test_as_text_offers_words_only_and_applies_nothing(tmp_path):
 def test_the_arm_is_found_by_the_front_door():
     import hubofhubs
     from hubofhubs.api import AskCarrying
-    handle = hubofhubs.run(AskCarrying, arms={"asks-and-answers": "esoi_queue"}, environ={})
+    handle = hubofhubs.run(AskCarrying, arms={"carry-an-ask-to-a-person-and-the-answer-back": "esoi_queue"}, environ={})
     assert isinstance(handle, EsoiQueue) and isinstance(handle, AskCarrying)

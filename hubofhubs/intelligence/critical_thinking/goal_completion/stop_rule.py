@@ -291,7 +291,7 @@ def selected_stop_decider() -> Optional[Callable[[Mapping[str, Any]], Mapping[st
     be assembled here: a caller then keeps its deterministic default. Delegation and the runners of Delegated Agent Sessions ask the decision through this."""
     try:
         from esoi import selection
-        return selection.resolve("goal-completion", scope="hubofhubs")().decide_stop
+        return selection.resolve("check-goal-completion", scope="hubofhubs")().decide_stop
     except Exception:  # noqa: BLE001 -- no arm, a missing key or a broken install is no stop decision, never a failed run
         return None
 
@@ -300,7 +300,7 @@ def selected_goal_checker() -> Optional[Callable[[str, str, Any], Mapping[str, A
     """The ``check`` of the hub's selected Goal Completion implementation (the same resolution as ``selected_stop_decider``), or None when none can be assembled here."""
     try:
         from esoi import selection
-        return selection.resolve("goal-completion", scope="hubofhubs")().check
+        return selection.resolve("check-goal-completion", scope="hubofhubs")().check
     except Exception:  # noqa: BLE001 -- no arm, a missing key or a broken install is no check, never a failed run
         return None
 

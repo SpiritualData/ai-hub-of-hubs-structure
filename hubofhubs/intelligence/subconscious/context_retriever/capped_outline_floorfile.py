@@ -12,7 +12,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallba
 from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floor import Bm25CappedOutlineFloor
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorfile")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorfile")
 class Bm25CappedOutlineFloorFile(Bm25CappedOutlineFloor):
     """``bm25_capped_outline_floor`` (same units, ranking, floor, cap, full units and outline fill) walked over the units at or over the learned
     floor plus every unit of a file that has one: the floor picks files, not single units. A corpus with no floor ranks exactly as the fallback.

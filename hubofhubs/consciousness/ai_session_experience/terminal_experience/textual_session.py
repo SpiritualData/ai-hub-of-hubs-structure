@@ -325,7 +325,7 @@ class TextualAttendance(Attendance):
         self.redraw()
 
 
-@implementation("terminal-session", "textual_session")
+@implementation("run-an-ai-session-in-a-terminal", "textual_session")
 class TextualSession:
     """A full-screen terminal built on the Textual library: scrollable transcript, live panel, input with history and command completion, markdown answers; every control of
     the shared driver (stop and keep, resume, steer shown as queued and taken up, helper targeting, questions answered by one key, follow-ups, harness switch)."""

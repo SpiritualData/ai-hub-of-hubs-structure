@@ -74,7 +74,7 @@ def ranked(query: str, items: Sequence[Mapping[str, Any]], now: str, half_life_d
     return [dict(row[2]) for row in scored[:limit]]
 
 
-@implementation("long-term-memory", "file_recall")
+@implementation("remember-across-requests", "file_recall")
 class FileRecall:
     """One file per person; recall by keyword share damped by age; items older than the retention period are dropped."""
     REQUIRES = ()     # standard library
@@ -108,7 +108,7 @@ class FileRecall:
         return ranked(query, self.load(person, now), now, self.half_life_days, limit, None, scope_tags, affinity_tags)
 
 
-@implementation("long-term-memory", "card_store_recall")
+@implementation("remember-across-requests", "card_store_recall")
 class CardStoreRecall:
     """Items kept as Card Store cards (the person as tag, the time as source) and found by the store's own search, one keyword at a time."""
     REQUIRES = ()     # the Card Store it is handed
@@ -134,7 +134,7 @@ class CardStoreRecall:
         return ranked(query, list(found.values()), now, self.half_life_days, limit, overlaps, scope_tags, affinity_tags)
 
 
-@implementation("long-term-memory", "recent_window")
+@implementation("remember-across-requests", "recent_window")
 class RecentWindow(FileRecall):
     """The newest items of the person whatever the request says: the bound a chat history window gives."""
 

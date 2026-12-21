@@ -150,13 +150,13 @@ def terminal_arm(named: str = "", environ: Optional[Mapping[str, str]] = None) -
     from hubofhubs.self.assembler.availability import stand_ins
     from hubofhubs.self.assembler.resolution import HUB
     env = dict(environ or {})
-    chosen, found = stand_ins(HUB, env, {"terminal-session": named} if named else None)
-    name = chosen.get("terminal-session") or HUB.pick("terminal-session", None, AssemblyConfig(selections={}, consumer_environ=env)).name.split("@")[0]
+    chosen, found = stand_ins(HUB, env, {"run-an-ai-session-in-a-terminal": named} if named else None)
+    name = chosen.get("run-an-ai-session-in-a-terminal") or HUB.pick("run-an-ai-session-in-a-terminal", None, AssemblyConfig(selections={}, consumer_environ=env)).name.split("@")[0]
     why = "chosen by you" if named else "the hub's selected terminal"
     for row in found:
-        if row.solution == "terminal-session":
+        if row.solution == "run-an-ai-session-in-a-terminal":
             why = f"{row.arm} stands in for {row.selected} ({row.reason})"
-    return HUB.load("terminal-session", name)(), name, why
+    return HUB.load("run-an-ai-session-in-a-terminal", name)(), name, why
 
 
 def recap_of(report: SessionReport) -> str:

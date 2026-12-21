@@ -1,17 +1,17 @@
 # Specifications of higher_mind
 
-**The Long View Across Requests**
+**The Higher Mind**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [How the AI Processes Information](../SPECS.md#intelligence)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Intelligence](../SPECS.md#intelligence)
 
 ## Intent
 
 ### higher_mind
 
-<!-- esoi-base: name=e493de70 vision_statement=8e4bda02 opportunities=f2d5dbdc solution_coherence=30dea233 implements=eb6b1bb2 uses_solution_ids=c7dbbdcb artifacts=8352035a description=9ec2cf6e advantages=80bac3b1 disadvantages=7071d025 -->
+<!-- esoi-base: name=1027b494 vision_statement=8e4bda02 opportunities=f2d5dbdc solution_coherence=30dea233 implements=17d2302d uses_solution_ids=42d140ba artifacts=8352035a description=620bcea2 advantages=80bac3b1 disadvantages=7071d025 -->
 
-**Name:** The Long View Across Requests
+**Name:** The Higher Mind
 
 **Vision statement:** The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
 
@@ -19,15 +19,15 @@
 
 **Solution coherence:** Higher Mind is the long view across requests. Objectives keeps the live hierarchy of intents and goals and their state, as the solution milestones of the person's intents. Which of those matter most to the person is read from Prioritization, so the order of the goals is known to the rest of the system. Long-Term Memory keeps what is remembered and says what bears on a request. Guidance gives an infrequent, longer-term nudge to the planning of a request, and the quality criteria that belong to the context.
 
-**Implements:** [higher-mind](../SPECS.md#higher-mind) (Keep working toward what matters beyond the request)
+**Implements:** [keep-working-toward-what-matters-beyond-the-request](../SPECS.md#keep-working-toward-what-matters-beyond-the-request) (Keep working toward what matters beyond the request)
 
 **Uses solution ids:**
-- [prioritization](../../consciousness/prioritization/SPECS.md#prioritization) (Prioritize what competes for attention)
+- [prioritize-what-competes-for-attention](../../consciousness/prioritization/SPECS.md#prioritize-what-competes-for-attention) (Prioritize what competes for attention)
 
 **Artifacts:**
 - [hubofhubs/intelligence/higher_mind/flow.py](flow.py)
 
-**Description:** Reads the objectives, the memory and the guidance for a request and reports every step.
+**Description:** The long view across requests. Reads the objectives, the memory and the guidance for a request and reports every step.
 
 **Advantages:** One view of the long view.
 
@@ -39,7 +39,7 @@
 
 ### hprob-long-view-lost-between-requests
 
-<!-- esoi-base: name=47578d2e description=1e883659 who_has_it=7d17d2e5 significance=809f6692 impediment=b7f4dea9 workarounds=881d04d1 solution_ids=88f33b59 ideal_ids=870cd1cc parent_problem_ids=65c534e6 -->
+<!-- esoi-base: name=47578d2e description=1e883659 who_has_it=7d17d2e5 significance=809f6692 impediment=b7f4dea9 workarounds=881d04d1 solution_ids=c4aa1c73 ideal_ids=870cd1cc parent_problem_ids=65c534e6 -->
 
 **Name:** Long view lost between requests
 
@@ -54,10 +54,10 @@
 **Workarounds:** Long chat histories, saved memories and manual notes.
 
 **Solution ids:**
-- [higher-mind](../SPECS.md#higher-mind) (Keep working toward what matters beyond the request)
-- [long-term-memory](long_term_memory/SPECS.md#long-term-memory) (Remember across requests)
-- [live-objectives](objectives/SPECS.md#live-objectives) (Track live objectives)
-- [guidance](guidance/SPECS.md#guidance) (Guide toward longer-term outcomes)
+- [keep-working-toward-what-matters-beyond-the-request](../SPECS.md#keep-working-toward-what-matters-beyond-the-request) (Keep working toward what matters beyond the request)
+- [remember-across-requests](long_term_memory/SPECS.md#remember-across-requests) (Remember across requests)
+- [track-live-objectives](objectives/SPECS.md#track-live-objectives) (Track live objectives)
+- [guide-toward-longer-term-outcomes](guidance/SPECS.md#guide-toward-longer-term-outcomes) (Guide toward longer-term outcomes)
 
 **Ideal ids:**
 - [hideal-the-long-view-is-kept](../SPECS.md#hideal-the-long-view-is-kept) (The long view is kept)

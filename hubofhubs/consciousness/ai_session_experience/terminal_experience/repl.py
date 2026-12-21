@@ -64,7 +64,7 @@ def turn(front_door: Callable[[str], Any], text: str, state: TerminalState, trai
     show(out, settle(state), SETTLED_KINDS)
 
 
-@implementation("terminal-session", "line_repl")
+@implementation("run-an-ai-session-in-a-terminal", "line_repl")
 class LineRepl:
     """A plain line REPL: prompt, read a line, run it, draw it; commands start with a slash."""
     REQUIRES = ()     # the seats it is handed

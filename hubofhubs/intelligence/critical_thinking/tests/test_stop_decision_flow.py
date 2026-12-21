@@ -28,7 +28,7 @@ def test_a_goal_completion_with_no_arm_is_a_pending_step_and_no_decision():
 
     class NoArm:
         def __getattr__(self, name):
-            raise AssemblyError("goal-completion has no implementation")
+            raise AssemblyError("check-goal-completion has no implementation")
     got = composition(NoArm()).decide_stop(PLATEAU)
     assert got["decision"] is None and got["steps"][0]["status"] == PENDING
 

@@ -2,11 +2,11 @@
 
 **Purpose:** Judge a piece of work against the criteria that apply to it.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Judge response quality
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Judge response quality
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Judge response quality](README.md) (`response-quality`)
+## [Judge response quality](README.md) (`judge-response-quality`)
 
 **Approach:** Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
 
@@ -22,10 +22,10 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
   - **[Answers stay within their evidence](../../SPECS.md#hideal-answers-stay-within-evidence):** Every claim in an answer is supported by evidence the reader can open, or is marked as unsupported.
   - **[Quality is judged per profile](SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
   - **[Shared, measured judgement](../../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing), [Check a decision with independent views](../decision_check/README.md)
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking), [Verify system integrity](../../../self/integrity/README.md)
-- **Entry call:** `hubofhubs.run("response-quality", ...)`
-- **Selected implementation:** **[Links Held to Their Evidence](SPECS.md#response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Check a decision with independent views](../decision_check/README.md)
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../../self/integrity/README.md)
+- **Entry call:** `hubofhubs.run("judge-response-quality", ...)`
+- **Selected implementation:** **[Links Held to Their Evidence](SPECS.md#judge-response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -53,12 +53,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Links Held to Their Evidence](SPECS.md#response-qualityevidence_check)** | `response-quality:evidence_check` | Finds every link in an answer and reports each one the evidence text does not contain. | [`evidence_check.py`](evidence_check.py) | selected | none |
-| **[Day Counts That Match the Calendar](SPECS.md#response-qualitydate_arithmetic)** | `response-quality:date_arithmetic` | Checks each 'N days from today' and each 'N days before/after an event (date)' against the dates the text itself states and the turn's own today. | [`date_arithmetic.py`](date_arithmetic.py) |  | none |
-| **[No Em Dash](SPECS.md#response-qualityem_dash_free)** | `response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  | none |
-| **[Figures Held to Their Evidence](SPECS.md#response-qualitygrounded_figures)** | `response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  | none |
-| **[Rating on a Stated Scale](SPECS.md#response-qualitylevelled_rating)** | `response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
-| **[Claim-Support Check](SPECS.md#response-qualityclaim_support)** | `response-quality:claim_support` | Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it. | no code yet |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing), [Check a decision with independent views](../decision_check/README.md) |
+| **[Links Held to Their Evidence](SPECS.md#judge-response-qualityevidence_check)** | `judge-response-quality:evidence_check` | Finds every link in an answer and reports each one the evidence text does not contain. | [`evidence_check.py`](evidence_check.py) | selected | none |
+| **[Day Counts That Match the Calendar](SPECS.md#judge-response-qualitydate_arithmetic)** | `judge-response-quality:date_arithmetic` | Checks each 'N days from today' and each 'N days before/after an event (date)' against the dates the text itself states and the turn's own today. | [`date_arithmetic.py`](date_arithmetic.py) |  | none |
+| **[No Em Dash](SPECS.md#judge-response-qualityem_dash_free)** | `judge-response-quality:em_dash_free` | Finds every em dash in a response; its repair rewrites each with the punctuation its place needs (parentheses, colon, 'to', comma). | [`em_dash_free.py`](em_dash_free.py) |  | none |
+| **[Figures Held to Their Evidence](SPECS.md#judge-response-qualitygrounded_figures)** | `judge-response-quality:grounded_figures` | Finds every figure in a response that the evidence text does not hold; its repair takes out the sentence that states one, keeping the rest. | [`figure_grounding.py`](figure_grounding.py) |  | none |
+| **[Rating on a Stated Scale](SPECS.md#judge-response-qualitylevelled_rating)** | `judge-response-quality:levelled_rating` | A model reads the work, the questions and what each level of the scale means, and answers each question with one level and one reason, quoting the work wherever the level is below the top. It is told whose perspective to take and is given that person's background and earlier feedback. | [`levelled_rating.py`](levelled_rating.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[Claim-Support Check](SPECS.md#judge-response-qualityclaim_support)** | `judge-response-quality:claim_support` | Splits the output into the claims it makes, finds for each the record that supports it, and marks each claim supported, contradicted or unsupported. Per output it passes only when every claim is supported. A sample is split and marked again by a second reader. Not selected and no code yet. The deterministic arms (grounded figures, evidence check, citations) stay as cheap pre-checks before it. | no code yet |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Check a decision with independent views](../decision_check/README.md) |
 
 ## Metrics
 
@@ -75,7 +75,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

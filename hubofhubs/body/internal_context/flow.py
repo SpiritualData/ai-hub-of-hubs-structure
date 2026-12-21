@@ -13,7 +13,7 @@ from hubofhubs.world.tools.file_reading.interface import FileReading
 TEXT_SUFFIXES = (".md", ".csv", ".txt")
 
 
-@implementation("internal-context", "composition")
+@implementation("give-the-ai-a-systems-internal-context", "composition")
 class InternalContextComposition:
     """The system's own context. The default declaration is local files at ``root`` (a folder that belongs to the system, read by File Reading)
     plus the configuration the tools need; a system replaces it by declaring its own sources, whose data belongs to the system or to a person,
@@ -28,7 +28,7 @@ class InternalContextComposition:
 
     def declared(self) -> Sequence[Mapping[str, Any]]:
         where = self.root or "no folder declared"
-        return [{"kind": "local files", "where": where, "tool": "read-files", "belongs_to": "system", "default": True},
+        return [{"kind": "local files", "where": where, "tool": "read-files-within-a-folder", "belongs_to": "system", "default": True},
                 {"kind": "tool configuration", "where": "the environment of the process and the secrets it names", "tool": "", "belongs_to": "system", "default": True}]
 
     def read(self, query: str, limit: int = 5) -> Sequence[Card]:

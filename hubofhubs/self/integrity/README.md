@@ -2,11 +2,11 @@
 
 **Purpose:** Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Parts Working as One Whole](../README.md) > Verify system integrity
+Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Verify system integrity
 
-Part of [The Parts Working as One Whole](../README.md)
+Part of [The Self](../README.md)
 
-## [Verify system integrity](README.md) (`system-integrity`)
+## [Verify system integrity](README.md) (`verify-system-integrity`)
 
 **Approach:** Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
 
@@ -20,17 +20,17 @@ Part of [The Parts Working as One Whole](../README.md)
   - **[Parts forget their role](../SPECS.md#hprob-parts-forget-their-role):** Parts assembled together drift: one does another part's work, hides its own failure or claims more than its evidence shows, and no part is responsible for the coherence of the whole.
 - **Ideals:**
   - **[Generic and thin](../../SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Keep recommendations current](../../world/learning/README.md), [Judge response quality](../../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](measuring_methods/SPECS.md#measurement-harness), [scripted-check](measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](measuring_methods/SPECS.md#reference-set-check), [resource-metering](measuring_methods/SPECS.md#resource-metering), [real-use-replay](measuring_methods/SPECS.md#real-use-replay), [outcome-observation](measuring_methods/SPECS.md#outcome-observation), [second-reading](measuring_methods/SPECS.md#second-reading), [public-evidence](measuring_methods/SPECS.md#public-evidence), [parent-confirmation](measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](measuring_methods/SPECS.md#built-world)
+- **Uses:** [Keep recommendations current](../../world/learning/README.md), [Judge response quality](../../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](measuring_methods/SPECS.md#measurement-harness), [scripted-check](measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](measuring_methods/SPECS.md#reference-set-check), [resource-metering](measuring_methods/SPECS.md#resource-metering), [real-use-replay](measuring_methods/SPECS.md#real-use-replay), [outcome-observation](measuring_methods/SPECS.md#outcome-observation), [second-reading](measuring_methods/SPECS.md#second-reading), [public-evidence](measuring_methods/SPECS.md#public-evidence), [parent-confirmation](measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on)
 - **Used by:** [Run the parts as one whole](../../README.md)
-- **Entry call:** `hubofhubs.run("system-integrity", ['examplevendor'])`
-- **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
+- **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (response-quality, 0.3333)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (judge-response-quality, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](measuring_methods/SPECS.md#scripted-check)**
@@ -45,22 +45,22 @@ Part of [The Parts Working as One Whole](../README.md)
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## One level below
 
-- **[Measuring Solutions](measuring_methods/README.md)** (sub-intent): Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
+- **[Measuring Methods](measuring_methods/README.md)** (sub-intent): Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#system-integrityprompts_as_data)** | `system-integrity:prompts_as_data` | Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration. | [`audit.py`](audit.py) | selected | [Keep recommendations current](../../world/learning/README.md) |
+| **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#verify-system-integrityprompts_as_data)** | `verify-system-integrity:prompts_as_data` | Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration. | [`audit.py`](audit.py) | selected | [Keep recommendations current](../../world/learning/README.md) |
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Measure implementations on real cases](SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Measure measurement quality](SPECS.md#metric-for-verify-system-integrity-specification-quality):** Ensures that people who rely on a measure, such as intent owners and metric authors, can trust its result to show whether a solution fulfils its role, repeatably and economically.
 
@@ -71,7 +71,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Parts Working as One Whole](../README.md)
+- Intent: [The Self](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -2,11 +2,11 @@
 
 **Purpose:** Let the AI keep working toward a goal over many requests and know which objective a request serves.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [The Long View Across Requests](../README.md) > Track live objectives
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Higher Mind](../README.md) > Track live objectives
 
-Part of [The Long View Across Requests](../README.md)
+Part of [The Higher Mind](../README.md)
 
-## [Track live objectives](README.md) (`live-objectives`)
+## [Track live objectives](README.md) (`track-live-objectives`)
 
 **Approach:** Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most.
 
@@ -18,9 +18,9 @@ Part of [The Long View Across Requests](../README.md)
   - **[Long view lost between requests](../SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
 - **Ideals:**
   - **[The long view is kept](../../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
-- **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("live-objectives", '')`
-- **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](SPECS.md#live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
+- **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("track-live-objectives", '')`
+- **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](SPECS.md#track-live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -43,9 +43,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Rolled-Up Hierarchy and Word Placement](SPECS.md#live-objectivesrolled_up)** | `live-objectives:rolled_up` | Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top. | [`hierarchy.py`](hierarchy.py) | selected | none |
-| **[Flat List](SPECS.md#live-objectivesflat_list)** | `live-objectives:flat_list` | Returns the objectives as listed with no roll-up (state and progress from each one's own criteria only) and places a request only under the first top-level objective that shares a word. | [`hierarchy.py`](hierarchy.py) |  | none |
-| **[Next Unmet Milestone](SPECS.md#live-objectivesnext_milestone)** | `live-objectives:next_milestone` | Reads the chain from the next unmet milestone of the containing solution down through its sub-intents, each with its latest work and latest artifacts, and gives it as the objectives a run starts from. | [`next_milestone.py`](next_milestone.py) |  | none |
+| **[Rolled-Up Hierarchy and Word Placement](SPECS.md#track-live-objectivesrolled_up)** | `track-live-objectives:rolled_up` | Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top. | [`hierarchy.py`](hierarchy.py) | selected | none |
+| **[Flat List](SPECS.md#track-live-objectivesflat_list)** | `track-live-objectives:flat_list` | Returns the objectives as listed with no roll-up (state and progress from each one's own criteria only) and places a request only under the first top-level objective that shares a word. | [`hierarchy.py`](hierarchy.py) |  | none |
+| **[Next Unmet Milestone](SPECS.md#track-live-objectivesnext_milestone)** | `track-live-objectives:next_milestone` | Reads the chain from the next unmet milestone of the containing solution down through its sub-intents, each with its latest work and latest artifacts, and gives it as the objectives a run starts from. | [`next_milestone.py`](next_milestone.py) |  | none |
 
 ## Metrics
 
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [The Long View Across Requests](../README.md)
+- Intent: [The Higher Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -4,7 +4,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "file-editing"
+   "seat": "edit-files-as-asked"
   },
   "expect": "ok"
  },
@@ -13,7 +13,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "connected-system-operations"
+   "seat": "operate-connected-systems"
   },
   "expect": "ok"
  },
@@ -22,7 +22,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "delegated-agent-sessions"
+   "seat": "delegate-work-to-agent-sessions"
   },
   "expect": "ok"
  },
@@ -31,7 +31,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller"
+   "seat": "call-a-vendors-model"
   },
   "expect": "ok"
  },
@@ -40,7 +40,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "card-store"
+   "seat": "store-and-find-cards"
   },
   "expect": "ok"
  },
@@ -58,7 +58,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-science"
+   "seat": "bring-in-public-science"
   },
   "expect": "ok"
  },
@@ -76,7 +76,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "model-tier-chooser"
+   "seat": "choose-a-model-for-each-tier"
   },
   "expect": "ok"
  },
@@ -85,7 +85,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "web-search"
+   "seat": "search-the-web"
   },
   "expect": "ok"
  },
@@ -94,7 +94,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "research-freshness-reader"
+   "seat": "report-research-freshness"
   },
   "expect": "ok"
  },
@@ -103,7 +103,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "nervous-system"
+   "seat": "signal-risks-before-risky-steps"
   },
   "expect": "ok"
  },
@@ -112,9 +112,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "research-freshness-reader",
+   "seat": "report-research-freshness",
    "arms": {
-    "research-freshness-reader": "registry_scan"
+    "report-research-freshness": "registry_scan"
    }
   },
   "expect": "ok"
@@ -124,9 +124,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "model-tier-chooser",
+   "seat": "choose-a-model-for-each-tier",
    "arms": {
-    "model-tier-chooser": "tier_selector"
+    "choose-a-model-for-each-tier": "tier_selector"
    }
   },
   "expect": "ok"
@@ -136,9 +136,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "card-store",
+   "seat": "store-and-find-cards",
    "arms": {
-    "card-store": "local_card_store"
+    "store-and-find-cards": "local_card_store"
    }
   },
   "expect": "ok"
@@ -148,9 +148,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "nervous-system",
+   "seat": "signal-risks-before-risky-steps",
    "arms": {
-    "nervous-system": "overseer"
+    "signal-risks-before-risky-steps": "overseer"
    }
   },
   "expect": "ok"
@@ -160,9 +160,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "brave"
+    "search-the-web": "brave"
    }
   },
   "expect": "ok"
@@ -172,9 +172,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "gemini"
+    "search-the-web": "gemini"
    }
   },
   "expect": "ok"
@@ -184,9 +184,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "provider"
+    "search-the-web": "provider"
    }
   },
   "expect": "ok"
@@ -196,9 +196,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "searxng"
+    "search-the-web": "searxng"
    }
   },
   "expect": "ok"
@@ -208,9 +208,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "serper"
+    "search-the-web": "serper"
    }
   },
   "expect": "ok"
@@ -220,9 +220,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "tavily"
+    "search-the-web": "tavily"
    }
   },
   "expect": "ok"
@@ -232,9 +232,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "anthropic"
+    "call-a-vendors-model": "anthropic"
    }
   },
   "expect": "ok"
@@ -244,9 +244,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "deepseek"
+    "call-a-vendors-model": "deepseek"
    }
   },
   "expect": "ok"
@@ -256,9 +256,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "gemini"
+    "call-a-vendors-model": "gemini"
    }
   },
   "expect": "ok"
@@ -268,9 +268,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "multi_provider"
+    "call-a-vendors-model": "multi_provider"
    }
   },
   "expect": "ok"
@@ -280,9 +280,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "openai"
+    "call-a-vendors-model": "openai"
    }
   },
   "expect": "ok"
@@ -304,9 +304,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "the-science",
+   "seat": "bring-in-public-science",
    "arms": {
-    "the-science": "web_research"
+    "bring-in-public-science": "web_research"
    }
   },
   "expect": "ok"
@@ -316,9 +316,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "file-editing",
+   "seat": "edit-files-as-asked",
    "arms": {
-    "file-editing": "fast_edit"
+    "edit-files-as-asked": "fast_edit"
    }
   },
   "expect": "ok"
@@ -328,9 +328,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "connected-system-operations",
+   "seat": "operate-connected-systems",
    "arms": {
-    "connected-system-operations": "mcp_operations"
+    "operate-connected-systems": "mcp_operations"
    }
   },
   "expect": "ok"
@@ -340,9 +340,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "the-science",
+   "seat": "bring-in-public-science",
    "arms": {
-    "the-science": "openalex"
+    "bring-in-public-science": "openalex"
    }
   },
   "expect": "ok"
@@ -388,9 +388,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "delegated-agent-sessions",
+   "seat": "delegate-work-to-agent-sessions",
    "arms": {
-    "delegated-agent-sessions": "subprocess_goal_runner"
+    "delegate-work-to-agent-sessions": "subprocess_goal_runner"
    }
   },
   "expect": "ok"
@@ -400,9 +400,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "delegated-agent-sessions",
+   "seat": "delegate-work-to-agent-sessions",
    "arms": {
-    "delegated-agent-sessions": "stream_json_goal_runner"
+    "delegate-work-to-agent-sessions": "stream_json_goal_runner"
    }
   },
   "expect": "ok"
@@ -412,9 +412,9 @@
   "area": "arm",
   "kind": "seat",
   "args": {
-   "seat": "delegated-agent-sessions",
+   "seat": "delegate-work-to-agent-sessions",
    "arms": {
-    "delegated-agent-sessions": "acp_deep_runner"
+    "delegate-work-to-agent-sessions": "acp_deep_runner"
    }
   },
   "expect": "ok"
@@ -436,9 +436,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "anthropic"
+    "call-a-vendors-model": "anthropic"
    },
    "variables": [
     "ANTHROPIC_API_KEY"
@@ -451,9 +451,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "anthropic"
+    "call-a-vendors-model": "anthropic"
    },
    "environ": {
     "ANTHROPIC_API_KEY": "value-not-logged"
@@ -469,9 +469,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "gemini"
+    "call-a-vendors-model": "gemini"
    },
    "variables": [
     "GOOGLE_API_KEY",
@@ -485,9 +485,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "gemini"
+    "call-a-vendors-model": "gemini"
    },
    "environ": {
     "GOOGLE_API_KEY": "value-not-logged"
@@ -504,9 +504,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "openai"
+    "call-a-vendors-model": "openai"
    },
    "variables": [
     "OPENAI_API_KEY",
@@ -520,9 +520,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "openai"
+    "call-a-vendors-model": "openai"
    },
    "environ": {
     "OPENAI_API_KEY": "value-not-logged"
@@ -539,9 +539,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "deepseek"
+    "call-a-vendors-model": "deepseek"
    },
    "variables": [
     "DEEPSEEK_API_KEY"
@@ -554,9 +554,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "vendor-model-caller",
+   "seat": "call-a-vendors-model",
    "arms": {
-    "vendor-model-caller": "deepseek"
+    "call-a-vendors-model": "deepseek"
    },
    "environ": {
     "DEEPSEEK_API_KEY": "value-not-logged"
@@ -572,9 +572,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "serper"
+    "search-the-web": "serper"
    },
    "variables": [
     "SERPER_API_KEY"
@@ -587,9 +587,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "serper"
+    "search-the-web": "serper"
    },
    "environ": {
     "SERPER_API_KEY": "value-not-logged"
@@ -605,9 +605,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "brave"
+    "search-the-web": "brave"
    },
    "variables": [
     "BRAVE_SEARCH_API_KEY",
@@ -621,9 +621,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "brave"
+    "search-the-web": "brave"
    },
    "environ": {
     "BRAVE_SEARCH_API_KEY": "value-not-logged"
@@ -640,9 +640,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "tavily"
+    "search-the-web": "tavily"
    },
    "variables": [
     "TAVILY_API_KEY",
@@ -656,9 +656,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "tavily"
+    "search-the-web": "tavily"
    },
    "environ": {
     "TAVILY_API_KEY": "value-not-logged"
@@ -675,9 +675,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "searxng"
+    "search-the-web": "searxng"
    },
    "variables": [
     "SEARXNG_URL"
@@ -690,9 +690,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "searxng"
+    "search-the-web": "searxng"
    },
    "environ": {
     "SEARXNG_URL": "value-not-logged"
@@ -708,9 +708,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "gemini"
+    "search-the-web": "gemini"
    },
    "variables": [
     "GEMINI_API_KEY",
@@ -724,9 +724,9 @@
   "area": "variable",
   "kind": "variable",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "gemini"
+    "search-the-web": "gemini"
    },
    "environ": {
     "GEMINI_API_KEY": "value-not-logged"
@@ -743,7 +743,7 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "environ": {}
   },
   "expect": "needs GEMINI_API_KEY"
@@ -753,9 +753,9 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "serper"
+    "search-the-web": "serper"
    },
    "environ": {}
   },
@@ -766,9 +766,9 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "arms": {
-    "web-search": "serper"
+    "search-the-web": "serper"
    },
    "environ": {
     "SERPER_API_KEY": "value-not-logged"
@@ -781,7 +781,7 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "environ": {
     "GOOGLE_API_KEY": "value-not-logged"
    }
@@ -793,7 +793,7 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "the-science",
+   "seat": "bring-in-public-science",
    "environ": {}
   },
   "expect": "needs GEMINI_API_KEY"
@@ -803,9 +803,9 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "the-science",
+   "seat": "bring-in-public-science",
    "arms": {
-    "the-science": "openalex"
+    "bring-in-public-science": "openalex"
    },
    "environ": {}
   },
@@ -816,7 +816,7 @@
   "area": "one-line",
   "kind": "needs",
   "args": {
-   "seat": "the-subconscious",
+   "seat": "prepare-information-for-the-mind",
    "environ": {},
    "provided_model": true
   },
@@ -827,7 +827,7 @@
   "area": "one-line",
   "kind": "run",
   "args": {
-   "seat": "the-subconscious",
+   "seat": "prepare-information-for-the-mind",
    "input": "anything",
    "environ": {},
    "provided_model": true
@@ -839,7 +839,7 @@
   "area": "one-line",
   "kind": "run",
   "args": {
-   "seat": "web-search",
+   "seat": "search-the-web",
    "input": "anything",
    "environ": {}
   },
@@ -871,7 +871,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "representatives"
+   "seat": "act-as-a-representative"
   },
   "expect": "ok"
  },
@@ -880,7 +880,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "assembler"
+   "seat": "assemble-the-whole-hub"
   },
   "expect": "ok"
  },
@@ -889,7 +889,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "cards-from-files"
+   "seat": "propose-cards-from-files"
   },
   "expect": "ok"
  },
@@ -898,7 +898,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "hands"
+   "seat": "make-integrations-accessible-to-the-ai"
   },
   "expect": "ok"
  },
@@ -907,7 +907,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "context-intake"
+   "seat": "merge-context-into-one-view"
   },
   "expect": "ok"
  },
@@ -916,7 +916,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "delegation"
+   "seat": "delegate-work-with-its-authority"
   },
   "expect": "ok"
  },
@@ -925,7 +925,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "esoi-application"
+   "seat": "apply-changes-to-esoi-specifications"
   },
   "expect": "ok"
  },
@@ -934,7 +934,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "feedback-learning"
+   "seat": "learn-from-feedback"
   },
   "expect": "ok"
  },
@@ -943,7 +943,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "goal-completion"
+   "seat": "check-goal-completion"
   },
   "expect": "ok"
  },
@@ -952,7 +952,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "guidance"
+   "seat": "guide-toward-longer-term-outcomes"
   },
   "expect": "ok"
  },
@@ -961,7 +961,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "higher-mind"
+   "seat": "keep-working-toward-what-matters-beyond-the-request"
   },
   "expect": "ok"
  },
@@ -970,7 +970,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "live-objectives"
+   "seat": "track-live-objectives"
   },
   "expect": "ok"
  },
@@ -979,7 +979,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "internal-context"
+   "seat": "give-the-ai-a-systems-internal-context"
   },
   "expect": "ok"
  },
@@ -988,7 +988,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "judgment-calls"
+   "seat": "decide-when-to-ask-a-person"
   },
   "expect": "ok"
  },
@@ -997,7 +997,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "system-integrity"
+   "seat": "verify-system-integrity"
   },
   "expect": "ok"
  },
@@ -1006,7 +1006,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "long-term-memory"
+   "seat": "remember-across-requests"
   },
   "expect": "ok"
  },
@@ -1015,7 +1015,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "metric-translation"
+   "seat": "translate-success-into-metrics"
   },
   "expect": "ok"
  },
@@ -1024,7 +1024,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "model-plumbing"
+   "seat": "send-model-calls-through-one-path"
   },
   "expect": "ok"
  },
@@ -1033,7 +1033,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "intuition"
+   "seat": "surface-useful-information-unasked"
   },
   "expect": "ok"
  },
@@ -1051,7 +1051,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "planner"
+   "seat": "plan-a-request-into-pieces"
   },
   "expect": "ok"
  },
@@ -1060,7 +1060,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "prioritization"
+   "seat": "prioritize-what-competes-for-attention"
   },
   "expect": "ok"
  },
@@ -1069,7 +1069,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-mind"
+   "seat": "plan-and-respond-to-a-request"
   },
   "expect": "ok"
  },
@@ -1078,7 +1078,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-subconscious"
+   "seat": "prepare-information-for-the-mind"
   },
   "expect": "ok"
  },
@@ -1087,7 +1087,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "response-quality"
+   "seat": "judge-response-quality"
   },
   "expect": "ok"
  },
@@ -1096,7 +1096,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "response-writer"
+   "seat": "write-the-response"
   },
   "expect": "ok"
  },
@@ -1105,7 +1105,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "context-retriever"
+   "seat": "retrieve-context-within-a-token-budget"
   },
   "expect": "ok"
  },
@@ -1114,7 +1114,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "role-understanding"
+   "seat": "define-each-parts-role"
   },
   "expect": "ok"
  },
@@ -1123,7 +1123,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "learning"
+   "seat": "keep-recommendations-current"
   },
   "expect": "ok"
  },
@@ -1132,7 +1132,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "critical-thinking"
+   "seat": "think-critically-about-a-request"
   },
   "expect": "ok"
  },
@@ -1141,7 +1141,7 @@
   "area": "seat",
   "kind": "seat",
   "args": {
-   "seat": "the-tools"
+   "seat": "use-the-best-tool-of-each-category"
   },
   "expect": "ok"
  }

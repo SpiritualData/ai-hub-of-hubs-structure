@@ -10,7 +10,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.silent import GENERIC
 from hubofhubs.intelligence.subconscious.context_retriever.units import Corpus
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorgeneric")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorgeneric")
 class Bm25CappedOutlineFloorGeneric(Bm25CappedOutlineFloorKind):
     """``bm25_capped_outline_floorkind`` (same units, ranking, cap, rare named files, outline fill and kind floors) where a corpus with fewer
     labelled past changes than the silence floor needs, which the parent never silences, gets the floor just over the best score any of the

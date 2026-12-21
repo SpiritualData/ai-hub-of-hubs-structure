@@ -2,11 +2,11 @@
 
 **Purpose:** Give the Planner one view of what is known for a request, whatever its source.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Merge context into one view
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Mind](../README.md) > Merge context into one view
 
-Part of [What the Mind Sees and Does for One Request](../README.md)
+Part of [The Mind](../README.md)
 
-## [Merge context into one view](README.md) (`context-intake`)
+## [Merge context into one view](README.md) (`merge-context-into-one-view`)
 
 **Approach:** Merge what was prepared, what the world brought and the instructions chosen for the request within a token budget into one labelled view, each line naming where it came from; picking information stays with the Subconscious.
 
@@ -19,9 +19,9 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
 - **Ideals:**
   - **[Answers draw on inside and outside together](../../SPECS.md#hideal-one-intake-two-sources):** Every request is answered from the best of what the system knows and what the outside offers, weighed together.
   - **[The Mind sees what the request needs](../../SPECS.md#hideal-the-mind-sees-what-the-request-needs):** What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
-- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("context-intake", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[Merge into One Labelled View](SPECS.md#context-intakeone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
+- **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("merge-context-into-one-view", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Merge into One Labelled View](SPECS.md#merge-context-into-one-viewone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Merge into One Labelled View](SPECS.md#context-intakeone_view)** | `context-intake:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`intake.py`](intake.py) | selected | none |
+| **[Merge into One Labelled View](SPECS.md#merge-context-into-one-viewone_view)** | `merge-context-into-one-view:one_view` | Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from. | [`intake.py`](intake.py) | selected | none |
 
 ## Metrics
 
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind Sees and Does for One Request](../README.md)
+- Intent: [The Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

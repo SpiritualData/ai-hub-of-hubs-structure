@@ -143,7 +143,7 @@ def test_hard_constraints_apply_after_the_metric_and_the_row_still_shows_the_met
                         {"fast": planted(**level(0.5)), "balanced": planted(**level(0.5)), "quality": planted(**level(0.5))}, PRICES, DAY)
     assert write["metric_tier"] == "fast" and write["tier"] == "balanced" and "person_reads_balanced_min" in write["evidence"]
     climbing = {"fast": planted(**level(0.1)), "balanced": planted(**level(0.5)), "quality": planted(**level(0.9))}
-    watch = rt.role_row(dict(base, role="structure-watch", kind="structure"), RULES, climbing, PRICES, DAY)
+    watch = rt.role_row(dict(base, role="watch-the-structure", kind="structure"), RULES, climbing, PRICES, DAY)
     assert watch["tier"] == "best" and watch["metric_tier"] == "quality"
     assert rt.apply_constraints("quality", []) == "quality"
 

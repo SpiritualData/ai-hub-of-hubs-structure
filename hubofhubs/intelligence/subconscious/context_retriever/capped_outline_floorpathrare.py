@@ -26,7 +26,7 @@ def rare_path_words(paths: Sequence[str]) -> Dict[str, int]:
     return {word: n for word, n in counts.items() if n < mean}
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare")
 class Bm25CappedOutlineFloorPathRare(Bm25CappedOutlineFloor):
     """``bm25_capped_outline_floor`` (same units, ranking, floor, cap, full units and outline fill) walked over the units at or over the learned
     floor plus every unit of a file whose path shares a rare path word with the request (fewer paths hold it than the mean path word). A

@@ -2,11 +2,11 @@
 
 **Purpose:** Make what success means explicit and measurable, for a request or for a milestone.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Translate success into metrics
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Translate success into metrics
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Translate success into metrics](README.md) (`metric-translation`)
+## [Translate success into metrics](README.md) (`translate-success-into-metrics`)
 
 **Approach:** Turn a statement of success into what would show it: for a request, a goal record with a metric, a target and a budget under its parent's; for a milestone, the tier of the metric that would show it met and a target time its containing milestone allows.
 
@@ -20,10 +20,10 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Ideals:**
   - **[Every request has a target](../SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
   - **[Shared, measured judgement](../../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[Goal Record with Default Budget](SPECS.md#metric-translationgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("translate-success-into-metrics", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Goal Record with Default Budget](SPECS.md#translate-success-into-metricsgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Goal Record with Default Budget](SPECS.md#metric-translationgoal_record)** | `metric-translation:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`translation.py`](translation.py) | selected | none |
-| **[Milestone Sentence to Metric and Tier](SPECS.md#metric-translationmilestone_tier)** | `metric-translation:milestone_tier` | A model reads a milestone's sentence in the owner's words, the metrics of its solution with what each tier measures, and the milestone of the containing solution, and names the metric and tier that would show the milestone met and a target time, or says that no metric measures it yet. | [`milestone_tier.py`](milestone_tier.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[Goal Record with Default Budget](SPECS.md#translate-success-into-metricsgoal_record)** | `translate-success-into-metrics:goal_record` | Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left. | [`translation.py`](translation.py) | selected | none |
+| **[Milestone Sentence to Metric and Tier](SPECS.md#translate-success-into-metricsmilestone_tier)** | `translate-success-into-metrics:milestone_tier` | A model reads a milestone's sentence in the owner's words, the metrics of its solution with what each tier measures, and the milestone of the containing solution, and names the metric and tier that would show the milestone met and a target time, or says that no metric measures it yet. | [`milestone_tier.py`](milestone_tier.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 
 ## Metrics
 
@@ -52,7 +52,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

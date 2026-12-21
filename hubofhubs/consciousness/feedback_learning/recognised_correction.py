@@ -57,7 +57,7 @@ def unresolved(person: str) -> Dict[str, Any]:
     return {"is_correction": False, "correction": "", "edit": None, "knowledge": None, "ratings": [], "person": person}
 
 
-@implementation("feedback-learning", "recognised_correction")
+@implementation("learn-from-feedback", "recognised_correction")
 class RecognisedCorrection:
     """Recognises a correction in a person's own words or edit, traces it to the specification that allowed the mistake, and proposes the improvement and
     its knowledge item. Needs ``Model Plumbing``; ``Relevant Solutions`` only when the caller passes ``records`` and no ``specifications``."""

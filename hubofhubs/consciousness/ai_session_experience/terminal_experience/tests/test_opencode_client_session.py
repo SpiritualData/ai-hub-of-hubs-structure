@@ -56,7 +56,7 @@ def test_without_the_client_the_terminal_says_why_and_the_standard_terminal_runs
 def test_the_availability_mechanism_reports_the_arm_unmet_and_names_the_client(tmp_path):
     from hubofhubs.self.assembler import availability
     from hubofhubs.self.assembler.resolution import HUB
-    why = availability.unmet(HUB, "terminal-session", "opencode_client_session", {"PATH": str(tmp_path)}, {})
+    why = availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "opencode_client_session", {"PATH": str(tmp_path)}, {})
     assert "opencode" in why.lower()
 
 

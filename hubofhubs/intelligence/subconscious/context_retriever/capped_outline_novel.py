@@ -42,7 +42,7 @@ def within_budget_outline_novel(corpus: Corpus, ranked: Sequence[tuple], budget_
     return hits
 
 
-@implementation("context-retriever", "bm25_capped_outline_novel")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_novel")
 class Bm25CappedOutlineNovel(Bm25CappedOutline):
     """``bm25_capped_outline`` (same units, ranking, floor, cap and outline tail) except that a tail unit holding a request word that no unit
     shown in full holds yet is shown in full. No new constant."""

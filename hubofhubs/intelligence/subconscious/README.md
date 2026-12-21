@@ -1,10 +1,10 @@
-# Finding and Preparing Information for the Mind
+# The Subconscious
 
 **Vision statement:** The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > Finding and Preparing Information for the Mind
+Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The Subconscious
 
-This sub-intent is an implementation of the solution `the-subconscious` of its parent intent [`intelligence`](../README.md).
+This sub-intent is an implementation of the solution `prepare-information-for-the-mind` of its parent intent [`intelligence`](../README.md).
 
 Opportunities: How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
 
@@ -20,9 +20,9 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 flowchart LR
     s0["Find an applicable solution<br/>(find-applicable-solution)"]
     s1["Measure solution applicability<br/>(measure-solution-applicability)"]
-    s2["Provide local file context<br/>(local-file-context)"]
-    s3["Propose cards from files<br/>(cards-from-files)"]
-    s4["Choose folder files to show first<br/>(folder-view)"]
+    s2["Provide local file context<br/>(provide-local-file-context)"]
+    s3["Propose cards from files<br/>(propose-cards-from-files)"]
+    s4["Choose folder files to show first<br/>(choose-folder-files-to-show-first)"]
     s1 --> s0
     s3 -->|"cards, changed_card_ids"| s2
     s4 -->|"picks, left_out, pass_over_counts"| s2
@@ -33,16 +33,16 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-hits = context_retriever(request, corpus, change_history, token_budget=token_budget, arm_settings=arm_settings)
+hits = retrieve_context_within_a_token_budget(request, corpus, change_history, token_budget=token_budget, arm_settings=arm_settings)
 find_applicable_solution()
 measure_solution_applicability()
-notes_to_show, brief_text, screen_line = focus_context(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
-offered_items = intuition(request, limit, take_log, offer_limit=offer_limit)
-files_to_show, folder_cards = local_file_context(goal, working_folder, character_budget=character_budget)
-steps = neural_pathways(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
-solutions = relevant_solutions(request, records_source, limit=limit, depth=depth)
-cards, changed_card_ids = cards_from_files(folder_root, files, kept_cards, model_provider=model_provider)
-picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, file_trail, character_budget=character_budget, scan_cap=scan_cap)
+notes_to_show, brief_text, screen_line = start_from_the_persons_focus(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
+offered_items = surface_useful_information_unasked(request, limit, take_log, offer_limit=offer_limit)
+files_to_show, folder_cards = provide_local_file_context(goal, working_folder, character_budget=character_budget)
+steps = offer_steps_that_similar_requests_needed(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
+solutions = find_relevant_solutions(request, records_source, limit=limit, depth=depth)
+cards, changed_card_ids = propose_cards_from_files(folder_root, files, kept_cards, model_provider=model_provider)
+picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, context, working_folder, file_trail, character_budget=character_budget, scan_cap=scan_cap)
 ```
 
 ## Problems and ideals
@@ -66,7 +66,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 
 ## Solutions
 
-### [Retrieve context within a token budget](context_retriever/README.md) (`context-retriever`)
+### [Retrieve context within a token budget](context_retriever/README.md) (`retrieve-context-within-a-token-budget`)
 
 **Purpose:** Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
 
@@ -81,9 +81,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Ideals:**
   - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
 - **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("context-retriever", ...)`
-- **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#context-retrieverbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("retrieve-context-within-a-token-budget", ...)`
+- **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
 - **Metric:** **[Measure implementations on real cases](context_retriever/SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -95,7 +95,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 ### [Find an applicable solution](find_applicable_solution/README.md) (`find-applicable-solution`)
 
 - **Uses:** [Measure solution applicability](find_applicable_solution/README.md)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure solution applicability](find_applicable_solution/SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.
@@ -106,11 +106,11 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 
 ### [Measure solution applicability](find_applicable_solution/README.md) (`measure-solution-applicability`)
 
-- **Used by:** [Find an applicable solution](find_applicable_solution/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
+- **Used by:** [Find an applicable solution](find_applicable_solution/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Start from the person's focus](focus_context/README.md) (`focus-context`)
+### [Start from the person's focus](focus_context/README.md) (`start-from-the-persons-focus`)
 
 **Purpose:** Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 
@@ -124,9 +124,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
   - **[Work starts without the person's own context](focus_context/SPECS.md#hprob-work-starts-without-the-persons-own-context):** A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
 - **Ideals:**
   - **[The person's own context first](focus_context/SPECS.md#hideal-the-persons-own-context-first):** A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("focus-context", ...)`
-- **Selected implementation:** **[Candidates Ranked by Words, Relevance Judged by the Fast Tier](focus_context/SPECS.md#focus-contextllm_judged_focus_context):** The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("start-from-the-persons-focus", ...)`
+- **Selected implementation:** **[Candidates Ranked by Words, Relevance Judged by the Fast Tier](focus_context/SPECS.md#start-from-the-persons-focusllm_judged_focus_context):** The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged.
 - **Metric:** **[Measure implementations on real cases](focus_context/SPECS.md#metric-for-start-from-the-persons-focus):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -135,7 +135,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Surface useful information unasked](intuition/README.md) (`intuition`)
+### [Surface useful information unasked](intuition/README.md) (`surface-useful-information-unasked`)
 
 **Purpose:** Let useful information surface unasked.
 
@@ -151,9 +151,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Ideals:**
   - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
 - **Uses:** [Give the AI a system's internal context](../../body/internal_context/README.md)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("intuition", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[What Was Taken for Similar Requests](intuition/SPECS.md#intuitionco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("surface-useful-information-unasked", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[What Was Taken for Similar Requests](intuition/SPECS.md#surface-useful-information-unaskedco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
 - **Metric:** **[Measure implementations on real cases](intuition/SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -162,7 +162,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Provide local file context](local_file_context/README.md) (`local-file-context`)
+### [Provide local file context](local_file_context/README.md) (`provide-local-file-context`)
 
 **Purpose:** Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 
@@ -177,16 +177,16 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Ideals:**
   - **[A working folder is ready as context](local_file_context/SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
 - **Uses:** [Propose cards from files](local_file_context/cards_from_files/README.md), [Choose folder files to show first](local_file_context/folder_view/README.md)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("local-file-context", ...)`
-- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](local_file_context/SPECS.md#local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("provide-local-file-context", ...)`
+- **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](local_file_context/SPECS.md#provide-local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
 - **Metric:** **[Measure implementations on real cases](local_file_context/SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
 
-### [Offer steps that similar requests needed](neural_pathways/README.md) (`neural-pathways`)
+### [Offer steps that similar requests needed](neural_pathways/README.md) (`offer-steps-that-similar-requests-needed`)
 
 **Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 
@@ -200,9 +200,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
   - **[Common steps are rediscovered for each request](neural_pathways/SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - **Ideals:**
   - **[Common steps are laid down by use](neural_pathways/SPECS.md#hideal-common-steps-are-laid-down-by-use):** The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
-- **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#neural-pathwaysmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("offer-steps-that-similar-requests-needed", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#offer-steps-that-similar-requests-neededmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
 - **Metric:** **[Measure implementations on real cases](neural_pathways/SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -211,7 +211,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Find relevant solutions](relevant_solutions/README.md) (`relevant-solutions`)
+### [Find relevant solutions](relevant_solutions/README.md) (`find-relevant-solutions`)
 
 **Purpose:** Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 
@@ -226,10 +226,10 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
   - **[Solution skipped or judged broadly](../critical_thinking/SPECS.md#hprob-solution-skipped-or-judged-broadly):** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
 - **Ideals:**
   - **[Each solution considered on its own records](../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("relevant-solutions", ...)`
-- **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
+- **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
 - **Metric:** **[Measure implementations on real cases](relevant_solutions/SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -238,7 +238,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Propose cards from files](local_file_context/cards_from_files/README.md) (`cards-from-files`)
+### [Propose cards from files](local_file_context/cards_from_files/README.md) (`propose-cards-from-files`)
 
 **Purpose:** Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
 
@@ -253,9 +253,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
 - **Ideals:**
   - **[Proportionate, current cards](local_file_context/SPECS.md#hideal-cards-proportionate-and-current):** A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
 - **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
-- **Selected implementation:** **[Import Graph Topic Cards](local_file_context/cards_from_files/SPECS.md#cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
+- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("propose-cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
+- **Selected implementation:** **[Import Graph Topic Cards](local_file_context/cards_from_files/SPECS.md#propose-cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
 - **Metric:** **[Measure implementations on real cases](local_file_context/cards_from_files/SPECS.md#metric-for-propose-cards-from-files):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -264,7 +264,7 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Choose folder files to show first](local_file_context/folder_view/README.md) (`folder-view`)
+### [Choose folder files to show first](local_file_context/folder_view/README.md) (`choose-folder-files-to-show-first`)
 
 **Purpose:** Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
 
@@ -278,9 +278,9 @@ picks, left_out, pass_over_counts = folder_view(goal, context, working_folder, f
   - **[Work starts on noise or risky files](local_file_context/folder_view/SPECS.md#hprob-work-starts-on-noise-or-risky-files):** A piece of work in a folder of thousands of files is shown files from dependency, build and cache folders or notes that share a word with the goal, and can be shown files that hold credentials, backups or other people's private data, while the file it needs is missed.
 - **Ideals:**
   - **[The right files in view, nothing risky read](local_file_context/folder_view/SPECS.md#hideal-the-right-files-in-view-nothing-risky-read):** A piece of work starts with the files it needs in view and nothing that is dependency, build output, cache or a secret.
-- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("folder-view", ...)`
-- **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](local_file_context/folder_view/SPECS.md#folder-viewevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
+- **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("choose-folder-files-to-show-first", ...)`
+- **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](local_file_context/folder_view/SPECS.md#choose-folder-files-to-show-firstevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
 - **Metric:** **[Measure implementations on real cases](local_file_context/folder_view/SPECS.md#metric-for-choose-folder-files-to-show-first):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**

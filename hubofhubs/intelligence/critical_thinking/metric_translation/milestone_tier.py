@@ -54,7 +54,7 @@ def none_found(reason: str) -> Dict[str, Any]:
 TIER_WORD = re.compile(r"^tier[\s:-]*", re.I)
 
 
-@implementation("metric-translation", "milestone_tier")
+@implementation("translate-success-into-metrics", "milestone_tier")
 class MilestoneTier:
     """A model reads the milestone's sentence, the metrics of its solution and the containing milestone's target, and names the metric, tier and target
     time that would show it met, or says that no metric measures it yet. Needs ``Model Plumbing``."""

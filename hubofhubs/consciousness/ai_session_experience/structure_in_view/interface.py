@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("structure-in-view", kind="event", entry="view", example={"events": [{"type": "run-started", "goal": "improve the plan", "solution": "the-mind"}],
+@solution("show-which-solutions-the-ai-works-on", kind="event", entry="view", example={"events": [{"type": "run-started", "goal": "improve the plan", "solution": "plan-and-respond-to-a-request"}],
                                                                      "expanded": []})
 @runtime_checkable
 class StructureViewing(typing.Protocol):

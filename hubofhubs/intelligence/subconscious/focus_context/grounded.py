@@ -12,7 +12,7 @@ from hubofhubs.intelligence.subconscious.focus_context.settings import ContextSe
 from hubofhubs.world.tools.delegated_agent_sessions.run_context import RunContext, attach
 from hubofhubs.intelligence.subconscious.focus_context.sources import Provider, load_notes
 
-STEP_ID = "focus-context"
+STEP_ID = "start-from-the-persons-focus"
 
 
 class Grounded:

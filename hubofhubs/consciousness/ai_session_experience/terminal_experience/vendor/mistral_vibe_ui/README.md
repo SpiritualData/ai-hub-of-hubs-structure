@@ -1,7 +1,7 @@
 # Mistral Vibe terminal interface, trimmed and frozen (vendored)
 
 Third-party code. The Textual interface of Mistral Vibe, taken at release tag `v2.26.1` from <https://github.com/mistralai/mistral-vibe>
-(Apache-2.0; the tag carries no NOTICE file). The hub's terminal arm `terminal-session:adopted_session` draws its sessions on this interface so that
+(Apache-2.0; the tag carries no NOTICE file). The hub's terminal arm `run-an-ai-session-in-a-terminal:adopted_session` draws its sessions on this interface so that
 the presentation metric can compare an adopted screen with the project's own. The licence text is `LICENSE` in this folder and `NOTICE` at the
 repository root names this folder.
 

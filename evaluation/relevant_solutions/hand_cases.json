@@ -10,7 +10,7 @@
   },
   "expect": {
    "gold": [
-    "long-term-memory"
+    "remember-across-requests"
    ]
   }
  },
@@ -25,7 +25,7 @@
   },
   "expect": {
    "gold": [
-    "live-objectives"
+    "track-live-objectives"
    ]
   }
  },
@@ -40,7 +40,7 @@
   },
   "expect": {
    "gold": [
-    "file-editing"
+    "edit-files-as-asked"
    ]
   }
  },
@@ -55,7 +55,7 @@
   },
   "expect": {
    "gold": [
-    "web-search"
+    "search-the-web"
    ]
   }
  },
@@ -70,7 +70,7 @@
   },
   "expect": {
    "gold": [
-    "judgment-calls"
+    "decide-when-to-ask-a-person"
    ]
   }
  },
@@ -85,7 +85,7 @@
   },
   "expect": {
    "gold": [
-    "prioritization"
+    "prioritize-what-competes-for-attention"
    ]
   }
  },
@@ -100,8 +100,8 @@
   },
   "expect": {
    "gold": [
-    "response-writer",
-    "representatives"
+    "write-the-response",
+    "act-as-a-representative"
    ]
   }
  },
@@ -116,7 +116,7 @@
   },
   "expect": {
    "gold": [
-    "delegated-agent-sessions"
+    "delegate-work-to-agent-sessions"
    ]
   }
  },
@@ -131,8 +131,8 @@
   },
   "expect": {
    "gold": [
-    "context-retriever",
-    "cards-from-files"
+    "retrieve-context-within-a-token-budget",
+    "propose-cards-from-files"
    ]
   }
  },
@@ -162,7 +162,7 @@
   },
   "expect": {
    "gold": [
-    "goal-completion"
+    "check-goal-completion"
    ]
   }
  },
@@ -177,7 +177,7 @@
   },
   "expect": {
    "gold": [
-    "nervous-system"
+    "signal-risks-before-risky-steps"
    ]
   }
  },
@@ -192,7 +192,7 @@
   },
   "expect": {
    "gold": [
-    "the-science"
+    "bring-in-public-science"
    ]
   }
  },
@@ -207,7 +207,7 @@
   },
   "expect": {
    "gold": [
-    "vendor-model-caller"
+    "call-a-vendors-model"
    ]
   }
  },
@@ -222,7 +222,7 @@
   },
   "expect": {
    "gold": [
-    "model-tier-chooser"
+    "choose-a-model-for-each-tier"
    ]
   }
  },
@@ -237,7 +237,7 @@
   },
   "expect": {
    "gold": [
-    "terminal-session"
+    "run-an-ai-session-in-a-terminal"
    ]
   }
  },
@@ -252,7 +252,7 @@
   },
   "expect": {
    "gold": [
-    "request-intake"
+    "take-in-requests-once"
    ]
   }
  },
@@ -267,7 +267,7 @@
   },
   "expect": {
    "gold": [
-    "planner"
+    "plan-a-request-into-pieces"
    ]
   }
  },
@@ -282,7 +282,7 @@
   },
   "expect": {
    "gold": [
-    "feedback-learning"
+    "learn-from-feedback"
    ]
   }
  },
@@ -297,8 +297,8 @@
   },
   "expect": {
    "gold": [
-    "cards-from-files",
-    "card-store"
+    "propose-cards-from-files",
+    "store-and-find-cards"
    ]
   }
  },
@@ -313,9 +313,9 @@
   },
   "expect": {
    "gold": [
-    "cards-from-files",
-    "context-retriever",
-    "long-term-memory"
+    "propose-cards-from-files",
+    "retrieve-context-within-a-token-budget",
+    "remember-across-requests"
    ]
   }
  },
@@ -330,7 +330,7 @@
   },
   "expect": {
    "gold": [
-    "web-search"
+    "search-the-web"
    ]
   }
  },
@@ -345,7 +345,7 @@
   },
   "expect": {
    "gold": [
-    "delegated-agent-sessions"
+    "delegate-work-to-agent-sessions"
    ]
   }
  },
@@ -360,7 +360,7 @@
   },
   "expect": {
    "gold": [
-    "context-retriever"
+    "retrieve-context-within-a-token-budget"
    ]
   }
  },
@@ -375,7 +375,7 @@
   },
   "expect": {
    "gold": [
-    "long-term-memory"
+    "remember-across-requests"
    ]
   }
  },
@@ -390,7 +390,7 @@
   },
   "expect": {
    "gold": [
-    "vendor-model-caller"
+    "call-a-vendors-model"
    ]
   }
  },
@@ -405,7 +405,7 @@
   },
   "expect": {
    "gold": [
-    "context-retriever"
+    "retrieve-context-within-a-token-budget"
    ]
   }
  },
@@ -420,8 +420,8 @@
   },
   "expect": {
    "gold": [
-    "proactivity",
-    "live-objectives"
+    "start-standing-work-when-due",
+    "track-live-objectives"
    ]
   }
  },
@@ -436,7 +436,7 @@
   },
   "expect": {
    "gold": [
-    "intuition"
+    "surface-useful-information-unasked"
    ]
   }
  },
@@ -451,7 +451,7 @@
   },
   "expect": {
    "gold": [
-    "esoi-application"
+    "apply-changes-to-esoi-specifications"
    ]
   }
  }

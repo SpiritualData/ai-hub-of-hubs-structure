@@ -1,10 +1,10 @@
-# Using the Tools of the Outside World
+# The Tools
 
 **Vision statement:** The AI uses the tool of each category the person's authority allows, and a category gains a better integration without any product rewriting its code.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > Using the Tools of the Outside World
+Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > The Tools
 
-This sub-intent is an implementation of the solution `the-tools` of its parent intent [`world`](../README.md).
+This sub-intent is an implementation of the solution `use-the-best-tool-of-each-category` of its parent intent [`world`](../README.md).
 
 Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
 
@@ -17,13 +17,13 @@ Tools lets the AI use the tool of a category and refuses a category the authorit
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-action_outcomes = agent_action_format(model_reply, working_folder, environment=environment)
-result = command_execution(command, working_folder, timeout=timeout, environment=environment, scratch_folder=scratch_folder, output_limit=output_limit)
-operation_result, decline_reason = connected_system_operations(goal, brief, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
-goal_result = delegated_agent_sessions(goal, brief, done_standard, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, provider_and_tier=provider_and_tier, writer=writer)
-change_report, decline_reason = file_editing(file_instruction, writable_folder, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
-file_paths, file_texts = read_files(folder, paths, suffixes)
-hits, direct_answer, queries_issued, search_backend_error = web_search(query, hit_limit, model_instruction, hit_limit=hit_limit, service_address_or_key=service_address_or_key, timeout=timeout, daily_limit=daily_limit)
+action_outcomes = execute_actions_in_the_models_format(model_reply, working_folder, environment=environment)
+result = run_commands_safely(command, working_folder, timeout=timeout, environment=environment, scratch_folder=scratch_folder, output_limit=output_limit)
+operation_result, decline_reason = operate_connected_systems(goal, brief, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
+goal_result = delegate_work_to_agent_sessions(goal, brief, done_standard, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, provider_and_tier=provider_and_tier, writer=writer)
+change_report, decline_reason = edit_files_as_asked(file_instruction, writable_folder, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
+file_paths, file_texts = read_files_within_a_folder(folder, paths, suffixes)
+hits, direct_answer, queries_issued, search_backend_error = search_the_web(query, hit_limit, model_instruction, hit_limit=hit_limit, service_address_or_key=service_address_or_key, timeout=timeout, daily_limit=daily_limit)
 ```
 
 ## Running experiments
@@ -47,7 +47,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
 
 ## Solutions
 
-### [Execute actions in the model's format](agent_action_format/README.md) (`agent-action-format`)
+### [Execute actions in the model's format](agent_action_format/README.md) (`execute-actions-in-the-models-format`)
 
 **Purpose:** Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 
@@ -61,9 +61,9 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[A model is made to write its actions in a format it is not trained on](SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
 - **Ideals:**
   - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
-- **Selected implementation:** **[Either Format](agent_action_format/SPECS.md#agent-action-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("execute-actions-in-the-models-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
+- **Selected implementation:** **[Either Format](agent_action_format/SPECS.md#execute-actions-in-the-models-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
 - **Metric:** **[Measure implementations on real cases](agent_action_format/SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -71,7 +71,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Run commands safely](command_execution/README.md) (`command-execution`)
+### [Run commands safely](command_execution/README.md) (`run-commands-safely`)
 
 **Purpose:** Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 
@@ -86,9 +86,9 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[An agent's commands hang, flood its prompt or lose their files](SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
 - **Ideals:**
   - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
-- **Selected implementation:** **[Bubblewrap Wrapper](command_execution/SPECS.md#command-executionbubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("run-commands-safely", {'command': 'sudo true', 'working_dir': '.'})`
+- **Selected implementation:** **[Bubblewrap Wrapper](command_execution/SPECS.md#run-commands-safelybubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
 - **Metric:** **[Measure implementations on real cases](command_execution/SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -96,7 +96,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Operate connected systems](connected_system_operations/README.md) (`connected-system-operations`)
+### [Operate connected systems](connected_system_operations/README.md) (`operate-connected-systems`)
 
 **Purpose:** Carry out an operation of a connected system on the AI's behalf.
 
@@ -113,16 +113,16 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[Agent harness costly and slow on a subscription](../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription):** An agent harness used on a flat subscription is slow and spends more tokens than the work needs, partly because the context it is given is poor and partly because it repeats work through sub-agents and recursion.
 - **Ideals:**
   - **[The best tool for each kind of task](../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
-- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("connected-system-operations", ...)`
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("operate-connected-systems", ...)`
 - **Selected implementation:** None selected
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.5), (built-world, 0.5)]
+  - **Formula:** [(measurement-harness, 0.5), (build-a-world-for-a-request-to-act-on, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[Build a world for a request to act on](../../self/integrity/measuring_methods/SPECS.md#built-world):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
+    - **[Build a world for a request to act on](../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
 
-### [Delegate work to agent sessions](delegated_agent_sessions/README.md) (`delegated-agent-sessions`)
+### [Delegate work to agent sessions](delegated_agent_sessions/README.md) (`delegate-work-to-agent-sessions`)
 
 **Purpose:** Get open-ended work done by an agent in its own session.
 
@@ -145,8 +145,8 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[A model is made to write its actions in a format it is not trained on](SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
 - **Ideals:**
   - **[Agent work at the lowest cost that does it well](../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("delegated-agent-sessions", ...)`
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("delegate-work-to-agent-sessions", ...)`
 - **Selected implementation:** `native_tool_loop_runner@provider=anthropic,tier=fast`
 - **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-harness-context-subagents-recursion-ranked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
@@ -156,7 +156,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-delegated-agent-sessions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -164,8 +164,8 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-hard):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.1667), (scripted-check, 0.1667), (response-quality, 0.1667), (decision-check, 0.1667), (resource-metering, 0.1667), (when-metrics-are-run, 0.1667)]
+- **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-delegated-agent-sessions-hard):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.1667), (scripted-check, 0.1667), (judge-response-quality, 0.1667), (check-a-decision-with-independent-views, 0.1667), (resource-metering, 0.1667), (when-metrics-are-run, 0.1667)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -187,7 +187,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Edit files as asked](file_editing/README.md) (`file-editing`)
+### [Edit files as asked](file_editing/README.md) (`edit-files-as-asked`)
 
 **Purpose:** Make the file change that was asked for, and no other.
 
@@ -205,9 +205,9 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
 - **Ideals:**
   - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
 - **Uses:** [Choose a model for each tier](../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("file-editing", ...)`
-- **Selected implementation:** **[One-Call File Edit](file_editing/SPECS.md#file-editingfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("edit-files-as-asked", ...)`
+- **Selected implementation:** **[One-Call File Edit](file_editing/SPECS.md#edit-files-as-askedfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
 - **Metric:** **[Measure implementations on real cases](file_editing/SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
@@ -217,7 +217,7 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
     - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Read files within a folder](file_reading/README.md) (`read-files`)
+### [Read files within a folder](file_reading/README.md) (`read-files-within-a-folder`)
 
 **Purpose:** Read the files a task or a card builder needs, without leaving the folder it was given.
 
@@ -231,16 +231,16 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
 - **Ideals:**
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- **Used by:** [Give the AI a system's internal context](../../body/internal_context/README.md), [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("read-files", {'root': '.', 'paths': []})`
-- **Selected implementation:** **[Folder Reader](file_reading/SPECS.md#read-filesfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
+- **Used by:** [Give the AI a system's internal context](../../body/internal_context/README.md), [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("read-files-within-a-folder", {'root': '.', 'paths': []})`
+- **Selected implementation:** **[Folder Reader](file_reading/SPECS.md#read-files-within-a-folderfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
 - **Metric:** **[Measure implementations on real cases](file_reading/SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Search the web](web_search/README.md) (`web-search`)
+### [Search the web](web_search/README.md) (`search-the-web`)
 
 **Purpose:** Run one web search and return its hits with their sources.
 
@@ -256,9 +256,9 @@ hits, direct_answer, queries_issued, search_backend_error = web_search(query, hi
   - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
 - **Ideals:**
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- **Used by:** [Bring in public science](../SPECS.md#the-science), [Keep recommendations current](../learning/README.md), [Use the best tool of each category](../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("web-search", 'latest Rust version')`
-- **Selected implementation:** **[Gemini Grounding](web_search/SPECS.md#web-searchgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
+- **Used by:** [Bring in public science](../SPECS.md#bring-in-public-science), [Keep recommendations current](../learning/README.md), [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
+- **Selected implementation:** **[Gemini Grounding](web_search/SPECS.md#search-the-webgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
 - **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**

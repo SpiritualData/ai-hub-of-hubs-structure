@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("hands", kind="event", entry="integrations", example="")
+@solution("make-integrations-accessible-to-the-ai", kind="event", entry="integrations", example="")
 @runtime_checkable
 class Connecting(typing.Protocol):
     """Hands: lists a system's enduring integrations (its AI tool registry, LLM platform, guardrails) and says

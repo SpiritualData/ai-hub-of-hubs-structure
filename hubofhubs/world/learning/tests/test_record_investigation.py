@@ -9,7 +9,7 @@ from hubofhubs.world.learning import investigation_store as store
 
 ROW = {"question": "Which parser library is current?", "decision": "adopt one parser", "intent_id": "x", "size": "quick", "method": "read the pages", "criteria": "Included: maintained",
        "sources": "opened pages", "queries": "opened | https://example.org/a | 2026-11-11 | 1", "found": "2", "screened_out": "1 not maintained", "kept": "1",
-       "limitations": "one page read", "decisions": "alpha: adopt: maintained", "links": "solution:learning", "done_on": "2026-11-11"}
+       "limitations": "one page read", "decisions": "alpha: adopt: maintained", "links": "solution:keep-recommendations-current", "done_on": "2026-11-11"}
 ITEM = {"claim": "alpha is maintained", "source": "https://example.org/a", "independent": "yes", "verified": "opened", "grade": "B", "applied": "none"}
 
 

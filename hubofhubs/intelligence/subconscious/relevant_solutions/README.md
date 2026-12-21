@@ -2,11 +2,11 @@
 
 **Purpose:** Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Finding and Preparing Information for the Mind](../README.md) > Find relevant solutions
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > Find relevant solutions
 
-Part of [Finding and Preparing Information for the Mind](../README.md)
+Part of [The Subconscious](../README.md)
 
-## [Find relevant solutions](README.md) (`relevant-solutions`)
+## [Find relevant solutions](README.md) (`find-relevant-solutions`)
 
 **Approach:** Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents.
 
@@ -19,10 +19,10 @@ Part of [Finding and Preparing Information for the Mind](../README.md)
   - **[Solution skipped or judged broadly](../../critical_thinking/SPECS.md#hprob-solution-skipped-or-judged-broadly):** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
 - **Ideals:**
   - **[Each solution considered on its own records](../../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
-- **Used by:** [Prepare information for the Mind](../../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("relevant-solutions", ...)`
-- **Selected implementation:** **[Records Index](SPECS.md#relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
+- **Selected implementation:** **[Records Index](SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -46,8 +46,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Records Index](SPECS.md#relevant-solutionsrecords_index)** | `relevant-solutions:records_index` | The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges. | [`records_index.py`](records_index.py) | selected | none |
-| **[Records Index, Then a Cheap Model](SPECS.md#relevant-solutionsrecords_then_model)** | `relevant-solutions:records_then_model` | The library's lexical arm gives three times as many candidate solutions as asked for, and one cheap model call through Model Plumbing picks among them from each candidate's name and purpose; each pick then gets its chain of parents and its dependents. | [`records_then_model.py`](records_then_model.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[Records Index](SPECS.md#find-relevant-solutionsrecords_index)** | `find-relevant-solutions:records_index` | The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges. | [`records_index.py`](records_index.py) | selected | none |
+| **[Records Index, Then a Cheap Model](SPECS.md#find-relevant-solutionsrecords_then_model)** | `find-relevant-solutions:records_then_model` | The library's lexical arm gives three times as many candidate solutions as asked for, and one cheap model call through Model Plumbing picks among them from each candidate's name and purpose; each pick then gets its chain of parents and its dependents. | [`records_then_model.py`](records_then_model.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 
 ## Metrics
 
@@ -56,7 +56,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Finding and Preparing Information for the Mind](../README.md)
+- Intent: [The Subconscious](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

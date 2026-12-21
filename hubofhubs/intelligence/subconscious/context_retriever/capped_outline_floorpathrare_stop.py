@@ -42,7 +42,7 @@ def within_budget_fallback_stop(corpus: Corpus, ranked: Sequence[tuple], budget_
     return sorted(hits, key=lambda hit: order[hit.id])
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_stop")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_stop")
 class Bm25CappedOutlineFloorPathRareStop(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, rare named files and cap, full units unchanged) whose outline fill
     stops once the shown units hold every request term. What it shows is always a prefix of what the rare arm shows. No new constant."""

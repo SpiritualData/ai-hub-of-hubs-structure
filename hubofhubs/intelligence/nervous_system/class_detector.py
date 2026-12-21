@@ -3,7 +3,7 @@
 The consent gate reads five classes by rule (payment, sending, deletion, publishing, credential). The other classes of ``risk_prior.csv`` (an irreversible change, exposing private data, affecting a
 third party, running untrusted code, granting access, changing systems, spending resources) are about what a step MEANS, and no word list finds them, so the model reads a step only when the rules
 were unsure of it, and says which classes it carries. It reads the digest (already bounded) and the class meanings of the prior, calls the hub's model entry point (``plan_with_step`` over a provider of the
-vendor-model-caller seat, the judge role, the fast tier) and sends back only names that are classes of the prior. It spends one fast-tier call per unsure step, so an arm that has one is ``PAID``.
+call-a-vendors-model seat, the judge role, the fast tier) and sends back only names that are classes of the prior. It spends one fast-tier call per unsure step, so an arm that has one is ``PAID``.
 A model that cannot answer is ``None``, never an empty answer: the caller keeps the step as one unclassified medium signal, which says plainly that nothing classified it. Standard library plus the hub."""
 from typing import Any, Dict, Mapping, Optional, Tuple
 
@@ -21,7 +21,7 @@ PROMPT = ("An AI run is about to take the step described in the digest below. Na
 
 class ModelClassDetector:
     """Names the risk classes of one step with a fast-tier model. ``meanings`` is ``{class: one-line meaning}`` (the prior's ``meaning`` column); ``provider`` is any
-    object of the vendor-model-caller seat. The model is ``model`` when given, else the provider's own fast tier (``resolve_tier("fast")``); a provider that cannot name one gives no answer."""
+    object of the call-a-vendors-model seat. The model is ``model`` when given, else the provider's own fast tier (``resolve_tier("fast")``); a provider that cannot name one gives no answer."""
 
     def __init__(self, provider: Any, meanings: Mapping[str, str], model: str = "", tier: str = "fast") -> None:
         self.provider, self.meanings, self.model, self.tier = provider, {k: v for k, v in meanings.items() if v}, model, tier

@@ -48,5 +48,5 @@ def resolve_stop_limits(representative: Optional[Mapping[str, Any]] = None, guid
     needs = ""
     if isinstance(judgment, Mapping) and str(judgment.get("decision") or "") == "ask":
         needs = str(judgment.get("reason") or "a decision only a person can make")
-        sources.append("judgment-calls")
+        sources.append("decide-when-to-ask-a-person")
     return {"stated": wish, "policy": policy, "needs_human": needs, "sources": sources}

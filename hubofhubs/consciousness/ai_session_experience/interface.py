@@ -4,7 +4,7 @@ from typing import Any, Callable, Iterable, Mapping, Sequence, TextIO, runtime_c
 from esoi import solution
 
 
-@solution("ai-session-experience", kind="event", entry="present", example={"events": [{"type": "run-started", "goal": "improve the plan", "solution": "the-mind"}]})
+@solution("work-with-the-ai-during-a-session", kind="event", entry="present", example={"events": [{"type": "run-started", "goal": "improve the plan", "solution": "plan-and-respond-to-a-request"}]})
 @runtime_checkable
 class SessionExperiencing(typing.Protocol):
     """Lets a person work with the AI while it works, on any surface, through one event and control contract that any harness satisfies. ``present`` takes

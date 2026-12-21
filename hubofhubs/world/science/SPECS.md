@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Awareness of the Outside and Interaction with It](../SPECS.md#world)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [The World](../SPECS.md#world)
 
 ## Implementations
 
-### the-science:openalex
+### bring-in-public-science:openalex
 
-<!-- esoi-base: name=81144b4c description=20191627 advantages=db03e055 disadvantages=65b56dfe artifacts=43eeb9b4 solution_id=ba4f5e73 -->
+<!-- esoi-base: name=81144b4c description=20191627 advantages=db03e055 disadvantages=65b56dfe artifacts=43eeb9b4 solution_id=70777f15 -->
 
 **Name:** OpenAlex Keyword Search
 
@@ -21,13 +21,13 @@
 **Artifacts:**
 - [hubofhubs/world/science/openalex.py](openalex.py)
 
-**Solution id:** [the-science](../SPECS.md#the-science) (Bring in public science)
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
-### the-science:openalex_semantic
+### bring-in-public-science:openalex_semantic
 
-<!-- esoi-base: name=1766c291 description=07888191 advantages=6189875a disadvantages=415ef6c1 artifacts=b69920fe solution_id=ba4f5e73 -->
+<!-- esoi-base: name=1766c291 description=07888191 advantages=6189875a disadvantages=415ef6c1 artifacts=b69920fe solution_id=70777f15 -->
 
 **Name:** OpenAlex Semantic Search
 
@@ -40,13 +40,13 @@
 **Artifacts:**
 - [hubofhubs/world/science/openalex_semantic.py](openalex_semantic.py)
 
-**Solution id:** [the-science](../SPECS.md#the-science) (Bring in public science)
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
-### the-science:openalex_keywords
+### bring-in-public-science:openalex_keywords
 
-<!-- esoi-base: name=f3ee4469 description=d3f40dd4 advantages=2693b790 disadvantages=d01ec64b artifacts=269f15b1 solution_id=ba4f5e73 -->
+<!-- esoi-base: name=f3ee4469 description=d3f40dd4 advantages=2693b790 disadvantages=d01ec64b artifacts=269f15b1 solution_id=70777f15 -->
 
 **Name:** OpenAlex Keywords, Rule Rewrite
 
@@ -59,13 +59,13 @@
 **Artifacts:**
 - [hubofhubs/world/science/openalex_keywords.py](openalex_keywords.py)
 
-**Solution id:** [the-science](../SPECS.md#the-science) (Bring in public science)
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
-### the-science:openalex_keywords_model
+### bring-in-public-science:openalex_keywords_model
 
-<!-- esoi-base: name=d661ebc0 description=80c9b364 advantages=2622ed9c disadvantages=c1f0c5da artifacts=269f15b1 solution_id=ba4f5e73 uses_solution_ids=a154addd -->
+<!-- esoi-base: name=d661ebc0 description=80c9b364 advantages=2622ed9c disadvantages=c1f0c5da artifacts=269f15b1 solution_id=70777f15 uses_solution_ids=b6c95c58 -->
 
 **Name:** OpenAlex Keywords, Model Rewrite
 
@@ -78,16 +78,16 @@
 **Artifacts:**
 - [hubofhubs/world/science/openalex_keywords.py](openalex_keywords.py)
 
-**Solution id:** [the-science](../SPECS.md#the-science) (Bring in public science)
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
 
 **Uses solution ids:**
-- [model-plumbing](../SPECS.md#model-plumbing) (Send model calls through one path)
+- [send-model-calls-through-one-path](../SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
-### the-science:openalex_semantic_and_web
+### bring-in-public-science:openalex_semantic_and_web
 
-<!-- esoi-base: name=47c6bc9d description=0e929006 advantages=6be3f79b disadvantages=fbb81199 artifacts=299a83a3 solution_id=ba4f5e73 uses_solution_ids=c3242295 -->
+<!-- esoi-base: name=47c6bc9d description=0e929006 advantages=6be3f79b disadvantages=fbb81199 artifacts=299a83a3 solution_id=70777f15 uses_solution_ids=a95d326d -->
 
 **Name:** Semantic and Web Paper Search
 
@@ -100,9 +100,9 @@
 **Artifacts:**
 - [hubofhubs/world/science/openalex_semantic_and_web.py](openalex_semantic_and_web.py)
 
-**Solution id:** [the-science](../SPECS.md#the-science) (Bring in public science)
+**Solution id:** [bring-in-public-science](../SPECS.md#bring-in-public-science) (Bring in public science)
 
 **Uses solution ids:**
-- [web-search](../tools/web_search/SPECS.md#web-search) (Search the web)
+- [search-the-web](../tools/web_search/SPECS.md#search-the-web) (Search the web)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.

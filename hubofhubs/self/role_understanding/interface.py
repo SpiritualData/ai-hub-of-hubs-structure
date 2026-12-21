@@ -4,7 +4,7 @@ from typing import Any, Mapping, runtime_checkable
 from esoi import solution
 
 
-@solution("role-understanding", kind="event", entry="state_role", example="assembler")
+@solution("define-each-parts-role", kind="event", entry="state_role", example="assemble-the-whole-hub")
 @runtime_checkable
 class RoleUnderstanding(typing.Protocol):
     """States the role of a part (what it is responsible for, what it is not, who owns that) from its record, so a part and the Assembler can both

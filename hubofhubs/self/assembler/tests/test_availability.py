@@ -20,28 +20,28 @@ def standing(environ, arms=None):
 
 def test_with_only_the_claude_cli_the_search_and_the_model_caller_are_covered(tmp_path):
     chosen, found = standing({"PATH": str(fake_claude.install(tmp_path))})
-    assert chosen["web-search"] == "claude_login" and found["web-search"].selected == "gemini"
-    assert chosen["vendor-model-caller"] == "claude_cli" and found["vendor-model-caller"].selected == "multi_provider"
+    assert chosen["search-the-web"] == "claude_login" and found["search-the-web"].selected == "gemini"
+    assert chosen["call-a-vendors-model"] == "claude_cli" and found["call-a-vendors-model"].selected == "multi_provider"
     assert all(row.reason for row in found.values())
 
 
 def test_with_nothing_available_the_selected_arm_stays_and_nothing_is_replaced():
     chosen, found = standing({})
-    assert "web-search" not in chosen and "web-search" not in found
+    assert "search-the-web" not in chosen and "search-the-web" not in found
 
 
 def test_an_arm_the_caller_named_is_kept(tmp_path):
-    chosen, found = standing({"PATH": str(fake_claude.install(tmp_path))}, {"web-search": "gemini"})
-    assert chosen["web-search"] == "gemini" and "web-search" not in found
+    chosen, found = standing({"PATH": str(fake_claude.install(tmp_path))}, {"search-the-web": "gemini"})
+    assert chosen["search-the-web"] == "gemini" and "search-the-web" not in found
 
 
 def test_the_standing_in_follows_the_measured_order_not_a_preference(tmp_path):
-    order = availability.arm_order()["web-search"]
+    order = availability.arm_order()["search-the-web"]
     chosen, _found = standing({"PATH": str(fake_claude.install(tmp_path)), "SERPER_API_KEY": "k"})
     ready = [name for name in order if name in ("claude_login", "serper")]
     if importlib.util.find_spec("httpx") is None:
         ready = ["claude_login"]
-    assert chosen["web-search"] == ready[0]
+    assert chosen["search-the-web"] == ready[0]
 
 
 def test_the_arm_order_file_names_real_arms_and_matches_the_leaderboard():

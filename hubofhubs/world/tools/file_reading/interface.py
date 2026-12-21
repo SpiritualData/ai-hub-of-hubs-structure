@@ -4,7 +4,7 @@ from typing import Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("read-files", kind="event", entry="read", example={"root": ".", "paths": []})
+@solution("read-files-within-a-folder", kind="event", entry="read", example={"root": ".", "paths": []})
 @runtime_checkable
 class FileReading(typing.Protocol):
     """Reads and lists the text files of a folder, never outside it: the world-facing half of working with files that Cards From Files builds on."""

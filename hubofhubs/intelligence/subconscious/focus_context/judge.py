@@ -103,14 +103,14 @@ class RelevanceJudge:
         try:
             raw = ask(prompt)
         except Exception as error:  # noqa: BLE001 -- a view that cannot answer is a failed judge, said loudly by the caller
-            LOG.error("focus-context judge: the model call failed (%s: %s)", type(error).__name__, error)
+            LOG.error("start-from-the-persons-focus judge: the model call failed (%s: %s)", type(error).__name__, error)
             return None
         finally:
             with self.lock:
                 self.calls += 1
         found = parse_json(raw).get("relevant")
         if not isinstance(found, list):
-            LOG.error("focus-context judge: the reply was not the JSON asked for")
+            LOG.error("start-from-the-persons-focus judge: the reply was not the JSON asked for")
             return None
         return {n for n in (int(x) if isinstance(x, (int, str)) and str(x).strip().isdigit() else 0 for x in found) if 1 <= n <= count}
 
@@ -132,7 +132,7 @@ class RelevanceJudge:
             ask = self.asker()
         except Exception as error:  # noqa: BLE001 -- no provider or no model for the tier
             message = f"no model for the judge ({type(error).__name__}: {error})"
-            LOG.error("focus-context judge: %s; adding nothing", message)
+            LOG.error("start-from-the-persons-focus judge: %s; adding nothing", message)
             return Judgment(failure=message)
         self.model = str(getattr(ask, "model", "") or self.model)
         out = Judgment()
@@ -147,7 +147,7 @@ class RelevanceJudge:
             out.reviewed += len(chunk)
             if found is None:
                 message = "a judging view did not answer"
-                LOG.error("focus-context judge: %s; adding nothing", message)
+                LOG.error("start-from-the-persons-focus judge: %s; adding nothing", message)
                 return Judgment(failure=message, calls=out.calls, pages=out.pages, reviewed=out.reviewed)
             out.numbers += [start + n for n in sorted(found)]
             empty = 0 if found else empty + 1

@@ -90,8 +90,8 @@ def test_recent_work_after_the_last_result_is_a_finding_and_recently_touched_ran
 
 def test_a_result_belongs_to_the_solution_whose_metric_runs_its_component():
     from hubofhubs.intelligence.nervous_system.structure_watch.digest import last_results
-    s = {"tables": {"metrics": [{"metric_id": "m", "command": "esoi run agent_sessions --impl none", "solution_ids": "delegated-agent-sessions"}]}, "results": [{"date": "2026-11-10", "component": "agent_sessions"}]}
-    assert last_results(s) == {"delegated-agent-sessions": "2026-11-10", "agent-sessions": "2026-11-10"}
+    s = {"tables": {"metrics": [{"metric_id": "m", "command": "esoi run agent_sessions --impl none", "solution_ids": "delegate-work-to-agent-sessions"}]}, "results": [{"date": "2026-11-10", "component": "agent_sessions"}]}
+    assert last_results(s) == {"delegate-work-to-agent-sessions": "2026-11-10", "agent-sessions": "2026-11-10"}
 
 
 def test_the_stored_review_mark_decides_applied_with_undo_or_proposal():

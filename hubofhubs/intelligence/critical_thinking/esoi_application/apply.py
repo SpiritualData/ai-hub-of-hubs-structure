@@ -46,7 +46,7 @@ class TableRecords:
         return {"status": "applied"}
 
 
-@implementation("esoi-application", "record_field_edit")
+@implementation("apply-changes-to-esoi-specifications", "record_field_edit")
 class RecordFieldEdit:
     """Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to
     (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field
@@ -129,7 +129,7 @@ class RecordFieldEdit:
         return report(answer, {"table": table, "target": str(answer.get("target") or key), "fields": fields})
 
 
-@implementation("esoi-application", "append_to_description")
+@implementation("apply-changes-to-esoi-specifications", "append_to_description")
 class AppendToDescription:
     """Adds the change as a sentence to the end of the record's description: the longer-prompt way, where each correction makes the text longer and no field
     is edited."""

@@ -1,4 +1,4 @@
-"""Rebuild cases.json for the Response Writer from the web-search seat's public set (SimpleQA questions with their gold answer and gold source
+"""Rebuild cases.json for the Response Writer from the search-the-web seat's public set (SimpleQA questions with their gold answer and gold source
 links) and from the ways a delegated piece can fail to deliver.
 
     python3 evaluation/response_writing/build_cases.py

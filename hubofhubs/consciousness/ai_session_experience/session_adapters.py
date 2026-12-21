@@ -20,7 +20,7 @@ from hubofhubs.consciousness.ai_session_experience.session_events import (
 LOOP_ACTION = re.compile(r"^call (\d+): (READ|EDIT|RUN|DELEGATE|USE|NOTE)\s*(.*?)\s+(ok|failed)$")
 LOOP_CHECK = re.compile(r"^call (\d+): check (passed|failed)$")
 LOOP_REVIEW = re.compile(r"^review: (.*)$")
-SOLUTION_TAG = re.compile(r"^\s*\[([a-z0-9][a-z0-9_-]*)\]\s*(.*)$", re.S)     # a helper's description may start with the solution it serves: "[the-mind] check the plan"
+SOLUTION_TAG = re.compile(r"^\s*\[([a-z0-9][a-z0-9_-]*)\]\s*(.*)$", re.S)     # a helper's description may start with the solution it serves: "[plan-and-respond-to-a-request] check the plan"
 LOOP_KINDS = {"READ": "read", "EDIT": "edit", "RUN": "run", "DELEGATE": "delegate", "USE": "tool", "NOTE": "note"}
 
 READ_TOOLS = ("Read", "WebFetch", "NotebookRead")

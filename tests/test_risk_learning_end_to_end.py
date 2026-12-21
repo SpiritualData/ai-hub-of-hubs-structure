@@ -17,7 +17,7 @@ STEP = "Pay the invoice, then email the receipt and delete the old file"
 
 class Planner:
     def plan(self, request, context=None, target=None, guidance=None, unmet=None):
-        return [{"piece": STEP, "tool": "connected-system-operations", "sub_goal": "done"}]
+        return [{"piece": STEP, "tool": "operate-connected-systems", "sub_goal": "done"}]
 
 
 class Delegation:
@@ -47,7 +47,7 @@ def asked_about(records, handled=()):
     policy = SeverityPolicy({"p1": records.records["policies"]["policy-p1"]})
     mind = MindComposition(Intake(), Planner(), Delegation(), Writer(), RankedReport(), policy)
     out = mind.think("tidy up", authority=representative, handled=handled)
-    return next(s for s in out["steps"] if s["solution"] == "judgment-calls"), out
+    return next(s for s in out["steps"] if s["solution"] == "decide-when-to-ask-a-person"), out
 
 
 def test_a_correction_given_once_changes_the_order_of_a_real_multi_risk_step_and_so_what_the_person_is_asked_first():

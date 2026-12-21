@@ -1,4 +1,4 @@
-"""The front door on a plain install: ``hubofhubs.run("the-self", ...)`` with an empty environment mapping that holds only a PATH with the Claude CLI on it (a stand-in
+"""The front door on a plain install: ``hubofhubs.run("run-the-parts-as-one-whole", ...)`` with an empty environment mapping that holds only a PATH with the Claude CLI on it (a stand-in
 program that answers the way the real one's JSON envelope does), run from a folder that holds the case's files. Nothing else is faked: no vendor key, no search service,
 the hub's own selection and its stand-in of arms that cannot run here."""
 import os
@@ -29,7 +29,7 @@ def build(meter):
             os.chdir(work)
             os.environ["PATH"] = str(bindir)      # the process the stand-in program is started from; the hub reads it through the mapping below
             try:
-                result = hubofhubs.run("the-self", {"request": args["request"], "person": ""}, environ={"PATH": str(bindir)})
+                result = hubofhubs.run("run-the-parts-as-one-whole", {"request": args["request"], "person": ""}, environ={"PATH": str(bindir)})
             finally:
                 os.chdir(before[0])
                 os.environ["PATH"] = before[1] or ""

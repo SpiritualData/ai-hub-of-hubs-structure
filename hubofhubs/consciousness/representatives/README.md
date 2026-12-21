@@ -2,11 +2,11 @@
 
 **Purpose:** Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Act as a representative
+Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > Act as a representative
 
-Part of [Adapting to the Humans the System Works with](../README.md)
+Part of [Consciousness](../README.md)
 
-## [Act as a representative](README.md) (`representatives`)
+## [Act as a representative](README.md) (`act-as-a-representative`)
 
 **Approach:** Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it.
 
@@ -25,8 +25,8 @@ Part of [Adapting to the Humans the System Works with](../README.md)
   - **[One continuous representative](../SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
   - **[Shared, measured judgement](../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
 - **Used by:** [Align with the people served](../../README.md)
-- **Entry call:** `hubofhubs.run("representatives", '')`
-- **Selected implementation:** **[Declared Authority](SPECS.md#representativesdeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
+- **Entry call:** `hubofhubs.run("act-as-a-representative", '')`
+- **Selected implementation:** **[Declared Authority](SPECS.md#act-as-a-representativedeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -45,7 +45,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Declared Authority](SPECS.md#representativesdeclared_authority)** | `representatives:declared_authority` | Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open. | [`representatives.py`](representatives.py) | selected | none |
+| **[Declared Authority](SPECS.md#act-as-a-representativedeclared_authority)** | `act-as-a-representative:declared_authority` | Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open. | [`representatives.py`](representatives.py) | selected | none |
 
 ## Metrics
 
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Adapting to the Humans the System Works with](../README.md)
+- Intent: [Consciousness](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

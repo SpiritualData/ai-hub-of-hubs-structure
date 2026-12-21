@@ -3,7 +3,7 @@ from typing import Any, Mapping, Optional
 from esoi import implementation
 
 
-@implementation("assembler", "zero_config")
+@implementation("assemble-the-whole-hub", "zero_config")
 class ZeroConfig:
     """Every seat from its selected arm, built from the environment it is given (none by default): which seats are built and, for each that is
     not, the line that says exactly what to pass or set."""

@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("simulated-people", kind="event", entry="cast", example={"role": "newcomer", "population": {
+@solution("simulate-people-for-measurement", kind="event", entry="cast", example={"role": "newcomer", "population": {
     "description": "people trying a notes app for the first time", "differences": {"device": ["phone", "laptop"], "habit": ["list maker", "free writer"]}}, "count": 2})
 @runtime_checkable
 class Casting(typing.Protocol):

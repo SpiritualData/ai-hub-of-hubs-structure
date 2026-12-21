@@ -12,12 +12,12 @@ from hubofhubs.consciousness.ai_session_experience.terminal_experience.scripted 
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_keys import ScriptedKeys
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import frame
 
-SOLUTION = {"solution_id": "the-mind", "name": "The Mind", "purpose": "Think well.", "approach": "Weigh the evidence.", "out_of_scope": "", "authoritative_metric_id": "m1",
+SOLUTION = {"solution_id": "plan-and-respond-to-a-request", "name": "The Mind", "purpose": "Think well.", "approach": "Weigh the evidence.", "out_of_scope": "", "authoritative_metric_id": "m1",
             "selected": "arm", "milestones": "", "problem_ids": "", "ideal_ids": ""}
 TABLES = {"solutions": [SOLUTION, {**SOLUTION, "solution_id": "memory", "name": "Memory", "purpose": "Remember what matters.", "authoritative_metric_id": ""}],
-          "problems": [], "ideals": [], "implementations": [{"implementation_id": "the-mind:arm", "solution_id": "the-mind", "uses_solution_ids": "memory"}], "metrics": [{"metric_id": "m1", "name": "Recall", "command": ""}],
+          "problems": [], "ideals": [], "implementations": [{"implementation_id": "plan-and-respond-to-a-request:arm", "solution_id": "plan-and-respond-to-a-request", "uses_solution_ids": "memory"}], "metrics": [{"metric_id": "m1", "name": "Recall", "command": ""}],
           "results": [{"component": "the_mind", "impl": "arm", "balanced": "0.9", "passed": "9/10", "cases": "10", "date": "2026-11-01"}]}
-FRAME = {"solution": "the-mind", "milestone": "think better"}
+FRAME = {"solution": "plan-and-respond-to-a-request", "milestone": "think better"}
 
 
 def folder() -> str:
@@ -52,7 +52,7 @@ def structure_toggle(arm, name):
     keys = ScriptedKeys()
     kit = stream_kit(folder(), helper_turns(keys, "tree", "tree"), frame=FRAME)
     rep, text = attend(arm, kit, keys, records=TABLES)
-    rows = [line for line in text.splitlines() if line.strip().lstrip("> ").startswith(("+", "-")) and ("(the-mind)" in line or "(memory)" in line)]
+    rows = [line for line in text.splitlines() if line.strip().lstrip("> ").startswith(("+", "-")) and ("(plan-and-respond-to-a-request)" in line or "(memory)" in line)]
     failed = plain(text)
     if "purpose:" in text.split("structure (")[0]:
         failed.append("collapsed-by-default")
@@ -76,7 +76,7 @@ def structure_expand(arm, name):
         failed.append("connections-shown")
     if text.index("purpose: Think well.") > text.index("purpose: Remember what matters."):
         failed.append("only-the-selected-solution-opens-first")
-    if sorted(rep.view.opened) != ["memory", "the-mind"]:
+    if sorted(rep.view.opened) != ["memory", "plan-and-respond-to-a-request"]:
         failed.append("opened-solutions-kept")
     return failed
 
@@ -188,7 +188,7 @@ def no_goal_prompt(arm, name):
 
 def representative(arm, name):
     from hubofhubs.consciousness.representatives.representatives import DeclaredAuthority
-    reps = DeclaredAuthority({"alex": {"authority": {"allow": ["web-search", "files"], "ask": {"outward": "always"}}, "preferences": {"iteration": {"one_pass": True}}}, "sam": {}})
+    reps = DeclaredAuthority({"alex": {"authority": {"allow": ["search-the-web", "files"], "ask": {"outward": "always"}}, "preferences": {"iteration": {"one_pass": True}}}, "sam": {}})
     keys = ScriptedKeys()
     kit = stream_kit(folder(), [turn(read("a.txt"), hook=lambda: keys.press("tree")), turn(report("Done."))])
     terminal, text = work(arm, {"stream": kit}, ["/as", "/as nobody", "/as sam", "first", "/who", "/quit"], keys=keys, represent=reps.represent, people=("alex", "sam"), person="alex")
@@ -204,7 +204,7 @@ def representative(arm, name):
     from hubofhubs.consciousness.representatives.stop_limits import resolve_stop_limits
     alex = reps.represent("alex")
     rep, shown = attend(arm, kit2, keys, representative=alex, stop_limits=resolve_stop_limits(alex))
-    for wanted in ("acting for: alex", "worker categories allowed: web-search, files", "data scope: alex", "asking policy: outward: always", "stop limits: one pass only"):
+    for wanted in ("acting for: alex", "worker categories allowed: search-the-web, files", "data scope: alex", "asking policy: outward: always", "stop limits: one pass only"):
         if wanted not in shown:
             failed.append("authority-in-the-opened-view:" + wanted)
     bare = stream_kit(folder(), [turn(read("a.txt")), turn(report("Done."))])

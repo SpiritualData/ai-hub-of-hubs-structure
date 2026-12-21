@@ -18,17 +18,17 @@ TOP = 3
 
 #: (heading, what people use it for, results component, solution id whose selected arm is marked, note on how to read the score)
 AREAS: List[Tuple[str, str, str, str, str]] = [
-    ("AI harnesses", "The loop that carries out a long task: Claude Code, opencode, the hub's own loops.", "agent_sessions_hard", "delegated-agent-sessions",
+    ("AI harnesses", "The loop that carries out a long task: Claude Code, opencode, the hub's own loops.", "agent_sessions_hard", "delegate-work-to-agent-sessions",
      "Hard tasks finished, with their cost and time in the score."),
-    ("Terminal UIs", "The screen a person works in: how a session is drawn and steered.", "terminal_presentation", "terminal-session",
+    ("Terminal UIs", "The screen a person works in: how a session is drawn and steered.", "terminal_presentation", "run-an-ai-session-in-a-terminal",
      "Scripted terminal sessions drawn and steered right, then how readable the screen is."),
-    ("Context management: finding the right files", "The Subconscious picks what a request needs from the files, cards and memory.", "context_retrieval", "context-retriever",
+    ("Context management: finding the right files", "The Subconscious picks what a request needs from the files, cards and memory.", "context_retrieval", "retrieve-context-within-a-token-budget",
      "The needed text is among what is shown within a token budget, with little noise."),
-    ("Context management: cards built from files", "The cards that let the Subconscious recall a folder.", "cards_from_files", "cards-from-files",
+    ("Context management: cards built from files", "The cards that let the Subconscious recall a folder.", "cards_from_files", "propose-cards-from-files",
      "The file a task needs is among the first three a builder's cards show."),
-    ("Models for the tiers: the fast tier", "Which model does the fast roles (classification, choosing files) as well as the tier above.", "fast_roles_pool", "model-tier-chooser",
+    ("Models for the tiers: the fast tier", "Which model does the fast roles (classification, choosing files) as well as the tier above.", "fast_roles_pool", "choose-a-model-for-each-tier",
      "The pooled cases of the fast roles, with cost in the score."),
-    ("Models for the tiers: hard reasoning", "How current models do exact-answer competition maths, one prompt for all.", "model_quality_aime", "model-tier-chooser",
+    ("Models for the tiers: hard reasoning", "How current models do exact-answer competition maths, one prompt for all.", "model_quality_aime", "choose-a-model-for-each-tier",
      "Problems with the right final answer."),
 ]
 

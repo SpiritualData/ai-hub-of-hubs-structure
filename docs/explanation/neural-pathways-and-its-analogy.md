@@ -2,9 +2,11 @@
 
 Neural Pathways is named after the paths of the nervous system that a use strengthens. The analogy is a check: if the part does what a used path does, it is probably doing its job, and anyone can read what to expect from it. What matters in the end is the job. Where the part does not do what the nervous system does, the table says why.
 
+**What carries the name.** Solution names carry purpose, not the analogy; the analogy is carried by the implementation's noun name. The solution is *Offer steps that similar requests needed* (`offer-steps-that-similar-requests-needed`); Neural Pathways is its implementation, the code in `hubofhubs/intelligence/subconscious/neural_pathways/` with the arms Strengthened Paths and Paths Matched by Meaning (No Pathway is the baseline), and the table checks that implementation against what a used path does.
+
 The job: improve the efficiency and reliability of common context gathering and tool calls by learning what is commonly done. For a request it offers the steps (context reads and tool calls) that similar earlier requests took and that served an answer that met its goal, so the consumer can run the reads before the Mind plans, saving a planning round, and show the usual tool calls as a hint. It sits in the Subconscious because it prepares a request before the Mind asks.
 
-| What a living nervous system does | What this part does | Same or different, and why |
+| What a living nervous system does | What Neural Pathways (the implementation) does | Same or different, and why |
 |---|---|---|
 | A path used often conducts faster (myelination) | A step gains `similarity * 0.5 ** (age_days / half_life)` for each similar earlier request that took it and met its goal, so a step used often ranks higher | Same in kind. The gain is a plain sum a reader can recompute, not a biological process |
 | Cells that fire together wire together (Hebbian learning) | Steps taken together in a request that met its goal are each strengthened for requests worded like it; a step is not tied to the others, so it can be offered alone | Different. Only the step and the request wording are linked, so the offered list stays small and each step can be checked on its own |

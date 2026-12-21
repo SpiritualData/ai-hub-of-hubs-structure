@@ -97,5 +97,5 @@ def test_the_subconscious_offers_the_pathway_as_a_supporting_step_that_cannot_fa
 
     recall = CardRecall(Held(), None, Silent(), Silent(), pathways=Broken())
     steps = {s["solution"]: s for s in recall.prepare(REQUEST)["steps"]}
-    assert steps["neural-pathways"]["status"] == "unavailable"
+    assert steps["offer-steps-that-similar-requests-needed"]["status"] == "unavailable"
 

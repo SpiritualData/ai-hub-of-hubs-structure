@@ -8,7 +8,7 @@ from typing import Any, Mapping, Sequence
 
 import hubofhubs
 
-SEAT = "model-tier-chooser"
+SEAT = "choose-a-model-for-each-tier"
 
 
 class AcmeFlatTiers:

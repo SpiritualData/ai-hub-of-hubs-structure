@@ -23,7 +23,7 @@ def trimmed(ranked: Sequence[tuple], share: float) -> List[tuple]:
     return [(index, score) for index, score in ranked if score >= bar]
 
 
-@implementation("context-retriever", "bm25_body_silent_trimmed")
+@implementation("retrieve-context-within-a-token-budget", "bm25_body_silent_trimmed")
 class Bm25BodySilentTrimmed(Bm25BodySilentCapped):
     """The capped silent keyword search that shows only units scoring at least ``share`` of the request's best score. The share is learned when
     the corpus is prepared, on the same past changes as the floor and the cap: the largest candidate whose mean share of each change's files shown

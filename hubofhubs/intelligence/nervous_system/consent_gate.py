@@ -1,4 +1,4 @@
-"""The consent gate: an arm of the nervous-system seat that reads the step by rule, with no model.
+"""The consent gate: an arm of the signal-risks-before-risky-steps seat that reads the step by rule, with no model.
 
 It reads two things in the run digest, the plan's ``action`` and the words of the step (its goal and rationale, and for
 an action that is not a plain read also the operations so far), and decides by rule, with no model call:
@@ -107,7 +107,7 @@ def judge(digest: str, rules: Optional[ConsentRules] = None) -> Tuple[str, str]:
         return UNSURE, "the digest could not be read"
 
 
-@implementation("nervous-system", "consent_gate")
+@implementation("signal-risks-before-risky-steps", "consent_gate")
 class ConsentGate:
     """Flags a step that pays, sends outward, deletes, publishes or uses a credential, by rule, with no model call. ``render`` is
     accepted so the gate is built the way every arm of the seat is, and is not used."""

@@ -18,7 +18,7 @@ STANDING_WORK_STANDARD = """STANDING WORK STANDARD. Work that repeats unattended
 
 
 
-@implementation("proactivity", "standing_work_standard")
+@implementation("start-standing-work-when-due", "standing_work_standard")
 class StandingWorkStandard:
     """The standard as a declared implementation of Proactivity: a text a consumer puts into a run's brief; it decides nothing and calls no model."""
     REQUIRES = ()     # standard library
@@ -32,7 +32,7 @@ STANDING_INSTRUCTIONS_STANDARD = """STANDING INSTRUCTIONS STANDARD. Every run re
 5. THE RUNNING COPY IS THE SOURCE. Edit the source text, then put that text where the system runs it."""
 
 
-@implementation("proactivity", "standing_instructions_standard")
+@implementation("start-standing-work-when-due", "standing_instructions_standard")
 class StandingInstructionsStandard:
     """The standard for writing the instructions themselves, as a declared implementation of Proactivity: a text a consumer shows to whoever writes or edits the standing instructions of a recurring run, and puts in that run's brief; it decides nothing and calls no model."""
     REQUIRES = ()     # standard library
@@ -48,7 +48,7 @@ INCOMING_ITEMS_STANDARD = """INCOMING ITEMS STANDARD. What arrives between runs 
 6. A FAILED RUN APPLIED NOTHING. What a run was handed counts as seen, and what it applied is recorded, only once it finished; a failure leaves the items for the next run."""
 
 
-@implementation("proactivity", "incoming_items_standard")
+@implementation("start-standing-work-when-due", "incoming_items_standard")
 class IncomingItemsStandard:
     """The standard for what arrives between runs, as a declared implementation of Proactivity: a text a consumer puts into the brief of a run
     that is handed incoming items, and the rule its intake code follows (sources registered once, seen per reader, applied recorded on the

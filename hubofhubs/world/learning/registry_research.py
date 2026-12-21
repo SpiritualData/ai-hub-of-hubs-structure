@@ -9,7 +9,7 @@ from hubofhubs.world.learning.research_freshness_reader.interface import Freshne
 from hubofhubs.world.science.interface import WorldKnowing
 
 
-@implementation("learning", "registry_research")
+@implementation("keep-recommendations-current", "registry_research")
 class RegistryResearch:
     """The areas whose last research is older than the registry's ninety day bar, read through the freshness seat; a review is one search and its hits."""
     REQUIRES = ()     # the seats it is handed

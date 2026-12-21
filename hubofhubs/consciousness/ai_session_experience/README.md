@@ -1,10 +1,10 @@
-# Working with the AI While It Works
+# AI Session Experience
 
 **Vision statement:** A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Working with the AI While It Works
+Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > AI Session Experience
 
-This sub-intent is an implementation of the solution `ai-session-experience` of its parent intent [`consciousness`](../README.md).
+This sub-intent is an implementation of the solution `work-with-the-ai-during-a-session` of its parent intent [`consciousness`](../README.md).
 
 Opportunities: The terminal, a separate frontend and the view of how ESOI is involved each improve on their own measure without changing the contract between a harness and a surface, so a new surface or a better way to show sub-agents on solutions never needs a new harness adapter.
 
@@ -17,9 +17,9 @@ AI Session Experience keeps one contract: typed events going out of a run and ty
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-run_picture, wire_dict, wire_object = frontend_interface(events, controls, structure_in_view)
-solution_tree, unassigned_agents, unknown_ids, expanded_ids = structure_in_view(session_events, records_root, open_solution_ids=open_solution_ids)
-written_text, session_report, structure_lines = terminal_session(harness, goal, text_stream, key_source, earlier_session, lines, front_door, prompt_text=prompt_text, line_width=line_width)
+run_picture, wire_dict, wire_object = connect_a_frontend_to_an_ai_session(events, controls, structure_in_view)
+solution_tree, unassigned_agents, unknown_ids, expanded_ids = show_which_solutions_the_ai_works_on(session_events, records_root, open_solution_ids=open_solution_ids)
+written_text, session_report, structure_lines = run_an_ai_session_in_a_terminal(harness, goal, text_stream, key_source, earlier_session, lines, front_door, prompt_text=prompt_text, line_width=line_width)
 ```
 
 ## Problems and ideals
@@ -41,7 +41,7 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
 
 ## Solutions
 
-### [Connect a frontend to an AI session](frontend_interface/README.md) (`frontend-interface`)
+### [Connect a frontend to an AI session](frontend_interface/README.md) (`connect-a-frontend-to-an-ai-session`)
 
 **Purpose:** Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 
@@ -55,9 +55,9 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
   - **[A separate frontend cannot draw the AI session](frontend_interface/SPECS.md#hprob-a-separate-frontend-cannot-draw-the-ai-session):** A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
 - **Ideals:**
   - **[Any frontend draws the session from plain data](frontend_interface/SPECS.md#hideal-any-frontend-draws-the-session-from-plain-data):** Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
-- **Used by:** [Work with the AI during a session](../SPECS.md#ai-session-experience)
-- **Entry call:** `hubofhubs.run("frontend-interface", ...)`
-- **Selected implementation:** **[Plain JSON Picture of the Session](frontend_interface/SPECS.md#frontend-interfacejson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
+- **Used by:** [Work with the AI during a session](../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("connect-a-frontend-to-an-ai-session", ...)`
+- **Selected implementation:** **[Plain JSON Picture of the Session](frontend_interface/SPECS.md#connect-a-frontend-to-an-ai-sessionjson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
 - **Metric:** **[Measure implementations on real cases](frontend_interface/SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -65,7 +65,7 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Show which solutions the AI works on](structure_in_view/README.md) (`structure-in-view`)
+### [Show which solutions the AI works on](structure_in_view/README.md) (`show-which-solutions-the-ai-works-on`)
 
 **Purpose:** Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 
@@ -79,9 +79,9 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
   - **[The person cannot see how structure is in the work](structure_in_view/SPECS.md#hprob-the-person-cannot-see-how-structure-is-in-the-work):** When sub-agents work on specific solutions, the person cannot tell which solutions are being worked on, which sub-agent is on which, what each does, or what a solution is for and how it connects, so the structure that guides the work is invisible while it runs.
 - **Ideals:**
   - **[Structure in view, detail one action away](structure_in_view/SPECS.md#hideal-structure-is-in-view-and-detail-is-one-action-away):** A person sees at a glance which solutions the AI is working on and what each sub-agent does there, and reaches a solution's fields and connections only by asking.
-- **Used by:** [Work with the AI during a session](../SPECS.md#ai-session-experience)
-- **Entry call:** `hubofhubs.run("structure-in-view", ...)`
-- **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](structure_in_view/SPECS.md#structure-in-viewevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
+- **Used by:** [Work with the AI during a session](../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("show-which-solutions-the-ai-works-on", ...)`
+- **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](structure_in_view/SPECS.md#show-which-solutions-the-ai-works-onevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
 - **Metric:** **[Measure implementations on real cases](structure_in_view/SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -89,7 +89,7 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Run an AI session in a terminal](terminal_experience/README.md) (`terminal-session`)
+### [Run an AI session in a terminal](terminal_experience/README.md) (`run-an-ai-session-in-a-terminal`)
 
 **Purpose:** Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
 
@@ -108,17 +108,17 @@ written_text, session_report, structure_lines = terminal_session(harness, goal, 
   - **[Converse with the hub in a plain terminal](terminal_experience/SPECS.md#hideal-a-person-can-converse-with-the-hub-in-a-terminal):** A person can converse with the hub in a plain terminal and always see what it is doing and what it asks.
   - **[Work with the AI while it works](../SPECS.md#hideal-a-person-can-work-with-the-ai-while-it-works):** A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness.
   - **[A terminal screen keeps the rules people settled on](terminal_experience/SPECS.md#hideal-a-terminal-screen-keeps-the-rules-people-settled-on):** A terminal for working with the AI keeps every rule its users settled on over many rounds of use and any app on the hub gets them without rebuilding them.
-- **Used by:** [Work with the AI during a session](../SPECS.md#ai-session-experience)
-- **Entry call:** `hubofhubs.run("terminal-session", {'lines': ['/quit']})`
-- **Selected implementation:** **[Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API)](terminal_experience/SPECS.md#terminal-sessionopencode_client_session):** The stock opencode V2 terminal client (MIT, TypeScript on OpenTUI) is launched as a separate program on the person's terminal and pointed at the hub's own server (`ahohs opencode-server`, the package opencode_server), which speaks the subset of opencode's HTTP API the client needs over the hub's session harness: loopback only, a random port and a per-run password, the event stream as server-sent events with a heartbeat and replay from the last event id, a projection store of messages, the inbox, permissions and child sessions, monotonic ids, and the experimental routes the client requires. Each step is one tool call (a read is named, an edit carries its diff, a command its text), each helper a child session and a task row that names the helper and the solution it serves, a risky step a permission request with its preview, a refused step an error row with the reason, a stop ends open steps as interrupted so the stopped state shows, a notice is a quiet row in the transcript, the person's message keeps the id the client gave it, and the closing is the answer, one outcome line and the resume command in the shared words of present.py. Usage maps to the session's cost and tokens as the hub reports them. A client plugin shipped as a TypeScript source file in the package data (copied into a per-run folder, never an edit to the client) uses the client's own slots for who the work serves, who the AI acts for, spend against ceilings once half used, the metric before and after, a correction shown as sent then taken up, and the structure overview in the session panel on /structure. The arm host_terminal starts the server, launches the installed client with the per-run folder (its plugin, its settings, its own data and state, its update check and model fetch turned off), and cleans up; the option mode chooses the full-screen interface or the inline one (opencode mini, into the terminal's own scrollback). Without the client the arm reports itself unavailable with the install hint and the best-measured arm stands in. The presentation metric runs the real client on a pseudo-terminal through pyte at the metric's sizes.
-- **Metric:** **[Measure implementations on real cases](terminal_experience/SPECS.md#metric-for-run-an-ai-session-in-a-terminal):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Used by:** [Work with the AI during a session](../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("run-an-ai-session-in-a-terminal", {'lines': ['/quit']})`
+- **Selected implementation:** **[Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API)](terminal_experience/SPECS.md#run-an-ai-session-in-a-terminalopencode_client_session):** The stock opencode V2 terminal client (MIT, TypeScript on OpenTUI) is launched as a separate program on the person's terminal and pointed at the hub's own server (`ahohs opencode-server`, the package opencode_server), which speaks the subset of opencode's HTTP API the client needs over the hub's session harness: loopback only, a random port and a per-run password, the event stream as server-sent events with a heartbeat and replay from the last event id, a projection store of messages, the inbox, permissions and child sessions, monotonic ids, and the experimental routes the client requires. Each step is one tool call (a read is named, an edit carries its diff, a command its text), each helper a child session and a task row that names the helper and the solution it serves, a risky step a permission request with its preview, a refused step an error row with the reason, a stop ends open steps as interrupted so the stopped state shows, a notice is a quiet row in the transcript, the person's message keeps the id the client gave it, and the closing is the answer, one outcome line and the resume command in the shared words of present.py. Usage maps to the session's cost and tokens as the hub reports them. A client plugin shipped as a TypeScript source file in the package data (copied into a per-run folder, never an edit to the client) uses the client's own slots for who the work serves, who the AI acts for, spend against ceilings once half used, the metric before and after, a correction shown as sent then taken up, and the structure overview in the session panel on /structure. The arm host_terminal starts the server, launches the installed client with the per-run folder (its plugin, its settings, its own data and state, its update check and model fetch turned off), and cleans up; the option mode chooses the full-screen interface or the inline one (opencode mini, into the terminal's own scrollback). Without the client the arm reports itself unavailable with the install hint and the best-measured arm stands in. The presentation metric runs the real client on a pseudo-terminal through pyte at the metric's sizes.
+- **Metric:** **[Measure implementations on real cases](terminal_experience/SPECS.md#metric-for-run-an-ai-session-in-a-terminal-terminal-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 - **Metric:** **[Measure implementations on real cases](terminal_experience/SPECS.md#metric-for-run-an-ai-session-in-a-terminal-terminal-presentation):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (response-quality, 0.2), (second-reading, 0.2), (resource-metering, 0.2)]
+  - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (judge-response-quality, 0.2), (second-reading, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**

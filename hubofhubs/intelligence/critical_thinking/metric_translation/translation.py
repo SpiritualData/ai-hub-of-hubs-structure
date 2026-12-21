@@ -17,7 +17,7 @@ def child_budget(parent: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
             for key, value in DEFAULT_BUDGET.items()}
 
 
-@implementation("metric-translation", "goal_record")
+@implementation("translate-success-into-metrics", "goal_record")
 class GoalRecord:
     """A request becomes a goal record: it is met when the response addresses the request, within the default budget or what its parent has left. When
     the relevant solutions' own targets are given, the goal is met when each of them is, and its done-standard names each one."""

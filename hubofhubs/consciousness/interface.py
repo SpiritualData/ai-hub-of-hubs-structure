@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("the-consciousness", kind="event", entry="represent", example="")
+@solution("align-with-the-people-served", kind="event", entry="represent", example="")
 @runtime_checkable
 class HumanAdapting(typing.Protocol):
     """Adapts the system to a person: ``represent`` returns the person's Representative (authority, preferences, quality profile and

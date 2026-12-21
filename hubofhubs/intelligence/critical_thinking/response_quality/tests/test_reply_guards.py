@@ -99,4 +99,4 @@ def test_a_profile_without_the_criterion_leaves_the_arm_nothing_to_judge():
 
 
 def test_the_arms_are_declared_on_the_response_quality_seat_and_the_entry_still_judges_links():
-    assert hubofhubs.run("response-quality", {"response": "See https://x.example/a", "evidence": "https://y.example/b"}) == ["link not in the evidence: https://x.example/a"]
+    assert hubofhubs.run("judge-response-quality", {"response": "See https://x.example/a", "evidence": "https://y.example/b"}) == ["link not in the evidence: https://x.example/a"]

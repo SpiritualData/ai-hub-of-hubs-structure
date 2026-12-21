@@ -1,35 +1,35 @@
 {
- "file-editing:fast_edit": {
+ "edit-files-as-asked:fast_edit": {
   "executed": 200,
   "statements": 227,
   "percent": 88.1
  },
- "connected-system-operations:mcp_operations": {
+ "operate-connected-systems:mcp_operations": {
   "executed": 78,
   "statements": 87,
   "percent": 89.7
  },
- "vendor-model-caller:anthropic": {
+ "call-a-vendors-model:anthropic": {
   "executed": 26,
   "statements": 104,
   "percent": 25.0
  },
- "vendor-model-caller:gemini": {
+ "call-a-vendors-model:gemini": {
   "executed": 31,
   "statements": 133,
   "percent": 23.3
  },
- "vendor-model-caller:multi_provider": {
+ "call-a-vendors-model:multi_provider": {
   "executed": 28,
   "statements": 109,
   "percent": 25.7
  },
- "vendor-model-caller:openai": {
+ "call-a-vendors-model:openai": {
   "executed": 23,
   "statements": 64,
   "percent": 35.9
  },
- "card-store:local_card_store": {
+ "store-and-find-cards:local_card_store": {
   "executed": 44,
   "statements": 44,
   "percent": 100.0
@@ -39,27 +39,27 @@
   "statements": 95,
   "percent": 80.0
  },
- "the-science:web_research": {
+ "bring-in-public-science:web_research": {
   "executed": 107,
   "statements": 272,
   "percent": 39.3
  },
- "model-tier-chooser:tier_selector": {
+ "choose-a-model-for-each-tier:tier_selector": {
   "executed": 129,
   "statements": 132,
   "percent": 97.7
  },
- "web-search:gemini": {
+ "search-the-web:gemini": {
   "executed": 19,
   "statements": 153,
   "percent": 12.4
  },
- "web-search:tavily": {
+ "search-the-web:tavily": {
   "executed": 65,
   "statements": 247,
   "percent": 26.3
  },
- "research-freshness-reader:registry_scan": {
+ "report-research-freshness:registry_scan": {
   "executed": 49,
   "statements": 51,
   "percent": 96.1
@@ -69,7 +69,7 @@
   "statements": 8747,
   "percent": 63.8
  },
- "nervous-system:overseer": {
+ "signal-risks-before-risky-steps:overseer": {
   "executed": 24,
   "statements": 120,
   "percent": 20.0

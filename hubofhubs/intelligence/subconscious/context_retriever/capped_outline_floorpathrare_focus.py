@@ -37,7 +37,7 @@ def within_budget_focus(corpus: Corpus, ranked: Sequence[tuple], budget_tokens: 
     return sorted(hits, key=lambda hit: order[hit.id])
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_focus")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_focus")
 class Bm25CappedOutlineFloorPathRareFocus(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, rare named files and cap) whose full units belong to the leading file, its
     import neighbours and the files the request names by a rare path word; the rest of the cap's pick is outlined. No new constant."""

@@ -1,4 +1,4 @@
-"""Scores a card-store arm: a fresh store, some cards added, one operation, the result compared with the written expectation."""
+"""Scores a store-and-find-cards arm: a fresh store, some cards added, one operation, the result compared with the written expectation."""
 import sys
 from pathlib import Path
 

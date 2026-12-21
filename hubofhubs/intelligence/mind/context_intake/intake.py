@@ -15,7 +15,7 @@ def line(label: str, text: str) -> str:
     return f"[{label}] {' '.join(str(text).split())}"
 
 
-@implementation("context-intake", "one_view")
+@implementation("merge-context-into-one-view", "one_view")
 class OneView:
     """Merges prepared and outside information into one labelled view, each line naming where it came from, and lists the sources."""
     REQUIRES = ()     # pure merging

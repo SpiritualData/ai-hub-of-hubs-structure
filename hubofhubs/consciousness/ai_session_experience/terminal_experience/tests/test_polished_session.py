@@ -292,7 +292,7 @@ def test_the_interactive_prompt_asks_for_a_goal_runs_it_and_leaves_on_quit():
 def test_the_arm_is_registered_needs_only_the_screen_library_and_stands_aside_without_it(monkeypatch):
     from hubofhubs.self.assembler import availability
     from hubofhubs.self.assembler.resolution import HUB
-    assert availability.unmet(HUB, "terminal-session", "polished_session", {}, {}) == ""
+    assert availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "polished_session", {}, {}) == ""
     monkeypatch.setitem(__import__("sys").modules, "textual", None)
-    assert "textual" in availability.unmet(HUB, "terminal-session", "polished_session", {}, {}).lower()
-    assert arm_module.PolishedSession.REQUIRES and "polished_session" in HUB.names("terminal-session")
+    assert "textual" in availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "polished_session", {}, {}).lower()
+    assert arm_module.PolishedSession.REQUIRES and "polished_session" in HUB.names("run-an-ai-session-in-a-terminal")

@@ -14,7 +14,7 @@ from hubofhubs.self.assembler import arm_needs as needs
 from hubofhubs.world.tools.web_search.backends import ProviderNativeBackend
 
 
-@implementation("web-search", "claude_login")
+@implementation("search-the-web", "claude_login")
 class ClaudeLoginBackend(ProviderNativeBackend):
     """Provider-native search over the Claude Code login (a ``ClaudeCliProvider`` is built when none is given)."""
     REQUIRES = (needs.CLAUDE_BINARY, needs.CLAUDE_ACCOUNT)

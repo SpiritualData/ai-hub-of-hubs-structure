@@ -16,7 +16,7 @@ class RecordsSource(typing.Protocol):
     def apply(self, edit: Mapping[str, Any]) -> Mapping[str, Any]: ...
 
 
-@solution("esoi-application", kind="event", entry="apply", example={"change": {}})
+@solution("apply-changes-to-esoi-specifications", kind="event", entry="apply", example={"change": {}})
 @runtime_checkable
 class EsoiApplying(typing.Protocol):
     """Applies a proposed change to the specs and metrics of the system as one field edit, or as one ensure-one record, or refuses it with the reason."""

@@ -96,7 +96,7 @@ def in_priority_order(triggers: Sequence[Mapping[str, Any]], candidates: Sequenc
     return out
 
 
-@implementation("proactivity", "calendar_and_events")
+@implementation("start-standing-work-when-due", "calendar_and_events")
 class CalendarAndEvents:
     """Due by calendar period in the schedule's zone, on the days and at the time of day of its window, by a later run request, or by a later event for a reactive schedule."""
     REQUIRES = ()     # standard library
@@ -149,7 +149,7 @@ class CalendarAndEvents:
         return then.isocalendar()[:2] < here.isocalendar()[:2]
 
 
-@implementation("proactivity", "elapsed_hours")
+@implementation("start-standing-work-when-due", "elapsed_hours")
 class ElapsedHours:
     """Due when the cadence's hours have passed since the last run: the reading that lets one late run skip the next morning's."""
     REQUIRES = ()     # standard library

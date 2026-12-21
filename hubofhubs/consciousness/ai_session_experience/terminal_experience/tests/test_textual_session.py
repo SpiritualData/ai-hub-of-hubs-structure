@@ -111,8 +111,8 @@ def test_the_textual_arm_stops_and_resumes_like_the_reference_terminal():
 def test_without_textual_the_arm_is_unavailable_and_the_best_measured_arm_that_can_run_stands_in(monkeypatch):
     from hubofhubs.self.assembler import availability
     from hubofhubs.self.assembler.resolution import HUB
-    assert availability.unmet(HUB, "terminal-session", "textual_session", {}, {}) == ""
+    assert availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "textual_session", {}, {}) == ""
     monkeypatch.setitem(__import__("sys").modules, "textual", None)
-    why = availability.unmet(HUB, "terminal-session", "textual_session", {}, {})
+    why = availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "textual_session", {}, {})
     assert "textual" in why.lower(), why
-    assert availability.unmet(HUB, "terminal-session", "live_session", {}, {}) == ""
+    assert availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "live_session", {}, {}) == ""

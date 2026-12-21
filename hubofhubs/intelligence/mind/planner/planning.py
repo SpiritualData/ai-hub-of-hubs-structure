@@ -1,5 +1,5 @@
 """The Planner: breaks a request into pieces, each with the sub-goal it must meet and the worker category that fits it. The pieces are what
-Delegation hands on. A piece names a ``tool`` (a Tools category, ``the-science`` for scholarly lookups, or empty when the piece is
+Delegation hands on. A piece names a ``tool`` (a Tools category, ``bring-in-public-science`` for scholarly lookups, or empty when the piece is
 answered from the context already taken in). On a replan the Planner reads ``unmet``, the sub-goals that failed and why, and does not
 repeat a piece that already met its sub-goal. Standard library plus the hub and ``esoi``."""
 import re
@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation
 
-SEARCH, EDIT, SCIENCE, ABOUT, READ = "web-search", "file-editing", "the-science", "role-understanding", "read-files"
+SEARCH, EDIT, SCIENCE, ABOUT, READ = "search-the-web", "edit-files-as-asked", "bring-in-public-science", "define-each-parts-role", "read-files-within-a-folder"
 STEP = re.compile(r"(?:^|\n)\s*(?:\d+[.)]|[-*])\s+(.+)")
 SEQUENCE = re.compile(r"\s*(?:;|\bthen\b|\band then\b)\s*", re.I)
 # A question about the hub itself is answered from the hub's own specifications (Role Understanding), never searched for on the web.
@@ -67,7 +67,7 @@ def unmet_pieces(unmet: Optional[Mapping[str, Any]]) -> Sequence[str]:
     return [str(p) for p in (unmet or {}).get("failed_pieces", ())]
 
 
-@implementation("planner", "cue_router")
+@implementation("plan-a-request-into-pieces", "cue_router")
 class CueRouter:
     """Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses: an edit
     verb to file editing, a literature word to Science, a question or a freshness word to web search, and nothing else to no worker."""
@@ -84,7 +84,7 @@ class CueRouter:
                 for p in chosen]
 
 
-@implementation("planner", "one_piece")
+@implementation("plan-a-request-into-pieces", "one_piece")
 class OnePiece:
     """The whole request as one piece with no worker: what a Mind does with no planner. It is the bound the router has to beat."""
     REQUIRES = ()     # nothing

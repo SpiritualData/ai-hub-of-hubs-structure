@@ -56,7 +56,7 @@ hub never imports you. Everything you call comes from `hubofhubs.api`; never imp
 binding = Binding(consumer="notes-app", root=app, seats=[], core_dir=app, records_dir=app / "esoi", names_of=lambda solution_id: [])
 facts, wired, numbers = evaluate(binding)
 print("clean_share" in numbers)
-print(hubofhubs.run("prioritization", {"candidates": [{"id": "n1"}]})["ordered"][0]["id"])     # by id; the typed handle is hubofhubs.run(Prioritizing)
+print(hubofhubs.run("prioritize-what-competes-for-attention", {"candidates": [{"id": "n1"}]})["ordered"][0]["id"])     # by id; the typed handle is hubofhubs.run(Prioritizing)
 ```
 
 It prints `True` and then `n1`: the score of your integration is read from your specifications and code, and the part answers with the arm the hub's metric selected.
@@ -67,10 +67,10 @@ field a candidate lacks is skipped.
 
 ```python
 asks = [{"id": "a1", "kind": "ask"}, {"id": "a2", "kind": "ask", "unblocks": ["t1", "t2"]}, {"id": "a3", "kind": "ask", "unblocks": ["t1"]}]
-shown = hubofhubs.run("prioritization", {"candidates": asks, "subject": "asks", "batch_limit": 2})
+shown = hubofhubs.run("prioritize-what-competes-for-attention", {"candidates": asks, "subject": "asks", "batch_limit": 2})
 print([i["id"] for i in shown["ordered"]], [h["id"] for h in shown["held"]])
 goals = [{"id": "m2", "kind": "milestone", "solution": "s1", "blocked_by": ["m1"]}, {"id": "m1", "kind": "milestone", "solution": "s1", "metric": 0.8}]
-print([i["id"] for i in hubofhubs.run("prioritization", {"candidates": goals, "subject": "goals"})["ordered"]])
+print([i["id"] for i in hubofhubs.run("prioritize-what-competes-for-attention", {"candidates": goals, "subject": "goals"})["ordered"]])
 ```
 
 It prints `['a2', 'a3'] ['a1']` (the ask that unblocks the most first, the last one held for a later batch) and `['m1', 'm2']` (a milestone before the one that depends on it).
@@ -81,7 +81,7 @@ Your arm of an adopted solution declares the hub's solution id and follows its i
 the hub's cases:
 
 ```python
-@implementation("prioritization", "newest-first")      # the hub's solution id, then your arm's name
+@implementation("prioritize-what-competes-for-attention", "newest-first")      # the hub's solution id, then your arm's name
 class NewestFirst:
     REQUIRES = ()
 
@@ -91,10 +91,10 @@ class NewestFirst:
                 "held": [], "quality_weights": {}, "constraints": []}
 
 
-register("prioritization", "newest-first", NewestFirst)
+register("prioritize-what-competes-for-attention", "newest-first", NewestFirst)
 notes = [{"id": "n1", "asked_at": "2026-07-01T00:00:00Z"}, {"id": "n2", "asked_at": "2026-07-09T00:00:00Z"}]
-mine = assemble(hubofhubs.AssemblyConfig(solutions=("prioritization",), selections={"prioritization": "newest-first"}))
-print([i["id"] for i in mine["prioritization"].prioritize(candidates=notes)["ordered"]])
+mine = assemble(hubofhubs.AssemblyConfig(solutions=("prioritize-what-competes-for-attention",), selections={"prioritize-what-competes-for-attention": "newest-first"}))
+print([i["id"] for i in mine["prioritize-what-competes-for-attention"].prioritize(candidates=notes)["ordered"]])
 ```
 
 It prints `['n2', 'n1']`. List the arm in the `implementations` cell of your adopted row and give it a row in `implementations.csv` whose `solution_id` is the
@@ -118,8 +118,8 @@ Every call keeps the hub's default for what you do not name. Override only what 
 `provided={...}`, a lock file. A better hub arm that wins its metric then reaches you with no change of yours.
 
 ```python
-default = assemble(hubofhubs.AssemblyConfig(solutions=("prioritization",)))
-print([i["id"] for i in default["prioritization"].prioritize(candidates=notes)["ordered"]])
+default = assemble(hubofhubs.AssemblyConfig(solutions=("prioritize-what-competes-for-attention",)))
+print([i["id"] for i in default["prioritize-what-competes-for-attention"].prioritize(candidates=notes)["ordered"]])
 ```
 
 It prints `['n1', 'n2']`: with no selection of yours, the hub's own arm keeps the order given.

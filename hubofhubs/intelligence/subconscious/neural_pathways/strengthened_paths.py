@@ -33,7 +33,7 @@ def in_scope(entry: Mapping[str, Any], scope_tags: Sequence[str]) -> bool:
     return not tags or not scope_tags or bool(tags & {str(tag) for tag in scope_tags})
 
 
-@implementation("neural-pathways", "strengthened_paths")
+@implementation("offer-steps-that-similar-requests-needed", "strengthened_paths")
 class StrengthenedPaths:
     """``history`` is a list of mappings the consumer builds from its own record of earlier requests: ``request`` (text), ``steps`` (each ``kind``, ``name``,
     ``args``), ``met`` (whether the answer met its goal), ``age_days`` (how long ago, default 0) and optionally ``scope_tags``. ``scope_tags`` is the tag list of

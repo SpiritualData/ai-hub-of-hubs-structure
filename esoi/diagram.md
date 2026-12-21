@@ -8,11 +8,11 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Bring in the outside world<br/>(the-world)"]
-    s1["Run the parts as one whole<br/>(the-self)"]
-    s2["Fit the hub to a system<br/>(the-body)"]
-    s3["Turn a request into a response<br/>(the-intelligence)"]
-    s4["Align with the people served<br/>(the-consciousness)"]
+    s0["Bring in the outside world<br/>(bring-in-the-outside-world)"]
+    s1["Run the parts as one whole<br/>(run-the-parts-as-one-whole)"]
+    s2["Fit the hub to a system<br/>(fit-the-hub-to-a-system)"]
+    s3["Turn a request into a response<br/>(turn-a-request-into-a-response)"]
+    s4["Align with the people served<br/>(align-with-the-people-served)"]
     s0 -->|"outside_result"| s1
     s2 -->|"data_location, request_arrival, allowed_tools, practiced_operations"| s1
     s3 -->|"response"| s1

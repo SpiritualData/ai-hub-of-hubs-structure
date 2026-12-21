@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("intake-sources", kind="event", entry="pull", example={"source": "", "limit": 10})
+@solution("declare-and-read-request-sources", kind="event", entry="pull", example={"source": "", "limit": 10})
 @runtime_checkable
 class IntakeSourcing(typing.Protocol):
     """Body's intake adapters: ``sources`` lists where this system's requests come from (a chat, a task queue, a place meeting action items are

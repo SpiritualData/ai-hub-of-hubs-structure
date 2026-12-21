@@ -44,7 +44,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.settings import (
 from hubofhubs.self.assembler import arm_needs as needs
 
 
-@implementation("delegated-agent-sessions", "subprocess_goal_runner")
+@implementation("delegate-work-to-agent-sessions", "subprocess_goal_runner")
 class SubprocessGoalRunner(DeepRunner):
     """Reference DeepRunner: spawn Claude Code headless with ``/goal`` + ``--max-turns``.
 

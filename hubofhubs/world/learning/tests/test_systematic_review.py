@@ -301,8 +301,8 @@ def stored(tmp_path, **changes):
 def test_an_investigation_always_names_a_solution_and_records_a_fallback(tmp_path):
     given = run(root=tmp_path)
     assert given["solution_link"] == {"solution": "terminal-experience", "source": "links", "fallback": False}
-    from_request = run(root=tmp_path, links=["area:terminal"], solution_id="web-search")
-    assert from_request["investigation"]["links"] == "area:terminal;solution:web-search" and from_request["solution_link"]["source"] == "request"
+    from_request = run(root=tmp_path, links=["area:terminal"], solution_id="search-the-web")
+    assert from_request["investigation"]["links"] == "area:terminal;solution:search-the-web" and from_request["solution_link"]["source"] == "request"
     top = run(root=tmp_path, links=[])
     assert top["investigation"]["links"] == "solution:" + investigation_store.TOP_SOLUTION and top["solution_link"]["fallback"] is True
     assert "filed under the top solution" in top["investigation"]["limitations"] and "filed under the top solution" not in given["investigation"]["limitations"]
@@ -317,26 +317,26 @@ def test_a_row_with_no_solution_link_is_advice_not_a_failure():
 
 
 def test_ancestors_come_from_the_intent_that_holds_the_solution():
-    assert investigation_store.ancestors("learning") == ["the-world"]
-    assert investigation_store.ancestors("model-tier-chooser")[-1] == "the-world" and investigation_store.ancestors("the-world") == []
+    assert investigation_store.ancestors("keep-recommendations-current") == ["bring-in-the-outside-world"]
+    assert investigation_store.ancestors("choose-a-model-for-each-tier")[-1] == "bring-in-the-outside-world" and investigation_store.ancestors("bring-in-the-outside-world") == []
 
 
 def test_what_was_looked_into_is_read_for_a_solution_and_its_ancestors(tmp_path):
-    root = stored(tmp_path, links=["solution:the-world"])
-    assert [r["linked_to"] for r in investigation_store.investigations_for("learning", True, DAY, root)] == ["the-world"]
-    assert investigation_store.investigations_for("learning", False, DAY, root) == []
-    assert investigation_store.investigations_for("the-world", False, DAY, root)[0]["fresh"] == "yes"
-    assert arm().investigations_for("learning", today=DAY, root=root)
+    root = stored(tmp_path, links=["solution:bring-in-the-outside-world"])
+    assert [r["linked_to"] for r in investigation_store.investigations_for("keep-recommendations-current", True, DAY, root)] == ["bring-in-the-outside-world"]
+    assert investigation_store.investigations_for("keep-recommendations-current", False, DAY, root) == []
+    assert investigation_store.investigations_for("bring-in-the-outside-world", False, DAY, root)[0]["fresh"] == "yes"
+    assert arm().investigations_for("keep-recommendations-current", today=DAY, root=root)
 
 
 def test_a_fresh_investigation_of_the_same_question_is_reused_without_a_search(tmp_path):
-    root = stored(tmp_path, links=["solution:the-world"])
-    got = run(root=root, links=["solution:learning"])
+    root = stored(tmp_path, links=["solution:bring-in-the-outside-world"])
+    got = run(root=root, links=["solution:keep-recommendations-current"])
     assert got["reused"] is True and got["queries"] and got["investigation"]["investigation_id"] == investigation_store.rows(root, "investigations.csv")[0]["investigation_id"]
     assert got["items"] and got["extends"] == "" and got["investigation"]["done_on"] == DAY
     arm_without_search = SystematicReview(RegistryScan(), None, None, None)
     assert arm_without_search.review(**dict(question="which terminal UI libraries are adoptable", decision="adopt or build", weight="quick", today=DAY, root=root,
-                                            links=["solution:learning"]))["reused"] is True
+                                            links=["solution:keep-recommendations-current"]))["reused"] is True
 
 
 def test_a_stale_or_smaller_investigation_is_extended_by_a_new_search(tmp_path):
@@ -360,14 +360,14 @@ def test_the_top_solution_is_the_overall_solution_the_top_intent_names():
 
 def test_a_new_tools_sweep_supersedes_every_earlier_open_sweep_so_no_old_window_comes_due_again(tmp_path, monkeypatch):
     monkeypatch.setattr("hubofhubs.world.learning.research_freshness_reader.registry.DATA", tmp_path / "registry")
-    link = investigation_store.SWEEP_LINK + ";solution:learning"
+    link = investigation_store.SWEEP_LINK + ";solution:keep-recommendations-current"
     def sweep(rid, since, done, refresh):
         row = {c: "" for c in inv.COLUMNS}
         row.update(investigation_id=rid, links=link, question=f"Which tools since {since}?", size="quick", done_on=done, refresh_on=refresh, status="open")
         return {"investigation": row, "items": []}
     investigation_store.store(sweep("s-old", "2026-10-30", "2026-11-01", "2026-11-08"), tmp_path / "registry")
     investigation_store.store(sweep("s-other", "x", "2026-11-01", "2026-11-08") | {"investigation": {**sweep("s-other", "x", "2026-11-01", "2026-11-08")["investigation"],
-                                                                                                    "links": "solution:learning"}}, tmp_path / "registry")
+                                                                                                    "links": "solution:keep-recommendations-current"}}, tmp_path / "registry")
     investigation_store.store(sweep("s-new", "2026-11-01", DAY, "2026-11-17"), tmp_path / "registry")
     rows = {r["investigation_id"]: r["status"] for r in csv.DictReader(open(tmp_path / "registry" / "investigations.csv"))}
     assert rows == {"s-old": "superseded", "s-other": "open", "s-new": "open"}

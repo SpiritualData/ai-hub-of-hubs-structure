@@ -139,7 +139,7 @@ VOYAGE_API = requirements.api(
 # --- acting -----------------------------------------------------------------------------------------------------------------
 
 WRITE_ROOT = requirements.env("HUBOFHUBS_WRITE_ROOT", option="root",
-                 note="the one folder the file-editing runner may write in; nothing is writable until you name it")
+                 note="the one folder the edit-files-as-asked runner may write in; nothing is writable until you name it")
 
 # --- the Claude Code runners ------------------------------------------------------------------------------------------------
 

@@ -29,7 +29,7 @@ def door(tmp_path, monkeypatch):
     def ask(text, files=None, path=None):
         for name, body in (files or {}).items():
             (work / name).write_text(body)
-        return hubofhubs.run("the-self", {"request": text, "person": ""}, environ={"PATH": str(bindir) if path is None else path})
+        return hubofhubs.run("run-the-parts-as-one-whole", {"request": text, "person": ""}, environ={"PATH": str(bindir) if path is None else path})
 
     ask.calls = lambda: len((bindir / "claude.calls").read_text().splitlines()) if (bindir / "claude.calls").is_file() else 0
     return ask
@@ -63,7 +63,7 @@ def test_a_question_that_needs_the_web_is_searched_through_the_login_when_no_sea
     result = door("What is the latest stable version of Python?")
     assert "3.15" in result.answer and door.calls() == 1
     stood = {row["solution"]: row["arm"] for row in result.stood_in}
-    assert stood.get("web-search") == "claude_login" and "vendor-model-caller" in stood      # the detail is kept, and is not a message
+    assert stood.get("search-the-web") == "claude_login" and "call-a-vendors-model" in stood      # the detail is kept, and is not a message
     assert result.note == ""
 
 
@@ -85,7 +85,7 @@ def test_when_no_search_can_run_the_answer_says_so_in_plain_words_and_how_to_ena
 
 
 def test_a_needed_step_that_breaks_is_a_message_never_a_traceback(door, monkeypatch):
-    arm = hubofhubs.resolve("the-self")
+    arm = hubofhubs.resolve("run-the-parts-as-one-whole")
 
     def broken(*args, **kwargs):
         raise RuntimeError("the intelligence could not start")

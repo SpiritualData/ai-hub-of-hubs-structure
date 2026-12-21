@@ -156,7 +156,7 @@ class ModelProvider(typing.Protocol):
     def supports_web_search(self, model: Optional[str] = None) -> bool:
         """Whether this provider can search the live web natively (no extra API key).
 
-        Optional capability. Providers that wrap an SDK with a built-in web-search tool
+        Optional capability. Providers that wrap an SDK with a built-in search-the-web tool
         (Anthropic's ``web_search`` server tool, Gemini's Google Search grounding) return
         True when their LLM key is configured; others return False.
         """
@@ -166,7 +166,7 @@ class ModelProvider(typing.Protocol):
 
         Returns ``{"answer": <synthesized text>, "results": [{"title","url","snippet"}, ...]}``; a row may also carry
         ``passages`` (list), ``passage_kind`` ("verbatim" or "attributed") and ``date``. ``instruction`` is the caller's own wording.
-        Uses the same LLM API key the provider already has (no separate web-search key).
+        Uses the same LLM API key the provider already has (no separate search-the-web key).
         Callers should gate on ``supports_web_search(model)`` first.
         """
 

@@ -65,7 +65,7 @@ def answer(objective: Mapping[str, Any]) -> Dict[str, Any]:
             "quality_criteria": dict(criteria) if isinstance(criteria, Mapping) else {}}
 
 
-@implementation("guidance", "rule_gate")
+@implementation("guide-toward-longer-term-outcomes", "rule_gate")
 class RuleGate:
     """Holds back when the moment calls for the answer alone; otherwise points at the focused or most related objective's next target and reading."""
     REQUIRES = ()     # pure functions
@@ -81,7 +81,7 @@ class RuleGate:
         return answer(max(pool, key=lambda o: (related(request, o), bool(o.get("in_focus")))))
 
 
-@implementation("guidance", "overlap_only")
+@implementation("guide-toward-longer-term-outcomes", "overlap_only")
 class OverlapOnly:
     """Points at the objective the request shares the most words with, and says nothing when it shares none: no hold-back rules."""
     REQUIRES = ()     # pure functions
@@ -92,7 +92,7 @@ class OverlapOnly:
         return answer(best) if best is not None and related(request, best) > 0 else None
 
 
-@implementation("guidance", "always_nudge")
+@implementation("guide-toward-longer-term-outcomes", "always_nudge")
 class AlwaysNudge:
     """Points at the first objective with a next target on every request: what a flow with no decision about when to speak implies. The bound the gate has to beat."""
     REQUIRES = ()     # nothing

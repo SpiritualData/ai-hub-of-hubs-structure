@@ -1,10 +1,10 @@
-# The Form and Internal Context of a System
+# The Body
 
 **Vision statement:** The AI system fits the particular system it lives in.
 
-Breadcrumb: [Top](../../esoi/README.md) > The Form and Internal Context of a System
+Breadcrumb: [Top](../../esoi/README.md) > The Body
 
-This sub-intent is an implementation of the solution `the-body` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
+This sub-intent is an implementation of the solution `fit-the-hub-to-a-system` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
 Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
 
@@ -18,8 +18,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Give the AI a system's internal context<br/>(internal-context)"]
-    s1["Store and find cards<br/>(card-store)"]
+    s0["Give the AI a system's internal context<br/>(give-the-ai-a-systems-internal-context)"]
+    s1["Store and find cards<br/>(store-and-find-cards)"]
     s1 -->|"added_card_id, card, matching_cards, deleted, card_count"| s0
 ```
 
@@ -28,12 +28,12 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-candidates, report, misses, confused_label_pairs, thin_labels, labeled_logged_requests, reworded_requests = example_matching(request, labeled_examples, vector_search, embedder, test_requests, logged_requests, label_purposes, candidate_limit=candidate_limit)
-integration_status = hands(declared_integrations)
-declared_sources, waiting_requests = intake_sources(source_name, read_limit=read_limit)
-declared_sources, matching_cards, readable_items, run_record_id = internal_context(query, cards_to_keep, data_declaration, read_limit=read_limit, run_list_limit=run_list_limit)
-carried_out_operation, held_operation, missing_value_question, not_practiced = muscle_memory(request, declared_operations, step_runner, confirmation_candidates=confirmation_candidates, approval_mode=approval_mode)
-added_card_id, card, matching_cards, deleted, card_count = card_store(card, card_id, query, tag, store_location=store_location, search_limit=search_limit)
+candidates, report, misses, confused_label_pairs, thin_labels, labeled_logged_requests, reworded_requests = match_requests_to_labeled_examples(request, labeled_examples, vector_search, embedder, test_requests, logged_requests, label_purposes, candidate_limit=candidate_limit)
+integration_status = make_integrations_accessible_to_the_ai(declared_integrations)
+declared_sources, waiting_requests = declare_and_read_request_sources(source_name, read_limit=read_limit)
+declared_sources, matching_cards, readable_items, run_record_id = give_the_ai_a_systems_internal_context(query, cards_to_keep, data_declaration, read_limit=read_limit, run_list_limit=run_list_limit)
+carried_out_operation, held_operation, missing_value_question, not_practiced = answer_requests_with_practiced_operations(request, declared_operations, step_runner, confirmation_candidates=confirmation_candidates, approval_mode=approval_mode)
+added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(card, card_id, query, tag, store_location=store_location, search_limit=search_limit)
 ```
 
 ## Problems and ideals
@@ -57,7 +57,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 
 ## Solutions
 
-### [Match requests to labeled examples](example_matching/README.md) (`example-matching`)
+### [Match requests to labeled examples](example_matching/README.md) (`match-requests-to-labeled-examples`)
 
 **Purpose:** Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 
@@ -72,8 +72,8 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Ideals:**
   - **[Dependable candidates](example_matching/SPECS.md#hideal-dependable-candidates):** The label a request asks for is among the few candidates nearest it in meaning.
 - **Used by:** [Fit the hub to a system](../README.md)
-- **Entry call:** `hubofhubs.run("example-matching", {'request': 'what is on my schedule tomorrow?'})`
-- **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#example-matchingvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
+- **Entry call:** `hubofhubs.run("match-requests-to-labeled-examples", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#match-requests-to-labeled-examplesvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
 - **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -82,7 +82,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Make integrations accessible to the AI](hands/README.md) (`hands`)
+### [Make integrations accessible to the AI](hands/README.md) (`make-integrations-accessible-to-the-ai`)
 
 **Purpose:** Make the integrations a system already depends on accessible to the AI and actually used.
 
@@ -102,8 +102,8 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
   - **[Enduring integrations reach the AI](hands/SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
   - **[Every connected app fully usable](hands/SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - **Used by:** [Fit the hub to a system](../README.md)
-- **Entry call:** `hubofhubs.run("hands", '')`
-- **Selected implementation:** **[Declared and Used](hands/SPECS.md#handsdeclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
+- **Entry call:** `hubofhubs.run("make-integrations-accessible-to-the-ai", '')`
+- **Selected implementation:** **[Declared and Used](hands/SPECS.md#make-integrations-accessible-to-the-aideclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
 - **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -111,7 +111,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Declare and read request sources](intake_sources/README.md) (`intake-sources`)
+### [Declare and read request sources](intake_sources/README.md) (`declare-and-read-request-sources`)
 
 **Purpose:** Let a system say where its requests come from and read them, without the hub being written for that system.
 
@@ -127,15 +127,15 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Ideals:**
   - **[Every request taken in once](../consciousness/SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
 - **Used by:** [Take in requests once](../consciousness/request_intake/README.md), [Fit the hub to a system](../README.md)
-- **Entry call:** `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
-- **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#intake-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
+- **Entry call:** `hubofhubs.run("declare-and-read-request-sources", {'source': '', 'limit': 10})`
+- **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#declare-and-read-request-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
 - **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Give the AI a system's internal context](internal_context/README.md) (`internal-context`)
+### [Give the AI a system's internal context](internal_context/README.md) (`give-the-ai-a-systems-internal-context`)
 
 **Purpose:** Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
 
@@ -150,16 +150,16 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Ideals:**
   - **[A system offers its own context](SPECS.md#hideal-a-system-offers-its-own-context):** The AI can draw on everything a system knows, in any system, without code written for that system.
 - **Uses:** [Store and find cards](internal_context/card_store/README.md), [Read files within a folder](../world/tools/file_reading/README.md)
-- **Used by:** [Surface useful information unasked](../intelligence/subconscious/intuition/README.md), [Fit the hub to a system](../README.md), [Prepare information for the Mind](../intelligence/SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("internal-context", 'rust release')`
-- **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
+- **Used by:** [Surface useful information unasked](../intelligence/subconscious/intuition/README.md), [Fit the hub to a system](../README.md), [Prepare information for the Mind](../intelligence/SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("give-the-ai-a-systems-internal-context", 'rust release')`
+- **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#give-the-ai-a-systems-internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
 - **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Answer requests with practiced operations](muscle_memory/README.md) (`muscle-memory`)
+### [Answer requests with practiced operations](muscle_memory/README.md) (`answer-requests-with-practiced-operations`)
 
 **Purpose:** Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
@@ -174,8 +174,8 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Ideals:**
   - **[A common request runs its practiced operation](muscle_memory/SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 - **Used by:** [Fit the hub to a system](../README.md)
-- **Entry call:** `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
-- **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#muscle-memorydeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
+- **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
 - **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -184,7 +184,7 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
     - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Store and find cards](internal_context/card_store/README.md) (`card-store`)
+### [Store and find cards](internal_context/card_store/README.md) (`store-and-find-cards`)
 
 **Purpose:** Keep cards and find them again.
 
@@ -201,8 +201,8 @@ added_card_id, card, matching_cards, deleted, card_count = card_store(card, card
 - **Ideals:**
   - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - **Used by:** [Give the AI a system's internal context](internal_context/README.md), [Remember across requests](../intelligence/higher_mind/long_term_memory/README.md), [Fit the hub to a system](../README.md)
-- **Entry call:** `hubofhubs.run("card-store", 'rust release')`
-- **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#card-storelocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
+- **Entry call:** `hubofhubs.run("store-and-find-cards", 'rust release')`
+- **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#store-and-find-cardslocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
 - **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

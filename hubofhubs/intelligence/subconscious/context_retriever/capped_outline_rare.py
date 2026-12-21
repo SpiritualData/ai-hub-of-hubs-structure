@@ -42,7 +42,7 @@ def within_budget_outline_keep(corpus: Corpus, ranked: Sequence[tuple], budget_t
     return hits
 
 
-@implementation("context-retriever", "bm25_capped_outline_rare")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_rare")
 class Bm25CappedOutlineRare(Bm25CappedOutline):
     """``bm25_capped_outline`` (same units, ranking, floor, cap and outline tail) except that a tail unit holding the request's rarest word is
     shown in full. No new constant: the rarest word is the one with the highest inverse document frequency in the body index."""

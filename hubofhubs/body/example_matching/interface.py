@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("example-matching", kind="event", entry="nearest", example={"request": "what is on my schedule tomorrow?"})
+@solution("match-requests-to-labeled-examples", kind="event", entry="nearest", example={"request": "what is on my schedule tomorrow?"})
 @runtime_checkable
 class Matching(typing.Protocol):
     """Labeled example requests and the labels nearest in meaning to a request. ``nearest`` returns, best first, ONE row per label, each as ``label``,

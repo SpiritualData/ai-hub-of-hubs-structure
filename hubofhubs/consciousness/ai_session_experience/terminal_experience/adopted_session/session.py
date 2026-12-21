@@ -162,7 +162,7 @@ class AdoptedAttendance(Attendance):
             self.app.settle()
 
 
-@implementation("terminal-session", "adopted_session")
+@implementation("run-an-ai-session-in-a-terminal", "adopted_session")
 class AdoptedSession:
     """A full-screen terminal that starts from an existing open-source terminal agent's interface (the Textual screen of Mistral Vibe at v2.26.1, vendored and trimmed): streamed markdown
     and reasoning, tool-call rows, the diff renderer, approval and question screens, the sub-agent list and transcripts, the loading line and the input with history and slash completion,

@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("frontend-interface", kind="event", entry="snapshot", example={"events": [{"type": "run-started", "goal": "improve the plan"}], "controls": []})
+@solution("connect-a-frontend-to-an-ai-session", kind="event", entry="snapshot", example={"events": [{"type": "run-started", "goal": "improve the plan"}], "controls": []})
 @runtime_checkable
 class FrontendInterfacing(typing.Protocol):
     """Gives a separate frontend (a web page, a mobile app) the AI session as plain data. ``snapshot`` folds the session's events (objects or their dict form)

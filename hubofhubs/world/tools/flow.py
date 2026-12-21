@@ -15,7 +15,7 @@ from hubofhubs.world.tools.file_reading.interface import FileReading
 from hubofhubs.world.tools.web_search.interface import SearchBackend
 
 
-@implementation("the-tools", "tools")
+@implementation("use-the-best-tool-of-each-category", "tools")
 class ToolsComposition:
     """Uses the tool of a category through the category's own entry point, refusing a category the Representative's authority does not allow. Web
     Search is needed to build it; the other categories are built on first use, so a request that needs no file, operation or agent never asks for one."""
@@ -23,8 +23,8 @@ class ToolsComposition:
 
     def __init__(self, search: SearchBackend, reader: Lazy[FileReading], files: Lazy[FileEditing], operations: Lazy[ConnectedOperating],
                  sessions: Lazy[AgentSessions], commands: Lazy[CommandExecution], formats: Lazy[ActionFormat]):
-        self.parts = {"web-search": search, "read-files": reader, "file-editing": files, "connected-system-operations": operations,
-                      "delegated-agent-sessions": sessions, "command-execution": commands, "agent-action-format": formats}
+        self.parts = {"search-the-web": search, "read-files-within-a-folder": reader, "edit-files-as-asked": files, "operate-connected-systems": operations,
+                      "delegate-work-to-agent-sessions": sessions, "run-commands-safely": commands, "execute-actions-in-the-models-format": formats}
 
     def use(self, category: str, request: Any, cancel_check: Optional[Callable[[], bool]] = None, authority: Optional[Mapping[str, Any]] = None) -> Any:
         if category not in self.parts:

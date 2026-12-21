@@ -17,7 +17,7 @@ def mean_of_best(scores: List[float]) -> float:
     return sum(best) / len(best) if best else 0.0
 
 
-@implementation("example-matching", "voted_examples")
+@implementation("match-requests-to-labeled-examples", "voted_examples")
 class VotedExamples:
     """Same ``search``, ``embed`` and ``floor`` as ``NearestExample``; a label's rank is the mean of its best three hits."""
     REQUIRES = ()     # standard library only; the embedder or store is handed in

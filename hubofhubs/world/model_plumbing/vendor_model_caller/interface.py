@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.world.model_plumbing.model import ModelProvider
 
 
-@solution("vendor-model-caller", kind="event", entry="answer", example={"messages": [{"role": "user", "content": "Reply with the single word: ok"}], "model": "claude-haiku"})
+@solution("call-a-vendors-model", kind="event", entry="answer", example={"messages": [{"role": "user", "content": "Reply with the single word: ok"}], "model": "claude-haiku"})
 @runtime_checkable
 class ModelCalling(ModelProvider, typing.Protocol):
     """Plans, answers and lists models for one vendor (or, as the router, for several). External system: the hub ships arms over

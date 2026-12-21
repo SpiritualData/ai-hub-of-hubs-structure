@@ -2,11 +2,11 @@
 
 **Purpose:** Keep the Planner pointed at the longer-term outcome without taking over the request.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [The Long View Across Requests](../README.md) > Guide toward longer-term outcomes
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Higher Mind](../README.md) > Guide toward longer-term outcomes
 
-Part of [The Long View Across Requests](../README.md)
+Part of [The Higher Mind](../README.md)
 
-## [Guide toward longer-term outcomes](README.md) (`guidance`)
+## [Guide toward longer-term outcomes](README.md) (`guide-toward-longer-term-outcomes`)
 
 **Approach:** Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
 
@@ -18,9 +18,9 @@ Part of [The Long View Across Requests](../README.md)
   - **[Long view lost between requests](../SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
 - **Ideals:**
   - **[The long view is kept](../../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
-- **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("guidance", ...)`
-- **Selected implementation:** **[Rule Gate](SPECS.md#guidancerule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
+- **Used by:** [Keep working toward what matters beyond the request](../../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("guide-toward-longer-term-outcomes", ...)`
+- **Selected implementation:** **[Rule Gate](SPECS.md#guide-toward-longer-term-outcomesrule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -44,9 +44,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Rule Gate](SPECS.md#guidancerule_gate)** | `guidance:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`nudging.py`](nudging.py) | selected | none |
-| **[Overlap Only](SPECS.md#guidanceoverlap_only)** | `guidance:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`nudging.py`](nudging.py) |  | none |
-| **[Always Nudge](SPECS.md#guidancealways_nudge)** | `guidance:always_nudge` | Points at the first objective with a next target on every request. | [`nudging.py`](nudging.py) |  | none |
+| **[Rule Gate](SPECS.md#guide-toward-longer-term-outcomesrule_gate)** | `guide-toward-longer-term-outcomes:rule_gate` | Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states. | [`nudging.py`](nudging.py) | selected | none |
+| **[Overlap Only](SPECS.md#guide-toward-longer-term-outcomesoverlap_only)** | `guide-toward-longer-term-outcomes:overlap_only` | Points at the objective that shares the most words with the request and says nothing when it shares none: retrieval of the objective with no rules about when to hold back. | [`nudging.py`](nudging.py) |  | none |
+| **[Always Nudge](SPECS.md#guide-toward-longer-term-outcomesalways_nudge)** | `guide-toward-longer-term-outcomes:always_nudge` | Points at the first objective with a next target on every request. | [`nudging.py`](nudging.py) |  | none |
 
 ## Metrics
 
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [The Long View Across Requests](../README.md)
+- Intent: [The Higher Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

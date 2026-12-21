@@ -35,7 +35,7 @@ def within_budget_fallback(corpus: Corpus, ranked: Sequence[tuple], budget_token
     return sorted(hits, key=lambda hit: order[hit.id])
 
 
-@implementation("context-retriever", "bm25_capped_outline_fallback")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_fallback")
 class Bm25CappedOutlineFallback(Bm25BodySilentCapped):
     """The selected capped silent search (same units, ranking, floor and cap) that shows exactly the cap's units in full, then outlines of the
     code units the cap passed over, in the room the cap leaves. Unlike the outline arms it never outlines a unit the cap shows. No new constant."""

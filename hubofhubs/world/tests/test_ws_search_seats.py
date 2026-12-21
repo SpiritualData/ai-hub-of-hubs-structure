@@ -1,4 +1,4 @@
-"""The web-search and the-science components: the matching rules, the baselines they must fail, and the cases."""
+"""The search-the-web and bring-in-public-science components: the matching rules, the baselines they must fail, and the cases."""
 import importlib
 import json
 import sys

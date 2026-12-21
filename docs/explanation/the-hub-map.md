@@ -2,7 +2,7 @@
 
 The hub is organised as a being: a Self that holds it together, a Body, an Intelligence, the World it perceives and acts in, and a
 Consciousness of the people it serves. The Mind is one part of Intelligence, not the whole. The grouping is for people; the interfaces do not depend on it, and a call such as
-`hubofhubs.run("card-store", "rust")` never mentions it.
+`hubofhubs.run("store-and-find-cards", "rust")` never mentions it.
 
 The picture is one request. The Mind is a stream of consciousness focused on the goal of that request: what the planning and responding
 AI can see for it, and how it outputs plans, requests and communications. The Subconscious finds and prepares information for the Mind,
@@ -60,17 +60,17 @@ Guidance and Prioritization, with a researched default profile as the fallback.
 ## Every name is an analogy with a check
 
 The whole is an analogy too. A being, not a mind, because the Mind is only the part of Intelligence that plans and responds;
-the Self, Body, World and Consciousness are not inside it. Two containers depart from a living being on purpose:
+the Self, Body, World and Consciousness are not inside it. Solution names carry purpose, not the analogy: each container's solution is a verb phrase (Run the parts as one whole, Fit the hub to a system, and so on), and the analogy is the noun name of the sub-intent that implements it, so the table checks each implementation against what it is named after. Two containers depart from a living being on purpose:
 
-| What a living being has | What this container is | Same or different, and why |
+| What a living being has | The implementation (the solution it carries out) | Same or different, and why |
 |---|---|---|
-| A self that keeps it one whole | The Self: integrity, roles, assembly | Same |
-| A body, its own form | Body: the system's own data, request sources and integrations | Same |
-| Intelligence that understands, plans and checks | Intelligence: Mind, Higher Mind, Subconscious, Critical Thinking, Nervous System, Proactivity | Same |
-| A world it perceives and acts in, outside itself | World: models, tools, science, learning | Same: World is the hub's awareness of the outside and its reach into it, not part of its body |
-| Consciousness, its own awareness | Consciousness: the people the AI works for and acts as | Different. An AI that acts for people takes its authority, priorities and consent from them, so the awareness that steers it is theirs |
+| A self that keeps it one whole | The Self (Run the parts as one whole): integrity, roles, assembly | Same |
+| A body, its own form | The Body (Fit the hub to a system): the system's own data, request sources and integrations | Same |
+| Intelligence that understands, plans and checks | Intelligence (Turn a request into a response): Mind, Higher Mind, Subconscious, Critical Thinking, Nervous System, Proactivity | Same |
+| A world it perceives and acts in, outside itself | The World (Bring in the outside world): models, tools, science, learning | Same: World is the hub's awareness of the outside and its reach into it, not part of its body |
+| Consciousness, its own awareness | Consciousness (Align with the people served): the people the AI works for and acts as | Different. An AI that acts for people takes its authority, priorities and consent from them, so the awareness that steers it is theirs |
 
-The names of the parts (Mind, Subconscious, Higher Mind, Nervous System and the rest) are analogies on purpose. Each is a check that the part does its job and a way for everyone to know what to expect of it. Where a part does not do what its analogy does, the reason is written down. The Nervous System has the first such table: [the Nervous System and its analogy](the-nervous-system-and-its-analogy.md). The other parts follow the same form.
+The names of the parts (Mind, Subconscious, Higher Mind, Nervous System and the rest) are analogies on purpose, carried by the implementations, never by the solutions' names or ids. Each is a check that the part does its job and a way for everyone to know what to expect of it. Where a part does not do what its analogy does, the reason is written down. The Nervous System has the first such table: [the Nervous System and its analogy](the-nervous-system-and-its-analogy.md); [Muscle Memory](muscle-memory-and-its-analogy.md) and [Neural Pathways](neural-pathways-and-its-analogy.md) follow the same form.
 
 ## Two contracts between containers
 
@@ -114,75 +114,76 @@ The table below is generated from the specifications. Names lead, each part says
 <!-- seats:start -->
 | Part | Inside | Areas | Built on now | Candidates researched | Oldest research | Call with |
 |---|---|---|---|---|---|---|
-| Run the parts as one whole | the hub | 0 | 0 | 0 | none | `the-self` |
-| Verify system integrity | Run the parts as one whole | 3 | 2 | 12 | 2026-10-30 | `system-integrity` |
-| Define each part's role | Run the parts as one whole | 0 | 0 | 0 | none | `role-understanding` |
-| Assemble the whole hub | Run the parts as one whole | 3 | 1 | 6 | 2026-10-30 | `assembler` |
-| Fit the hub to a system | the hub | 0 | 0 | 0 | none | `the-body` |
-| Give the AI a system's internal context | Fit the hub to a system | 0 | 0 | 0 | none | `internal-context` |
-| Store and find cards | Give the AI a system's internal context | 0 | 0 | 0 | none | `card-store` |
-| Declare and read request sources | Fit the hub to a system | 0 | 0 | 0 | none | `intake-sources` |
-| Make integrations accessible to the AI | Fit the hub to a system | 0 | 0 | 0 | none | `hands` |
-| Answer requests with practiced operations | Fit the hub to a system | 0 | 0 | 0 | none | `muscle-memory` |
-| Turn a request into a response | the hub | 0 | 0 | 0 | none | `the-intelligence` |
-| Plan and respond to a request | Turn a request into a response | 7 | 1 | 58 | 2026-10-30 | `the-mind` |
-| Merge context into one view | Plan and respond to a request | 0 | 0 | 0 | none | `context-intake` |
-| Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `planner` |
-| Delegate work with its authority | Plan and respond to a request | 1 | 0 | 11 | 2026-10-30 | `delegation` |
-| Write the response | Plan and respond to a request | 0 | 0 | 0 | none | `response-writer` |
+| Run the parts as one whole | the hub | 0 | 0 | 0 | none | `run-the-parts-as-one-whole` |
+| Verify system integrity | Run the parts as one whole | 3 | 2 | 12 | 2026-10-30 | `verify-system-integrity` |
+| Define each part's role | Run the parts as one whole | 0 | 0 | 0 | none | `define-each-parts-role` |
+| Assemble the whole hub | Run the parts as one whole | 3 | 1 | 6 | 2026-10-30 | `assemble-the-whole-hub` |
+| Fit the hub to a system | the hub | 0 | 0 | 0 | none | `fit-the-hub-to-a-system` |
+| Give the AI a system's internal context | Fit the hub to a system | 0 | 0 | 0 | none | `give-the-ai-a-systems-internal-context` |
+| Store and find cards | Give the AI a system's internal context | 0 | 0 | 0 | none | `store-and-find-cards` |
+| Declare and read request sources | Fit the hub to a system | 0 | 0 | 0 | none | `declare-and-read-request-sources` |
+| Make integrations accessible to the AI | Fit the hub to a system | 0 | 0 | 0 | none | `make-integrations-accessible-to-the-ai` |
+| Answer requests with practiced operations | Fit the hub to a system | 0 | 0 | 0 | none | `answer-requests-with-practiced-operations` |
+| Turn a request into a response | the hub | 0 | 0 | 0 | none | `turn-a-request-into-a-response` |
+| Plan and respond to a request | Turn a request into a response | 7 | 1 | 58 | 2026-10-30 | `plan-and-respond-to-a-request` |
+| Merge context into one view | Plan and respond to a request | 0 | 0 | 0 | none | `merge-context-into-one-view` |
+| Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `plan-a-request-into-pieces` |
+| Delegate work with its authority | Plan and respond to a request | 1 | 0 | 11 | 2026-10-30 | `delegate-work-with-its-authority` |
+| Write the response | Plan and respond to a request | 0 | 0 | 0 | none | `write-the-response` |
 | Route a request | Plan and respond to a request | 0 | 0 | 0 | none | `route-a-request` |
 | Resolve a reference | Plan and respond to a request | 0 | 0 | 0 | none | `resolve-a-reference` |
-| Keep working toward what matters beyond the request | Turn a request into a response | 0 | 0 | 0 | none | `higher-mind` |
-| Remember across requests | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `long-term-memory` |
-| Track live objectives | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `live-objectives` |
-| Guide toward longer-term outcomes | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `guidance` |
-| Prepare information for the Mind | Turn a request into a response | 11 | 8 | 79 | 2026-10-30 | `the-subconscious` |
-| Surface useful information unasked | Prepare information for the Mind | 0 | 0 | 0 | none | `intuition` |
-| Propose cards from files | Provide local file context | 0 | 0 | 0 | none | `cards-from-files` |
-| Retrieve context within a token budget | Prepare information for the Mind | 0 | 0 | 0 | none | `context-retriever` |
-| Find relevant solutions | Prepare information for the Mind | 0 | 0 | 0 | none | `relevant-solutions` |
-| Provide local file context | Prepare information for the Mind | 0 | 0 | 0 | none | `local-file-context` |
-| Choose folder files to show first | Provide local file context | 0 | 0 | 0 | none | `folder-view` |
-| Start from the person's focus | Prepare information for the Mind | 0 | 0 | 0 | none | `focus-context` |
-| Offer steps that similar requests needed | Prepare information for the Mind | 1 | 1 | 2 | 2026-12-08 | `neural-pathways` |
-| Think critically about a request | Turn a request into a response | 0 | 0 | 0 | none | `critical-thinking` |
-| Apply changes to ESOI specifications | Think critically about a request | 0 | 0 | 0 | none | `esoi-application` |
-| Translate success into metrics | Think critically about a request | 0 | 0 | 0 | none | `metric-translation` |
-| Check goal completion | Think critically about a request | 0 | 0 | 0 | none | `goal-completion` |
-| Judge response quality | Think critically about a request | 5 | 5 | 32 | 2026-10-30 | `response-quality` |
-| Check a decision with independent views | Think critically about a request | 0 | 0 | 0 | none | `decision-check` |
-| Keep milestones measurable | Think critically about a request | 0 | 0 | 0 | none | `metric-upkeep` |
-| Pass requests through every relevant solution | Think critically about a request | 0 | 0 | 0 | none | `solution-passes` |
-| Ground conversations in structure | Think critically about a request | 0 | 0 | 0 | none | `structure-in-conversation` |
-| Signal risks before risky steps | Turn a request into a response | 4 | 4 | 26 | 2026-10-30 | `nervous-system` |
-| Watch the structure | Signal risks before risky steps | 0 | 0 | 0 | none | `structure-watch` |
-| Start standing work when due | Turn a request into a response | 0 | 0 | 0 | none | `proactivity` |
-| Bring in the outside world | the hub | 7 | 1 | 38 | 2026-10-30 | `the-world` |
-| Bring in public science | Bring in the outside world | 10 | 2 | 74 | 2026-10-30 | `the-science` |
-| Use the best tool of each category | Bring in the outside world | 0 | 0 | 0 | none | `the-tools` |
-| Search the web | Use the best tool of each category | 0 | 0 | 0 | none | `web-search` |
-| Read files within a folder | Use the best tool of each category | 0 | 0 | 0 | none | `read-files` |
-| Edit files as asked | Use the best tool of each category | 2 | 2 | 10 | 2026-10-30 | `file-editing` |
-| Operate connected systems | Use the best tool of each category | 10 | 2 | 62 | 2026-10-30 | `connected-system-operations` |
-| Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 64 | 2026-10-30 | `delegated-agent-sessions` |
-| Run commands safely | Use the best tool of each category | 1 | 0 | 7 | 2026-10-30 | `command-execution` |
-| Execute actions in the model's format | Use the best tool of each category | 1 | 1 | 6 | 2026-11-10 | `agent-action-format` |
-| Send model calls through one path | Bring in the outside world | 0 | 0 | 0 | none | `model-plumbing` |
-| Choose a model for each tier | Send model calls through one path | 0 | 0 | 0 | none | `model-tier-chooser` |
-| Call a vendor's model | Send model calls through one path | 0 | 0 | 0 | none | `vendor-model-caller` |
-| Keep recommendations current | Bring in the outside world | 3 | 2 | 17 | 2026-10-30 | `learning` |
-| Report research freshness | Keep recommendations current | 0 | 0 | 0 | none | `research-freshness-reader` |
-| Align with the people served | the hub | 0 | 0 | 0 | none | `the-consciousness` |
-| Act as a representative | Align with the people served | 0 | 0 | 0 | none | `representatives` |
-| Simulate people for measurement | Align with the people served | 0 | 0 | 0 | none | `simulated-people` |
-| Decide when to ask a person | Align with the people served | 1 | 1 | 4 | 2026-10-30 | `judgment-calls` |
-| Learn from feedback | Align with the people served | 0 | 0 | 0 | none | `feedback-learning` |
-| Prioritize what competes for attention | Align with the people served | 0 | 0 | 0 | none | `prioritization` |
-| Take in requests once | Align with the people served | 0 | 0 | 0 | none | `request-intake` |
-| Work with the AI during a session | Align with the people served | 0 | 0 | 0 | none | `ai-session-experience` |
-| Run an AI session in a terminal | Work with the AI during a session | 2 | 2 | 24 | 2026-11-11 | `terminal-session` |
-| Connect a frontend to an AI session | Work with the AI during a session | 0 | 0 | 0 | none | `frontend-interface` |
-| Show which solutions the AI works on | Work with the AI during a session | 0 | 0 | 0 | none | `structure-in-view` |
+| Keep working toward what matters beyond the request | Turn a request into a response | 0 | 0 | 0 | none | `keep-working-toward-what-matters-beyond-the-request` |
+| Remember across requests | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `remember-across-requests` |
+| Track live objectives | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `track-live-objectives` |
+| Guide toward longer-term outcomes | Keep working toward what matters beyond the request | 0 | 0 | 0 | none | `guide-toward-longer-term-outcomes` |
+| Prepare information for the Mind | Turn a request into a response | 11 | 8 | 79 | 2026-10-30 | `prepare-information-for-the-mind` |
+| Surface useful information unasked | Prepare information for the Mind | 0 | 0 | 0 | none | `surface-useful-information-unasked` |
+| Propose cards from files | Provide local file context | 0 | 0 | 0 | none | `propose-cards-from-files` |
+| Retrieve context within a token budget | Prepare information for the Mind | 0 | 0 | 0 | none | `retrieve-context-within-a-token-budget` |
+| Find relevant solutions | Prepare information for the Mind | 0 | 0 | 0 | none | `find-relevant-solutions` |
+| Provide local file context | Prepare information for the Mind | 0 | 0 | 0 | none | `provide-local-file-context` |
+| Choose folder files to show first | Provide local file context | 0 | 0 | 0 | none | `choose-folder-files-to-show-first` |
+| Start from the person's focus | Prepare information for the Mind | 0 | 0 | 0 | none | `start-from-the-persons-focus` |
+| Offer steps that similar requests needed | Prepare information for the Mind | 1 | 1 | 2 | 2026-12-08 | `offer-steps-that-similar-requests-needed` |
+| Think critically about a request | Turn a request into a response | 0 | 0 | 0 | none | `think-critically-about-a-request` |
+| Apply changes to ESOI specifications | Think critically about a request | 0 | 0 | 0 | none | `apply-changes-to-esoi-specifications` |
+| Translate success into metrics | Think critically about a request | 0 | 0 | 0 | none | `translate-success-into-metrics` |
+| Check goal completion | Think critically about a request | 0 | 0 | 0 | none | `check-goal-completion` |
+| Judge response quality | Think critically about a request | 5 | 5 | 32 | 2026-10-30 | `judge-response-quality` |
+| Check a decision with independent views | Think critically about a request | 0 | 0 | 0 | none | `check-a-decision-with-independent-views` |
+| Keep milestones measurable | Think critically about a request | 0 | 0 | 0 | none | `keep-milestones-measurable` |
+| Pass requests through every relevant solution | Think critically about a request | 0 | 0 | 0 | none | `pass-requests-through-every-relevant-solution` |
+| Ground conversations in structure | Think critically about a request | 0 | 0 | 0 | none | `ground-conversations-in-structure` |
+| Signal risks before risky steps | Turn a request into a response | 4 | 4 | 26 | 2026-10-30 | `signal-risks-before-risky-steps` |
+| Watch the structure | Signal risks before risky steps | 0 | 0 | 0 | none | `watch-the-structure` |
+| Start standing work when due | Turn a request into a response | 0 | 0 | 0 | none | `start-standing-work-when-due` |
+| Bring in the outside world | the hub | 7 | 1 | 38 | 2026-10-30 | `bring-in-the-outside-world` |
+| Bring in public science | Bring in the outside world | 10 | 2 | 74 | 2026-10-30 | `bring-in-public-science` |
+| Use the best tool of each category | Bring in the outside world | 0 | 0 | 0 | none | `use-the-best-tool-of-each-category` |
+| Search the web | Use the best tool of each category | 0 | 0 | 0 | none | `search-the-web` |
+| Read files within a folder | Use the best tool of each category | 0 | 0 | 0 | none | `read-files-within-a-folder` |
+| Edit files as asked | Use the best tool of each category | 2 | 2 | 10 | 2026-10-30 | `edit-files-as-asked` |
+| Operate connected systems | Use the best tool of each category | 10 | 2 | 62 | 2026-10-30 | `operate-connected-systems` |
+| Delegate work to agent sessions | Use the best tool of each category | 7 | 1 | 64 | 2026-10-30 | `delegate-work-to-agent-sessions` |
+| Run commands safely | Use the best tool of each category | 1 | 0 | 7 | 2026-10-30 | `run-commands-safely` |
+| Execute actions in the model's format | Use the best tool of each category | 1 | 1 | 6 | 2026-11-10 | `execute-actions-in-the-models-format` |
+| Send model calls through one path | Bring in the outside world | 0 | 0 | 0 | none | `send-model-calls-through-one-path` |
+| Choose a model for each tier | Send model calls through one path | 0 | 0 | 0 | none | `choose-a-model-for-each-tier` |
+| Call a vendor's model | Send model calls through one path | 0 | 0 | 0 | none | `call-a-vendors-model` |
+| Keep recommendations current | Bring in the outside world | 3 | 2 | 17 | 2026-10-30 | `keep-recommendations-current` |
+| Report research freshness | Keep recommendations current | 0 | 0 | 0 | none | `report-research-freshness` |
+| Align with the people served | the hub | 0 | 0 | 0 | none | `align-with-the-people-served` |
+| Act as a representative | Align with the people served | 0 | 0 | 0 | none | `act-as-a-representative` |
+| Simulate people for measurement | Align with the people served | 0 | 0 | 0 | none | `simulate-people-for-measurement` |
+| Decide when to ask a person | Align with the people served | 1 | 1 | 4 | 2026-10-30 | `decide-when-to-ask-a-person` |
+| Learn from feedback | Align with the people served | 0 | 0 | 0 | none | `learn-from-feedback` |
+| Prioritize what competes for attention | Align with the people served | 0 | 0 | 0 | none | `prioritize-what-competes-for-attention` |
+| Take in requests once | Align with the people served | 0 | 0 | 0 | none | `take-in-requests-once` |
+| Carry an ask to a person and the answer back | Align with the people served | 0 | 0 | 0 | none | `carry-an-ask-to-a-person-and-the-answer-back` |
+| Work with the AI during a session | Align with the people served | 0 | 0 | 0 | none | `work-with-the-ai-during-a-session` |
+| Run an AI session in a terminal | Work with the AI during a session | 2 | 2 | 24 | 2026-11-11 | `run-an-ai-session-in-a-terminal` |
+| Connect a frontend to an AI session | Work with the AI during a session | 0 | 0 | 0 | none | `connect-a-frontend-to-an-ai-session` |
+| Show which solutions the AI works on | Work with the AI during a session | 0 | 0 | 0 | none | `show-which-solutions-the-ai-works-on` |
 
 79 areas and 532 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

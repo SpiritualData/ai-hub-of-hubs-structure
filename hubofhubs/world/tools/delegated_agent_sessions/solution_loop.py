@@ -39,7 +39,7 @@ from hubofhubs.world.tools.file_editing.editblock import (DIVIDER, HEAD, UPDATED
 from hubofhubs.world.tools.file_reading.read_files import inside
 from hubofhubs.world.tools.delegated_agent_sessions.code_check import unsupported   # the hub's code check of written text (its own module; this loop and the arms call it)
 
-FOLDER_VIEW = "folder-view"       # the solution that chooses the files in view and judges which folders to leave out (Subconscious)
+FOLDER_VIEW = "choose-folder-files-to-show-first"       # the solution that chooses the files in view and judges which folders to leave out (Subconscious)
 LEFT_OUT_LINES = 25               # folders left out that the folder map names, with the reason
 MAP_ENTRIES = 300
 LEXICAL_FILES = 200                # above this many files the folder map is an outline, not a list

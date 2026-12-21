@@ -24,14 +24,14 @@ def test_the_self_responds_through_every_container_and_reports_what_has_no_arm(t
     result = hubofhubs.run("hub-of-hubs", "what is the latest Rust version?", **whole_hub(tmp_path))
     assert "1.90.0" in result.answer and "https://blog.rust-lang.org/" in result.answer      # what the Response Writer wrote from the delegated search
     top = [(s["solution"], s["status"]) for s in result.steps]
-    assert top == [("the-consciousness", "done"), ("the-body", "done"), ("the-intelligence", "done"), ("role-understanding", "done"), ("the-body", "done"),
-                   ("system-integrity", "done"), ("the-consciousness", "done")]
-    assert result.steps[-1]["steps"] == [{"solution": "feedback-learning", "status": "skipped", "reason": "no feedback was given"}]   # nothing to learn from
+    assert top == [("align-with-the-people-served", "done"), ("fit-the-hub-to-a-system", "done"), ("turn-a-request-into-a-response", "done"), ("define-each-parts-role", "done"), ("fit-the-hub-to-a-system", "done"),
+                   ("verify-system-integrity", "done"), ("align-with-the-people-served", "done")]
+    assert result.steps[-1]["steps"] == [{"solution": "learn-from-feedback", "status": "skipped", "reason": "no feedback was given"}]   # nothing to learn from
     every = {s["solution"]: s for s in walk(result.steps)}
-    for sid in ("planner", "delegation", "response-writer", "context-intake", "higher-mind", "metric-translation", "goal-completion",
-                "long-term-memory", "live-objectives", "guidance", "intuition"):
+    for sid in ("plan-a-request-into-pieces", "delegate-work-with-its-authority", "write-the-response", "merge-context-into-one-view", "keep-working-toward-what-matters-beyond-the-request", "translate-success-into-metrics", "check-goal-completion",
+                "remember-across-requests", "track-live-objectives", "guide-toward-longer-term-outcomes", "surface-useful-information-unasked"):
         assert every[sid]["status"] == "done", (sid, every[sid])
-    for sid in ("hands", "esoi-application"):
+    for sid in ("make-integrations-accessible-to-the-ai", "apply-changes-to-esoi-specifications"):
         assert every[sid]["status"] != "pending", (sid, every[sid])      # both have an arm now: a step is done or says why it was skipped
     assert result.note == "" and result.items[0]["url"].startswith("https://blog.rust-lang.org/")
     assert result.to_dict()["steps"] == list(result.steps)
@@ -45,20 +45,20 @@ def test_without_a_key_a_question_that_needs_the_web_reports_the_failed_piece_an
 
 def test_the_run_is_recorded_in_the_run_store_and_never_in_the_cards(tmp_path):
     store = hubofhubs.run(hubofhubs.body.internal_context.card_store.interface.CardStore)
-    keywords = whole_hub(tmp_path, provided={"vendor-model-caller": FakeProvider(), "card-store": store})
+    keywords = whole_hub(tmp_path, provided={"call-a-vendors-model": FakeProvider(), "store-and-find-cards": store})
     system = hubofhubs.assemble(**keywords)
-    result = system["the-self"].respond("what is the latest Rust version?")
+    result = system["run-the-parts-as-one-whole"].respond("what is the latest Rust version?")
     assert store.count() == 0                                         # a run is not knowledge: recall can never return it
-    runs = system["internal-context"].runs_so_far()
+    runs = system["give-the-ai-a-systems-internal-context"].runs_so_far()
     assert len(runs) == 1 and runs[0]["request"] == "what is the latest Rust version?" and runs[0]["answer"] == result.answer
-    audit = hubofhubs.resolve("system-integrity", "prompts_as_data")
+    audit = hubofhubs.resolve("verify-system-integrity", "prompts_as_data")
     assert audit.audit_run(audit, {"answer": "x", "steps": [{"solution": "a", "status": "pending"}]}) == [
         "step a is pending and does not say why", "an answer was given but the Response Writer did not run"]
     assert result.note == ""
 
 
-@pytest.mark.parametrize("sid, call", (("feedback-learning", {"person": "p", "feedback": {"about": "r", "field": "f", "to": "v"}}),
-                                      ("esoi-application", {"change": {"edit": {"kind": "spec_edit", "target": "r", "field": "f", "value": "v"}}}), ("hands", {})))
+@pytest.mark.parametrize("sid, call", (("learn-from-feedback", {"person": "p", "feedback": {"about": "r", "field": "f", "to": "v"}}),
+                                      ("apply-changes-to-esoi-specifications", {"change": {"edit": {"kind": "spec_edit", "target": "r", "field": "f", "value": "v"}}}), ("make-integrations-accessible-to-the-ai", {})))
 def test_a_solution_that_was_empty_now_has_an_arm_and_answers_with_no_key(sid, call):
     answer = hubofhubs.run(sid, call, environ={}) if call else hubofhubs.run(sid, environ={})
     assert answer is not None
@@ -106,15 +106,15 @@ class Judgment:
 
 def test_the_mind_checks_the_risk_signal_and_the_persons_decision_before_it_delegates():
     delegation = Delegation()
-    provided = {"planner": Planner(), "delegation": delegation, "response-writer": Writer(), "context-intake": Intake(), "nervous-system": Watch(),
-                "judgment-calls": Judgment()}
-    out = hubofhubs.run("the-mind", {"request": "tidy up", "authority": {"person": "p1"}}, provided=provided, environ={})
+    provided = {"plan-a-request-into-pieces": Planner(), "delegate-work-with-its-authority": delegation, "write-the-response": Writer(), "merge-context-into-one-view": Intake(), "signal-risks-before-risky-steps": Watch(),
+                "decide-when-to-ask-a-person": Judgment()}
+    out = hubofhubs.run("plan-and-respond-to-a-request", {"request": "tidy up", "authority": {"person": "p1"}}, provided=provided, environ={})
     assert delegation.handed == [([{"piece": "read the file", "sub_goal": "file read"}], {"person": "p1"})]    # the risky piece was declined for this person
     assert out["text"] == "read the file; delete the old backup folder"        # the writer is told the declined piece was not done
     assert out["results"][-1]["refused"] == "asked"
     order = [(s["solution"], s["status"]) for s in out["steps"]]
-    assert order[0] == ("context-intake", "done") and order[1] == ("planner", "done") and order[-2:] == [("delegation", "done"), ("response-writer", "done")]
-    assert [s for s, _ in order].count("judgment-calls") == 2
+    assert order[0] == ("merge-context-into-one-view", "done") and order[1] == ("plan-a-request-into-pieces", "done") and order[-2:] == [("delegate-work-with-its-authority", "done"), ("write-the-response", "done")]
+    assert [s for s, _ in order].count("decide-when-to-ask-a-person") == 2
 
 
 class Absent:
@@ -126,10 +126,10 @@ class Absent:
 
 def test_a_piece_whose_risk_cannot_be_checked_is_not_handed_on():
     delegation = Delegation()
-    mind = hubofhubs.resolve("the-mind", "mind")(Intake(), Planner(), delegation, Writer(), Absent(), Judgment())
+    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), Absent(), Judgment())
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
-    assert [s["status"] for s in out["steps"] if s["solution"] == "nervous-system"] == ["pending", "pending"]
+    assert [s["status"] for s in out["steps"] if s["solution"] == "signal-risks-before-risky-steps"] == ["pending", "pending"]
 
 
 def test_the_default_profile_lists_the_public_criteria_and_fixes_no_number():
@@ -151,21 +151,21 @@ def test_the_profile_is_resolved_from_the_representative_guidance_and_prioritiza
 
 def test_response_quality_takes_the_resolved_profile_and_judges_only_the_criteria_it_has_an_arm_for():
     case = {"response": "See https://other.example/x", "evidence": "https://blog.rust-lang.org/"}
-    assert hubofhubs.run("response-quality", case) == ["link not in the evidence: https://other.example/x"]
+    assert hubofhubs.run("judge-response-quality", case) == ["link not in the evidence: https://other.example/x"]
     without = quality.QualityProfile("brief", (quality.Criterion("concision", "short"),))
-    assert hubofhubs.run("response-quality", dict(case, profile=without)) == []        # no criterion it can judge: nothing to report
+    assert hubofhubs.run("judge-response-quality", dict(case, profile=without)) == []        # no criterion it can judge: nothing to report
     with_it = quality.resolve_profile(None, None, {"quality_weights": {"faithfulness to evidence": 1.0}})
-    assert hubofhubs.run("response-quality", dict(case, profile=with_it))
+    assert hubofhubs.run("judge-response-quality", dict(case, profile=with_it))
 
 
 def test_critical_thinking_resolves_the_profile_and_reports_goal_and_quality_steps():
-    arm = hubofhubs.resolve("critical-thinking", "critical_thinking")
+    arm = hubofhubs.resolve("think-critically-about-a-request", "critical_thinking")
     from hubofhubs.intelligence.critical_thinking.response_quality.evidence_check import EvidenceCheck
 
     part = arm(Absent(), Absent(), Absent(), EvidenceCheck(), Absent(), Absent())
     result = part.evaluate("q", "See https://other.example/x", {"done_standard": "cited"}, "x", priorities={"quality_weights": {"safety": 0.4}})
     assert result["profile"] == "default+prioritization"
-    assert [(s["solution"], s["status"]) for s in result["steps"]] == [("goal-completion", "pending"), ("response-quality", "done")]      # a pending check is reported, never faked
+    assert [(s["solution"], s["status"]) for s in result["steps"]] == [("check-goal-completion", "pending"), ("judge-response-quality", "done")]      # a pending check is reported, never faked
     assert result["findings"] == ["link not in the evidence: https://other.example/x"]
 
 
@@ -265,25 +265,25 @@ def test_feedback_is_applied_by_esoi_application_with_no_approval_unless_judgmen
 
 
 def test_a_failed_worker_is_never_met_and_a_refused_one_is_not_either():
-    failed = hubofhubs.run("goal-completion", {"goal": "g", "done_standard": "a cited answer", "outcome": {"text": "it failed: SearchBackendError", "error": "SearchBackendError: down"}})
+    failed = hubofhubs.run("check-goal-completion", {"goal": "g", "done_standard": "a cited answer", "outcome": {"text": "it failed: SearchBackendError", "error": "SearchBackendError: down"}})
     assert failed["met"] is False and "failed" in failed["reason"]
-    assert hubofhubs.run("goal-completion", {"goal": "g", "done_standard": "x", "outcome": {"text": "ok", "refused": "authority"}})["met"] is False
-    nonempty = hubofhubs.resolve("goal-completion", "nonempty")()
+    assert hubofhubs.run("check-goal-completion", {"goal": "g", "done_standard": "x", "outcome": {"text": "ok", "refused": "authority"}})["met"] is False
+    nonempty = hubofhubs.resolve("check-goal-completion", "nonempty")()
     assert nonempty.check("g", "x", {"text": "it failed", "error": "boom"})["met"] is False
 
 
 def test_a_piece_nobody_decided_on_is_not_handed_on_and_a_missing_judgment_is_never_proceed():
     delegation = Delegation()
-    mind = hubofhubs.resolve("the-mind", "mind")(Intake(), Planner(), delegation, Writer(), Watch(), Absent())
+    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), Watch(), Absent())
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
     assert [r["refused"] for r in out["results"] if r.get("refused")] == ["no decision could be made", "no decision could be made"]
 
 
 def test_an_unsure_step_is_medium_and_the_default_person_is_asked_about_it():
-    signal = hubofhubs.run("nervous-system", "Run the tidy script")
+    signal = hubofhubs.run("signal-risks-before-risky-steps", "Run the tidy script")
     assert signal.severity == "medium"
-    assert hubofhubs.run("judgment-calls", {"signal": {"reason": "no severity named"}, "person": ""})["decision"] == "ask"      # no severity is never none
+    assert hubofhubs.run("decide-when-to-ask-a-person", {"signal": {"reason": "no severity named"}, "person": ""})["decision"] == "ask"      # no severity is never none
 
 
 # --- an autopilot built on Proactivity and Prioritization: what is due, and what matters first -------------------------------------------------------------------
@@ -299,7 +299,7 @@ NOW = "2026-07-12T09:00:00Z"
 
 def test_the_unasked_work_comes_back_due_and_most_important_first_through_the_whole_flow(tmp_path):
     system = hubofhubs.assemble(**whole_hub(tmp_path))
-    out = system["the-intelligence"].proactive(
+    out = system["turn-a-request-into-a-response"].proactive(
         SCHEDULES, NOW, person="p", stated={"kind_order": ["ask"]}, candidates=[{"id": "open-ask", "kind": "ask", "request": "answer the ask", "asked_at": "2026-07-10T09:00:00Z"}],
         events=[{"source": "product-events", "at": "2026-07-05T00:00:00Z"}])
     assert [t["schedule"] for t in out] == ["open-ask", "daily-review", "weekly-report", "on-event"]      # the ask (the person's kind order), then the deadlines nearest first
@@ -310,15 +310,15 @@ def test_the_unasked_work_comes_back_due_and_most_important_first_through_the_wh
 
 def test_what_the_person_deferred_is_held_back_and_their_order_wins(tmp_path):
     system = hubofhubs.assemble(**whole_hub(tmp_path))
-    out = system["the-intelligence"].proactive(SCHEDULES, NOW, person="p", stated={"order": ["weekly-report"], "not_before": {"daily-review": "2026-07-13T00:00:00Z"}})
+    out = system["turn-a-request-into-a-response"].proactive(SCHEDULES, NOW, person="p", stated={"order": ["weekly-report"], "not_before": {"daily-review": "2026-07-13T00:00:00Z"}})
     assert [t["schedule"] for t in out] == ["weekly-report"]
 
 
 def test_the_self_acts_unasked_in_the_order_prioritization_gives(tmp_path):
     system = hubofhubs.assemble(**whole_hub(tmp_path))
     asked = []
-    system["the-self"].respond = lambda request, person="", **kw: asked.append(request) or request
-    out = system["the-self"].act_unasked(SCHEDULES[:2], NOW, person="p")
+    system["run-the-parts-as-one-whole"].respond = lambda request, person="", **kw: asked.append(request) or request
+    out = system["run-the-parts-as-one-whole"].act_unasked(SCHEDULES[:2], NOW, person="p")
     assert asked == ["do the daily review", "write the weekly report"] and out == asked
 
 
@@ -338,7 +338,7 @@ def test_the_asks_judgment_calls_decides_on_go_to_prioritization_for_their_order
             {"id": "safe", "severity": "none", "reason": "nothing risky"}, {"id": "third", "severity": "medium", "reason": "pick a name"}]
     out = flow.order_asks(asks, "p", batch_limit=2)
     assert [a["id"] for a in out["asks"]] == ["frees-two", "minor"] and [h["id"] for h in out["held"]] == ["third"]
-    assert [n["id"] for n in out["not_asked"]] == ["safe"] and out["steps"][-1]["solution"] == "prioritization"
+    assert [n["id"] for n in out["not_asked"]] == ["safe"] and out["steps"][-1]["solution"] == "prioritize-what-competes-for-attention"
     missing = ConsciousnessComposition(Absent(), Absent(), SeverityPolicy(), Absent(), Absent(), Absent()).order_asks(asks)
     assert missing["asks"] == [] and missing["steps"][-1]["status"] == "pending"      # no arm of Prioritization: nothing is made up
 

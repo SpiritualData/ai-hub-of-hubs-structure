@@ -13,14 +13,14 @@ from hubofhubs.intelligence.mind.planner.planning import sub_goal, unmet_pieces
 from hubofhubs.intelligence.mind.planner.schema import normalize_choice
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
-TOOLS = ("web-search", "the-science", "file-editing", "read-files", "connected-system-operations", "delegated-agent-sessions", "none")
+TOOLS = ("search-the-web", "bring-in-public-science", "edit-files-as-asked", "read-files-within-a-folder", "operate-connected-systems", "delegate-work-to-agent-sessions", "none")
 
 PROMPT = """Break the request into the smallest list of pieces that together meet it, and name the worker each piece needs. Reply with a JSON list only,
 no other text. Each item is {{"piece": "<what to do, in the request's own words>", "tool": "<one of: {tools}>"}}.
 
-Workers: web-search (a fact that may have changed or that the context does not hold), the-science (a question about published research),
-file-editing (change one file), read-files (read files of a folder), connected-system-operations (a write operation of a connected system),
-delegated-agent-sessions (open-ended work that needs an agent), none (answer from the context already given). Use none when the context
+Workers: search-the-web (a fact that may have changed or that the context does not hold), bring-in-public-science (a question about published research),
+edit-files-as-asked (change one file), read-files-within-a-folder (read files of a folder), operate-connected-systems (a write operation of a connected system),
+delegate-work-to-agent-sessions (open-ended work that needs an agent), none (answer from the context already given). Use none when the context
 holds the answer. Do not use em dashes.
 
 Request: {request}
@@ -58,7 +58,7 @@ def parse_pieces(raw: str) -> List[Dict[str, str]]:
     return out
 
 
-@implementation("planner", "model_planner")
+@implementation("plan-a-request-into-pieces", "model_planner")
 class ModelPlanner:
     """One model call plans the request: the pieces and the worker category of each, chosen by reading the request and the context, not by cue words."""
     REQUIRES = ()     # the model comes through Model Plumbing

@@ -31,7 +31,7 @@ class PlanDecision:
     deep_model_request: Optional[str] = None
     # WHAT a "deep" (or deferred_deep) change lands on, judged on the same planning call (zero
     # extra LLM calls): "records" | "code_or_files" | "other" | None (the labels are the consumer's). A
-    # "records" target gates the deep-runner ladder so a change to records never lands on a file-editing rung. None = not assessed; the ladder is unchanged.
+    # "records" target gates the deep-runner ladder so a change to records never lands on a edit-files-as-asked rung. None = not assessed; the ladder is unchanged.
     deep_target: Optional[str] = None
     subquestions: List[str] = field(default_factory=list)
     # Flat task dicts; with staged plans on, also lists (sequences) of dicts or of
@@ -63,7 +63,7 @@ class PlanDecision:
     reply_shape: Optional[str] = None
     # How the reply will be delivered, when the message says so: "spoken" (read aloud) or "written". The planner's structured report; None when the message says nothing.
     delivery: Optional[str] = None
-    # The structure move the turn calls for (none, frame, compare, review or focus: structure-in-conversation), self-reported on the planning call; None means none.
+    # The structure move the turn calls for (none, frame, compare, review or focus: ground-conversations-in-structure), self-reported on the planning call; None means none.
     structure_move: Optional[str] = None
     # The decision or use the research of this turn serves (the planner's structured report on the call it already makes); empty for a quick fact, which Learning does not record.
     # With ``research_criteria`` (what would count as a good source) and ``research_change`` (what would change the conclusion), fixed before the web read.

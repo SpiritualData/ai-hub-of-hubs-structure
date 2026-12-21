@@ -1,4 +1,4 @@
-"""The pinned corpus of the cards-from-files component: the files a builder is handed, the cases, and the fixed selector's package.
+"""The pinned corpus of the propose-cards-from-files component: the files a builder is handed, the cases, and the fixed selector's package.
 
 ``datasets/qar_pin.json`` names the Quest AI Runner commit and the hub commit the corpus is read from, and holds two digests: the
 sha256 of ``evaluation/components/context_selection/cases.json`` at the QAR commit, and the sha256 of the sorted file list of the

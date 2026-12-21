@@ -31,9 +31,9 @@ def test_events_pulled_from_intake_sources_make_the_schedule_that_names_the_sour
 def test_the_entry_takes_a_prioritization_answer_and_returns_the_due_work_in_its_order():
     schedules = [{"name": "a", "request": "ra", "cadence": "weekly", "deadline": "2026-07-20T00:00:00Z"}, {"name": "b", "request": "rb", "cadence": "weekly", "deadline": "2026-07-12T12:00:00Z"},
                  {"name": "c", "request": "rc", "cadence": "weekly"}]
-    seat = hubofhubs.run("prioritization", {"candidates": [candidate_of({"schedule": s["name"], "request": s["request"]}, schedules) for s in schedules], "now": NOW,
+    seat = hubofhubs.run("prioritize-what-competes-for-attention", {"candidates": [candidate_of({"schedule": s["name"], "request": s["request"]}, schedules) for s in schedules], "now": NOW,
                                            "stated": {"not_before": {"c": "2027-01-01T00:00:00Z"}}})
-    got = hubofhubs.run("proactivity", {"schedules": schedules, "now": NOW, "priorities": seat})
+    got = hubofhubs.run("start-standing-work-when-due", {"schedules": schedules, "now": NOW, "priorities": seat})
     assert [(t["schedule"], t["rank"]) for t in got] == [("b", 1), ("a", 2)]      # c is held back; the others keep their reasons
     assert got[0]["request"] == "rb" and got[0]["kind"] == "period" and got[0]["priority_reason"]
 

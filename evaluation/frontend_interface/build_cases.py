@@ -18,9 +18,9 @@ HERE = Path(__file__).resolve().parent
 
 EVENTS = {
     "run-started": {"type": "run-started", "at": 0.0, "agent_id": "main", "goal": "fix the parser", "harness": "loop", "session_id": "s1", "resumed": False,
-                    "solution": "the-mind", "milestone": "1. plan", "frame": "approach", "metric": "metric-the-mind", "metric_before": 0.5},
+                    "solution": "plan-and-respond-to-a-request", "milestone": "1. plan", "frame": "approach", "metric": "metric-the-mind", "metric_before": 0.5},
     "step": {"type": "step", "at": 1.0, "agent_id": "main", "step_id": "t1", "kind": "edit", "label": "app.py", "state": "done", "detail": ""},
-    "agent-started": {"type": "agent-started", "at": 2.0, "agent_id": "h1", "parent_id": "main", "task": "write tests", "solution": "planner"},
+    "agent-started": {"type": "agent-started", "at": 2.0, "agent_id": "h1", "parent_id": "main", "task": "write tests", "solution": "plan-a-request-into-pieces"},
     "agent-ended": {"type": "agent-ended", "at": 3.0, "agent_id": "h1", "state": "met", "calls": 3, "summary": "done"},
     "review": {"type": "review", "at": 4.0, "agent_id": "main", "text": "no change", "corrections": 0},
     "waiting": {"type": "waiting", "at": 5.0, "agent_id": "main", "ask_id": "a1", "question": "Deploy it?", "risky": "deploy", "preview": "the site changes",
@@ -58,10 +58,10 @@ def facts(name, rule, events, controls, paths, expect):
 
 facts("cost", "the cost, tokens and calls so far are in the picture", RUN, [], ["cost.usd", "cost.tokens", "cost.calls", "cost.cache_read_tokens"], [0.42, 1200, 5, 100])
 facts("helpers", "a helper has its parent, task, solution, state and calls", RUN, [], ["helpers.0.agent_id", "helpers.0.parent_id", "helpers.0.solution", "helpers.0.state", "helpers.0.calls"],
-      ["h1", "main", "planner", "met", 3])
+      ["h1", "main", "plan-a-request-into-pieces", "met", 3])
 facts("changed-files", "an edit that failed is not a changed file", RUN, [], ["changed"], [["app.py"]])
 facts("serves", "what the work serves and the metric before are in the picture", RUN, [], ["serves.solution", "serves.milestone", "serves.metric_before", "status"],
-      ["the-mind", "1. plan", 0.5, "running"])
+      ["plan-and-respond-to-a-request", "1. plan", 0.5, "running"])
 facts("steer-sent", "a message sent is listed and not taken up yet", RUN, [CONTROLS["steer"]], ["messages.0.text", "messages.0.taken_up", "messages.0.agent_id"],
       ["use the other file", False, "h1"])
 facts("steer-taken-up", "a message the harness says it took up is marked taken up", RUN + [{"type": "step", "agent_id": "main", "step_id": "m1", "kind": "message-received", "label": "use the other file", "state": "done"}],

@@ -14,7 +14,7 @@ from hubofhubs.self.assembler import arm_needs as needs
 from hubofhubs.world.tools.command_running import CommandResult, run_command, sandbox_wrap
 
 
-@implementation("command-execution", "refusal_floor")
+@implementation("run-commands-safely", "refusal_floor")
 class RefusalFloor:
     """Runs the command after the refusal floor, with no confinement."""
     REQUIRES = ()
@@ -24,7 +24,7 @@ class RefusalFloor:
         return run_command(command, working_dir=working_dir, timeout=timeout, environment=environment, limit=limit)
 
 
-@implementation("command-execution", "bubblewrap_wrapper")
+@implementation("run-commands-safely", "bubblewrap_wrapper")
 class BubblewrapWrapper:
     """Runs the command in a bubblewrap sandbox: the whole disk read-only, the working folder and the session's scratch folder (bound at ``/tmp``) writable.
     Without bubblewrap on the machine the command runs with the floor alone, and ``confined`` says so."""

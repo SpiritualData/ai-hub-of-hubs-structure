@@ -2,11 +2,11 @@
 
 **Purpose:** Make the file change that was asked for, and no other.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Using the Tools of the Outside World](../README.md) > Edit files as asked
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [The Tools](../README.md) > Edit files as asked
 
-Part of [Using the Tools of the Outside World](../README.md)
+Part of [The Tools](../README.md)
 
-## [Edit files as asked](README.md) (`file-editing`)
+## [Edit files as asked](README.md) (`edit-files-as-asked`)
 
 **Approach:** Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
 
@@ -22,9 +22,9 @@ Part of [Using the Tools of the Outside World](../README.md)
 - **Ideals:**
   - **[The best option for each case is in use](../../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
 - **Uses:** [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md)
-- **Used by:** [Use the best tool of each category](../../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("file-editing", ...)`
-- **Selected implementation:** **[One-Call File Edit](SPECS.md#file-editingfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("edit-files-as-asked", ...)`
+- **Selected implementation:** **[One-Call File Edit](SPECS.md#edit-files-as-askedfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[One-Call File Edit](SPECS.md#file-editingfast_edit)** | `file-editing:fast_edit` | Lands a bounded file edit in one model call, using the context already gathered. | [`fast_edit.py`](fast_edit.py) | selected | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md) |
+| **[One-Call File Edit](SPECS.md#edit-files-as-askedfast_edit)** | `edit-files-as-asked:fast_edit` | Lands a bounded file edit in one model call, using the context already gathered. | [`fast_edit.py`](fast_edit.py) | selected | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md) |
 
 ## Metrics
 
@@ -62,7 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Using the Tools of the Outside World](../README.md)
+- Intent: [The Tools](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

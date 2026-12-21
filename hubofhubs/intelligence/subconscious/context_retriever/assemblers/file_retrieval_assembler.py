@@ -1,4 +1,4 @@
-"""A context assembler that reads a folder's files through the ``context-retriever`` seat: the units that answer the task, within a token budget."""
+"""A context assembler that reads a folder's files through the ``retrieve-context-within-a-token-budget`` seat: the units that answer the task, within a token budget."""
 from __future__ import annotations
 
 import os
@@ -31,9 +31,9 @@ def read_files(root: str) -> Dict[str, str]:
 
 
 class FileRetrievalAssembler:
-    """Assembles the context for a task from the files under ``root``, picked by whichever ``context-retriever`` arm the hub selected. It
+    """Assembles the context for a task from the files under ``root``, picked by whichever ``retrieve-context-within-a-token-budget`` arm the hub selected. It
     renders each returned unit under its file and first line, and returns an empty view when the arm judges the task needs no context."""
-    REQUIRES = ()     # the context-retriever seat supplies the ranking; this reads the folder
+    REQUIRES = ()     # the retrieve-context-within-a-token-budget seat supplies the ranking; this reads the folder
 
     def __init__(self, retriever: ContextRetrieval, root: str = "", budget_tokens: int = 4000) -> None:
         self.retriever, self.root, self.budget_tokens = retriever, root, budget_tokens

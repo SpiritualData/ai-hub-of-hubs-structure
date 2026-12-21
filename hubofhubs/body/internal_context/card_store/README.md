@@ -2,11 +2,11 @@
 
 **Purpose:** Keep cards and find them again.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [The Form and Internal Context of a System](../../README.md) > [Give the AI a system's internal context](../README.md) > Store and find cards
+Breadcrumb: [Top](../../../../esoi/README.md) > [The Body](../../README.md) > [Give the AI a system's internal context](../README.md) > Store and find cards
 
 Part of [Give the AI a system's internal context](../README.md)
 
-## [Store and find cards](README.md) (`card-store`)
+## [Store and find cards](README.md) (`store-and-find-cards`)
 
 **Approach:** Store each card under its id and search by every word of the query.
 
@@ -21,8 +21,8 @@ Part of [Give the AI a system's internal context](../README.md)
 - **Ideals:**
   - **[Swappable parts](../../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
 - **Used by:** [Give the AI a system's internal context](../README.md), [Remember across requests](../../../intelligence/higher_mind/long_term_memory/README.md), [Fit the hub to a system](../../../README.md)
-- **Entry call:** `hubofhubs.run("card-store", 'rust release')`
-- **Selected implementation:** **[Local Card Store](SPECS.md#card-storelocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
+- **Entry call:** `hubofhubs.run("store-and-find-cards", 'rust release')`
+- **Selected implementation:** **[Local Card Store](SPECS.md#store-and-find-cardslocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Local Card Store](SPECS.md#card-storelocal_card_store)** | `card-store:local_card_store` | Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring. | [`cardstore.py`](cardstore.py) | selected | none |
+| **[Local Card Store](SPECS.md#store-and-find-cardslocal_card_store)** | `store-and-find-cards:local_card_store` | Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring. | [`cardstore.py`](cardstore.py) | selected | none |
 
 ## Metrics
 
@@ -53,7 +53,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs/body/internal_context](../README.md)
-- Intent: [The Form and Internal Context of a System](../../README.md)
+- Intent: [The Body](../../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

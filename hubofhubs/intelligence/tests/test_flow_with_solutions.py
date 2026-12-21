@@ -41,7 +41,7 @@ class Mind:
 
     def think(self, request, considered=None, unmet=None, **kwargs):
         self.seen.append((considered, unmet))
-        return {"text": "kept the selected arm", "results": [{"piece": "keep the arm", "solution_id": "cards-from-files", "text": "kept", "items": []}]}
+        return {"text": "kept the selected arm", "results": [{"piece": "keep the arm", "solution_id": "propose-cards-from-files", "text": "kept", "items": []}]}
 
 
 class Records:
@@ -68,7 +68,7 @@ def test_the_flow_considers_each_solution_ties_pieces_returns_a_short_piece_and_
     flow = IntelligenceComposition(Quiet(), Subconscious(), critical, mind, Quiet(), Quiet(), Quiet())
     out = flow.process(REQUEST, records=str(ROOT), ask=ask, now="2026-11-08T00:00:00")
     considered = out["considered"]
-    assert considered["findings"][0]["solution_id"] == "cards-from-files" and "cards-from-files" in considered["prompts"]
+    assert considered["findings"][0]["solution_id"] == "propose-cards-from-files" and "propose-cards-from-files" in considered["prompts"]
     assert mind.seen[0][0]["findings"] and mind.seen[1][1]["failed_pieces"] == ["keep the arm"]      # short of its target: back to the Planner
     assert out["attempts"] == 2
     assert any(c.get("table") == "knowledge" and "popularity" in c["fields"]["claim"] for c in records.changes)

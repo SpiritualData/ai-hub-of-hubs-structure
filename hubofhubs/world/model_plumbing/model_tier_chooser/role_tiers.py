@@ -5,7 +5,7 @@ model. Tier names are the hub's four, the same as its main consumer's: ``fast``,
 alias of ``quality`` (here, in ``ALIASES``, and nowhere else), and the older chooser names ``cheap`` and ``mid`` read as ``fast`` and ``balanced``.
 The chooser names a model for each of the four tiers from public evaluations (``cheap``, ``mid`` and ``strong`` are its older names for fast, balanced and quality; ``best`` is its own tier,
 capability only): a call on ``best`` runs on the best tier's own default model, or fails with the reason when none is chosen, and never on another tier's model; ``resolution_note`` says so. A person's explicit tier wins for a role whose ``person_may_set`` is ``yes``; a role
-whose tier is the name of another role follows it. ``best`` is reached only by a person's explicit tier or by the role ``structure-watch`` (``BEST_ROLE``), which another part of the hub builds. The ``evidence`` cell is computed (see ``compute_table``): the public evaluations, the two tiers' scores, the gap against the threshold, the date, direct or
+whose tier is the name of another role follows it. ``best`` is reached only by a person's explicit tier or by the role ``watch-the-structure`` (``BEST_ROLE``), which another part of the hub builds. The ``evidence`` cell is computed (see ``compute_table``): the public evaluations, the two tiers' scores, the gap against the threshold, the date, direct or
 proxy; no row rests on a preference. Reading the table is standard library only; computing it imports ``public_metric`` and ``tiers`` inside the functions.
 The table path is an argument, nothing is read from the environment."""
 from __future__ import annotations
@@ -26,7 +26,7 @@ TABLE = Path(__file__).with_name("role_tiers.csv")
 TIERS = ("fast", "balanced", "quality", "best")
 ALIASES = {"strong": "quality", "cheap": "fast", "mid": "balanced", "science": "fast"}     # science is a call role, not a tier: it reads as fast
 CHOOSER_TIER = {"fast": "cheap", "balanced": "mid", "quality": "strong", "best": "best"}
-BEST_ROLE = "structure-watch"
+BEST_ROLE = "watch-the-structure"
 
 
 def normalise(tier: str) -> str:

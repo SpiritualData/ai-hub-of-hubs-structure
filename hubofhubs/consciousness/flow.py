@@ -14,7 +14,7 @@ from hubofhubs.self.steps import DONE, listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("the-consciousness", "consciousness")
+@implementation("align-with-the-people-served", "consciousness")
 class ConsciousnessComposition:
     """Adapts the system to a person: the Representative carries the person's authority and preferences, Request Intake takes in what people ask,
     Prioritization turns what the person implies into priorities, Judgment Calls decides when to ask, and Feedback Learning proposes edits that
@@ -28,27 +28,27 @@ class ConsciousnessComposition:
         self.intake, self.session, self.casting = intake, session, casting
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
-        who = take(self.representatives, "representatives", representative=person, person=person)
-        weighed = take(self.priorities, "prioritization", person=person)
+        who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
+        weighed = take(self.priorities, "prioritize-what-competes-for-attention", person=person)
         return {"person": person, "representative": done(who) or {"person": person}, "priorities": done(weighed), "steps": listing([who, weighed])}
 
     def stand_in(self, role: str, population: Mapping[str, Any], count: int = 1, examples: Sequence[Mapping[str, Any]] = (),
                  seed: int = 0) -> Mapping[str, Any]:
         """The people a measurement needs when the real ones cannot be asked: a cast of ``count`` simulated people of ``role`` drawn from ``population``,
         each a Representative declaration marked as simulated."""
-        cast = take(self.casting, "simulated-people", role=role, population=population, count=count, examples=examples, seed=seed)
+        cast = take(self.casting, "simulate-people-for-measurement", role=role, population=population, count=count, examples=examples, seed=seed)
         return {"people": list(done(cast) or []), "steps": listing([cast])}
 
     def receive(self, person: str = "") -> Sequence[Mapping[str, Any]]:
-        return list(done(take(self.intake, "request-intake", person=person)) or [])
+        return list(done(take(self.intake, "take-in-requests-once", person=person)) or [])
 
     def converse(self, front_door: Callable[[str], Any], lines: Iterable[str], out: TextIO, person: str = "") -> Mapping[str, Any]:
         """The interactive entry: AI Session Experience (its terminal) reads what the person types, sends each line through ``front_door`` and draws the work and any question."""
-        held = take(self.session, "ai-session-experience", method="converse", front_door=front_door, lines=lines, out=out, viewer_id=person)
+        held = take(self.session, "work-with-the-ai-during-a-session", method="converse", front_door=front_door, lines=lines, out=out, viewer_id=person)
         return {"exit_code": done(held), "steps": listing([held])}
 
     def decide(self, signal: Mapping[str, Any], person: str = "") -> Mapping[str, Any]:
-        found = take(self.judgment, "judgment-calls", signal=signal, person=person)
+        found = take(self.judgment, "decide-when-to-ask-a-person", signal=signal, person=person)
         return {"decision": done(found), "steps": listing([found])}
 
     def order_asks(self, asks: Sequence[Mapping[str, Any]], person: str = "", stated: Optional[Mapping[str, Any]] = None, batch_limit: int = 0,
@@ -56,27 +56,27 @@ class ConsciousnessComposition:
         """The asks to put in front of the person, in order. Judgment Calls decides for each ``ask`` (``id``, a risk ``severity`` and ``reason`` and the fields
         Prioritization reads) whether to ask at all; those it will ask go to Prioritization, which orders them by what they unblock, their deadline and what the
         person stated, and with a ``batch_limit`` puts only that many in front of the person and holds the rest with why. The others are listed with the decision."""
-        decided = [(a, take(self.judgment, "judgment-calls", signal=a, person=person)) for a in asks]
+        decided = [(a, take(self.judgment, "decide-when-to-ask-a-person", signal=a, person=person)) for a in asks]
         will_ask = [dict(a, kind=str(a.get("kind") or "ask")) for a, d in decided if (done(d) or {}).get("decision") == "ask"]
         others = [{"id": str(a.get("id")), "decision": (done(d) or {}).get("decision"), "reason": d.reason} for a, d in decided if (done(d) or {}).get("decision") != "ask"]
-        ordered = (take(self.priorities, "prioritization", person=person, candidates=will_ask, subject="asks", stated=stated, batch_limit=batch_limit, now=now)
-                   if will_ask else skipped("prioritization", "Judgment Calls decided to ask about nothing"))
+        ordered = (take(self.priorities, "prioritize-what-competes-for-attention", person=person, candidates=will_ask, subject="asks", stated=stated, batch_limit=batch_limit, now=now)
+                   if will_ask else skipped("prioritize-what-competes-for-attention", "Judgment Calls decided to ask about nothing"))
         answer = done(ordered) or {}
         return {"asks": list(answer.get("ordered") or []), "held": list(answer.get("held") or []), "not_asked": others,
                 "steps": listing([step for _, step in decided] + [ordered])}
 
     def learn(self, person: str = "", feedback: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
         if not feedback:
-            return {"proposed": None, "steps": listing([skipped("feedback-learning", "no feedback was given")])}
-        proposed = take(self.feedback, "feedback-learning", person=person, feedback=feedback)
+            return {"proposed": None, "steps": listing([skipped("learn-from-feedback", "no feedback was given")])}
+        proposed = take(self.feedback, "learn-from-feedback", person=person, feedback=feedback)
         if proposed.status != DONE:
-            return {"proposed": None, "steps": listing([proposed, skipped("esoi-application", "no proposed edit to apply")])}
-        asked = take(self.judgment, "judgment-calls", signal={"severity": "none", "reason": "a change to specs or metrics from feedback"}, person=person)
+            return {"proposed": None, "steps": listing([proposed, skipped("apply-changes-to-esoi-specifications", "no proposed edit to apply")])}
+        asked = take(self.judgment, "decide-when-to-ask-a-person", signal={"severity": "none", "reason": "a change to specs or metrics from feedback"}, person=person)
         if asked.status != DONE:      # no decision is not a yes: nothing is applied that nobody decided on
-            return {"proposed": done(proposed), "steps": listing([proposed, asked, skipped("esoi-application", "Judgment Calls could not decide")])}
+            return {"proposed": done(proposed), "steps": listing([proposed, asked, skipped("apply-changes-to-esoi-specifications", "Judgment Calls could not decide")])}
         if (done(asked) or {}).get("decision") != "proceed":      # whether to ask is Judgment Calls' decision; by default no approval step
-            return {"proposed": done(proposed), "decision": done(asked), "steps": listing([proposed, asked, skipped("esoi-application", "Judgment Calls asked first")])}
+            return {"proposed": done(proposed), "decision": done(asked), "steps": listing([proposed, asked, skipped("apply-changes-to-esoi-specifications", "Judgment Calls asked first")])}
         change = done(proposed) or {}
         edits = [e for e in (change.get("edits") or [change.get("edit")]) if e]      # feedback that names several corrections (a weight and a threshold) proposes several edits: each is applied
-        applied = [take(self.esoi, "esoi-application", change=dict(change, edit=e)) for e in edits] or [skipped("esoi-application", "no proposed edit to apply")]
+        applied = [take(self.esoi, "apply-changes-to-esoi-specifications", change=dict(change, edit=e)) for e in edits] or [skipped("apply-changes-to-esoi-specifications", "no proposed edit to apply")]
         return {"proposed": change, "steps": listing([proposed, asked] + applied)}

@@ -82,7 +82,7 @@ def test_limits_come_from_the_representative_guidance_and_judgment_and_only_narr
         guidance={"iteration_policy": {"max_iterations": 2, "forbids_iteration": False}},
         judgment={"decision": "ask", "reason": "a signature"}, stated={"keep_going_until": "all green"})
     assert limits["policy"] == {"max_iterations": 2} and limits["needs_human"] == "a signature"
-    assert limits["stated"] == {"max_iterations": 4, "keep_going_until": "all green"} and limits["sources"] == ["representative", "stated", "guidance", "judgment-calls"]
+    assert limits["stated"] == {"max_iterations": 4, "keep_going_until": "all green"} and limits["sources"] == ["representative", "stated", "guidance", "decide-when-to-ask-a-person"]
     assert resolve_stop_limits(stated={"one_pass": True}, representative={"preferences": {"iteration": {"one_pass": False, "stop": True}}})["stated"] == {"stop": True, "one_pass": True}
     assert resolve_stop_limits() == {"stated": {}, "policy": {}, "needs_human": "", "sources": []}
     assert resolve_stop_limits(guidance={"iteration_policy": {"forbids_iteration": True}})["policy"] == {"forbids_iteration": True}

@@ -2,11 +2,11 @@
 
 **Purpose:** Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Form and Internal Context of a System](../README.md) > Answer requests with practiced operations
+Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Answer requests with practiced operations
 
-Part of [The Form and Internal Context of a System](../README.md)
+Part of [The Body](../README.md)
 
-## [Answer requests with practiced operations](README.md) (`muscle-memory`)
+## [Answer requests with practiced operations](README.md) (`answer-requests-with-practiced-operations`)
 
 **Approach:** Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind.
 
@@ -19,8 +19,8 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Ideals:**
   - **[A common request runs its practiced operation](SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 - **Used by:** [Fit the hub to a system](../../README.md)
-- **Entry call:** `hubofhubs.run("muscle-memory", {'request': 'what is on my schedule tomorrow?'})`
-- **Selected implementation:** **[Declared Operations by Wording](SPECS.md#muscle-memorydeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
+- **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Declared Operations by Wording](SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -43,10 +43,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Declared Operations by Wording](SPECS.md#muscle-memorydeclared_operations)** | `muscle-memory:declared_operations` | The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. | [`declared_operations.py`](declared_operations.py) | selected | none |
-| **[Nearest Labeled Examples](SPECS.md#muscle-memorylabeled_examples)** | `muscle-memory:labeled_examples` | Recalls the operations whose labeled example requests lie nearest the request by meaning, through a vector search the system supplies, with the best example of each operation deciding its rank. | [`labeled_examples.py`](labeled_examples.py) |  | none |
-| **[Candidates Confirmed by a Model](SPECS.md#muscle-memoryconfirmed_recall)** | `muscle-memory:confirmed_recall` | Every way of recalling proposes candidates (shared wording, nearness to a labeled example), and one fast model call names the candidate the request asks for, or none. | [`confirmed_recall.py`](confirmed_recall.py) |  | none |
-| **[Confirmed Operation Carried Out Directly](SPECS.md#muscle-memorycarried_out)** | `muscle-memory:carried_out` | One model call confirms which candidate operation the request asks for and fills what its first steps need; each step then runs through the system's own governed path, a second small call fills any step that depends on what the first steps returned, and the reply is the one the operation declares. | [`carried_out.py`](carried_out.py) |  | none |
+| **[Declared Operations by Wording](SPECS.md#answer-requests-with-practiced-operationsdeclared_operations)** | `answer-requests-with-practiced-operations:declared_operations` | The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. | [`declared_operations.py`](declared_operations.py) | selected | none |
+| **[Nearest Labeled Examples](SPECS.md#answer-requests-with-practiced-operationslabeled_examples)** | `answer-requests-with-practiced-operations:labeled_examples` | Recalls the operations whose labeled example requests lie nearest the request by meaning, through a vector search the system supplies, with the best example of each operation deciding its rank. | [`labeled_examples.py`](labeled_examples.py) |  | none |
+| **[Candidates Confirmed by a Model](SPECS.md#answer-requests-with-practiced-operationsconfirmed_recall)** | `answer-requests-with-practiced-operations:confirmed_recall` | Every way of recalling proposes candidates (shared wording, nearness to a labeled example), and one fast model call names the candidate the request asks for, or none. | [`confirmed_recall.py`](confirmed_recall.py) |  | none |
+| **[Confirmed Operation Carried Out Directly](SPECS.md#answer-requests-with-practiced-operationscarried_out)** | `answer-requests-with-practiced-operations:carried_out` | One model call confirms which candidate operation the request asks for and fills what its first steps need; each step then runs through the system's own governed path, a second small call fills any step that depends on what the first steps returned, and the reply is the one the operation declares. | [`carried_out.py`](carried_out.py) |  | none |
 
 ## Metrics
 
@@ -63,7 +63,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Form and Internal Context of a System](../README.md)
+- Intent: [The Body](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

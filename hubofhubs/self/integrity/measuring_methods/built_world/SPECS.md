@@ -1,17 +1,17 @@
 # Specifications of built_world
 
-**Standing in for the World a Request Acts on**
+**The Built World**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [Measuring Solutions](../SPECS.md#measuring_methods)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Measuring Methods](../SPECS.md#measuring_methods)
 
 ## Intent
 
 ### built_world
 
-<!-- esoi-base: name=03096931 vision_statement=478dce51 opportunities=a161d185 solution_coherence=e8673c9d implements=a5cc5c00 artifacts=2463c79b disadvantages=79d3adfe advantages=8a8b9cf8 description=81a67536 -->
+<!-- esoi-base: name=4f9794fc vision_statement=478dce51 opportunities=a161d185 solution_coherence=e8673c9d implements=92e1f051 artifacts=2463c79b disadvantages=79d3adfe advantages=8a8b9cf8 description=2f362422 -->
 
-**Name:** Standing in for the World a Request Acts on
+**Name:** The Built World
 
 **Vision statement:** A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
 
@@ -19,7 +19,7 @@
 
 **Solution coherence:** Built World builds the state a case needs, stands in for outside services by recorded responses, runs the request and records what changed and the reply.
 
-**Implements:** [built-world](../SPECS.md#built-world) (Build a world for a request to act on)
+**Implements:** [build-a-world-for-a-request-to-act-on](../SPECS.md#build-a-world-for-a-request-to-act-on) (Build a world for a request to act on)
 
 **Artifacts:**
 - [hubofhubs/self/integrity/measuring_methods/built_world/](.)
@@ -28,7 +28,7 @@
 
 **Advantages:** What a request changes is read from the built state and not from what its reply says it did.
 
-**Description:** Builds the accounts, records and outside services a request acts on and runs the request in them.
+**Description:** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
 
 > Not filled in (add a line such as `**Solution diagram:** text` to fill one): Solution diagram.
 
@@ -36,7 +36,7 @@
 
 ### hprob-requests-judged-without-the-world-they-act-on
 
-<!-- esoi-base: name=1bc70560 description=2838eb18 who_has_it=b6b1804b significance=a38cfeb2 impediment=722ea5d9 constraints=9ff00a06 workarounds=8ae3c654 solution_ids=a5cc5c00 ideal_ids=9dbfb85f parent_problem_ids=c69cb662 -->
+<!-- esoi-base: name=1bc70560 description=2838eb18 who_has_it=b6b1804b significance=a38cfeb2 impediment=722ea5d9 constraints=9ff00a06 workarounds=8ae3c654 solution_ids=92e1f051 ideal_ids=9dbfb85f parent_problem_ids=c69cb662 -->
 
 **Name:** Requests judged by reply, not by what they changed
 
@@ -53,7 +53,7 @@
 **Workarounds:** Read the reply and trust it, or try a request once by hand on a test account.
 
 **Solution ids:**
-- [built-world](../SPECS.md#built-world) (Build a world for a request to act on)
+- [build-a-world-for-a-request-to-act-on](../SPECS.md#build-a-world-for-a-request-to-act-on) (Build a world for a request to act on)
 
 **Ideal ids:**
 - [hideal-what-changed-is-what-was-meant](#hideal-what-changed-is-what-was-meant) (Changes that match the request)
@@ -65,7 +65,7 @@
 
 ### hideal-what-changed-is-what-was-meant
 
-<!-- esoi-base: name=d485e89e principle=3b0f26ff state_description=33d2247e hints_of_measurement=d8dd1832 problem_ids=dc36817f solution_ids=a5cc5c00 -->
+<!-- esoi-base: name=d485e89e principle=3b0f26ff state_description=33d2247e hints_of_measurement=d8dd1832 problem_ids=dc36817f solution_ids=92e1f051 -->
 
 **Name:** Changes that match the request
 
@@ -80,6 +80,6 @@
 - [hprob-what-a-request-did-outside-is-taken-from-its-reply](../../../../world/SPECS.md#hprob-what-a-request-did-outside-is-taken-from-its-reply) (What a request did outside is taken from its reply)
 
 **Solution ids:**
-- [built-world](../SPECS.md#built-world) (Build a world for a request to act on)
+- [build-a-world-for-a-request-to-act-on](../SPECS.md#build-a-world-for-a-request-to-act-on) (Build a world for a request to act on)
 
 > Not filled in (add a line such as `**Parent ideal ids:** text` to fill one): Parent ideal ids.

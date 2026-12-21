@@ -1,4 +1,4 @@
-"""A ``TierResolving`` over the model-tier-chooser seat: a tier name becomes the model the chooser measured best for it."""
+"""A ``TierResolving`` over the choose-a-model-for-each-tier seat: a tier name becomes the model the chooser measured best for it."""
 from hubofhubs.world.model_plumbing.model_tier_chooser.interface import TierSelection
 
 #: the names a runner uses for a tier, and the chooser's tier each one means

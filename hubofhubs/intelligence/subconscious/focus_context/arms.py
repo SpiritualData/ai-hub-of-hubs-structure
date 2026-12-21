@@ -29,7 +29,7 @@ def notes_of(raw: Sequence[Any]) -> list:
     return [note for note in found if note is not None]
 
 
-@implementation("focus-context", "no_context")
+@implementation("start-from-the-persons-focus", "no_context")
 class NoContext:
     """Nothing is gathered: the session starts with the goal alone."""
     REQUIRES = ()
@@ -38,7 +38,7 @@ class NoContext:
         return FocusContext(focus=focus)
 
 
-@implementation("focus-context", "filesystem_search")
+@implementation("start-from-the-persons-focus", "filesystem_search")
 class FilesystemSearch:
     """The request's words searched for in every note, the focus and the fence ignored (what a helper does when it greps for the word)."""
     REQUIRES = ()
@@ -55,7 +55,7 @@ class FilesystemSearch:
         return context_of(focus, [note for _, _, note in sorted(scored)[:max_notes]])
 
 
-@implementation("focus-context", "configured_focus_context")
+@implementation("start-from-the-persons-focus", "configured_focus_context")
 class ConfiguredFocusContext:
     """The notes of the configured sources, the named focus first, the scope fence kept, then the brief and the line."""
     REQUIRES = ()
@@ -75,7 +75,7 @@ class ConfiguredFocusContext:
         return context_of(focus, chosen[:max_notes])
 
 
-@implementation("focus-context", "llm_judged_focus_context")
+@implementation("start-from-the-persons-focus", "llm_judged_focus_context")
 class LlmJudgedFocusContext:
     """Candidates ranked by words and affinity (generous, no floor), relevance decided by a fast-tier judge that reviews them top down in small pages and stops when a page
     holds nothing relevant: only the notes the judge names reach the brief; a broken judge adds nothing."""
@@ -126,7 +126,7 @@ class LlmJudgedFocusContext:
         return context_of(focus, [pool[n - 1] for n in verdict.numbers][:max_notes])
 
 
-@implementation("focus-context", "ranked_window_focus_context")
+@implementation("start-from-the-persons-focus", "ranked_window_focus_context")
 class RankedWindowFocusContext:
     """Window and status first, rare words next, representatives when the relevant set outgrows the token budget; the scope fence kept; the digest of what was left out kept."""
     REQUIRES = ()

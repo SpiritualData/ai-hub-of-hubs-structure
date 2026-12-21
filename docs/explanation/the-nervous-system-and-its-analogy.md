@@ -1,10 +1,12 @@
 # The Nervous System and its analogy
 
-The Nervous System part is named after the body's nervous system on purpose. The analogy is a check: if the part does what a living nervous system does to avoid harm, it is probably doing its job, and anyone can read what to expect from it. What matters in the end is that it does its job. Where the part does not do what the body does, the table below says why.
+The Nervous System is named after the body's nervous system on purpose. The analogy is a check: if the part does what a living nervous system does to avoid harm, it is probably doing its job, and anyone can read what to expect from it. What matters in the end is that it does its job. Where the part does not do what the body does, the table below says why.
+
+**What carries the name.** Solution names carry purpose, not the analogy; the analogy is carried by the implementation's noun name. The solution is *Signal risks before risky steps* (`signal-risks-before-risky-steps`); the Nervous System is its implementation, the code in `hubofhubs/intelligence/nervous_system/` with the arms Consent Gate and Ranked Risk Report, and the table checks that implementation against what a living nervous system does.
 
 The job: before a step that cannot be undone or that belongs to a person, send the top risk signals, most important first, and leave ordinary work alone.
 
-| What a living nervous system does | What this part does | Same or different, and why |
+| What a living nervous system does | What the Nervous System (the implementation) does | Same or different, and why |
 |---|---|---|
 | Many sensors report at once (heat, pressure, balance); they are not merged early | A step is read for every risk class it carries and each becomes its own signal. Rules read five classes (payment, sending, deletion, publishing, credential). Two more, `cumulative_load` and `inaction_cost`, come from the run's record, not from words. Seven are specified in the prior and named only by the optional model detector: an irreversible change, exposed private data, an effect on a third party, untrusted code, granted access, a changed system and spent resources | Same in kind, fewer sensors than the body by default. A word list cannot sense what a step means, so those seven are specified, not detected yet, until the detector (built, not measured, not in the selected arm) is chosen by the metric |
 | Attention goes to the biggest risk first | Signals are ordered most important for this person first: the larger effective weight on top, the higher severity on a tie. `report.top` is that first signal; `report.severity` is the highest severity of any signal, so the order never hides how bad the step is | Same in kind. The prior's weights follow severity, so with no corrections the order is the severity order. A person's weights can lift a medium class above a high one, which instinct learned from experience can do |
@@ -23,7 +25,7 @@ The job: before a step that cannot be undone or that belongs to a person, send t
 
 ## What is built and what is not
 
-The ranked report is built, tested and scored offline, and it is not the selected arm: the consent gate is. On the pooled digests both arms score the same, so the metric cannot separate them, and selection follows the metric only (`esoi cascade nervous-system`). Until a metric stage tells them apart, the Mind and the autopilot run the gate, whose single signal carries no class, no weights and no cost of waiting. The seven classes the rules cannot read are not detected by any selected arm. They are specified in `risk_prior.csv` (each has a `meaning` the detector reads) and are listed here as specified, not detected yet, for that reason.
+The ranked report is built, tested and scored offline, and it is not the selected arm: the consent gate is. On the pooled digests both arms score the same, so the metric cannot separate them, and selection follows the metric only (`esoi cascade signal-risks-before-risky-steps`). Until a metric stage tells them apart, the Mind and the autopilot run the gate, whose single signal carries no class, no weights and no cost of waiting. The seven classes the rules cannot read are not detected by any selected arm. They are specified in `risk_prior.csv` (each has a `meaning` the detector reads) and are listed here as specified, not detected yet, for that reason.
 
 ## Two contracts it keeps
 

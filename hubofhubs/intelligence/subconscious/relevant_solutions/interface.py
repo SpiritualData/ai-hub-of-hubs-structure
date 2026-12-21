@@ -4,7 +4,7 @@ from typing import Any, Mapping, runtime_checkable
 from esoi import solution
 
 
-@solution("relevant-solutions", kind="event", entry="relevant", example={"request": "should the selected arm change?", "records": "."})
+@solution("find-relevant-solutions", kind="event", entry="relevant", example={"request": "should the selected arm change?", "records": "."})
 @runtime_checkable
 class SolutionRelevance(typing.Protocol):
     """Says which of a consumer's ESOI solutions a request concerns, so each one gets its own consideration. ``records`` is where the consumer's

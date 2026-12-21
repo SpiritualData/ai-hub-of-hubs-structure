@@ -11,7 +11,7 @@ A request that nothing bears on gets no item at all, not even the overview: the 
 The constants were written before any case was scored.
 
 The floor is a word count, and a word count is only a ranking: it cannot tell a note that bears on a request from one that shares a stray word. It stays as the baseline arm
-``focus-context:configured_focus_context``; the arm that decides relevance with a model (``llm_judged_focus_context``) sets ``FLOOR = False`` and uses this arm only to
+``start-from-the-persons-focus:configured_focus_context``; the arm that decides relevance with a model (``llm_judged_focus_context``) sets ``FLOOR = False`` and uses this arm only to
 order a generous list of candidates for the judge."""
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ FIRST_PERSON = re.compile(r"\b(my|our|mine|myself)\b", re.IGNORECASE)
 FILL_HOME = 3          # when the request touches the focus, at least this many home items come along (the newest)
 
 
-@implementation("context-retriever", "focus_first")
+@implementation("retrieve-context-within-a-token-budget", "focus_first")
 class FocusFirst(Bm25WholeFiles):
     """Whole-item BM25F, the request's focus first, the scope fence kept, the focus's overview always offered."""
     REQUIRES = ()

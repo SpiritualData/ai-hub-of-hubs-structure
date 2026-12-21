@@ -8,7 +8,7 @@ from esoi import Lazy
 
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
-CHANGES = ("file-editing", "delegated-agent-sessions", "connected-system-operations", "command-execution")
+CHANGES = ("edit-files-as-asked", "delegate-work-to-agent-sessions", "operate-connected-systems", "run-commands-safely")
 GO_AHEAD = "To let me change things, run `ahohs work \"<the task>\"` in the folder: it asks before it edits."
 REFUSALS = {"authority": "was not done: it needs authority this request does not carry",
             "budget": "was not done: the budget for this request was spent",
@@ -45,7 +45,7 @@ def sources_of(results: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
     return list(seen.values())
 
 
-@implementation("response-writer", "cited_results")
+@implementation("write-the-response", "cited_results")
 class CitedResults:
     """The results in order, one paragraph each, then the sources they came from, each by its title and link. Nothing is added that a
     result did not say, so every link in the response is one the evidence holds."""
@@ -69,7 +69,7 @@ Material:
 """
 
 
-@implementation("response-writer", "model_synthesis")
+@implementation("write-the-response", "model_synthesis")
 class ModelSynthesis:
     """One model call writes the reply from the results, under the profile's criteria. It costs a call and can add words the results did
     not say, which Response Quality then judges."""

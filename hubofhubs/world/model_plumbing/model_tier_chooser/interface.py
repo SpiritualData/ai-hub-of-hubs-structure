@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("model-tier-chooser", kind="event", entry="choose", example={"available": ["anthropic"]})
+@solution("choose-a-model-for-each-tier", kind="event", entry="choose", example={"available": ["anthropic"]})
 @runtime_checkable
 class TierSelection(typing.Protocol):
     """Per model tier (fast, balanced, quality, best), pick the default arm from the tier's own metric over public evaluations (weights in

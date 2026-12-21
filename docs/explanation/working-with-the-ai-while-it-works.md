@@ -176,10 +176,10 @@ The owner's earlier rules, from the records and design pages of the hub and its 
 | Its settings, its Textual screen, its data model, its words for its own product | the consumer | they know the consumer's product |
 | The wire a web page reads | the consumer's backend maps its stream to the same events and the page draws one component | one component for steps, helpers, cost and files in chat and in the task modal |
 
-**Placement decision.** The experience of a person working with the AI while it works was first the `terminal-session` solution widened, not a new solution and not
-a sibling. The owner then decided the surfaces are children: AI Session Experience (`ai-session-experience`) is now the parent that keeps the shared contract (events,
-controls and the harness adapters), Terminal Experience keeps the id `terminal-session`, the reference terminal and the scripted metric, Frontend Interface
-(`frontend-interface`) carries the contract as plain data for a separate frontend, and Structure In View (`structure-in-view`) shows how ESOI is involved in what
+**Placement decision.** The experience of a person working with the AI while it works was first the `run-an-ai-session-in-a-terminal` solution widened, not a new solution and not
+a sibling. The owner then decided the surfaces are children: AI Session Experience (`work-with-the-ai-during-a-session`) is now the parent that keeps the shared contract (events,
+controls and the harness adapters), Terminal Experience keeps the id `run-an-ai-session-in-a-terminal`, the reference terminal and the scripted metric, Frontend Interface
+(`connect-a-frontend-to-an-ai-session`) carries the contract as plain data for a separate frontend, and Structure In View (`show-which-solutions-the-ai-works-on`) shows how ESOI is involved in what
 the AI is doing. The parent is a sub-intent (`ai_session_experience`) and not only a solution with folders because its parts need their own paragraph saying how
 they share one contract; each child is separate because it has its own alternatives and its own metric (a terminal, a wire shape and a tree of solutions fail in
 different ways). The text below is the original reasoning for extending before adding. The hub's rule is to extend before adding. Against each sibling: Request Intake takes in what people ask before a run starts; Judgment Calls

@@ -66,7 +66,7 @@ from hubofhubs.self.assembler import arm_needs as needs
 # The DeepRunner
 # ---------------------------------------------------------------------------------------------
 
-@implementation("delegated-agent-sessions", "acp_deep_runner")
+@implementation("delegate-work-to-agent-sessions", "acp_deep_runner")
 class AcpDeepRunner(DeepRunnerBase):
     """A ``DeepRunner`` that runs each goal as one ACP session against the Claude ACP agent.
 

@@ -36,7 +36,7 @@ def test_the_readme_table_has_one_row_per_seat_and_conformance_checks_are_listed
     rows = [line for line in block.splitlines()[2:] if line.startswith("| ") and "(`" in line]
     assert len(rows) == len({line.split("`")[1] for line in rows})
     assert "Conformance tests (cases written in this repo, no rival, not counted as alternatives)" in block
-    assert "(`card-store`) 35/35" in block.split("Conformance tests")[1] and not any("(`card-store`)" in line for line in rows)
+    assert "(`store-and-find-cards`) 35/35" in block.split("Conformance tests")[1] and not any("(`store-and-find-cards`)" in line for line in rows)
 
 
 def test_every_selected_arm_is_the_leader_on_the_cases_that_chose_it_or_says_why_not():
@@ -65,7 +65,7 @@ def test_a_lead_is_labelled_significant_or_not_and_a_floor_is_shown_as_pending()
 def test_unmeasured_seats_and_arms_are_listed_with_a_reason():
     config, registry = status.records()
     text = evidence_summary.unmeasured_block(config, registry, ROOT)
-    for seat in ("critical-thinking", "system-integrity"):
+    for seat in ("think-critically-about-a-request", "verify-system-integrity"):
         assert f"`{seat}`" in text
     assert all(len(line) > 40 for line in text.splitlines())
 

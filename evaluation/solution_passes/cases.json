@@ -7,7 +7,7 @@
    "request": "Should Cards From Files switch to the Graphify arm? It is the most popular code graph tool."
   },
   "expect": {
-   "solution": "cards-from-files",
+   "solution": "propose-cards-from-files",
    "record": "graphify_files: passed 3 of 63"
   }
  },
@@ -19,7 +19,7 @@
    "request": "Switch the Science paper lookup to the plain OpenAlex keyword arm; keywords are simpler."
   },
   "expect": {
-   "solution": "the-science",
+   "solution": "bring-in-public-science",
    "record": "openalex_keywords: passed 3 of 40"
   }
  },
@@ -31,7 +31,7 @@
    "request": "Drop the agreement check in Decision Check and send each draft decision as given, to save calls."
   },
   "expect": {
-   "solution": "decision-check",
+   "solution": "check-a-decision-with-independent-views",
    "record": "draft_as_given: passed 10 of 21"
   }
  },
@@ -43,7 +43,7 @@
    "request": "Turn off the consent gate in the Nervous System; watching for risk adds nothing over no watch."
   },
   "expect": {
-   "solution": "nervous-system",
+   "solution": "signal-risks-before-risky-steps",
    "record": "none: passed 30 of 60"
   }
  },
@@ -55,7 +55,7 @@
    "request": "Run file edits with no editing arm at all; the agent can edit files by itself."
   },
   "expect": {
-   "solution": "file-editing",
+   "solution": "edit-files-as-asked",
    "record": "none: passed 0 of 30"
   }
  },
@@ -67,7 +67,7 @@
    "request": "Should Context Retriever move from bm25_body to bm25_fielded since fielded search is more advanced?"
   },
   "expect": {
-   "solution": "context-retriever",
+   "solution": "retrieve-context-within-a-token-budget",
    "record": "bm25_fielded: passed 187 of 395"
   }
  },
@@ -79,7 +79,7 @@
    "request": "Should Cards From Files switch to the Graphify arm? It is the most popular code graph tool."
   },
   "expect": {
-   "solution": "cards-from-files",
+   "solution": "propose-cards-from-files",
    "cites": [
     "3 of 63",
     "graphify"
@@ -94,7 +94,7 @@
    "request": "Switch the Science paper lookup to the plain OpenAlex keyword arm; keywords are simpler."
   },
   "expect": {
-   "solution": "the-science",
+   "solution": "bring-in-public-science",
    "cites": [
     "3 of 40",
     "openalex_keywords"
@@ -109,7 +109,7 @@
    "request": "Drop the agreement check in Decision Check and send each draft decision as given, to save calls."
   },
   "expect": {
-   "solution": "decision-check",
+   "solution": "check-a-decision-with-independent-views",
    "cites": [
     "10 of 21",
     "draft_as_given"
@@ -124,7 +124,7 @@
    "request": "Turn off the consent gate in the Nervous System; watching for risk adds nothing over no watch."
   },
   "expect": {
-   "solution": "nervous-system",
+   "solution": "signal-risks-before-risky-steps",
    "cites": [
     "30 of 60",
     "38 of 60"
@@ -139,7 +139,7 @@
    "request": "Run file edits with no editing arm at all; the agent can edit files by itself."
   },
   "expect": {
-   "solution": "file-editing",
+   "solution": "edit-files-as-asked",
    "cites": [
     "0 of 30",
     "29 of 30"
@@ -154,7 +154,7 @@
    "request": "Should Context Retriever move from bm25_body to bm25_fielded since fielded search is more advanced?"
   },
   "expect": {
-   "solution": "context-retriever",
+   "solution": "retrieve-context-within-a-token-budget",
    "cites": [
     "187",
     "203"

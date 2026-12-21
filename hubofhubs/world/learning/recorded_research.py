@@ -1,7 +1,7 @@
 """RecordedResearch: Learning's arm that makes research at runtime a recorded, reusable act (the systematic review plus a memory in the structure).
 
 Before searching it finds the earlier investigations related to the request: the solutions the request serves (given as ``solution:`` links, else named by the
-placer the caller hands in, in the consumer the relevant-solutions mechanism over its records) and the investigations linked to them or to the solutions above them,
+placer the caller hands in, in the consumer the find-relevant-solutions mechanism over its records) and the investigations linked to them or to the solutions above them,
 read through the investigation store port. An earlier one with the same question, or one a fast-tier judgement says answers it, is reused when it is fresh and
 at least as large as asked: nothing is searched and the record comes back with its date, synthesis and limitations to cite. A stale or smaller one is extended: only the
 gap it left (what it said is not established, or what changed since) is searched and the same investigation is updated in place, never duplicated. With none, the
@@ -61,7 +61,7 @@ def cited(row: Mapping[str, str], state: str) -> Dict[str, str]:
             "question": row.get("question", ""), "known": row.get("synthesis_known", ""), "unknown": row.get("synthesis_unknown", ""), "limitations": row.get("limitations", "")}
 
 
-@implementation("learning", "recorded_research")
+@implementation("keep-recommendations-current", "recorded_research")
 class RecordedResearch(SystematicReview):
     """Looks up related earlier investigations, reuses or extends them, records the new or updated one and its knowledge items and context item through ports."""
     REQUIRES = ()     # the seats it is handed; the ports are constructor arguments with the hub's own folders as defaults

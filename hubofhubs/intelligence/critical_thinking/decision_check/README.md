@@ -2,11 +2,11 @@
 
 **Purpose:** Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Check a decision with independent views
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Check a decision with independent views
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Check a decision with independent views](README.md) (`decision-check`)
+## [Check a decision with independent views](README.md) (`check-a-decision-with-independent-views`)
 
 **Approach:** Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found.
 
@@ -20,10 +20,10 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Ideals:**
   - **[Decisions held by independent checks](SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
   - **[Found mistakes not repeated](SPECS.md#hideal-found-mistakes-not-repeated):** A mistake found once becomes a short lesson in the check that made it, kept only while the metric says it pays.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
-- **Used by:** [Keep milestones measurable](../metric_upkeep/README.md), [Judge response quality](../response_quality/README.md), [Think critically about a request](../../SPECS.md#critical-thinking), [Verify system integrity](../../../self/integrity/README.md)
-- **Entry call:** `hubofhubs.run("decision-check")`
-- **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](SPECS.md#decision-checkagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Keep milestones measurable](../metric_upkeep/README.md), [Judge response quality](../response_quality/README.md), [Think critically about a request](../../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../../self/integrity/README.md)
+- **Entry call:** `hubofhubs.run("check-a-decision-with-independent-views")`
+- **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](SPECS.md#check-a-decision-with-independent-viewsagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-check-a-decision-with-independent-views):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -47,11 +47,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Independent Views, Adjudicated on Disagreement](SPECS.md#decision-checkagreement_check)** | `decision-check:agreement_check` | Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed. | [`agreement.py`](agreement.py) | selected | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
-| **[Independent Views, Decided by Majority](SPECS.md#decision-checkmajority_vote)** | `decision-check:majority_vote` | Runs one short structured call per view in parallel, each pick standing only with a quote code finds in its evidence; the pick more than half of the opinions hold is the decision, and only a tie goes to the adjudication call. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
-| **[Independent Views with Known Mistakes](SPECS.md#decision-checkagreement_with_known_mistakes)** | `decision-check:agreement_with_known_mistakes` | The agreement check with each view's known-mistake lines in its prompt, most frequent first and within a token cap, and a twin view built on those lines while the call cap allows. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
-| **[One Verify Call over All the Evidence](SPECS.md#decision-checksingle_verify)** | `decision-check:single_verify` | One call is shown all the evidence at once with the draft and decides; a reply loses the spans it lists. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
-| **[Draft as Given](SPECS.md#decision-checkdraft_as_given)** | `decision-check:draft_as_given` | The draft stands and no call is made. | [`agreement.py`](agreement.py) |  | none |
+| **[Independent Views, Adjudicated on Disagreement](SPECS.md#check-a-decision-with-independent-viewsagreement_check)** | `check-a-decision-with-independent-views:agreement_check` | Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed. | [`agreement.py`](agreement.py) | selected | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[Independent Views, Decided by Majority](SPECS.md#check-a-decision-with-independent-viewsmajority_vote)** | `check-a-decision-with-independent-views:majority_vote` | Runs one short structured call per view in parallel, each pick standing only with a quote code finds in its evidence; the pick more than half of the opinions hold is the decision, and only a tie goes to the adjudication call. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[Independent Views with Known Mistakes](SPECS.md#check-a-decision-with-independent-viewsagreement_with_known_mistakes)** | `check-a-decision-with-independent-views:agreement_with_known_mistakes` | The agreement check with each view's known-mistake lines in its prompt, most frequent first and within a token cap, and a twin view built on those lines while the call cap allows. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[One Verify Call over All the Evidence](SPECS.md#check-a-decision-with-independent-viewssingle_verify)** | `check-a-decision-with-independent-views:single_verify` | One call is shown all the evidence at once with the draft and decides; a reply loses the spans it lists. | [`agreement.py`](agreement.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[Draft as Given](SPECS.md#check-a-decision-with-independent-viewsdraft_as_given)** | `check-a-decision-with-independent-views:draft_as_given` | The draft stands and no call is made. | [`agreement.py`](agreement.py) |  | none |
 
 ## Metrics
 
@@ -70,7 +70,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -65,10 +65,10 @@ def test_threads_can_add_at_once(store):
 
 
 def test_it_is_the_hub_default_and_takes_its_path_from_the_config(tmp_path):
-    assert resolve("card-store") is LocalCardStore
+    assert resolve("store-and-find-cards") is LocalCardStore
     path = tmp_path / "cards.db"
-    system = assemble(AssemblyConfig(solutions=("card-store",), options={"card-store": {"path": str(path)}}))
-    system["card-store"].add(Card("a", "x"))
+    system = assemble(AssemblyConfig(solutions=("store-and-find-cards",), options={"store-and-find-cards": {"path": str(path)}}))
+    system["store-and-find-cards"].add(Card("a", "x"))
     assert path.exists() and "layer: hubofhubs default" in system.reasons[0]
 
 

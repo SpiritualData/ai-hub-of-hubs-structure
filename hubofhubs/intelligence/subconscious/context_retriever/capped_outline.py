@@ -11,7 +11,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.capped import Bm25Bod
 from hubofhubs.intelligence.subconscious.context_retriever.outline_tail import within_budget_outline
 
 
-@implementation("context-retriever", "bm25_capped_outline")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline")
 class Bm25CappedOutline(Bm25BodySilentCapped):
     """The selected capped silent search whose units past the outline tail's ``FULL_UNITS`` are outlines. Unlike the outline tail it keeps the
     cap's own units (not compact ones), so it tells whether the token cut alone keeps the cap's passes. No new constant."""

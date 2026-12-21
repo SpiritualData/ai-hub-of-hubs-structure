@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.body.internal_context.card_store.card import Card
 
 
-@solution("the-subconscious", kind="event", entry="recall", example="rust release")
+@solution("prepare-information-for-the-mind", kind="event", entry="recall", example="rust release")
 @runtime_checkable
 class Remembering(typing.Protocol):
     """Recalls what is known about a query: the area every memory arm competes in, whether it is built from the hub's parts

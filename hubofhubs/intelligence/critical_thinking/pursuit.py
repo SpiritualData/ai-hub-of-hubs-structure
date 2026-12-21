@@ -133,7 +133,7 @@ class Verdicts:
     def of(self, outcome: Any) -> Mapping[str, Any]:
         if self.check is not None:
             return self.check(outcome)
-        found = take(self.seat, "goal-completion", goal=self.goal, done_standard=self.done_standard, outcome=outcome)
+        found = take(self.seat, "check-goal-completion", goal=self.goal, done_standard=self.done_standard, outcome=outcome)
         return done(found) or {"met": False, "reason": "the goal could not be checked: " + (found.reason or "no checker")}
 
 

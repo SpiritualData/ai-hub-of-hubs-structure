@@ -1,10 +1,10 @@
-# Measuring Solutions
+# Measuring Methods
 
 **Vision statement:** Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [The Parts Working as One Whole](../../README.md) > Measuring Solutions
+Breadcrumb: [Top](../../../../esoi/README.md) > [The Self](../../README.md) > Measuring Methods
 
-This sub-intent is an implementation of the solution `system-integrity` of its parent intent [`self`](../../README.md).
+This sub-intent is an implementation of the solution `verify-system-integrity` of its parent intent [`self`](../../README.md).
 
 Opportunities: A measure improved once reaches every metric that applies it, and a measure that many metrics apply can be found by what it measures. A request that acts on accounts, records or outside services can be measured end to end in a built world with no real system touched.
 
@@ -29,7 +29,7 @@ public_evidence()
 parent_confirmation()
 when_metrics_are_run()
 measure_measurement_quality()
-case_changes, case_reply = built_world(implementation, case_state=case_state, earlier_turns=earlier_turns, expected_changes=expected_changes, forbidden_changes=forbidden_changes, recorded_services=recorded_services, fixed_day=fixed_day)
+case_changes, case_reply = build_a_world_for_a_request_to_act_on(implementation, case_state=case_state, earlier_turns=earlier_turns, expected_changes=expected_changes, forbidden_changes=forbidden_changes, recorded_services=recorded_services, fixed_day=fixed_day)
 ```
 
 ## Solutions
@@ -106,7 +106,7 @@ case_changes, case_reply = built_world(implementation, case_state=case_state, ea
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Build a world for a request to act on](SPECS.md#built-world) (`built-world`)
+### [Build a world for a request to act on](SPECS.md#build-a-world-for-a-request-to-act-on) (`build-a-world-for-a-request-to-act-on`)
 
 **Purpose:** Build the accounts, records and outside services a request acts on and run the request end to end in them.
 
@@ -123,7 +123,7 @@ case_changes, case_reply = built_world(implementation, case_state=case_state, ea
   - **[Changes that match the request](built_world/SPECS.md#hideal-what-changed-is-what-was-meant):** What a request did is what changed in the world it acted on, and a measurement reads the change and not the claim.
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **Standing in for the World a Request Acts on:** Builds the accounts, records and outside services a request acts on and runs the request in them.
+- **Selected implementation:** **The Built World:** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-build-a-world-for-a-request-to-act-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -136,7 +136,7 @@ case_changes, case_reply = built_world(implementation, case_state=case_state, ea
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper. A link to SPECS.md goes to a solution with no page of its own: its full specification, with its implementations, is there.
 
-- **[Standing in for the World a Request Acts on](built_world/README.md)** (sub-intent): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
+- **[The Built World](built_world/README.md)** (sub-intent): A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
 - **[measurement-harness](SPECS.md#measurement-harness)**
 - **[scripted-check](SPECS.md#scripted-check)**
 - **[labelled-answer-check](SPECS.md#labelled-answer-check)**

@@ -12,7 +12,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.trimmed import Bm25Bo
 from hubofhubs.intelligence.subconscious.context_retriever.units import Corpus
 
 
-@implementation("context-retriever", "bm25_dedent_trimmed")
+@implementation("retrieve-context-within-a-token-budget", "bm25_dedent_trimmed")
 class Bm25DedentTrimmed(Bm25BodySilentTrimmed):
     """The trimmed capped silent search (same ranking, floor, cap and trim rule) whose units are shown and charged compacted and dedented;
     the share is learned under the same display it is used with."""

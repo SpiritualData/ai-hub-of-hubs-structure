@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("research-freshness-reader", kind="event", entry="days_since", example="2026-10-01")
+@solution("report-research-freshness", kind="event", entry="days_since", example="2026-10-01")
 @runtime_checkable
 class FreshnessReading(typing.Protocol):
     """Reads the registry's recorded dates and reports how old each area's research is."""

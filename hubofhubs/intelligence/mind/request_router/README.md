@@ -2,9 +2,9 @@
 
 **Purpose:** Understand what a request asks for before the system answers, acts or writes, in one place.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Route a request
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Mind](../README.md) > Route a request
 
-Part of [What the Mind Sees and Does for One Request](../README.md)
+Part of [The Mind](../README.md)
 
 ## [Route a request](README.md) (`route-a-request`)
 
@@ -18,8 +18,8 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
   - **[The route of a request is decided in many places](SPECS.md#hprob-request-route-decided-in-many-places):** What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
 - **Ideals:**
   - **[A request goes where it asks](SPECS.md#hideal-a-request-goes-where-it-asks):** Each request is understood once, as what it asks for, and every later part works from that one reading.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing), [Plan a request into pieces](../planner/README.md)
-- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path), [Plan a request into pieces](../planner/README.md)
+- **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("route-a-request", ...)`
 - **Selected implementation:** **[One Cheap Classifier Call](SPECS.md#route-a-requestsingle_classifier):** One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-route-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[One Cheap Classifier Call](SPECS.md#route-a-requestsingle_classifier)** | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`routing.py`](routing.py) | selected | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[One Cheap Classifier Call](SPECS.md#route-a-requestsingle_classifier)** | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`routing.py`](routing.py) | selected | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 | **[Route Read Off the Plan](SPECS.md#route-a-requestplan_derived)** | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`routing.py`](routing.py) |  | [Plan a request into pieces](../planner/README.md) |
 | **[Always Information](SPECS.md#route-a-requestmajority_floor)** | `route-a-request:majority_floor` | Says information for every request. | [`routing.py`](routing.py) |  | none |
 | **[One call with the nearest labelled requests](SPECS.md#route-a-requestexamples_classifier)** | `route-a-request:examples_classifier` | One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the labelled requests nearest in meaning (recalled by embedding through Example Matching's embedded search); the path is decided once and no other judge decides it after. | [`routing.py`](routing.py) |  | none |
@@ -67,7 +67,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind Sees and Does for One Request](../README.md)
+- Intent: [The Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

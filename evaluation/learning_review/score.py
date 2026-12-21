@@ -75,15 +75,15 @@ def load_cases():
 def real_review(args, meter):
     """One real quick review through the assembled hub on a plain install (a logged-in Claude CLI, no vendor key); every search and model call is metered."""
     from hubofhubs.api import AssemblyConfig, assemble
-    system = assemble(config=AssemblyConfig(solutions=("learning", "model-plumbing"), names={"learning": "systematic_review", "web-search": "claude_login", "vendor-model-caller": "claude_cli"}))
-    arm = system["learning"]
-    plumbing = system["model-plumbing"]
+    system = assemble(config=AssemblyConfig(solutions=("keep-recommendations-current", "send-model-calls-through-one-path"), names={"keep-recommendations-current": "systematic_review", "search-the-web": "claude_login", "call-a-vendors-model": "claude_cli"}))
+    arm = system["keep-recommendations-current"]
+    plumbing = system["send-model-calls-through-one-path"]
 
     def ask(prompt):
         meter.record()
         return plumbing.ask(prompt, "fast")
     arm.injected = ask
-    got = arm.review(args["question"], args["decision"], weight="quick", intent_id="the-world", links=["solution:" + args["solution"]], use_model=True,
+    got = arm.review(args["question"], args["decision"], weight="quick", intent_id="bring-in-the-outside-world", links=["solution:" + args["solution"]], use_model=True,
                      criteria={"since": "2025-01-01"})
     for _ in got["queries"]:
         meter.record()                      # each logged web search is one call of the Claude login arm

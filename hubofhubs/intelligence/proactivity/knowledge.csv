@@ -1,2 +1,2 @@
 knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
-k-proactivity-1,Standing work that reacts to new insights is never triggered by an insight already marked as acted on.,lesson,"person:the author, 2026-12-01 (said once)",,,proactivity,active,,2026-12-17,,
+k-proactivity-1,Standing work that reacts to new insights is never triggered by an insight already marked as acted on.,lesson,"person:the author, 2026-12-01 (said once)",,,start-standing-work-when-due,active,,2026-12-17,,

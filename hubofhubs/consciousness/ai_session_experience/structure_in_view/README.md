@@ -2,11 +2,11 @@
 
 **Purpose:** Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Adapting to the Humans the System Works with](../../README.md) > [Working with the AI While It Works](../README.md) > Show which solutions the AI works on
+Breadcrumb: [Top](../../../../esoi/README.md) > [Consciousness](../../README.md) > [AI Session Experience](../README.md) > Show which solutions the AI works on
 
-Part of [Working with the AI While It Works](../README.md)
+Part of [AI Session Experience](../README.md)
 
-## [Show which solutions the AI works on](README.md) (`structure-in-view`)
+## [Show which solutions the AI works on](README.md) (`show-which-solutions-the-ai-works-on`)
 
 **Approach:** Arrange the session's agents by the solution each works on and read the records only for the solutions a person opens, so the overview stays small and the depth is one action away.
 
@@ -18,9 +18,9 @@ Part of [Working with the AI While It Works](../README.md)
   - **[The person cannot see how structure is in the work](SPECS.md#hprob-the-person-cannot-see-how-structure-is-in-the-work):** When sub-agents work on specific solutions, the person cannot tell which solutions are being worked on, which sub-agent is on which, what each does, or what a solution is for and how it connects, so the structure that guides the work is invisible while it runs.
 - **Ideals:**
   - **[Structure in view, detail one action away](SPECS.md#hideal-structure-is-in-view-and-detail-is-one-action-away):** A person sees at a glance which solutions the AI is working on and what each sub-agent does there, and reaches a solution's fields and connections only by asking.
-- **Used by:** [Work with the AI during a session](../../SPECS.md#ai-session-experience)
-- **Entry call:** `hubofhubs.run("structure-in-view", ...)`
-- **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](SPECS.md#structure-in-viewevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
+- **Used by:** [Work with the AI during a session](../../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("show-which-solutions-the-ai-works-on", ...)`
+- **Selected implementation:** **[Agents Arranged by Solution, Records Read on Request](SPECS.md#show-which-solutions-the-ai-works-onevent_tree):** Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-show-which-solutions-the-ai-works-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Agents Arranged by Solution, Records Read on Request](SPECS.md#structure-in-viewevent_tree)** | `structure-in-view:event_tree` | Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric. | [`tree.py`](tree.py) | selected | none |
-| **[Whole Delegation Tree from the Records (not built)](SPECS.md#structure-in-viewrecords_overlay)** | `structure-in-view:records_overlay` | Would draw the full hierarchy of the solution being worked on from the solutions each implementation uses, and mark the solutions an agent is on, so a person sees the part not started yet. | no code yet |  | none |
+| **[Agents Arranged by Solution, Records Read on Request](SPECS.md#show-which-solutions-the-ai-works-onevent_tree)** | `show-which-solutions-the-ai-works-on:event_tree` | Folds the events into agents, places each solution under the solution of its nearest ancestor agent, and for an opened solution reads its fields and connections from the records tables (esoi.read_tree) with the latest recorded result of its authoritative metric. | [`tree.py`](tree.py) | selected | none |
+| **[Whole Delegation Tree from the Records (not built)](SPECS.md#show-which-solutions-the-ai-works-onrecords_overlay)** | `show-which-solutions-the-ai-works-on:records_overlay` | Would draw the full hierarchy of the solution being worked on from the solutions each implementation uses, and mark the solutions an agent is on, so a person sees the part not started yet. | no code yet |  | none |
 
 ## Metrics
 
@@ -60,7 +60,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Working with the AI While It Works](../README.md)
+- Intent: [AI Session Experience](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

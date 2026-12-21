@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, runtime_checkable
 from esoi import solution
 
 
-@solution("judgment-calls", kind="event", entry="decide", example={"signal": {"signal": "proceed"}, "person": ""})
+@solution("decide-when-to-ask-a-person", kind="event", entry="decide", example={"signal": {"signal": "proceed"}, "person": ""})
 @runtime_checkable
 class JudgmentCalling(typing.Protocol):
     """Decides for one person whether to ask, proceed or decline on a risk signal (severity and reason) or on a risk report (several signals, most important first, each with a risk class; it works down the list, skips the classes in ``context["handled"]`` and returns the first decision that is not proceed, with the class to add to ``handled`` once the person answers) or on a flow that stopped (``context``

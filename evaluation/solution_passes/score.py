@@ -18,10 +18,10 @@ class Plumbing:
     def __init__(self, meter):
         import hubofhubs.api as hub
         from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import ClaudeCliProvider
-        self.hub, self.options, self.meter = hub, {"vendor-model-caller": {"primary": ClaudeCliProvider()}}, meter
+        self.hub, self.options, self.meter = hub, {"call-a-vendors-model": {"primary": ClaudeCliProvider()}}, meter
 
     def ask(self, prompt, tier=""):
-        return self.hub.run("model-plumbing", {"prompt": prompt, "tier": tier or "cheap"}, options=self.options)
+        return self.hub.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": tier or "cheap"}, options=self.options)
 
 
 def prepared(request, knowledge):

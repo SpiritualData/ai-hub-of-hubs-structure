@@ -32,7 +32,7 @@ def before_largest_file_drop(corpus: Corpus, ranked: Sequence[tuple]) -> List[tu
     return [pair for pair in positive if corpus.units[pair[0]].file in kept]
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_filegap")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_filegap")
 class Bm25CappedOutlineFloorPathRareFileGap(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, cap, rare named files, full units and outline fill). Where the corpus
     learned a floor (``MIN_ANSWERABLE`` labelled changes or more) it is unchanged; where it did not, only the files above the largest drop

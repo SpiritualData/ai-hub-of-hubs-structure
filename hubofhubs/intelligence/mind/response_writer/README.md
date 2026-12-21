@@ -2,11 +2,11 @@
 
 **Purpose:** Write what the Mind outputs for its reader.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Write the response
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Mind](../README.md) > Write the response
 
-Part of [What the Mind Sees and Does for One Request](../README.md)
+Part of [The Mind](../README.md)
 
-## [Write the response](README.md) (`response-writer`)
+## [Write the response](README.md) (`write-the-response`)
 
 **Approach:** Write the reply from the results of the delegated pieces to the profile's criteria, saying plainly what a step could not do, and nothing a result did not hold.
 
@@ -18,10 +18,10 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
   - **[One prompt carries every instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction):** As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
 - **Ideals:**
   - **[Only the instructions a task needs](../SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
-- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("response-writer", {'results': [], 'profile': None})`
-- **Selected implementation:** **[Cited Results](SPECS.md#response-writercited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("write-the-response", {'results': [], 'profile': None})`
+- **Selected implementation:** **[Cited Results](SPECS.md#write-the-responsecited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-write-the-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Cited Results](SPECS.md#response-writercited_results)** | `response-writer:cited_results` | Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed. | [`writer.py`](writer.py) | selected | none |
-| **[Model Synthesis](SPECS.md#response-writermodel_synthesis)** | `response-writer:model_synthesis` | One model call writes the reply from the results under the profile's criteria. | [`writer.py`](writer.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[Cited Results](SPECS.md#write-the-responsecited_results)** | `write-the-response:cited_results` | Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed. | [`writer.py`](writer.py) | selected | none |
+| **[Model Synthesis](SPECS.md#write-the-responsemodel_synthesis)** | `write-the-response:model_synthesis` | One model call writes the reply from the results under the profile's criteria. | [`writer.py`](writer.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 
 ## Metrics
 
@@ -52,7 +52,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind Sees and Does for One Request](../README.md)
+- Intent: [The Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

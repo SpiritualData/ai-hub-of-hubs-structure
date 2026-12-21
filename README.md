@@ -13,8 +13,8 @@ pip install "hubofhubs[web,gemini,bm25] @ git+https://github.com/SpiritualData/a
 ```pycon
 >>> import hubofhubs, pathlib
 >>> records = pathlib.Path(hubofhubs.__file__).parent        # the hub's own records: the files Body declares as the system's data
->>> system = hubofhubs.assemble(options={"internal-context": {"root": str(records)}}, environ={})   # no key, no network
->>> result = system["the-self"].respond("Explain what Judgment Calls decides for a person")
+>>> system = hubofhubs.assemble(options={"give-the-ai-a-systems-internal-context": {"root": str(records)}}, environ={})   # no key, no network
+>>> result = system["run-the-parts-as-one-whole"].respond("Explain what Judgment Calls decides for a person")
 >>> print("[file consciousness/judgment_calls/solutions.csv]" in result.answer)   # the answer is built from the files the retriever picked
 True
 ```
@@ -22,10 +22,10 @@ True
 That request ran the whole flow offline. Consciousness represented the person, Body declared its source, the Subconscious read it through Internal Context, the Context Retriever picked the files that bear on the request, the Mind planned and wrote from them, Critical Thinking checked the result, and the run was kept in Body's run store. `result.steps` lists what each part did. The defaults are chosen by recorded evals, and a lockfile pins them; when a better implementation wins, the selection changes and every caller written like this stays the same.
 
 Next:
-1. Call any id the same way, `hubofhubs.run("card-store", "rust release")`; compare with other frameworks in [compared](docs/explanation/compared.md). `hubofhubs.needs("hub-of-hubs")` lists what your setup lacks, and `result.steps` of the whole hub lists what every part did.
-2. Override only what differs: `arms={"web-search": "serper"}`, `options={...}` or `provided={"card-store": obj}`; pin the defaults with `lock="esoi.lock.json"`, made by `esoi lock`.
+1. Call any id the same way, `hubofhubs.run("store-and-find-cards", "rust release")`; compare with other frameworks in [compared](docs/explanation/compared.md). `hubofhubs.needs("hub-of-hubs")` lists what your setup lacks, and `result.steps` of the whole hub lists what every part did.
+2. Override only what differs: `arms={"search-the-web": "serper"}`, `options={...}` or `provided={"store-and-find-cards": obj}`; pin the defaults with `lock="esoi.lock.json"`, made by `esoi lock`.
 
-A question that needs the live web (for example `what is the latest Rust version?`) uses the web-search part, which needs a free Gemini key (`GEMINI_API_KEY`, from https://aistudio.google.com/apikey); the default context retriever needs only the standard library. A call that cannot run yet raises `esoi.Pending` naming the exact key, install or network access (every arm that reaches a service declares `network(...)`, so an offline run, with `ESOI_OFFLINE=1`, is pending instead of attempting the call).
+A question that needs the live web (for example `what is the latest Rust version?`) uses the Search the web part (`search-the-web`), which needs a free Gemini key (`GEMINI_API_KEY`, from https://aistudio.google.com/apikey); the default context retriever needs only the standard library. A call that cannot run yet raises `esoi.Pending` naming the exact key, install or network access (every arm that reaches a service declares `network(...)`, so an offline run, with `ESOI_OFFLINE=1`, is pending instead of attempting the call).
 
 ## Why use it
 
@@ -184,7 +184,7 @@ flowchart TB
 - **Prioritization**: turns the priorities a person states or implies into scores the system can optimize, and orders three things for them with a reason for each place: the work the AI starts unasked, the asks it puts to the person (what they unblock first, no more at once than a batch limit) and the person's goals (the milestones of their solutions).
 - **Request Intake**: takes in each request once, from wherever the system listens.
 
-Every part is reached by its id, such as `hubofhubs.run("card-store", "rust")`. The full table of parts, with their research, is on [the hub map](docs/explanation/the-hub-map.md).
+Every part is reached by its id, such as `hubofhubs.run("store-and-find-cards", "rust")`. The full table of parts, with their research, is on [the hub map](docs/explanation/the-hub-map.md).
 
 ## Every id the same way
 
@@ -194,7 +194,7 @@ Every part is reached by its id, such as `hubofhubs.run("card-store", "rust")`. 
 >>> store = hubofhubs.run(CardStore)          # the typed, ready handle
 >>> store.add(Card("rust-1-91", "Rust 1.91 was released on 2025-10-30."))
 'rust-1-91'
->>> hubofhubs.run("card-store", "rust", provided={"card-store": store})
+>>> hubofhubs.run("store-and-find-cards", "rust", provided={"store-and-find-cards": store})
 [Card(id='rust-1-91', text='Rust 1.91 was released on 2025-10-30.', source='', tags=())]
 ```
 

@@ -1,8 +1,8 @@
 # science
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > science
+Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > science
 
-Part of [Awareness of the Outside and Interaction with It](../README.md)
+Part of [The World](../README.md)
 
 ### Top implementations of Bring in public science
 
@@ -21,16 +21,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[OpenAlex Keyword Search](SPECS.md#the-scienceopenalex)** | `the-science:openalex` | Searches scholarly works in OpenAlex by keyword and looks up a DOI. | [`openalex.py`](openalex.py) |  | none |
-| **[OpenAlex Semantic Search](SPECS.md#the-scienceopenalex_semantic)** | `the-science:openalex_semantic` | Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings. | [`openalex_semantic.py`](openalex_semantic.py) | selected | none |
-| **[OpenAlex Keywords, Rule Rewrite](SPECS.md#the-scienceopenalex_keywords)** | `the-science:openalex_keywords` | Cuts the question to a short keyword query by rule, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | none |
-| **[OpenAlex Keywords, Model Rewrite](SPECS.md#the-scienceopenalex_keywords_model)** | `the-science:openalex_keywords_model` | Has a cheap model write the keyword query through the model-call seat, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | [Send model calls through one path](../SPECS.md#model-plumbing) |
-| **[Semantic and Web Paper Search](SPECS.md#the-scienceopenalex_semantic_and_web)** | `the-science:openalex_semantic_and_web` | Finds papers by meaning through OpenAlex and adds a web search for what the index lacks. | [`openalex_semantic_and_web.py`](openalex_semantic_and_web.py) |  | [Search the web](../tools/web_search/README.md) |
+| **[OpenAlex Keyword Search](SPECS.md#bring-in-public-scienceopenalex)** | `bring-in-public-science:openalex` | Searches scholarly works in OpenAlex by keyword and looks up a DOI. | [`openalex.py`](openalex.py) |  | none |
+| **[OpenAlex Semantic Search](SPECS.md#bring-in-public-scienceopenalex_semantic)** | `bring-in-public-science:openalex_semantic` | Matches the question to titles and abstracts by meaning, using OpenAlex's own embeddings. | [`openalex_semantic.py`](openalex_semantic.py) | selected | none |
+| **[OpenAlex Keywords, Rule Rewrite](SPECS.md#bring-in-public-scienceopenalex_keywords)** | `bring-in-public-science:openalex_keywords` | Cuts the question to a short keyword query by rule, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | none |
+| **[OpenAlex Keywords, Model Rewrite](SPECS.md#bring-in-public-scienceopenalex_keywords_model)** | `bring-in-public-science:openalex_keywords_model` | Has a cheap model write the keyword query through the model-call seat, then runs the keyword search. | [`openalex_keywords.py`](openalex_keywords.py) |  | [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path) |
+| **[Semantic and Web Paper Search](SPECS.md#bring-in-public-scienceopenalex_semantic_and_web)** | `bring-in-public-science:openalex_semantic_and_web` | Finds papers by meaning through OpenAlex and adds a web search for what the index lacks. | [`openalex_semantic_and_web.py`](openalex_semantic_and_web.py) |  | [Search the web](../tools/web_search/README.md) |
 
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Awareness of the Outside and Interaction with It](../README.md)
+- Intent: [The World](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

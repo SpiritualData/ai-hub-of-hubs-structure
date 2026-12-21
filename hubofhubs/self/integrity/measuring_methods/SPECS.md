@@ -1,20 +1,20 @@
 # Specifications of measuring_methods
 
-**Measuring Solutions**
+**Measuring Methods**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [The Parts Working as One Whole](../../SPECS.md#self)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [The Self](../../SPECS.md#self)
 
 **Sub-intents**:
-- [built_world](built_world/SPECS.md#built_world) (Standing in for the World a Request Acts on)
+- [built_world](built_world/SPECS.md#built_world) (The Built World)
 
 ## Intent
 
 ### measuring_methods
 
-<!-- esoi-base: name=410f0617 vision_statement=78d34dd4 opportunities=873563b0 solution_coherence=ff27793c implements=8509050a artifacts=342d2299 disadvantages=ce7e8c75 advantages=c857967c description=9306c65b uses_solution_ids=5dc31e81 -->
+<!-- esoi-base: name=7b91efac vision_statement=78d34dd4 opportunities=873563b0 solution_coherence=ff27793c implements=584f0427 artifacts=342d2299 disadvantages=ce7e8c75 advantages=c857967c description=d73ab360 uses_solution_ids=937e732a -->
 
-**Name:** Measuring Solutions
+**Name:** Measuring Methods
 
 **Vision statement:** Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 
@@ -22,7 +22,7 @@
 
 **Solution coherence:** Measuring Solutions adopts, by reference to ESOI, the ways of measuring that the hub's metrics name: Measure implementations on real cases runs a metric's cases, Check promises with scripts, Check answers against labels and Check returned sets against references decide each case, Meter case resources counts what a case costs, Replay real use, Observe outcomes of results and Compare second readings read what people really asked and did, Grade public evidence pools others' results, Confirm against the parent metric holds a part to the whole it serves, Run metrics when they can change a decision bounds what a run may spend and Measure measurement quality rates a measure on a scale. Build a world for a request to act on is the hub's own measure: it builds the accounts, records and outside services a case acts on, so what a request changed can be read from the built state and judged by the scripted checks. Response Quality and Decision Check measure a piece of work and a decision with the judge and the independent checks the hub also uses to guard its answers. System integrity keeps them true to the metrics that name them.
 
-**Implements:** [system-integrity](../SPECS.md#system-integrity) (Verify system integrity)
+**Implements:** [verify-system-integrity](../SPECS.md#verify-system-integrity) (Verify system integrity)
 
 **Artifacts:**
 - [hubofhubs/self/integrity/measuring_methods/](.)
@@ -31,11 +31,11 @@
 
 **Advantages:** Every measure of the hub is found in one place, one definition per way of measuring, with each metric's own answers beside it in the metric's parameters.
 
-**Description:** The hub's measuring hierarchy, mirroring ESOI's Measuring Solutions: it adopts from ESOI each measuring solution that a metric of the hub applies, keeping the ESOI id as the local id, and holds the measuring solutions the hub defines for itself (Built World). The hub's other measuring solutions stay with the runtime parts whose code they are (Response Quality with its model judge and claim-support check, Decision Check) and are named here as the solutions this hierarchy uses.
+**Description:** The measuring solutions the hub applies. The hub's measuring hierarchy, mirroring ESOI's Measuring Solutions: it adopts from ESOI each measuring solution that a metric of the hub applies, keeping the ESOI id as the local id, and holds the measuring solutions the hub defines for itself (Built World). The hub's other measuring solutions stay with the runtime parts whose code they are (Response Quality with its model judge and claim-support check, Decision Check) and are named here as the solutions this hierarchy uses.
 
 **Uses solution ids:**
-- [response-quality](../../../intelligence/critical_thinking/response_quality/SPECS.md#response-quality) (Judge response quality)
-- [decision-check](../../../intelligence/critical_thinking/decision_check/SPECS.md#decision-check) (Check a decision with independent views)
+- [judge-response-quality](../../../intelligence/critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
+- [check-a-decision-with-independent-views](../../../intelligence/critical_thinking/decision_check/SPECS.md#check-a-decision-with-independent-views) (Check a decision with independent views)
 
 > Not filled in (add a line such as `**Solution diagram:** text` to fill one): Solution diagram.
 
@@ -55,7 +55,7 @@
 > - [parent-confirmation](#parent-confirmation) No implementation is selected yet.
 > - [when-metrics-are-run](#when-metrics-are-run) No implementation is selected yet.
 > - [measure-measurement-quality](#measure-measurement-quality) No implementation is selected yet.
-> - [built-world](#built-world): Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. Chosen now: [Standing in for the World a Request Acts on](built_world/SPECS.md#built_world) (it is the one selected).
+> - [build-a-world-for-a-request-to-act-on](#build-a-world-for-a-request-to-act-on): Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. Chosen now: [The Built World](built_world/SPECS.md#built_world) (it is the one selected).
 
 ### measurement-harness
 
@@ -345,11 +345,11 @@
 
 > Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Metric ids, Implementations, Interface name, Selected, Authoritative metric id.
 
-### built-world
+### build-a-world-for-a-request-to-act-on
 
 <!-- esoi-base: name=d42556f3 approach=e740e524 purpose=4118f389 description=e0390e23 out_of_scope=d6e82fd6 measures_of_success=7db4079d milestones=9e24a0c7 parameters=09dc2bf9 inputs=a7643654 outputs=0a960273 effects=da1d96c7 usage_notes=61437e56 application_question=fc02b407 problem_ids=dc36817f ideal_ids=9dbfb85f metric_ids=c37fc242 implementations=83c421a6 selected=83c421a6 authoritative_metric_id=c37fc242 milestones_sentence=b9cb374d -->
 
-> Chosen now: [Standing in for the World a Request Acts on](built_world/SPECS.md#built_world) (it is the one selected).
+> Chosen now: [The Built World](built_world/SPECS.md#built_world) (it is the one selected).
 
 **Name:** Build a world for a request to act on
 
@@ -400,9 +400,9 @@
 - [metric-built-world](#metric-for-build-a-world-for-a-request-to-act-on)
 
 **Implementations:**
-- [built_world](built_world/SPECS.md#built_world) (Standing in for the World a Request Acts on)
+- [built_world](built_world/SPECS.md#built_world) (The Built World)
 
-**Selected:** [built_world](built_world/SPECS.md#built_world) (Standing in for the World a Request Acts on)
+**Selected:** [built_world](built_world/SPECS.md#built_world) (The Built World)
 
 **Authoritative metric id:** [metric-built-world](#metric-for-build-a-world-for-a-request-to-act-on)
 
@@ -414,9 +414,9 @@
 
 ### Metric for Build a world for a request to act on
 
-<!-- esoi-base: purpose=7469ad67 limitations=13fd8892 cascading_conditionals=b138bf67 formula=99ce181c cascading_conditionals_when=a71a7e86 solution_ids=a5cc5c00 measuring_solution_ids=ef3edf3e parameters=f3ba60aa ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
+<!-- esoi-base: purpose=7469ad67 limitations=13fd8892 cascading_conditionals=b138bf67 formula=99ce181c cascading_conditionals_when=a71a7e86 solution_ids=92e1f051 measuring_solution_ids=ef3edf3e parameters=f3ba60aa ideal_ids=9dbfb85f parent_metric_ids=9a16955d -->
 
-**Metric id:** metric-built-world · **Measures:** [built-world](#built-world)
+**Metric id:** metric-built-world · **Measures:** [build-a-world-for-a-request-to-act-on](#build-a-world-for-a-request-to-act-on)
 
 **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
 
@@ -438,7 +438,7 @@
   - **When:** the offline cases pass: one real case runs end to end and is read by the intent owner
 
 **Solution ids:**
-- [built-world](#built-world) (Build a world for a request to act on)
+- [build-a-world-for-a-request-to-act-on](#build-a-world-for-a-request-to-act-on) (Build a world for a request to act on)
 
 **Measuring solution ids:**
 - [measurement-harness](#measurement-harness)

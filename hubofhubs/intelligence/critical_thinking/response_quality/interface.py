@@ -4,7 +4,7 @@ from typing import Any, Callable, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("response-quality", kind="event", entry="judge", example={"response": "See https://example.org/a for details.", "evidence": "https://example.org/a"})
+@solution("judge-response-quality", kind="event", entry="judge", example={"response": "See https://example.org/a for details.", "evidence": "https://example.org/a"})
 @runtime_checkable
 class ResponseJudging(typing.Protocol):
     """Judges a response against a quality profile (``QualityProfile``: named criteria with weights and targets; the default profile when none

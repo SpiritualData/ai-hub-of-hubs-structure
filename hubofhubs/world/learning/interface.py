@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("learning", kind="event", entry="stale_areas", example="2026-11-03")
+@solution("keep-recommendations-current", kind="event", entry="stale_areas", example="2026-11-03")
 @runtime_checkable
 class Staying(typing.Protocol):
     """Keeps what the hub knows current, by doing every knowledge search as a small systematic review. ``stale_areas`` names the areas of the registry whose

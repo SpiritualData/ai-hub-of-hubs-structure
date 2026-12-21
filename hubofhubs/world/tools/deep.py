@@ -247,7 +247,7 @@ FUTURE_CONTEXT_VIA_FIELD = "field"     # strict-format runner: worker fills Deep
 # runner as ``DeepRunner.write_surface`` (default ``WRITE_SURFACE_AGENT`` on ``DeepRunnerBase``, so
 # an existing third-party runner behaves exactly as today). This is what lets the orchestrator tell
 # a rung that can only edit files apart from one that changes data through a governed operation --
-# a data change made through an operation must never be satisfied by a file-editing rung standing in for one.
+# a data change made through an operation must never be satisfied by a edit-files-as-asked rung standing in for one.
 WRITE_SURFACE_FILES = "files"            # the rung can only change files on disk
 
 

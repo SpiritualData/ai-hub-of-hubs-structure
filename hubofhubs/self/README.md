@@ -1,10 +1,10 @@
-# The Parts Working as One Whole
+# The Self
 
 **Vision statement:** The parts of the AI system work together as one whole.
 
-Breadcrumb: [Top](../../esoi/README.md) > The Parts Working as One Whole
+Breadcrumb: [Top](../../esoi/README.md) > The Self
 
-This sub-intent is an implementation of the solution `the-self` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
+This sub-intent is an implementation of the solution `run-the-parts-as-one-whole` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
 Opportunities: An assembled system that checks itself, and parts that each state what they are for, are things a whole needs and rarely gets from its parts alone. Whoever builds on the hub gets them without writing the glue.
 
@@ -17,9 +17,9 @@ The Self keeps the parts of the system working as one whole. To respond to a req
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-built_seats, pending_seats, built_share = assembler(settings_and_keys=settings_and_keys)
-consumer_strings, run_findings, stale_areas, no_code_share = system_integrity(consumer_terms)
-role, contradictions = role_understanding(part_id)
+built_seats, pending_seats, built_share = assemble_the_whole_hub(settings_and_keys=settings_and_keys)
+consumer_strings, run_findings, stale_areas, no_code_share = verify_system_integrity(consumer_terms)
+role, contradictions = define_each_parts_role(part_id)
 ```
 
 ## Problems and ideals
@@ -37,7 +37,7 @@ role, contradictions = role_understanding(part_id)
 
 ## Solutions
 
-### [Assemble the whole hub](assembler/README.md) (`assembler`)
+### [Assemble the whole hub](assembler/README.md) (`assemble-the-whole-hub`)
 
 **Purpose:** Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
 
@@ -64,15 +64,15 @@ role, contradictions = role_understanding(part_id)
   - **[Best in each circumstance, with variants](../SPECS.md#hideal-best-in-circumstance-with-variants):** Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
   - **[Always current](../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
 - **Used by:** [Run the parts as one whole](../README.md)
-- **Entry call:** `hubofhubs.run("assembler", {})`
-- **Selected implementation:** **[One-Call Assembly of the Whole Hub](assembler/SPECS.md#assemblerzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
+- **Entry call:** `hubofhubs.run("assemble-the-whole-hub", {})`
+- **Selected implementation:** **[One-Call Assembly of the Whole Hub](assembler/SPECS.md#assemble-the-whole-hubzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
 - **Metric:** **[Measure implementations on real cases](assembler/SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Verify system integrity](integrity/README.md) (`system-integrity`)
+### [Verify system integrity](integrity/README.md) (`verify-system-integrity`)
 
 **Purpose:** Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
 
@@ -88,17 +88,17 @@ role, contradictions = role_understanding(part_id)
   - **[Parts forget their role](SPECS.md#hprob-parts-forget-their-role):** Parts assembled together drift: one does another part's work, hides its own failure or claims more than its evidence shows, and no part is responsible for the coherence of the whole.
 - **Ideals:**
   - **[Generic and thin](../SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Keep recommendations current](../world/learning/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness), [scripted-check](integrity/measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](integrity/measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](integrity/measuring_methods/SPECS.md#reference-set-check), [resource-metering](integrity/measuring_methods/SPECS.md#resource-metering), [real-use-replay](integrity/measuring_methods/SPECS.md#real-use-replay), [outcome-observation](integrity/measuring_methods/SPECS.md#outcome-observation), [second-reading](integrity/measuring_methods/SPECS.md#second-reading), [public-evidence](integrity/measuring_methods/SPECS.md#public-evidence), [parent-confirmation](integrity/measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](integrity/measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](integrity/measuring_methods/SPECS.md#built-world)
+- **Uses:** [Keep recommendations current](../world/learning/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness), [scripted-check](integrity/measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](integrity/measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](integrity/measuring_methods/SPECS.md#reference-set-check), [resource-metering](integrity/measuring_methods/SPECS.md#resource-metering), [real-use-replay](integrity/measuring_methods/SPECS.md#real-use-replay), [outcome-observation](integrity/measuring_methods/SPECS.md#outcome-observation), [second-reading](integrity/measuring_methods/SPECS.md#second-reading), [public-evidence](integrity/measuring_methods/SPECS.md#public-evidence), [parent-confirmation](integrity/measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](integrity/measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on)
 - **Used by:** [Run the parts as one whole](../README.md)
-- **Entry call:** `hubofhubs.run("system-integrity", ['examplevendor'])`
-- **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
-- **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
+- **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
+- **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
 - **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-solution-coherence):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (response-quality, 0.3333)]
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (judge-response-quality, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
@@ -108,7 +108,7 @@ role, contradictions = role_understanding(part_id)
   - **Measured by:**
     - **[measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality)**
 
-### [Define each part's role](role_understanding/README.md) (`role-understanding`)
+### [Define each part's role](role_understanding/README.md) (`define-each-parts-role`)
 
 **Purpose:** Give every part a role in the whole that the part and the Assembler can both read.
 
@@ -123,8 +123,8 @@ role, contradictions = role_understanding(part_id)
 - **Ideals:**
   - **[Every part knows its role](SPECS.md#hideal-every-part-knows-its-role):** Each part knows what it is for, what it hands on and what it leaves to the others.
 - **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Run the parts as one whole](../README.md)
-- **Entry call:** `hubofhubs.run("role-understanding", 'assembler')`
-- **Selected implementation:** **[Role Checked against the Part's Calls](role_understanding/SPECS.md#role-understandingchecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
+- **Entry call:** `hubofhubs.run("define-each-parts-role", 'assemble-the-whole-hub')`
+- **Selected implementation:** **[Role Checked against the Part's Calls](role_understanding/SPECS.md#define-each-parts-rolechecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
 - **Metric:** **[Measure implementations on real cases](role_understanding/SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -136,7 +136,7 @@ role, contradictions = role_understanding(part_id)
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- **[Measuring Solutions](integrity/measuring_methods/README.md)** (sub-intent): Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
+- **[Measuring Methods](integrity/measuring_methods/README.md)** (sub-intent): Every metric of the hub applies a measuring solution with its own parameters, and no measure is written twice.
 - **[Assemble the whole hub](assembler/README.md)** (solution with implementations): Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
 - **[Define each part's role](role_understanding/README.md)** (solution with implementations): Give every part a role in the whole that the part and the Assembler can both read.
 

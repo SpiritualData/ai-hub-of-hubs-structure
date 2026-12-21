@@ -1,4 +1,4 @@
-"""LabeledExamples measured on the muscle-memory case set, backed by a deterministic character n-gram search: a real, dependency-free stand-in for the
+"""LabeledExamples measured on the answer-requests-with-practiced-operations case set, backed by a deterministic character n-gram search: a real, dependency-free stand-in for the
 vector store a consumer supplies, not a model and not a simulation of one (so it carries no ``SIMULATED`` marker). It matches on shared substrings, so it
 is explicitly NOT a meaning search: what a true meaning-based (embedding) search adds over it is shown only by a consumer's own vector store, the
 ``one-real-store`` milestone (tier 3), never by this offline stage.

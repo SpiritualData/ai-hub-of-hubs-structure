@@ -9,7 +9,7 @@ def declared_for(declared: Sequence[Mapping[str, Any]], system: str) -> Sequence
     return [d for d in declared if not system or str(d.get("system") or "") == system]
 
 
-@implementation("hands", "declared_and_used")
+@implementation("make-integrations-accessible-to-the-ai", "declared_and_used")
 class DeclaredAndUsed:
     """Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a
     recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten."""
@@ -28,7 +28,7 @@ class DeclaredAndUsed:
         return rows
 
 
-@implementation("hands", "declaration_only")
+@implementation("make-integrations-accessible-to-the-ai", "declaration_only")
 class DeclarationOnly:
     """Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a
     declared integration is idle or cut off."""

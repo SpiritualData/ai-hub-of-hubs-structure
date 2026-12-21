@@ -16,8 +16,8 @@ def test_the_quickstart_runs_and_prints_the_reasons():
         exec(compile(code, "quickstart", "exec"), {"__name__": "quickstart"})
     lines = out.getvalue().splitlines()
     assert lines[0].startswith("[Card(id='a'") and "second consumer" in lines[0]
-    assert lines[1].startswith("card-store -> my-list-store (layer: consumer selections, package version ")
-    assert lines[2].startswith("card-store -> local_card_store (layer: hubofhubs default, package version ")
+    assert lines[1].startswith("store-and-find-cards -> my-list-store (layer: consumer selections, package version ")
+    assert lines[2].startswith("store-and-find-cards -> local_card_store (layer: hubofhubs default, package version ")
     assert not re.search(r"quest|qar", code, re.I)
 
 
@@ -26,7 +26,7 @@ def test_the_one_line_section_is_true():
     text = (ROOT / "docs" / "how-to" / "register-a-second-consumer.md").read_text()
     assert "hubofhubs.assemble()" in text and "arms=" in text and "environ=os.environ" not in text
     system = hubofhubs.assemble(environ={})
-    assert "card-store" in system and "vendor-model-caller" in system.pending and "model-plumbing" in system.pending      # the selected router waits for the consumer's providers
-    assert "model-plumbing" in hubofhubs.assemble(arms={"vendor-model-caller": "claude_cli"}, environ={})
-    keyed = hubofhubs.assemble(arms={"vendor-model-caller": "anthropic"}, environ={"ANTHROPIC_API_KEY": "not-a-real-key"})
-    assert "model-plumbing" in keyed and "ANTHROPIC_API_KEY" in hubofhubs.assemble(arms={"vendor-model-caller": "anthropic"}, environ={}).pending["vendor-model-caller"]
+    assert "store-and-find-cards" in system and "call-a-vendors-model" in system.pending and "send-model-calls-through-one-path" in system.pending      # the selected router waits for the consumer's providers
+    assert "send-model-calls-through-one-path" in hubofhubs.assemble(arms={"call-a-vendors-model": "claude_cli"}, environ={})
+    keyed = hubofhubs.assemble(arms={"call-a-vendors-model": "anthropic"}, environ={"ANTHROPIC_API_KEY": "not-a-real-key"})
+    assert "send-model-calls-through-one-path" in keyed and "ANTHROPIC_API_KEY" in hubofhubs.assemble(arms={"call-a-vendors-model": "anthropic"}, environ={}).pending["call-a-vendors-model"]

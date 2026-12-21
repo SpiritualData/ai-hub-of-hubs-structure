@@ -115,7 +115,7 @@ class StepWatch(LimitWatch):
                           poll_seconds=min(float(base.poll_seconds), poll_seconds), label=base.label)
 
 
-@implementation("delegated-agent-sessions", "solution_agents_native_runner")
+@implementation("delegate-work-to-agent-sessions", "solution_agents_native_runner")
 class SolutionAgentsNativeRunner(NativeToolLoopRunner):
     """One hub-framed session on the model's own tool loop with solution agents, skills, known context, a step watch and a cache-ordered frame."""
 

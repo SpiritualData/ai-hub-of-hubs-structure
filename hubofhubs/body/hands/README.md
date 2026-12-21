@@ -2,11 +2,11 @@
 
 **Purpose:** Make the integrations a system already depends on accessible to the AI and actually used.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Form and Internal Context of a System](../README.md) > Make integrations accessible to the AI
+Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Make integrations accessible to the AI
 
-Part of [The Form and Internal Context of a System](../README.md)
+Part of [The Body](../README.md)
 
-## [Make integrations accessible to the AI](README.md) (`hands`)
+## [Make integrations accessible to the AI](README.md) (`make-integrations-accessible-to-the-ai`)
 
 **Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
 
@@ -24,8 +24,8 @@ Part of [The Form and Internal Context of a System](../README.md)
   - **[Enduring integrations reach the AI](SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
   - **[Every connected app fully usable](SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - **Used by:** [Fit the hub to a system](../../README.md)
-- **Entry call:** `hubofhubs.run("hands", '')`
-- **Selected implementation:** **[Declared and Used](SPECS.md#handsdeclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
+- **Entry call:** `hubofhubs.run("make-integrations-accessible-to-the-ai", '')`
+- **Selected implementation:** **[Declared and Used](SPECS.md#make-integrations-accessible-to-the-aideclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -48,8 +48,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Declaration Only](SPECS.md#handsdeclaration_only)** | `hands:declaration_only` | Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a declared integration is idle or cut off. | [`integrations.py`](integrations.py) |  | none |
-| **[Declared and Used](SPECS.md#handsdeclared_and_used)** | `hands:declared_and_used` | Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten. | [`integrations.py`](integrations.py) | selected | none |
+| **[Declaration Only](SPECS.md#make-integrations-accessible-to-the-aideclaration_only)** | `make-integrations-accessible-to-the-ai:declaration_only` | Lists the declared integrations as the declaration gives them and checks neither reach nor use: a list a registry can print, which cannot say that a declared integration is idle or cut off. | [`integrations.py`](integrations.py) |  | none |
+| **[Declared and Used](SPECS.md#make-integrations-accessible-to-the-aideclared_and_used)** | `make-integrations-accessible-to-the-ai:declared_and_used` | Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten. | [`integrations.py`](integrations.py) | selected | none |
 
 ## Metrics
 
@@ -69,7 +69,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Form and Internal Context of a System](../README.md)
+- Intent: [The Body](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

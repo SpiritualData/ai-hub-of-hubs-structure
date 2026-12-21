@@ -1,6 +1,6 @@
 """Scores a Planner arm: for a request taken from another seat's own case set, does the first piece name the worker that seat uses (or none)?
 
-One component, one number: the share of requests routed to the right worker. The kinds are web-search questions, literature questions, coding goals, requests that
+One component, one number: the share of requests routed to the right worker. The kinds are search-the-web questions, literature questions, coding goals, requests that
 need no context and one two-step request whose pieces must each get the right worker. The rule arms make no model call; the model planner (a paid arm) is
 built with the cheapest Gemini model and runs only when asked with ``--max-calls``."""
 import sys

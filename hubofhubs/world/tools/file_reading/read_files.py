@@ -17,7 +17,7 @@ def inside(root: Path, path: str) -> Path:
     return target
 
 
-@implementation("read-files", "folder_reader")
+@implementation("read-files-within-a-folder", "folder_reader")
 class FolderReader:
     """Lists and reads the text files of one folder, never outside it."""
     REQUIRES = ()     # the local disk

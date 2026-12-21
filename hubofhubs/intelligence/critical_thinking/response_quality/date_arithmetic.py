@@ -132,7 +132,7 @@ def event_offset_errors(draft: str) -> List[str]:
     return errors
 
 
-@implementation("response-quality", "date_arithmetic")
+@implementation("judge-response-quality", "date_arithmetic")
 class DateArithmetic:
     """A response holds when each day count it states is the real distance between the dates it names."""
     REQUIRES = ()     # pure functions

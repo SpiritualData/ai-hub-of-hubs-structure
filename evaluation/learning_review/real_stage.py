@@ -16,8 +16,8 @@ def main(argv):
     from hubofhubs.api import AssemblyConfig, assemble
     import hubofhubs.world.learning.systematic_review  # noqa: F401  (declares the arm; the selection snapshot is regenerated at commit)
     size = argv[argv.index("--size") + 1] if "--size" in argv else "quick"
-    system = assemble(config=AssemblyConfig(solutions=("learning", "model-plumbing"), names={"learning": "systematic_review", "web-search": "claude_login", "vendor-model-caller": "claude_cli"}))
-    got = system["learning"].review(QUESTION, DECISION, weight=size, links=["solution:terminal-experience"], intent_id="the-world",
+    system = assemble(config=AssemblyConfig(solutions=("keep-recommendations-current", "send-model-calls-through-one-path"), names={"keep-recommendations-current": "systematic_review", "search-the-web": "claude_login", "call-a-vendors-model": "claude_cli"}))
+    got = system["keep-recommendations-current"].review(QUESTION, DECISION, weight=size, links=["solution:terminal-experience"], intent_id="bring-in-the-outside-world",
                                         criteria={"exclude_terms": ["tutorial for beginners"], "since": "2025-01-01"}, use_model=True)
     row = got["investigation"]
     print(json.dumps({k: row[k] for k in ("investigation_id", "size", "protocol_date", "sources", "found", "screened_out", "kept", "decisions", "refresh_on",

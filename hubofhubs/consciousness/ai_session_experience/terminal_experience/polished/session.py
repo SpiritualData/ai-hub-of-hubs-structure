@@ -269,7 +269,7 @@ class PolishedAttendance(Attendance):
         self.redraw()
 
 
-@implementation("terminal-session", "polished_session")
+@implementation("run-an-ai-session-in-a-terminal", "polished_session")
 class PolishedSession:
     """A full-screen terminal with the polished screen's settled rules (prompt docked at the bottom, a transcript that follows and selects, one activity row, a calm work panel and a
     run detail, queued notes, one closing line, folded warnings, a command menu, copy or stop or ask twice to quit), driven by the hub's own session contract."""

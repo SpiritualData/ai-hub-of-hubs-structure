@@ -2,11 +2,11 @@
 
 **Purpose:** Give every part a role in the whole that the part and the Assembler can both read.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Parts Working as One Whole](../README.md) > Define each part's role
+Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Define each part's role
 
-Part of [The Parts Working as One Whole](../README.md)
+Part of [The Self](../README.md)
 
-## [Define each part's role](README.md) (`role-understanding`)
+## [Define each part's role](README.md) (`define-each-parts-role`)
 
 **Approach:** State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states.
 
@@ -19,8 +19,8 @@ Part of [The Parts Working as One Whole](../README.md)
 - **Ideals:**
   - **[Every part knows its role](../SPECS.md#hideal-every-part-knows-its-role):** Each part knows what it is for, what it hands on and what it leaves to the others.
 - **Used by:** [Delegate work with its authority](../../intelligence/mind/delegation/README.md), [Run the parts as one whole](../../README.md)
-- **Entry call:** `hubofhubs.run("role-understanding", 'assembler')`
-- **Selected implementation:** **[Role Checked against the Part's Calls](SPECS.md#role-understandingchecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
+- **Entry call:** `hubofhubs.run("define-each-parts-role", 'assemble-the-whole-hub')`
+- **Selected implementation:** **[Role Checked against the Part's Calls](SPECS.md#define-each-parts-rolechecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -43,8 +43,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Role as the Record States It](SPECS.md#role-understandingrecorded_role)** | `role-understanding:recorded_role` | States a part's purpose, what it is not responsible for and who owns that, word for word from the part's own row, and says so when no record knows the part. | [`roles.py`](roles.py) |  | none |
-| **[Role Checked against the Part's Calls](SPECS.md#role-understandingchecked_role)** | `role-understanding:checked_role` | States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to. | [`roles.py`](roles.py) | selected | none |
+| **[Role as the Record States It](SPECS.md#define-each-parts-rolerecorded_role)** | `define-each-parts-role:recorded_role` | States a part's purpose, what it is not responsible for and who owns that, word for word from the part's own row, and says so when no record knows the part. | [`roles.py`](roles.py) |  | none |
+| **[Role Checked against the Part's Calls](SPECS.md#define-each-parts-rolechecked_role)** | `define-each-parts-role:checked_role` | States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to. | [`roles.py`](roles.py) | selected | none |
 
 ## Metrics
 
@@ -53,7 +53,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Parts Working as One Whole](../README.md)
+- Intent: [The Self](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

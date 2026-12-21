@@ -47,8 +47,8 @@ def test_a_fenced_reply_is_read():
     ({"needs_more": True, "reply_deliverable": True, "intent": "act"}, "clarify"),
     ({"reply_deliverable": True, "intent": "act"}, "draft"),
     ({"intent": "act"}, "act"),
-    ({"worker": "file-editing", "intent": "ask"}, "act"),
-    ({"worker": "web-search", "intent": "ask"}, "information"),
+    ({"worker": "edit-files-as-asked", "intent": "ask"}, "act"),
+    ({"worker": "search-the-web", "intent": "ask"}, "information"),
     ({}, "information"),
 ])
 def test_the_route_of_a_plan_report_is_decided_by_structure(report, route):
@@ -56,8 +56,8 @@ def test_the_route_of_a_plan_report_is_decided_by_structure(report, route):
 
 
 def test_plan_derived_calls_the_planner_and_reads_only_the_worker_that_changes_something():
-    assert PlanDerived(Planner([{"piece": "x", "tool": "file-editing"}])).route("edit it")["route"] == "act"
-    assert PlanDerived(Planner([{"piece": "x", "tool": "web-search"}])).route("what is it")["route"] == "information"
+    assert PlanDerived(Planner([{"piece": "x", "tool": "edit-files-as-asked"}])).route("edit it")["route"] == "act"
+    assert PlanDerived(Planner([{"piece": "x", "tool": "search-the-web"}])).route("what is it")["route"] == "information"
     assert PlanDerived(Planner([])).route("")["route"] == "clarify"
 
 

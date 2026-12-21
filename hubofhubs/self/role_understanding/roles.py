@@ -31,7 +31,7 @@ def calls_in(text: str) -> List[str]:
     return found
 
 
-@implementation("role-understanding", "recorded_role")
+@implementation("define-each-parts-role", "recorded_role")
 class RecordedRole:
     """The role of a part as its row in ``solutions.csv`` states it: purpose, out of scope and the solutions it hands work to (``hands_work_to`` in the result: those its implementations use). A part the records
     do not know is ``stated: False``, and an empty field stays empty. It says nothing of contradictions: the bound the checking arm has to beat."""
@@ -59,7 +59,7 @@ class RecordedRole:
         return role
 
 
-@implementation("role-understanding", "checked_role")
+@implementation("define-each-parts-role", "checked_role")
 class CheckedRole(RecordedRole):
     """The recorded role plus ``contradictions``: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution
     that its implementations do not list as one they use. The part's code is every file named in the ``filepath`` of its implementations."""

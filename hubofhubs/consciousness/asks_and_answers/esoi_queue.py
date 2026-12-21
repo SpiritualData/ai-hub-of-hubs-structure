@@ -43,7 +43,7 @@ def refuse(message: str, **more: Any) -> Dict[str, Any]:
     return {"ok": False, "status": "refused", "message": plain(message), **more}
 
 
-@implementation("asks-and-answers", "esoi_queue")
+@implementation("carry-an-ask-to-a-person-and-the-answer-back", "esoi_queue")
 class EsoiQueue:
     """Fetch, apply once and route, over ``esoi``. ``command`` starts ESOI (default ``python3 -m esoi``), ``pythonpath`` is an ESOI checkout's import path when it is not installed, ``folder``
     the project holding ``esoi.toml``, ``base_env`` the environment the program runs in (None inherits; with a ``pythonpath`` and no ``base_env`` the program is started through ``env``,

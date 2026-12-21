@@ -23,9 +23,9 @@ def test_context_intake_merges_and_names_each_source():
 
 def test_the_planner_splits_routes_and_replans_only_what_failed():
     plan = CueRouter().plan("1. Find the latest Rust version.\n2. Implement the function parse_version so that its docstring holds.")
-    assert [p["tool"] for p in plan] == ["web-search", "file-editing"] and plan[0]["sub_goal"]["goal"] == "Find the latest Rust version."
+    assert [p["tool"] for p in plan] == ["search-the-web", "edit-files-as-asked"] and plan[0]["sub_goal"]["goal"] == "Find the latest Rust version."
     assert CueRouter().plan("Thanks, that worked.")[0]["tool"] == ""
-    assert CueRouter().plan("Find papers on eye movement and native language")[0]["tool"] == "the-science"
+    assert CueRouter().plan("Find papers on eye movement and native language")[0]["tool"] == "bring-in-public-science"
     again = CueRouter().plan("Look up the latest release; then implement the function f", unmet={"failed_pieces": ["Look up the latest release"]})
     assert [p["piece"] for p in again] == ["Look up the latest release"]
     assert [p["tool"] for p in OnePiece().plan("anything at all?")] == [""]
@@ -37,7 +37,7 @@ class Tools:
 
     def use(self, category, request, cancel_check=None, authority=None):
         self.calls.append((category, request, cancel_check))
-        return type("Got", (), {"met": True, "output": "done", "error": None, "cost_usd": 0.0})() if category == "file-editing" else \
+        return type("Got", (), {"met": True, "output": "done", "error": None, "cost_usd": 0.0})() if category == "edit-files-as-asked" else \
             type("Resp", (), {"hits": [type("Hit", (), {"title": "T", "url": "https://e.org/x", "snippet": "S"})()], "answer": "found"})()
 
 
@@ -52,17 +52,17 @@ def delegate(pieces, **kwargs):
 
 
 def test_delegation_enforces_authority_budget_and_cancellation():
-    pieces = [{"piece": "search", "tool": "web-search"}, {"piece": "edit", "tool": "file-editing"}, {"piece": "think", "tool": ""}]
+    pieces = [{"piece": "search", "tool": "search-the-web"}, {"piece": "edit", "tool": "edit-files-as-asked"}, {"piece": "think", "tool": ""}]
     tools, results = delegate(pieces)                       # no declared authority: the read-only categories
     assert [r.get("refused") for r in results] == [None, "authority", None] and results[0]["items"][0]["url"] == "https://e.org/x" and len(tools.calls) == 2      # the piece with no worker and an empty view looks on the web (the second call)
-    tools, results = delegate(pieces, authority={"allow": ["web-search", "file-editing"]}, budget={"pieces": 1})
+    tools, results = delegate(pieces, authority={"allow": ["search-the-web", "edit-files-as-asked"]}, budget={"pieces": 1})
     assert [r.get("refused") for r in results] == [None, "budget", "budget"]
     stop = lambda: True
-    tools, results = delegate(pieces, authority={"allow": ["web-search"]}, cancelled=stop)
+    tools, results = delegate(pieces, authority={"allow": ["search-the-web"]}, cancelled=stop)
     assert [r.get("refused") for r in results] == ["cancelled"] * 3 and tools.calls == []
     tools, results = delegate([pieces[0]], cancelled=lambda: False)
     assert tools.calls[0][2] is not None                    # the stop hook is handed through Tools
-    tools, results = delegate([{"piece": "lit", "tool": "the-science"}])
+    tools, results = delegate([{"piece": "lit", "tool": "bring-in-public-science"}])
     assert results[0]["text"] == "a paper" and results[0]["met"] is True
 
 
@@ -70,9 +70,9 @@ def test_a_failing_worker_is_a_result_not_a_crash():
     class Broken(Tools):
         def use(self, category, request, cancel_check=None, authority=None):
             raise RuntimeError("down")
-    results = ToTools(Broken(), Science()).delegate([{"piece": "edit", "tool": "file-editing"}], authority={"allow": ["file-editing"]})
+    results = ToTools(Broken(), Science()).delegate([{"piece": "edit", "tool": "edit-files-as-asked"}], authority={"allow": ["edit-files-as-asked"]})
     assert results[0]["error"] == "RuntimeError: down"                      # the answer depends on an edit, so its failure is an error
-    results = ToTools(Broken(), Science()).delegate([{"piece": "search", "tool": "web-search"}])
+    results = ToTools(Broken(), Science()).delegate([{"piece": "search", "tool": "search-the-web"}])
     assert "error" not in results[0] and results[0]["unavailable"] == "web search"      # a search only enriches: it is said, and never fails the answer
 
 
@@ -105,9 +105,9 @@ def test_tools_refuses_data_outside_the_data_scope_of_the_authority(tmp_path):
             return {"n.txt": "note"}
 
     tools = ToolsComposition.__new__(ToolsComposition)
-    tools.parts = {"read-files": Reader()}
+    tools.parts = {"read-files-within-a-folder": Reader()}
     mine = {"data_scope": ["ana"]}
-    assert tools.use("read-files", {"root": str(tmp_path), "owner": "ana"}, authority=mine) == {"n.txt": "note"}
+    assert tools.use("read-files-within-a-folder", {"root": str(tmp_path), "owner": "ana"}, authority=mine) == {"n.txt": "note"}
     import pytest
     with pytest.raises(PermissionError, match="outside the data scope"):
-        tools.use("read-files", {"root": str(tmp_path), "owner": "bo"}, authority=mine)
+        tools.use("read-files-within-a-folder", {"root": str(tmp_path), "owner": "bo"}, authority=mine)

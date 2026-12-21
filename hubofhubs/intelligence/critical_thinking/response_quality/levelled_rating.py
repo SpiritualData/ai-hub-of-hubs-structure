@@ -180,7 +180,7 @@ def scored(ratings: Sequence[Mapping], questions: Sequence[Mapping], scale: Mapp
     return {"score": score, "passes": bool(passes)}
 
 
-@implementation("response-quality", "levelled_rating")
+@implementation("judge-response-quality", "levelled_rating")
 class LevelledRating:
     """A model rates the work against named questions on a stated scale, one level and one quoted reason per area. See the module text."""
     REQUIRES = ()     # the model comes through Model Plumbing

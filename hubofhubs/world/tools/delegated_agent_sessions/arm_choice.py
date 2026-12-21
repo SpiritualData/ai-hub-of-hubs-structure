@@ -35,7 +35,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from hubofhubs.world.tools.delegated_agent_sessions import providers
 
-SOLUTION = "delegated-agent-sessions"
+SOLUTION = "delegate-work-to-agent-sessions"
 METRIC = "metric-delegated-agent-sessions"
 COMPONENT = "agent_sessions"
 #: kinds of work measured on a metric of their own: {difficulty: (metric id, component)}. A consumer that knows a run's difficulty asks

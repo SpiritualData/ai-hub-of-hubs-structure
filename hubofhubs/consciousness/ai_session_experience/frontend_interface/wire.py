@@ -119,7 +119,7 @@ def snapshot_of(events: Sequence[Any], controls: Sequence[Any] = (), structure: 
     return out
 
 
-@implementation("frontend-interface", "json_wire")
+@implementation("connect-a-frontend-to-an-ai-session", "json_wire")
 class JsonWire:
     """The contract's own dict forms, folded into one JSON-ready picture of the session."""
     REQUIRES = ()

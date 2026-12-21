@@ -20,7 +20,7 @@ def kind_of(path: str) -> str:
     return os.path.splitext(path)[1].lower()
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorkind")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorkind")
 class Bm25CappedOutlineFloorKind(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, silence floor, cap, rare named files and outline fill) with the floor a unit
     must reach to be shown learned per file kind: the silence floor's own rule (``silent.best_floor``) applied to the ranking restricted to that

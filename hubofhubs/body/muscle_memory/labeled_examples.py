@@ -79,7 +79,7 @@ def labelled_search(search: Callable[[str, int], Sequence[Mapping[str, Any]]]) -
     return labelled
 
 
-@implementation("muscle-memory", "labeled_examples")
+@implementation("answer-requests-with-practiced-operations", "labeled_examples")
 class LabeledExamples:
     """``search(request, k)`` is supplied by the consumer (its own vector store) and returns hits as ``{"operation", "example", "score"}`` (``score`` in
     0..1, higher is closer). ``recall`` ranks through an Example Matching arm, ``ranking`` (default ``VotedExamples``, the selected arm: an operation ranks by the mean of its best

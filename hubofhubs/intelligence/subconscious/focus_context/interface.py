@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.intelligence.subconscious.focus_context.brief import FocusContext
 
 
-@solution("focus-context", kind="event", entry="gather", example={"request": "what do my notes say about tomatoes?", "focus": "garden", "notes": [
+@solution("start-from-the-persons-focus", kind="event", entry="gather", example={"request": "what do my notes say about tomatoes?", "focus": "garden", "notes": [
     {"id": "n1", "title": "Tomatoes", "text": "Plant tomatoes after the last frost.", "affinity_tags": ["focus:garden"]}]})
 @runtime_checkable
 class FocusContexting(typing.Protocol):

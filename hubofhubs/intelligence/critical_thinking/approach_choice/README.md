@@ -1,19 +1,19 @@
 # Choose approaches by likelihood
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Choose approaches by likelihood
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Choose approaches by likelihood
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Choose approaches by likelihood](README.md) (`approach-choice`)
+## [Choose approaches by likelihood](README.md) (`choose-approaches-by-likelihood`)
 
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

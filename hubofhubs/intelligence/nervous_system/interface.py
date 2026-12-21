@@ -4,7 +4,7 @@ from typing import Any, Collection, Mapping, Optional, runtime_checkable
 from esoi import solution
 
 
-@solution("nervous-system", kind="event", entry="watch", example="delete the old backup folder")
+@solution("signal-risks-before-risky-steps", kind="event", entry="watch", example="delete the old backup folder")
 @runtime_checkable
 class RiskWatching(typing.Protocol):
     """Watches a run through a cheap digest and sends a risk report: the top risk signals, each a ``RiskSignal`` (risk class, severity none, low, medium or high, and the reason), most important for the person first

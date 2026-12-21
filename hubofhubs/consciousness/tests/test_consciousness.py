@@ -4,17 +4,17 @@ from hubofhubs.consciousness.representatives.representatives import DeclaredAuth
 
 
 def test_a_declared_person_keeps_their_authority_and_an_undeclared_person_gets_the_least():
-    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["web-search", "file-editing"], "data_scope": ["team"]}, "preferences": {"tone": "brief"}}})
+    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["search-the-web", "edit-files-as-asked"], "data_scope": ["team"]}, "preferences": {"tone": "brief"}}})
     ana = arm.represent("ana")
-    assert ana["authority"]["allow"] == ["web-search", "file-editing"] and ana["authority"]["data_scope"] == ["ana", "team"] and ana["preferences"] == {"tone": "brief"}
+    assert ana["authority"]["allow"] == ["search-the-web", "edit-files-as-asked"] and ana["authority"]["data_scope"] == ["ana", "team"] and ana["preferences"] == {"tone": "brief"}
     bo = arm.represent("bo")
-    assert bo["authority"]["allow"] == ["web-search", "the-science"] and bo["authority"]["data_scope"] == ["bo"] and bo["authority"]["person"] == "bo"
+    assert bo["authority"]["allow"] == ["search-the-web", "bring-in-public-science"] and bo["authority"]["data_scope"] == ["bo"] and bo["authority"]["person"] == "bo"
     nobody = arm.represent("")
     assert nobody["authority"]["data_scope"] == []
 
 
 def test_a_character_with_no_person_is_its_own_identity_and_never_reaches_past_its_asker():
-    arm = DeclaredAuthority({"batman": {"character": True, "authority": {"allow": ["web-search"], "data_scope": ["ana", "bo"]}, "preferences": {"voice": "gruff"}},
+    arm = DeclaredAuthority({"batman": {"character": True, "authority": {"allow": ["search-the-web"], "data_scope": ["ana", "bo"]}, "preferences": {"voice": "gruff"}},
                              "bailey": {"person": "ana", "authority": {"data_scope": ["team"]}}})
     batman = arm.represent("batman")
     assert batman["representative"] == "batman" and batman["person"] == "" and batman["preferences"] == {"voice": "gruff"}
@@ -47,19 +47,19 @@ def test_a_flow_that_stopped_is_always_asked_about():
 
 def test_the_consciousness_flow_carries_a_declared_persons_authority():
     from hubofhubs.consciousness.flow import ConsciousnessComposition
-    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["web-search", "file-editing"], "data_scope": ["team"]}, "preferences": {"tone": "brief"}}})
+    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["search-the-web", "edit-files-as-asked"], "data_scope": ["team"]}, "preferences": {"tone": "brief"}}})
     class Priorities:
         def prioritize(self, person: str = "", **kwargs):
             return []
     flow = ConsciousnessComposition(arm, Priorities(), None, None, None, None)
     carried = flow.represent("ana")["representative"]
-    assert carried["authority"]["allow"] == ["web-search", "file-editing"] and carried["authority"]["data_scope"] == ["ana", "team"] and carried["preferences"] == {"tone": "brief"}
+    assert carried["authority"]["allow"] == ["search-the-web", "edit-files-as-asked"] and carried["authority"]["data_scope"] == ["ana", "team"] and carried["preferences"] == {"tone": "brief"}
 
 
 def test_a_request_with_no_representative_gets_the_default_one_with_the_least_authority():
-    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["file-editing"], "data_scope": ["team"]}}})
+    arm = DeclaredAuthority({"ana": {"authority": {"allow": ["edit-files-as-asked"], "data_scope": ["team"]}}})
     nobody = arm.represent("", "ana")
     assert nobody["representative"] == "general-assistant" and nobody["name"] == "General assistant" and nobody["default"] is True
-    assert nobody["person"] == "" and nobody["authority"]["allow"] == ["web-search", "the-science"] and nobody["authority"]["data_scope"] == ["ana"]
+    assert nobody["person"] == "" and nobody["authority"]["allow"] == ["search-the-web", "bring-in-public-science"] and nobody["authority"]["data_scope"] == ["ana"]
     assert arm.represent("", "")["authority"]["data_scope"] == []                       # no asker, no one's data
     assert arm.represent("ana")["default"] is False and arm.represent("ana")["name"] == "ana"

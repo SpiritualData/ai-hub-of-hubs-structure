@@ -18,7 +18,7 @@ def opening_line(text: str) -> str:
     return ""
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorself")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorself")
 class Bm25CappedOutlineFloorSelf(Bm25CappedOutlineFloorKind):
     """``bm25_capped_outline_floorkind`` where a corpus with fewer labelled past changes than the silence floor needs, which the parent never
     silences, learns its floor by the silence floor's own rule (``silent.best_floor``) with the opening line of each of its files (the newest

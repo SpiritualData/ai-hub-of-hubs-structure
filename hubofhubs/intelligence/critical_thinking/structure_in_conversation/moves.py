@@ -202,7 +202,7 @@ def build_offer(move: str, records: Mapping[str, Any], solution_id: str, block: 
     return {"key": key, "pieces": pieces, "edits": edits}
 
 
-@implementation("structure-in-conversation", "none")
+@implementation("ground-conversations-in-structure", "none")
 class NoStructure:
     """The baseline: a reply makes no structure move, whatever the turn, so it has no block and no offer."""
     REQUIRES = ()
@@ -211,7 +211,7 @@ class NoStructure:
         return {"move": "none", "block": None, "offer": None}
 
 
-@implementation("structure-in-conversation", "structure_move")
+@implementation("ground-conversations-in-structure", "structure_move")
 class StructureMove:
     """Builds the block the move calls for from the records first and the draft for what is missing, and at most one offer that keeps the missing pieces; a move
     of ``none`` (or one it does not know) leaves the reply plain."""

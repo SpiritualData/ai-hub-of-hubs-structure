@@ -1,10 +1,10 @@
-# Adapting to the Humans the System Works with
+# Consciousness
 
 **Vision statement:** The AI system works in alignment with the humans it serves.
 
-Breadcrumb: [Top](../../esoi/README.md) > Adapting to the Humans the System Works with
+Breadcrumb: [Top](../../esoi/README.md) > Consciousness
 
-This sub-intent is an implementation of the solution `the-consciousness` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
+This sub-intent is an implementation of the solution `align-with-the-people-served` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
 Opportunities: Learning when to ask, per person, ordering what reaches the person so their scarce attention goes to what unblocks the most work, and translating priorities that are only implied, are opportunities beyond any risk watch: the same step may need a question for one person and none for another. Feedback can then change specs and metrics without a person repeating a correction.
 
@@ -17,14 +17,14 @@ Consciousness is where the system adapts to the humans and policies it works for
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-structure_view, frontend_data, structure_lines, exit_code = ai_session_experience(session_events, controls, esoi_records, line_width=line_width, prompt_text=prompt_text, open_solution_ids=open_solution_ids)
-result = asks_and_answers(..., command=command, pythonpath=pythonpath, folder=folder, timeout=timeout, runner=runner, answers=answers, classifier=classifier)
-is_correction, proposed_change, attributed_solution, neutral_case, grouped_mistakes, landing_places = feedback_learning(person_feedback, stated_correction, mistake_record, noticing_kind, candidate_solutions, private_terms)
-decision, report_decision, person_needed, question, ask_policy = judgment_calls(risk_signal, risk_report, handled_classes, person, finished_work, standing, asks, ask)
-ordered_items, held_back_items, quality_profile_weights = prioritization(person, request, items, stated_preferences, item_kind=item_kind, ask_batch_size=ask_batch_size, time=time)
-representative_profile = representatives(representative_id, asking_person)
-requests = request_intake(sources, person)
-cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cast_size, seed=seed)
+structure_view, frontend_data, structure_lines, exit_code = work_with_the_ai_during_a_session(session_events, controls, esoi_records, line_width=line_width, prompt_text=prompt_text, open_solution_ids=open_solution_ids)
+result = carry_an_ask_to_a_person_and_the_answer_back(..., command=command, pythonpath=pythonpath, folder=folder, timeout=timeout, runner=runner, answers=answers, classifier=classifier)
+is_correction, proposed_change, attributed_solution, neutral_case, grouped_mistakes, landing_places = learn_from_feedback(person_feedback, stated_correction, mistake_record, noticing_kind, candidate_solutions, private_terms)
+decision, report_decision, person_needed, question, ask_policy = decide_when_to_ask_a_person(risk_signal, risk_report, handled_classes, person, finished_work, standing, asks, ask)
+ordered_items, held_back_items, quality_profile_weights = prioritize_what_competes_for_attention(person, request, items, stated_preferences, item_kind=item_kind, ask_batch_size=ask_batch_size, time=time)
+representative_profile = act_as_a_representative(representative_id, asking_person)
+requests = take_in_requests_once(sources, person)
+cast, answers = simulate_people_for_measurement(person_kind, real_examples, task, cast_size=cast_size, seed=seed)
 ```
 
 ## Problems and ideals
@@ -59,7 +59,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 
 ## Solutions
 
-### [Work with the AI during a session](SPECS.md#ai-session-experience) (`ai-session-experience`)
+### [Work with the AI during a session](SPECS.md#work-with-the-ai-during-a-session) (`work-with-the-ai-during-a-session`)
 
 **Purpose:** Let a person watch, steer, stop and resume the AI while it works, and understand and trust what it did, on any surface and with any harness.
 
@@ -75,14 +75,14 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
   - **[Work with the AI while it works](SPECS.md#hideal-a-person-can-work-with-the-ai-while-it-works):** A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness.
 - **Uses:** [Connect a frontend to an AI session](ai_session_experience/frontend_interface/README.md), [Show which solutions the AI works on](ai_session_experience/structure_in_view/README.md), [Run an AI session in a terminal](ai_session_experience/terminal_experience/README.md)
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("ai-session-experience", ...)`
-- **Selected implementation:** **Working with the AI While It Works:** Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
+- **Entry call:** `hubofhubs.run("work-with-the-ai-during-a-session", ...)`
+- **Selected implementation:** **AI Session Experience:** Working with the AI while it works. Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-work-with-the-ai-during-a-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Carry an ask to a person and the answer back](asks_and_answers/README.md) (`asks-and-answers`)
+### [Carry an ask to a person and the answer back](asks_and_answers/README.md) (`carry-an-ask-to-a-person-and-the-answer-back`)
 
 **Purpose:** Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 
@@ -97,8 +97,8 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Ideals:**
   - **[A decision reaches the person and is applied once](asks_and_answers/SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("asks-and-answers", {'person': 'person-1'})`
-- **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#asks-and-answersesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+- **Entry call:** `hubofhubs.run("carry-an-ask-to-a-person-and-the-answer-back", {'person': 'person-1'})`
+- **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-backesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
 - **Metric:** **[Measure implementations on real cases](asks_and_answers/SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -106,7 +106,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Learn from feedback](feedback_learning/README.md) (`feedback-learning`)
+### [Learn from feedback](feedback_learning/README.md) (`learn-from-feedback`)
 
 **Purpose:** Make what went wrong once change behaviour afterwards.
 
@@ -122,10 +122,10 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Ideals:**
   - **[Feedback changes behaviour](SPECS.md#hideal-feedback-changes-behaviour):** A correction given once is followed afterwards, for the person who gave it.
   - **[Shared, measured judgement](../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../world/SPECS.md#model-plumbing)
+- **Uses:** [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path)
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("feedback-learning", {'person': '', 'feedback': {}})`
-- **Selected implementation:** **[Scoped Record Edit](feedback_learning/SPECS.md#feedback-learningscoped_record_edit):** A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would change behaviour for someone on a misreading. A turn reported as handled badly (structured signals: unmet goal, error, empty reply, work pushed back to the person, unhappy follow-up) becomes one proposed new case for a dataset of badly handled inputs, for a person to prioritise.
+- **Entry call:** `hubofhubs.run("learn-from-feedback", {'person': '', 'feedback': {}})`
+- **Selected implementation:** **[Scoped Record Edit](feedback_learning/SPECS.md#learn-from-feedbackscoped_record_edit):** A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would change behaviour for someone on a misreading. A turn reported as handled badly (structured signals: unmet goal, error, empty reply, work pushed back to the person, unhappy follow-up) becomes one proposed new case for a dataset of badly handled inputs, for a person to prioritise.
 - **Metric:** **[Measure implementations on real cases](feedback_learning/SPECS.md#metric-for-learn-from-feedback):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -133,7 +133,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Decide when to ask a person](judgment_calls/README.md) (`judgment-calls`)
+### [Decide when to ask a person](judgment_calls/README.md) (`decide-when-to-ask-a-person`)
 
 **Purpose:** Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 
@@ -148,9 +148,9 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Ideals:**
   - **[Asked only when wanted](SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
   - **[Risk and asking never disagree](SPECS.md#hideal-one-signal-contract):** How risky a step is and whether a person is asked about it never disagree, and a person's correction changes both at once.
-- **Used by:** [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Plan and respond to a request](../intelligence/SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})`
-- **Selected implementation:** **[Per-Person Severity Policy](judgment_calls/SPECS.md#judgment-callsseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
+- **Used by:** [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("decide-when-to-ask-a-person", {'signal': {'signal': 'proceed'}, 'person': ''})`
+- **Selected implementation:** **[Per-Person Severity Policy](judgment_calls/SPECS.md#decide-when-to-ask-a-personseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
 - **Metric:** **[Measure implementations on real cases](judgment_calls/SPECS.md#metric-for-decide-when-to-ask-a-person):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -158,7 +158,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Prioritize what competes for attention](prioritization/README.md) (`prioritization`)
+### [Prioritize what competes for attention](prioritization/README.md) (`prioritize-what-competes-for-attention`)
 
 **Purpose:** Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
 
@@ -177,9 +177,9 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
   - **[Effort follows what the person cares about](prioritization/SPECS.md#hideal-implied-priorities-reach-esoi):** The system's effort follows what the person cares about most, including what they only imply.
   - **[A person's attention goes to what frees the most work](prioritization/SPECS.md#hideal-scarce-attention-goes-to-what-unblocks-most):** A person's attention is scarce, so the AI puts first in front of them the question whose answer frees the most work, and no more at once than they welcome.
   - **[The AI knows which goals matter most](prioritization/SPECS.md#hideal-the-ai-knows-which-goals-matter-most):** The AI knows which of a person's goals matters most to them, and why, from what they stated, how they reacted, deadlines and what depends on what.
-- **Used by:** [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Keep working toward what matters beyond the request](../intelligence/SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("prioritization", ...)`
-- **Selected implementation:** **[Stated and Carried Fields](prioritization/SPECS.md#prioritizationstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
+- **Used by:** [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Keep working toward what matters beyond the request](../intelligence/SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("prioritize-what-competes-for-attention", ...)`
+- **Selected implementation:** **[Stated and Carried Fields](prioritization/SPECS.md#prioritize-what-competes-for-attentionstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
 - **Metric:** **[Measure implementations on real cases](prioritization/SPECS.md#metric-for-prioritize-what-competes-for-attention):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -187,7 +187,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Act as a representative](representatives/README.md) (`representatives`)
+### [Act as a representative](representatives/README.md) (`act-as-a-representative`)
 
 **Purpose:** Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 
@@ -208,15 +208,15 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
   - **[One continuous representative](SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
   - **[Shared, measured judgement](../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("representatives", '')`
-- **Selected implementation:** **[Declared Authority](representatives/SPECS.md#representativesdeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
+- **Entry call:** `hubofhubs.run("act-as-a-representative", '')`
+- **Selected implementation:** **[Declared Authority](representatives/SPECS.md#act-as-a-representativedeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
 - **Metric:** **[Measure implementations on real cases](representatives/SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Take in requests once](request_intake/README.md) (`request-intake`)
+### [Take in requests once](request_intake/README.md) (`take-in-requests-once`)
 
 **Purpose:** Take in every request a person makes, once, from wherever the system listens.
 
@@ -232,15 +232,15 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
   - **[Every request taken in once](SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
 - **Uses:** [Declare and read request sources](../body/intake_sources/README.md)
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("request-intake", {'person': ''})`
-- **Selected implementation:** **[Every Declared Source](request_intake/SPECS.md#request-intakeevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
+- **Entry call:** `hubofhubs.run("take-in-requests-once", {'person': ''})`
+- **Selected implementation:** **[Every Declared Source](request_intake/SPECS.md#take-in-requests-onceevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
 - **Metric:** **[Measure implementations on real cases](request_intake/SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Simulate people for measurement](simulated_people/README.md) (`simulated-people`)
+### [Simulate people for measurement](simulated_people/README.md) (`simulate-people-for-measurement`)
 
 **Purpose:** Stand in for the people a measurement needs when the real ones cannot be asked.
 
@@ -256,10 +256,10 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 - **Ideals:**
   - **[Present people](simulated_people/SPECS.md#hideal-present-people):** A measurement that concerns people is only as true as the people present in it, and people simulated honestly are present enough to learn from before real ones are asked.
   - **[Shared, measured judgement](../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../world/SPECS.md#model-plumbing)
+- **Uses:** [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path)
 - **Used by:** [Align with the people served](../README.md)
-- **Entry call:** `hubofhubs.run("simulated-people", ...)`
-- **Selected implementation:** **[Cast Spread over Stated Differences](simulated_people/SPECS.md#simulated-peopleattribute_grid_cast):** Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given.
+- **Entry call:** `hubofhubs.run("simulate-people-for-measurement", ...)`
+- **Selected implementation:** **[Cast Spread over Stated Differences](simulated_people/SPECS.md#simulate-people-for-measurementattribute_grid_cast):** Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given.
 - **Metric:** **[Measure implementations on real cases](simulated_people/SPECS.md#metric-for-simulate-people-for-measurement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -272,7 +272,7 @@ cast, answers = simulated_people(person_kind, real_examples, task, cast_size=cas
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
-- **[Working with the AI While It Works](ai_session_experience/README.md)** (sub-intent): A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
+- **[AI Session Experience](ai_session_experience/README.md)** (sub-intent): A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
 - **[Carry an ask to a person and the answer back](asks_and_answers/README.md)** (solution with implementations): Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 - **[Learn from feedback](feedback_learning/README.md)** (solution with implementations): Make what went wrong once change behaviour afterwards.
 - **[Decide when to ask a person](judgment_calls/README.md)** (solution with implementations): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).

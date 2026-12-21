@@ -20,7 +20,7 @@ def build(meter):
             before = Path.cwd()
             os.chdir(work)
             try:
-                result = hubofhubs.run("the-self", {"request": args["request"], "person": ""}, environ={"PATH": os.environ.get("PATH", "")})
+                result = hubofhubs.run("run-the-parts-as-one-whole", {"request": args["request"], "person": ""}, environ={"PATH": os.environ.get("PATH", "")})
             finally:
                 os.chdir(before)
         steps = list(steps_of(result.steps))

@@ -229,7 +229,7 @@ def flatten(tree: Sequence[Mapping[str, Any]]) -> List[Mapping[str, Any]]:
     return out
 
 
-@implementation("structure-in-view", "event_tree")
+@implementation("show-which-solutions-the-ai-works-on", "event_tree")
 class EventTree:
     """The agents of the session arranged by the solution each works on, with the records read only for what is expanded."""
     REQUIRES = ()

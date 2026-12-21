@@ -37,7 +37,7 @@ def scale(values: Dict[int, float]) -> Dict[int, float]:
     return {i: (v - low) / span for i, v in values.items()}
 
 
-@implementation("context-retriever", "hybrid_rrf")
+@implementation("retrieve-context-within-a-token-budget", "hybrid_rrf")
 class HybridRrf(Retriever):
     """BM25F and the dense arm fused by reciprocal rank (k = 60): a unit either one ranks well comes up, one both rank well comes first."""
     REQUIRES = (needs.FASTEMBED_LOCAL, needs.FASTEMBED_MODEL, needs.NUMPY)
@@ -62,7 +62,7 @@ class HybridRrf(Retriever):
 CONVEX_WEIGHT = 0.7     # written before any score: the exact-word ranking counts more because the body index is the selected arm; not fitted
 
 
-@implementation("context-retriever", "hybrid_convex")
+@implementation("retrieve-context-within-a-token-budget", "hybrid_convex")
 class HybridConvex(HybridRrf):
     """Convex combination of the min-max scaled body BM25 scores and the scaled dense scores (0.7 and 0.3, fixed before scoring): keeps the
     size of a strong keyword match that rank fusion throws away."""
@@ -121,7 +121,7 @@ class Candidates:
                 math.log(u.tokens) / math.log(2000), 1.0 if u.header else 0.0])
 
 
-@implementation("context-retriever", "feature_rerank")
+@implementation("retrieve-context-within-a-token-budget", "feature_rerank")
 class FeatureRerank(Retriever):
     """The top 100 of the hybrid reranked by a fixed linear combination of eleven local features (fused rank, BM25, cosine, term cover, name
     and path matches, import and co-change neighbours of the best hits, recency, length), written before scoring."""
@@ -147,7 +147,7 @@ class FeatureRerank(Retriever):
         return self.hybrid.index_bytes()
 
 
-@implementation("context-retriever", "feature_rerank_no_priors")
+@implementation("retrieve-context-within-a-token-budget", "feature_rerank_no_priors")
 class FeatureRerankNoPriors(FeatureRerank):
     """The same reranker with the link, co-change and recency features switched off: the ablation of the non-text priors."""
     weights = RERANK_WEIGHTS[:6] + (0.0, 0.0, 0.0) + RERANK_WEIGHTS[9:]

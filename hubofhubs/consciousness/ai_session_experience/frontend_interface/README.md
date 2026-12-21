@@ -2,11 +2,11 @@
 
 **Purpose:** Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Adapting to the Humans the System Works with](../../README.md) > [Working with the AI While It Works](../README.md) > Connect a frontend to an AI session
+Breadcrumb: [Top](../../../../esoi/README.md) > [Consciousness](../../README.md) > [AI Session Experience](../README.md) > Connect a frontend to an AI session
 
-Part of [Working with the AI While It Works](../README.md)
+Part of [AI Session Experience](../README.md)
 
-## [Connect a frontend to an AI session](README.md) (`frontend-interface`)
+## [Connect a frontend to an AI session](README.md) (`connect-a-frontend-to-an-ai-session`)
 
 **Approach:** Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.
 
@@ -18,9 +18,9 @@ Part of [Working with the AI While It Works](../README.md)
   - **[A separate frontend cannot draw the AI session](SPECS.md#hprob-a-separate-frontend-cannot-draw-the-ai-session):** A web or mobile frontend that is not the terminal cannot show a session: the harness events and controls are Python objects, and each consumer's backend invents its own wire, so each screen drops cost, helpers, changed files, the acknowledgement of a steer or the pending question, or carries terminal wording it cannot draw.
 - **Ideals:**
   - **[Any frontend draws the session from plain data](SPECS.md#hideal-any-frontend-draws-the-session-from-plain-data):** Any frontend can draw, steer and approve an AI session from plain data that names no harness and no terminal.
-- **Used by:** [Work with the AI during a session](../../SPECS.md#ai-session-experience)
-- **Entry call:** `hubofhubs.run("frontend-interface", ...)`
-- **Selected implementation:** **[Plain JSON Picture of the Session](SPECS.md#frontend-interfacejson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
+- **Used by:** [Work with the AI during a session](../../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("connect-a-frontend-to-an-ai-session", ...)`
+- **Selected implementation:** **[Plain JSON Picture of the Session](SPECS.md#connect-a-frontend-to-an-ai-sessionjson_wire):** The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-connect-a-frontend-to-an-ai-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -42,8 +42,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Plain JSON Picture of the Session](SPECS.md#frontend-interfacejson_wire)** | `frontend-interface:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`wire.py`](wire.py) | selected | none |
-| **[Event Deltas for a Live Stream (not built)](SPECS.md#frontend-interfaceevent_deltas)** | `frontend-interface:event_deltas` | Would send each event once as it happens with the change it makes to the picture, so a live page redraws only what changed. | no code yet |  | none |
+| **[Plain JSON Picture of the Session](SPECS.md#connect-a-frontend-to-an-ai-sessionjson_wire)** | `connect-a-frontend-to-an-ai-session:json_wire` | The contract's own dict forms for each event and control, and one snapshot folded from the events and controls: status, goal, what the work serves, latest of each step, helpers with parent and solution, cost, files changed, messages with taken-up marks, the open question, the outcome. An unknown event type is kept apart and never stops the picture. | [`wire.py`](wire.py) | selected | none |
+| **[Event Deltas for a Live Stream (not built)](SPECS.md#connect-a-frontend-to-an-ai-sessionevent_deltas)** | `connect-a-frontend-to-an-ai-session:event_deltas` | Would send each event once as it happens with the change it makes to the picture, so a live page redraws only what changed. | no code yet |  | none |
 
 ## Metrics
 
@@ -60,7 +60,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Working with the AI While It Works](../README.md)
+- Intent: [AI Session Experience](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

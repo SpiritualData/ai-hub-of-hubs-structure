@@ -55,17 +55,17 @@ schedules = [
 waiting = [{"id": "ask-7", "kind": "ask", "request": "send the board the numbers", "asked_at": "2026-07-10T09:00:00Z"}]
 now = "2026-07-12T09:00:00Z"
 
-system = assemble(provided={"intake-sources": ProductEvents()})
-events = system["intake-sources"].pull("product-events")
+system = assemble(provided={"declare-and-read-request-sources": ProductEvents()})
+events = system["declare-and-read-request-sources"].pull("product-events")
 print([e["source"] for e in events])
 
 kinds = Stated(kind_order=("ask",)).__dict__      # what the person said: asks first
-work = system["the-intelligence"].proactive(schedules, now, person="ana", candidates=waiting, stated=kinds, events=events)
+work = system["turn-a-request-into-a-response"].proactive(schedules, now, person="ana", candidates=waiting, stated=kinds, events=events)
 for item in work:
     print(item["rank"], item["schedule"], item["kind"], "|", item["priority_reason"])
 
 stated = Stated(kind_order=("ask",), not_before={"weekly-report": "2026-07-13T00:00:00Z"}).__dict__
-later = system["the-intelligence"].proactive(schedules, now, person="ana", candidates=waiting, stated=stated, events=events)
+later = system["turn-a-request-into-a-response"].proactive(schedules, now, person="ana", candidates=waiting, stated=stated, events=events)
 print(ordered_ids([{"id": t["schedule"]} for t in later]))
 print(len(attach_events(schedules, events)[2]["events"]))
 ```
@@ -73,7 +73,7 @@ print(len(attach_events(schedules, events)[2]["events"]))
 It prints the source of the pulled event, then the work in order (the open ask first because the person's kind order puts asks first, then the schedules by nearest deadline, the reactive schedule last), then the
 order when the person said the weekly report must wait (it is held back), then the number of events attached.
 
-To run the work too, call `system["the-self"].act_unasked(schedules, now, person="ana", candidates=waiting, events=events)`: it responds to each trigger, in
+To run the work too, call `system["run-the-parts-as-one-whole"].act_unasked(schedules, now, person="ana", candidates=waiting, events=events)`: it responds to each trigger, in
 this order, as a request through the whole hub (that needs a model key, see the tutorial).
 
 ## The asks you put to the person, and the person's goals
@@ -92,7 +92,7 @@ asks = [
     {"id": "typo", "severity": "none"},
     {"id": "name", "severity": "medium", "reason": "pick a name", "unblocks": ["draft"]},
 ]
-put = system["the-consciousness"].order_asks(asks, "ana", batch_limit=2, now=now)
+put = system["align-with-the-people-served"].order_asks(asks, "ana", batch_limit=2, now=now)
 print([a["id"] for a in put["asks"]], [h["id"] for h in put["held"]], [n["id"] for n in put["not_asked"]])
 
 milestones = [
@@ -101,14 +101,14 @@ milestones = [
     {"id": "polish", "kind": "milestone", "solution": "style", "intent": "launch", "deadline": "2026-07-25T00:00:00Z"},
     {"id": "survey", "kind": "milestone", "solution": "style", "intent": "launch", "met": "2026-06-01T00:00:00Z"},
 ]
-goals = system["prioritization"].prioritize(candidates=milestones, subject="goals", stated={"feedback": [{"about": "style", "direction": "later"}]}, now=now)
+goals = system["prioritize-what-competes-for-attention"].prioritize(candidates=milestones, subject="goals", stated={"feedback": [{"about": "style", "direction": "later"}]}, now=now)
 print(ordered_ids(goals["ordered"]), [h["id"] for h in goals["held"]])
 ```
 
 It prints the two asks put in front of the person (the plan that unblocks two items and is due first, then the name that unblocks one), the ask held for a later batch, and
 the ask Judgment Calls decided needs no asking; then the milestones in order (`build` unblocks `ship` and is due first, `polish` waits because the person's feedback implies
 later for its solution, `ship` follows its dependency) with the met `survey` held back. Judgment Calls decides whether to ask and Prioritization decides the order and the
-batch. `Objectives` and Higher Mind read the order of the milestones the same way, through `system["higher-mind"].view(request, person, objectives=...)`.
+batch. `Objectives` and Higher Mind read the order of the milestones the same way, through `system["keep-working-toward-what-matters-beyond-the-request"].view(request, person, objectives=...)`.
 
 ## Work that keeps days and a time of day
 
@@ -125,7 +125,7 @@ mornings = {"name": "morning-review", "request": "do the morning review",
             "window": Window(days=("mon", "tue", "wed", "thu", "fri"), run_time="09:00", time_zone="America/New_York", grace_minutes=60)}
 for label, at, last in [("before", "2026-07-13T12:30:00Z", ""), ("open", "2026-07-13T13:30:00Z", ""), ("done", "2026-07-13T13:30:00Z", "2026-07-13T13:05:00Z"),
                         ("late", "2026-07-13T15:00:00Z", ""), ("weekend", "2026-07-12T13:30:00Z", "")]:
-    got = system["the-intelligence"].proactive([dict(mornings, last_run=last)], at)
+    got = system["turn-a-request-into-a-response"].proactive([dict(mornings, last_run=last)], at)
     print(label, [(t["schedule"], t["kind"]) for t in got])
 ```
 

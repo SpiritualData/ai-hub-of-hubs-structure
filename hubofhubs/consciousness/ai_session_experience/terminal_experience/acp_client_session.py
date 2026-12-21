@@ -67,7 +67,7 @@ def unavailable(client: str = "", environ: Optional[Mapping[str, str]] = None) -
     return ""
 
 
-@implementation("terminal-session", "acp_client_session")
+@implementation("run-an-ai-session-in-a-terminal", "acp_client_session")
 class AcpClientSession:
     """An existing agent terminal (an ACP client run as its own program) drawing the hub through ``ahohs acp``; the screen, its keys and its look are the client's."""
     REQUIRES = (needs.ACP_SDK, needs.TOAD_BINARY)

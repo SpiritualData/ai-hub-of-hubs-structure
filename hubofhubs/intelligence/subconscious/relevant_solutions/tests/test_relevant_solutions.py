@@ -14,13 +14,13 @@ REQUEST = "Should Cards From Files switch to the Graphify arm?"
 
 def test_a_request_about_one_solution_names_it_with_its_chain_and_dependents():
     found = RecordsIndex().relevant(REQUEST, str(ROOT))["solutions"]
-    assert found[0]["solution_id"] == "cards-from-files"
-    assert found[0]["chain"] == ["the-subconscious", "the-intelligence"]
-    assert "local-file-context" in found[0]["dependents"]   # what relies on it is read from the implementations that use it 
+    assert found[0]["solution_id"] == "propose-cards-from-files"
+    assert found[0]["chain"] == ["prepare-information-for-the-mind", "turn-a-request-into-a-response"]
+    assert "provide-local-file-context" in found[0]["dependents"]   # what relies on it is read from the implementations that use it 
 
 
 def test_the_prompt_holds_the_recorded_loss_and_knowledge_is_apart_from_the_stable_part():
-    made = network_of(str(ROOT)).prompt("cards-from-files", REQUEST)
+    made = network_of(str(ROOT)).prompt("propose-cards-from-files", REQUEST)
     assert "graphify_files: passed 3 of 63" in made["text"]
     assert not any(line.startswith("Knowledge: ") for line in made["text"].splitlines())
     assert made["knowledge"] and all(item["status"] == "active" for item in made["knowledge"])
@@ -33,7 +33,7 @@ def test_knowledge_reaches_the_prompt_by_mode():
     every = briefs(network, found, REQUEST, "all")["solutions"][0]
     assert "Knowledge that bears on this" not in none["prompt"] and none["knowledge_picked"] == []
     assert len(every["knowledge_picked"]) == every["knowledge_total"] > 0
-    assert set(briefs(network, found, REQUEST, "all")["ancestors"]) == {"the-subconscious", "the-intelligence"}
+    assert set(briefs(network, found, REQUEST, "all")["ancestors"]) == {"prepare-information-for-the-mind", "turn-a-request-into-a-response"}
 
 
 def test_the_retriever_picks_a_person_item_always_and_a_quarantined_item_never():

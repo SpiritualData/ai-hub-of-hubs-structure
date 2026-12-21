@@ -2,9 +2,11 @@
 
 Muscle Memory is named after the body's motor memory on purpose. The analogy is a check: if the part does what practiced movement does, it is probably doing its job, and anyone can read what to expect from it. What matters in the end is the job. Where the part does not do what the body does, the table says why.
 
+**What carries the name.** Solution names carry purpose, not the analogy; the analogy is carried by the implementation's noun name. The solution is *Answer requests with practiced operations* (`answer-requests-with-practiced-operations`); Muscle Memory is its implementation, the code in `hubofhubs/body/muscle_memory/` with the arms Declared Operations by Wording, Nearest Labeled Examples, Candidates Confirmed by a Model and Confirmed Operation Carried Out Directly, and the table checks that implementation against what practiced movement does.
+
 The job: a common request is carried out by the operation the system already supports for it, with the reply that operation supports, instead of being planned or coded from scratch. It sits in Body because what moves its metric is the system's own data model and code (its operations), not the outside world, model accuracy or alignment with people.
 
-| What practiced movement does in a living body | What this part does | Same or different, and why |
+| What practiced movement does in a living body | What Muscle Memory (the implementation) does | Same or different, and why |
 |---|---|---|
 | A movement practiced many times runs without deliberation | A request close to what a declared operation serves recalls that operation, with the exact call, its parameters and the response it supports, before anything is planned | Same in kind. The practice is a declaration the system writes once, not repetition that happens to the part |
 | The conscious mind picks the goal; it does not pick each muscle | The Mind or planner still decides whether to use a recalled operation. The part only offers candidates, best first, each with a score and a reason | Same. A keyword rule must never gate control flow, so the part never decides that a request is handled; it ranks and the Mind chooses |

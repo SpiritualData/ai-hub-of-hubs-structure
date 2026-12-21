@@ -6,7 +6,7 @@ from hubofhubs.body.internal_context.card_store.card import Card
 from hubofhubs.body.internal_context.context import AssembledContext, ContextAssembler, ContextAssemblerBase, VectorHit, VectorStore, VectorStoreBase  # noqa: F401  the shapes the retrievers and stores share
 
 
-@solution("internal-context", kind="event", entry="read", example="rust release")
+@solution("give-the-ai-a-systems-internal-context", kind="event", entry="read", example="rust release")
 @runtime_checkable
 class InternalContexting(typing.Protocol):
     """The system's own context, the only way the Subconscious reads it. ``read`` returns the cards that match a query; ``corpus`` returns every

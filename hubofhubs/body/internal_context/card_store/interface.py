@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.body.internal_context.card_store.card import Card
 
 
-@solution("card-store", kind="store", entry="search", example="rust release")
+@solution("store-and-find-cards", kind="store", entry="search", example="rust release")
 @runtime_checkable
 class CardStore(typing.Protocol):
     """Keeps cards and finds them again."""

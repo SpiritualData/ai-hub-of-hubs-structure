@@ -15,7 +15,7 @@ SIMILAR_REQUEST = 0.2
 TAKEN_WEIGHT = 1.0
 
 
-@implementation("intuition", "co_taken")
+@implementation("surface-useful-information-unasked", "co_taken")
 class CoTaken:
     """Items the Mind kept for similar past requests come to mind again, a recent keep more than an old one, and so do items close in wording to this
     request. ``history`` is a list of mappings the consumer builds from its own record of what the Mind took: ``request`` (text), ``taken`` (item ids)

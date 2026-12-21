@@ -10,7 +10,7 @@ from hubofhubs.self.steps import listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("the-body", "body")
+@implementation("fit-the-hub-to-a-system", "body")
 class BodyComposition:
     """Describes the form of the system: where its data lives (Internal Context), where its requests come from (Intake Sources) and which
     enduring integrations the AI may use (Hands), which common operations it supports and the response each supports (Muscle Memory), and keeps the run record the flow writes. Every part is specified to be adapted to a particular
@@ -22,10 +22,10 @@ class BodyComposition:
         self.internal, self.intake, self.hands, self.practice = internal, intake, hands, practice
 
     def describe(self, person: str = "") -> Mapping[str, Any]:
-        found = [take(self.internal, "internal-context", method="declared"), take(self.intake, "intake-sources", method="sources"),
-                 take(self.hands, "hands", system=person),
-                 take(self.practice, "muscle-memory", method="operations") if self.practice is not None else skipped("muscle-memory", "the system declared no practiced operations")]
+        found = [take(self.internal, "give-the-ai-a-systems-internal-context", method="declared"), take(self.intake, "declare-and-read-request-sources", method="sources"),
+                 take(self.hands, "make-integrations-accessible-to-the-ai", system=person),
+                 take(self.practice, "answer-requests-with-practiced-operations", method="operations") if self.practice is not None else skipped("answer-requests-with-practiced-operations", "the system declared no practiced operations")]
         return {"sources": done(found[0]) or [], "intake": done(found[1]) or [], "integrations": done(found[2]) or [], "operations": done(found[3]) or [], "steps": listing(found)}
 
     def record_run(self, run: Mapping[str, Any]) -> str:
-        return str(done(take(self.internal, "internal-context", method="record", run=run)) or "")
+        return str(done(take(self.internal, "give-the-ai-a-systems-internal-context", method="record", run=run)) or "")

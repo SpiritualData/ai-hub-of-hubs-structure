@@ -1,4 +1,4 @@
-"""cards-from-files: the pinned corpus, the scoring rule, the builders, and the proof that degenerate groupings score nothing.
+"""propose-cards-from-files: the pinned corpus, the scoring rule, the builders, and the proof that degenerate groupings score nothing.
 
 The corpus tests read Quest AI Runner at its pinned commit through ``git archive`` (a sibling checkout or the folder named by
 ``CARDS_FROM_FILES_QAR_REPO``); they are skipped, with the reason, on a machine that has no checkout holding that commit."""

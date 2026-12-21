@@ -2,11 +2,11 @@
 
 **Purpose:** Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Parts Working as One Whole](../README.md) > Assemble the whole hub
+Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Assemble the whole hub
 
-Part of [The Parts Working as One Whole](../README.md)
+Part of [The Self](../README.md)
 
-## [Assemble the whole hub](README.md) (`assembler`)
+## [Assemble the whole hub](README.md) (`assemble-the-whole-hub`)
 
 **Approach:** Resolve each seat's selected arm and its needs, build what can be built and report what is still pending.
 
@@ -31,8 +31,8 @@ Part of [The Parts Working as One Whole](../README.md)
   - **[Best in each circumstance, with variants](../../SPECS.md#hideal-best-in-circumstance-with-variants):** Each user gets the part that is best under their own limits, such as cost, speed, language or input size.
   - **[Always current](../../SPECS.md#hi3):** What the hub recommends reflects the best parts available now.
 - **Used by:** [Run the parts as one whole](../../README.md)
-- **Entry call:** `hubofhubs.run("assembler", {})`
-- **Selected implementation:** **[One-Call Assembly of the Whole Hub](SPECS.md#assemblerzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
+- **Entry call:** `hubofhubs.run("assemble-the-whole-hub", {})`
+- **Selected implementation:** **[One-Call Assembly of the Whole Hub](SPECS.md#assemble-the-whole-hubzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -51,7 +51,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[One-Call Assembly of the Whole Hub](SPECS.md#assemblerzero_config)** | `assembler:zero_config` | Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm. | [`zero_config.py`](zero_config.py) | selected | none |
+| **[One-Call Assembly of the Whole Hub](SPECS.md#assemble-the-whole-hubzero_config)** | `assemble-the-whole-hub:zero_config` | Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm. | [`zero_config.py`](zero_config.py) | selected | none |
 
 ## Metrics
 
@@ -68,7 +68,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Parts Working as One Whole](../README.md)
+- Intent: [The Self](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

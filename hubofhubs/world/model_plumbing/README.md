@@ -1,10 +1,10 @@
-# Asking a Model Through One Measured Path
+# Model Plumbing
 
 **Vision statement:** Every part asks a model through one path: the tier is chosen by measurement and the vendor behind it can change without any part noticing.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../README.md) > Asking a Model Through One Measured Path
+Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > Model Plumbing
 
-This sub-intent is an implementation of the solution `model-plumbing` of its parent intent [`world`](../README.md).
+This sub-intent is an implementation of the solution `send-model-calls-through-one-path` of its parent intent [`world`](../README.md).
 
 Opportunities: New models, vendors and prices appear outside the system, so the tier choice and the vendor adapters are improved by what is measured about them and not by what was configured once.
 
@@ -17,8 +17,8 @@ Model Plumbing is how every part asks a model. Model Tier Chooser picks, per tie
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-tier_choices = model_tier_chooser(provider_accounts, credits_left, tier_results, price_list, defaults, quality_bars=quality_bars, role=role, today=today)
-text, plan, model_list = vendor_model_caller(model_id, prompt, planning_request, vendor_settings=vendor_settings)
+tier_choices = choose_a_model_for_each_tier(provider_accounts, credits_left, tier_results, price_list, defaults, quality_bars=quality_bars, role=role, today=today)
+text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request, vendor_settings=vendor_settings)
 ```
 
 ## Running experiments
@@ -33,7 +33,7 @@ text, plan, model_list = vendor_model_caller(model_id, prompt, planning_request,
 
 ## Solutions
 
-### [Choose a model for each tier](model_tier_chooser/README.md) (`model-tier-chooser`)
+### [Choose a model for each tier](model_tier_chooser/README.md) (`choose-a-model-for-each-tier`)
 
 **Purpose:** Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
 
@@ -52,10 +52,10 @@ text, plan, model_list = vendor_model_caller(model_id, prompt, planning_request,
   - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Agent work at the lowest cost that does it well](../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- **Used by:** [Edit files as asked](../tools/file_editing/README.md), [Send model calls through one path](../SPECS.md#model-plumbing)
-- **Entry call:** `hubofhubs.run("model-tier-chooser", {'available': ['anthropic']})`
-- **Selected implementation:** **[Tier Metric Selector](model_tier_chooser/SPECS.md#model-tier-choosertier_selector):** Keeps the arms at least as good as the tier's held default on public evaluations (anchored minimums) and picks the cheapest and fastest of them by list price and published speed (public_metric.py); passing work per dollar on shared cases stays available as select and pick over measured arms. Role_tiers.py computes the tier of each per-call role from the same public rows (the lowest tier unless the next tier up shows a significant gain on the evaluations of the role's kind) and applies the owner's hard constraints after; a deep-run role takes the cheapest tier whose recorded pass rate on the deep-work cases (for file editing, on its own component, own_pass_rates) meets the sufficiency bar (sufficient_tier), and choose_tier, escalate and sub_agent_choice resolve a person's tier (current request, then standing guidance through the StandingTierGuidance port), a one-rung per-task escalation with a recorded reason, and a sub-agent's own default.
-- **Metric:** **[Measure implementations on real cases](model_tier_chooser/SPECS.md#metric-for-choose-a-model-for-each-tier):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Used by:** [Edit files as asked](../tools/file_editing/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("choose-a-model-for-each-tier", {'available': ['anthropic']})`
+- **Selected implementation:** **[Tier Metric Selector](model_tier_chooser/SPECS.md#choose-a-model-for-each-tiertier_selector):** Keeps the arms at least as good as the tier's held default on public evaluations (anchored minimums) and picks the cheapest and fastest of them by list price and published speed (public_metric.py); passing work per dollar on shared cases stays available as select and pick over measured arms. Role_tiers.py computes the tier of each per-call role from the same public rows (the lowest tier unless the next tier up shows a significant gain on the evaluations of the role's kind) and applies the owner's hard constraints after; a deep-run role takes the cheapest tier whose recorded pass rate on the deep-work cases (for file editing, on its own component, own_pass_rates) meets the sufficiency bar (sufficient_tier), and choose_tier, escalate and sub_agent_choice resolve a person's tier (current request, then standing guidance through the StandingTierGuidance port), a one-rung per-task escalation with a recorded reason, and a sub-agent's own default.
+- **Metric:** **[Measure implementations on real cases](model_tier_chooser/SPECS.md#metric-for-choose-a-model-for-each-tier-model-tier-chooser):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (public-evidence, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -120,7 +120,7 @@ text, plan, model_list = vendor_model_caller(model_id, prompt, planning_request,
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Call a vendor's model](vendor_model_caller/README.md) (`vendor-model-caller`)
+### [Call a vendor's model](vendor_model_caller/README.md) (`call-a-vendors-model`)
 
 **Purpose:** Reach one vendor's model, and step to the next provider when one fails.
 
@@ -136,9 +136,9 @@ text, plan, model_list = vendor_model_caller(model_id, prompt, planning_request,
   - **[Every part picks its own model](SPECS.md#hprob-every-part-picks-its-own-model):** When each part that needs a model chooses and calls it its own way, tier choice, cost and failover are repeated in each part and drift apart.
 - **Ideals:**
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- **Used by:** [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../tools/file_editing/README.md), [Propose cards from files](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#model-plumbing)
-- **Entry call:** `hubofhubs.run("vendor-model-caller", ...)`
-- **Selected implementation:** **[Multi-Provider Router](vendor_model_caller/SPECS.md#vendor-model-callermulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
+- **Used by:** [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../tools/file_editing/README.md), [Propose cards from files](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("call-a-vendors-model", ...)`
+- **Selected implementation:** **[Multi-Provider Router](vendor_model_caller/SPECS.md#call-a-vendors-modelmulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
 - **Metric:** **[Measure implementations on real cases](vendor_model_caller/SPECS.md#metric-for-call-a-vendors-model):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

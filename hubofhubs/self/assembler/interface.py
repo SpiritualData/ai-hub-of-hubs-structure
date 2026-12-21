@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, runtime_checkable
 from esoi import solution
 
 
-@solution("assembler", kind="event", entry="coverage", example={})
+@solution("assemble-the-whole-hub", kind="event", entry="coverage", example={})
 @runtime_checkable
 class WholeAssembling(typing.Protocol):
     """Builds the whole from the best-measured arm of every seat and reports its coverage: which seats are built and, for each that is not, what

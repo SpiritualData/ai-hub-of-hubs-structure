@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("live-objectives", kind="event", entry="current", example="")
+@solution("track-live-objectives", kind="event", entry="current", example="")
 @runtime_checkable
 class Objectives(typing.Protocol):
     """The live hierarchy of intents and goals across requests. The system hands over the person's recorded ``objectives`` (each a mapping with ``id``,

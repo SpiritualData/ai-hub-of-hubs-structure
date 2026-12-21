@@ -38,7 +38,7 @@ def within_budget_fallback_compact(corpus: Corpus, ranked: Sequence[tuple], budg
     return sorted(hits, key=lambda hit: order[hit.id])
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_compact")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_compact")
 class Bm25CappedOutlineFloorPathRareCompact(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, rare named files, cap and outline fill) whose full units are shown
     without blank and comment-only lines. Ranking and the kept set are unchanged; only what each unit costs the reader changes. No new constant."""

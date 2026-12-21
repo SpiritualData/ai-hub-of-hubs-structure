@@ -16,7 +16,7 @@ MISTAKE_KINDS = ("stated_feedback", "next_message", "corrected", "undone", "canc
 SOLUTIONS_SHOWN = 12
 #: The kinds an example (a wording for the practiced operation) can fix: the quick path missed or was undone for the wording the person used.
 EXAMPLE_KINDS = ("declined_then_done", "corrected")
-EXAMPLE_SOLUTIONS = ("example-matching", "muscle-memory")
+EXAMPLE_SOLUTIONS = ("match-requests-to-labeled-examples", "answer-requests-with-practiced-operations")
 #: A lesson that recurs this many times in one group becomes a proposed knowledge line.
 RECURRENCE = 2
 MAX_TEXT = 600

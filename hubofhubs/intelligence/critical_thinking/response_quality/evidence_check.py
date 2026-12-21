@@ -1,4 +1,4 @@
-"""The response-quality arm that exists today: hold an answer to the evidence behind it. Every link in the answer must be one the
+"""The judge-response-quality arm that exists today: hold an answer to the evidence behind it. Every link in the answer must be one the
 evidence contains; each link it does not contain is a finding. Pure functions over the existing link detection and matching, no
 model call, no network. It judges one criterion of a quality profile, faithfulness to evidence; the other criteria have no arm yet."""
 from typing import Any, List, Optional, Sequence
@@ -9,7 +9,7 @@ from hubofhubs.intelligence.critical_thinking.response_quality.link_detect impor
 from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import evidence_urls, normalize_url_for_match
 
 
-@implementation("response-quality", "evidence_check")
+@implementation("judge-response-quality", "evidence_check")
 class EvidenceCheck:
     """Findings for an answer: one line per link that the evidence text does not mention."""
     REQUIRES = ()     # pure functions

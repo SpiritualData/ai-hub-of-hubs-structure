@@ -56,7 +56,7 @@ def timing(severity: str) -> Dict[str, Any]:
     return {"mode": "async", "batch": True, "continue": ["pieces that do not depend on the answer"]}
 
 
-@implementation("judgment-calls", "severity_policy")
+@implementation("decide-when-to-ask-a-person", "severity_policy")
 class SeverityPolicy:
     """Proceeds up to the person's own severity, declines from the severity they set (when they set one) and asks in between, to whom they
     named, with the timing the severity calls for. A flow that stopped for budget or authority is always asked about."""
@@ -92,7 +92,7 @@ class SeverityPolicy:
         return {"decision": ASK, "to": policy["ask_to"], "timing": timing(severity), "reason": reason, "severity": severity}
 
 
-@implementation("judgment-calls", "ask_every_time")
+@implementation("decide-when-to-ask-a-person", "ask_every_time")
 class AskEveryTime:
     """Asks about every step that carries any risk, blocking, whoever the person is: the fixed rule the per-person policy has to beat."""
     REQUIRES = ()     # nothing

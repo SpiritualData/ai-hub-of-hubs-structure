@@ -2,11 +2,11 @@
 
 **Purpose:** Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Using the Tools of the Outside World](../README.md) > Execute actions in the model's format
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [The Tools](../README.md) > Execute actions in the model's format
 
-Part of [Using the Tools of the Outside World](../README.md)
+Part of [The Tools](../README.md)
 
-## [Execute actions in the model's format](README.md) (`agent-action-format`)
+## [Execute actions in the model's format](README.md) (`execute-actions-in-the-models-format`)
 
 **Approach:** Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written.
 
@@ -18,9 +18,9 @@ Part of [Using the Tools of the Outside World](../README.md)
   - **[A model is made to write its actions in a format it is not trained on](../SPECS.md#hprob-model-writes-in-a-format-it-is-not-trained-on):** A harness asks a model for its actions in a private text protocol, so the model spends calls on the protocol, sometimes writes its trained markup instead (which the parser ignores) and behaves less resourcefully than in its provider's own tool loop.
 - **Ideals:**
   - **[The best option for each case is in use](../../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- **Used by:** [Use the best tool of each category](../../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("agent-action-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
-- **Selected implementation:** **[Either Format](SPECS.md#agent-action-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("execute-actions-in-the-models-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
+- **Selected implementation:** **[Either Format](SPECS.md#execute-actions-in-the-models-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -44,10 +44,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Hub Text Protocol](SPECS.md#agent-action-formattext_protocol)** | `agent-action-format:text_protocol` | Reads the hub loop's protocol (RUN, READ, CHECK, search and replace edit blocks) and the function-call markup a model writes when it forgets the protocol, including markup that wraps protocol lines. | [`arms.py`](arms.py) |  | none |
-| **[Native Tool Calls](SPECS.md#agent-action-formatnative_tool_calls)** | `agent-action-format:native_tool_calls` | Reads tool calls in the shape of Claude Code's tools (Bash, Read, Write, Edit, Glob) as a JSON list and runs each in the folder, refusing an edit whose old text is not unique and a path outside the folder. | [`arms.py`](arms.py) |  | none |
-| **[Either Format](SPECS.md#agent-action-formatany_format)** | `agent-action-format:any_format` | Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits. | [`arms.py`](arms.py) | selected | none |
-| **[OpenAI Apply_patch and Shell](SPECS.md#agent-action-formatapply_patch_v4a)** | `agent-action-format:apply_patch_v4a` | Reads the tool calls of OpenAI's coding agents: apply_patch (an operation with a V4A diff: create_file, update_file or delete_file; hunks located by their context, exactly and then ignoring white space) and shell (the command as an argument list), as a JSON list of calls, and runs each in the folder. | [`arms.py`](arms.py) |  | none |
+| **[Hub Text Protocol](SPECS.md#execute-actions-in-the-models-formattext_protocol)** | `execute-actions-in-the-models-format:text_protocol` | Reads the hub loop's protocol (RUN, READ, CHECK, search and replace edit blocks) and the function-call markup a model writes when it forgets the protocol, including markup that wraps protocol lines. | [`arms.py`](arms.py) |  | none |
+| **[Native Tool Calls](SPECS.md#execute-actions-in-the-models-formatnative_tool_calls)** | `execute-actions-in-the-models-format:native_tool_calls` | Reads tool calls in the shape of Claude Code's tools (Bash, Read, Write, Edit, Glob) as a JSON list and runs each in the folder, refusing an edit whose old text is not unique and a path outside the folder. | [`arms.py`](arms.py) |  | none |
+| **[Either Format](SPECS.md#execute-actions-in-the-models-formatany_format)** | `execute-actions-in-the-models-format:any_format` | Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits. | [`arms.py`](arms.py) | selected | none |
+| **[OpenAI Apply_patch and Shell](SPECS.md#execute-actions-in-the-models-formatapply_patch_v4a)** | `execute-actions-in-the-models-format:apply_patch_v4a` | Reads the tool calls of OpenAI's coding agents: apply_patch (an operation with a V4A diff: create_file, update_file or delete_file; hunks located by their context, exactly and then ignoring white space) and shell (the command as an argument list), as a JSON list of calls, and runs each in the folder. | [`arms.py`](arms.py) |  | none |
 
 ## Metrics
 
@@ -56,7 +56,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Using the Tools of the Outside World](../README.md)
+- Intent: [The Tools](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

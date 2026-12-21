@@ -4,7 +4,7 @@ from typing import Any, Callable, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("critical-thinking", kind="event", entry="evaluate", example={"request": "what is the latest Rust version?"})
+@solution("think-critically-about-a-request", kind="event", entry="evaluate", example={"request": "what is the latest Rust version?"})
 @runtime_checkable
 class CriticalThinking(typing.Protocol):
     """Critical Thinking: ``translate`` turns a request into a target, ``pursue`` keeps working on an unmet goal with the untried reads within a budget, ``evaluate`` checks the goal, ``decide_stop`` says whether iteration the person did not ask for should go on (Goal Completion's stop decision, with the limits resolved from the Representative, Guidance, Judgment Calls and what the person stated) and judges the response against the

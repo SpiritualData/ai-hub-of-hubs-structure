@@ -9,7 +9,7 @@ from esoi import implementation
 from hubofhubs.body.intake_sources.interface import IntakeSourcing
 
 
-@implementation("request-intake", "every_declared_source")
+@implementation("take-in-requests-once", "every_declared_source")
 class EveryDeclaredSource:
     """Pulls from each declared source (or only the sources named), drops a request with no text and a request already taken, and keeps the
     order requests arrived in."""

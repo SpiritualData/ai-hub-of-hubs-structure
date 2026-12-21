@@ -25,7 +25,7 @@ def before_largest_drop(ranked: Sequence[tuple]) -> List[tuple]:
     return list(positive[:cut + 1])
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_gap")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_gap")
 class Bm25CappedOutlineFloorPathRareGap(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, cap, rare named files, full units and outline fill). Where the corpus
     learned a floor (``MIN_ANSWERABLE`` labelled changes or more) it is unchanged; where it did not, the walk stops at the largest drop in the

@@ -23,7 +23,7 @@ def mean_units_per_file(corpus: Corpus) -> int:
     return max(1, math.ceil(sum(len(corpus.by_file[name]) for name in files) / len(files))) if files else 1
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpathrare_memcap")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpathrare_memcap")
 class Bm25CappedOutlineFloorPathRareMemcap(Bm25CappedOutlineFloorPathRare):
     """``bm25_capped_outline_floorpathrare`` (same units, ranking, floor, rare named files, full units and outline fill). Where the corpus has
     enough labelled history the learned cap is kept unchanged; where it has fewer than ``MIN_ANSWERABLE`` answerable changes (so no cap could

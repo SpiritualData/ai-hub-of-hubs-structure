@@ -33,11 +33,11 @@ TARGETS = (("README.md", readme_compared.COUNTS_BEGIN, readme_compared.COUNTS_EN
 
 #: What each container evolves, in Joshua's words as approved on 2026-11-04.
 EVOLVES = {
-    "the-self": "The integration, coherence and role understanding of all the parts.",
-    "the-body": "The AI system's form and its internal context.",
-    "the-intelligence": "How information is processed for one request.",
-    "the-world": "Awareness of the outside and interaction with it.",
-    "the-consciousness": "The humans who interact with the system.",
+    "run-the-parts-as-one-whole": "The integration, coherence and role understanding of all the parts.",
+    "fit-the-hub-to-a-system": "The AI system's form and its internal context.",
+    "turn-a-request-into-a-response": "How information is processed for one request.",
+    "bring-in-the-outside-world": "Awareness of the outside and interaction with it.",
+    "align-with-the-people-served": "The humans who interact with the system.",
 }
 
 

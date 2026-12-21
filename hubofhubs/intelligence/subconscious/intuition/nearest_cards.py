@@ -10,7 +10,7 @@ from hubofhubs.intelligence.subconscious.intuition import similarity
 FLOOR = 0.1
 
 
-@implementation("intuition", "nearest_cards")
+@implementation("surface-useful-information-unasked", "nearest_cards")
 class NearestCards:
     """What is closest in wording comes to mind. Reads only through Internal Context's ``corpus`` and remembers nothing between requests."""
     REQUIRES = ()     # the seats it is handed

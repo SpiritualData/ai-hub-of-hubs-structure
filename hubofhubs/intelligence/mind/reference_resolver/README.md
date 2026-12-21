@@ -2,9 +2,9 @@
 
 **Purpose:** Tie a phrase to the thing it names only when it is that thing.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [What the Mind Sees and Does for One Request](../README.md) > Resolve a reference
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Mind](../README.md) > Resolve a reference
 
-Part of [What the Mind Sees and Does for One Request](../README.md)
+Part of [The Mind](../README.md)
 
 ## [Resolve a reference](README.md) (`resolve-a-reference`)
 
@@ -18,8 +18,8 @@ Part of [What the Mind Sees and Does for One Request](../README.md)
   - **[A reference is settled by shared words](SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 - **Ideals:**
   - **[No match without the thing itself](SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
-- **Uses:** [Send model calls through one path](../../../world/SPECS.md#model-plumbing)
-- **Used by:** [Plan and respond to a request](../../SPECS.md#the-mind)
+- **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
 - **Selected implementation:** **[ID and Exact Match](SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[ID and Exact Match](SPECS.md#resolve-a-referenceexact_match)** | `resolve-a-reference:exact_match` | Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain. | [`resolving.py`](resolving.py) | selected | none |
-| **[A Model Judges Sameness](SPECS.md#resolve-a-referencemodel_judged)** | `resolve-a-reference:model_judged` | One model call is shown the phrase and the candidates and says which is the very same thing, or none; an answer outside the candidates offered raises. | [`resolving.py`](resolving.py) |  | [Send model calls through one path](../../../world/SPECS.md#model-plumbing) |
+| **[A Model Judges Sameness](SPECS.md#resolve-a-referencemodel_judged)** | `resolve-a-reference:model_judged` | One model call is shown the phrase and the candidates and says which is the very same thing, or none; an answer outside the candidates offered raises. | [`resolving.py`](resolving.py) |  | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 | **[Most Shared Words](SPECS.md#resolve-a-referenceshared_words)** | `resolve-a-reference:shared_words` | The candidate sharing the most words with the phrase wins; it abstains only when no word is shared. | [`resolving.py`](resolving.py) |  | none |
 
 ## Metrics
@@ -64,7 +64,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [What the Mind Sees and Does for One Request](../README.md)
+- Intent: [The Mind](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

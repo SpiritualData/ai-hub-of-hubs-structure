@@ -51,7 +51,7 @@ def within_budget_outline(corpus: Corpus, ranked: Sequence[tuple], budget_tokens
     return hits
 
 
-@implementation("context-retriever", "bm25_outline_tail")
+@implementation("retrieve-context-within-a-token-budget", "bm25_outline_tail")
 class Bm25OutlineTail(Bm25CompactDedent):
     """The compact dedented capped silent search (same ranking, floor and cap) whose units past the first ``FULL_UNITS`` are outlines."""
     REQUIRES = ()

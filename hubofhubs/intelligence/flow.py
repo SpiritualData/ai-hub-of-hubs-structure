@@ -24,7 +24,7 @@ def most_important(long_view: Mapping[str, Any]) -> Optional[Mapping[str, Any]]:
     return next((r for r in rows if str(r.get("id")) == str(first)), rows[0] if rows else None)
 
 
-@implementation("the-intelligence", "intelligence")
+@implementation("turn-a-request-into-a-response", "intelligence")
 class IntelligenceComposition:
     """One request through Intelligence: Higher Mind gives the long view, Critical Thinking translates the request into a target with a budget,
     the Subconscious prepares information, the Mind plans, delegates and writes, and Critical Thinking checks the goal and the response quality.
@@ -49,9 +49,9 @@ class IntelligenceComposition:
             if item.get("risk_severity") or not (item.get("deadline") or item.get("overdue")):
                 out.append(item)
                 continue
-            digest = support(self.watch, "nervous-system", method="digest", user_message=str(item.get("title") or item.get("id") or ""), step=1, max_steps=1,
+            digest = support(self.watch, "signal-risks-before-risky-steps", method="digest", user_message=str(item.get("title") or item.get("id") or ""), step=1, max_steps=1,
                              plan_action="read", plan_goal="check the waiting work")
-            report = support(self.watch, "nervous-system", digest=done(digest), evidence={"waiting": [dict(item)], "now": now}) if digest.status == DONE else digest
+            report = support(self.watch, "signal-risks-before-risky-steps", digest=done(digest), evidence={"waiting": [dict(item)], "now": now}) if digest.status == DONE else digest
             found = report.output if report.status == DONE else None
             cost = next((s.severity for s in getattr(found, "signals", (found,)) if getattr(s, "risk_class", "") == "inaction_cost"), None)
             out.append({**item, "risk_severity": cost} if cost else item)
@@ -62,10 +62,10 @@ class IntelligenceComposition:
         """What to do unasked, most important first: Proactivity says which standing work is due (the events a consumer pulled through Body's Intake Sources
         count as events of the schedules that name their source), Prioritization puts the due work and ``candidates`` (the other work waiting, such as open
         asks) in order for this person, and the triggers come back in that order with each one's rank and reason. Without Prioritization the due order stays."""
-        due = take(self.proactivity, "proactivity", schedules=attach_events(schedules, events), now=now)
+        due = take(self.proactivity, "start-standing-work-when-due", schedules=attach_events(schedules, events), now=now)
         triggers = list(done(due) or [])
         waiting = self.with_inaction_cost([candidate_of(t, schedules) for t in triggers] + list(candidates), now)      # the cost of waiting, from the Nervous System, before anything is ordered
-        ordered = take(self.priorities, "prioritization", person=person, candidates=waiting, stated=stated, now=now)
+        ordered = take(self.priorities, "prioritize-what-competes-for-attention", person=person, candidates=waiting, stated=stated, now=now)
         return in_priority_order(triggers, waiting[len(triggers):], done(ordered))
 
     def process(self, request: str, person: str = "", representative: Optional[Mapping[str, Any]] = None,
@@ -73,18 +73,18 @@ class IntelligenceComposition:
                 objectives: Sequence[Mapping[str, Any]] = (), stated: Optional[Mapping[str, Any]] = None, now: str = "",
                 records: Any = None, own_passes: Optional[Mapping[str, Callable[..., Mapping[str, Any]]]] = None, knowledge: str = "retrieved",
                 ask: Optional[Callable[[str], str]] = None, handled: Sequence[str] = (), evidence: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
-        view = support(self.higher, "higher-mind", request=request, person=person, objectives=objectives, stated=stated, now=now)
+        view = support(self.higher, "keep-working-toward-what-matters-beyond-the-request", request=request, person=person, objectives=objectives, stated=stated, now=now)
         long_view = done(view) or {}
-        prepared = support(self.subconscious, "the-subconscious", method="prepare", request=request,
+        prepared = support(self.subconscious, "prepare-information-for-the-mind", method="prepare", request=request,
                         **({"records": records, "knowledge": knowledge} if records is not None else {}))
         briefs = (done(prepared) or {}).get("solutions") or {}
-        considered_step = (support(self.critical, "critical-thinking", method="consider", request=request, briefs=briefs, own_passes=own_passes, ask=ask)
-                           if briefs.get("solutions") else skipped("critical-thinking", "the request concerns no solution of the consumer's records"
+        considered_step = (support(self.critical, "think-critically-about-a-request", method="consider", request=request, briefs=briefs, own_passes=own_passes, ask=ask)
+                           if briefs.get("solutions") else skipped("think-critically-about-a-request", "the request concerns no solution of the consumer's records"
                                                                    if records is not None else "no ESOI specifications were given"))
         considered = {**dict(done(considered_step) or {}), "prompts": {b["solution_id"]: b.get("prompt", "") for b in briefs.get("solutions") or []}}
         own_targets = [{**dict(f.get("target") or {}), "solution_id": f["solution_id"], "name": f.get("name", "")}
                        for f in considered.get("findings") or [] if f.get("applies") is not False]
-        translated = support(self.critical, "critical-thinking", method="translate", request=request, parent=most_important(long_view),
+        translated = support(self.critical, "think-critically-about-a-request", method="translate", request=request, parent=most_important(long_view),
                           **({"solutions": own_targets} if own_targets else {}))
         target = (done(translated) or {}).get("target")
         profile_inputs = {"representative": representative, "guidance": long_view.get("guidance"), "priorities": priorities}
@@ -92,19 +92,19 @@ class IntelligenceComposition:
         attempts = int(budget.get("attempts") or 1)
         log: List[Step] = [view, prepared, considered_step, translated]
         with_solutions = {"considered": considered} if considered.get("findings") else {}
-        pieces_checked: Step = skipped("critical-thinking", "no piece is tied to a solution")
+        pieces_checked: Step = skipped("think-critically-about-a-request", "no piece is tied to a solution")
         unmet: Optional[Mapping[str, Any]] = None
         outside: Optional[Mapping[str, Any]] = None
-        checked: Step = skipped("critical-thinking", "the mind produced nothing to check")
+        checked: Step = skipped("think-critically-about-a-request", "the mind produced nothing to check")
         text, results, escalation, stopped = "", [], None, ""
         for attempt in range(1, max(attempts, 1) + 1):
-            thought = take(self.mind, "the-mind", request=request, authority=representative, target=target, guidance=long_view.get("guidance"),
+            thought = take(self.mind, "plan-and-respond-to-a-request", request=request, authority=representative, target=target, guidance=long_view.get("guidance"),
                            profile=resolve_profile(**profile_inputs), prepared=done(prepared), unmet=unmet, outside=outside, budget=budget,
                            cancelled=cancelled, handled=handled, evidence=evidence, **with_solutions)
             thinking = done(thought) or {}
             text, results = thinking.get("text", ""), thinking.get("results", [])
             evidence = " ".join(str(i.get("url", "")) + " " + str(i.get("snippet", "")) for r in results for i in r.get("items") or ())
-            checked = support(self.critical, "critical-thinking", method="evaluate", request=request, response=text, target=target, evidence=evidence,
+            checked = support(self.critical, "think-critically-about-a-request", method="evaluate", request=request, response=text, target=target, evidence=evidence,
                            outcome={"text": text, "refused": next((r["refused"] for r in results if r.get("refused")), ""),
                                     "error": next((r["error"] for r in results if r.get("error")), ""),
                                     "terms": (done(prepared) or {}).get("terms") or []}, **profile_inputs)
@@ -112,7 +112,7 @@ class IntelligenceComposition:
             goal = (done(checked) or {}).get("goal")
             short: List[Mapping[str, Any]] = []
             if with_solutions:      # each piece against its own solution's target: a piece short of it returns to the Planner like an unmet goal
-                pieces_checked = support(self.critical, "critical-thinking", method="check_pieces", results=results, considered=considered)
+                pieces_checked = support(self.critical, "think-critically-about-a-request", method="check_pieces", results=results, considered=considered)
                 log.append(pieces_checked)
                 verdict = done(pieces_checked) or {}
                 short = [p for p in verdict.get("pieces") or [] if p.get("met") is False]
@@ -137,9 +137,9 @@ class IntelligenceComposition:
                      "reason": goal.get("reason", "")}
             outside = outside_of(results)
         if with_solutions:      # what the passes and the last checks taught, written back for the next request's prompts
-            log.append(support(self.critical, "critical-thinking", method="write_back", considered=considered, checked=done(pieces_checked) or {}, today=now[:10]))
+            log.append(support(self.critical, "think-critically-about-a-request", method="write_back", considered=considered, checked=done(pieces_checked) or {}, today=now[:10]))
         if stopped and stopped not in ("cancelled", "unavailable", "asked", "final"):      # for these the answer already says what to do
-            asked = support(self.judgment, "judgment-calls", signal={"severity": "none", "reason": (done(checked) or {}).get("goal", {}).get("reason", "")},
+            asked = support(self.judgment, "decide-when-to-ask-a-person", signal={"severity": "none", "reason": (done(checked) or {}).get("goal", {}).get("reason", "")},
                          person=str((representative or {}).get("person", "")), context={"stopped": stopped})
             log.append(asked)
             escalation = done(asked)

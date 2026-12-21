@@ -1,4 +1,4 @@
-"""Offline test of the model-plumbing arm built on the vendor-model-caller seat: a recording provider, no model, no network."""
+"""Offline test of the send-model-calls-through-one-path arm built on the call-a-vendors-model seat: a recording provider, no model, no network."""
 import sys
 from pathlib import Path
 
@@ -47,9 +47,9 @@ def test_the_budget_of_the_goal_record_is_spent_one_call_at_a_time():
 
 
 def test_the_hub_builds_it_over_the_vendor_model_caller_seat():
-    system = hubofhubs.assemble(arms={"vendor-model-caller": "gemini"}, options={"model-plumbing": {"default_tier": "m"}},
+    system = hubofhubs.assemble(arms={"call-a-vendors-model": "gemini"}, options={"send-model-calls-through-one-path": {"default_tier": "m"}},
                                 environ={"GOOGLE_API_KEY": "not-a-real-key"})
-    assert isinstance(system["model-plumbing"], ViaVendor) and system["model-plumbing"].vendor is system["vendor-model-caller"]
+    assert isinstance(system["send-model-calls-through-one-path"], ViaVendor) and system["send-model-calls-through-one-path"].vendor is system["call-a-vendors-model"]
     assert "not-a-real-key" not in " ".join(system.reasons) and "api_key <- GOOGLE_API_KEY" in " ".join(system.reasons)
-    pending = hubofhubs.assemble(arms={"vendor-model-caller": "gemini"}, environ={}).pending
-    assert "GOOGLE_API_KEY" in pending["vendor-model-caller"] and pending["model-plumbing"].endswith("needs vendor-model-caller; see those lines")
+    pending = hubofhubs.assemble(arms={"call-a-vendors-model": "gemini"}, environ={}).pending
+    assert "GOOGLE_API_KEY" in pending["call-a-vendors-model"] and pending["send-model-calls-through-one-path"].endswith("needs call-a-vendors-model; see those lines")

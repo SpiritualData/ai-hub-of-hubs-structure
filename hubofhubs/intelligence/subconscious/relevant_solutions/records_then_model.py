@@ -13,7 +13,7 @@ from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 CANDIDATES = "lexical_index"
 
 
-@implementation("relevant-solutions", "records_then_model")
+@implementation("find-relevant-solutions", "records_then_model")
 class RecordsThenModel:
     """The records index narrows to candidates, a cheap model call picks the solutions the request concerns among them."""
     REQUIRES = ()     # the model comes through Model Plumbing

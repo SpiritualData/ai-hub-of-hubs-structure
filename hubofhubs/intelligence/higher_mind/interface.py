@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("higher-mind", kind="event", entry="view", example={"request": "what is the latest Rust version?"})
+@solution("keep-working-toward-what-matters-beyond-the-request", kind="event", entry="view", example={"request": "what is the latest Rust version?"})
 @runtime_checkable
 class HigherMind(typing.Protocol):
     """The long view for one request: the objectives it serves (the person's recorded ``objectives``, each a solution milestone), ``priority`` (which of them matter

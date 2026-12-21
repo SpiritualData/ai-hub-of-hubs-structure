@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence
 from esoi import implementation
 
 
-@implementation("neural-pathways", "no_pathway")
+@implementation("offer-steps-that-similar-requests-needed", "no_pathway")
 class NoPathway:
     """Always offers nothing. The measure of what learning from earlier requests adds is the difference between this arm and ``strengthened_paths``."""
     REQUIRES = ()     # the seats it is handed

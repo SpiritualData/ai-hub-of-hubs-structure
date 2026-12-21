@@ -18,7 +18,7 @@ def add_context(corpus: Corpus) -> None:
             unit.fields[FIELD] = tokens(f"{unit.file} {unit.title}") + list(unit.fields["body"])
 
 
-@implementation("context-retriever", "bm25_contextual_capped")
+@implementation("retrieve-context-within-a-token-budget", "bm25_contextual_capped")
 class Bm25ContextualCapped(Bm25BodySilentCapped):
     """The capped silent keyword search over contextual units (each unit's text prefixed by its file path and its own names and docstring);
     the floor and the cap are learned on the same past changes as before, now on these scores."""

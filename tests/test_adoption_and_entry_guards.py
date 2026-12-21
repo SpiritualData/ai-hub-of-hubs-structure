@@ -61,12 +61,12 @@ def test_the_terminal_area_is_guarded_and_has_an_arm_on_a_library_and_the_consum
     findings = [f for f in registry.read("hub_findings.csv") if f["area"] == "terminal_agent_experience"]
     assert len(findings) >= 14 and all(decided(f) for f in findings)
     arms = {f["adopted_as"] for f in findings if f["adoption"] == "arm"}
-    assert "terminal-session:textual_session" in arms
+    assert "run-an-ai-session-in-a-terminal:textual_session" in arms
     assert any("consumer" in f["candidate"] for f in findings if f["adoption"] == "arm")
 
 
 PERSON_FACING = {
-    "terminal-session": {"stage": "evaluation/terminal_session/pty_stage.py", "must_name": ("ahohs", "pty.openpty"), "case_kind": "pty"},
+    "run-an-ai-session-in-a-terminal": {"stage": "evaluation/terminal_session/pty_stage.py", "must_name": ("ahohs", "pty.openpty"), "case_kind": "pty"},
     "front door (hub-of-hubs)": {"stage": "evaluation/plain_install/impls/front_door.py", "must_name": ("hubofhubs.run",), "case_kind": None},
 }
 
@@ -81,5 +81,5 @@ def test_every_solution_a_person_touches_has_a_stage_through_the_real_entry_poin
     cases = json.loads((ROOT / "evaluation/terminal_session/cases.json").read_text())
     pty = [c for c in cases if c["kind"] == "pty"]
     assert {c["args"]["scenario"] for c in pty} >= {"complete", "escape_resume", "steer", "structure", "follow_up", "harness_switch", "refused", "markdown"}
-    arms = implementations_of("terminal-session")
+    arms = implementations_of("run-an-ai-session-in-a-terminal")
     assert {"live_session", "line_repl", "textual_session"} <= arms

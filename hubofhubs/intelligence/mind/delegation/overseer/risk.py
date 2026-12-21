@@ -1,4 +1,4 @@
-"""The nervous-system seat's engine: a minimal-intervention overseer that watches a run and sends at most one tiny signal.
+"""The signal-risks-before-risky-steps seat's engine: a minimal-intervention overseer that watches a run and sends at most one tiny signal.
 
 A high-quality model reads a cheap, hard-capped digest of a run and answers with ONE of five signals. Nearly always it says
 ``proceed``. Any internal failure degrades to the safe default ``OverseerSignal("proceed", degraded=True)``, so wiring an

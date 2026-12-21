@@ -86,7 +86,7 @@ def shaped_finding(sid: str, name: str, got: Mapping[str, Any]) -> Dict[str, Any
             "candidates": [str(c) for c in listed(got.get("candidates"))], **({"error": got["error"]} if got.get("error") else {})}
 
 
-@implementation("solution-passes", "network_passes")
+@implementation("pass-requests-through-every-relevant-solution", "network_passes")
 class NetworkPasses:
     """One cheap pass per relevant solution in parallel, then parent passes climbing one level at a time and narrow dependent passes, within caps that
     never cut a relevant solution's own pass."""

@@ -4,10 +4,10 @@ from typing import Any, List, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("cards-from-files", kind="event", entry="build", example={"root": ".", "files": [], "existing": {}})
+@solution("propose-cards-from-files", kind="event", entry="build", example={"root": ".", "files": [], "existing": {}})
 @runtime_checkable
 class CardsFromFiles(typing.Protocol):
-    """Proposes cards for the files of a folder, in the card-store record shape; writes nothing."""
+    """Proposes cards for the files of a folder, in the store-and-find-cards record shape; writes nothing."""
 
     def build(self, root: str, files: Sequence[str], existing: Mapping[str, Mapping[str, Any]]) -> List[dict]: ...
     def changed(self, root: str, cards: Mapping[str, Mapping[str, Any]]) -> List[str]: ...

@@ -4,7 +4,7 @@ from typing import Any, Callable, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("delegation", kind="event", entry="delegate", example={"pieces": [], "authority": {}})
+@solution("delegate-work-with-its-authority", kind="event", entry="delegate", example={"pieces": [], "authority": {}})
 @runtime_checkable
 class Delegating(typing.Protocol):
     """Hands each piece to the right worker, only when necessary, carrying the Representative's ``authority`` and the sub-goal's done-standard;

@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.body.filemodes import match_umask  # noqa: F401  the one way the other parts give an atomically written file its normal permissions
 
 
-@solution("the-body", kind="event", entry="describe", example="")
+@solution("fit-the-hub-to-a-system", kind="event", entry="describe", example="")
 @runtime_checkable
 class FormAndContext(typing.Protocol):
     """The AI system's form and internal context: ``describe`` reports where the system's data lives (each source says whether it belongs to the

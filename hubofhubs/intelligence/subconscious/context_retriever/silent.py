@@ -47,7 +47,7 @@ def best_floor(generic: Sequence[tuple], answered: Sequence[tuple]) -> float:
     return floor
 
 
-@implementation("context-retriever", "bm25_body_silent")
+@implementation("retrieve-context-within-a-token-budget", "bm25_body_silent")
 class Bm25BodySilent(Bm25Body):
     """The plain keyword search that returns nothing when its best score is one a generic request would reach in this corpus. The floor is learned
     per corpus when it is prepared: the corpus's own past changes (subject, files changed) are requests it answers, ``GENERIC_REQUESTS`` are

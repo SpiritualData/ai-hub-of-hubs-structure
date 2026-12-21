@@ -60,7 +60,7 @@ def group_by_label(hits: Sequence[Mapping[str, Any]], known: Sequence[str]) -> D
     return out
 
 
-@implementation("example-matching", "nearest_example")
+@implementation("match-requests-to-labeled-examples", "nearest_example")
 class NearestExample:
     """``search(request, k)`` is the product's own vector store and returns hits as ``{"label", "example", "score"}`` (``score`` 0..1, higher is closer).
     With no ``search`` and an ``embed`` (texts to vectors), ``embedded_search(examples, embed)`` is used. ``nearest`` asks for ``limit * SEARCH_MULTIPLE``

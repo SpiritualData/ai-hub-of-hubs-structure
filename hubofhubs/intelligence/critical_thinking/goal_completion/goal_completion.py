@@ -33,7 +33,7 @@ def requirements_of(done_standard: str) -> List[str]:
     return []
 
 
-@implementation("goal-completion", "evidence_standard")
+@implementation("check-goal-completion", "evidence_standard")
 class EvidenceStandard:
     """Met when the outcome says something, declares no coverage gap, was not refused, and holds every requirement of the done-standard."""
     REQUIRES = ()     # pure functions
@@ -72,7 +72,7 @@ class EvidenceStandard:
         return stop_rule.until_met(history)
 
 
-@implementation("goal-completion", "nonempty")
+@implementation("check-goal-completion", "nonempty")
 class NonEmpty:
     """Met when the outcome is not empty: what a flow with no completion check implies. The bound the evidence standard has to beat."""
     REQUIRES = ()     # nothing
@@ -93,7 +93,7 @@ class NonEmpty:
 # able to rank it against the rule that trusts the check; ``fast_tier_stop`` calls a model, so it is ``PAID``.
 
 
-@implementation("goal-completion", "pragmatic_stop")
+@implementation("check-goal-completion", "pragmatic_stop")
 class PragmaticStop(EvidenceStandard):
     """Stops when the goal is met, when the person or policy says so, when a ceiling is reached, and otherwise only while the last iteration's gain is worth its cost."""
     REQUIRES = ()     # pure functions
@@ -102,7 +102,7 @@ class PragmaticStop(EvidenceStandard):
         return stop_rule.decide(history)
 
 
-@implementation("goal-completion", "independent_review")
+@implementation("check-goal-completion", "independent_review")
 class IndependentReview(EvidenceStandard):
     """A second pass: the last outcome is read without the worker's claim or the verdict it came with, and the rule runs on that reading."""
     REQUIRES = ()     # pure functions
@@ -128,7 +128,7 @@ History:
 """
 
 
-@implementation("goal-completion", "fast_tier_stop")
+@implementation("check-goal-completion", "fast_tier_stop")
 class FastTierStop(EvidenceStandard):
     """Asks the fast tier for the decision on the history; a reply that is not one of the five decisions falls back to the rule."""
     REQUIRES = ()     # the model comes through Model Plumbing

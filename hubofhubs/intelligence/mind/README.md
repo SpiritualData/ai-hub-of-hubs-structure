@@ -1,10 +1,10 @@
-# What the Mind Sees and Does for One Request
+# The Mind
 
 **Vision statement:** For one request the Mind works from one view of the information, breaks the request into pieces, hands a piece on only when a worker is needed, and writes the plan, request or communication its reader needs.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > What the Mind Sees and Does for One Request
+Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The Mind
 
-This sub-intent is an implementation of the solution `the-mind` of its parent intent [`intelligence`](../README.md).
+This sub-intent is an implementation of the solution `plan-and-respond-to-a-request` of its parent intent [`intelligence`](../README.md).
 
 Opportunities: What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
 
@@ -18,7 +18,7 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Plan a request into pieces<br/>(planner)"]
+    s0["Plan a request into pieces<br/>(plan-a-request-into-pieces)"]
     s1["Route a request<br/>(route-a-request)"]
     s0 -->|"pieces"| s1
 ```
@@ -28,12 +28,12 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-context_view, sources, instructions_used, instruction_tokens = context_intake(request, prepared_context, world_context)
-piece_result = delegation(piece, authority, done_standard, spend_limit=spend_limit)
-pieces = planner(request, context, target, guidance)
+context_view, sources, instructions_used, instruction_tokens = merge_context_into_one_view(request, prepared_context, world_context)
+piece_result = delegate_work_with_its_authority(piece, authority, done_standard, spend_limit=spend_limit)
+pieces = plan_a_request_into_pieces(request, context, target, guidance)
 outcome, candidate_id, reason = resolve_a_reference(phrase, candidates, model_call)
 path, coarse_route, reason = route_a_request(request, mind_view)
-written_output = response_writer(piece_results, reader, quality_profile)
+written_output = write_the_response(piece_results, reader, quality_profile)
 ```
 
 ## Problems and ideals
@@ -55,7 +55,7 @@ written_output = response_writer(piece_results, reader, quality_profile)
 
 ## Solutions
 
-### [Merge context into one view](context_intake/README.md) (`context-intake`)
+### [Merge context into one view](context_intake/README.md) (`merge-context-into-one-view`)
 
 **Purpose:** Give the Planner one view of what is known for a request, whatever its source.
 
@@ -70,16 +70,16 @@ written_output = response_writer(piece_results, reader, quality_profile)
 - **Ideals:**
   - **[Answers draw on inside and outside together](../SPECS.md#hideal-one-intake-two-sources):** Every request is answered from the best of what the system knows and what the outside offers, weighed together.
   - **[The Mind sees what the request needs](../SPECS.md#hideal-the-mind-sees-what-the-request-needs):** What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
-- **Used by:** [Plan and respond to a request](../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("context-intake", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[Merge into One Labelled View](context_intake/SPECS.md#context-intakeone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("merge-context-into-one-view", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Merge into One Labelled View](context_intake/SPECS.md#merge-context-into-one-viewone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
 - **Metric:** **[Measure implementations on real cases](context_intake/SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Delegate work with its authority](delegation/README.md) (`delegation`)
+### [Delegate work with its authority](delegation/README.md) (`delegate-work-with-its-authority`)
 
 **Purpose:** Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
 
@@ -93,17 +93,17 @@ written_output = response_writer(piece_results, reader, quality_profile)
   - **[Handoff loses authority and done standard](delegation/SPECS.md#hprob-handoff-loses-authority-and-done-standard):** A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
 - **Ideals:**
   - **[Every handoff carries authority and a standard](delegation/SPECS.md#hideal-every-handoff-carries-authority-and-done-standard):** Each handoff names the authority it carries and the done-standard of its sub-goal.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing), [Define each part's role](../../self/role_understanding/README.md), [Bring in public science](../../world/SPECS.md#the-science), [Use the best tool of each category](../../world/SPECS.md#the-tools)
-- **Used by:** [Plan and respond to a request](../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("delegation", {'pieces': [], 'authority': {}})`
-- **Selected implementation:** **[Route to Tools and Science](delegation/SPECS.md#delegationto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path), [Define each part's role](../../self/role_understanding/README.md), [Bring in public science](../../world/SPECS.md#bring-in-public-science), [Use the best tool of each category](../../world/SPECS.md#use-the-best-tool-of-each-category)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("delegate-work-with-its-authority", {'pieces': [], 'authority': {}})`
+- **Selected implementation:** **[Route to Tools and Science](delegation/SPECS.md#delegate-work-with-its-authorityto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
 - **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Plan a request into pieces](planner/README.md) (`planner`)
+### [Plan a request into pieces](planner/README.md) (`plan-a-request-into-pieces`)
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 
@@ -117,10 +117,10 @@ written_output = response_writer(piece_results, reader, quality_profile)
   - **[One prompt carries every instruction](SPECS.md#hprob-one-prompt-carries-every-instruction):** As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
 - **Ideals:**
   - **[Only the instructions a task needs](SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Route a request](request_router/README.md), [Plan and respond to a request](../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("planner", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[Split and Route by Cues](planner/SPECS.md#plannercue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Route a request](request_router/README.md), [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("plan-a-request-into-pieces", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Split and Route by Cues](planner/SPECS.md#plan-a-request-into-piecescue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
 - **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
@@ -141,8 +141,8 @@ written_output = response_writer(piece_results, reader, quality_profile)
   - **[A reference is settled by shared words](reference_resolver/SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 - **Ideals:**
   - **[No match without the thing itself](reference_resolver/SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Plan and respond to a request](../SPECS.md#the-mind)
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
 - **Selected implementation:** **[ID and Exact Match](reference_resolver/SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
 - **Metric:** **[Measure implementations on real cases](reference_resolver/SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -167,8 +167,8 @@ written_output = response_writer(piece_results, reader, quality_profile)
   - **[The route of a request is decided in many places](request_router/SPECS.md#hprob-request-route-decided-in-many-places):** What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
 - **Ideals:**
   - **[A request goes where it asks](request_router/SPECS.md#hideal-a-request-goes-where-it-asks):** Each request is understood once, as what it asks for, and every later part works from that one reading.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing), [Plan a request into pieces](planner/README.md)
-- **Used by:** [Plan and respond to a request](../SPECS.md#the-mind)
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path), [Plan a request into pieces](planner/README.md)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("route-a-request", ...)`
 - **Selected implementation:** **[One Cheap Classifier Call](request_router/SPECS.md#route-a-requestsingle_classifier):** One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises.
 - **Metric:** **[Measure implementations on real cases](request_router/SPECS.md#metric-for-route-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -179,7 +179,7 @@ written_output = response_writer(piece_results, reader, quality_profile)
     - **[parent-confirmation](../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Write the response](response_writer/README.md) (`response-writer`)
+### [Write the response](response_writer/README.md) (`write-the-response`)
 
 **Purpose:** Write what the Mind outputs for its reader.
 
@@ -193,10 +193,10 @@ written_output = response_writer(piece_results, reader, quality_profile)
   - **[One prompt carries every instruction](SPECS.md#hprob-one-prompt-carries-every-instruction):** As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
 - **Ideals:**
   - **[Only the instructions a task needs](SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Plan and respond to a request](../SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("response-writer", {'results': [], 'profile': None})`
-- **Selected implementation:** **[Cited Results](response_writer/SPECS.md#response-writercited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("write-the-response", {'results': [], 'profile': None})`
+- **Selected implementation:** **[Cited Results](response_writer/SPECS.md#write-the-responsecited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
 - **Metric:** **[Measure implementations on real cases](response_writer/SPECS.md#metric-for-write-the-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**

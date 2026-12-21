@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 from esoi import implementation
 
 
-@implementation("intake-sources", "folder_queue")
+@implementation("declare-and-read-request-sources", "folder_queue")
 class FolderQueue:
     """Requests queued as JSON files in one folder; taking a request removes its file."""
     REQUIRES = ()     # a folder on disk, given to the constructor

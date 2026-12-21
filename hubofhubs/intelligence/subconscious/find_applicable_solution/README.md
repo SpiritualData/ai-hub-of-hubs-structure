@@ -1,13 +1,13 @@
 # find_applicable_solution
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Finding and Preparing Information for the Mind](../README.md) > find_applicable_solution
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > find_applicable_solution
 
-Part of [Finding and Preparing Information for the Mind](../README.md)
+Part of [The Subconscious](../README.md)
 
 ## [Find an applicable solution](README.md) (`find-applicable-solution`)
 
 - **Uses:** [Measure solution applicability](README.md)
-- **Used by:** [Prepare information for the Mind](../../SPECS.md#the-subconscious)
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - **Metric:** **[Measure solution applicability](SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.
@@ -26,7 +26,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## [Measure solution applicability](README.md) (`measure-solution-applicability`)
 
-- **Used by:** [Find an applicable solution](README.md), [Prepare information for the Mind](../../SPECS.md#the-subconscious)
+- **Used by:** [Find an applicable solution](README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 - Implemented by: [`hubofhubs/intelligence/subconscious/find_applicable_solution/applicability.py`](applicability.py)
@@ -57,7 +57,7 @@ flowchart LR
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Finding and Preparing Information for the Mind](../README.md)
+- Intent: [The Subconscious](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

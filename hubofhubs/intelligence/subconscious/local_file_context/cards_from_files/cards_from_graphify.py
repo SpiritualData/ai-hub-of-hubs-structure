@@ -1,4 +1,4 @@
-"""The ``cards-from-files`` arm over Graphify's code graph: one card per community of files, no model call.
+"""The ``propose-cards-from-files`` arm over Graphify's code graph: one card per community of files, no model call.
 
 Graphify's code-only extraction (tree-sitter, no model) turns the files into a graph of symbols joined by calls, imports and
 inheritance. This arm collapses that graph to a graph of files (an edge's weight is the number of symbol edges that cross
@@ -53,7 +53,7 @@ def file_groups(graph, files: Sequence[str]) -> List[List[str]]:
     return sorted(groups, key=lambda g: min(position[f] for f in g))
 
 
-@implementation("cards-from-files", "graphify_files")
+@implementation("propose-cards-from-files", "graphify_files")
 class GraphifyFiles:
     """One card per community of files in Graphify's file graph (code-only extraction, free and offline)."""
     REQUIRES = (GRAPHIFY,)

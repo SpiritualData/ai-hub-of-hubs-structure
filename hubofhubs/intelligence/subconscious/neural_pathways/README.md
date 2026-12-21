@@ -2,11 +2,11 @@
 
 **Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Finding and Preparing Information for the Mind](../README.md) > Offer steps that similar requests needed
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > Offer steps that similar requests needed
 
-Part of [Finding and Preparing Information for the Mind](../README.md)
+Part of [The Subconscious](../README.md)
 
-## [Offer steps that similar requests needed](README.md) (`neural-pathways`)
+## [Offer steps that similar requests needed](README.md) (`offer-steps-that-similar-requests-needed`)
 
 **Approach:** Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.
 
@@ -18,9 +18,9 @@ Part of [Finding and Preparing Information for the Mind](../README.md)
   - **[Common steps are rediscovered for each request](SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
 - **Ideals:**
   - **[Common steps are laid down by use](SPECS.md#hideal-common-steps-are-laid-down-by-use):** The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not.
-- **Used by:** [Prepare information for the Mind](../../SPECS.md#the-subconscious)
-- **Entry call:** `hubofhubs.run("neural-pathways", {'request': 'what is on my schedule tomorrow?'})`
-- **Selected implementation:** **[Paths Matched by Meaning](SPECS.md#neural-pathwaysmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("offer-steps-that-similar-requests-needed", {'request': 'what is on my schedule tomorrow?'})`
+- **Selected implementation:** **[Paths Matched by Meaning](SPECS.md#offer-steps-that-similar-requests-neededmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -45,9 +45,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[No Pathway](SPECS.md#neural-pathwaysno_pathway)** | `neural-pathways:no_pathway` | Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat. | [`no_pathway.py`](no_pathway.py) |  | none |
-| **[Strengthened Paths](SPECS.md#neural-pathwaysstrengthened_paths)** | `neural-pathways:strengthened_paths` | A step similar earlier requests took gains similarity times a 14-day half-life fade when the request met its goal and loses half of that when it did not; identical steps merge, steps below a floor are pruned, and a step is offered only when at least two distinct similar requests that met their goal took it. A log entry whose scope tags share none with the turn's is ignored. | [`strengthened_paths.py`](strengthened_paths.py) |  | none |
-| **[Paths Matched by Meaning](SPECS.md#neural-pathwaysmatched_paths)** | `neural-pathways:matched_paths` | Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered. | [`matched_paths.py`](matched_paths.py) | selected | none |
+| **[No Pathway](SPECS.md#offer-steps-that-similar-requests-neededno_pathway)** | `offer-steps-that-similar-requests-needed:no_pathway` | Offers no step for any request: the Mind plans every request from nothing, the baseline the learning arm has to beat. | [`no_pathway.py`](no_pathway.py) |  | none |
+| **[Strengthened Paths](SPECS.md#offer-steps-that-similar-requests-neededstrengthened_paths)** | `offer-steps-that-similar-requests-needed:strengthened_paths` | A step similar earlier requests took gains similarity times a 14-day half-life fade when the request met its goal and loses half of that when it did not; identical steps merge, steps below a floor are pruned, and a step is offered only when at least two distinct similar requests that met their goal took it. A log entry whose scope tags share none with the turn's is ignored. | [`strengthened_paths.py`](strengthened_paths.py) |  | none |
+| **[Paths Matched by Meaning](SPECS.md#offer-steps-that-similar-requests-neededmatched_paths)** | `offer-steps-that-similar-requests-needed:matched_paths` | Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered. | [`matched_paths.py`](matched_paths.py) | selected | none |
 
 ## Metrics
 
@@ -64,7 +64,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Finding and Preparing Information for the Mind](../README.md)
+- Intent: [The Subconscious](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

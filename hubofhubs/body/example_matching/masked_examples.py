@@ -20,7 +20,7 @@ def masking_embed(embed: Embed, known_terms: Sequence[str]) -> Embed:
     return lambda texts: embed([masked(text, known_terms) for text in texts])
 
 
-@implementation("example-matching", "masked_examples")
+@implementation("match-requests-to-labeled-examples", "masked_examples")
 class MaskedExamples:
     """A label ranks by its single best example, found by nearness of the MASKED texts. ``embed`` (texts to vectors) is handed in; ``known_terms`` are names
     and titles the product already knows (masked as ``<name>`` whatever their case). ``examples`` and ``leave_out`` are the original texts, never masked ones.
@@ -49,7 +49,7 @@ class MaskedExamples:
         return ranked(grouped, lambda scores: scores[0], self.floor, limit)
 
 
-@implementation("example-matching", "fused_masked_examples")
+@implementation("match-requests-to-labeled-examples", "fused_masked_examples")
 class FusedMaskedExamples:
     """Two rankings of the labels, one over the plain texts and one over the masked texts (each by the single best example), are fused by reciprocal rank
     with no weight: a label's rank score is the sum of ``1 / (60 + rank)`` over the rankings it appears in, so a label near the top of either is near the top

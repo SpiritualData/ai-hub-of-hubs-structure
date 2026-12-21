@@ -30,7 +30,7 @@ def chain_rows(levels: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
-@implementation("live-objectives", "next_milestone")
+@implementation("track-live-objectives", "next_milestone")
 class NextMilestone:
     """Reads the chain from the next unmet milestone of the containing solution down through its sub-intents from the structure, each with its
     latest work and latest artifacts, and gives it as the objectives a run starts from. With objectives given, behaves as the rolled-up arm."""

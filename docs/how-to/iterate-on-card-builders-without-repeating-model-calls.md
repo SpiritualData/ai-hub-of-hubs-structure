@@ -32,7 +32,7 @@ Run it after every change to a builder, as often as you like. No model is called
 3. Read the failing cases, not the average; the details give each kind's raw result. A run that is not recorded stops at the first
    failing case; `--failed` reruns only the cases that failed.
 4. Record only when the code is committed: `esoi run cards_from_files --impl <arm> --record`, then `python3 -m esoi select
-   cards-from-files --promote`. The rule decides.
+   propose-cards-from-files --promote`. The rule decides.
 
 Stop here when no free arm improves. Most ideas end at this stage.
 

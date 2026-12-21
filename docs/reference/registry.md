@@ -9,7 +9,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 [the weekly refresh](../how-to/refresh-the-registry.md); how the files join is in [connect a hub](../how-to/connect-a-hub.md).
 
 <!-- registry:start -->
-### Verify system integrity (`system-integrity`)
+### Verify system integrity (`verify-system-integrity`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | observability | Seeing what a run did, what it cost and why | compared | adopt | none | OpenTelemetry GenAI conventions; Langfuse; Arize Phoenix | 3 | 0 | 2026-10-30 |
 | config | Typed, validated configuration per deployment | compared | coexist | QAR config modules | pydantic-settings; Hydra | 2 | 0 | 2026-10-30 |
 
-### Assemble the whole hub (`assembler`)
+### Assemble the whole hub (`assemble-the-whole-hub`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | assembly_observability | Seeing what each step of a turn did and cost | compared | adopt | none | OpenTelemetry GenAI semantic conventions; Langfuse | 2 | 0 | 2026-10-30 |
 | assembly_protocols | Standard edges of the whole: tools, agents, UI events, model API shape | compared | watch | Model Context Protocol servers (already wired) | AG-UI; Agent2Agent (A2A) protocol; Open Responses | 3 | 0 | 2026-10-30 |
 
-### Plan and respond to a request (`the-mind`)
+### Plan and respond to a request (`plan-and-respond-to-a-request`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -37,13 +37,13 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | prompt_cache | Reusing prompt prefixes to cut cost and time | compared | keep | QAR stable render order | Anthropic prompt caching; LMCache | 3 | 0 | 2026-10-30 |
 | model_quality | Knowing how well each model does hard exact-answer maths, to choose a model per tier | compared | keep | none | GPT-5-nano; GPT-5-mini; Gemini 2.5 Flash; DeepSeek-v3.2 (Think); Claude-Sonnet-4.5 (Think) | 14 | 6 | 2026-10-31 |
 
-### Delegate work with its authority (`delegation`)
+### Delegate work with its authority (`delegate-work-with-its-authority`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | subagents | Delegating and recursing inside an agent run | compared | coexist | none | Claude Code subagents; Claude Code dynamic workflows; Recursive Language Models; LangGraph; OpenAI Agents SDK; smolagents; CrewAI; AG2 | 11 | 0 | 2026-10-30 |
 
-### Prepare information for the Mind (`the-subconscious`)
+### Prepare information for the Mind (`prepare-information-for-the-mind`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -59,13 +59,13 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | graph_rag | Answering cross-document and global questions over huge corpora | compared | keep | none | LightRAG; Microsoft LazyGraphRAG; HippoRAG 2; RAPTOR | 5 | 0 | 2026-10-30 |
 | science_provenance | Making a result re-derivable and shareable | compared | adopt | none | RO-Crate (rocrate); prov; MLflow; DVC; OpenLineage; nanopub; Snakemake | 7 | 0 | 2026-10-30 |
 
-### Offer steps that similar requests needed (`neural-pathways`)
+### Offer steps that similar requests needed (`offer-steps-that-similar-requests-needed`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | learned_paths | Offering the steps similar earlier requests took when they met their goal | compared | keep | Intuition co-taken arm | consumer anticipation engine | 2 | 0 | 2026-12-08 |
 
-### Judge response quality (`response-quality`)
+### Judge response quality (`judge-response-quality`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | metric_enforcement | Holding every request to its ESOI metric and recording the reading | compared | keep | core/goal_metrics.py, metric_meter.py, metric_results.py (784 lines) with a ledger | Langfuse; Arize Phoenix; Opik | 5 | 0 | 2026-10-30 |
 | response_quality | Judging a response against the quality profile of the person and situation, with a researched default | compared | watch | Evidence check (links held to their evidence) | RAGAS; MT-Bench LLM-as-a-judge; G-Eval; Prometheus 2; HELM; FActScore; Anthropic HHH criteria; Chatbot Arena | 11 | 0 | 2026-11-04 |
 
-### Signal risks before risky steps (`nervous-system`)
+### Signal risks before risky steps (`signal-risks-before-risky-steps`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -84,7 +84,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | run_supervision | Watching a run and sending at most one small signal | compared | keep | hubofhubs/intelligence/mind/delegation/overseer/risk.py (297 lines) engine plus core/overseer.py and orchestrator_oversee.py (425 lines), five signals | Claude Code auto mode classifier; LlamaFirewall AlignmentCheck; Patronus Percival | 4 | 5 | 2026-10-30 |
 | secrets_hygiene | Keeping secrets and real identifiers out of public code | compared | coexist | esoi.hygiene scanner in the esoi library, 35-case keep_secrets_out set | Gitleaks | 2 | 0 | 2026-10-30 |
 
-### Bring in the outside world (`the-world`)
+### Bring in the outside world (`bring-in-the-outside-world`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -96,7 +96,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | vendor_mcp | First-party hosted MCP servers of the apps SD already uses | compared | coexist | none | Google Workspace MCP servers; Notion hosted MCP server; makenotion notion-mcp-server | 3 | 0 | 2026-10-30 |
 | inbound_events | Being told when something happens in an app instead of polling | compared | watch | none | Nango webhooks; Composio triggers; Pipedream triggers; Claude Code channels; MCP Tasks extension; Svix | 6 | 0 | 2026-10-30 |
 
-### Bring in public science (`the-science`)
+### Bring in public science (`bring-in-public-science`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -111,14 +111,14 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | science_graph | Representing papers, constructs and theories as a graph | compared | adopt | none | SemOpenAlex; ORKG; Microsoft GraphRAG; LightRAG; Graphiti; Cognee; rdflib and pySHACL | 7 | 0 | 2026-10-30 |
 | science_estimate_truth | Estimating how likely a hypothesis is to hold | compared | keep | none | BrainBench; Co-Scientist tournament pattern; automated multi-model review of AI scientists | 3 | 0 | 2026-10-30 |
 
-### Edit files as asked (`file-editing`)
+### Edit files as asked (`edit-files-as-asked`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | file_writers | Changing files safely | compared | keep | Aider edit-block layer (vendored) | Morph Fast Apply; Relace Apply 3 | 3 | 0 | 2026-10-30 |
 | code_edit | Editing a file reliably and cheaply | builds_on | keep | Aider SEARCH/REPLACE matcher (vendored) | Claude Code exact str_replace; Codex apply_patch; Aider udiff; Morph Fast Apply; SWE-agent linted edit | 7 | 1 | 2026-10-30 |
 
-### Operate connected systems (`connected-system-operations`)
+### Operate connected systems (`operate-connected-systems`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -133,7 +133,7 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | tool_permissions | Deciding whether a tool call may run and who must approve it | compared | keep | none | MCP specification security principles; agentgateway CEL policies; LiteLLM MCP access groups; Cedar; Open Policy Agent; Claude Code managed MCP | 7 | 0 | 2026-10-30 |
 | tool_observability | Recording what every tool call did | compared | adopt | none | OpenTelemetry GenAI semantic conventions; Langfuse; Arize Phoenix; Pydantic Logfire; ContextForge tracing | 5 | 0 | 2026-10-30 |
 
-### Delegate work to agent sessions (`delegated-agent-sessions`)
+### Delegate work to agent sessions (`delegate-work-to-agent-sessions`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -145,19 +145,19 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | science_run_analysis | Designing and running analyses on data with code | compared | adopt | none | K-Dense Scientific Agent Skills; ToolUniverse; Biomni; Edison Analysis; AstaBench and Asta agents; ScienceAgentBench; Jupyter AI; E2B code interpreter | 9 | 0 | 2026-10-30 |
 | agent_workbenches | Tools that run or steer many coding-agent sessions for a person or a team, and skill collections for them | compared | watch | none | T3 Code; CowAgent; cc-switch; SoduWork; agent-autoloop; dsh-superagent-prototype; agent_skills (Jane Street) | 12 | 0 | 2026-11-21 |
 
-### Run commands safely (`command-execution`)
+### Run commands safely (`run-commands-safely`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | command_sandbox | Running agent commands without risking the host | compared | adopt | none | Anthropic sandbox-runtime; Codex CLI sandbox; bubblewrap; Docker Sandboxes; E2B; Modal | 7 | 0 | 2026-10-30 |
 
-### Execute actions in the model's format (`agent-action-format`)
+### Execute actions in the model's format (`execute-actions-in-the-models-format`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | agent_action_format | The action format between a model and its harness: the provider-trained tool calls, an edit format per model family, or a private text protocol | compared | coexist | Claude Code built-in tools (Bash, Read, Edit, Write, Glob, Grep, WebSearch, WebFetch, task tools), the hub's own text protocol (READ, RUN, CHECK, STATE, REPORT and search and replace edit blocks) | Anthropic bash and text editor client tools; OpenAI apply_patch and shell tools; Gemini CLI tools; Aider edit formats; mini-swe-agent bash-only | 6 | 1 | 2026-11-10 |
 
-### Keep recommendations current (`learning`)
+### Keep recommendations current (`keep-recommendations-current`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
@@ -165,16 +165,16 @@ The file is generated: run `python3 scripts/status.py` and never edit between th
 | model_pricing | Knowing current model prices, limits and capabilities | compared | adopt | tier_prices.csv (hand-kept, sourced) | models.dev; LiteLLM price list; Artificial Analysis API | 5 | 0 | 2026-10-30 |
 | context_benchmarks | Public case sets for judging context arms | compared | keep | none | LongMemEval; DolphinBench; MemoryBench; CORE-Bench; ContextBench; GraphRAG-Bench | 6 | 0 | 2026-10-30 |
 
-### Decide when to ask a person (`judgment-calls`)
+### Decide when to ask a person (`decide-when-to-ask-a-person`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
 | consent_gating | Stopping irreversible or human-only steps and asking the right person | builds_on | keep | core/orchestrator_decisions.py and orchestrator_decide_tool.py (1,288 lines), adapters/acp_deep_runner_session.py answers ACP session/request_permission | MCP elicitation and input_required (spec 2026-07-28); Claude Agent SDK canUseTool and hooks; LangGraph interrupt | 4 | 0 | 2026-10-30 |
 
-### Run an AI session in a terminal (`terminal-session`)
+### Run an AI session in a terminal (`run-an-ai-session-in-a-terminal`)
 
 | Area | Serves | Status | Call | Built on | Candidates | Findings | Public evidence rows | Researched |
 |---|---|---|---|---|---|---|---|---|
-| terminal_agent_experience | A person watching, stopping, resuming, steering and approving an AI while it works, on any surface and harness | compared | coexist | hubofhubs terminal-session arms live_session (the reference terminal), line_repl and textual_session (built on Textual, with the consumer's screen as its source), and the session event and control contract | Claude Code; OpenAI Codex CLI; opencode; Aider; Goose; Crush; Gemini CLI; Cline CLI; OpenHands CLI; Agent Client Protocol; Textual; Rich; prompt_toolkit; the production consumer's Textual screen | 16 | 0 | 2026-11-11 |
-| terminal_interface_code | Open-source terminal interface code that could be the starting point of the hub's terminal screens, and open-source terminal clients that could only run as separate programs | compared | coexist | hubofhubs terminal-session arms (live_session, line_repl, textual_session, polished_session) and the acp_client_session arm that launches an external client | Mistral Vibe v2.26.1 Textual interface; Kimi CLI (legacy); Elia; Nori CLI; Raven; other ACP terminal clients | 8 | 0 | 2026-11-11 |
+| terminal_agent_experience | A person watching, stopping, resuming, steering and approving an AI while it works, on any surface and harness | compared | coexist | hubofhubs run-an-ai-session-in-a-terminal arms live_session (the reference terminal), line_repl and textual_session (built on Textual, with the consumer's screen as its source), and the session event and control contract | Claude Code; OpenAI Codex CLI; opencode; Aider; Goose; Crush; Gemini CLI; Cline CLI; OpenHands CLI; Agent Client Protocol; Textual; Rich; prompt_toolkit; the production consumer's Textual screen | 16 | 0 | 2026-11-11 |
+| terminal_interface_code | Open-source terminal interface code that could be the starting point of the hub's terminal screens, and open-source terminal clients that could only run as separate programs | compared | coexist | hubofhubs run-an-ai-session-in-a-terminal arms (live_session, line_repl, textual_session, polished_session) and the acp_client_session arm that launches an external client | Mistral Vibe v2.26.1 Textual interface; Kimi CLI (legacy); Elia; Nori CLI; Raven; other ACP terminal clients | 8 | 0 | 2026-11-11 |
 <!-- registry:end -->

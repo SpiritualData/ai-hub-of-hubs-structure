@@ -11,7 +11,7 @@ OUTCOMES = ("agreed", "majority", "adjudicated", "abstained", "held", "repaired"
 EXAMPLE_BINDING = {"kind": "pick", "options": [{"id": "a", "text": "Alpha"}, {"id": "b", "text": "Beta"}], "views": [], "max_calls": 4}
 
 
-@solution("decision-check", kind="event", entry="check", example={"draft": "a", "binding": EXAMPLE_BINDING})
+@solution("check-a-decision-with-independent-views", kind="event", entry="check", example={"draft": "a", "binding": EXAMPLE_BINDING})
 @runtime_checkable
 class DecisionChecking(typing.Protocol):
     """Checks a draft decision by small independent checks, each shown only the slice of evidence it needs, and returns the checked decision.

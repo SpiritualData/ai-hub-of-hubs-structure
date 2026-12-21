@@ -1,6 +1,6 @@
 # Carry an ask to a person and the answer back
 
-Use this when a system built on ESOI should put what a person must decide next (`esoi next`) in front of that person, in your own surface (an app, a chat, a mail), and carry the pressed button back to ESOI exactly once. The solution is Asks and Answers (`asks-and-answers`, Consciousness). It orders nothing (Prioritization does that), decides nothing about whether to ask (Judgment Calls does that) and draws nothing (your surface does that).
+Use this when a system built on ESOI should put what a person must decide next (`esoi next`) in front of that person, in your own surface (an app, a chat, a mail), and carry the pressed button back to ESOI exactly once. The solution is Asks and Answers (`carry-an-ask-to-a-person-and-the-answer-back`, Consciousness). It orders nothing (Prioritization does that), decides nothing about whether to ask (Judgment Calls does that) and draws nothing (your surface does that).
 
 ```python
 from hubofhubs.api import EsoiQueue, FileAnswers

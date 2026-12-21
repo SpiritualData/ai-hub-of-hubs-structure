@@ -37,7 +37,7 @@ def within_budget_newfile(corpus: Corpus, ranked: Sequence[tuple], budget_tokens
     return sorted(hits, key=lambda hit: order[hit.id])
 
 
-@implementation("context-retriever", "bm25_capped_outline_newfile")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_newfile")
 class Bm25CappedOutlineNewfile(Bm25CappedOutlineFallback):
     """The fallback outline search (same units, ranking, floor, cap and full pick) whose filled room holds at most one outline per file, and
     none for a file the cap already shows. No new constant."""

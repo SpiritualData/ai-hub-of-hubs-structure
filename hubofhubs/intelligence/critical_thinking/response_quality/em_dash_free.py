@@ -81,7 +81,7 @@ def clean_value(value: Any, skip_keys: frozenset = frozenset()) -> Any:
     return value
 
 
-@implementation("response-quality", "em_dash_free")
+@implementation("judge-response-quality", "em_dash_free")
 class EmDashFree:
     """A response holds when it carries no em dash; ``repair`` rewrites each one with the punctuation its place needs."""
     REQUIRES = ()     # pure functions

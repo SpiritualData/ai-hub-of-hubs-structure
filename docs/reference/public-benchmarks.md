@@ -32,22 +32,22 @@ honest result of this survey.
 
 | Seat | Worth using | Prior only or not useful |
 |---|---|---|
-| the-mind | Artificial Analysis index as a sourced shortlist stage, gated by tier sanity cases | HELM (maintenance mode), GPQA, HLE, SimpleQA: exam or recall tests, no decision turns on them |
+| plan-and-respond-to-a-request | Artificial Analysis index as a sourced shortlist stage, gated by tier sanity cases | HELM (maintenance mode), GPQA, HLE, SimpleQA: exam or recall tests, no decision turns on them |
 | model-call | Artificial Analysis price and speed columns, sourced with date | none |
-| vendor-model-caller | none | Arena (style preference), LiveBench (nothing verified) |
+| call-a-vendors-model | none | Arena (style preference), LiveBench (nothing verified) |
 | assembler | none | tau2-bench (vendor board, paid user simulator), GAIA (page unreadable) |
-| file-editing, delegated-agent-sessions, connected-system-operations | SWE-bench Pro rows for model shortlisting under one scaffold; Terminal-Bench 4.0 rows (two boards: vendor CLIs and mini-swe-agent) as public priors per arm ([the prior rule](../explanation/public-evidence.md#from-public-evidence-to-a-prior-per-arm), `delegated_agent_sessions/public_priors.csv`) | Terminal-Bench 2.0 submitter rows (hints only), Aider polyglot (eleven months old), METR (not updated), OSWorld (unread); SWE-bench Verified saturated, WebArena stale |
+| edit-files-as-asked, delegate-work-to-agent-sessions, operate-connected-systems | SWE-bench Pro rows for model shortlisting under one scaffold; Terminal-Bench 4.0 rows (two boards: vendor CLIs and mini-swe-agent) as public priors per arm ([the prior rule](../explanation/public-evidence.md#from-public-evidence-to-a-prior-per-arm), `delegated_agent_sessions/public_priors.csv`) | Terminal-Bench 2.0 submitter rows (hints only), Aider polyglot (eleven months old), METR (not updated), OSWorld (unread); SWE-bench Verified saturated, WebArena stale |
 | hands | MCP-Atlas model pass rates, triangulated with BFCL | BFCL V4 (call format is the minority of failures), Toolathlon (no primary source) |
-| the-world | none | BrowseComp (vendor), DeepResearch Bench (changing paid judge), browser-agent vendor figures |
-| web-search | none | single-source search accuracy table, one topic |
-| the-science | run the page-extraction benchmark in full (offline, no model); SciFact as a 20-pair sanity set | LAB-Bench and AstaBench (entrant is the operator), BrainBench, ScienceAgentBench; BixBench stale |
-| the-subconscious | LongMemEval retrieval recall on a small random subset (no model) | LoCoMo not useful (ceiling and lenient judge, reported by a self-published audit); BEAM and DolphinBench vendor; MTEB and BEIR shortlist only |
-| context-retriever | none | RULER, context rot (threshold is per model and ours) |
-| card-store | none | BEIR (generic lexical versus dense) |
-| critical-thinking | LLM-AggreFact subset scored by a CPU checker | Vectara board (vendor evaluator, private set), FACTS Grounding (unread), judge-reliability sets |
-| nervous-system | AgentDojo and InjecAgent strings as offline injection cases | garak and content-harm suites not useful (content, not irreversible actions); OWASP list as a checklist |
+| bring-in-the-outside-world | none | BrowseComp (vendor), DeepResearch Bench (changing paid judge), browser-agent vendor figures |
+| search-the-web | none | single-source search accuracy table, one topic |
+| bring-in-public-science | run the page-extraction benchmark in full (offline, no model); SciFact as a 20-pair sanity set | LAB-Bench and AstaBench (entrant is the operator), BrainBench, ScienceAgentBench; BixBench stale |
+| prepare-information-for-the-mind | LongMemEval retrieval recall on a small random subset (no model) | LoCoMo not useful (ceiling and lenient judge, reported by a self-published audit); BEAM and DolphinBench vendor; MTEB and BEIR shortlist only |
+| retrieve-context-within-a-token-budget | none | RULER, context rot (threshold is per model and ours) |
+| store-and-find-cards | none | BEIR (generic lexical versus dense) |
+| think-critically-about-a-request | LLM-AggreFact subset scored by a CPU checker | Vectara board (vendor evaluator, private set), FACTS Grounding (unread), judge-reliability sets |
+| signal-risks-before-risky-steps | AgentDojo and InjecAgent strings as offline injection cases | garak and content-harm suites not useful (content, not irreversible actions); OWASP list as a checklist |
 | learning | Epoch hub rows (internal versus external, source cited) as the weekly feed | Papers with Code closed |
-| system-integrity | none | IFEval: the seat's rule is a scan of our own files |
+| verify-system-integrity | none | IFEval: the seat's rule is a scan of our own files |
 
 Costs are in the CSV `cost_to_run` column; where a page gave no price it says "not priced". No cost here is estimated.
 

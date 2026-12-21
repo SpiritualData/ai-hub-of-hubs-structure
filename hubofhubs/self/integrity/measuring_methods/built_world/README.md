@@ -1,10 +1,10 @@
-# Standing in for the World a Request Acts on
+# The Built World
 
 **Vision statement:** A request is measured in a built world of accounts, records and outside services, so what it changes can be checked before it touches anything real.
 
-Breadcrumb: [Top](../../../../../esoi/README.md) > [The Parts Working as One Whole](../../../README.md) > [Measuring Solutions](../README.md) > Standing in for the World a Request Acts on
+Breadcrumb: [Top](../../../../../esoi/README.md) > [The Self](../../../README.md) > [Measuring Methods](../README.md) > The Built World
 
-This sub-intent is an implementation of the solution `built-world` of its parent intent [`measuring_methods`](../README.md).
+This sub-intent is an implementation of the solution `build-a-world-for-a-request-to-act-on` of its parent intent [`measuring_methods`](../README.md).
 
 Opportunities: Any request that acts on accounts, records or outside services can be run end to end and checked against what must and must not change, with no real system touched and no real person's data used.
 

@@ -1,4 +1,4 @@
-"""Scores a Model Plumbing arm against its adapter contract, with a recording stand-in for the vendor-model-caller provider (no model, no network)."""
+"""Scores a Model Plumbing arm against its adapter contract, with a recording stand-in for the call-a-vendors-model provider (no model, no network)."""
 import sys
 from pathlib import Path
 

@@ -35,7 +35,7 @@ def test_a_missing_client_is_reported_unavailable_with_the_install_line(tmp_path
 def test_the_availability_mechanism_reports_the_arm_unmet_and_names_the_client_and_the_sdk(tmp_path):
     from hubofhubs.self.assembler import availability
     from hubofhubs.self.assembler.resolution import HUB
-    why = availability.unmet(HUB, "terminal-session", "acp_client_session", {"PATH": str(tmp_path)}, {})
+    why = availability.unmet(HUB, "run-an-ai-session-in-a-terminal", "acp_client_session", {"PATH": str(tmp_path)}, {})
     assert "toad" in why.lower()
 
 

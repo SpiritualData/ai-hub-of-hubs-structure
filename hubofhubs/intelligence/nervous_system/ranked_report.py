@@ -1,4 +1,4 @@
-"""The ranked risk report: an arm of the nervous-system seat that runs the consent gate as the fast reflex, then ranks what it found.
+"""The ranked risk report: an arm of the signal-risks-before-risky-steps seat that runs the consent gate as the fast reflex, then ranks what it found.
 
 The gate decides by rule, with no model call, whether the step is risky (``flag``), unsure or clear. This arm reuses the gate's class detection (``classes_named``
 and ``ConsentRules``) and emits one ``RiskSignal`` per risk class the step names, each with the class's default severity from the prior. The result is a ``RiskReport``,
@@ -100,7 +100,7 @@ def person_weights(weights: Optional[Mapping[str, Any]], person: str) -> Dict[st
     return out
 
 
-@implementation("nervous-system", "ranked_report")
+@implementation("signal-risks-before-risky-steps", "ranked_report")
 class RankedReport:
     """Names every risk class the step carries and orders them by the person's weights (default: the public-source prior), severity on a tie; a handled class is left out.
     With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules leave unsure is also read by a fast-tier model (see ``class_detector``)."""

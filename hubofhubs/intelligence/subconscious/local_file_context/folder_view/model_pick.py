@@ -23,7 +23,7 @@ SYSTEM = ("You choose which files a worker should see before starting a piece of
           "and nothing else. Choose few: only files the work needs.")
 
 
-@implementation("folder-view", "model_pick")
+@implementation("choose-folder-files-to-show-first", "model_pick")
 class ModelPick:
     """The evidence arm's candidates, narrowed and ordered by one cheap model call."""
     REQUIRES = (needs.CLAUDE_BINARY, needs.CLAUDE_ACCOUNT, needs.CLAUDE_CLI_BOUNDARY)

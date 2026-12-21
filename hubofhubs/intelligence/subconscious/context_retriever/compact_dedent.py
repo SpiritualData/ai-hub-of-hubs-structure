@@ -36,7 +36,7 @@ def within_budget_dedent(corpus: Corpus, ranked: Sequence[tuple], budget_tokens:
     return hits
 
 
-@implementation("context-retriever", "bm25_compact_dedent")
+@implementation("retrieve-context-within-a-token-budget", "bm25_compact_dedent")
 class Bm25CompactDedent(Bm25BodySilentCompact):
     """The compact capped silent search with the same ranking, floor and cap, whose shown units also drop their shared indentation."""
     REQUIRES = ()

@@ -2,11 +2,11 @@
 
 **Purpose:** Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Using the Tools of the Outside World](../README.md) > Run commands safely
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [The Tools](../README.md) > Run commands safely
 
-Part of [Using the Tools of the Outside World](../README.md)
+Part of [The Tools](../README.md)
 
-## [Run commands safely](README.md) (`command-execution`)
+## [Run commands safely](README.md) (`run-commands-safely`)
 
 **Approach:** Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
 
@@ -19,9 +19,9 @@ Part of [Using the Tools of the Outside World](../README.md)
   - **[An agent's commands hang, flood its prompt or lose their files](../SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.
 - **Ideals:**
   - **[The best option for each case is in use](../../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- **Used by:** [Use the best tool of each category](../../SPECS.md#the-tools)
-- **Entry call:** `hubofhubs.run("command-execution", {'command': 'sudo true', 'working_dir': '.'})`
-- **Selected implementation:** **[Bubblewrap Wrapper](SPECS.md#command-executionbubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("run-commands-safely", {'command': 'sudo true', 'working_dir': '.'})`
+- **Selected implementation:** **[Bubblewrap Wrapper](SPECS.md#run-commands-safelybubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -44,9 +44,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Refusal Floor Alone](SPECS.md#command-executionrefusal_floor)** | `command-execution:refusal_floor` | Runs the command with bash after a floor that refuses sudo, removing the disk or home folder, git push, shutdown, a download piped into a shell and any path word that leads outside the folder. | [`arms.py`](arms.py) |  | none |
-| **[Bubblewrap Wrapper](SPECS.md#command-executionbubblewrap_wrapper)** | `command-execution:bubblewrap_wrapper` | Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside. | [`arms.py`](arms.py) | selected | none |
-| **[Anthropic Sandbox Runtime (not built)](SPECS.md#command-executionsandbox_runtime)** | `command-execution:sandbox_runtime` | Would run the command under Anthropic's sandbox runtime, which enforces filesystem and network restrictions at the operating system level without a container (bubblewrap on Linux, sandbox-exec on macOS) with a proxy that filters network access by domain. | no code yet |  | none |
+| **[Refusal Floor Alone](SPECS.md#run-commands-safelyrefusal_floor)** | `run-commands-safely:refusal_floor` | Runs the command with bash after a floor that refuses sudo, removing the disk or home folder, git push, shutdown, a download piped into a shell and any path word that leads outside the folder. | [`arms.py`](arms.py) |  | none |
+| **[Bubblewrap Wrapper](SPECS.md#run-commands-safelybubblewrap_wrapper)** | `run-commands-safely:bubblewrap_wrapper` | Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside. | [`arms.py`](arms.py) | selected | none |
+| **[Anthropic Sandbox Runtime (not built)](SPECS.md#run-commands-safelysandbox_runtime)** | `run-commands-safely:sandbox_runtime` | Would run the command under Anthropic's sandbox runtime, which enforces filesystem and network restrictions at the operating system level without a container (bubblewrap on Linux, sandbox-exec on macOS) with a proxy that filters network access by domain. | no code yet |  | none |
 
 ## Metrics
 
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Using the Tools of the Outside World](../README.md)
+- Intent: [The Tools](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

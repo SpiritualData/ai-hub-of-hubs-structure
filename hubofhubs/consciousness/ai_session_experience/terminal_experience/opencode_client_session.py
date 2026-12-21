@@ -23,7 +23,7 @@ from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_v
 from hubofhubs.self.assembler import arm_needs as needs
 
 
-@implementation("terminal-session", "opencode_client_session")
+@implementation("run-an-ai-session-in-a-terminal", "opencode_client_session")
 class OpencodeClientSession:
     """The stock opencode terminal client drawing the hub through ``opencode_server``; the screen, its keys and its look are the client's, with the hub's plugin in its own slots."""
     REQUIRES = (needs.OPENCODE_BINARY,)

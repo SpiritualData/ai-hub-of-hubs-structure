@@ -13,7 +13,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallba
 from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_floor import Bm25CappedOutlineFloor
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorpath")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorpath")
 class Bm25CappedOutlineFloorPath(Bm25CappedOutlineFloor):
     """``bm25_capped_outline_floor`` (same units, ranking, floor, cap, full units and outline fill) walked over the units at or over the learned
     floor plus every unit of a file whose path shares a word with the request: the request's own words admit a file the floor would drop. A

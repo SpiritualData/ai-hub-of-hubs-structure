@@ -19,7 +19,7 @@ def text_of(operation: Mapping[str, Any]) -> str:
     return " ".join([str(operation.get("when", "")), *[str(example) for example in operation.get("examples", ())]])
 
 
-@implementation("muscle-memory", "declared_operations")
+@implementation("answer-requests-with-practiced-operations", "declared_operations")
 class DeclaredOperations:
     """The consumer declares each operation as ``name``, ``when``, ``examples`` (phrasings of requests it serves), ``call``, ``parameters``, ``response`` and
     ``read_only``. ``recall`` ranks them for a request by TF-IDF cosine of the request against ``when`` plus ``examples`` and offers those above a floor, so an

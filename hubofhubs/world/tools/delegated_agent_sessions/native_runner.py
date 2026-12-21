@@ -124,7 +124,7 @@ def worth_resuming(root: str, found: Sequence[str], gate: str = "text_only") -> 
     return certain + ([] if opaque else figures)
 
 
-@implementation("delegated-agent-sessions", "native_tool_loop_runner")
+@implementation("delegate-work-to-agent-sessions", "native_tool_loop_runner")
 class NativeToolLoopRunner(StreamJsonGoalRunner):
     """One hub-framed session on the model's own tool loop (Claude Code lean), with the hub's code check after it."""
 

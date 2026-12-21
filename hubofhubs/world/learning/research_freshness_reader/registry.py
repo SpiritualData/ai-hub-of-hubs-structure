@@ -140,9 +140,9 @@ def combine(facts, connections, seats=None):
     return out
 
 
-@implementation("research-freshness-reader", "registry_scan")
+@implementation("report-research-freshness", "registry_scan")
 class RegistryScan:
-    """The registry freshness reading as one registered implementation of the research-freshness-reader solution."""
+    """The registry freshness reading as one registered implementation of the report-research-freshness solution."""
     REQUIRES = ()     # pure functions over the registry files
     days_since = staticmethod(days_since)
     combine = staticmethod(combine)

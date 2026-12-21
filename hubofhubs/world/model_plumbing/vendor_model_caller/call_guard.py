@@ -54,7 +54,7 @@ class CallLimits:
     step_down_after: Optional[int] = 20
     best_requires_person: bool = True
     never_models: Tuple[str, ...] = ()
-    best_allowed_roles: Tuple[str, ...] = ("structure-watch",)
+    best_allowed_roles: Tuple[str, ...] = ("watch-the-structure",)
     keyless: bool = False
 
 

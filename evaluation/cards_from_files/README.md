@@ -1,4 +1,4 @@
-# cards-from-files: one number for what a builder's cards do for a reader
+# propose-cards-from-files: one number for what a builder's cards do for a reader
 
 A card groups information on one topic from many files. A card per file is an index of files, a different thing, so it is a
 baseline here and never a builder to ship. This component gives every builder one balanced score, from one case set that mixes three

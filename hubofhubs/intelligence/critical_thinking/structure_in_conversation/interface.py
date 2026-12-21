@@ -4,7 +4,7 @@ from typing import Any, Mapping, runtime_checkable
 from esoi import solution
 
 
-@solution("structure-in-conversation", kind="event", entry="decide", example={"turn": {"move": "none"}})
+@solution("ground-conversations-in-structure", kind="event", entry="decide", example={"turn": {"move": "none"}})
 @runtime_checkable
 class StructureInConversation(typing.Protocol):
     """Decides what structure a reply to one conversational turn carries: given the move the turn calls for and the records the system holds, answers the

@@ -15,7 +15,7 @@ import hubofhubs  # noqa: E402
 from hubofhubs import AssemblyConfig, AssemblyError, choice, resolve  # noqa: E402
 from support import ROOT, run_vendored, vendor  # noqa: E402
 
-SEAT = "model-tier-chooser"
+SEAT = "choose-a-model-for-each-tier"
 HOSTILE = '[selection]\nchoose-a-model-tier = "evil"\n'
 
 
@@ -39,7 +39,7 @@ def test_the_hub_default_resolves_and_names_its_layer():
 
 
 def test_an_environment_variable_changes_nothing(monkeypatch, tmp_path):
-    monkeypatch.setenv("ESOI_SELECT_HUBOFHUBS_MODEL_TIER_CHOOSER", "evil")
+    monkeypatch.setenv("ESOI_SELECT_HUBOFHUBS_CHOOSE_A_MODEL_FOR_EACH_TIER", "evil")
     monkeypatch.setenv("ESOI_SELECT_CHOOSE_A_MODEL_TIER", "evil")
     monkeypatch.setenv("ESOI_ROOT", str(tmp_path))
     monkeypatch.setenv("ESOI_SNAPSHOT", str(tmp_path / "nope.json"))
@@ -48,9 +48,9 @@ def test_an_environment_variable_changes_nothing(monkeypatch, tmp_path):
 
 
 def test_selection_environ_is_the_only_control():
-    config = AssemblyConfig(selection_environ={"ESOI_SELECT_HUBOFHUBS_MODEL_TIER_CHOOSER": "tier_selector"})
+    config = AssemblyConfig(selection_environ={"ESOI_SELECT_HUBOFHUBS_CHOOSE_A_MODEL_FOR_EACH_TIER": "tier_selector"})
     assert choice(SEAT, config=config).layer == "selection environ"
-    for bad in ({"ESOI_ROOT": "/x"}, {"ESOI_SNAPSHOT": "/x"}, {"ESOI_SELECT_HUBOFHUBS_MODEL_TIER_CHOOSER": "os:system"}):
+    for bad in ({"ESOI_ROOT": "/x"}, {"ESOI_SNAPSHOT": "/x"}, {"ESOI_SELECT_HUBOFHUBS_CHOOSE_A_MODEL_FOR_EACH_TIER": "os:system"}):
         with pytest.raises(AssemblyError):
             choice(SEAT, config=AssemblyConfig(selection_environ=bad))
 
@@ -74,10 +74,10 @@ def test_resolve_from_a_vendored_copy_outside_any_repo(tmp_path):
 import json
 before = list(sys.path)
 import hubofhubs
-picked = hubofhubs.choice('model-tier-chooser')
-obj = hubofhubs.resolve('model-tier-chooser')
+picked = hubofhubs.choice('choose-a-model-for-each-tier')
+obj = hubofhubs.resolve('choose-a-model-for-each-tier')
 print(json.dumps(dict(name=picked.name, layer=picked.layer, cls=obj.__name__, file=hubofhubs.__file__,
-                      same_path=before == list(sys.path), names=hubofhubs.names('model-tier-chooser'))))
+                      same_path=before == list(sys.path), names=hubofhubs.names('choose-a-model-for-each-tier'))))
 """, work)
     assert out["file"].startswith(str(site)) and (out["name"], out["cls"]) == ("tier_selector", "TierSelector")
     assert out["same_path"] and out["names"] == ["tier_selector"]
@@ -101,7 +101,7 @@ def test_the_packaged_snapshot_equals_the_records():
     written = intent_map.snapshot(esoi_config.load(ROOT))   # what `esoi select --snapshot` writes: the defaults with each solution's evidence
     written.pop("@intents", None)
     assert packaged == written
-    assert intents["intents"]["hub-of-hubs"]["root"] == "the-self"
+    assert intents["intents"]["hub-of-hubs"]["root"] == "run-the-parts-as-one-whole"
 
 
 def test_the_snapshot_ships_as_package_data():

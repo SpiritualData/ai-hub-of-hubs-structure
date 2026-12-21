@@ -31,7 +31,7 @@ DEFAULT_CALLS = 15
 CACHE_WRITE_FACTOR, CACHE_READ_FACTOR = 1.25, 0.10     # Anthropic's prompt caching: a cache write costs 1.25 times the input price, a read 0.1 times
 
 
-@implementation("delegated-agent-sessions", "native_tool_calling_loop_runner")
+@implementation("delegate-work-to-agent-sessions", "native_tool_calling_loop_runner")
 class NativeToolCallingLoopRunner(SolutionLoopRunner):
     """The hub's loop speaking the provider's native tool calls: the model's trained tool names, one transcript, the hub's frame, plan, ceilings and checks."""
 

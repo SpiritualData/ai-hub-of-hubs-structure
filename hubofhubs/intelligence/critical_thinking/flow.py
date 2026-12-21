@@ -20,7 +20,7 @@ from hubofhubs.self.steps import DONE, NO_ARM, PENDING, Step, listing, skipped, 
 from hubofhubs.self.steps import done
 
 
-@implementation("critical-thinking", "critical_thinking")
+@implementation("think-critically-about-a-request", "critical_thinking")
 class CriticalThinkingComposition:
     """A request becomes a target (Metric Translation, recorded as a spec through ESOI Application), and the response is held to it: Goal
     Completion says whether the goal was met, ``pursue`` keeps working while it is unmet, with the untried reads and within a budget, and Response Quality judges the response against the quality profile resolved for this request
@@ -39,8 +39,8 @@ class CriticalThinkingComposition:
     def consider(self, request: str, briefs: Mapping[str, Any], own_passes: Optional[Mapping[str, Callable[..., Mapping[str, Any]]]] = None,
                  limits: Optional[Mapping[str, int]] = None, ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]:
         """One pass per solution the request concerns, then the scopes above and the dependents (Solution Passes)."""
-        found = take(self.consideration, "solution-passes", request=request, briefs=briefs, own_passes=own_passes, limits=limits, ask=ask) \
-            if self.consideration is not None else Step("solution-passes", PENDING, reason=NO_ARM)
+        found = take(self.consideration, "pass-requests-through-every-relevant-solution", request=request, briefs=briefs, own_passes=own_passes, limits=limits, ask=ask) \
+            if self.consideration is not None else Step("pass-requests-through-every-relevant-solution", PENDING, reason=NO_ARM)
         return {**dict(done(found) or {}), "steps": listing([found])}
 
     def apply_to_request(self, request: str, considered: Mapping[str, Any], briefs: Mapping[str, Any], ask: Callable[[str], str],
@@ -82,7 +82,7 @@ class CriticalThinkingComposition:
                 continue
             target = finding.get("target") or {}
             standard = str(target.get("done_when") or finding.get("needs") or "")
-            met = take(self.goal, "goal-completion", goal=str(result.get("piece") or ""), done_standard=standard,
+            met = take(self.goal, "check-goal-completion", goal=str(result.get("piece") or ""), done_standard=standard,
                        outcome={"text": str(result.get("text") or ""), "refused": str(result.get("refused") or ""), "error": str(result.get("error") or "")})
             log.append(met)
             verdict = done(met) or {}
@@ -108,26 +108,26 @@ class CriticalThinkingComposition:
             if apply is not None:
                 applied.append({"change": change, "result": dict(apply(change) or {})})
                 continue
-            step = take(self.esoi, "esoi-application", change=change)
+            step = take(self.esoi, "apply-changes-to-esoi-specifications", change=change)
             log.append(step)
             applied.append({"change": change, "result": dict(done(step) or {"applied": False, "reason": step.reason})})
         return {"proposed": proposed, "applied": applied, "steps": listing(log)}
 
     def translate(self, request: str, parent: Optional[Mapping[str, Any]] = None, solutions: Sequence[Mapping[str, Any]] = ()) -> Mapping[str, Any]:
         extra = {"solutions": list(solutions)} if solutions else {}       # each relevant solution's own target, from its own metric
-        found = take(self.metric, "metric-translation", request=request, parent=parent, **extra)
-        recorded = take(self.esoi, "esoi-application", change={"metric": done(found)}) if found.status == DONE else skipped(
-            "esoi-application", "no target to record as a spec")
+        found = take(self.metric, "translate-success-into-metrics", request=request, parent=parent, **extra)
+        recorded = take(self.esoi, "apply-changes-to-esoi-specifications", change={"metric": done(found)}) if found.status == DONE else skipped(
+            "apply-changes-to-esoi-specifications", "no target to record as a spec")
         return {"target": done(found), "steps": listing([found, recorded])}
 
     def evaluate(self, request: str, response: str = "", target: Optional[Mapping[str, Any]] = None, evidence: str = "",
                  representative: Optional[Mapping[str, Any]] = None, guidance: Optional[Mapping[str, Any]] = None,
                  priorities: Optional[Mapping[str, Any]] = None, outcome: Optional[Any] = None) -> Mapping[str, Any]:
         profile = resolve_profile(representative, guidance, priorities)
-        met = take(self.goal, "goal-completion", goal=request, done_standard=str((target or {}).get("done_standard", "")),
+        met = take(self.goal, "check-goal-completion", goal=request, done_standard=str((target or {}).get("done_standard", "")),
                    outcome=outcome if outcome is not None else response)
-        judged = take(self.quality, "response-quality", response=response, evidence=evidence, profile=profile) if response else skipped(
-            "response-quality", "no response to judge")
+        judged = take(self.quality, "judge-response-quality", response=response, evidence=evidence, profile=profile) if response else skipped(
+            "judge-response-quality", "no response to judge")
         return {"profile": profile.name, "goal": done(met), "findings": list(done(judged) or []), "steps": listing([met, judged])}
 
     def decide_stop(self, history: Mapping[str, Any], representative: Optional[Mapping[str, Any]] = None, guidance: Optional[Mapping[str, Any]] = None,
@@ -139,12 +139,12 @@ class CriticalThinkingComposition:
         limits = resolve_stop_limits(representative, guidance, judgment, stated)
         full = dict(history, stated={**dict(history.get("stated") or {}), **limits["stated"]}, policy={**dict(history.get("policy") or {}), **limits["policy"]},
                     needs_human=limits["needs_human"] or history.get("needs_human") or "")
-        found = take(self.goal, "goal-completion", method="decide_stop", history=full)
+        found = take(self.goal, "check-goal-completion", method="decide_stop", history=full)
         return {"decision": done(found), "limits": limits, "steps": listing([found])}
 
     def check_decision(self, draft: Any, binding: Any, ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]:
         """Has Decision Check test a draft decision (a pick among options, or a reply) with small independent checks within the binding's call cap; the result is the checked decision."""
-        checked = take(self.decision, "decision-check", draft=draft, binding=binding, ask=ask)
+        checked = take(self.decision, "check-a-decision-with-independent-views", draft=draft, binding=binding, ask=ask)
         return {"decision": done(checked), "steps": listing([checked])}
 
     def pursue(self, goal: str, done_standard: str, draft: Any, attempt: Optional[Callable[[Mapping[str, Any]], Mapping[str, Any]]] = None,
@@ -160,7 +160,7 @@ class CriticalThinkingComposition:
     def upkeep(self, spec: Mapping[str, Any], metrics: Mapping[str, Mapping[str, Any]], readers: Optional[Mapping[str, Any]] = None, today: str = "",
                ask: Optional[Callable[[str], str]] = None) -> Mapping[str, Any]:
         """Metric Upkeep on the milestone's metrics: the action taken for each (read, propose a source, define an intermediate)."""
-        kept = take(self.metric_upkeep, "metric-upkeep", spec=spec, metrics=metrics, readers=readers, today=today, ask=ask)
+        kept = take(self.metric_upkeep, "keep-milestones-measurable", spec=spec, metrics=metrics, readers=readers, today=today, ask=ask)
         return {"actions": list(done(kept) or []), "steps": listing([kept])}
 
     def progress(self, milestone: Mapping[str, Any], metrics: Mapping[str, Mapping[str, Any]], work_items: Sequence[Mapping[str, Any]],

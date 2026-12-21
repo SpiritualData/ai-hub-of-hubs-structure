@@ -6,7 +6,7 @@ from hubofhubs.consciousness.ai_session_experience.session_events import Harness
 from esoi import solution
 
 
-@solution("terminal-session", kind="event", entry="converse", example={"lines": ["/quit"]})
+@solution("run-an-ai-session-in-a-terminal", kind="event", entry="converse", example={"lines": ["/quit"]})
 @runtime_checkable
 class Conversing(typing.Protocol):
     """Lets a person talk to the hub in a plain terminal: it reads a person's lines, runs each through the front door it is given, and draws the

@@ -9,7 +9,7 @@ from hubofhubs.world.tools.interface import Tooling
 from hubofhubs.world.science.interface import WorldKnowing
 
 
-@implementation("the-world", "world")
+@implementation("bring-in-the-outside-world", "world")
 class WorldComposition:
     """The outside world for a query: the answer and sources of Web Search, reached through Tools, and with ``scholarly=True`` the papers of
     Science as well (built on first use, so a plain search never asks for it). The same arm reaches the model through Model Plumbing (``ask``) and
@@ -20,7 +20,7 @@ class WorldComposition:
         self.tools, self.papers, self.plumbing, self.learning = tools, papers, plumbing, learning
 
     def take_in(self, query: str, scholarly: bool = False) -> Mapping[str, Any]:
-        response = self.tools.use("web-search", query)
+        response = self.tools.use("search-the-web", query)
         items = hit_items(response.hits)
         answer = response.answer or "\n".join(f"{i.get('title', '')}: {i.get('snippet', '')}".strip(": ") for i in items)
         if scholarly:

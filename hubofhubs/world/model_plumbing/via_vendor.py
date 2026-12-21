@@ -14,12 +14,12 @@ class BudgetSpent(RuntimeError):
     """The goal record's budget has no model calls left."""
 
 
-@implementation("model-plumbing", "model_plumbing")
+@implementation("send-model-calls-through-one-path", "model_plumbing")
 class ViaVendor:
     """Asks a model one question. ``tiers`` maps a tier name to a model id; a tier it does not list is looked up in the tier chooser's
     measured picks, and a name the chooser does not list is used as the model id itself. An empty tier uses ``default_tier``. ``system`` is an
     optional system prompt sent with every question. The chooser is built on first use, so a prompt that names a model never asks for it."""
-    REQUIRES = ()     # asks the vendor-model-caller seat; nothing of its own
+    REQUIRES = ()     # asks the call-a-vendors-model seat; nothing of its own
 
     def __init__(self, vendor: ModelCalling, chooser: Lazy[TierSelection], tiers: Optional[Mapping[str, str]] = None, default_tier: str = "",
                  system: Optional[str] = None):

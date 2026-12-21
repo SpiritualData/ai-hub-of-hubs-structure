@@ -16,7 +16,7 @@ class Broken:
 
 
 def test_a_supporting_step_that_raises_is_unavailable_and_says_it_is_supporting():
-    found = support(Broken(), "web-search", method="enrich")
+    found = support(Broken(), "search-the-web", method="enrich")
     assert (found.status, found.depends) == (UNAVAILABLE, SUPPORTING_KIND) and "refused" in found.reason
     assert found.to_dict()["depends"] == "supporting"
 
@@ -25,17 +25,17 @@ def test_a_supporting_step_that_works_is_done():
     class Fine:
         def enrich(self, **arguments):
             return {"ok": True}
-    found = support(Fine(), "web-search", method="enrich")
+    found = support(Fine(), "search-the-web", method="enrich")
     assert found.status == DONE and found.output == {"ok": True}
 
 
 def test_a_step_the_answer_depends_on_reports_its_failure():
     with pytest.raises(ConnectionRefusedError):
-        take(Broken(), "web-search", method="enrich")
+        take(Broken(), "search-the-web", method="enrich")
 
 
 def test_a_required_step_is_not_marked_supporting():
-    assert "depends" not in Step("the-mind", DONE).to_dict()
+    assert "depends" not in Step("plan-and-respond-to-a-request", DONE).to_dict()
 
 
 class Tools:
@@ -59,6 +59,6 @@ def test_a_worker_that_only_enriches_is_unavailable_with_how_to_enable_it_and_is
 
 
 def test_a_worker_the_answer_depends_on_is_an_error():
-    row = delegate("file-editing")
+    row = delegate("edit-files-as-asked")
     assert "error" in row and "unavailable" not in row
     assert failed_pieces([row]) == [row]

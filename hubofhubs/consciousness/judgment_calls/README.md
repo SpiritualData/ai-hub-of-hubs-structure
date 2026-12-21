@@ -2,11 +2,11 @@
 
 **Purpose:** Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Decide when to ask a person
+Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > Decide when to ask a person
 
-Part of [Adapting to the Humans the System Works with](../README.md)
+Part of [Consciousness](../README.md)
 
-## [Decide when to ask a person](README.md) (`judgment-calls`)
+## [Decide when to ask a person](README.md) (`decide-when-to-ask-a-person`)
 
 **Approach:** Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it.
 
@@ -19,9 +19,9 @@ Part of [Adapting to the Humans the System Works with](../README.md)
 - **Ideals:**
   - **[Asked only when wanted](../SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
   - **[Risk and asking never disagree](../SPECS.md#hideal-one-signal-contract):** How risky a step is and whether a person is asked about it never disagree, and a person's correction changes both at once.
-- **Used by:** [Align with the people served](../../README.md), [Turn a request into a response](../../README.md), [Plan and respond to a request](../../intelligence/SPECS.md#the-mind)
-- **Entry call:** `hubofhubs.run("judgment-calls", {'signal': {'signal': 'proceed'}, 'person': ''})`
-- **Selected implementation:** **[Per-Person Severity Policy](SPECS.md#judgment-callsseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
+- **Used by:** [Align with the people served](../../README.md), [Turn a request into a response](../../README.md), [Plan and respond to a request](../../intelligence/SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("decide-when-to-ask-a-person", {'signal': {'signal': 'proceed'}, 'person': ''})`
+- **Selected implementation:** **[Per-Person Severity Policy](SPECS.md#decide-when-to-ask-a-personseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-decide-when-to-ask-a-person):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -44,8 +44,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Ask about Every Risk](SPECS.md#judgment-callsask_every_time)** | `judgment-calls:ask_every_time` | Asks, blocking, about any step that carries any risk, whoever the person is. | [`judgment.py`](judgment.py) |  | none |
-| **[Per-Person Severity Policy](SPECS.md#judgment-callsseverity_policy)** | `judgment-calls:severity_policy` | Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks). | [`judgment.py`](judgment.py) | selected | none |
+| **[Ask about Every Risk](SPECS.md#decide-when-to-ask-a-personask_every_time)** | `decide-when-to-ask-a-person:ask_every_time` | Asks, blocking, about any step that carries any risk, whoever the person is. | [`judgment.py`](judgment.py) |  | none |
+| **[Per-Person Severity Policy](SPECS.md#decide-when-to-ask-a-personseverity_policy)** | `decide-when-to-ask-a-person:severity_policy` | Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks). | [`judgment.py`](judgment.py) | selected | none |
 
 ## Metrics
 
@@ -54,7 +54,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Adapting to the Humans the System Works with](../README.md)
+- Intent: [Consciousness](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

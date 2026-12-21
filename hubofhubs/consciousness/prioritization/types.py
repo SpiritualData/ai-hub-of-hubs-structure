@@ -1,5 +1,5 @@
 """The types Prioritization takes and returns. Standard library only; a consumer builds these from its own rows (tasks, asks, standing work)
-and the seat also accepts the same fields as plain mappings, so ``hubofhubs.run("prioritization", {...})`` needs no import.
+and the seat also accepts the same fields as plain mappings, so ``hubofhubs.run("prioritize-what-competes-for-attention", {...})`` needs no import.
 
 A candidate is anything that competes for attention: ``id`` and ``kind`` (any kind the consumer names, such as ``ask``, ``goal`` or ``standing-work``) and the
 fields the consumer's own data carries (``FIELDS``). Prioritization never invents a field: one a candidate does not carry is skipped, not guessed.

@@ -8,16 +8,16 @@ from hubofhubs.consciousness.ai_session_experience.structure_in_view.tree import
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.repl import LineRepl
 
 
-EVENTS = [{"type": "run-started", "goal": "g", "solution": "the-mind"},
-          {"type": "agent-started", "agent_id": "the-mind-planner", "parent_id": "main", "task": "Planner", "solution": "planner"}]
+EVENTS = [{"type": "run-started", "goal": "g", "solution": "plan-and-respond-to-a-request"},
+          {"type": "agent-started", "agent_id": "the-mind-planner", "parent_id": "main", "task": "Planner", "solution": "plan-a-request-into-pieces"}]
 
 
 def test_one_session_gives_three_views():
     arm = AiSessionExperienceComposition(LineRepl(), JsonWire(), EventTree())
     assert isinstance(arm, SessionExperiencing)
     out = arm.present(EVENTS)
-    assert [n["solution"] for n in out["structure"]["tree"]] == ["the-mind"] and out["frontend"]["helpers"][0]["solution"] == "planner"
-    assert out["terminal"][0].startswith("  the-mind") or "the-mind" in out["terminal"][0]
+    assert [n["solution"] for n in out["structure"]["tree"]] == ["plan-and-respond-to-a-request"] and out["frontend"]["helpers"][0]["solution"] == "plan-a-request-into-pieces"
+    assert out["terminal"][0].startswith("  plan-and-respond-to-a-request") or "plan-and-respond-to-a-request" in out["terminal"][0]
     assert [s["status"] for s in out["steps"]] == ["done", "done", "done"]
 
 

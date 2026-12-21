@@ -293,7 +293,7 @@ class HubWrapped:
         return super().run_goal(emit=emit, **kwargs)                                  # type: ignore[misc]
 
 
-@implementation("delegated-agent-sessions", "opencode_hub_runner")
+@implementation("delegate-work-to-agent-sessions", "opencode_hub_runner")
 class OpencodeHubRunner(HubWrapped, OpencodeRunner):
     """opencode run headless inside the hub's wrapper: its own loop and tools, with the hub's frame as its ``instructions``, the shared ceilings, the code check with the stop
     decision before any iteration the hub starts, the outside-folder report and session events."""

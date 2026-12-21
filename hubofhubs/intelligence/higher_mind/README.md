@@ -1,10 +1,10 @@
-# The Long View Across Requests
+# The Higher Mind
 
 **Vision statement:** The AI keeps a long view that spans requests: what it remembers, the objectives it is serving, and an infrequent longer-term nudge for the Planner.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > The Long View Across Requests
+Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The Higher Mind
 
-This sub-intent is an implementation of the solution `higher-mind` of its parent intent [`intelligence`](../README.md).
+This sub-intent is an implementation of the solution `keep-working-toward-what-matters-beyond-the-request` of its parent intent [`intelligence`](../README.md).
 
 Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
 
@@ -17,9 +17,9 @@ Higher Mind is the long view across requests. Objectives keeps the live hierarch
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-no_nudge, nudge, nudged_objective, quality_criteria = guidance(request, objectives)
-recalled_items = long_term_memory(query, subject, turn_scope, affinity_tags, item_to_retain, scope_tags, recall_limit=recall_limit, time=time)
-hierarchy, served_objective = live_objectives(person, objectives, request)
+no_nudge, nudge, nudged_objective, quality_criteria = guide_toward_longer_term_outcomes(request, objectives)
+recalled_items = remember_across_requests(query, subject, turn_scope, affinity_tags, item_to_retain, scope_tags, recall_limit=recall_limit, time=time)
+hierarchy, served_objective = track_live_objectives(person, objectives, request)
 ```
 
 ## Problems and ideals
@@ -30,7 +30,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
 
 ## Solutions
 
-### [Guide toward longer-term outcomes](guidance/README.md) (`guidance`)
+### [Guide toward longer-term outcomes](guidance/README.md) (`guide-toward-longer-term-outcomes`)
 
 **Purpose:** Keep the Planner pointed at the longer-term outcome without taking over the request.
 
@@ -44,9 +44,9 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
   - **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
 - **Ideals:**
   - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
-- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("guidance", ...)`
-- **Selected implementation:** **[Rule Gate](guidance/SPECS.md#guidancerule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("guide-toward-longer-term-outcomes", ...)`
+- **Selected implementation:** **[Rule Gate](guidance/SPECS.md#guide-toward-longer-term-outcomesrule_gate):** Holds back when the moment calls for the answer alone (urgent, upset, asked to stop, nothing to do with the objectives, raised lately) and otherwise points at the focused or most related objective with one sentence holding its next target and reading, plus the criteria the objective states.
 - **Metric:** **[Measure implementations on real cases](guidance/SPECS.md#metric-for-guide-toward-longer-term-outcomes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -54,7 +54,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Remember across requests](long_term_memory/README.md) (`long-term-memory`)
+### [Remember across requests](long_term_memory/README.md) (`remember-across-requests`)
 
 **Purpose:** Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
 
@@ -71,9 +71,9 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
   - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
   - **[One continuous representative](../../consciousness/SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
 - **Uses:** [Store and find cards](../../body/internal_context/card_store/README.md)
-- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("long-term-memory", {'query': 'rust release', 'person': ''})`
-- **Selected implementation:** **[File Recall](long_term_memory/SPECS.md#long-term-memoryfile_recall):** One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled.
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("remember-across-requests", {'query': 'rust release', 'person': ''})`
+- **Selected implementation:** **[File Recall](long_term_memory/SPECS.md#remember-across-requestsfile_recall):** One JSON file per person, a retention period after which items are dropped, and recall by the share of the request's keywords an item contains, damped by age with the newer ahead on a tie; an item that shares no keyword is not recalled.
 - **Metric:** **[Measure implementations on real cases](long_term_memory/SPECS.md#metric-for-remember-across-requests):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -81,7 +81,7 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Track live objectives](objectives/README.md) (`live-objectives`)
+### [Track live objectives](objectives/README.md) (`track-live-objectives`)
 
 **Purpose:** Let the AI keep working toward a goal over many requests and know which objective a request serves.
 
@@ -95,9 +95,9 @@ hierarchy, served_objective = live_objectives(person, objectives, request)
   - **[Long view lost between requests](SPECS.md#hprob-long-view-lost-between-requests):** In many assistants each request starts mostly fresh: what happened before, what stays true and what the AI is working toward are kept only as far as the chat history or a few saved notes reach.
 - **Ideals:**
   - **[The long view is kept](../SPECS.md#hideal-the-long-view-is-kept):** What happened, what stays true and what the AI is working toward survive from one request to the next.
-- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("live-objectives", '')`
-- **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](objectives/SPECS.md#live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
+- **Used by:** [Keep working toward what matters beyond the request](../SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("track-live-objectives", '')`
+- **Selected implementation:** **[Rolled-Up Hierarchy and Word Placement](objectives/SPECS.md#track-live-objectivesrolled_up):** Reads the recorded objectives as a hierarchy: an objective's progress is the share of its units met, its units being its own criteria and its children (each counting its own progress), so a goal rolls up to its parent; it is met only when every unit is, and one with no criteria and no children is met only when it says so. A request is placed under the live (not met) objective whose title and criteria share the most meaningful words with it, the deeper one on a tie, and the answer carries the path from the top.
 - **Metric:** **[Measure implementations on real cases](objectives/SPECS.md#metric-for-track-live-objectives):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

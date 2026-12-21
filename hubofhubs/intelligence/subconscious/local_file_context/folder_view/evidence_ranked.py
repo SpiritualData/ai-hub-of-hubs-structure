@@ -64,7 +64,7 @@ def entities_of(text: str) -> Set[str]:
     return out
 
 
-@implementation("folder-view", "evidence_ranked")
+@implementation("choose-folder-files-to-show-first", "evidence_ranked")
 class EvidenceRanked:
     """Folders judged by evidence; files ranked by path, heading, opening, entity, link, trail and recency evidence."""
     REQUIRES = ()

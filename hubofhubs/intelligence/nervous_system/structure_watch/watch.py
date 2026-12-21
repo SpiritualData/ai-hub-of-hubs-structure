@@ -18,9 +18,9 @@ from hubofhubs.intelligence.nervous_system.structure_watch.digest import (
 
 OUTPUT_TOKENS = 500
 MAX_ITEMS = 3
-KIND = "structure-watch"
-ROLE = "structure-watch"
-STRUCTURE_WATCH_TIER = "best"     # replaced by the role table's row for ``structure-watch`` when it is readable (the only role allowed on the best tier unasked)
+KIND = "watch-the-structure"
+ROLE = "watch-the-structure"
+STRUCTURE_WATCH_TIER = "best"     # replaced by the role table's row for ``watch-the-structure`` when it is readable (the only role allowed on the best tier unasked)
 SOFT_FRACTION = 0.8               # the share of a run's ceiling after which no new call starts (the run ceilings' own soft share)
 IRREVERSIBLE = ("merge", "delete", "remove")
 FIELDS = (("what", 160), ("why_now", 200), ("risk", 160), ("step_text", 160))
@@ -38,7 +38,7 @@ def tokens_of(text: str) -> int:
 
 
 def tier_and_note() -> Dict[str, str]:
-    """The tier of the role ``structure-watch`` from the hub's role table, and what to say when no arm is measured for it (it then runs on the strongest measured one)."""
+    """The tier of the role ``watch-the-structure`` from the hub's role table, and what to say when no arm is measured for it (it then runs on the strongest measured one)."""
     try:
         from hubofhubs.world.model_plumbing.model_tier_chooser import role_tiers
         tier = role_tiers.tier_for(ROLE)
@@ -154,7 +154,7 @@ class Watch:
         return before, text, digest_hash, found, changes
 
 
-@implementation("structure-watch", "findings_only")
+@implementation("watch-the-structure", "findings_only")
 class FindingsOnly(Watch):
     """Raises the code's own findings (at most three, most severe first) with no model call: the free baseline the call has to beat."""
 
@@ -170,7 +170,7 @@ class FindingsOnly(Watch):
             return {"called": False, "reason": f"failed: {type(error).__name__}", "items": [], "suppressed": [], "tokens_in": 0, "tokens_out": 0, "tier": "", "tier_note": "", "digest_hash": ""}
 
 
-@implementation("structure-watch", "best_tier_call")
+@implementation("watch-the-structure", "best_tier_call")
 class BestTierCall(Watch):
     """One call on the best tier over the digest (at most ``INPUT_TOKENS`` in, ``OUTPUT_TOKENS`` out), none when the digest is the same as the last watch's, the run is at its ceiling
     or the watch is off. A reply that is not the JSON asked for falls back to the code's findings, so a malformed reply is never silence."""

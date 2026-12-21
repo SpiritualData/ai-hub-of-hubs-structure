@@ -2,11 +2,11 @@
 
 **Purpose:** Let a system say where its requests come from and read them, without the hub being written for that system.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [The Form and Internal Context of a System](../README.md) > Declare and read request sources
+Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Declare and read request sources
 
-Part of [The Form and Internal Context of a System](../README.md)
+Part of [The Body](../README.md)
 
-## [Declare and read request sources](README.md) (`intake-sources`)
+## [Declare and read request sources](README.md) (`declare-and-read-request-sources`)
 
 **Approach:** Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
 
@@ -20,8 +20,8 @@ Part of [The Form and Internal Context of a System](../README.md)
 - **Ideals:**
   - **[Every request taken in once](../../consciousness/SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
 - **Used by:** [Take in requests once](../../consciousness/request_intake/README.md), [Fit the hub to a system](../../README.md)
-- **Entry call:** `hubofhubs.run("intake-sources", {'source': '', 'limit': 10})`
-- **Selected implementation:** **[Folder of Queued Requests](SPECS.md#intake-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
+- **Entry call:** `hubofhubs.run("declare-and-read-request-sources", {'source': '', 'limit': 10})`
+- **Selected implementation:** **[Folder of Queued Requests](SPECS.md#declare-and-read-request-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Folder of Queued Requests](SPECS.md#intake-sourcesfolder_queue)** | `intake-sources:folder_queue` | Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once. | [`queue.py`](queue.py) | selected | none |
+| **[Folder of Queued Requests](SPECS.md#declare-and-read-request-sourcesfolder_queue)** | `declare-and-read-request-sources:folder_queue` | Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once. | [`queue.py`](queue.py) | selected | none |
 
 ## Metrics
 
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [The Form and Internal Context of a System](../README.md)
+- Intent: [The Body](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

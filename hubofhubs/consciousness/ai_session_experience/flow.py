@@ -9,7 +9,7 @@ from hubofhubs.self.steps import listing, skipped, take
 from hubofhubs.self.steps import done
 
 
-@implementation("ai-session-experience", "ai_session_experience")
+@implementation("work-with-the-ai-during-a-session", "ai_session_experience")
 class AiSessionExperienceComposition:
     """One session, three views. Structure In View says which solutions the AI is working on and what each sub-agent does there, collapsed until a person
     asks for more; Frontend Interface carries the run and that structure as plain data for a separate frontend; Terminal Experience draws the structure as
@@ -20,14 +20,14 @@ class AiSessionExperienceComposition:
         self.terminal, self.frontend, self.structure = terminal, frontend, structure
 
     def present(self, events: Sequence[Any], records: Any = None, expanded: Sequence[str] = (), controls: Sequence[Any] = (), width: int = 100) -> Mapping[str, Any]:
-        seen = take(self.structure, "structure-in-view", events=events, records=records, expanded=expanded)
+        seen = take(self.structure, "show-which-solutions-the-ai-works-on", events=events, records=records, expanded=expanded)
         view = done(seen)
-        sent = take(self.frontend, "frontend-interface", events=events, controls=controls, structure=view)
-        lines = (take(self.terminal, "terminal-session", method="structure_lines", view=view, width=width) if view is not None
-                 else skipped("terminal-session", "no structure was produced to draw"))
+        sent = take(self.frontend, "connect-a-frontend-to-an-ai-session", events=events, controls=controls, structure=view)
+        lines = (take(self.terminal, "run-an-ai-session-in-a-terminal", method="structure_lines", view=view, width=width) if view is not None
+                 else skipped("run-an-ai-session-in-a-terminal", "no structure was produced to draw"))
         return {"structure": view, "frontend": done(sent), "terminal": done(lines), "steps": listing([seen, sent, lines])}
 
     def converse(self, front_door: Callable[[str], Any], lines: Iterable[str], out: TextIO, viewer_id: str = "", prompt: str = "> ") -> int:
         """The interactive entry: Terminal Experience reads what the person types, sends each line through ``front_door`` and draws the work and any question."""
-        held = take(self.terminal, "terminal-session", front_door=front_door, lines=lines, out=out, viewer_id=viewer_id, prompt=prompt)
+        held = take(self.terminal, "run-an-ai-session-in-a-terminal", front_door=front_door, lines=lines, out=out, viewer_id=viewer_id, prompt=prompt)
         return done(held)

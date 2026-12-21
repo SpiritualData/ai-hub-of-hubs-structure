@@ -92,7 +92,7 @@ def placed(chosen: str, score: int, why: str, objectives: Sequence[Mapping[str, 
     return {"objective": chosen, "path": path_to(chosen, objectives) if chosen else [], "score": score, "reason": why}
 
 
-@implementation("live-objectives", "rolled_up")
+@implementation("track-live-objectives", "rolled_up")
 class RolledUp:
     """The hierarchy with each goal rolled up to its parent, and a request placed under the live objective that shares the most of its words."""
     REQUIRES = ()     # standard library
@@ -115,7 +115,7 @@ class RolledUp:
         return placed(best[0], best[1], f"it shares {best[1]} word(s) with the objective's title and criteria", objectives)
 
 
-@implementation("live-objectives", "flat_list")
+@implementation("track-live-objectives", "flat_list")
 class FlatList:
     """The objectives as listed, with no roll-up and only the top level placed: the bound the hierarchy-reading arm has to beat."""
     REQUIRES = ()     # standard library

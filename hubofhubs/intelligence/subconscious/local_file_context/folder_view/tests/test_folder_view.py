@@ -142,7 +142,7 @@ def test_the_subconscious_hands_back_the_folder_view_when_given_a_folder(tmp_pat
     from hubofhubs.intelligence.subconscious.local_file_context.flow import LocalFileContextComposition
     got = CardRecall(Held(), None, Nothing(), None, None, LocalFileContextComposition(EvidenceRanked(), None)).prepare("read notes.md", folder=root)
     assert got["folder_view"]["picks"][0]["path"] == "notes.md" and "app/dist/" in {x["path"] for x in got["folder_view"]["left_out"]}
-    assert any(step["solution"] == "local-file-context" and step["status"] == "done" for step in got["steps"])
+    assert any(step["solution"] == "provide-local-file-context" and step["status"] == "done" for step in got["steps"])
 
 
 def career(tmp_path, count=0, **more):

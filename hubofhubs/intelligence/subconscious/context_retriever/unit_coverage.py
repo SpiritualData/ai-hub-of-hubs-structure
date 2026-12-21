@@ -31,7 +31,7 @@ def by_coverage(corpus: Corpus, ranked: Sequence[tuple], terms: Sequence[str], c
     return out
 
 
-@implementation("context-retriever", "bm25_unit_coverage")
+@implementation("retrieve-context-within-a-token-budget", "bm25_unit_coverage")
 class Bm25UnitCoverage(Bm25BodySilentCapped):
     """The selected capped silent search with the same floor, cap and file order, whose kept units of a file are the ones that hold the most
     of the request's distinct words rather than the highest scores, so a unit matched on one repeated name gives way to the part of the file

@@ -75,7 +75,7 @@ def lean_frame(goal: str, context: str, root: str, facts: Dict[str, int], *, sel
     return dataclasses.replace(built, text=built.text.replace(RULES, rules_for(facts), 1))
 
 
-@implementation("delegated-agent-sessions", "adaptive_native_loop_runner")
+@implementation("delegate-work-to-agent-sessions", "adaptive_native_loop_runner")
 class AdaptiveNativeRunner(NativeToolLoopRunner):
     """One Claude Code session framed to the size of the task, with the code check resuming it only for a file that does not exist."""
 

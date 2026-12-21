@@ -11,7 +11,7 @@ from hubofhubs.intelligence.subconscious.context_retriever.capped import capped
 from hubofhubs.intelligence.subconscious.context_retriever.capped_outline_fallback import Bm25CappedOutlineFallback, within_budget_fallback
 
 
-@implementation("context-retriever", "bm25_capped_outline_floor")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floor")
 class Bm25CappedOutlineFloor(Bm25CappedOutlineFallback):
     """``bm25_capped_outline_fallback`` (same units, ranking, floor, cap, full units and outline fill) walked only over the units that score at
     least the learned silence floor: the floor that decides whether a request is answered also decides which units are worth showing. A corpus

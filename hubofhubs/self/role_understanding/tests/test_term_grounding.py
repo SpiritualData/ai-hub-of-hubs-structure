@@ -60,8 +60,8 @@ def test_the_view_leads_with_the_terms_and_carries_them_for_the_planner(tmp_path
 def test_a_question_about_a_placed_name_is_answered_from_its_sources_not_searched_for_on_the_web(tmp_path):
     placed = {"terms": ground_terms("What jobs does ZQE hold?", str(make_tree(tmp_path)))}
     assert CueRouter().plan("What jobs does ZQE hold?", placed)[0]["tool"] == ""
-    assert CueRouter().plan("What jobs does ZQE hold?", None)[0]["tool"] == "web-search"
-    assert CueRouter().plan("What is the latest version of ZQE?", placed)[0]["tool"] == "web-search"
+    assert CueRouter().plan("What jobs does ZQE hold?", None)[0]["tool"] == "search-the-web"
+    assert CueRouter().plan("What is the latest version of ZQE?", placed)[0]["tool"] == "search-the-web"
 
 
 def test_goal_completion_is_not_met_while_a_name_is_not_placed():

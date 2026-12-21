@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Mapping, Optional
 
 from esoi import implementation
 
-READ_ONLY = ("web-search", "the-science")
+READ_ONLY = ("search-the-web", "bring-in-public-science")
 DEFAULT_REPRESENTATIVE = "general-assistant"      # who answers when a request names no representative: a character with no person, so it holds the least authority
 DEFAULT_NAME = "General assistant"
 
@@ -27,7 +27,7 @@ def default_representative(person: str = "") -> Mapping[str, Any]:
     return DeclaredAuthority().represent("", person)
 
 
-@implementation("representatives", "declared_authority")
+@implementation("act-as-a-representative", "declared_authority")
 class DeclaredAuthority:
     """Each representative is what was declared for it (a mapping of representative id to authority, preferences, quality profile and optionally
     the ``person`` it stands for, or ``character: True`` for one with no person). One with no declaration, or no id at all, gets the least authority

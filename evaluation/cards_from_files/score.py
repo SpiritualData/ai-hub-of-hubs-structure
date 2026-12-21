@@ -1,4 +1,4 @@
-"""Scores a cards-from-files arm with one number: the same cards, shown through a fixed selector, must serve three kinds of case.
+"""Scores a propose-cards-from-files arm with one number: the same cards, shown through a fixed selector, must serve three kinds of case.
 
 The corpus is every ``.py`` file of Quest AI Runner and the hub package at the commits of ``datasets/qar_pin.json`` (``corpus.py``
 reads them with ``git archive`` and checks the pinned digests). The case set mixes three kinds with the weights of ``mix.py``:
@@ -137,7 +137,7 @@ def view_function(builder, meter, replayed=None, saved=None):
 
 def adapt(implementation, meter):
     """The harness hands a declared arm's class: a builder that needs a model is given the meter-wrapped provider the hub resolves
-    for the ``vendor-model-caller`` seat; one that needs nothing is simply built. An arm that returns a saved build of its own (``charged()``)
+    for the ``call-a-vendors-model`` seat; one that needs nothing is simply built. An arm that returns a saved build of its own (``charged()``)
     is charged that build's model calls, tokens and cost on the meter, so the balanced score carries what the build cost."""
     instance = implementation(**needs(implementation, meter))
     replayed = instance.replayed() if hasattr(instance, "replayed") else None

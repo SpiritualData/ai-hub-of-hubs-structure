@@ -50,7 +50,7 @@ def keyword_query(question: str, max_terms: int = MAX_TERMS) -> str:
     return " ".join(w for w in seen if w in kept)
 
 
-@implementation("the-science", "openalex_keywords")
+@implementation("bring-in-public-science", "openalex_keywords")
 class OpenAlexKeywords(OpenAlexWorks):
     """OpenAlex keyword search over a deterministic keyword rewrite of the question; no model is called."""
 
@@ -58,9 +58,9 @@ class OpenAlexKeywords(OpenAlexWorks):
         return keyword_query(query) or query
 
 
-@implementation("the-science", "openalex_keywords_model")
+@implementation("bring-in-public-science", "openalex_keywords_model")
 class OpenAlexKeywordsModel(OpenAlexWorks):
-    """OpenAlex keyword search over a keyword query a model wrote; the model comes from the ``model-plumbing`` seat.
+    """OpenAlex keyword search over a keyword query a model wrote; the model comes from the ``send-model-calls-through-one-path`` seat.
 
     ``tier`` is the tier asked of the seat. A failed or empty reply falls back to the deterministic rewrite.
     """

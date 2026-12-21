@@ -13,7 +13,7 @@
     "harness": "loop",
     "session_id": "s1",
     "resumed": false,
-    "solution": "the-mind",
+    "solution": "plan-and-respond-to-a-request",
     "milestone": "1. plan",
     "frame": "approach",
     "metric": "metric-the-mind",
@@ -59,7 +59,7 @@
     "agent_id": "h1",
     "parent_id": "main",
     "task": "write tests",
-    "solution": "planner"
+    "solution": "plan-a-request-into-pieces"
    }
   },
   "expect": {
@@ -282,7 +282,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -314,7 +314,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -365,7 +365,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -397,7 +397,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -430,7 +430,7 @@
   "expect": {
    "helpers.0.agent_id": "h1",
    "helpers.0.parent_id": "main",
-   "helpers.0.solution": "planner",
+   "helpers.0.solution": "plan-a-request-into-pieces",
    "helpers.0.state": "met",
    "helpers.0.calls": 3
   }
@@ -450,7 +450,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -482,7 +482,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -529,7 +529,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -561,7 +561,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -591,7 +591,7 @@
    ]
   },
   "expect": {
-   "serves.solution": "the-mind",
+   "serves.solution": "plan-and-respond-to-a-request",
    "serves.milestone": "1. plan",
    "serves.metric_before": 0.5,
    "status": "running"
@@ -612,7 +612,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -644,7 +644,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -700,7 +700,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -732,7 +732,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -792,7 +792,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -824,7 +824,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -891,7 +891,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -923,7 +923,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -993,7 +993,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -1025,7 +1025,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -1099,7 +1099,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -1157,7 +1157,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -1189,7 +1189,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -1236,7 +1236,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -1268,7 +1268,7 @@
      "agent_id": "h1",
      "parent_id": "main",
      "task": "write tests",
-     "solution": "planner"
+     "solution": "plan-a-request-into-pieces"
     },
     {
      "type": "agent-ended",
@@ -1369,7 +1369,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",
@@ -1418,7 +1418,7 @@
      "harness": "loop",
      "session_id": "s1",
      "resumed": false,
-     "solution": "the-mind",
+     "solution": "plan-and-respond-to-a-request",
      "milestone": "1. plan",
      "frame": "approach",
      "metric": "metric-the-mind",

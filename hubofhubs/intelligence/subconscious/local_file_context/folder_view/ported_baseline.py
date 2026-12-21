@@ -22,7 +22,7 @@ RELEVANT_SCORE = 3                 # a file needs a word of the goal in its path
 COMMON_WORDS = frozenset("this that with from have will your what which when where there their them then than they into every each about folder file files using write make report tell goal should must also only does done after before been were being more most some such very just like over under between".split())
 
 
-@implementation("folder-view", "ported_baseline")
+@implementation("choose-folder-files-to-show-first", "ported_baseline")
 class PortedBaseline:
     """Named files, the whole folder when it fits, shared words for a small folder, nothing unasked for a corpus."""
     REQUIRES = ()

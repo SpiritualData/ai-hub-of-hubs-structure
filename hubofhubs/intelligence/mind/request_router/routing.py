@@ -17,7 +17,7 @@ from hubofhubs.intelligence.mind.request_router.interface import PATH_ROUTE, PAT
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 #: The workers of the Planner whose work changes something outside the reply; the others only read.
-CHANGING_WORKERS = ("file-editing", "connected-system-operations", "delegated-agent-sessions")
+CHANGING_WORKERS = ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions")
 
 PROMPT = """Decide what this request asks of the assistant. Reply with JSON only, no other text: {{"route": "<one of: {routes}>", "reason": "<at most eight words>"}}.
 

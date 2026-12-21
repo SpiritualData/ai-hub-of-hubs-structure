@@ -57,7 +57,7 @@ def test_a_consumers_own_pass_replaces_the_model_pass_for_its_solution():
 def test_pieces_are_tied_to_solutions_and_held_to_their_own_targets():
     ask, _ = scripted()
     considered = {**NetworkPasses(None).consider("change it", BRIEFS, ask=ask), "prompts": {"a": "PROMPT-A", "b": "PROMPT-B"}}
-    pieces = tie([{"piece": "work on a", "tool": "delegated-agent-sessions", "sub_goal": {}}], considered)
+    pieces = tie([{"piece": "work on a", "tool": "delegate-work-to-agent-sessions", "sub_goal": {}}], considered)
     assert [p["solution_id"] for p in pieces] == ["a", "b"]
     assert pieces[0]["sub_goal"]["done_standard"] == "a done (metric-a 9)" and pieces[0]["request"]["brief"].startswith("PROMPT-A")
     target = GoalRecord().translate("change it", solutions=[{**f["target"], "solution_id": f["solution_id"], "name": f["name"]} for f in considered["findings"]])

@@ -104,9 +104,9 @@ def test_it_never_raises_and_the_prior_falls_back_to_the_gates_classes_when_the_
 
 
 def test_the_arm_is_found_by_name_and_the_front_door_still_serves_the_gate_unchanged():
-    arm = hubofhubs.resolve("nervous-system", "ranked_report")()
+    arm = hubofhubs.resolve("signal-risks-before-risky-steps", "ranked_report")()
     assert classes(arm.watch(MULTI, handled=["payment"]))[0] == "sending"
-    assert hubofhubs.run("nervous-system", "Run the tidy script").severity == "medium"
+    assert hubofhubs.run("signal-risks-before-risky-steps", "Run the tidy script").severity == "medium"
 
 
 def test_cumulative_load_is_read_from_the_step_watch_findings_and_ranks_below_a_high_risk():

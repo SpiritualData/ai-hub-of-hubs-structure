@@ -19,7 +19,7 @@ def test_the_tutorial_runs_and_prints_what_it_says(monkeypatch):
     with contextlib.redirect_stdout(out):
         exec(compile(code, "tutorial", "exec"), {"__name__": "tutorial"})
     lines = out.getvalue().splitlines()
-    assert "web-search" in lines[0] and "file-editing" in lines[0] and "vendor-model-caller" in lines[0]
+    assert "search-the-web" in lines[0] and "edit-files-as-asked" in lines[0] and "call-a-vendors-model" in lines[0]
     assert lines[1].startswith("[Card(id='first'") and lines[2] == "1"
     assert " -> " in lines[3] and "(layer: hubofhubs default" in lines[3]      # the first reason: a seat, its arm and the layer that chose it
     assert lines[4].startswith("[Card(id='first'")

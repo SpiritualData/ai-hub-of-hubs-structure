@@ -1,16 +1,16 @@
-# Holding a Request to a Measure by Reasoned Judgement
+# Critical Thinking
 
 **Vision statement:** Every request is held to a measure until its goal is met, by judgements reasoned to hold.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [How the AI Processes Information](../README.md) > Holding a Request to a Measure by Reasoned Judgement
+Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > Critical Thinking
 
-This sub-intent is an implementation of the solution `critical-thinking` of its parent intent [`intelligence`](../README.md).
+This sub-intent is an implementation of the solution `think-critically-about-a-request` of its parent intent [`intelligence`](../README.md).
 
 Opportunities: Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
 
 ## How the solutions fit together
 
-Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's critical-thinking scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Judge whether context is sufficient says whether what a person gave or the system holds for an item of an interface is enough to act on, by the consumer's score for that item read at a line fixed from labelled cases; ESOI Application's Elicit takes it as its sufficiency check, so a value that is present but too thin is asked again and one that is enough is not. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
+Critical Thinking is ESOI applied to a request as the work runs: it holds the request to a measure, and it weighs each judgement made for it by how likely it is to hold, on the two parts of ESOI's think-critically-about-a-request scale: the evidence for judgements of its kind (the records Solution Passes reads), read in this request's context (the target Metric Translation sets), and the perspectives considered (the independent checks of Decision Check); the outcomes Goal Completion records later test that weighing, level by level. Approach Choice, adopted from ESOI, forecasts each approach a reply proposes or a task tries before it runs, from its effectiveness, the perspectives considered and the skill of what carries it, so alternatives are compared by a stated likelihood rather than by impression. Metric Translation turns the request into a metric with a target value or improvement and a budget, adjustable while the work runs. ESOI Application records that metric as a spec and applies the principles, creating and editing specs and metrics. Judge whether context is sufficient says whether what a person gave or the system holds for an item of an interface is enough to act on, by the consumer's score for that item read at a line fixed from labelled cases; ESOI Application's Elicit takes it as its sufficiency check, so a value that is present but too thin is asked again and one that is enough is not. Goal Completion says whether the goal's condition was met against its done-standard, and whether iteration the person did not ask for should go on (continue, stop when met, stop when good enough or not worth its cost, or ask the person), within what the person stated and the policy that bounds it. When it was not, the composition's pursue step uses the untried read-only means within a budget before the response is sent, says once that the rest is still being worked on when the work is long, and otherwise reports what was tried and what is missing. Response Quality judges the response against the quality profile resolved for the request. Decision Check tests a draft decision (a pick among options, or a reply) with small independent checks that each see only their own evidence and run in parallel: where they agree the draft stands, where they disagree one call decides from quoted evidence or the check abstains, and only a failing part of a reply is repaired; the mistakes it finds become known-mistake lines that the checks carry only while their metric says they pay. Metric Upkeep keeps a milestone's metrics able to show progress: it decides each metric's state from its fields and reads what it can. When the milestone's own metric moves only through a person, Metric Upkeep first has an intermediate metric the AI can move proposed, then relies on Decision Check to agree that this metric tracks the done test, and on ESOI Application to write it. The composition's progress step runs Metric Upkeep, picks the first rung of the increment ladder that applies, measures it before, does it, has pursue refuse a result that is bookkeeping alone, and measures it after with a check that is not the writer. Solution Passes gives each solution the request concerns its own cheap pass on the prompt its records form, then a narrower pass for each scope above until one finds no effect on how its children combine, and a narrow pass for each solution relying on it. The targets those passes read from each solution's own metric are what the goal is held to, piece by piece, and what the passes and the checks taught is recorded for the next request. Structure in Conversation decides what structure a reply to a person carries: from the move the turn calls for it shows the problem, ideal, solution, alternatives, metric and milestone the records already hold, proposes only what is missing, and makes at most one offer that ESOI Application later applies as ensure-one additions, so a plain turn stays plain and what a reply proposes is built on in the next conversation.
 
 ## Diagram
 
@@ -18,10 +18,10 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Check a decision with independent views<br/>(decision-check)"]
-    s1["Apply changes to ESOI specifications<br/>(esoi-application)"]
-    s2["Keep milestones measurable<br/>(metric-upkeep)"]
-    s3["Judge response quality<br/>(response-quality)"]
+    s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
+    s1["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
+    s2["Keep milestones measurable<br/>(keep-milestones-measurable)"]
+    s3["Judge response quality<br/>(judge-response-quality)"]
     s0 -->|"outcome, result, calls_used, agreement, findings"| s2
     s0 -->|"outcome, result, calls_used, agreement, findings"| s3
     s1 -->|"change_made, pending_approval, refusal_reason"| s2
@@ -32,16 +32,16 @@ flowchart LR
 Each solution as a function call: inputs by position, parameters by name, outputs on the left.
 
 ```python
-approach_choice()
+choose_approaches_by_likelihood()
 verdict = judge_whether_context_is_sufficient(item, value, scorers, line=line)
-outcome, result, calls_used, agreement, findings = decision_check(draft, draft_kind, options, views, call_cap=call_cap, parallelism=parallelism, mistake_tokens=mistake_tokens, model_call=model_call)
-change_made, pending_approval, refusal_reason = esoi_application(proposed_change, subject)
-goal_met, stop_decision, facts_used, what_is_left = goal_completion(goal, done_standard, outcome, iteration_history)
-metric = metric_translation(request, parent_target)
-metric_actions = metric_upkeep(milestone, metric_records, readers, model_call, today=today)
-criterion_levels, weighted_score, passes, judge, faults, mended_work, case_verdicts, rereading_difference, person_disagreement, confirmed_breaches = response_quality(work, evidence, criteria, perspective_person, blind_judge=blind_judge, case_criteria=case_criteria, judge_model=judge_model, second_model=second_model)
-solution_findings, parent_findings, dependent_findings, calls_made, passes_cut, climb_stop = solution_passes(request, briefs, own_passes, model_call, tier=tier, depth_limit=depth_limit, call_limit=call_limit, width=width)
-move, structure_block, offer = structure_in_conversation(move, records, relevant_solution_ids, draft_pieces, declined_offers, own_solutions)
+outcome, result, calls_used, agreement, findings = check_a_decision_with_independent_views(draft, draft_kind, options, views, call_cap=call_cap, parallelism=parallelism, mistake_tokens=mistake_tokens, model_call=model_call)
+change_made, pending_approval, refusal_reason = apply_changes_to_esoi_specifications(proposed_change, subject)
+goal_met, stop_decision, facts_used, what_is_left = check_goal_completion(goal, done_standard, outcome, iteration_history)
+metric = translate_success_into_metrics(request, parent_target)
+metric_actions = keep_milestones_measurable(milestone, metric_records, readers, model_call, today=today)
+criterion_levels, weighted_score, passes, judge, faults, mended_work, case_verdicts, rereading_difference, person_disagreement, confirmed_breaches = judge_response_quality(work, evidence, criteria, perspective_person, blind_judge=blind_judge, case_criteria=case_criteria, judge_model=judge_model, second_model=second_model)
+solution_findings, parent_findings, dependent_findings, calls_made, passes_cut, climb_stop = pass_requests_through_every_relevant_solution(request, briefs, own_passes, model_call, tier=tier, depth_limit=depth_limit, call_limit=call_limit, width=width)
+move, structure_block, offer = ground_conversations_in_structure(move, records, relevant_solution_ids, draft_pieces, declined_offers, own_solutions)
 ```
 
 ## Problems and ideals
@@ -72,9 +72,9 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 
 ## Solutions
 
-### [Choose approaches by likelihood](approach_choice/README.md) (`approach-choice`)
+### [Choose approaches by likelihood](approach_choice/README.md) (`choose-approaches-by-likelihood`)
 
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
@@ -92,7 +92,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
   - **[Thin context taken as enough](SPECS.md#hprob-thin-context-taken-as-enough):** A value is accepted because something was given, though it is too thin to act on ("get fit" for a vision), so the work that follows rests on a guess, or the person is asked about what they already answered well.
 - **Ideals:**
   - **[Ask only what is still thin](SPECS.md#hideal-ask-only-what-is-still-thin):** A person is asked about an item only when what is held for it is missing or too thin to act on, and never about what is already enough.
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-whether-context-is-sufficient", ...)`
 - **Selected implementation:** **[Scored Against a Line](context_sufficiency/SPECS.md#judge-whether-context-is-sufficientscored_against_a_line):** Takes the consumer's scorer for each item (a value in, a score from 0 to 100 out), calls a value sufficient at or above a line, and returns the score as a number from 0 to 1 to order what to ask first. The line is fixed from labelled cases by `line_from_cases`; a scorer that states its own verdict is believed over a line; with neither the arm raises.
 - **Metric:** **[Measure implementations on real cases](context_sufficiency/SPECS.md#metric-for-judge-whether-context-is-sufficient):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -101,7 +101,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
 
-### [Check a decision with independent views](decision_check/README.md) (`decision-check`)
+### [Check a decision with independent views](decision_check/README.md) (`check-a-decision-with-independent-views`)
 
 **Purpose:** Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 
@@ -117,10 +117,10 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Ideals:**
   - **[Decisions held by independent checks](decision_check/SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
   - **[Found mistakes not repeated](decision_check/SPECS.md#hideal-found-mistakes-not-repeated):** A mistake found once becomes a short lesson in the check that made it, kept only while the metric says it pays.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Judge response quality](response_quality/README.md), [Think critically about a request](../SPECS.md#critical-thinking), [Verify system integrity](../../self/integrity/README.md)
-- **Entry call:** `hubofhubs.run("decision-check")`
-- **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](decision_check/SPECS.md#decision-checkagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Judge response quality](response_quality/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
+- **Entry call:** `hubofhubs.run("check-a-decision-with-independent-views")`
+- **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](decision_check/SPECS.md#check-a-decision-with-independent-viewsagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
 - **Metric:** **[Measure implementations on real cases](decision_check/SPECS.md#metric-for-check-a-decision-with-independent-views):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -128,7 +128,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Apply changes to ESOI specifications](esoi_application/README.md) (`esoi-application`)
+### [Apply changes to ESOI specifications](esoi_application/README.md) (`apply-changes-to-esoi-specifications`)
 
 **Purpose:** Carry a proposed change into the system's own specifications exactly as proposed.
 
@@ -143,10 +143,10 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Ideals:**
   - **[Every request has a target](SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
   - **[Ask only what is still thin](SPECS.md#hideal-ask-only-what-is-still-thin):** A person is asked about an item only when what is held for it is missing or too thin to act on, and never about what is already enough.
-- **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Align with the people served](../../README.md), [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("esoi-application", {'change': {}})`
-- **Selected implementation:** **[Record Field Edit](esoi_application/SPECS.md#esoi-applicationrecord_field_edit):** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied.
-- **Metric:** **[Measure implementations on real cases](esoi_application/SPECS.md#metric-for-apply-changes-to-esoi-specifications):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Align with the people served](../../README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("apply-changes-to-esoi-specifications", {'change': {}})`
+- **Selected implementation:** **[Record Field Edit](esoi_application/SPECS.md#apply-changes-to-esoi-specificationsrecord_field_edit):** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied.
+- **Metric:** **[Measure implementations on real cases](esoi_application/SPECS.md#metric-for-apply-changes-to-esoi-specifications-esoi-application):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
@@ -158,7 +158,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
 
-### [Check goal completion](goal_completion/README.md) (`goal-completion`)
+### [Check goal completion](goal_completion/README.md) (`check-goal-completion`)
 
 **Purpose:** Check that the goal was met, and that unasked iteration stops when it should.
 
@@ -172,10 +172,10 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
   - **[Goal not turned into a metric](SPECS.md#hprob-goal-not-turned-into-a-metric):** Most requests are answered without a stated target, so it is hard to say whether the goal was met or whether a second try was better.
 - **Ideals:**
   - **[Every request has a target](SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("goal-completion", ...)`
-- **Selected implementation:** **[Independent Review, Then the Stop Rule](goal_completion/SPECS.md#goal-completionindependent_review):** A second pass that reads only the last outcome, never the worker's claim nor the verdict it was handed, re-derives whether the goal is met, and then applies the pragmatic stop rule on that reading. It is an arm and not a stage so that the metric can rank it against the rule that trusts the check.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("check-goal-completion", ...)`
+- **Selected implementation:** **[Independent Review, Then the Stop Rule](goal_completion/SPECS.md#check-goal-completionindependent_review):** A second pass that reads only the last outcome, never the worker's claim nor the verdict it was handed, re-derives whether the goal is met, and then applies the pragmatic stop rule on that reading. It is an arm and not a stage so that the metric can rank it against the rule that trusts the check.
 - **Metric:** **[Measure implementations on real cases](goal_completion/SPECS.md#metric-for-check-goal-completion):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (labelled-answer-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
@@ -185,7 +185,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Translate success into metrics](metric_translation/README.md) (`metric-translation`)
+### [Translate success into metrics](metric_translation/README.md) (`translate-success-into-metrics`)
 
 **Purpose:** Make what success means explicit and measurable, for a request or for a milestone.
 
@@ -201,17 +201,17 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Ideals:**
   - **[Every request has a target](SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
   - **[Shared, measured judgement](../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("metric-translation", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **[Goal Record with Default Budget](metric_translation/SPECS.md#metric-translationgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("translate-success-into-metrics", {'request': 'what is the latest Rust version?'})`
+- **Selected implementation:** **[Goal Record with Default Budget](metric_translation/SPECS.md#translate-success-into-metricsgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
 - **Metric:** **[Measure implementations on real cases](metric_translation/SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Keep milestones measurable](metric_upkeep/README.md) (`metric-upkeep`)
+### [Keep milestones measurable](metric_upkeep/README.md) (`keep-milestones-measurable`)
 
 **Purpose:** Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
 
@@ -226,16 +226,16 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
 - **Ideals:**
   - **[Every request has a target](SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
 - **Uses:** [Check a decision with independent views](decision_check/README.md), [Apply changes to ESOI specifications](esoi_application/README.md)
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("metric-upkeep", ...)`
-- **Selected implementation:** **[Record Fields](metric_upkeep/SPECS.md#metric-upkeeprecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("keep-milestones-measurable", ...)`
+- **Selected implementation:** **[Record Fields](metric_upkeep/SPECS.md#keep-milestones-measurablerecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
 - **Metric:** **[Measure implementations on real cases](metric_upkeep/SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Judge response quality](response_quality/README.md) (`response-quality`)
+### [Judge response quality](response_quality/README.md) (`judge-response-quality`)
 
 **Purpose:** Judge a piece of work against the criteria that apply to it.
 
@@ -253,10 +253,10 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
   - **[Answers stay within their evidence](../SPECS.md#hideal-answers-stay-within-evidence):** Every claim in an answer is supported by evidence the reader can open, or is marked as unsupported.
   - **[Quality is judged per profile](response_quality/SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
   - **[Shared, measured judgement](../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing), [Check a decision with independent views](decision_check/README.md)
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking), [Verify system integrity](../../self/integrity/README.md)
-- **Entry call:** `hubofhubs.run("response-quality", ...)`
-- **Selected implementation:** **[Links Held to Their Evidence](response_quality/SPECS.md#response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path), [Check a decision with independent views](decision_check/README.md)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
+- **Entry call:** `hubofhubs.run("judge-response-quality", ...)`
+- **Selected implementation:** **[Links Held to Their Evidence](response_quality/SPECS.md#judge-response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
 - **Metric:** **[Measure implementations on real cases](response_quality/SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -264,7 +264,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Pass requests through every relevant solution](solution_passes/README.md) (`solution-passes`)
+### [Pass requests through every relevant solution](solution_passes/README.md) (`pass-requests-through-every-relevant-solution`)
 
 **Purpose:** Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 
@@ -278,18 +278,18 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
   - **[Solution skipped or judged broadly](SPECS.md#hprob-solution-skipped-or-judged-broadly):** Work that touches several solutions is judged in one broad pass from general knowledge, or a relevant solution, a scope above it or a solution relying on it is never considered at all.
 - **Ideals:**
   - **[Each solution considered on its own records](SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#model-plumbing)
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("solution-passes", ...)`
-- **Selected implementation:** **[Network Passes](solution_passes/SPECS.md#solution-passesnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
-- **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("pass-requests-through-every-relevant-solution", ...)`
+- **Selected implementation:** **[Network Passes](solution_passes/SPECS.md#pass-requests-through-every-relevant-solutionnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
+- **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution-solution-passes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (reference-set-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.2), (response-quality, 0.2), (decision-check, 0.2), (resource-metering, 0.2), (when-metrics-are-run, 0.2)]
+- **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution-solution-passes-work-outcome):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.2), (judge-response-quality, 0.2), (check-a-decision-with-independent-views, 0.2), (resource-metering, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Judge response quality](response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
@@ -297,7 +297,7 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Ground conversations in structure](structure_in_conversation/README.md) (`structure-in-conversation`)
+### [Ground conversations in structure](structure_in_conversation/README.md) (`ground-conversations-in-structure`)
 
 **Purpose:** Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
 
@@ -311,11 +311,11 @@ move, structure_block, offer = structure_in_conversation(move, records, relevant
   - **[Reply ignores the structure held](SPECS.md#hprob-reply-ignores-the-structure-held):** A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
 - **Ideals:**
   - **[A reply builds on the structure held](SPECS.md#hideal-a-reply-builds-on-the-structure-held):** A reply that serves a person's intent uses the problem, ideal, solution, alternatives, metric and milestone the system already holds, in sentences that stand on their own, proposes only what is missing, offers at most one way to keep it, and stays plain where structure would only get in the way.
-- **Used by:** [Think critically about a request](../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})`
-- **Selected implementation:** **[Structure Move](structure_in_conversation/SPECS.md#structure-in-conversationstructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
+- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("ground-conversations-in-structure", {'turn': {'move': 'none'}})`
+- **Selected implementation:** **[Structure Move](structure_in_conversation/SPECS.md#ground-conversations-in-structurestructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
 - **Metric:** **[Measure implementations on real cases](structure_in_conversation/SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
+  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (judge-response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -340,7 +340,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Solutions from a library
 
-- [Choose approaches by likelihood](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`approach-choice`): Critical thinking at the step of applying ESOI where problems and ideals become solutions. Adopted from the library `esoi`.
+- [Choose approaches by likelihood](../../../../evolvable-structure/implementations/python/esoi/understanding/README.md) (`choose-approaches-by-likelihood`): Critical thinking at the step of applying ESOI where problems and ideals become solutions. Adopted from the library `esoi`.
 
 ## Specification files
 

@@ -1,3 +1,3 @@
 knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
-k-response-writer-1,"Generated text is concise, with no repetition and no word that is not needed, and speaks to the person in the second person rather than describing them as a third party.",lesson,"person:the author, 2026-05-12 (said 2 times)",,,response-writer,active,,2026-12-18,,
-k-response-writer-2,"Replies, explanations and plans are in the language of the person's own answers and context.",lesson,"person:the author, 2026-05-26 (said once)",,,response-writer,active,,2026-12-18,,
+k-response-writer-1,"Generated text is concise, with no repetition and no word that is not needed, and speaks to the person in the second person rather than describing them as a third party.",lesson,"person:the author, 2026-05-12 (said 2 times)",,,write-the-response,active,,2026-12-18,,
+k-response-writer-2,"Replies, explanations and plans are in the language of the person's own answers and context.",lesson,"person:the author, 2026-05-26 (said once)",,,write-the-response,active,,2026-12-18,,

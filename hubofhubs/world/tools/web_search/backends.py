@@ -1,4 +1,4 @@
-"""backends -- pluggable SERP backends behind one small web-search contract (``search(query, max_results=) -> SearchResponse``).
+"""backends -- pluggable SERP backends behind one small search-the-web contract (``search(query, max_results=) -> SearchResponse``).
 
 Why several backends instead of one: dedicated SERP APIs (Serper, Brave, Tavily, a self-hosted
 SearXNG) return real title+url+snippet results in well under a second and are cheap at volume;
@@ -197,17 +197,17 @@ def backend_class_for(spec: Dict[str, Any]) -> type:
     return type(f"{spec['name'].title()}Backend", (ConfiguredJsonBackend,), {"spec": spec})
 
 
-@implementation("web-search", "serper")
+@implementation("search-the-web", "serper")
 class SerperBackend(ConfiguredJsonBackend):
     spec = next(x for x in SPECS if x["name"] == "serper")
 
 
-@implementation("web-search", "brave")
+@implementation("search-the-web", "brave")
 class BraveBackend(ConfiguredJsonBackend):
     spec = next(x for x in SPECS if x["name"] == "brave")
 
 
-@implementation("web-search", "tavily")
+@implementation("search-the-web", "tavily")
 class TavilyBackend(ConfiguredJsonBackend):
     spec = next(x for x in SPECS if x["name"] == "tavily")
 
@@ -241,7 +241,7 @@ def load_file_specs(path: str) -> Dict[str, type]:
 # ---------------------------------------------------------------------------
 
 
-@implementation("web-search", "searxng")
+@implementation("search-the-web", "searxng")
 class SearxngBackend:
     """A self-hosted SearXNG instance. ``instruction`` is accepted and ignored (not model-backed)."""
     REQUIRES = (needs.SEARXNG_NETWORK, needs.SEARXNG_URL, needs.SEARXNG_SERVICE, needs.HTTPX)
@@ -289,7 +289,7 @@ def provider_hit(row: Dict[str, Any]) -> SearchHit:
                      date=row.get("date", "") or "", passages=passages, passage_kind=kind)
 
 
-@implementation("web-search", "provider")
+@implementation("search-the-web", "provider")
 class ProviderNativeBackend:
     """Wraps any ``ModelProvider`` exposing ``web_search(query, model=, max_results=)``.
 
@@ -398,10 +398,10 @@ class SelectionKeys:
 
 
 def hub_resolver(name: str) -> Any:
-    """The default way a name becomes a backend class: the hub's own resolution for the ``web-search`` seat. Raises
+    """The default way a name becomes a backend class: the hub's own resolution for the ``search-the-web`` seat. Raises
     ``ValueError`` (``AssemblyError``) for an unknown name."""
     from hubofhubs.self.assembler.resolution import resolve
-    return resolve("web-search", name)
+    return resolve("search-the-web", name)
 
 
 def select_search_backend(

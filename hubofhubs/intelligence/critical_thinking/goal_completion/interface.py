@@ -4,7 +4,7 @@ from typing import Any, Mapping, runtime_checkable
 from esoi import solution
 
 
-@solution("goal-completion", kind="event", entry="check", example={"goal": "answer the question", "done_standard": "a cited answer", "outcome": ""})
+@solution("check-goal-completion", kind="event", entry="check", example={"goal": "answer the question", "done_standard": "a cited answer", "outcome": ""})
 @runtime_checkable
 class GoalCompleting(typing.Protocol):
     """Says whether a goal's condition was met against its done-standard: a mapping with ``met`` and ``reason``. Beside the verdict it says whether

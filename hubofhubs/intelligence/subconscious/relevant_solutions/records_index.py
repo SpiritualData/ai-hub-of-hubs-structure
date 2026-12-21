@@ -8,7 +8,7 @@ from esoi import implementation
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import network_of
 
 
-@implementation("relevant-solutions", "records_index")
+@implementation("find-relevant-solutions", "records_index")
 class RecordsIndex:
     """The solutions a request concerns, found by the records' specification index, each with its chain of parents and its dependents."""
     REQUIRES = ()     # the records are an argument of the call

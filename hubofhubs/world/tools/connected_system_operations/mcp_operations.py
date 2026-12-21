@@ -93,7 +93,7 @@ class MCPOperationConfig:
     tier: str = "balanced"
 
 
-@implementation("connected-system-operations", "mcp_operations")
+@implementation("operate-connected-systems", "mcp_operations")
 class MCPOperationRunner(DeepRunnerBase):
     """One-call MCP write execution behind the ``DeepRunner`` interface.
 

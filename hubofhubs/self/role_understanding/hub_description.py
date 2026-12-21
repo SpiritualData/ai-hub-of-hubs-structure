@@ -5,7 +5,7 @@ from typing import Any, List
 
 from esoi import declared_entry
 
-PARTS = (("the-self", "The Self"), ("the-body", "Body"), ("the-intelligence", "Intelligence"), ("the-world", "World"), ("the-consciousness", "Consciousness"))
+PARTS = (("run-the-parts-as-one-whole", "The Self"), ("fit-the-hub-to-a-system", "Body"), ("turn-a-request-into-a-response", "Intelligence"), ("bring-in-the-outside-world", "World"), ("align-with-the-people-served", "Consciousness"))
 
 CLOSING = ("Ask me a question and I look up what needs current facts on the web, ask me to read or change a file in a folder, or give me a task in several steps. "
            "When a choice is yours to make I ask you instead of guessing.")

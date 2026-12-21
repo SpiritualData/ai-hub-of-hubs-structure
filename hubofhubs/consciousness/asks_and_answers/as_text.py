@@ -8,7 +8,7 @@ from hubofhubs.consciousness.asks_and_answers.acts import DIFFERENT_TOPIC, OTHER
 from hubofhubs.consciousness.asks_and_answers.esoi_queue import EsoiQueue
 
 
-@implementation("asks-and-answers", "as_text")
+@implementation("carry-an-ask-to-a-person-and-the-answer-back", "as_text")
 class AsText(EsoiQueue):
     """Reads the next question from the same source, but offers its words only: one button, "different topic", and every answer is a refusal that asks the person to reply in words."""
     REQUIRES = ()

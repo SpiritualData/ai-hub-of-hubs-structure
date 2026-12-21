@@ -258,7 +258,7 @@ class HeadlessCliRunner(DeepRunnerBase):
                 return out, err, "timeout"
 
 
-@implementation("delegated-agent-sessions", "codex_cli_runner")
+@implementation("delegate-work-to-agent-sessions", "codex_cli_runner")
 class CodexCliRunner(HeadlessCliRunner):
     """Codex CLI (``codex exec --json``): OpenAI's terminal agent, run once per goal with the prompt on stdin."""
 
@@ -298,7 +298,7 @@ OPENCODE_PROVIDER = {"gemini": "google"}
 OPENCODE_PERMISSIONS = json.dumps({"permission": {"edit": "allow", "bash": "allow", "webfetch": "allow"}})
 
 
-@implementation("delegated-agent-sessions", "opencode_runner")
+@implementation("delegate-work-to-agent-sessions", "opencode_runner")
 class OpencodeRunner(HeadlessCliRunner):
     """opencode (``opencode run --format json``): an open agent harness that drives any provider it holds a key for."""
 

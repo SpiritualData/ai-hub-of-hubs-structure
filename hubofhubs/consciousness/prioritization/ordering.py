@@ -68,7 +68,7 @@ def answer(ordered: Sequence[Mapping[str, Any]], reasons: Sequence[str], held: S
     return out
 
 
-@implementation("prioritization", "as_given")
+@implementation("prioritize-what-competes-for-attention", "as_given")
 class AsGiven:
     """The order the candidates arrive in, with nothing read from them: the bound the field-reading arm has to beat."""
     REQUIRES = ()     # standard library
@@ -79,7 +79,7 @@ class AsGiven:
         return answer(list(candidates), ["kept in the order given"] * len(candidates), [], said, checked_subject(subject), batch_limit)
 
 
-@implementation("prioritization", "stated_fields")
+@implementation("prioritize-what-competes-for-attention", "stated_fields")
 class StatedFields:
     """Orders by the stated and carried fields of each candidate, with a reason that names the rule that placed it."""
     REQUIRES = ()     # standard library

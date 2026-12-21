@@ -63,7 +63,7 @@ def test_a_tier_with_no_model_gives_no_agent_rather_than_another_tiers_model():
 
 def test_the_fixed_solutions_exist_in_the_hubs_own_records_and_roles_are_in_the_table():
     specs, net = agents.choose_solutions("a goal", "/nonexistent-folder")
-    assert [s.solution for s in specs] == ["file-editing", "read-files", "response-quality", "web-search"] and all(net.has(s.solution) for s in specs)
+    assert [s.solution for s in specs] == ["edit-files-as-asked", "judge-response-quality", "read-files-within-a-folder", "search-the-web"] and all(net.has(s.solution) for s in specs)
     assert {s.kind for s in specs} == {"gather", "work", "review"}
     assert all(role_tiers.tier_for(agents.ROLE_OF_KIND[k]) in ("fast", "balanced", "quality") for k in ("gather", "work", "review"))
     assert all(r in role_tiers.read_table() for r in agents.ROLE_OF_KIND.values())
@@ -248,10 +248,10 @@ def test_a_small_folder_and_goal_get_only_the_review_agent_by_default(tmp_path):
     launch = runner.launch_settings()
     assert "Agent" in launch.tools and launch.agents_file is not None and launch.settings_file is not None
     defined = json.load(open(launch.agents_file))
-    assert sorted(defined) == ["response-quality"] and runner.local.solution_of == {"response-quality": "response-quality"}      # the one review agent, from the hub's records
+    assert sorted(defined) == ["judge-response-quality"] and runner.local.solution_of == {"judge-response-quality": "judge-response-quality"}      # the one review agent, from the hub's records
     assert f"BUDGET = {agents.REVIEW_ONLY_CALLS}" in open(launch.settings_file.replace("agent-guard.json", "agent-guard.py")).read()
     frame = open(launch.append_system_prompt_file).read()
-    assert "offers one agent, the review agent (response-quality)" in frame and "written deliverable" in frame and "needs no agent" in frame
+    assert "offers one agent, the review agent (judge-response-quality)" in frame and "written deliverable" in frame and "needs no agent" in frame
 
 
 def test_a_small_folder_and_goal_get_no_agents_no_tool_and_no_guard(tmp_path):

@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from hubofhubs import AssemblyConfig, AssemblyError, assemble, choice, names, register, resolve  # noqa: E402
 
-SEAT = "model-tier-chooser"
+SEAT = "choose-a-model-for-each-tier"
 
 
 def test_replacing_or_shadowing_a_hub_declared_name_raises():
@@ -37,33 +37,33 @@ def test_the_hub_default_builds_without_a_consumer():
 def test_assemble_with_no_arguments_builds_the_selected_arms_and_reports_the_rest():
     system = assemble(environ={})
     built = set(system.solutions())
-    assert {"card-store", "cards-from-files", "model-tier-chooser", "research-freshness-reader", "the-mind", "the-subconscious", "critical-thinking"} <= built
+    assert {"store-and-find-cards", "propose-cards-from-files", "choose-a-model-for-each-tier", "report-research-freshness", "plan-and-respond-to-a-request", "prepare-information-for-the-mind", "think-critically-about-a-request"} <= built
     assert built.isdisjoint(system.pending)
     assert all(line.startswith(seat + ":") or line.startswith(seat + " (") for seat, line in system.pending.items())
-    assert "GEMINI_API_KEY" in system.pending["web-search"] and "HUBOFHUBS_WRITE_ROOT" in system.pending["file-editing"]
-    assert "vendor-model-caller (multi_provider)" in system.pending["vendor-model-caller"] and "model-plumbing" in system.pending      # the selected router waits for the consumer's providers
-    assert "vendor-model-caller" in assemble(arms={"vendor-model-caller": "claude_cli"}, environ={}).solutions()      # the keyless arm runs claude -p on the subscription when a consumer picks it
+    assert "GEMINI_API_KEY" in system.pending["search-the-web"] and "HUBOFHUBS_WRITE_ROOT" in system.pending["edit-files-as-asked"]
+    assert "call-a-vendors-model (multi_provider)" in system.pending["call-a-vendors-model"] and "send-model-calls-through-one-path" in system.pending      # the selected router waits for the consumer's providers
+    assert "call-a-vendors-model" in assemble(arms={"call-a-vendors-model": "claude_cli"}, environ={}).solutions()      # the keyless arm runs claude -p on the subscription when a consumer picks it
 
 
 def test_assemble_overrides_name_only_what_differs():
-    register("card-store", "other-store", type("OtherStore", (), {"__init__": lambda self, repository: None}))
-    system = assemble(arms={"card-store": "other-store"}, options={"card-store": {"repository": 1}})
-    assert type(system["card-store"]).__name__ == "OtherStore" and "card-store" not in system.pending
-    assert "card-store" in assemble(arms={"card-store": "other-store"}).pending
+    register("store-and-find-cards", "other-store", type("OtherStore", (), {"__init__": lambda self, repository: None}))
+    system = assemble(arms={"store-and-find-cards": "other-store"}, options={"store-and-find-cards": {"repository": 1}})
+    assert type(system["store-and-find-cards"]).__name__ == "OtherStore" and "store-and-find-cards" not in system.pending
+    assert "store-and-find-cards" in assemble(arms={"store-and-find-cards": "other-store"}).pending
     mine = object.__new__(type("Mine", (), {"add": 0, "get": 0, "search": 0, "delete": 0, "count": 0}))
-    assert assemble(provided={"card-store": mine})["card-store"] is mine
+    assert assemble(provided={"store-and-find-cards": mine})["store-and-find-cards"] is mine
     with pytest.raises(TypeError):
-        assemble(AssemblyConfig(), arms={"card-store": "x"})
+        assemble(AssemblyConfig(), arms={"store-and-find-cards": "x"})
 
 
 def test_a_child_assembler_builds_on_the_hub_and_the_hub_is_unchanged_by_it(tmp_path):
     from esoi import Assembler
     from hubofhubs import assembler
     child = Assembler("childpkg", tmp_path, parent=assembler())
-    assert child.choice("card-store").layer == "hubofhubs default" and assembler().choice("card-store").name == "local_card_store"
-    child.register("card-store", "child-store", type("ChildStore", (), {}))
-    system = child.assemble(AssemblyConfig(solutions=("card-store",), selections={"card-store": "child-store"},
-                                           reasons={"card-store": ["unconfirmed: a test."]}))
-    assert type(system["card-store"]).__name__ == "ChildStore" and "child-store" not in names("card-store")
-    assert child.overrides(AssemblyConfig(selections={"card-store": "child-store"}))[0].parent_default == "local_card_store"
-    assert assemble(AssemblyConfig(solutions=("card-store",)))["card-store"] is not None
+    assert child.choice("store-and-find-cards").layer == "hubofhubs default" and assembler().choice("store-and-find-cards").name == "local_card_store"
+    child.register("store-and-find-cards", "child-store", type("ChildStore", (), {}))
+    system = child.assemble(AssemblyConfig(solutions=("store-and-find-cards",), selections={"store-and-find-cards": "child-store"},
+                                           reasons={"store-and-find-cards": ["unconfirmed: a test."]}))
+    assert type(system["store-and-find-cards"]).__name__ == "ChildStore" and "child-store" not in names("store-and-find-cards")
+    assert child.overrides(AssemblyConfig(selections={"store-and-find-cards": "child-store"}))[0].parent_default == "local_card_store"
+    assert assemble(AssemblyConfig(solutions=("store-and-find-cards",)))["store-and-find-cards"] is not None

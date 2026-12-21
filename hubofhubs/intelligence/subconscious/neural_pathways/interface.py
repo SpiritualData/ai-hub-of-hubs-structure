@@ -4,7 +4,7 @@ from typing import Any, List, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("neural-pathways", kind="event", entry="pathway", example={"request": "what is on my schedule tomorrow?"})
+@solution("offer-steps-that-similar-requests-needed", kind="event", entry="pathway", example={"request": "what is on my schedule tomorrow?"})
 @runtime_checkable
 class Pathing(typing.Protocol):
     """The steps usually taken for a request, learned from what similar earlier requests did. ``pathway`` offers, best first, the steps (context reads and tool

@@ -71,7 +71,7 @@ def rows(root: Any, name: str) -> List[Dict[str, str]]:
     return [r for folder in folders for r in read_records(folder, name)]
 
 
-TOP_SOLUTION = "the-self"      # the hub's overall solution: the whole that acts on one request, where an investigation no narrower solution holds is filed
+TOP_SOLUTION = "run-the-parts-as-one-whole"      # the hub's overall solution: the whole that acts on one request, where an investigation no narrower solution holds is filed
 
 
 def solution_dir(solution_id: str) -> Optional[Path]:
@@ -97,7 +97,7 @@ def parent_solution(solution_id: str) -> str:
 
 
 def ancestors(solution_id: str) -> List[str]:
-    """The solutions above ``solution_id``, nearest first (``learning`` gives ``the-world``)."""
+    """The solutions above ``solution_id``, nearest first (``keep-recommendations-current`` gives ``bring-in-the-outside-world``)."""
     out: List[str] = []
     current = parent_solution(solution_id)
     while current and current not in out:

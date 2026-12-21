@@ -49,7 +49,7 @@ class RecordingModel:
 def test_take_in_the_world_returns_the_answer_with_its_sources_and_adds_papers_when_asked():
     class FakeTools:
         def use(self, category, request):
-            assert category == "web-search"
+            assert category == "search-the-web"
             return FakeSearch().search(request)
     arm = WorldComposition(FakeTools(), FakePapers(), None, None)
     plain = arm.take_in("Rust")

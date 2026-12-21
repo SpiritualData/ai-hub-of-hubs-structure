@@ -38,7 +38,7 @@ def stop_line(thought: Mapping[str, Any], decision: Mapping[str, Any]) -> str:
     return f"stopped after {thought.get('attempts', 1)} attempt(s) without meeting the goal ({reason})" + (f"; {asked}" if asked else "")
 
 
-@implementation("the-self", "self")
+@implementation("run-the-parts-as-one-whole", "self")
 class SelfComposition:
     """The Self responds as the whole. Its flow, in order: Consciousness represents the person, Body describes where the system's data lives,
     Intelligence processes the request with the Representative's authority (World's tools do the outside work from there), Role Understanding states what
@@ -56,37 +56,37 @@ class SelfComposition:
                 cancelled: Optional[Callable[[], bool]] = None) -> Result:
         began = time.time()
         if not str(request or "").strip():      # nothing was asked: say so, and what to type
-            return Result(input=str(request or ""), seat="the-self", answer="Nothing to answer yet: type a question or a task, for example \"What can you do?\".")
-        known = support(self.consciousness, "the-consciousness", person=person)       # who it is for: it shapes the answer, the answer does not depend on it
-        context = support(self.body, "the-body", person=person)                       # where the data lives: the run record and the sources use it
+            return Result(input=str(request or ""), seat="run-the-parts-as-one-whole", answer="Nothing to answer yet: type a question or a task, for example \"What can you do?\".")
+        known = support(self.consciousness, "align-with-the-people-served", person=person)       # who it is for: it shapes the answer, the answer does not depend on it
+        context = support(self.body, "fit-the-hub-to-a-system", person=person)                       # where the data lives: the run record and the sources use it
         who = (known.output or {}) if known.status == DONE else {}
         try:                                                                          # the answer depends on Intelligence: when it cannot run, say so plainly
-            processed = take(self.intelligence, "the-intelligence", request=request, person=person, representative=who.get("representative"),
+            processed = take(self.intelligence, "turn-a-request-into-a-response", request=request, person=person, representative=who.get("representative"),
                              priorities=who.get("priorities"), cancelled=cancelled)
         except Exception as error:      # noqa: BLE001  the front door ends with a message, never a traceback
-            processed = Step("the-intelligence", UNAVAILABLE, reason=f"{type(error).__name__}: {error}")
+            processed = Step("turn-a-request-into-a-response", UNAVAILABLE, reason=f"{type(error).__name__}: {error}")
         thought = (processed.output or {}) if processed.status == DONE else {"answer": cannot_answer(processed.reason), "stopped": "unavailable"}
-        stated = support(self.roles, "role-understanding", part_id="the-intelligence")
+        stated = support(self.roles, "define-each-parts-role", part_id="turn-a-request-into-a-response")
         log = [known, context, processed, stated]
         run = {"id": int(began * 1000), "request": request, "person": person, "sources": (context.output or {}).get("sources", []) if context.status == DONE else [],
                "steps": listing(log), "answer": thought.get("answer", ""),
                "attempts": thought.get("attempts", 0), "stopped": thought.get("stopped", "")}
         run.update({key: thought[key] for key in ("tier", "tier_source", "tier_reason", "tier_from") if thought.get(key)})      # a deep run's tier choice and the reason, recorded with it
-        recorded = support(self.body, "the-body", method="record_run", run=run)
-        audited = support(self.integrity, "system-integrity", method="audit_run", run=run)
+        recorded = support(self.body, "fit-the-hub-to-a-system", method="record_run", run=run)
+        audited = support(self.integrity, "verify-system-integrity", method="audit_run", run=run)
         log += [recorded, audited]
-        log.append(support(self.consciousness, "the-consciousness", method="learn", person=person, feedback=feedback))
+        log.append(support(self.consciousness, "align-with-the-people-served", method="learn", person=person, feedback=feedback))
         notes = list(audited.output or []) if audited.status == DONE else []
         notes += [str(line) for line in thought.get("notes") or ()]
         if thought.get("escalation"):
             decision = thought["escalation"]
             notes.append(stop_line(thought, decision))
         results = thought.get("results") or []
-        return Result(input=request, seat="the-self", answer=str(thought.get("answer", "")), items=tuple(sources_of(results)), seconds=time.time() - began,
+        return Result(input=request, seat="run-the-parts-as-one-whole", answer=str(thought.get("answer", "")), items=tuple(sources_of(results)), seconds=time.time() - began,
                       note="; ".join(notes), steps=tuple(listing(log)), stopped=str(thought.get("stopped", "")))
 
     def serve(self, person: str = "") -> Sequence[Result]:
-        requests = take(self.consciousness, "the-consciousness", method="receive", person=person)
+        requests = take(self.consciousness, "align-with-the-people-served", method="receive", person=person)
         return [self.respond(row["text"], row.get("person") or person) for row in (requests.output or [])]
 
     def act_unasked(self, schedules: Sequence[Mapping[str, Any]], now: str = "", person: str = "", candidates: Sequence[Mapping[str, Any]] = (),
@@ -94,10 +94,10 @@ class SelfComposition:
         """Responds to what is due, most important first: Consciousness gives the person's priorities (``stated``, else the ``priorities`` the Representative's
         preferences declare), Intelligence asks Proactivity what is due and Prioritization what matters first among it and ``candidates``, and each trigger,
         in that order, is responded to as a request. ``events`` are the items pulled through Body's Intake Sources."""
-        known = take(self.consciousness, "the-consciousness", person=person)
+        known = take(self.consciousness, "align-with-the-people-served", person=person)
         who = (known.output or {}) if known.status == DONE else {}
         said = stated if stated is not None else ((who.get("representative") or {}).get("preferences") or {}).get("priorities")
-        due = take(self.intelligence, "the-intelligence", method="proactive", schedules=schedules, now=now, person=person, candidates=candidates,
+        due = take(self.intelligence, "turn-a-request-into-a-response", method="proactive", schedules=schedules, now=now, person=person, candidates=candidates,
                    stated=said, events=events)
         return [self.respond(trigger["request"], person) for trigger in (due.output or []) if trigger.get("request")]
 
@@ -106,18 +106,18 @@ class SelfComposition:
         """The asks waiting on a person, in the order to put them in front of that person: Consciousness decides which are worth an ask and Prioritization
         orders them; with a ``batch_limit`` only that many go forward and the rest are held with why. A part with no arm is a step that says so, and nothing is
         ordered by guess."""
-        ordered = take(self.consciousness, "the-consciousness", method="order_asks", asks=list(asks), person=person, stated=stated, batch_limit=batch_limit, now=now)
+        ordered = take(self.consciousness, "align-with-the-people-served", method="order_asks", asks=list(asks), person=person, stated=stated, batch_limit=batch_limit, now=now)
         answer = (ordered.output or {}) if ordered.status == DONE else {}
         return {"asks": list(answer.get("asks") or []), "held": list(answer.get("held") or []), "not_asked": list(answer.get("not_asked") or []),
                 "steps": listing([ordered])}
 
     def coverage(self) -> Mapping[str, Any]:
-        found = take(self.assembler, "assembler")
-        return found.output if found.status == DONE else {"built": [], "pending": {"assembler": found.reason}}
+        found = take(self.assembler, "assemble-the-whole-hub")
+        return found.output if found.status == DONE else {"built": [], "pending": {"assemble-the-whole-hub": found.reason}}
 
     def health(self) -> Mapping[str, Any]:
         """Whether the system stays generic and current: Integrity's audit and the areas of research World reports out of date."""
-        audit = take(self.integrity, "system-integrity", terms=())
-        stale = take(self.world, "the-world", method="stale_areas")
+        audit = take(self.integrity, "verify-system-integrity", terms=())
+        stale = take(self.world, "bring-in-the-outside-world", method="stale_areas")
         return {"audit": audit.output if audit.status == DONE else None, "stale_areas": list(stale.output or []) if stale.status == DONE else None,
                 "steps": listing([audit, stale])}

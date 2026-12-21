@@ -19,7 +19,7 @@ class AnswersStore(typing.Protocol):
     def write(self, data: Mapping[str, Any]) -> None: ...
 
 
-@solution("asks-and-answers", kind="event", entry="offer", example={"person": "person-1"})
+@solution("carry-an-ask-to-a-person-and-the-answer-back", kind="event", entry="offer", example={"person": "person-1"})
 @runtime_checkable
 class AskCarrying(typing.Protocol):
     """Carries what a person should decide next to that person as an ask, and the person's answer back. An ask is a neutral mapping: ``id``, ``kind``, ``text``, ``buttons`` (each

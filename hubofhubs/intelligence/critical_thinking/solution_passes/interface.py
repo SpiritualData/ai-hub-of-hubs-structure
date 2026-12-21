@@ -7,7 +7,7 @@ from esoi import solution
 DEFAULT_LIMITS = {"depth": 3, "calls": 40, "width": 8}
 
 
-@solution("solution-passes", kind="event", entry="consider", example={"request": "should the selected arm change?", "briefs": {"solutions": []}})
+@solution("pass-requests-through-every-relevant-solution", kind="event", entry="consider", example={"request": "should the selected arm change?", "briefs": {"solutions": []}})
 @runtime_checkable
 class SolutionConsidering(typing.Protocol):
     """Gives each solution a request concerns its own consideration: one pass per relevant solution, with that solution's generated prompt, says what the

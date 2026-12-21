@@ -55,16 +55,16 @@ cases = [
     case("refresh-standard", "refresh", "refresh", "standard", "2027-02-08"),
     case("refresh-full", "refresh", "refresh", "full", "2027-05-09"),
     case("link-given", "solution link", "solution_link", "quick", {"links": ["solution:terminal-experience"], "fallback": False, "recorded": False}),
-    case("link-from-request", "solution link", "solution_link", "quick", {"links": ["solution:web-search"], "fallback": False, "recorded": False},
-         review={"links": ["area:terminal"], "solution_id": "web-search"}),
-    case("link-fallback-to-top", "solution link", "solution_link", "quick", {"links": ["solution:the-self"], "fallback": True, "recorded": True}, review={"links": []}),
+    case("link-from-request", "solution link", "solution_link", "quick", {"links": ["solution:search-the-web"], "fallback": False, "recorded": False},
+         review={"links": ["area:terminal"], "solution_id": "search-the-web"}),
+    case("link-fallback-to-top", "solution link", "solution_link", "quick", {"links": ["solution:run-the-parts-as-one-whole"], "fallback": True, "recorded": True}, review={"links": []}),
     case("reuse-fresh-of-an-ancestor", "reuse", "reuse", "quick", {"reused": True, "searched": False, "same_record": True, "extends": False},
-         prior={"links": ["solution:the-world"]}, review={"links": ["solution:learning"]}),
+         prior={"links": ["solution:bring-in-the-outside-world"]}, review={"links": ["solution:keep-recommendations-current"]}),
     case("refresh-stale", "reuse", "reuse", "quick", {"reused": False, "searched": True, "same_record": False, "extends": True}, prior={"today": "2026-08-01"}),
     case("extend-partial", "reuse", "reuse", "standard", {"reused": False, "searched": True, "same_record": False, "extends": True}, prior={"weight": "quick"}),
 ]
 REAL = [("real-terminal-libraries", "Which open-source terminal agent libraries are adoptable for a Python terminal UI?", "adopt an existing library as an arm, or write one", "terminal-experience"),
-        ("real-search-backends", "Which open-source web search backends can run without a vendor key?", "adopt one as an arm, or keep the current ones", "web-search"),
+        ("real-search-backends", "Which open-source web search backends can run without a vendor key?", "adopt one as an arm, or keep the current ones", "search-the-web"),
         ("real-spreadsheet-libraries", "Which Python libraries read and write spreadsheet files without a vendor service?", "adopt one as an arm, or write a reader", "file-reading")]
 for cid, question, decision, solution in REAL:
     cases.append({"id": cid, "area": "real", "kind": "real", "args": {"question": question, "decision": decision, "solution": solution},

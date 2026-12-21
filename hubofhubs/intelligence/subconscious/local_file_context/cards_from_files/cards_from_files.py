@@ -1,11 +1,11 @@
-"""The ``cards-from-files`` arms that need no graph library: one card per file, and topic cards a model writes.
+"""The ``propose-cards-from-files`` arms that need no graph library: one card per file, and topic cards a model writes.
 
-A card is the card-store record shape the context store reads: ``id``, ``keywords``, ``summary``, ``description``, ``weight``
+A card is the store-and-find-cards record shape the context store reads: ``id``, ``keywords``, ``summary``, ``description``, ``weight``
 and ``files`` (each ``{"path", "symbols", "sha256"}``). A builder proposes cards for the files of a folder and writes nothing.
 ``changed`` names the cards whose files differ on disk from what the card recorded, so a consumer rebuilds only those.
 
 ``PerFileSymbols`` is the free floor: one card per file, described by the file's docstrings and symbols. ``LlmTopicCards`` groups
-files into topic cards with a model (the model is a constructor need, the ``vendor-model-caller`` seat) and is a paid arm.
+files into topic cards with a model (the model is a constructor need, the ``call-a-vendors-model`` seat) and is a paid arm.
 
 Two free arms use the persisted paid build (``cards_dataset``): ``TopicCardsReplay`` returns its cards as they were recorded, and
 ``FilePlusTopicCards`` adds them to the one-card-per-file floor. Neither calls a model.
@@ -84,7 +84,7 @@ def kept_card(card: Mapping[str, Any], root: Path) -> bool:
     return bool(entries) and all(isinstance(e, Mapping) and e.get("sha256") and file_digest(root / e["path"]) == e["sha256"] for e in entries)
 
 
-@implementation("cards-from-files", "per_file_symbols")
+@implementation("propose-cards-from-files", "per_file_symbols")
 class PerFileSymbols:
     """One card per file, described by the file's docstrings and symbols: the free floor every grouping builder has to beat.
 
@@ -101,12 +101,12 @@ class PerFileSymbols:
         return changed_cards(root, cards)
 
 
-@implementation("cards-from-files", "llm_topic_cards")
+@implementation("propose-cards-from-files", "llm_topic_cards")
 class LlmTopicCards:
     """Model-written topic cards: the files are cut into chunks, a model names the areas of each chunk, then writes topic cards for
     each area from a sample of its files; cards that cover mostly the same files are merged into one.
 
-    The model is a constructor need typed with the vendor-model-caller seat (``hubofhubs.world.model_plumbing.vendor_model_caller.interface.ModelCalling``); every build spends calls.
+    The model is a constructor need typed with the call-a-vendors-model seat (``hubofhubs.world.model_plumbing.vendor_model_caller.interface.ModelCalling``); every build spends calls.
 
     With ``saved_build`` the arm returns the cards of the one persisted build (``datasets/replays``) instead of building, when the
     corpus pin matches, and ``charged()`` gives the cost that build had, which the scoring run charges to itself. No model is called."""
@@ -184,7 +184,7 @@ class PersistedTopicCards:
         return changed_cards(root, cards)
 
 
-@implementation("cards-from-files", "topic_cards_replay")
+@implementation("propose-cards-from-files", "topic_cards_replay")
 class TopicCardsReplay(PersistedTopicCards):
     """The topic cards of one recorded paid build of ``llm_topic_cards``, returned as recorded: a replay, not a new build.
 
@@ -196,7 +196,7 @@ class TopicCardsReplay(PersistedTopicCards):
         return self.topic_cards(files)
 
 
-@implementation("cards-from-files", "file_plus_topic_cards")
+@implementation("propose-cards-from-files", "file_plus_topic_cards")
 class FilePlusTopicCards(PersistedTopicCards):
     """The one-card-per-file floor plus the persisted topic cards (their ids prefixed ``topic-``): the selector can pick a file's own
     card or a topic card, whichever ranks higher for the task. No model is called."""

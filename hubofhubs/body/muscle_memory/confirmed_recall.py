@@ -12,7 +12,7 @@ from esoi import implementation
 from hubofhubs.body.muscle_memory.declared_operations import CARRIED
 
 
-@implementation("muscle-memory", "confirmed_recall")
+@implementation("answer-requests-with-practiced-operations", "confirmed_recall")
 class ConfirmedRecall:
     """``arms`` are recall arms (each with ``recall(request, limit)``) whose results are pooled as candidates, the first arm's row kept when two name the
     same operation. ``confirm(request, candidates)`` returns the name of the one candidate the request asks for, or ``""``; each candidate is shown with the example

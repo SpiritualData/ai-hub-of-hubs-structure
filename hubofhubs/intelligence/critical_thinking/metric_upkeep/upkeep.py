@@ -137,7 +137,7 @@ def proposal_ok(data: Mapping[str, Any]) -> bool:
             and not any(EM_DASH in w for w in words))
 
 
-@implementation("metric-upkeep", "record_fields")
+@implementation("keep-milestones-measurable", "record_fields")
 class RecordFieldUpkeep:
     """Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one
     intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child

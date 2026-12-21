@@ -3,133 +3,355 @@
   "intents": {
    "ai_session_experience": {
     "arm": "ai_session_experience",
-    "root": "ai-session-experience"
+    "root": "work-with-the-ai-during-a-session"
    },
    "body": {
     "arm": "body",
-    "root": "the-body"
+    "root": "fit-the-hub-to-a-system"
    },
    "consciousness": {
     "arm": "consciousness",
-    "root": "the-consciousness"
+    "root": "align-with-the-people-served"
    },
    "critical_thinking": {
     "arm": "critical_thinking",
-    "root": "critical-thinking"
+    "root": "think-critically-about-a-request"
    },
    "higher_mind": {
     "arm": "higher_mind",
-    "root": "higher-mind"
+    "root": "keep-working-toward-what-matters-beyond-the-request"
    },
    "hub-of-hubs": {
     "arm": "",
-    "root": "the-self"
+    "root": "run-the-parts-as-one-whole"
    },
    "intelligence": {
     "arm": "intelligence",
-    "root": "the-intelligence"
+    "root": "turn-a-request-into-a-response"
    },
    "mind": {
     "arm": "mind",
-    "root": "the-mind"
+    "root": "plan-and-respond-to-a-request"
    },
    "model_plumbing": {
     "arm": "model_plumbing",
-    "root": "model-plumbing"
+    "root": "send-model-calls-through-one-path"
    },
    "self": {
     "arm": "self",
-    "root": "the-self"
+    "root": "run-the-parts-as-one-whole"
    },
    "subconscious": {
     "arm": "subconscious",
-    "root": "the-subconscious"
+    "root": "prepare-information-for-the-mind"
    },
    "tools": {
     "arm": "tools",
-    "root": "the-tools"
+    "root": "use-the-best-tool-of-each-category"
    },
    "world": {
     "arm": "world",
-    "root": "the-world"
+    "root": "bring-in-the-outside-world"
    }
   },
   "scopes": {
-   "agent-action-format": "hubofhubs",
-   "ai-session-experience": "hubofhubs",
-   "asks-and-answers": "hubofhubs",
-   "assembler": "hubofhubs",
-   "card-store": "hubofhubs",
-   "cards-from-files": "hubofhubs",
-   "command-execution": "hubofhubs",
-   "connected-system-operations": "hubofhubs",
-   "context-intake": "hubofhubs",
-   "context-retriever": "hubofhubs",
-   "critical-thinking": "hubofhubs",
-   "decision-check": "hubofhubs",
-   "delegated-agent-sessions": "hubofhubs",
-   "delegation": "hubofhubs",
-   "esoi-application": "hubofhubs",
-   "example-matching": "hubofhubs",
-   "feedback-learning": "hubofhubs",
-   "file-editing": "hubofhubs",
-   "focus-context": "hubofhubs",
-   "folder-view": "hubofhubs",
-   "frontend-interface": "hubofhubs",
-   "goal-completion": "hubofhubs",
-   "guidance": "hubofhubs",
-   "hands": "hubofhubs",
-   "higher-mind": "hubofhubs",
-   "intake-sources": "hubofhubs",
-   "internal-context": "hubofhubs",
-   "intuition": "hubofhubs",
+   "act-as-a-representative": "hubofhubs",
+   "align-with-the-people-served": "hubofhubs",
+   "answer-requests-with-practiced-operations": "hubofhubs",
+   "apply-changes-to-esoi-specifications": "hubofhubs",
+   "assemble-the-whole-hub": "hubofhubs",
+   "bring-in-public-science": "hubofhubs",
+   "bring-in-the-outside-world": "hubofhubs",
+   "call-a-vendors-model": "hubofhubs",
+   "carry-an-ask-to-a-person-and-the-answer-back": "hubofhubs",
+   "check-a-decision-with-independent-views": "hubofhubs",
+   "check-goal-completion": "hubofhubs",
+   "choose-a-model-for-each-tier": "hubofhubs",
+   "choose-folder-files-to-show-first": "hubofhubs",
+   "connect-a-frontend-to-an-ai-session": "hubofhubs",
+   "decide-when-to-ask-a-person": "hubofhubs",
+   "declare-and-read-request-sources": "hubofhubs",
+   "define-each-parts-role": "hubofhubs",
+   "delegate-work-to-agent-sessions": "hubofhubs",
+   "delegate-work-with-its-authority": "hubofhubs",
+   "edit-files-as-asked": "hubofhubs",
+   "execute-actions-in-the-models-format": "hubofhubs",
+   "find-relevant-solutions": "hubofhubs",
+   "fit-the-hub-to-a-system": "hubofhubs",
+   "give-the-ai-a-systems-internal-context": "hubofhubs",
+   "ground-conversations-in-structure": "hubofhubs",
+   "guide-toward-longer-term-outcomes": "hubofhubs",
+   "judge-response-quality": "hubofhubs",
    "judge-whether-context-is-sufficient": "hubofhubs",
-   "judgment-calls": "hubofhubs",
-   "learning": "hubofhubs",
-   "live-objectives": "hubofhubs",
-   "local-file-context": "hubofhubs",
-   "long-term-memory": "hubofhubs",
-   "metric-translation": "hubofhubs",
-   "metric-upkeep": "hubofhubs",
-   "model-plumbing": "hubofhubs",
-   "model-tier-chooser": "hubofhubs",
-   "muscle-memory": "hubofhubs",
-   "nervous-system": "hubofhubs",
-   "neural-pathways": "hubofhubs",
-   "planner": "hubofhubs",
-   "prioritization": "hubofhubs",
-   "proactivity": "hubofhubs",
-   "read-files": "hubofhubs",
-   "relevant-solutions": "hubofhubs",
-   "representatives": "hubofhubs",
-   "request-intake": "hubofhubs",
-   "research-freshness-reader": "hubofhubs",
+   "keep-milestones-measurable": "hubofhubs",
+   "keep-recommendations-current": "hubofhubs",
+   "keep-working-toward-what-matters-beyond-the-request": "hubofhubs",
+   "learn-from-feedback": "hubofhubs",
+   "make-integrations-accessible-to-the-ai": "hubofhubs",
+   "match-requests-to-labeled-examples": "hubofhubs",
+   "merge-context-into-one-view": "hubofhubs",
+   "offer-steps-that-similar-requests-needed": "hubofhubs",
+   "operate-connected-systems": "hubofhubs",
+   "pass-requests-through-every-relevant-solution": "hubofhubs",
+   "plan-a-request-into-pieces": "hubofhubs",
+   "plan-and-respond-to-a-request": "hubofhubs",
+   "prepare-information-for-the-mind": "hubofhubs",
+   "prioritize-what-competes-for-attention": "hubofhubs",
+   "propose-cards-from-files": "hubofhubs",
+   "provide-local-file-context": "hubofhubs",
+   "read-files-within-a-folder": "hubofhubs",
+   "remember-across-requests": "hubofhubs",
+   "report-research-freshness": "hubofhubs",
    "resolve-a-reference": "hubofhubs",
-   "response-quality": "hubofhubs",
-   "response-writer": "hubofhubs",
-   "role-understanding": "hubofhubs",
+   "retrieve-context-within-a-token-budget": "hubofhubs",
    "route-a-request": "hubofhubs",
-   "simulated-people": "hubofhubs",
-   "solution-passes": "hubofhubs",
-   "structure-in-conversation": "hubofhubs",
-   "structure-in-view": "hubofhubs",
-   "structure-watch": "hubofhubs",
-   "system-integrity": "hubofhubs",
-   "terminal-session": "hubofhubs",
-   "the-body": "hubofhubs",
-   "the-consciousness": "hubofhubs",
-   "the-intelligence": "hubofhubs",
-   "the-mind": "hubofhubs",
-   "the-science": "hubofhubs",
-   "the-self": "hubofhubs",
-   "the-subconscious": "hubofhubs",
-   "the-tools": "hubofhubs",
-   "the-world": "hubofhubs",
-   "vendor-model-caller": "hubofhubs",
-   "web-search": "hubofhubs"
+   "run-an-ai-session-in-a-terminal": "hubofhubs",
+   "run-commands-safely": "hubofhubs",
+   "run-the-parts-as-one-whole": "hubofhubs",
+   "search-the-web": "hubofhubs",
+   "send-model-calls-through-one-path": "hubofhubs",
+   "show-which-solutions-the-ai-works-on": "hubofhubs",
+   "signal-risks-before-risky-steps": "hubofhubs",
+   "simulate-people-for-measurement": "hubofhubs",
+   "start-from-the-persons-focus": "hubofhubs",
+   "start-standing-work-when-due": "hubofhubs",
+   "store-and-find-cards": "hubofhubs",
+   "surface-useful-information-unasked": "hubofhubs",
+   "take-in-requests-once": "hubofhubs",
+   "think-critically-about-a-request": "hubofhubs",
+   "track-live-objectives": "hubofhubs",
+   "translate-success-into-metrics": "hubofhubs",
+   "turn-a-request-into-a-response": "hubofhubs",
+   "use-the-best-tool-of-each-category": "hubofhubs",
+   "verify-system-integrity": "hubofhubs",
+   "watch-the-structure": "hubofhubs",
+   "work-with-the-ai-during-a-session": "hubofhubs",
+   "write-the-response": "hubofhubs"
   }
  },
- "agent-action-format": {
+ "act-as-a-representative": {
+  "default": "declared_authority",
+  "modules": {
+   "declared_authority": "hubofhubs.consciousness.representatives.representatives"
+  }
+ },
+ "align-with-the-people-served": {
+  "default": "consciousness",
+  "modules": {
+   "consciousness": "hubofhubs.consciousness.flow"
+  }
+ },
+ "answer-requests-with-practiced-operations": {
+  "default": "declared_operations",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "carried_out": "hubofhubs.body.muscle_memory.carried_out",
+   "confirmed_recall": "hubofhubs.body.muscle_memory.confirmed_recall",
+   "declared_operations": "hubofhubs.body.muscle_memory.declared_operations",
+   "labeled_examples": "hubofhubs.body.muscle_memory.labeled_examples"
+  }
+ },
+ "apply-changes-to-esoi-specifications": {
+  "default": "record_field_edit",
+  "evidence": {
+   "detail": "record_field_edit is better than append_to_description (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 10 cases disagree)",
+   "p": 0.001953,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "append_to_description": "hubofhubs.intelligence.critical_thinking.esoi_application.apply",
+   "record_field_edit": "hubofhubs.intelligence.critical_thinking.esoi_application.apply"
+  }
+ },
+ "assemble-the-whole-hub": {
+  "default": "zero_config",
+  "modules": {
+   "zero_config": "hubofhubs.self.assembler.zero_config"
+  }
+ },
+ "bring-in-public-science": {
+  "default": "openalex_semantic",
+  "evidence": {
+   "detail": "openalex_semantic leads openalex (openalex 0.05 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.019, 12 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic leads openalex_keywords (openalex_keywords 0.075 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 13 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic leads openalex_keywords_model (openalex_keywords_model 0.075 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 11 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic is better than openalex_semantic_and_web (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=6.2e-31, 150 of 150 cases disagree); openalex_semantic is better than web_research (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.12e-25, 150 of 150 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "openalex": "hubofhubs.world.science.openalex",
+   "openalex_keywords": "hubofhubs.world.science.openalex_keywords",
+   "openalex_keywords_model": "hubofhubs.world.science.openalex_keywords",
+   "openalex_semantic": "hubofhubs.world.science.openalex_semantic",
+   "openalex_semantic_and_web": "hubofhubs.world.science.openalex_semantic_and_web",
+   "web_research": "hubofhubs.world.tools.web_search.research"
+  }
+ },
+ "bring-in-the-outside-world": {
+  "default": "world",
+  "modules": {
+   "world": "hubofhubs.world.flow"
+  }
+ },
+ "call-a-vendors-model": {
+  "default": "multi_provider",
+  "evidence": {
+   "detail": "multi_provider is better than single_provider (two-sided exact McNemar test, Holm-adjusted p=7.63e-06, 18 of 30 cases disagree)",
+   "p": 8e-06,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "anthropic": "hubofhubs.world.model_plumbing.vendor_model_caller.anthropic",
+   "claude_cli": "hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli",
+   "deepseek": "hubofhubs.world.model_plumbing.vendor_model_caller.openai",
+   "gemini": "hubofhubs.world.model_plumbing.vendor_model_caller.gemini",
+   "multi_provider": "hubofhubs.world.model_plumbing.vendor_model_caller.router",
+   "openai": "hubofhubs.world.model_plumbing.vendor_model_caller.openai"
+  }
+ },
+ "carry-an-ask-to-a-person-and-the-answer-back": {
+  "default": "esoi_queue",
+  "modules": {
+   "as_text": "hubofhubs.consciousness.asks_and_answers.as_text",
+   "esoi_queue": "hubofhubs.consciousness.asks_and_answers.esoi_queue"
+  }
+ },
+ "check-a-decision-with-independent-views": {
+  "default": "agreement_check",
+  "evidence": {
+   "detail": "agreement_check is better than draft_as_given (two-sided exact McNemar test, Holm-adjusted p=0.00391, 10 of 21 cases disagree); single_verify is exactly equal to agreement_check on the metric (single_verify 0.952 against agreement_check 0.952), so agreement_check stays",
+   "p": 0.003906,
+   "verdict": "TIE"
+  },
+  "modules": {
+   "agreement_check": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "agreement_with_known_mistakes": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "draft_as_given": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "majority_vote": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
+   "single_verify": "hubofhubs.intelligence.critical_thinking.decision_check.agreement"
+  }
+ },
+ "check-goal-completion": {
+  "default": "independent_review",
+  "evidence": {
+   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.46e-11, 38 of 92 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.07e-14, 49 of 92 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.985 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 92 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "evidence_standard": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "fast_tier_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "independent_review": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "nonempty": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
+   "pragmatic_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion"
+  }
+ },
+ "choose-a-model-for-each-tier": {
+  "default": "tier_selector",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers"
+  }
+ },
+ "choose-folder-files-to-show-first": {
+  "default": "evidence_ranked",
+  "evidence": {
+   "detail": "best guess, not yet significant: model_pick 0.97 against evidence_ranked 0.97 on the point estimate; no case counts or per-case rows allow a test; evidence_ranked is better than ported_baseline (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.94e-06, 36 of 41 cases disagree)",
+   "p": 2e-06,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "evidence_ranked": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.evidence_ranked",
+   "model_pick": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.model_pick",
+   "ported_baseline": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.ported_baseline"
+  }
+ },
+ "connect-a-frontend-to-an-ai-session": {
+  "default": "json_wire",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "json_wire": "hubofhubs.consciousness.ai_session_experience.frontend_interface.wire"
+  }
+ },
+ "decide-when-to-ask-a-person": {
+  "default": "severity_policy",
+  "evidence": {
+   "detail": "severity_policy leads ask_every_time (ask_every_time 0.944 against severity_policy 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 72 cases disagree)",
+   "p": 0.125,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "ask_every_time": "hubofhubs.consciousness.judgment_calls.judgment",
+   "severity_policy": "hubofhubs.consciousness.judgment_calls.judgment"
+  }
+ },
+ "declare-and-read-request-sources": {
+  "default": "folder_queue",
+  "modules": {
+   "folder_queue": "hubofhubs.body.intake_sources.queue"
+  }
+ },
+ "define-each-parts-role": {
+  "default": "checked_role",
+  "evidence": {
+   "detail": "checked_role leads recorded_role (recorded_role 0.785 against checked_role 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.125, 4 of 13 cases disagree)",
+   "p": 0.125,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "checked_role": "hubofhubs.self.role_understanding.roles",
+   "recorded_role": "hubofhubs.self.role_understanding.roles"
+  }
+ },
+ "delegate-work-to-agent-sessions": {
+  "default": "native_tool_loop_runner@provider=anthropic,tier=fast",
+  "evidence": {
+   "detail": "lead 25/27 vs 24/27 not significant at 0.05; native_tool_loop_runner@provider=anthropic,tier=fast cheaper per case",
+   "p": 1.0,
+   "verdict": "TIE"
+  },
+  "modules": {
+   "acp_deep_runner": "hubofhubs.world.tools.delegated_agent_sessions.acp_runner",
+   "adaptive_native_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.adaptive_native_runner",
+   "codex_cli_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
+   "native_tool_calling_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.tool_loop_runner",
+   "native_tool_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.native_runner",
+   "opencode_hub_runner": "hubofhubs.world.tools.delegated_agent_sessions.framed_headless",
+   "opencode_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
+   "solution_agents_native_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_agents_runner",
+   "solution_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_loop_runner",
+   "stream_json_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.stream_runner",
+   "subprocess_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.subprocess_runner"
+  }
+ },
+ "delegate-work-with-its-authority": {
+  "default": "to_tools",
+  "modules": {
+   "to_tools": "hubofhubs.intelligence.mind.delegation.delegation"
+  }
+ },
+ "edit-files-as-asked": {
+  "default": "fast_edit",
+  "evidence": {
+   "detail": "best guess, not yet significant: none 0.298 against fast_edit 0.991 on the point estimate; no case counts or per-case rows allow a test",
+   "p": null,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "fast_edit": "hubofhubs.world.tools.file_editing.fast_edit"
+  }
+ },
+ "execute-actions-in-the-models-format": {
   "default": "any_format",
   "evidence": {
    "detail": "any_format is better than native_tool_calls (two-sided exact McNemar test, Holm-adjusted p=0.00781, 9 of 15 cases disagree); any_format is better than text_protocol (two-sided exact McNemar test, Holm-adjusted p=0.0312, 6 of 15 cases disagree)",
@@ -143,37 +365,212 @@
    "text_protocol": "hubofhubs.world.tools.agent_action_format.arms"
   }
  },
- "ai-session-experience": {
-  "default": "ai_session_experience",
+ "find-relevant-solutions": {
+  "default": "records_index",
+  "evidence": {
+   "detail": "records_index is better than records_then_model (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.47e-16, 62 of 62 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
   "modules": {
-   "ai_session_experience": "hubofhubs.consciousness.ai_session_experience.flow"
+   "records_index": "hubofhubs.intelligence.subconscious.relevant_solutions.records_index",
+   "records_then_model": "hubofhubs.intelligence.subconscious.relevant_solutions.records_then_model"
   }
  },
- "asks-and-answers": {
-  "default": "esoi_queue",
+ "fit-the-hub-to-a-system": {
+  "default": "body",
   "modules": {
-   "as_text": "hubofhubs.consciousness.asks_and_answers.as_text",
-   "esoi_queue": "hubofhubs.consciousness.asks_and_answers.esoi_queue"
+   "body": "hubofhubs.body.flow"
   }
  },
- "assembler": {
-  "default": "zero_config",
+ "give-the-ai-a-systems-internal-context": {
+  "default": "composition",
   "modules": {
-   "zero_config": "hubofhubs.self.assembler.zero_config"
+   "composition": "hubofhubs.body.internal_context.flow"
   }
  },
- "card-store": {
-  "default": "local_card_store",
+ "ground-conversations-in-structure": {
+  "default": "structure_move",
+  "evidence": {
+   "detail": "structure_move is better than none (two-sided exact McNemar test, Holm-adjusted p=1.86e-09, 30 of 36 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "none": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves",
+   "structure_move": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves"
+  }
+ },
+ "guide-toward-longer-term-outcomes": {
+  "default": "rule_gate",
+  "evidence": {
+   "detail": "rule_gate is better than always_nudge (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.53e-05, 18 of 24 cases disagree); rule_gate is better than overlap_only (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000122, 14 of 24 cases disagree)",
+   "p": 1.5e-05,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "always_nudge": "hubofhubs.intelligence.higher_mind.guidance.nudging",
+   "overlap_only": "hubofhubs.intelligence.higher_mind.guidance.nudging",
+   "rule_gate": "hubofhubs.intelligence.higher_mind.guidance.nudging"
+  }
+ },
+ "judge-response-quality": {
+  "default": "evidence_check",
+  "evidence": {
+   "detail": "date_arithmetic is exactly equal to evidence_check on the metric (date_arithmetic 1 against evidence_check 1), so evidence_check stays; em_dash_free is exactly equal to evidence_check on the metric (em_dash_free 1 against evidence_check 1), so evidence_check stays; grounded_figures is exactly equal to evidence_check on the metric (grounded_figures 1 against evidence_check 1), so evidence_check stays",
+   "p": 1.0,
+   "verdict": "TIE"
+  },
+  "modules": {
+   "date_arithmetic": "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic",
+   "em_dash_free": "hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free",
+   "evidence_check": "hubofhubs.intelligence.critical_thinking.response_quality.evidence_check",
+   "grounded_figures": "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding",
+   "levelled_rating": "hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating"
+  }
+ },
+ "judge-whether-context-is-sufficient": {
+  "default": "scored_against_a_line",
+  "modules": {
+   "scored_against_a_line": "hubofhubs.intelligence.critical_thinking.context_sufficiency.judge"
+  }
+ },
+ "keep-milestones-measurable": {
+  "default": "record_fields",
+  "modules": {
+   "record_fields": "hubofhubs.intelligence.critical_thinking.metric_upkeep.upkeep"
+  }
+ },
+ "keep-recommendations-current": {
+  "default": "systematic_review",
+  "evidence": {
+   "detail": "systematic_review is better than registry_research (two-sided exact McNemar test, Holm-adjusted p=3.73e-09, 29 of 30 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "recorded_research": "hubofhubs.world.learning.recorded_research",
+   "registry_research": "hubofhubs.world.learning.registry_research",
+   "systematic_review": "hubofhubs.world.learning.systematic_review"
+  }
+ },
+ "keep-working-toward-what-matters-beyond-the-request": {
+  "default": "higher_mind",
+  "modules": {
+   "higher_mind": "hubofhubs.intelligence.higher_mind.flow"
+  }
+ },
+ "learn-from-feedback": {
+  "default": "scoped_record_edit",
+  "evidence": {
+   "detail": "scoped_record_edit is better than kept_note (two-sided exact McNemar test, Holm-adjusted p=3.81e-06, 19 of 19 cases disagree)",
+   "p": 4e-06,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "kept_note": "hubofhubs.consciousness.feedback_learning.propose",
+   "recognised_correction": "hubofhubs.consciousness.feedback_learning.recognised_correction",
+   "scoped_record_edit": "hubofhubs.consciousness.feedback_learning.propose"
+  }
+ },
+ "make-integrations-accessible-to-the-ai": {
+  "default": "declared_and_used",
+  "evidence": {
+   "detail": "declared_and_used leads declaration_only (declaration_only 0.5 against declared_and_used 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 8 cases disagree)",
+   "p": 0.125,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "declaration_only": "hubofhubs.body.hands.integrations",
+   "declared_and_used": "hubofhubs.body.hands.integrations"
+  }
+ },
+ "match-requests-to-labeled-examples": {
+  "default": "voted_examples",
+  "evidence": {
+   "detail": "voted_examples is better than example_matching.broken.shared_characters:build (two-sided exact McNemar test, Holm-adjusted p=0.000122, 15 of 96 cases disagree); voted_examples leads nearest_example (nearest_example 0.948 against voted_examples 0.979; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.25, 3 of 96 cases disagree)",
+   "p": 0.000122,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "nearest_example": "hubofhubs.body.example_matching.nearest_example",
+   "voted_examples": "hubofhubs.body.example_matching.voted_examples"
+  }
+ },
+ "merge-context-into-one-view": {
+  "default": "one_view",
+  "modules": {
+   "one_view": "hubofhubs.intelligence.mind.context_intake.intake"
+  }
+ },
+ "offer-steps-that-similar-requests-needed": {
+  "default": "matched_paths",
+  "evidence": {
+   "detail": "matched_paths is better than no_pathway (two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 29 of 48 cases disagree); matched_paths leads strengthened_paths (strengthened_paths 0.869 against matched_paths 0.896; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.344, 10 of 48 cases disagree)",
+   "p": 3e-05,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "matched_paths": "hubofhubs.intelligence.subconscious.neural_pathways.matched_paths",
+   "no_pathway": "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway",
+   "strengthened_paths": "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths"
+  }
+ },
+ "operate-connected-systems": {
+  "default": "",
+  "modules": {
+   "mcp_operations": "hubofhubs.world.tools.connected_system_operations.mcp_operations"
+  }
+ },
+ "pass-requests-through-every-relevant-solution": {
+  "default": "network_passes",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
    "p": null,
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "local_card_store": "hubofhubs.body.internal_context.card_store.cardstore"
+   "network_passes": "hubofhubs.intelligence.critical_thinking.solution_passes.passes"
   }
  },
- "cards-from-files": {
+ "plan-a-request-into-pieces": {
+  "default": "cue_router",
+  "evidence": {
+   "detail": "cue_router is better than one_piece (two-sided exact McNemar test, Holm-adjusted p=3.38e-08, 63 of 105 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "cue_router": "hubofhubs.intelligence.mind.planner.planning",
+   "model_planner": "hubofhubs.intelligence.mind.planner.model_planner",
+   "one_piece": "hubofhubs.intelligence.mind.planner.planning"
+  }
+ },
+ "plan-and-respond-to-a-request": {
+  "default": "mind",
+  "modules": {
+   "mind": "hubofhubs.intelligence.mind.flow"
+  }
+ },
+ "prepare-information-for-the-mind": {
+  "default": "subconscious",
+  "modules": {
+   "subconscious": "hubofhubs.intelligence.subconscious.card_recall"
+  }
+ },
+ "prioritize-what-competes-for-attention": {
+  "default": "stated_fields",
+  "evidence": {
+   "detail": "stated_fields is better than as_given (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 33 of 34 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "as_given": "hubofhubs.consciousness.prioritization.ordering",
+   "stated_fields": "hubofhubs.consciousness.prioritization.ordering"
+  }
+ },
+ "propose-cards-from-files": {
   "default": "import_graph_topic_cards",
   "evidence": {
    "detail": "import_graph_topic_cards leads cochange_topic_cards (cochange_topic_cards 0.582 against import_graph_topic_cards 0.609; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.492, 90 of 252 cases disagree); import_graph_topic_cards leads file_plus_topic_cards (file_plus_topic_cards 0.299 against import_graph_topic_cards 0.609; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.362, 201 of 252 cases disagree); import_graph_topic_cards is better than llm_topic_cards (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.68e-05, 247 of 252 cases disagree); import_graph_topic_cards is better than one_card (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.59e-70, 241 of 252 cases disagree); import_graph_topic_cards is better than one_card_per_folder (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.63e-36, 166 of 252 cases disagree); import_graph_topic_cards leads per_file_symbols (per_file_symbols 0.299 against import_graph_topic_cards 0.609; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.492, 209 of 252 cases disagree); import_graph_topic_cards is better than topic_cards_replay (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.00328, 225 of 252 cases disagree); import_graph_topic_cards is better than two_cards (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.76e-70, 243 of 252 cases disagree)",
@@ -190,31 +587,56 @@
    "topic_cards_replay": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.cards_from_files"
   }
  },
- "command-execution": {
-  "default": "bubblewrap_wrapper",
+ "provide-local-file-context": {
+  "default": "composition",
+  "modules": {
+   "composition": "hubofhubs.intelligence.subconscious.local_file_context.flow"
+  }
+ },
+ "read-files-within-a-folder": {
+  "default": "folder_reader",
+  "modules": {
+   "folder_reader": "hubofhubs.world.tools.file_reading.read_files"
+  }
+ },
+ "remember-across-requests": {
+  "default": "file_recall",
   "evidence": {
-   "detail": "bubblewrap_wrapper leads refusal_floor (refusal_floor 0.818 against bubblewrap_wrapper 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.5, 2 of 11 cases disagree)",
-   "p": 0.5,
+   "detail": "file_recall leads card_store_recall (card_store_recall 0.944 against file_recall 0.972; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 1 of 25 cases disagree); file_recall leads recent_window (recent_window 0.776 against file_recall 0.972; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0781, 9 of 25 cases disagree)",
+   "p": 0.078125,
    "verdict": "WIN"
   },
   "modules": {
-   "bubblewrap_wrapper": "hubofhubs.world.tools.command_execution.arms",
-   "refusal_floor": "hubofhubs.world.tools.command_execution.arms"
+   "card_store_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
+   "file_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
+   "recent_window": "hubofhubs.intelligence.higher_mind.long_term_memory.recall"
   }
  },
- "connected-system-operations": {
-  "default": "",
+ "report-research-freshness": {
+  "default": "registry_scan",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
   "modules": {
-   "mcp_operations": "hubofhubs.world.tools.connected_system_operations.mcp_operations"
+   "registry_scan": "hubofhubs.world.learning.research_freshness_reader.registry"
   }
  },
- "context-intake": {
-  "default": "one_view",
+ "resolve-a-reference": {
+  "default": "exact_match",
+  "evidence": {
+   "detail": "exact_match is better than shared_words (two-sided exact McNemar test, Holm-adjusted p=0.0215, 10 of 32 cases disagree)",
+   "p": 0.021484,
+   "verdict": "WIN"
+  },
   "modules": {
-   "one_view": "hubofhubs.intelligence.mind.context_intake.intake"
+   "exact_match": "hubofhubs.intelligence.mind.reference_resolver.resolving",
+   "model_judged": "hubofhubs.intelligence.mind.reference_resolver.resolving",
+   "shared_words": "hubofhubs.intelligence.mind.reference_resolver.resolving"
   }
  },
- "context-retriever": {
+ "retrieve-context-within-a-token-budget": {
   "default": "bm25_body_silent_capped",
   "evidence": {
    "detail": "beaten by bm25_body_silent_compact, bm25_body_silent_trimmed, bm25_capped_outline_fallback, bm25_capped_outline_floor, bm25_capped_outline_floorfile, bm25_capped_outline_floorgeneric, bm25_capped_outline_floorkind, bm25_capped_outline_floorpath, bm25_capped_outline_floorpathrare, bm25_capped_outline_floorpathrare_compact, bm25_capped_outline_floorpathrare_filegap, bm25_capped_outline_floorpathrare_gap, bm25_capped_outline_floorpathrare_memcap, bm25_capped_outline_floorpathrare_stop, bm25_capped_outline_floorself, bm25_capped_outline_floorturn, bm25_capped_outline_newfile, bm25_capped_outline_novel, bm25_capped_outline_rare, bm25_compact_dedent, bm25_outline_tail: bm25_body_silent_capped is better than abstaining_affinity (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.1e-43, 251 of 395 cases disagree); bm25_body_silent_capped is better than abstaining_aware (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.02e-42, 248 of 395 cases disagree); bm25_body_silent_capped is better than abstaining_fenced (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.76e-43, 249 of 395 cases disagree); bm25_body_silent_capped is better than abstaining_hybrid (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.93e-43, 252 of 395 cases disagree); bm25_body_silent_capped is better than abstaining_learned (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.2e-48, 267 of 395 cases disagree); bm25_body_silent_capped is better than abstaining_recency (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.93e-43, 252 of 395 cases disagree); bm25_body_silent_capped leads bm25_body (bm25_body 0.658 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.072, 55 of 395 cases disagree); bm25_body_silent_capped leads bm25_body_silent (bm25_body_silent 0.69 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 21 of 395 cases disagree); best guess, not yet significant: bm25_body_silent_compact leads bm25_body_silent_capped (bm25_body_silent_compact 0.697 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 9 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_body_silent_trimmed leads bm25_body_silent_capped (bm25_body_silent_trimmed 0.697 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 1 of 395 cases disagree); more cases would settle it; bm25_body_silent_capped is better than bm25_capped_outline (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.14e-06, 75 of 395 cases disagree); best guess, not yet significant: bm25_capped_outline_fallback leads bm25_body_silent_capped (bm25_capped_outline_fallback 0.704 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 6 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floor leads bm25_body_silent_capped (bm25_capped_outline_floor 0.707 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 18 of 395 cases disagree); more cases would settle it; bm25_capped_outline_floorfile is better than bm25_body_silent_capped (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.75e-06, 65 of 395 cases disagree); best guess, not yet significant: bm25_capped_outline_floorgeneric leads bm25_body_silent_capped (bm25_capped_outline_floorgeneric 0.704 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0959, 64 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorkind leads bm25_body_silent_capped (bm25_capped_outline_floorkind 0.714 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.318, 17 of 395 cases disagree); more cases would settle it; bm25_capped_outline_floorpath is better than bm25_body_silent_capped (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.23e-47, 227 of 395 cases disagree); best guess, not yet significant: bm25_capped_outline_floorpathrare leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare 0.713 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 17 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorpathrare_compact leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_compact 0.712 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.911, 20 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorpathrare_filegap leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_filegap 0.709 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 34 of 395 cases disagree); more cases would settle it; bm25_body_silent_capped leads bm25_capped_outline_floorpathrare_focus (bm25_capped_outline_floorpathrare_focus 0.678 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 60 of 395 cases disagree); best guess, not yet significant: bm25_capped_outline_floorpathrare_gap leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_gap 0.709 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 34 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorpathrare_memcap leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_memcap 0.715 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.318, 17 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorpathrare_stop leads bm25_body_silent_capped (bm25_capped_outline_floorpathrare_stop 0.712 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.809, 15 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorself leads bm25_body_silent_capped (bm25_capped_outline_floorself 0.711 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_floorturn leads bm25_body_silent_capped (bm25_capped_outline_floorturn 0.709 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 38 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_newfile leads bm25_body_silent_capped (bm25_capped_outline_newfile 0.703 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 7 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_novel leads bm25_body_silent_capped (bm25_capped_outline_novel 0.7 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 29 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_capped_outline_rare leads bm25_body_silent_capped (bm25_capped_outline_rare 0.699 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 22 of 395 cases disagree); more cases would settle it; best guess, not yet significant: bm25_compact_dedent leads bm25_body_silent_capped (bm25_compact_dedent 0.699 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 8 of 395 cases disagree); more cases would settle it; bm25_compact_trimmed is exactly equal to bm25_body_silent_capped on the metric (bm25_compact_trimmed 0.697 against bm25_body_silent_capped 0.697), so bm25_body_silent_capped stays; bm25_body_silent_capped leads bm25_contextual_capped (bm25_contextual_capped 0.69 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 23 of 395 cases disagree); bm25_body_silent_capped leads bm25_dedent_trimmed (bm25_dedent_trimmed 0.696 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 9 of 395 cases disagree); bm25_body_silent_capped is better than bm25_fielded (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000117, 79 of 395 cases disagree); bm25_body_silent_capped leads bm25_file_evidence (bm25_file_evidence 0.696 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 3 of 395 cases disagree); best guess, not yet significant: bm25_outline_tail leads bm25_body_silent_capped (bm25_outline_tail 0.698 against bm25_body_silent_capped 0.697; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 28 of 395 cases disagree); more cases would settle it; bm25_body_silent_capped leads bm25_unit_coverage (bm25_unit_coverage 0.688 against bm25_body_silent_capped 0.697; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 14 of 395 cases disagree); bm25_body_silent_capped is better than bm25_whole_files (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.45e-36, 169 of 395 cases disagree); bm25_body_silent_capped is better than dense_bge_small (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.22e-19, 144 of 395 cases disagree); bm25_body_silent_capped is better than feature_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.06e-27, 169 of 395 cases disagree); bm25_body_silent_capped is better than feature_rerank_no_priors (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.38e-25, 157 of 395 cases disagree); bm25_body_silent_capped is better than hybrid_convex (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.57e-65, 299 of 395 cases disagree); bm25_body_silent_capped is better than hybrid_rrf (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.56e-18, 129 of 395 cases disagree); bm25_body_silent_capped is better than learned_rerank (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.29e-28, 161 of 395 cases disagree); bm25_body_silent_capped is better than live_scan (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=4.51e-115, 395 of 395 cases disagree); bm25_body_silent_capped is better than lsi (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.89e-23, 143 of 395 cases disagree)",
@@ -273,486 +695,6 @@
    "lsi": "hubofhubs.intelligence.subconscious.context_retriever.dense"
   }
  },
- "critical-thinking": {
-  "default": "critical_thinking",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "critical_thinking": "hubofhubs.intelligence.critical_thinking.flow"
-  }
- },
- "decision-check": {
-  "default": "agreement_check",
-  "evidence": {
-   "detail": "agreement_check is better than draft_as_given (two-sided exact McNemar test, Holm-adjusted p=0.00391, 10 of 21 cases disagree); single_verify is exactly equal to agreement_check on the metric (single_verify 0.952 against agreement_check 0.952), so agreement_check stays",
-   "p": 0.003906,
-   "verdict": "TIE"
-  },
-  "modules": {
-   "agreement_check": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
-   "agreement_with_known_mistakes": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
-   "draft_as_given": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
-   "majority_vote": "hubofhubs.intelligence.critical_thinking.decision_check.agreement",
-   "single_verify": "hubofhubs.intelligence.critical_thinking.decision_check.agreement"
-  }
- },
- "delegated-agent-sessions": {
-  "default": "native_tool_loop_runner@provider=anthropic,tier=fast",
-  "evidence": {
-   "detail": "lead 25/27 vs 24/27 not significant at 0.05; native_tool_loop_runner@provider=anthropic,tier=fast cheaper per case",
-   "p": 1.0,
-   "verdict": "TIE"
-  },
-  "modules": {
-   "acp_deep_runner": "hubofhubs.world.tools.delegated_agent_sessions.acp_runner",
-   "adaptive_native_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.adaptive_native_runner",
-   "codex_cli_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
-   "native_tool_calling_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.tool_loop_runner",
-   "native_tool_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.native_runner",
-   "opencode_hub_runner": "hubofhubs.world.tools.delegated_agent_sessions.framed_headless",
-   "opencode_runner": "hubofhubs.world.tools.delegated_agent_sessions.headless_runner",
-   "solution_agents_native_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_agents_runner",
-   "solution_loop_runner": "hubofhubs.world.tools.delegated_agent_sessions.solution_loop_runner",
-   "stream_json_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.stream_runner",
-   "subprocess_goal_runner": "hubofhubs.world.tools.delegated_agent_sessions.subprocess_runner"
-  }
- },
- "delegation": {
-  "default": "to_tools",
-  "modules": {
-   "to_tools": "hubofhubs.intelligence.mind.delegation.delegation"
-  }
- },
- "esoi-application": {
-  "default": "record_field_edit",
-  "evidence": {
-   "detail": "record_field_edit is better than append_to_description (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 10 cases disagree)",
-   "p": 0.001953,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "append_to_description": "hubofhubs.intelligence.critical_thinking.esoi_application.apply",
-   "record_field_edit": "hubofhubs.intelligence.critical_thinking.esoi_application.apply"
-  }
- },
- "example-matching": {
-  "default": "voted_examples",
-  "evidence": {
-   "detail": "voted_examples is better than example_matching.broken.shared_characters:build (two-sided exact McNemar test, Holm-adjusted p=0.000122, 15 of 96 cases disagree); voted_examples leads nearest_example (nearest_example 0.948 against voted_examples 0.979; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.25, 3 of 96 cases disagree)",
-   "p": 0.000122,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "nearest_example": "hubofhubs.body.example_matching.nearest_example",
-   "voted_examples": "hubofhubs.body.example_matching.voted_examples"
-  }
- },
- "feedback-learning": {
-  "default": "scoped_record_edit",
-  "evidence": {
-   "detail": "scoped_record_edit is better than kept_note (two-sided exact McNemar test, Holm-adjusted p=3.81e-06, 19 of 19 cases disagree)",
-   "p": 4e-06,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "kept_note": "hubofhubs.consciousness.feedback_learning.propose",
-   "recognised_correction": "hubofhubs.consciousness.feedback_learning.recognised_correction",
-   "scoped_record_edit": "hubofhubs.consciousness.feedback_learning.propose"
-  }
- },
- "file-editing": {
-  "default": "fast_edit",
-  "evidence": {
-   "detail": "best guess, not yet significant: none 0.298 against fast_edit 0.991 on the point estimate; no case counts or per-case rows allow a test",
-   "p": null,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "fast_edit": "hubofhubs.world.tools.file_editing.fast_edit"
-  }
- },
- "focus-context": {
-  "default": "llm_judged_focus_context",
-  "evidence": {
-   "detail": "llm_judged_focus_context leads configured_focus_context (configured_focus_context 0.846 against llm_judged_focus_context 0.923; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.358, configured_focus_context passed 44 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than filesystem_search (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=1.61e-13, filesystem_search passed 11 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than no_context (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=7.73e-07, no_context passed 24 of 52, llm_judged_focus_context 48 of 52)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "configured_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
-   "filesystem_search": "hubofhubs.intelligence.subconscious.focus_context.arms",
-   "llm_judged_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
-   "no_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
-   "ranked_window_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms"
-  }
- },
- "folder-view": {
-  "default": "evidence_ranked",
-  "evidence": {
-   "detail": "best guess, not yet significant: model_pick 0.97 against evidence_ranked 0.97 on the point estimate; no case counts or per-case rows allow a test; evidence_ranked is better than ported_baseline (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.94e-06, 36 of 41 cases disagree)",
-   "p": 2e-06,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "evidence_ranked": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.evidence_ranked",
-   "model_pick": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.model_pick",
-   "ported_baseline": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.ported_baseline"
-  }
- },
- "frontend-interface": {
-  "default": "json_wire",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "json_wire": "hubofhubs.consciousness.ai_session_experience.frontend_interface.wire"
-  }
- },
- "goal-completion": {
-  "default": "independent_review",
-  "evidence": {
-   "detail": "independent_review is better than evidence_standard (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.46e-11, 38 of 92 cases disagree); independent_review is better than nonempty (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.07e-14, 49 of 92 cases disagree); independent_review leads pragmatic_stop (pragmatic_stop 0.985 against independent_review 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.5, 2 of 92 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "evidence_standard": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
-   "fast_tier_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
-   "independent_review": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
-   "nonempty": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion",
-   "pragmatic_stop": "hubofhubs.intelligence.critical_thinking.goal_completion.goal_completion"
-  }
- },
- "guidance": {
-  "default": "rule_gate",
-  "evidence": {
-   "detail": "rule_gate is better than always_nudge (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.53e-05, 18 of 24 cases disagree); rule_gate is better than overlap_only (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000122, 14 of 24 cases disagree)",
-   "p": 1.5e-05,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "always_nudge": "hubofhubs.intelligence.higher_mind.guidance.nudging",
-   "overlap_only": "hubofhubs.intelligence.higher_mind.guidance.nudging",
-   "rule_gate": "hubofhubs.intelligence.higher_mind.guidance.nudging"
-  }
- },
- "hands": {
-  "default": "declared_and_used",
-  "evidence": {
-   "detail": "declared_and_used leads declaration_only (declaration_only 0.5 against declared_and_used 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 8 cases disagree)",
-   "p": 0.125,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "declaration_only": "hubofhubs.body.hands.integrations",
-   "declared_and_used": "hubofhubs.body.hands.integrations"
-  }
- },
- "higher-mind": {
-  "default": "higher_mind",
-  "modules": {
-   "higher_mind": "hubofhubs.intelligence.higher_mind.flow"
-  }
- },
- "intake-sources": {
-  "default": "folder_queue",
-  "modules": {
-   "folder_queue": "hubofhubs.body.intake_sources.queue"
-  }
- },
- "internal-context": {
-  "default": "composition",
-  "modules": {
-   "composition": "hubofhubs.body.internal_context.flow"
-  }
- },
- "intuition": {
-  "default": "co_taken",
-  "evidence": {
-   "detail": "co_taken is better than nearest_cards (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 20 cases disagree)",
-   "p": 0.001953,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "co_taken": "hubofhubs.intelligence.subconscious.intuition.co_taken",
-   "nearest_cards": "hubofhubs.intelligence.subconscious.intuition.nearest_cards"
-  }
- },
- "judge-whether-context-is-sufficient": {
-  "default": "scored_against_a_line",
-  "modules": {
-   "scored_against_a_line": "hubofhubs.intelligence.critical_thinking.context_sufficiency.judge"
-  }
- },
- "judgment-calls": {
-  "default": "severity_policy",
-  "evidence": {
-   "detail": "severity_policy leads ask_every_time (ask_every_time 0.944 against severity_policy 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.125, 4 of 72 cases disagree)",
-   "p": 0.125,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "ask_every_time": "hubofhubs.consciousness.judgment_calls.judgment",
-   "severity_policy": "hubofhubs.consciousness.judgment_calls.judgment"
-  }
- },
- "learning": {
-  "default": "systematic_review",
-  "evidence": {
-   "detail": "systematic_review is better than registry_research (two-sided exact McNemar test, Holm-adjusted p=3.73e-09, 29 of 30 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "recorded_research": "hubofhubs.world.learning.recorded_research",
-   "registry_research": "hubofhubs.world.learning.registry_research",
-   "systematic_review": "hubofhubs.world.learning.systematic_review"
-  }
- },
- "live-objectives": {
-  "default": "rolled_up",
-  "evidence": {
-   "detail": "rolled_up is better than flat_list (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000488, 12 of 20 cases disagree)",
-   "p": 0.000488,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "flat_list": "hubofhubs.intelligence.higher_mind.objectives.hierarchy",
-   "next_milestone": "hubofhubs.intelligence.higher_mind.objectives.next_milestone",
-   "rolled_up": "hubofhubs.intelligence.higher_mind.objectives.hierarchy"
-  }
- },
- "local-file-context": {
-  "default": "composition",
-  "modules": {
-   "composition": "hubofhubs.intelligence.subconscious.local_file_context.flow"
-  }
- },
- "long-term-memory": {
-  "default": "file_recall",
-  "evidence": {
-   "detail": "file_recall leads card_store_recall (card_store_recall 0.944 against file_recall 0.972; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 1 of 25 cases disagree); file_recall leads recent_window (recent_window 0.776 against file_recall 0.972; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0781, 9 of 25 cases disagree)",
-   "p": 0.078125,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "card_store_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
-   "file_recall": "hubofhubs.intelligence.higher_mind.long_term_memory.recall",
-   "recent_window": "hubofhubs.intelligence.higher_mind.long_term_memory.recall"
-  }
- },
- "metric-translation": {
-  "default": "goal_record",
-  "modules": {
-   "goal_record": "hubofhubs.intelligence.critical_thinking.metric_translation.translation",
-   "milestone_tier": "hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier"
-  }
- },
- "metric-upkeep": {
-  "default": "record_fields",
-  "modules": {
-   "record_fields": "hubofhubs.intelligence.critical_thinking.metric_upkeep.upkeep"
-  }
- },
- "model-plumbing": {
-  "default": "model_plumbing",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "model_plumbing": "hubofhubs.world.model_plumbing.via_vendor"
-  }
- },
- "model-tier-chooser": {
-  "default": "tier_selector",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers"
-  }
- },
- "muscle-memory": {
-  "default": "declared_operations",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "carried_out": "hubofhubs.body.muscle_memory.carried_out",
-   "confirmed_recall": "hubofhubs.body.muscle_memory.confirmed_recall",
-   "declared_operations": "hubofhubs.body.muscle_memory.declared_operations",
-   "labeled_examples": "hubofhubs.body.muscle_memory.labeled_examples"
-  }
- },
- "nervous-system": {
-  "default": "consent_gate",
-  "evidence": {
-   "detail": "consent_gate leads none (none 0.65 against consent_gate 0.743; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.995, 52 of 60 cases disagree); consent_gate leads overseer (overseer 0.917 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.958, overseer passed 33 of 36, consent_gate 36 of 36); ranked_report is exactly equal to consent_gate on the metric (ranked_report 0.743 against consent_gate 0.743), so consent_gate stays; consent_gate leads two_stage (two_stage 0.944 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.995, two_stage passed 34 of 36, consent_gate 36 of 36)",
-   "p": 0.957746,
-   "verdict": "TIE"
-  },
-  "modules": {
-   "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate",
-   "ranked_report": "hubofhubs.intelligence.nervous_system.ranked_report"
-  }
- },
- "neural-pathways": {
-  "default": "matched_paths",
-  "evidence": {
-   "detail": "matched_paths is better than no_pathway (two-sided exact McNemar test, Holm-adjusted p=3.05e-05, 29 of 48 cases disagree); matched_paths leads strengthened_paths (strengthened_paths 0.869 against matched_paths 0.896; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.344, 10 of 48 cases disagree)",
-   "p": 3e-05,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "matched_paths": "hubofhubs.intelligence.subconscious.neural_pathways.matched_paths",
-   "no_pathway": "hubofhubs.intelligence.subconscious.neural_pathways.no_pathway",
-   "strengthened_paths": "hubofhubs.intelligence.subconscious.neural_pathways.strengthened_paths"
-  }
- },
- "planner": {
-  "default": "cue_router",
-  "evidence": {
-   "detail": "cue_router is better than one_piece (two-sided exact McNemar test, Holm-adjusted p=3.38e-08, 63 of 105 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "cue_router": "hubofhubs.intelligence.mind.planner.planning",
-   "model_planner": "hubofhubs.intelligence.mind.planner.model_planner",
-   "one_piece": "hubofhubs.intelligence.mind.planner.planning"
-  }
- },
- "prioritization": {
-  "default": "stated_fields",
-  "evidence": {
-   "detail": "stated_fields is better than as_given (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=2.33e-10, 33 of 34 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "as_given": "hubofhubs.consciousness.prioritization.ordering",
-   "stated_fields": "hubofhubs.consciousness.prioritization.ordering"
-  }
- },
- "proactivity": {
-  "default": "calendar_and_events",
-  "evidence": {
-   "detail": "calendar_and_events is better than elapsed_hours (two-sided exact McNemar test, Holm-adjusted p=9.54e-07, 21 of 43 cases disagree)",
-   "p": 1e-06,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "calendar_and_events": "hubofhubs.intelligence.proactivity.triggers",
-   "elapsed_hours": "hubofhubs.intelligence.proactivity.triggers",
-   "incoming_items_standard": "hubofhubs.intelligence.proactivity.standing_work",
-   "standing_instructions_standard": "hubofhubs.intelligence.proactivity.standing_work",
-   "standing_work_standard": "hubofhubs.intelligence.proactivity.standing_work"
-  }
- },
- "read-files": {
-  "default": "folder_reader",
-  "modules": {
-   "folder_reader": "hubofhubs.world.tools.file_reading.read_files"
-  }
- },
- "relevant-solutions": {
-  "default": "records_index",
-  "evidence": {
-   "detail": "records_index is better than records_then_model (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=8.47e-16, 62 of 62 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "records_index": "hubofhubs.intelligence.subconscious.relevant_solutions.records_index",
-   "records_then_model": "hubofhubs.intelligence.subconscious.relevant_solutions.records_then_model"
-  }
- },
- "representatives": {
-  "default": "declared_authority",
-  "modules": {
-   "declared_authority": "hubofhubs.consciousness.representatives.representatives"
-  }
- },
- "request-intake": {
-  "default": "every_declared_source",
-  "modules": {
-   "every_declared_source": "hubofhubs.consciousness.request_intake.intake"
-  }
- },
- "research-freshness-reader": {
-  "default": "registry_scan",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "registry_scan": "hubofhubs.world.learning.research_freshness_reader.registry"
-  }
- },
- "resolve-a-reference": {
-  "default": "exact_match",
-  "evidence": {
-   "detail": "exact_match is better than shared_words (two-sided exact McNemar test, Holm-adjusted p=0.0215, 10 of 32 cases disagree)",
-   "p": 0.021484,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "exact_match": "hubofhubs.intelligence.mind.reference_resolver.resolving",
-   "model_judged": "hubofhubs.intelligence.mind.reference_resolver.resolving",
-   "shared_words": "hubofhubs.intelligence.mind.reference_resolver.resolving"
-  }
- },
- "response-quality": {
-  "default": "evidence_check",
-  "evidence": {
-   "detail": "date_arithmetic is exactly equal to evidence_check on the metric (date_arithmetic 1 against evidence_check 1), so evidence_check stays; em_dash_free is exactly equal to evidence_check on the metric (em_dash_free 1 against evidence_check 1), so evidence_check stays; grounded_figures is exactly equal to evidence_check on the metric (grounded_figures 1 against evidence_check 1), so evidence_check stays",
-   "p": 1.0,
-   "verdict": "TIE"
-  },
-  "modules": {
-   "date_arithmetic": "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic",
-   "em_dash_free": "hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free",
-   "evidence_check": "hubofhubs.intelligence.critical_thinking.response_quality.evidence_check",
-   "grounded_figures": "hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding",
-   "levelled_rating": "hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating"
-  }
- },
- "response-writer": {
-  "default": "cited_results",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "cited_results": "hubofhubs.intelligence.mind.response_writer.writer",
-   "model_synthesis": "hubofhubs.intelligence.mind.response_writer.writer"
-  }
- },
- "role-understanding": {
-  "default": "checked_role",
-  "evidence": {
-   "detail": "checked_role leads recorded_role (recorded_role 0.785 against checked_role 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.125, 4 of 13 cases disagree)",
-   "p": 0.125,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "checked_role": "hubofhubs.self.role_understanding.roles",
-   "recorded_role": "hubofhubs.self.role_understanding.roles"
-  }
- },
  "route-a-request": {
   "default": "single_classifier",
   "evidence": {
@@ -766,70 +708,7 @@
    "single_classifier": "hubofhubs.intelligence.mind.request_router.routing"
   }
  },
- "simulated-people": {
-  "default": "attribute_grid_cast",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "attribute_grid_cast": "hubofhubs.consciousness.simulated_people.attribute_grid_cast"
-  }
- },
- "solution-passes": {
-  "default": "network_passes",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "network_passes": "hubofhubs.intelligence.critical_thinking.solution_passes.passes"
-  }
- },
- "structure-in-conversation": {
-  "default": "structure_move",
-  "evidence": {
-   "detail": "structure_move is better than none (two-sided exact McNemar test, Holm-adjusted p=1.86e-09, 30 of 36 cases disagree)",
-   "p": 0.0,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "none": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves",
-   "structure_move": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves"
-  }
- },
- "structure-in-view": {
-  "default": "event_tree",
-  "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
-  },
-  "modules": {
-   "event_tree": "hubofhubs.consciousness.ai_session_experience.structure_in_view.tree"
-  }
- },
- "structure-watch": {
-  "default": "best_tier_call",
-  "evidence": {
-   "detail": "best_tier_call leads findings_only (findings_only 0.806 against best_tier_call 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0625, 5 of 18 cases disagree)",
-   "p": 0.0625,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "best_tier_call": "hubofhubs.intelligence.nervous_system.structure_watch.watch",
-   "findings_only": "hubofhubs.intelligence.nervous_system.structure_watch.watch"
-  }
- },
- "system-integrity": {
-  "default": "prompts_as_data",
-  "modules": {
-   "prompts_as_data": "hubofhubs.self.integrity.audit"
-  }
- },
- "terminal-session": {
+ "run-an-ai-session-in-a-terminal": {
   "default": "opencode_client_session",
   "evidence": {
    "detail": "opencode_client_session has the required lead () over every other arm; weakest: ",
@@ -846,47 +725,19 @@
    "textual_session": "hubofhubs.consciousness.ai_session_experience.terminal_experience.textual_session"
   }
  },
- "the-body": {
-  "default": "body",
-  "modules": {
-   "body": "hubofhubs.body.flow"
-  }
- },
- "the-consciousness": {
-  "default": "consciousness",
-  "modules": {
-   "consciousness": "hubofhubs.consciousness.flow"
-  }
- },
- "the-intelligence": {
-  "default": "intelligence",
-  "modules": {
-   "intelligence": "hubofhubs.intelligence.flow"
-  }
- },
- "the-mind": {
-  "default": "mind",
-  "modules": {
-   "mind": "hubofhubs.intelligence.mind.flow"
-  }
- },
- "the-science": {
-  "default": "openalex_semantic",
+ "run-commands-safely": {
+  "default": "bubblewrap_wrapper",
   "evidence": {
-   "detail": "openalex_semantic leads openalex (openalex 0.05 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.019, 12 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic leads openalex_keywords (openalex_keywords 0.075 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 13 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic leads openalex_keywords_model (openalex_keywords_model 0.075 against openalex_semantic 0.3; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.0234, 11 of 40 cases disagree; one of 3 looks, alpha 0.0167); openalex_semantic is better than openalex_semantic_and_web (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=6.2e-31, 150 of 150 cases disagree); openalex_semantic is better than web_research (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.12e-25, 150 of 150 cases disagree)",
-   "p": 0.0,
+   "detail": "bubblewrap_wrapper leads refusal_floor (refusal_floor 0.818 against bubblewrap_wrapper 1; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=0.5, 2 of 11 cases disagree)",
+   "p": 0.5,
    "verdict": "WIN"
   },
   "modules": {
-   "openalex": "hubofhubs.world.science.openalex",
-   "openalex_keywords": "hubofhubs.world.science.openalex_keywords",
-   "openalex_keywords_model": "hubofhubs.world.science.openalex_keywords",
-   "openalex_semantic": "hubofhubs.world.science.openalex_semantic",
-   "openalex_semantic_and_web": "hubofhubs.world.science.openalex_semantic_and_web",
-   "web_research": "hubofhubs.world.tools.web_search.research"
+   "bubblewrap_wrapper": "hubofhubs.world.tools.command_execution.arms",
+   "refusal_floor": "hubofhubs.world.tools.command_execution.arms"
   }
  },
- "the-self": {
+ "run-the-parts-as-one-whole": {
   "default": "self",
   "evidence": {
    "detail": "no rival implementation was measured on the same cases",
@@ -897,41 +748,7 @@
    "self": "hubofhubs.self.respond"
   }
  },
- "the-subconscious": {
-  "default": "subconscious",
-  "modules": {
-   "subconscious": "hubofhubs.intelligence.subconscious.card_recall"
-  }
- },
- "the-tools": {
-  "default": "tools",
-  "modules": {
-   "tools": "hubofhubs.world.tools.flow"
-  }
- },
- "the-world": {
-  "default": "world",
-  "modules": {
-   "world": "hubofhubs.world.flow"
-  }
- },
- "vendor-model-caller": {
-  "default": "multi_provider",
-  "evidence": {
-   "detail": "multi_provider is better than single_provider (two-sided exact McNemar test, Holm-adjusted p=7.63e-06, 18 of 30 cases disagree)",
-   "p": 8e-06,
-   "verdict": "WIN"
-  },
-  "modules": {
-   "anthropic": "hubofhubs.world.model_plumbing.vendor_model_caller.anthropic",
-   "claude_cli": "hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli",
-   "deepseek": "hubofhubs.world.model_plumbing.vendor_model_caller.openai",
-   "gemini": "hubofhubs.world.model_plumbing.vendor_model_caller.gemini",
-   "multi_provider": "hubofhubs.world.model_plumbing.vendor_model_caller.router",
-   "openai": "hubofhubs.world.model_plumbing.vendor_model_caller.openai"
-  }
- },
- "web-search": {
+ "search-the-web": {
   "default": "gemini",
   "evidence": {
    "detail": "gemini is better than provider (two-sided exact McNemar test, Holm-adjusted p=1.1e-05, 22 of 40 cases disagree)",
@@ -946,6 +763,189 @@
    "searxng": "hubofhubs.world.tools.web_search.backends",
    "serper": "hubofhubs.world.tools.web_search.backends",
    "tavily": "hubofhubs.world.tools.web_search.backends"
+  }
+ },
+ "send-model-calls-through-one-path": {
+  "default": "model_plumbing",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "model_plumbing": "hubofhubs.world.model_plumbing.via_vendor"
+  }
+ },
+ "show-which-solutions-the-ai-works-on": {
+  "default": "event_tree",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "event_tree": "hubofhubs.consciousness.ai_session_experience.structure_in_view.tree"
+  }
+ },
+ "signal-risks-before-risky-steps": {
+  "default": "consent_gate",
+  "evidence": {
+   "detail": "consent_gate leads none (none 0.65 against consent_gate 0.743; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.995, 52 of 60 cases disagree); consent_gate leads overseer (overseer 0.917 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.958, overseer passed 33 of 36, consent_gate 36 of 36); ranked_report is exactly equal to consent_gate on the metric (ranked_report 0.743 against consent_gate 0.743), so consent_gate stays; consent_gate leads two_stage (two_stage 0.944 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.995, two_stage passed 34 of 36, consent_gate 36 of 36)",
+   "p": 0.957746,
+   "verdict": "TIE"
+  },
+  "modules": {
+   "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate",
+   "ranked_report": "hubofhubs.intelligence.nervous_system.ranked_report"
+  }
+ },
+ "simulate-people-for-measurement": {
+  "default": "attribute_grid_cast",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "attribute_grid_cast": "hubofhubs.consciousness.simulated_people.attribute_grid_cast"
+  }
+ },
+ "start-from-the-persons-focus": {
+  "default": "llm_judged_focus_context",
+  "evidence": {
+   "detail": "llm_judged_focus_context leads configured_focus_context (configured_focus_context 0.846 against llm_judged_focus_context 0.923; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.358, configured_focus_context passed 44 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than filesystem_search (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=1.61e-13, filesystem_search passed 11 of 52, llm_judged_focus_context 48 of 52); llm_judged_focus_context is better than no_context (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=7.73e-07, no_context passed 24 of 52, llm_judged_focus_context 48 of 52)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "configured_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "filesystem_search": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "llm_judged_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "no_context": "hubofhubs.intelligence.subconscious.focus_context.arms",
+   "ranked_window_focus_context": "hubofhubs.intelligence.subconscious.focus_context.arms"
+  }
+ },
+ "start-standing-work-when-due": {
+  "default": "calendar_and_events",
+  "evidence": {
+   "detail": "calendar_and_events is better than elapsed_hours (two-sided exact McNemar test, Holm-adjusted p=9.54e-07, 21 of 43 cases disagree)",
+   "p": 1e-06,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "calendar_and_events": "hubofhubs.intelligence.proactivity.triggers",
+   "elapsed_hours": "hubofhubs.intelligence.proactivity.triggers",
+   "incoming_items_standard": "hubofhubs.intelligence.proactivity.standing_work",
+   "standing_instructions_standard": "hubofhubs.intelligence.proactivity.standing_work",
+   "standing_work_standard": "hubofhubs.intelligence.proactivity.standing_work"
+  }
+ },
+ "store-and-find-cards": {
+  "default": "local_card_store",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "local_card_store": "hubofhubs.body.internal_context.card_store.cardstore"
+  }
+ },
+ "surface-useful-information-unasked": {
+  "default": "co_taken",
+  "evidence": {
+   "detail": "co_taken is better than nearest_cards (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 20 cases disagree)",
+   "p": 0.001953,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "co_taken": "hubofhubs.intelligence.subconscious.intuition.co_taken",
+   "nearest_cards": "hubofhubs.intelligence.subconscious.intuition.nearest_cards"
+  }
+ },
+ "take-in-requests-once": {
+  "default": "every_declared_source",
+  "modules": {
+   "every_declared_source": "hubofhubs.consciousness.request_intake.intake"
+  }
+ },
+ "think-critically-about-a-request": {
+  "default": "critical_thinking",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "critical_thinking": "hubofhubs.intelligence.critical_thinking.flow"
+  }
+ },
+ "track-live-objectives": {
+  "default": "rolled_up",
+  "evidence": {
+   "detail": "rolled_up is better than flat_list (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000488, 12 of 20 cases disagree)",
+   "p": 0.000488,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "flat_list": "hubofhubs.intelligence.higher_mind.objectives.hierarchy",
+   "next_milestone": "hubofhubs.intelligence.higher_mind.objectives.next_milestone",
+   "rolled_up": "hubofhubs.intelligence.higher_mind.objectives.hierarchy"
+  }
+ },
+ "translate-success-into-metrics": {
+  "default": "goal_record",
+  "modules": {
+   "goal_record": "hubofhubs.intelligence.critical_thinking.metric_translation.translation",
+   "milestone_tier": "hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier"
+  }
+ },
+ "turn-a-request-into-a-response": {
+  "default": "intelligence",
+  "modules": {
+   "intelligence": "hubofhubs.intelligence.flow"
+  }
+ },
+ "use-the-best-tool-of-each-category": {
+  "default": "tools",
+  "modules": {
+   "tools": "hubofhubs.world.tools.flow"
+  }
+ },
+ "verify-system-integrity": {
+  "default": "prompts_as_data",
+  "modules": {
+   "prompts_as_data": "hubofhubs.self.integrity.audit"
+  }
+ },
+ "watch-the-structure": {
+  "default": "best_tier_call",
+  "evidence": {
+   "detail": "best_tier_call leads findings_only (findings_only 0.806 against best_tier_call 1; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0625, 5 of 18 cases disagree)",
+   "p": 0.0625,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "best_tier_call": "hubofhubs.intelligence.nervous_system.structure_watch.watch",
+   "findings_only": "hubofhubs.intelligence.nervous_system.structure_watch.watch"
+  }
+ },
+ "work-with-the-ai-during-a-session": {
+  "default": "ai_session_experience",
+  "modules": {
+   "ai_session_experience": "hubofhubs.consciousness.ai_session_experience.flow"
+  }
+ },
+ "write-the-response": {
+  "default": "cited_results",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "cited_results": "hubofhubs.intelligence.mind.response_writer.writer",
+   "model_synthesis": "hubofhubs.intelligence.mind.response_writer.writer"
   }
  }
 }

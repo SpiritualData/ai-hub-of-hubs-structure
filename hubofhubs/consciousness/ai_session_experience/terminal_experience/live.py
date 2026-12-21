@@ -551,7 +551,7 @@ class Attendance:
         self.redraw()
 
 
-@implementation("terminal-session", "live_session")
+@implementation("run-an-ai-session-in-a-terminal", "live_session")
 class LiveSession:
     """Drives any harness: live view, Escape stops and keeps the session, resume, steering shown as taken up, sub-agent tree, approvals, closing report; the structure of the
     work (collapsed, opened on request), the ceilings and spend, the hub's stop decision, who the AI acts for, follow-ups that continue a session and a switch of harness."""

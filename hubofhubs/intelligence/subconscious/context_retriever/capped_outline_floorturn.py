@@ -21,7 +21,7 @@ def next_in_folder(paths) -> Dict[str, str]:
     return {a: b for group in by_folder.values() for a, b in zip(group, group[1:])}
 
 
-@implementation("context-retriever", "bm25_capped_outline_floorturn")
+@implementation("retrieve-context-within-a-token-budget", "bm25_capped_outline_floorturn")
 class Bm25CappedOutlineFloorTurn(Bm25CappedOutlineFloorKind):
     """``bm25_capped_outline_floorkind`` where a corpus with fewer labelled past changes than the silence floor needs learns its floor by the
     silence floor's own rule (``silent.best_floor``) from requests the corpus itself asks: the opening line of a file (the newest

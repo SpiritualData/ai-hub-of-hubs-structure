@@ -1,11 +1,11 @@
-# Scholarly search: the OpenAlex arm of the the-science seat
+# Scholarly search: the OpenAlex arm of the bring-in-public-science seat
 
 Status 2026-10-30: built and tested offline, **not selected** (no measurement yet), not measured against the baseline.
 Descriptive wording in the specifications stays the owner's; the implementation row reads "unconfirmed: for Joshua to confirm."
 
 ## What it is
 
-`hubofhubs.world.science.openalex.OpenAlexWorks` is an implementation of the `the-science` seat (`@implementation("the-science",
+`hubofhubs.world.science.openalex.OpenAlexWorks` is an implementation of the `bring-in-public-science` seat (`@implementation("bring-in-public-science",
 "openalex")`), beside `web_research`. It finds scholarly works and returns what a citation needs: title, authors, year, venue, DOI,
 citation count, an abstract rebuilt from OpenAlex's inverted index, and a landing link. `hubofhubs.world.science.crossref.lookup_doi`
 is a small helper that asks Crossref whether a DOI exists and what it is registered as. Port values (`Work`, `WorksResult`,

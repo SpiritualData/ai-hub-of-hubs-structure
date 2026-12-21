@@ -2,11 +2,11 @@
 
 **Purpose:** Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Ground conversations in structure
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Ground conversations in structure
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Ground conversations in structure](README.md) (`structure-in-conversation`)
+## [Ground conversations in structure](README.md) (`ground-conversations-in-structure`)
 
 **Approach:** Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces.
 
@@ -18,11 +18,11 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
   - **[Reply ignores the structure held](../SPECS.md#hprob-reply-ignores-the-structure-held):** A reply to a person's question lists general options and ignores the structure the system already holds for what they are working toward: what stands in the way, what good looks like, which alternatives are being compared, how they would tell which works and the next milestone. The person gets no grounded clarity, the alternatives are never compared on a measure, and nothing said is kept for the next conversation.
 - **Ideals:**
   - **[A reply builds on the structure held](../SPECS.md#hideal-a-reply-builds-on-the-structure-held):** A reply that serves a person's intent uses the problem, ideal, solution, alternatives, metric and milestone the system already holds, in sentences that stand on their own, proposes only what is missing, offers at most one way to keep it, and stays plain where structure would only get in the way.
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("structure-in-conversation", {'turn': {'move': 'none'}})`
-- **Selected implementation:** **[Structure Move](SPECS.md#structure-in-conversationstructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("ground-conversations-in-structure", {'turn': {'move': 'none'}})`
+- **Selected implementation:** **[Structure Move](SPECS.md#ground-conversations-in-structurestructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
+  - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (judge-response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
@@ -45,8 +45,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[No Structure](SPECS.md#structure-in-conversationnone)** | `structure-in-conversation:none` | Makes no structure move whatever the turn: no block, no offer. The reply is the general answer alone. | [`moves.py`](moves.py) |  | none |
-| **[Structure Move](SPECS.md#structure-in-conversationstructure_move)** | `structure-in-conversation:structure_move` | Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain. | [`moves.py`](moves.py) | selected | none |
+| **[No Structure](SPECS.md#ground-conversations-in-structurenone)** | `ground-conversations-in-structure:none` | Makes no structure move whatever the turn: no block, no offer. The reply is the general answer alone. | [`moves.py`](moves.py) |  | none |
+| **[Structure Move](SPECS.md#ground-conversations-in-structurestructure_move)** | `ground-conversations-in-structure:structure_move` | Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain. | [`moves.py`](moves.py) | selected | none |
 
 ## Metrics
 
@@ -55,7 +55,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

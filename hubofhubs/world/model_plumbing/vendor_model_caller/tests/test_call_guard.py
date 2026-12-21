@@ -82,7 +82,7 @@ def test_best_without_a_request_goes_to_quality_and_with_one_stays():
 
 def test_best_is_allowed_for_a_listed_role_and_no_other():
     guard = CallGuard()
-    with guard.role("structure-watch"):
+    with guard.role("watch-the-structure"):
         assert admit(guard, "top-1") == "top-1"
     with guard.role("something-else"):
         assert admit(guard, "top-1") == "opus-1"
@@ -95,7 +95,7 @@ def test_by_default_no_model_is_refused_so_the_tier_metric_decides():
     assert CallLimits().never_models == ()
     for model in ("claude-fable-5", "x-Mythos-1"):
         assert guard.admit(model) == model
-    with guard.role("structure-watch"):
+    with guard.role("watch-the-structure"):
         assert guard.admit("claude-fable-5", lambda m: "best", TIERS.get) == "claude-fable-5"
 
 
@@ -104,7 +104,7 @@ def test_a_consumer_supplied_never_model_is_refused_even_for_an_allowed_role():
     with pytest.raises(ModelNotAllowed):
         guard.admit("claude-fable-5")
     assert guard.admit("x-Mythos-1") == "x-Mythos-1"
-    with guard.role("structure-watch"):
+    with guard.role("watch-the-structure"):
         with pytest.raises(ModelNotAllowed):
             guard.admit("claude-fable-5", lambda m: "best", TIERS.get)
     with guard.person_asked_for_best():          # a person's own explicit best request may reach the best tier's model

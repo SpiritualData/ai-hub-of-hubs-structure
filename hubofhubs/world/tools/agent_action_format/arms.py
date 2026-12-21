@@ -32,7 +32,7 @@ def run_one(command: str, root: str, environment: Optional[Mapping[str, str]], k
     return outcome(kind, done.code == 0 and not done.refused, done.output)
 
 
-@implementation("agent-action-format", "text_protocol")
+@implementation("execute-actions-in-the-models-format", "text_protocol")
 class TextProtocol:
     """Reads the hub loop's text protocol and the function-call markup a model writes instead of it."""
     REQUIRES = ()
@@ -55,7 +55,7 @@ class TextProtocol:
         return out
 
 
-@implementation("agent-action-format", "native_tool_calls")
+@implementation("execute-actions-in-the-models-format", "native_tool_calls")
 class NativeToolCalls:
     """Reads tool calls in the shape of Claude Code's tools: a JSON list (or one object) of ``{"name", "input"}``."""
     REQUIRES = ()
@@ -104,7 +104,7 @@ class NativeToolCalls:
         return outcome(name.lower() or "tool", False, f"no tool named {name!r}")
 
 
-@implementation("agent-action-format", "any_format")
+@implementation("execute-actions-in-the-models-format", "any_format")
 class AnyFormat:
     """Takes native tool calls when the reply is a JSON list of them, else the text protocol: one reader for a harness that drives several model families."""
     REQUIRES = ()
@@ -122,7 +122,7 @@ class AnyFormat:
         return self.text.execute(reply, working_dir, environment)
 
 
-@implementation("agent-action-format", "apply_patch_v4a")
+@implementation("execute-actions-in-the-models-format", "apply_patch_v4a")
 class ApplyPatchV4A:
     """Reads OpenAI's tool calls: ``apply_patch`` (an operation with a V4A diff) and ``shell`` (a command as an argument list), as a JSON list or one object of ``{"name", "input"}``."""
     REQUIRES = ()

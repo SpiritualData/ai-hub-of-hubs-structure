@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("long-term-memory", kind="event", entry="recall", example={"query": "rust release", "person": ""})
+@solution("remember-across-requests", kind="event", entry="recall", example={"query": "rust release", "person": ""})
 @runtime_checkable
 class LongTermMemory(typing.Protocol):
     """Retains what happened across requests under a retention policy and recalls it over the Body's store. An item is a mapping with ``text``,

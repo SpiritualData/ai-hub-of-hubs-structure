@@ -10,7 +10,7 @@ from typing import Any, Dict, Mapping, Optional
 from hubofhubs.intelligence.proactivity.triggers import CalendarAndEvents, parse
 
 STALE_AFTER = timedelta(hours=24)
-SCHEDULE = "structure-watch"
+SCHEDULE = "watch-the-structure"
 END_OF_RUN, START_OF_SESSION = "end_of_run", "session_start"
 
 

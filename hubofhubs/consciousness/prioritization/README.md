@@ -2,11 +2,11 @@
 
 **Purpose:** Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
 
-Breadcrumb: [Top](../../../esoi/README.md) > [Adapting to the Humans the System Works with](../README.md) > Prioritize what competes for attention
+Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > Prioritize what competes for attention
 
-Part of [Adapting to the Humans the System Works with](../README.md)
+Part of [Consciousness](../README.md)
 
-## [Prioritize what competes for attention](README.md) (`prioritization`)
+## [Prioritize what competes for attention](README.md) (`prioritize-what-competes-for-attention`)
 
 **Approach:** Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most.
 
@@ -23,9 +23,9 @@ Part of [Adapting to the Humans the System Works with](../README.md)
   - **[Effort follows what the person cares about](SPECS.md#hideal-implied-priorities-reach-esoi):** The system's effort follows what the person cares about most, including what they only imply.
   - **[A person's attention goes to what frees the most work](SPECS.md#hideal-scarce-attention-goes-to-what-unblocks-most):** A person's attention is scarce, so the AI puts first in front of them the question whose answer frees the most work, and no more at once than they welcome.
   - **[The AI knows which goals matter most](SPECS.md#hideal-the-ai-knows-which-goals-matter-most):** The AI knows which of a person's goals matters most to them, and why, from what they stated, how they reacted, deadlines and what depends on what.
-- **Used by:** [Align with the people served](../../README.md), [Turn a request into a response](../../README.md), [Keep working toward what matters beyond the request](../../intelligence/SPECS.md#higher-mind)
-- **Entry call:** `hubofhubs.run("prioritization", ...)`
-- **Selected implementation:** **[Stated and Carried Fields](SPECS.md#prioritizationstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
+- **Used by:** [Align with the people served](../../README.md), [Turn a request into a response](../../README.md), [Keep working toward what matters beyond the request](../../intelligence/SPECS.md#keep-working-toward-what-matters-beyond-the-request)
+- **Entry call:** `hubofhubs.run("prioritize-what-competes-for-attention", ...)`
+- **Selected implementation:** **[Stated and Carried Fields](SPECS.md#prioritize-what-competes-for-attentionstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prioritize-what-competes-for-attention):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -48,8 +48,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Stated and Carried Fields](SPECS.md#prioritizationstated_fields)** | `prioritization:stated_fields` | Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone. | [`ordering.py`](ordering.py) | selected | none |
-| **[As Given](SPECS.md#prioritizationas_given)** | `prioritization:as_given` | Keeps the order the candidates arrive in and reads nothing from them. | [`ordering.py`](ordering.py) |  | none |
+| **[Stated and Carried Fields](SPECS.md#prioritize-what-competes-for-attentionstated_fields)** | `prioritize-what-competes-for-attention:stated_fields` | Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone. | [`ordering.py`](ordering.py) | selected | none |
+| **[As Given](SPECS.md#prioritize-what-competes-for-attentionas_given)** | `prioritize-what-competes-for-attention:as_given` | Keeps the order the candidates arrive in and reads nothing from them. | [`ordering.py`](ordering.py) |  | none |
 
 ## Metrics
 
@@ -71,7 +71,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../README.md)
-- Intent: [Adapting to the Humans the System Works with](../README.md)
+- Intent: [Consciousness](../README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

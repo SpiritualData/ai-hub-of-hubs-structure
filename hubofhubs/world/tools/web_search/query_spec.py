@@ -1,4 +1,4 @@
-"""Robust extraction of a web-search query from a planner-produced spec dict.
+"""Robust extraction of a search-the-web query from a planner-produced spec dict.
 
 The orchestrator forwards the planner's raw decision to ``RetrievalAdapter.query(spec)``.
 For web search the planner is inconsistent about shape, e.g. it emits any of:

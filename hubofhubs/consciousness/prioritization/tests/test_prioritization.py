@@ -70,7 +70,7 @@ def test_quality_weights_pass_through_and_no_candidates_returns_only_the_weights
 
 
 def test_the_seat_is_reached_by_its_id_and_by_its_typed_handle():
-    got = hubofhubs.run("prioritization", {"person": "p", "candidates": ITEMS, "now": NOW, "stated": KINDS})
+    got = hubofhubs.run("prioritize-what-competes-for-attention", {"person": "p", "candidates": ITEMS, "now": NOW, "stated": KINDS})
     assert ordered_ids(got["ordered"]) == ["ask", "goal-soon", "goal-late", "idea"]
     assert isinstance(hubofhubs.run(Prioritizing), Prioritizing)
 

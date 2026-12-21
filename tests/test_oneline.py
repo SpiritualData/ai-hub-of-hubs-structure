@@ -54,9 +54,9 @@ class FakeProvider:
 
 def whole_hub(tmp_path, **extra):
     """The whole hub with the search arm on a recorded response and a fake model: no key, no program, no network."""
-    keywords = dict(arms={"web-search": "serper"},
-                    options={"web-search": {"http": serper_http}},
-                    provided={"vendor-model-caller": FakeProvider()},
+    keywords = dict(arms={"search-the-web": "serper"},
+                    options={"search-the-web": {"http": serper_http}},
+                    provided={"call-a-vendors-model": FakeProvider()},
                     environ={"SERPER_API_KEY": "k", "HUBOFHUBS_WRITE_ROOT": str(tmp_path)})
     keywords.update(extra)
     return keywords
@@ -64,29 +64,29 @@ def whole_hub(tmp_path, **extra):
 
 def test_run_the_whole_hub_answers_with_sources_and_holds_the_answer_to_them(tmp_path):
     result = hubofhubs.run("hub-of-hubs", "what is the latest Rust version?", **whole_hub(tmp_path))
-    assert result.seat == "the-self" and "1.90.0" in result.answer and result.note == ""
+    assert result.seat == "run-the-parts-as-one-whole" and "1.90.0" in result.answer and result.note == ""
     assert result.items[0]["url"].startswith("https://blog.rust-lang.org/") and json.dumps(result.to_dict()) and str(result) == result.answer
 
 
 def test_the_whole_hub_needs_no_key_up_front_and_the_part_that_needs_one_says_exactly_what_to_set():
     assert hubofhubs.needs("hub-of-hubs", environ={}) == ()      # World and the tools are built on first use, so a request that needs no key runs with none
     with pytest.raises(Pending) as raised:
-        hubofhubs.run("web-search", "latest Rust version", environ={})
+        hubofhubs.run("search-the-web", "latest Rust version", environ={})
     text = str(raised.value)
     assert "GEMINI_API_KEY" in text and "HUBOFHUBS_WRITE_ROOT" not in text      # nothing is attempted; the file seats are built on first use
     assert {r.kind for r in raised.value.reasons} <= {"key", "install", "needs"}      # keys, installs and the seats waiting on them: no option to pass
 
 
 def test_the_critic_reports_a_link_the_sources_do_not_hold(tmp_path):
-    stranger = hubofhubs.run("response-quality", {"response": "See https://other.example/x", "evidence": "https://blog.rust-lang.org/"})
+    stranger = hubofhubs.run("judge-response-quality", {"response": "See https://other.example/x", "evidence": "https://blog.rust-lang.org/"})
     assert stranger == ["link not in the evidence: https://other.example/x"]
 
 
 def test_one_function_at_every_level(tmp_path):
     store = hubofhubs.run(CardStore)                                  # a typed handle: its methods are known to an editor
     store.add(Card(id="a", text="Rust 1.90 is the release in these notes", source="notes", tags=("rust",)))
-    assert [c.id for c in hubofhubs.run("card-store", "Rust release", provided={"card-store": store})] == ["a"]
-    recalled = hubofhubs.run("the-subconscious", "Rust release", provided={"card-store": store, "vendor-model-caller": FakeProvider()}, environ={})
+    assert [c.id for c in hubofhubs.run("store-and-find-cards", "Rust release", provided={"store-and-find-cards": store})] == ["a"]
+    recalled = hubofhubs.run("prepare-information-for-the-mind", "Rust release", provided={"store-and-find-cards": store, "call-a-vendors-model": FakeProvider()}, environ={})
     assert [c.id for c in recalled] == ["a"]
 
 
@@ -97,8 +97,8 @@ def test_papers_run_the_scholarly_arm_on_a_recorded_response():
     def transport(url, *, params, headers, timeout):
         seen.append(url)
         return Reply(body)
-    observation = hubofhubs.run("the-science", "meditation and attention", arms={"the-science": "openalex"},
-                                options={"the-science": {"transport": transport, "min_interval": 0}}, environ={})
+    observation = hubofhubs.run("bring-in-public-science", "meditation and attention", arms={"bring-in-public-science": "openalex"},
+                                options={"bring-in-public-science": {"transport": transport, "min_interval": 0}}, environ={})
     assert seen and observation.hits and observation.hits[0].get("title")
 
 
@@ -119,28 +119,28 @@ def test_every_hub_id_answers_or_names_what_to_set():
     waived = {w["path"] for w in read_csv(root / "esoi" / "waivers.csv") if w["rule"] == "S37"}      # an intent that arises from a record with no code has no entry
     rows = [r for r in rows if r["id"] not in specifications | waived]
     assert rows and not [r for r in rows if r["outcome"] not in strict], [r for r in rows if r["outcome"] not in strict]
-    assert [r["outcome"] for r in rows if r["id"] == "the-science"] == ["pending-network"]
+    assert [r["outcome"] for r in rows if r["id"] == "bring-in-public-science"] == ["pending-network"]
 
 
 def test_needs_lists_the_lines_for_any_id():
-    lines = hubofhubs.needs("the-world", environ={})
+    lines = hubofhubs.needs("bring-in-the-outside-world", environ={})
     assert any("GEMINI_API_KEY" in line for line in lines)
-    assert hubofhubs.needs("web-search", arms={"web-search": "serper"}, environ={"SERPER_API_KEY": "k"}) == ()
+    assert hubofhubs.needs("search-the-web", arms={"search-the-web": "serper"}, environ={"SERPER_API_KEY": "k"}) == ()
 
 
 def test_environ_defaults_to_the_process_environment(monkeypatch):
     monkeypatch.delenv("SERPER_API_KEY", raising=False)
-    assert hubofhubs.needs("web-search", arms={"web-search": "serper"})
+    assert hubofhubs.needs("search-the-web", arms={"search-the-web": "serper"})
     monkeypatch.setenv("SERPER_API_KEY", "k")
-    assert hubofhubs.needs("web-search", arms={"web-search": "serper"}) == ()
-    assert hubofhubs.needs("web-search", arms={"web-search": "serper"}, environ={})   # an explicit mapping replaces it
-    assert "web-search" in hubofhubs.assemble(arms={"web-search": "serper"})
+    assert hubofhubs.needs("search-the-web", arms={"search-the-web": "serper"}) == ()
+    assert hubofhubs.needs("search-the-web", arms={"search-the-web": "serper"}, environ={})   # an explicit mapping replaces it
+    assert "search-the-web" in hubofhubs.assemble(arms={"search-the-web": "serper"})
 
 
 def test_assemble_takes_no_required_argument_and_a_lock():
-    assert "card-store" in hubofhubs.assemble()
-    lock = {"schema": "esoi.lock/1", "solutions": {"card-store": {"arm": "local_card_store"}}}
-    assert "card-store" in hubofhubs.assemble(lock=lock)
+    assert "store-and-find-cards" in hubofhubs.assemble()
+    lock = {"schema": "esoi.lock/1", "solutions": {"store-and-find-cards": {"arm": "local_card_store"}}}
+    assert "store-and-find-cards" in hubofhubs.assemble(lock=lock)
 
 
 def test_the_cli_is_a_thin_wrapper(capsys):
@@ -161,7 +161,7 @@ def test_live_grounded_run_and_a_model_question():
     "The latest stable release of Rust is version 1.99.1" with four sources, and the version matched the stable line of releases.rs."""
     grounded = hubofhubs.run("hub-of-hubs", "what is the latest Rust version?")
     assert grounded.answer and grounded.items and not grounded.note
-    alone = hubofhubs.run("model-plumbing", {"prompt": "Reply with the single word: ok", "tier": "cheap"})
+    alone = hubofhubs.run("send-model-calls-through-one-path", {"prompt": "Reply with the single word: ok", "tier": "cheap"})
     assert alone
 
 

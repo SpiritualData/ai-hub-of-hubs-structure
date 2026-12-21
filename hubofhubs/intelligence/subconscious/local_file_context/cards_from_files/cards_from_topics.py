@@ -4,7 +4,7 @@ A topic card bundles the files that belong to one piece of work, so a task about
 files by structure and keep to a size cap (``cap`` files per card, a file in one card):
 
 ``CochangeTopicCards`` groups files that changed together in the same commits of a recorded history (``history`` is a list of
-``{subject, files}``; the default is the committed history of the topic cases of cards-from-files, which ends before every test case). The
+``{subject, files}``; the default is the committed history of the topic cases of propose-cards-from-files, which ends before every test case). The
 subjects of the commits that changed a group's files together are written into its description: a topic named in the words people
 used when they changed it.
 ``ImportGraphTopicCards`` groups files that import each other, read from the source in the folder it is handed.
@@ -49,7 +49,7 @@ def load_history(path: Path) -> List[Dict[str, Any]]:
     return json.loads(Path(path).read_text(encoding="utf-8"))["commits"]
 
 
-@implementation("cards-from-files", "cochange_topic_cards")
+@implementation("propose-cards-from-files", "cochange_topic_cards")
 class CochangeTopicCards:
     """Topic cards from co-change: files changed together in at least ``min_support`` commits of a recorded history are one card
     (at most ``cap`` files, a file in one card); the commit subjects that changed them together are the card's topic words; files with
@@ -118,7 +118,7 @@ def imported_files(root: Path, path: str, by_module: Mapping[str, str]) -> List[
     return found
 
 
-@implementation("cards-from-files", "import_graph_topic_cards")
+@implementation("propose-cards-from-files", "import_graph_topic_cards")
 class ImportGraphTopicCards:
     """Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the
     most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true."""

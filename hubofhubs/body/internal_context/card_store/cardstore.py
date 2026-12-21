@@ -1,7 +1,7 @@
 """The hub's default card store: a small local SQLite store (in memory, or one file) that keeps ``Card`` objects.
 
 The first real executing implementation in the hub. Standard library only; opens nothing at import. The default path is
-``:memory:``, so the default install needs no setting; a consumer that wants a file passes ``options={"card-store":
+``:memory:``, so the default install needs no setting; a consumer that wants a file passes ``options={"store-and-find-cards":
 {"path": "..."}}`` in its config.
 """
 import json
@@ -21,7 +21,7 @@ def row_card(row) -> Card:
     return Card(id=row[0], text=row[1], source=row[2], tags=tuple(json.loads(row[3])))
 
 
-@implementation("card-store", "local_card_store")
+@implementation("store-and-find-cards", "local_card_store")
 class LocalCardStore:
     """Keeps cards in SQLite. Search matches every word of the query as a case-insensitive substring of the text."""
     REQUIRES = ()     # standard library sqlite3

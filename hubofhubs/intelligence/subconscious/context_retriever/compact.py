@@ -35,7 +35,7 @@ def within_budget_compact(corpus: Corpus, ranked: Sequence[tuple], budget_tokens
     return hits
 
 
-@implementation("context-retriever", "bm25_body_silent_compact")
+@implementation("retrieve-context-within-a-token-budget", "bm25_body_silent_compact")
 class Bm25BodySilentCompact(Bm25BodySilentCapped):
     """The selected capped silent keyword search with the same ranking, floor and cap, whose shown units drop blank and comment-only lines.
     Ranking is unchanged; only what each unit costs the reader changes, so a budget fits more units."""

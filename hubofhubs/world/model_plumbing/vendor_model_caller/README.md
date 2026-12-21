@@ -2,11 +2,11 @@
 
 **Purpose:** Reach one vendor's model, and step to the next provider when one fails.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [Awareness of the Outside and Interaction with It](../../README.md) > [Asking a Model Through One Measured Path](../README.md) > Call a vendor's model
+Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [Model Plumbing](../README.md) > Call a vendor's model
 
-Part of [Asking a Model Through One Measured Path](../README.md)
+Part of [Model Plumbing](../README.md)
 
-## [Call a vendor's model](README.md) (`vendor-model-caller`)
+## [Call a vendor's model](README.md) (`call-a-vendors-model`)
 
 **Approach:** Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails.
 
@@ -20,9 +20,9 @@ Part of [Asking a Model Through One Measured Path](../README.md)
   - **[Every part picks its own model](../SPECS.md#hprob-every-part-picks-its-own-model):** When each part that needs a model chooses and calls it its own way, tier choice, cost and failover are repeated in each part and drift apart.
 - **Ideals:**
   - **[Swappable parts](../../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- **Used by:** [Retrieve context within a token budget](../../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../../tools/file_editing/README.md), [Propose cards from files](../../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../../SPECS.md#model-plumbing)
-- **Entry call:** `hubofhubs.run("vendor-model-caller", ...)`
-- **Selected implementation:** **[Multi-Provider Router](SPECS.md#vendor-model-callermulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
+- **Used by:** [Retrieve context within a token budget](../../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../../tools/file_editing/README.md), [Propose cards from files](../../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("call-a-vendors-model", ...)`
+- **Selected implementation:** **[Multi-Provider Router](SPECS.md#call-a-vendors-modelmulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-call-a-vendors-model):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -45,12 +45,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Anthropic Provider](SPECS.md#vendor-model-calleranthropic)** | `vendor-model-caller:anthropic` | Plans, answers, searches the web and lists models through the Anthropic SDK. | [`anthropic.py`](anthropic.py) |  | none |
-| **[DeepSeek Provider](SPECS.md#vendor-model-callerdeepseek)** | `vendor-model-caller:deepseek` | DeepSeek's OpenAI-compatible API through the OpenAI adapter, thinking off by default. | [`openai.py`](openai.py) |  | none |
-| **[Gemini Provider](SPECS.md#vendor-model-callergemini)** | `vendor-model-caller:gemini` | Plans, answers, searches with Google Search grounding, fetches URLs and lists models through the Google SDK. | [`gemini.py`](gemini.py) |  | none |
-| **[Multi-Provider Router](SPECS.md#vendor-model-callermulti_provider)** | `vendor-model-caller:multi_provider` | Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key. | [`router.py`](router.py) | selected | none |
-| **[OpenAI Provider](SPECS.md#vendor-model-calleropenai)** | `vendor-model-caller:openai` | Plans, answers and lists models over the OpenAI chat API, or any compatible endpoint by base url. | [`openai.py`](openai.py) |  | none |
-| **[Claude Code CLI](SPECS.md#vendor-model-callerclaude_cli)** | `vendor-model-caller:claude_cli` | Asks Claude through the claude program on a Claude Code subscription, with no API key. | [`claude_cli.py`](claude_cli.py) |  | none |
+| **[Anthropic Provider](SPECS.md#call-a-vendors-modelanthropic)** | `call-a-vendors-model:anthropic` | Plans, answers, searches the web and lists models through the Anthropic SDK. | [`anthropic.py`](anthropic.py) |  | none |
+| **[DeepSeek Provider](SPECS.md#call-a-vendors-modeldeepseek)** | `call-a-vendors-model:deepseek` | DeepSeek's OpenAI-compatible API through the OpenAI adapter, thinking off by default. | [`openai.py`](openai.py) |  | none |
+| **[Gemini Provider](SPECS.md#call-a-vendors-modelgemini)** | `call-a-vendors-model:gemini` | Plans, answers, searches with Google Search grounding, fetches URLs and lists models through the Google SDK. | [`gemini.py`](gemini.py) |  | none |
+| **[Multi-Provider Router](SPECS.md#call-a-vendors-modelmulti_provider)** | `call-a-vendors-model:multi_provider` | Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key. | [`router.py`](router.py) | selected | none |
+| **[OpenAI Provider](SPECS.md#call-a-vendors-modelopenai)** | `call-a-vendors-model:openai` | Plans, answers and lists models over the OpenAI chat API, or any compatible endpoint by base url. | [`openai.py`](openai.py) |  | none |
+| **[Claude Code CLI](SPECS.md#call-a-vendors-modelclaude_cli)** | `call-a-vendors-model:claude_cli` | Asks Claude through the claude program on a Claude Code subscription, with no API key. | [`claude_cli.py`](claude_cli.py) |  | none |
 
 ## Metrics
 
@@ -59,7 +59,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Asking a Model Through One Measured Path](../README.md)
+- Intent: [Model Plumbing](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

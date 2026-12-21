@@ -4,7 +4,7 @@ from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("system-integrity", kind="event", entry="audit", example=["examplevendor"])
+@solution("verify-system-integrity", kind="event", entry="audit", example=["examplevendor"])
 @runtime_checkable
 class Genericity(typing.Protocol):
     """Audits the hub for consumer wording: the vendor-name branches in its own code for the terms you give, with how stale its

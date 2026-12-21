@@ -20,7 +20,7 @@ Search = Callable[[str, int], Sequence[Mapping[str, Any]]]
 Embed = Callable[[List[str]], Sequence[Sequence[float]]]
 
 
-@implementation("neural-pathways", "matched_paths")
+@implementation("offer-steps-that-similar-requests-needed", "matched_paths")
 class MatchedPaths(StrengthenedPaths):
     """``StrengthenedPaths`` with similarity measured by meaning, plus reads the system declares so a new system is fast on day one.
 

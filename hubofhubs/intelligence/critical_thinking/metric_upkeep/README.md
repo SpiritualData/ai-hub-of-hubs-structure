@@ -2,11 +2,11 @@
 
 **Purpose:** Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Keep milestones measurable
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Keep milestones measurable
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
-## [Keep milestones measurable](README.md) (`metric-upkeep`)
+## [Keep milestones measurable](README.md) (`keep-milestones-measurable`)
 
 **Approach:** Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person.
 
@@ -19,9 +19,9 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
 - **Ideals:**
   - **[Every request has a target](../SPECS.md#hideal-every-request-has-a-target):** For every request and sub-goal, the AI and the person can tell whether the goal was met and how close it came, in terms that roll up to the objective it serves.
 - **Uses:** [Check a decision with independent views](../decision_check/README.md), [Apply changes to ESOI specifications](../esoi_application/README.md)
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
-- **Entry call:** `hubofhubs.run("metric-upkeep", ...)`
-- **Selected implementation:** **[Record Fields](SPECS.md#metric-upkeeprecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("keep-milestones-measurable", ...)`
+- **Selected implementation:** **[Record Fields](SPECS.md#keep-milestones-measurablerecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -40,7 +40,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Record Fields](SPECS.md#metric-upkeeprecord_fields)** | `metric-upkeep:record_fields` | Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test. | [`upkeep.py`](upkeep.py) | selected | [Check a decision with independent views](../decision_check/README.md), [Apply changes to ESOI specifications](../esoi_application/README.md) |
+| **[Record Fields](SPECS.md#keep-milestones-measurablerecord_fields)** | `keep-milestones-measurable:record_fields` | Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test. | [`upkeep.py`](upkeep.py) | selected | [Check a decision with independent views](../decision_check/README.md), [Apply changes to ESOI specifications](../esoi_application/README.md) |
 
 ## Metrics
 
@@ -49,7 +49,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

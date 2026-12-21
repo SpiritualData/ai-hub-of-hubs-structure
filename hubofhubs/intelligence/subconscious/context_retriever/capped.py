@@ -26,7 +26,7 @@ def capped(corpus: Corpus, ranked: Sequence[tuple], cap: Optional[int]) -> List[
     return out
 
 
-@implementation("context-retriever", "bm25_body_silent_capped")
+@implementation("retrieve-context-within-a-token-budget", "bm25_body_silent_capped")
 class Bm25BodySilentCapped(Bm25BodySilent):
     """The silent keyword search with at most ``cap`` units of one file shown, so the budget a long file would fill goes to the next files. The cap
     is learned when the corpus is prepared, on the same past changes the floor uses: the cap (or none) with the highest mean share of each

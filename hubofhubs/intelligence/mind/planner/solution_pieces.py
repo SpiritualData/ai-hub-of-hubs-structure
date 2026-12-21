@@ -8,7 +8,7 @@ Standard library."""
 import re
 from typing import Any, Dict, List, Mapping, Sequence
 
-BRIEFED = ("file-editing", "connected-system-operations", "delegated-agent-sessions")
+BRIEFED = ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions")
 WORD = re.compile(r"[a-z0-9]{3,}")
 
 

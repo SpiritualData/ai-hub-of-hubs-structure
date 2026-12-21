@@ -14,7 +14,7 @@ def config_share(area: str = "") -> float:
     return float(connection_metrics({}, rows)["config_share"])
 
 
-@implementation("system-integrity", "prompts_as_data")
+@implementation("verify-system-integrity", "prompts_as_data")
 class PromptsAsData:
     """An audit of the hub for consumer wording: the vendor-name branches in its own code for the terms given, beside how stale its
     research is and how much of it connects by configuration."""
@@ -47,6 +47,6 @@ class PromptsAsData:
                 found.append(f"step {row.get('solution', '?')} has no status")
             elif row["status"] != "done" and not row.get("reason"):
                 found.append(f"step {row.get('solution', '?')} is {row['status']} and does not say why")
-        if run.get("answer") and not any(r.get("solution") == "response-writer" and r.get("status") == "done" for r in every):
+        if run.get("answer") and not any(r.get("solution") == "write-the-response" and r.get("status") == "done" for r in every):
             found.append("an answer was given but the Response Writer did not run")
         return found

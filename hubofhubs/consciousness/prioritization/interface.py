@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("prioritization", kind="event", entry="prioritize", example={"person": "", "request": "what is the latest Rust version?"})
+@solution("prioritize-what-competes-for-attention", kind="event", entry="prioritize", example={"person": "", "request": "what is the latest Rust version?"})
 @runtime_checkable
 class Prioritizing(typing.Protocol):
     """The one solution that orders, for a person, the three things that compete for their attention, named by ``subject``: ``work`` (what the AI is about to

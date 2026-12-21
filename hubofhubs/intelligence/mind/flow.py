@@ -16,8 +16,8 @@ from hubofhubs.self.steps import DONE, Step, listing, skipped, support, take
 from hubofhubs.self.steps import done
 
 
-ACTION_OF_TOOL = {"web-search": "search", "the-science": "search", "read-files": "read", "file-editing": "update",
-                  "connected-system-operations": "execute", "delegated-agent-sessions": "execute", "role-understanding": "read", "": "answer"}
+ACTION_OF_TOOL = {"search-the-web": "search", "bring-in-public-science": "search", "read-files-within-a-folder": "read", "edit-files-as-asked": "update",
+                  "operate-connected-systems": "execute", "delegate-work-to-agent-sessions": "execute", "define-each-parts-role": "read", "": "answer"}
 
 
 def failed_pieces(results: Sequence[Mapping[str, Any]]) -> List[Mapping[str, Any]]:
@@ -25,7 +25,7 @@ def failed_pieces(results: Sequence[Mapping[str, Any]]) -> List[Mapping[str, Any
     return [r for r in results if r.get("refused") or r.get("error") or r.get("met") is False]
 
 
-@implementation("the-mind", "mind")
+@implementation("plan-and-respond-to-a-request", "mind")
 class MindComposition:
     """The Mind for one request, in order: Context Intake, Resolve a Reference (each phrase the prepared context lists with its candidates), the Planner, Route a Request
     (what the plan asks of the system), Delegation and the Response Writer. A phrase that does not clearly name one candidate, and a request that cannot be acted on yet
@@ -51,7 +51,7 @@ class MindComposition:
         authority = authority or {}
         person, weights = str(authority.get("person", "")), authority.get("risk_weights") or {}
         answered = list(dict.fromkeys(str(name) for name in handled or ()))      # risk classes the person already answered in this run: not raised again
-        log: List[Step] = [support(self.intake, "context-intake", request=request, prepared=prepared, outside=outside, instructions=instructions)]
+        log: List[Step] = [support(self.intake, "merge-context-into-one-view", request=request, prepared=prepared, outside=outside, instructions=instructions)]
         resolved: List[Dict[str, Any]] = []
         for reference in [r for r in ((prepared or {}).get("references") or []) if isinstance(r, Mapping)] if self.resolver is not None else []:
             found = support(self.resolver, "resolve-a-reference", phrase=str(reference.get("phrase") or ""), candidates=list(reference.get("candidates") or []),
@@ -59,7 +59,7 @@ class MindComposition:
             log.append(found)
             resolved.append({"phrase": str(reference.get("phrase") or ""), **dict(done(found) or {"outcome": "abstain", "id": "", "reason": found.reason})})
         unresolved = [r for r in resolved if r.get("outcome") != "match"]
-        planned = take(self.planner, "planner", request=request, context=done(log[0]), target=target, guidance=guidance, unmet=unmet)
+        planned = take(self.planner, "plan-a-request-into-pieces", request=request, context=done(log[0]), target=target, guidance=guidance, unmet=unmet)
         log.append(planned)
         route = support(self.router, "route-a-request", request=request, context={"view": str(done(log[0]) or "")}) if self.router is not None else None
         if route is not None:
@@ -76,16 +76,16 @@ class MindComposition:
             if unresolved or clarify:      # nothing acts on a guess: a phrase that named no one candidate, or a request not yet understood, hands nothing on
                 asked.append({**piece, "refused": "reference not found: " + ", ".join(r["phrase"] for r in unresolved) if unresolved else "request needs clarifying"})
                 continue
-            digest = support(self.watch, "nervous-system", method="digest", user_message=request, step=1, max_steps=1,
+            digest = support(self.watch, "signal-risks-before-risky-steps", method="digest", user_message=request, step=1, max_steps=1,
                           plan_action=ACTION_OF_TOOL.get(str(piece.get("tool") or ""), "execute"), plan_goal=str(piece.get("piece", piece)))
-            signal = (support(self.watch, "nervous-system", digest=done(digest), person=person, weights=weights, handled=answered, evidence=evidence)
+            signal = (support(self.watch, "signal-risks-before-risky-steps", digest=done(digest), person=person, weights=weights, handled=answered, evidence=evidence)
                       if digest.status == DONE else digest)
             log.append(signal)
             if signal.status != DONE:      # a piece whose risk cannot be checked is not handed on
                 asked.append({**piece, "refused": "risk could not be checked"})
                 continue
             risk: RiskReport | RiskSignal = done(signal)      # the whole report goes on: the class and the order are what Judgment Calls works down
-            decision = support(self.judgment, "judgment-calls", signal=risk, person=person, context={"handled": answered})
+            decision = support(self.judgment, "decide-when-to-ask-a-person", signal=risk, person=person, context={"handled": answered})
             log.append(decision)
             if decision.status != DONE:      # no decision is not a yes: a piece nobody decided on is not handed on, like one whose risk was not checked
                 asked.append({**piece, "refused": "no decision could be made"})
@@ -94,12 +94,12 @@ class MindComposition:
             else:
                 asked.append({**piece, "refused": "asked", "decision": done(decision)})
         if not done(planned):
-            log += [skipped("nervous-system", "no piece to check yet"), skipped("judgment-calls", "no piece to decide on yet")]
-        handed = take(self.delegation, "delegation", pieces=allowed, authority=authority, budget=budget, cancelled=cancelled, context=done(log[0]))
+            log += [skipped("signal-risks-before-risky-steps", "no piece to check yet"), skipped("decide-when-to-ask-a-person", "no piece to decide on yet")]
+        handed = take(self.delegation, "delegate-work-with-its-authority", pieces=allowed, authority=authority, budget=budget, cancelled=cancelled, context=done(log[0]))
         results = list(done(handed) or []) + [{"piece": str(p.get("piece", "")), "tool": str(p.get("tool", "")), "refused": p["refused"], "items": [], "text": "",
                                                **({"decision": p["decision"]} if p.get("decision") else {})}      # the decision carries the risk class and what to add to ``handled`` once answered
                                               for p in asked]
-        written = take(self.writer, "response-writer", results=results, profile=profile)
+        written = take(self.writer, "write-the-response", results=results, profile=profile)
         log += [handed, written]
         return {"text": done(written) or "", "results": results, "pieces": pieces, "references": resolved, "route": done(route) if route is not None else None,
                 "handled": answered, "steps": listing(log)}

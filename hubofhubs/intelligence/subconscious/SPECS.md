@@ -1,17 +1,17 @@
 # Specifications of subconscious
 
-**Finding and Preparing Information for the Mind**
+**The Subconscious**
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Parent intent: [How the AI Processes Information](../SPECS.md#intelligence)
+**Go to**: [Overview of this folder](README.md) · Parent intent: [Intelligence](../SPECS.md#intelligence)
 
 ## Intent
 
 ### subconscious
 
-<!-- esoi-base: name=9e401830 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=317a55eb implements=f1229e8e uses_solution_ids=4fe70674 artifacts=76f970d0 description=2b5c18ba advantages=92838da0 disadvantages=f8277849 -->
+<!-- esoi-base: name=309e92c7 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=317a55eb implements=430c9acd uses_solution_ids=425e28cb artifacts=76f970d0 description=3de8ecf5 advantages=92838da0 disadvantages=f8277849 -->
 
-**Name:** Finding and Preparing Information for the Mind
+**Name:** The Subconscious
 
 **Vision statement:** The information a request needs is found and prepared before the Mind asks for it, from the system's own cards, its files and what comes to mind unasked.
 
@@ -19,15 +19,15 @@
 
 **Solution coherence:** This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
-**Implements:** [the-subconscious](../SPECS.md#the-subconscious) (Prepare information for the Mind)
+**Implements:** [prepare-information-for-the-mind](../SPECS.md#prepare-information-for-the-mind) (Prepare information for the Mind)
 
 **Uses solution ids:**
-- [internal-context](../../body/internal_context/SPECS.md#internal-context) (Give the AI a system's internal context)
+- [give-the-ai-a-systems-internal-context](../../body/internal_context/SPECS.md#give-the-ai-a-systems-internal-context) (Give the AI a system's internal context)
 
 **Artifacts:**
 - [hubofhubs/intelligence/subconscious/card_recall.py](card_recall.py)
 
-**Description:** Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
+**Description:** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
 
 **Advantages:** One store, one assembler and one builder serve every consumer; each is measured on its own.
 
@@ -39,7 +39,7 @@
 
 ### hprob-context-too-broad-or-missing
 
-<!-- esoi-base: name=797ec8d1 description=11e59460 who_has_it=442ec52b significance=67072810 impediment=fe39c351 workarounds=ceebe414 solution_ids=854fa64f ideal_ids=b53ec256 parent_problem_ids=64e5f6f4 -->
+<!-- esoi-base: name=797ec8d1 description=11e59460 who_has_it=442ec52b significance=67072810 impediment=fe39c351 workarounds=ceebe414 solution_ids=51838cdd ideal_ids=b53ec256 parent_problem_ids=64e5f6f4 -->
 
 **Name:** Context too broad or missing
 
@@ -54,9 +54,9 @@
 **Workarounds:** BM25 and vector search (the context-assembler arms), hybrid rank fusion, cross-encoder and model rerankers, repository maps such as Aider's, learned rerankers trained on a team's own history.
 
 **Solution ids:**
-- [context-retriever](context_retriever/SPECS.md#context-retriever) (Retrieve context within a token budget)
-- [intuition](intuition/SPECS.md#intuition) (Surface useful information unasked)
-- [relevant-solutions](relevant_solutions/SPECS.md#relevant-solutions) (Find relevant solutions)
+- [retrieve-context-within-a-token-budget](context_retriever/SPECS.md#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
+- [surface-useful-information-unasked](intuition/SPECS.md#surface-useful-information-unasked) (Surface useful information unasked)
+- [find-relevant-solutions](relevant_solutions/SPECS.md#find-relevant-solutions) (Find relevant solutions)
 
 **Ideal ids:**
 - [hideal-context-needed-and-little-else](../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)

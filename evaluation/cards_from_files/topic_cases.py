@@ -1,4 +1,4 @@
-"""The topic cases of cards-from-files: topics taken from Quest AI Runner's git history, split in time.
+"""The topic cases of propose-cards-from-files: topics taken from Quest AI Runner's git history, split in time.
 
 A commit that changed two to eight Python files of the ``quest_ai_runner`` package is a task when its subject reads as a topic or
 an intent and names nothing to look up: at least 30 characters and no path, file name, extension, code identifier or backticked text

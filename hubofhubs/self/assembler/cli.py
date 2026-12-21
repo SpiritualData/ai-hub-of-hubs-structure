@@ -61,14 +61,14 @@ def work_command(args: argparse.Namespace, hub: object, context_provider=None) -
         arm, arm_name = terminal.LiveSession(), "live_session"
     records = args.records or (folder if (Path(folder) / "esoi.toml").is_file() else None)
     session = terminal.WorkTerminal(build, sys.stdout, harness=name, why=why, keys=TtyKeys() if interactive else None, records=records,
-                                    live=None if interactive else False, represent=lambda person: hub.run("representatives", person), person=args.person,
+                                    live=None if interactive else False, represent=lambda person: hub.run("act-as-a-representative", person), person=args.person,
                                     front_door=lambda text: hub.run("hub-of-hubs", text, options=working_folder_options(folder)), once=bool(args.goal) and not interactive, arm=arm)
     from hubofhubs.intelligence.nervous_system.structure_watch.session import work_hook
     from hubofhubs.body.internal_context.run_store.runs import RunStore
     from hubofhubs.body.internal_context.run_store.jsonl_ledger import private_directory
     from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy
     session.structure_watch = work_hook(records, RunStore(private_directory("hubofhubs-structure-watch") or ""), judge=SeverityPolicy().decide,
-                                         ask=lambda prompt, tier, cap: hub.run("model-plumbing", {"prompt": prompt, "tier": tier}), off=args.structure_watch == "off",
+                                         ask=lambda prompt, tier, cap: hub.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": tier}), off=args.structure_watch == "off",
                                          ceilings={"ceiling_usd": usd if isinstance(usd, (int, float)) else None, "ceiling_seconds": seconds if isinstance(seconds, (int, float)) else None})
     holder["terminal"] = session
     if not args.goal and not interactive:
@@ -142,7 +142,7 @@ def task_kind_choices() -> tuple:
 def working_folder_options(folder: str = ".") -> dict:
     """The folder the person works in, handed to the Subconscious so a name in the request is looked up in the files around it (``term_grounding``)."""
     from pathlib import Path
-    return {"the-subconscious": {"folder": str(Path(folder).resolve())}}
+    return {"prepare-information-for-the-mind": {"folder": str(Path(folder).resolve())}}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

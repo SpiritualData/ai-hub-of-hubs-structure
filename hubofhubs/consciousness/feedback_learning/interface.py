@@ -4,7 +4,7 @@ from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
 
 
-@solution("feedback-learning", kind="event", entry="learn", example={"person": "", "feedback": {}})
+@solution("learn-from-feedback", kind="event", entry="learn", example={"person": "", "feedback": {}})
 @runtime_checkable
 class FeedbackLearning(typing.Protocol):
     """Turns a person's feedback into proposed edits to specs and metrics (never to prompts), including quality profile changes, for ESOI

@@ -9,7 +9,7 @@ STATES = ("fresh", "stale", "unmeasured", "no_source")
 ACTIONS = ("none", "read", "propose_source", "define_intermediate")
 
 
-@solution("metric-upkeep", kind="event", entry="upkeep", example={"spec": {"solution_id": "s1", "moved_by": "ai"}, "metrics": {}})
+@solution("keep-milestones-measurable", kind="event", entry="upkeep", example={"spec": {"solution_id": "s1", "moved_by": "ai"}, "metrics": {}})
 @runtime_checkable
 class MetricUpkeeping(typing.Protocol):
     """Keeps a milestone's metrics able to show progress: says by code whether each metric is fresh, stale, unmeasured or without a source, reads the stale

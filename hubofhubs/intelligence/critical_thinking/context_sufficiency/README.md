@@ -2,9 +2,9 @@
 
 **Purpose:** Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 
-Breadcrumb: [Top](../../../../esoi/README.md) > [How the AI Processes Information](../../README.md) > [Holding a Request to a Measure by Reasoned Judgement](../README.md) > Judge whether context is sufficient
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [Critical Thinking](../README.md) > Judge whether context is sufficient
 
-Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+Part of [Critical Thinking](../README.md)
 
 ## [Judge whether context is sufficient](README.md) (`judge-whether-context-is-sufficient`)
 
@@ -18,7 +18,7 @@ Part of [Holding a Request to a Measure by Reasoned Judgement](../README.md)
   - **[Thin context taken as enough](../SPECS.md#hprob-thin-context-taken-as-enough):** A value is accepted because something was given, though it is too thin to act on ("get fit" for a vision), so the work that follows rests on a guess, or the person is asked about what they already answered well.
 - **Ideals:**
   - **[Ask only what is still thin](../SPECS.md#hideal-ask-only-what-is-still-thin):** A person is asked about an item only when what is held for it is missing or too thin to act on, and never about what is already enough.
-- **Used by:** [Think critically about a request](../../SPECS.md#critical-thinking)
+- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-whether-context-is-sufficient", ...)`
 - **Selected implementation:** **[Scored Against a Line](SPECS.md#judge-whether-context-is-sufficientscored_against_a_line):** Takes the consumer's scorer for each item (a value in, a score from 0 to 100 out), calls a value sufficient at or above a line, and returns the score as a number from 0 to 1 to order what to ask first. The line is fixed from labelled cases by `line_from_cases`; a scorer that states its own verdict is believed over a line; with neither the arm raises.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-judge-whether-context-is-sufficient):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -48,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## Where to go next
 
 - Up: [hubofhubs](../../../README.md)
-- Intent: [Holding a Request to a Measure by Reasoned Judgement](../README.md)
+- Intent: [Critical Thinking](../README.md)
 - Repository: [top README](../../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

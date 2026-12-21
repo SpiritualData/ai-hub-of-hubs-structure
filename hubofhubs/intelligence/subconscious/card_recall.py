@@ -1,4 +1,4 @@
-"""The composition arm of ``the-subconscious``. It reads the system's context only through Internal Context: ``prepare`` is what the Subconscious hands
+"""The composition arm of ``prepare-information-for-the-mind``. It reads the system's context only through Internal Context: ``prepare`` is what the Subconscious hands
 the Mind (the cards Internal Context returns for the request, what Intuition offers unasked, the steps Neural Pathways offers (``pathway``: reads and tool calls similar
 earlier requests took when they met their goal, offered only, never run) and the pieces the Context Retriever picks, within a token budget,
 from everything Internal Context can read, plus any files the caller adds); ``recall`` is the cards the Context Retriever picks from the kept cards, then the
@@ -25,7 +25,7 @@ from hubofhubs.intelligence.subconscious.relevant_solutions.network import netwo
 from hubofhubs.self.steps import DONE, listing, skipped, support, take
 
 
-@implementation("the-subconscious", "subconscious")
+@implementation("prepare-information-for-the-mind", "subconscious")
 class CardRecall:
     """Recall built from the hub's parts, read through Internal Context: the cards the selected Context Retriever picks from the kept cards come first,
     then the cards Internal Context finds by the query's words, each card once."""
@@ -50,24 +50,24 @@ class CardRecall:
         request concerns (Relevant Solutions), each with its generated prompt and the knowledge that bears on it, and the scopes above and the dependents of
         each. With a working ``folder``, also ``folder_view``: the files of the folder to show first and the folders left out, with the reason of each (Local File Context).
         Every step is reported, none is made up."""
-        held = take(self.internal, "internal-context", method="corpus")
+        held = take(self.internal, "give-the-ai-a-systems-internal-context", method="corpus")
         corpus = {**(held.output or {}), **(files or {})}
-        offered = take(self.intuition, "intuition", request=request)
-        pieces = take(self.retriever, "context-retriever", query=request, files=corpus, budget_tokens=budget_tokens) if corpus else skipped(
-            "context-retriever", "Internal Context holds nothing to read yet")
-        paths = support(self.pathways, "neural-pathways", request=request) if self.pathways is not None else skipped("neural-pathways", "the consumer passed no log of earlier requests")
+        offered = take(self.intuition, "surface-useful-information-unasked", request=request)
+        pieces = take(self.retriever, "retrieve-context-within-a-token-budget", query=request, files=corpus, budget_tokens=budget_tokens) if corpus else skipped(
+            "retrieve-context-within-a-token-budget", "Internal Context holds nothing to read yet")
+        paths = support(self.pathways, "offer-steps-that-similar-requests-needed", request=request) if self.pathways is not None else skipped("offer-steps-that-similar-requests-needed", "the consumer passed no log of earlier requests")
         log = [held, offered, paths, pieces]
         out = {"cards": list(self.recall(request)), "offered": offered.output or [], "pathway": list(paths.output or []), "pieces": list(pieces.output or []),
                "terms": ground_terms(request, folder or self.folder, self.glossary)}      # each name the request holds, placed from the glossary or the readable files, never guessed
         if records is not None and self.relevance is not None:
-            found = take(self.relevance, "relevant-solutions", request=request, records=records, limit=limit, depth=depth)
+            found = take(self.relevance, "find-relevant-solutions", request=request, records=records, limit=limit, depth=depth)
             log.append(found)
             if found.status == DONE:
                 offered_ids = [str(o.get("id") or o.get("card_id") or "") for o in (offered.output or []) if isinstance(o, Mapping)]
                 out["solutions"] = briefs(network_of(records), (found.output or {}).get("solutions") or [], request, knowledge,
                                           self.knowledge_retriever(), offered_ids, self.internal.keep)
         if folder and self.local_files is not None:
-            viewed = take(self.local_files, "local-file-context", goal=request, root=folder, budget_chars=max(1, budget_tokens) * 4)
+            viewed = take(self.local_files, "provide-local-file-context", goal=request, root=folder, budget_chars=max(1, budget_tokens) * 4)
             log.append(viewed)
             if viewed.status == DONE and viewed.output.get("folder_view") is not None:
                 out["folder_view"] = viewed.output["folder_view"].to_dict()

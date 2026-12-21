@@ -180,10 +180,10 @@
   "ideals": "Role reflected: What a metric reports is the chance that the solution does the job its intent assigns it, and not a quantity that merely goes with it.\nWorthwhile measurement: A measurement is worth making only where what may be learned from it provides more value than it costs. Improving an implementation comes before measuring it, and the cheapest evidence that can inform a decision comes before the most..."
  },
  {
-  "id": "hub:ai-session-experience",
+  "id": "hub:work-with-the-ai-during-a-session",
   "kind": "solution",
   "repo": "hub",
-  "source": "ai-session-experience",
+  "source": "work-with-the-ai-during-a-session",
   "commit": "6981441a755958b59f0198589252e3deb5d47f91",
   "date": "2026-11-10T09:41:30-08:00",
   "pool": [
@@ -202,10 +202,10 @@
   "ideals": "Work with the AI while it works: A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness."
  },
  {
-  "id": "hub:goal-completion",
+  "id": "hub:check-goal-completion",
   "kind": "solution",
   "repo": "hub",
-  "source": "goal-completion",
+  "source": "check-goal-completion",
   "commit": "cee8343ffc7199e01487d2e010af60d6256f90d7",
   "date": "2026-11-04T16:32:29-08:00",
   "pool": [
@@ -227,7 +227,7 @@
   "id": "hub:hands",
   "kind": "solution",
   "repo": "hub",
-  "source": "hands",
+  "source": "make-integrations-accessible-to-the-ai",
   "commit": "29619c0f18a563c743f18fd0ec53cb4af21c8feb",
   "date": "2026-11-14T18:29:29-08:00",
   "pool": [
@@ -246,10 +246,10 @@
   "ideals": "One-step assembly: Anyone gets a working system from the best parts without writing glue code.\nEnduring integrations reach the AI: The integrations a system already governs are accessible to the AI and used by it.\nEvery connected app fully usable: Each app a user connects offers everything the AI may do with it, and a new app needs no new code."
  },
  {
-  "id": "hub:neural-pathways",
+  "id": "hub:offer-steps-that-similar-requests-needed",
   "kind": "solution",
   "repo": "hub",
-  "source": "neural-pathways",
+  "source": "offer-steps-that-similar-requests-needed",
   "commit": "7b9e2a6b51a898e68f5e7b8e053c38865506317b",
   "date": "2026-12-08T14:27:57-08:00",
   "pool": [
@@ -268,10 +268,10 @@
   "ideals": "Common steps are laid down by use: The steps that repeatedly served an answer become the quick way for similar requests, and a step that failed, was tried once or is no longer used does not."
  },
  {
-  "id": "hub:built-world",
+  "id": "hub:build-a-world-for-a-request-to-act-on",
   "kind": "solution",
   "repo": "hub",
-  "source": "built-world",
+  "source": "build-a-world-for-a-request-to-act-on",
   "commit": "0111fcdaea040eae9dcd347aaa3b1900b8b799b3",
   "date": "2026-12-16T01:37:38-08:00",
   "pool": [
@@ -290,10 +290,10 @@
   "ideals": "Changes that match the request: What a request did is what changed in the world it acted on, and a measurement reads the change and not the claim."
  },
  {
-  "id": "hub:the-mind",
+  "id": "hub:plan-and-respond-to-a-request",
   "kind": "solution",
   "repo": "hub",
-  "source": "the-mind",
+  "source": "plan-and-respond-to-a-request",
   "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
   "date": "2026-11-04T17:43:56-08:00",
   "pool": [
@@ -312,10 +312,10 @@
   "ideals": "The best option for each case is in use: The implementations selected for solutions always reflect the best alternative available across all known resources and methods.\nSwappable parts: When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.\nAgent work at the lowest cost that does it well: Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.\nThe Mind sees what the request needs: What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside."
  },
  {
-  "id": "hub:the-science",
+  "id": "hub:bring-in-public-science",
   "kind": "solution",
   "repo": "hub",
-  "source": "the-science",
+  "source": "bring-in-public-science",
   "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
   "date": "2026-11-04T17:43:56-08:00",
   "pool": [
@@ -337,7 +337,7 @@
   "id": "hub:proactivity",
   "kind": "solution",
   "repo": "hub",
-  "source": "proactivity",
+  "source": "start-standing-work-when-due",
   "commit": "354da8efdadc957ff812f1847e8fb9692aaeedae",
   "date": "2026-11-04T17:43:56-08:00",
   "pool": [
@@ -378,10 +378,10 @@
   "ideals": "No match without the thing itself: A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing."
  },
  {
-  "id": "hub:frontend-interface",
+  "id": "hub:connect-a-frontend-to-an-ai-session",
   "kind": "solution",
   "repo": "hub",
-  "source": "frontend-interface",
+  "source": "connect-a-frontend-to-an-ai-session",
   "commit": "6981441a755958b59f0198589252e3deb5d47f91",
   "date": "2026-11-10T09:41:30-08:00",
   "pool": [

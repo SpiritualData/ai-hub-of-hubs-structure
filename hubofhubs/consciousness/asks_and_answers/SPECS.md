@@ -2,13 +2,13 @@
 
 *Generated from the CSV files in this folder by `esoi check --write-docs` (or `esoi specs pages`). You may edit the fields below, here on GitHub or in an editor: write each field as `**Name**: text`, a list as bullets, a new specification as a `### new` heading with its fields under the kind it belongs to. A field written by a person carries `[human]` inside its bold name (generated; leave it as it is). Then run `esoi specs apply`, which writes your changes into the CSV files; `esoi check` reports a page with changes not yet applied. Lines that start with `>` are generated and are not read back.*
 
-**Go to**: [Overview of this folder](README.md) · Part of intent: [Adapting to the Humans the System Works with](../SPECS.md#consciousness)
+**Go to**: [Overview of this folder](README.md) · Part of intent: [Consciousness](../SPECS.md#consciousness)
 
 ## Problems
 
 ### hprob-decisions-wait-where-the-person-is-not
 
-<!-- esoi-base: name=c8f1b4c9 description=37340ba7 who_has_it=2f13d86a significance=467df71a impediment=81075668 workarounds=b3e806b7 solution_ids=6b837b68 ideal_ids=b223ef3b parent_problem_ids=649253c0 -->
+<!-- esoi-base: name=c8f1b4c9 description=37340ba7 who_has_it=2f13d86a significance=467df71a impediment=81075668 workarounds=b3e806b7 solution_ids=0d591a2e ideal_ids=b223ef3b parent_problem_ids=649253c0 -->
 
 **Name:** Decisions wait where the person is not
 
@@ -23,7 +23,7 @@
 **Workarounds:** Showing the question as text and applying the reply by hand, or building the delivery and the apply step again in each consumer.
 
 **Solution ids:**
-- [asks-and-answers](#asks-and-answers) (Carry an ask to a person and the answer back)
+- [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
 **Ideal ids:**
 - [hideal-a-decision-reaches-the-person-and-is-applied-once](#hideal-a-decision-reaches-the-person-and-is-applied-once) (A decision reaches the person and is applied once)
@@ -37,7 +37,7 @@
 
 ### hideal-a-decision-reaches-the-person-and-is-applied-once
 
-<!-- esoi-base: name=bc127b33 principle=786cbcc8 state_description=ee1fc58f hints_of_measurement=706e1caa problem_ids=698256ce solution_ids=6b837b68 parent_ideal_ids=1293bc8f -->
+<!-- esoi-base: name=bc127b33 principle=786cbcc8 state_description=ee1fc58f hints_of_measurement=706e1caa problem_ids=698256ce solution_ids=0d591a2e parent_ideal_ids=1293bc8f -->
 
 **Name:** A decision reaches the person and is applied once
 
@@ -51,18 +51,18 @@
 - [hprob-decisions-wait-where-the-person-is-not](#hprob-decisions-wait-where-the-person-is-not) (Decisions wait where the person is not)
 
 **Solution ids:**
-- [asks-and-answers](#asks-and-answers) (Carry an ask to a person and the answer back)
+- [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
 **Parent ideal ids:**
 - [HI5](../../SPECS.md#hi5) (Every part earns its place in the whole)
 
 ## Solutions
 
-### asks-and-answers
+### carry-an-ask-to-a-person-and-the-answer-back
 
 <!-- esoi-base: name=0b4ea270 approach=52209d2e purpose=4211da98 description=103ae4c6 out_of_scope=1be76574 measures_of_success=70de2ae5 milestones=763af2a3 knowledge=69a17941 parameters=bc24611b inputs=74837d2e outputs=213b0fc7 effects=3b46178d usage_notes=cc946c6d application_question=2b4c48f1 problem_ids=698256ce ideal_ids=b223ef3b metric_ids=2206bf5e implementations=e1c6a127 interface_name=b868386f selected=8fded08c authoritative_metric_id=2206bf5e milestones_sentence=2d51f0d9 -->
 
-> Chosen now: [ESOI Queue](#asks-and-answersesoi_queue) (it is the one selected and the metric determines it best, 26 of 26 cases).
+> Chosen now: [ESOI Queue](#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
 **Name:** Carry an ask to a person and the answer back
 
@@ -118,12 +118,12 @@
 - [metric-asks-and-answers](#metric-for-carry-an-ask-to-a-person-and-the-answer-back)
 
 **Implementations:**
-- [esoi_queue](#asks-and-answersesoi_queue) (ESOI Queue)
-- [as_text](#asks-and-answersas_text) (As Text)
+- [esoi_queue](#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (ESOI Queue)
+- [as_text](#carry-an-ask-to-a-person-and-the-answer-backas_text) (As Text)
 
 **Interface name:** AskCarrying
 
-**Selected:** [esoi_queue](#asks-and-answersesoi_queue) (ESOI Queue)
+**Selected:** [esoi_queue](#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (ESOI Queue)
 
 **Authoritative metric id:** [metric-asks-and-answers](#metric-for-carry-an-ask-to-a-person-and-the-answer-back)
 
@@ -133,9 +133,9 @@
 
 ## Implementations
 
-### asks-and-answers:esoi_queue
+### carry-an-ask-to-a-person-and-the-answer-back:esoi_queue
 
-<!-- esoi-base: name=a4e8b541 description=ace739af advantages=f2035792 disadvantages=e41cf1c9 artifacts=87157709 solution_id=6b837b68 -->
+<!-- esoi-base: name=a4e8b541 description=ace739af advantages=f2035792 disadvantages=e41cf1c9 artifacts=87157709 solution_id=0d591a2e -->
 
 **Name:** ESOI Queue
 
@@ -150,15 +150,15 @@
 - [hubofhubs/consciousness/asks_and_answers/acts.py](acts.py)
 - [hubofhubs/consciousness/asks_and_answers/answers.py](answers.py)
 
-**Solution id:** [asks-and-answers](#asks-and-answers) (Carry an ask to a person and the answer back)
+**Solution id:** [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Baseline.
 
 ## Baselines
 
-### asks-and-answers:as_text
+### carry-an-ask-to-a-person-and-the-answer-back:as_text
 
-<!-- esoi-base: name=7740f23b description=733931de advantages=06170d8a disadvantages=1384c770 artifacts=c59bf1f0 solution_id=6b837b68 baseline=5b14fec2 -->
+<!-- esoi-base: name=7740f23b description=733931de advantages=06170d8a disadvantages=1384c770 artifacts=c59bf1f0 solution_id=0d591a2e baseline=5b14fec2 -->
 
 **Name:** As Text
 
@@ -171,7 +171,7 @@
 **Artifacts:**
 - [hubofhubs/consciousness/asks_and_answers/as_text.py](as_text.py)
 
-**Solution id:** [asks-and-answers](#asks-and-answers) (Carry an ask to a person and the answer back)
+**Solution id:** [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
 **Baseline:** 2026-12-20: A comparison that does not carry out the approach of its solution, kept to measure against.
 
@@ -181,9 +181,9 @@
 
 ### Metric for Carry an ask to a person and the answer back
 
-<!-- esoi-base: purpose=1cfd919a limitations=13fd8892 cascading_conditionals=d0d53fab formula=1f00d1f7 cascading_conditionals_when=ad1bda31 solution_ids=6b837b68 measuring_solution_ids=3fbb6d3b ideal_ids=b223ef3b command=9a59dc75 parent_metric_ids=d1dab7d3 -->
+<!-- esoi-base: purpose=1cfd919a limitations=13fd8892 cascading_conditionals=d0d53fab formula=1f00d1f7 cascading_conditionals_when=ad1bda31 solution_ids=0d591a2e measuring_solution_ids=3fbb6d3b ideal_ids=b223ef3b command=9a59dc75 parent_metric_ids=d1dab7d3 -->
 
-**Metric id:** metric-asks-and-answers · **Measures:** [asks-and-answers](#asks-and-answers)
+**Metric id:** metric-asks-and-answers · **Measures:** [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back)
 
 **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
 
@@ -202,7 +202,7 @@
   - **When:** the arm and its rival were recorded on the same cases
 
 **Solution ids:**
-- [asks-and-answers](#asks-and-answers) (Carry an ask to a person and the answer back)
+- [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
 **Measuring solution ids:**
 - [measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)

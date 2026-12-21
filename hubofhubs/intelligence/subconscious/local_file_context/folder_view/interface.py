@@ -5,7 +5,7 @@ from esoi import solution
 from hubofhubs.intelligence.subconscious.local_file_context.folder_view.choice import FolderChoice
 
 
-@solution("folder-view", kind="event", entry="choose", example={"goal": "what does the venue cost according to the budget notes?", "context": "", "root": ".",
+@solution("choose-folder-files-to-show-first", kind="event", entry="choose", example={"goal": "what does the venue cost according to the budget notes?", "context": "", "root": ".",
                                                                  "budget_chars": 24000})
 @runtime_checkable
 class FolderViewing(typing.Protocol):

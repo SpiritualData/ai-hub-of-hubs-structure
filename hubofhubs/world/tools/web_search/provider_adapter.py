@@ -1,8 +1,8 @@
 """ProviderWebSearchAdapter -- RetrievalAdapter that searches the live web via the
-model provider's NATIVE web-search tool (Anthropic web_search / Gemini Google Search
+model provider's NATIVE search-the-web tool (Anthropic web_search / Gemini Google Search
 grounding), using the same LLM API key the runner already has.
 
-This is the key-free default web-search option: unlike WebSearchAdapter (which needs a
+This is the key-free default search-the-web option: unlike WebSearchAdapter (which needs a
 separate Tavily key), this adapter reuses the configured ModelProvider, so any runner
 with an LLM key can ground answers on the live web with zero extra setup. It exposes the
 exact same RetrievalAdapter surface (query / grep / discovery) as WebSearchAdapter, so the
@@ -24,7 +24,7 @@ log = logging.getLogger("hubofhubs.world.tools.web_search.provider_adapter")
 
 
 class ProviderWebSearchAdapter(RetrievalAdapterBase):
-    """RetrievalAdapter backed by a ModelProvider's native web-search capability.
+    """RetrievalAdapter backed by a ModelProvider's native search-the-web capability.
 
         from hubofhubs.world.tools.web_search.provider_adapter import ProviderWebSearchAdapter
         retrieval = ProviderWebSearchAdapter(provider, model="gemini-3.5-flash")
