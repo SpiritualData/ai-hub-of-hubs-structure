@@ -58,6 +58,14 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.10
 seconds_per_case = 60
 
+# The balanced score of file_edit_apply (esoi/balance.py): applying a stated edit to a real file, as File Editing's second case set (real past edits of this
+# repository, the arms being edit formats). Fixed on 2026-12-21 before any arm was scored, the same weights and budgets as [balance.file_edit_goals] because
+# the unit is the same, one single-file edit worth at most ten cents and a minute; not tuned on a result.
+[balance.file_edit_apply]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.10
+seconds_per_case = 60
+
 # The balanced score of Delegated Agent Sessions (esoi/balance.py), measured on general tasks that are not coding (read files and report, compare, count,
 # put in order). A task of this kind is worth at most ten cents and two minutes. The Claude Code runners run on a subscription: their dollars are the CLI's own
 # estimate at list price, counted as cost here. Weights changed 2026-11-10 from the library's 0.70/0.15/0.15 to accuracy 95%, cost 2.5%, time 2.5%, before any arm
@@ -564,6 +572,13 @@ seconds_per_case = 10
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 10
+
+# lookup-answer: a case is one factual question answered from pages read (search, fetch, extract, one model call, or a Claude Code session with its web tools). Fixed on 2026-12-21
+# before any arm was scored: an answer is worth at most five cents and ninety seconds, the weights as every other balance of this file. Not tuned on a result.
+[balance.lookup_answer]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.05
+seconds_per_case = 90
 
 # Relevant Solutions builds on the library's Solution Relevance: its general cases are the foundation and the hub's own cases (mined from this
 # repository's history and hand-labelled requests) are added.

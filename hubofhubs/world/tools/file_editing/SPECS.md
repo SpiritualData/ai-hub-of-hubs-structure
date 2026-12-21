@@ -37,7 +37,7 @@
 
 ### edit-files-as-asked
 
-<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 application_question=2732f07b problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ea9c8f2c interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
+<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 application_question=2732f07b problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ae878fec interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
 
 > Chosen now: [One-Call File Edit](#edit-files-as-askedfast_edit) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -94,6 +94,10 @@
 
 **Implementations:**
 - [fast_edit](#edit-files-as-askedfast_edit) (One-Call File Edit)
+- [str_replace](#edit-files-as-askedstr_replace) (Exact String Replacement (Claude Edit Tool Format))
+- [claude_code_edit](#edit-files-as-askedclaude_code_edit) (Claude Code Read and Edit Tools)
+- [udiff](#edit-files-as-askedudiff) (Unified Diff (Aider Format))
+- [apply_patch](#edit-files-as-askedapply_patch) (Codex apply_patch Format (not built))
 
 **Interface name:** FileEditing
 
@@ -130,11 +134,97 @@
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
+### edit-files-as-asked:str_replace
+
+<!-- esoi-base: name=8afe6fad description=cb7f83e3 advantages=dad62876 disadvantages=e6f38743 artifacts=11e6107d solution_id=ce8b3228 uses_solution_ids=461ebb95 -->
+
+**Name:** Exact String Replacement (Claude Edit Tool Format)
+
+**Description:** Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use.
+
+**Advantages:** The format the Claude models are used with in Claude Code, so it needs no format teaching; output is only the changed lines, so it is the cheapest in output tokens on large files; the unique-match rule refuses a wrong place instead of editing it. Measured on real past edits of this repository (file_edit_apply) it passed every case where the one-call file edit missed two; the numbers are in the results log.
+
+**Disadvantages:** One attempt plus one retry with no tool loop; an old_string that is not unique or not exact is refused, not guessed (Aider's flexible matching, which fast_edit vendors, would recover some of these); the model must copy old_string exactly, so an edit that rewrites most of a short file costs more output than a whole-file rewrite.
+
+**Artifacts:**
+- [hubofhubs/world/tools/file_editing/str_replace_edit.py](str_replace_edit.py)
+- [hubofhubs/world/tools/file_editing/str_replace_format.py](str_replace_format.py)
+
+**Solution id:** [edit-files-as-asked](#edit-files-as-asked) (Edit files as asked)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+- [call-a-vendors-model](../../model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### edit-files-as-asked:claude_code_edit
+
+<!-- esoi-base: name=f26caf40 description=eccbb51a advantages=f552d828 disadvantages=a38a8f0d artifacts=a9c955b5 solution_id=ce8b3228 uses_solution_ids=258a2881 -->
+
+**Name:** Claude Code Read and Edit Tools
+
+**Description:** One headless Claude Code session in the file's folder, allowed only its own Read and Edit tools (the tool format the model is trained on), on the subscription login with no key.
+
+**Advantages:** The model's own trained edit tool with its read-before-edit rule and its own recovery loop; passed every real past edit of file_edit_apply and every HumanEval case.
+
+**Disadvantages:** An agent session for one edit: millions of input tokens (mostly cache reads) for a handful of edits, about fourteen times the cost of the one-call arms in the results log, and the slowest per edit of the passing arms; it is the harness cost this solution exists to avoid, kept as the upper reference. Kept as a comparison in the evaluation folder, not hub code.
+
+**Artifacts:**
+- [evaluation/file_edit_apply/impls/claude_code_edit.py](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py)
+
+**Solution id:** [edit-files-as-asked](#edit-files-as-asked) (Edit files as asked)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### edit-files-as-asked:udiff
+
+<!-- esoi-base: name=362c80cc description=60d018ba advantages=bf37db96 disadvantages=8d088fda artifacts=b18d5b53 solution_id=ce8b3228 uses_solution_ids=461ebb95 -->
+
+**Name:** Unified Diff (Aider Format)
+
+**Description:** One model call answered as a unified diff without line numbers (Aider's udiff format), each hunk found in the file by its context and removed lines and applied in-process, with one retry that shows the failure.
+
+**Advantages:** Aider measured this format making GPT-4 Turbo about three times less lazy than SEARCH/REPLACE blocks (aider.chat/docs/unified-diffs.html); short output.
+
+**Disadvantages:** On Claude's fast tier it did worst of the measured arms on real edits (file_edit_apply), because models copy the context lines inexactly and the hunk is then not found; Aider's own applier is more forgiving than this small one. Kept as a comparison in the evaluation folder, not hub code.
+
+**Artifacts:**
+- [evaluation/file_edit_apply/impls/udiff.py](../../../../evaluation/file_edit_apply/impls/udiff.py)
+- [evaluation/file_edit_apply/one_call.py](../../../../evaluation/file_edit_apply/one_call.py)
+
+**Solution id:** [edit-files-as-asked](#edit-files-as-asked) (Edit files as asked)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+- [call-a-vendors-model](../../model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### edit-files-as-asked:apply_patch
+
+<!-- esoi-base: name=e352fbbe description=6824927b advantages=7ed1ad9d disadvantages=e5ab7fe4 solution_id=ce8b3228 -->
+
+**Name:** Codex apply_patch Format (not built)
+
+**Description:** Would answer in OpenAI Codex's apply_patch envelope (Begin Patch, Update File, context and +/- lines, End Patch; Apache-2.0 in the openai/codex repository) and apply it with Codex's own parser.
+
+**Advantages:** The format the GPT models are trained on; the right arm for an OpenAI model, under the rule that a model keeps its trained tool format.
+
+**Disadvantages:** Not built and not measured: the measuring machine drives Claude models, which are not trained on it, so it would need the model gateway and a GPT tier, and the parser is a Rust program in the Codex repository; it is the candidate to build when an OpenAI tier edits files.
+
+**Solution id:** [edit-files-as-asked](#edit-files-as-asked) (Edit files as asked)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### Metric for Edit files as asked
 
-<!-- esoi-base: purpose=a4549681 limitations=13fd8892 cascading_conditionals=652c1745 formula=df28d84c cascading_conditionals_when=22ba423a solution_ids=ce8b3228 measuring_solution_ids=ef2fb41b ideal_ids=38294d4e command=ce2f0d65 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: purpose=27f56ee4 limitations=13fd8892 cascading_conditionals=652c1745 formula=df28d84c cascading_conditionals_when=22ba423a solution_ids=ce8b3228 measuring_solution_ids=ef2fb41b ideal_ids=38294d4e command=f7d0db51 parent_metric_ids=dccdef10 -->
 
 **Metric id:** metric-file-editing · **Measures:** [edit-files-as-asked](#edit-files-as-asked)
 
@@ -148,7 +238,7 @@
 > - **public-evidence** ([public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence))
 > - **when-metrics-are-run** ([when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run))
 
-**Purpose:** Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets). Cannot see: Does not see unrequested changes to other files, and public problems may be known to the model.
+**Purpose:** Cases passed over single-file coding edits, with calls, tokens and cost. The authoritative score is the balanced score of [balance.file_edit_goals] in esoi.toml (pass rate with cost per case and seconds per case, stated weights and budgets). A second case set, file_edit_apply (17 real past single-file edits of this repository, each a written instruction and the file the commit produced, passed when the file equals it; balance fixed in [balance.file_edit_apply]), measures applying a stated edit correctly in each edit format, and its arms are also run on the first set. Cannot see: Does not see unrequested changes to other files, and public problems may be known to the model.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
@@ -179,7 +269,7 @@
 **Ideal ids:**
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
 
-**Command:** esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl none
+**Command:** esoi run file_edit_goals --impl fast_edit; esoi run file_edit_goals --impl none; esoi run file_edit_apply --impl fast_edit; esoi run file_edit_apply --impl str_replace; esoi run file_edit_apply --impl udiff; esoi run file_edit_apply --impl claude_code_edit; esoi run file_edit_apply --impl none
 
 **Parent metric ids:**
 - [metric-the-tools](../../SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools)

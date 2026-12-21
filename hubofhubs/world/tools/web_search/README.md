@@ -20,6 +20,7 @@ Part of [The Tools](../README.md)
   - **[Every product wires its own tools](../SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
 - **Ideals:**
   - **[Swappable parts](../../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Uses:** [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md)
 - **Used by:** [Bring in public science](../../SPECS.md#bring-in-public-science), [Keep recommendations current](../../learning/README.md), [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
 - **Selected implementation:** **[Gemini Grounding](SPECS.md#search-the-webgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
@@ -30,14 +31,19 @@ Part of [The Tools](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+- Implemented by: [`evaluation/lookup_answer/impls/claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py), [`evaluation/lookup_answer/impls/searxng_builtin.py`](../../../../evaluation/lookup_answer/impls/searxng_builtin.py), [`evaluation/lookup_answer/impls/searxng_trafilatura.py`](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py), [`evaluation/lookup_answer/pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 256 more
 
 ### Top implementations of Search the web
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 | selected |
-| 2 | Provider-Native Search (`provider`) | 30% (12 of 40 cases) | $0.0001 |  |
+| 1 | Claude Code Login Search (`claude_login`) | 98% (39 of 40 cases) | 1.0 calls |  |
+| 2 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 | selected |
+| 3 | SearXNG Metasearch (`searxng`) | 72% (29 of 40 cases) | 1.4 calls |  |
+
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+
+1 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -53,10 +59,16 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[SearXNG Metasearch](SPECS.md#search-the-websearxng)** | `search-the-web:searxng` | Searches a self-hosted SearXNG instance by base url. | [`backends.py`](backends.py) |  | none |
 | **[Serper Google Search](SPECS.md#search-the-webserper)** | `search-the-web:serper` | Searches the Serper API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  | none |
 | **[Tavily Search API](SPECS.md#search-the-webtavily)** | `search-the-web:tavily` | Searches the Tavily API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  | none |
+| **[Crawl4AI Page Reading (not built)](SPECS.md#search-the-webcrawl4ai)** | `search-the-web:crawl4ai` | Would read the top hits with Crawl4AI (Apache-2.0, 89k stars), a browser-driven crawler that returns clean markdown, instead of the plain page fetch and extractor. | no code yet |  | none |
+| **[GPT Researcher and STORM Research Agents (not built)](SPECS.md#search-the-webgpt_researcher)** | `search-the-web:gpt_researcher` | Would hand the question to an open-source research agent (GPT Researcher, Apache-2.0; STORM, MIT) that plans queries, reads many pages and writes a cited report. | no code yet |  | none |
+| **[Firecrawl Scrape and Search (not built)](SPECS.md#search-the-webfirecrawl)** | `search-the-web:firecrawl` | Would search and scrape through a self-hosted Firecrawl (AGPL-3.0 core) or its hosted service. | no code yet |  | none |
+| **[Claude Code Login Web Tools, Answer with Sources](SPECS.md#search-the-webclaude_web)** | `search-the-web:claude_web` | One headless Claude Code call allowed only WebSearch and WebFetch, asked to answer a factual question and list the pages it relied on (the answer in direct_answer, the pages as hits); no key, on the Claude login. | [`claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md) |
+| **[SearXNG, Page Fetch, Trafilatura, Answer](SPECS.md#search-the-websearxng_trafilatura)** | `search-the-web:searxng_trafilatura` | Searches a self-hosted SearXNG, reads the top three pages with the hub's page fetcher, takes the main text with trafilatura (Apache-2.0), keeps the passages that bear on the question and has one model call answer with the pages it relied on. | [`pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md) |
+| **[SearXNG, Page Fetch, Built-in Extractor, Answer](SPECS.md#search-the-websearxng_builtin)** | `search-the-web:searxng_builtin` | The same pipeline as SearXNG, Page Fetch, Trafilatura, Answer with the hub's standard-library extractor, which the hub falls back to when trafilatura is not installed. | [`pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md) |
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `gemini`, 32 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `claude_login`, 39 of 40 cases)
 
 ## Where to go next
 

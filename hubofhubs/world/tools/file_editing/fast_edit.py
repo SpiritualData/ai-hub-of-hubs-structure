@@ -67,6 +67,7 @@ from hubofhubs.world.tools.file_editing.editblock import (
 from hubofhubs.self.assembler import arm_needs as needs
 from hubofhubs.world.model_plumbing.vendor_model_caller.interface import ModelCalling
 from hubofhubs.world.model_plumbing.model_tier_chooser.interface import TierSelection
+from hubofhubs.world.tools.file_editing import str_replace_format
 from hubofhubs.world.tools.file_editing.folder_writer import FolderWriter
 from hubofhubs.world.model_plumbing.model_tier_chooser.tier_registry import TierRegistry
 
@@ -197,6 +198,9 @@ class FastEditConfig:
     # one is right here, because rung 2 of the ladder (the full deep runner) is a better use of
     # the next attempt than a third argument with the same model.
     max_retries: int = 1
+    # "" chooses the format by file size (whole file or SEARCH/REPLACE blocks); "str_replace" fixes the exact string replacement format of Claude Code's Edit tool
+    # (``str_replace_format``), which ``StrReplaceEditRunner`` sets.
+    edit_format: str = ""
 
 
 @implementation("edit-files-as-asked", "fast_edit")
@@ -288,6 +292,8 @@ class FastEditRunner(DeepRunnerBase):
         One call emits one format, so the decision is per call rather than per file, and the
         largest file is what sets the risk: rewriting it whole is what would be expensive.
         """
+        if self.config.edit_format:
+            return self.config.edit_format
         biggest = max((c.count("\n") + 1 for _, c in targets), default=0)
         return "whole" if biggest <= self.config.whole_file_max_lines else "search_replace"
 
@@ -330,6 +336,17 @@ class FastEditRunner(DeepRunnerBase):
         edited: List[str] = []
         failures: List[str] = []
         diffs: Dict[str, str] = {}
+
+        if fmt == str_replace_format.FORMAT:
+            changed, failures = str_replace_format.apply_edits(response, allowed)
+            for path, new_content in changed.items():
+                result = self.writer.write_file(path, new_content)
+                if result.ok:
+                    edited.append(path)
+                    diffs[path] = _diff_snippet(path, allowed[path], new_content)
+                else:
+                    failures.append(f"Write to {path!r} was refused: {result.error}")
+            return edited, failures, diffs
 
         if fmt == "whole":
             blocks = list(find_whole_file_blocks(response, DEFAULT_FENCE, list(allowed)))
@@ -457,7 +474,7 @@ class FastEditRunner(DeepRunnerBase):
                  files=[p for p, _ in targets], edit_format=fmt)
 
             run_model = model or self.registry.resolve_tier(self.config.tier)
-            system = WHOLE_FILE_SYSTEM if fmt == "whole" else SEARCH_REPLACE_SYSTEM
+            system = {"whole": WHOLE_FILE_SYSTEM, str_replace_format.FORMAT: str_replace_format.SYSTEM}.get(fmt, SEARCH_REPLACE_SYSTEM)
             feedback: Optional[str] = None
             tokens = 0
             failures: List[str] = []

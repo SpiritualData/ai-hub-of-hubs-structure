@@ -1,0 +1,229 @@
+[
+ {
+  "id": "simpleqa-0267",
+  "area": "TV shows",
+  "question": "What was Conrad Schintz's dog's full name on Dimension 20's Mentopolis?",
+  "gold_urls": [
+   "https://dimension20.fandom.com/wiki/Justin_Fication",
+   "https://dimension20.fandom.com/wiki/Conrad_Schintz",
+   "https://tvtropes.org/pmwiki/pmwiki.php/Characters/Dimension20Mentopolis"
+  ],
+  "answer": "Justin Fication"
+ },
+ {
+  "id": "simpleqa-0336",
+  "area": "Art",
+  "question": "Which architect was tasked with finishing the chapel in the newly built Papal apartment when its construction remained incomplete after Pope Paul IV moved in, in October 1556?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Pirro_Ligorio",
+   "https://library.brown.edu/projects/rome/people/0139/"
+  ],
+  "answer": "Pirro Ligorio"
+ },
+ {
+  "id": "simpleqa-0346",
+  "area": "Other",
+  "question": "What was the name of the indoor scrambler ride themed around the Battle of Hastings that was an opening day attraction when Busch Gardens, The Old Country in Williamsburg, Virginia, first opened in 1975?",
+  "gold_urls": [
+   "https://www.themeparkbrochures.net/busch-gardens-the-old-country-map-and-brochure/\n\nhttps://enchantedlaboratory.com/history/\n\nhttps://coasterpedia.net/wiki/Le_Catapult",
+   "https://enchantedlaboratory.com/history/#:~:text=Busch%20Gardens%2C%20The%20Old%20Country,according%20to%20the%20park%20map.",
+   "https://coasterpedia.net/wiki/Le_Catapult",
+   "https://bgwmemories.com/tag/busch-gardens-history/"
+  ],
+  "answer": "The Catapult"
+ },
+ {
+  "id": "simpleqa-0360",
+  "area": "Sports",
+  "question": "Into which Hall of Fame was Zippo Pine Bar inducted in 1992?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Zippo_Pine_Bar",
+   "https://en.wikipedia.org/wiki/Zippo_Pine_Bar#:~:text=He%20was%20the%201972%20AQHA,Bit%20Association%20Hall%20of%20Fame.",
+   "http://www.barnmice.com/profiles/blogs/zippo-pine-bar-a-quarter-horse-history",
+   "https://www.aceofclubsquarterhorses.com/horses_d.asp?HiD=2541&id=refs"
+  ],
+  "answer": "National Snaffle Bit Association"
+ },
+ {
+  "id": "simpleqa-0599",
+  "area": "Other",
+  "question": "Who received an honorable mention at the 1996 Frank and Brennie Morgan Prize for Outstanding Research in Mathematics by an Undergraduate Student?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Morgan_Prize",
+   "https://news.mit.edu/1996/awards5-1120",
+   "https://maa.org/morgan-prize/"
+  ],
+  "answer": "Lenhard Ng"
+ },
+ {
+  "id": "simpleqa-0650",
+  "area": "Science and technology",
+  "question": "Who won the Kalinga Prize for the Popularization of Science in 1969?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Kalinga_Prize",
+   "https://www.unesco.org/en/prizes/popularization-science/laureates",
+   "http://www.kalingafoundationtrust.com/website/kalinga-prize-for-the-popularization-of-science.htm"
+  ],
+  "answer": "Konrad Lorenz"
+ },
+ {
+  "id": "simpleqa-0871",
+  "area": "Sports",
+  "question": "How many assists did Kostas Tsimikas have across all competitions in the 2021-2022 season?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/2021%E2%80%9322_Liverpool_F.C._season#Assists",
+   "https://www.transfermarkt.co.uk/konstantinos-tsimikas/leistungsdaten/spieler/338070/plus/0?saison=2021",
+   "https://lfchistory.net/Players/Player/Profile/1372",
+   "https://www.footballdatabase.eu/en/player/details/243380-konstantinos-tsimikas"
+  ],
+  "answer": "6"
+ },
+ {
+  "id": "simpleqa-0886",
+  "area": "Science and technology",
+  "question": "What is the surname of the individual who won the Gibson-Fawcett Award in 2018?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Gibson-Fawcett_Award#:~:text=2018,Silvia%20Vignolini",
+   "https://en.wikipedia.org/wiki/Gibson-Fawcett_Award",
+   "https://www.rsc.org/news-events/articles/2018/may/prizes-and-awards-2018/",
+   "https://www.ch.cam.ac.uk/news/royal-society-chemistry-honours-three-researchers"
+  ],
+  "answer": "Vignolini"
+ },
+ {
+  "id": "simpleqa-0961",
+  "area": "Science and technology",
+  "question": "What is the first name and surname of the food scientist who received the first IFT Industrial Scientist Award in 1994?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/IFT_Industrial_Scientist_Award",
+   "https://web.archive.org/web/20100102091005/http://members.ift.org:80/IFT/Awards/AchievmentAwards/AwardWinners/pastawardwinners.htm"
+  ],
+  "answer": "Aaron Brody"
+ },
+ {
+  "id": "simpleqa-1303",
+  "area": "Other",
+  "question": "In August 2012, what was the address of the First Church of Christ, Scientist that W. V. Grant purchased?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/W._V._Grant#Tax_evasion",
+   "https://en.wikipedia.org/wiki/W._V._Grant",
+   "https://www.dallasobserver.com/news/the-best-of-dallas-worst-televangelists-10367465",
+   "https://preservationdallas.org/location/first-church-of-christ-scientist-eagles-nest-1508-cadiz-st-downtown"
+  ],
+  "answer": "1508 Cadiz Street, Dallas, TX, 75201"
+ },
+ {
+  "id": "simpleqa-1310",
+  "area": "Art",
+  "question": "Adil Hussain was the artistic director and trainer of which organization from 2004 to 2007?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Adil_Hussain",
+   "https://in.bookmyshow.com/person/adil-hussain/30788#:",
+   "https://en.wikipedia.org/wiki/en:Adil_Hussain?variant=zh-tw",
+   "https://www.tring.co.in/popular-celebrities/adil-hussain"
+  ],
+  "answer": "Society for Artists and Performers"
+ },
+ {
+  "id": "simpleqa-1502",
+  "area": "Art",
+  "question": "In which year did Dina Nath Walli (an Indian watercolor artist and poet from Srinagar city) return to Srinagar, where he concentrated on landscape painting in watercolors?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Dina_Nath_Walli",
+   "https://en.wikipedia.org/wiki/Dina_Nath_Walli#:~:text=In%201936%2C%20he%20returned%20to,landscape%20painting%20in%20water%20colours.",
+   "http://m.koausa.org/dnwalli/index.html",
+   "https://en.wikipedia-on-ipfs.org/wiki/Dina_Nath_Walli"
+  ],
+  "answer": "1936"
+ },
+ {
+  "id": "simpleqa-1526",
+  "area": "Politics",
+  "question": "In 1992, with whom did Monica Lewinsky have a five-year affair?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Monica_Lewinsky",
+   "https://en.wikipedia.org/wiki/Monica_Lewinsky#:~:text=Following%20her%20high%20school%20graduation,former%20high%20school%20drama%20instructor.",
+   "https://kids.kiddle.co/Monica_Lewinsky",
+   "https://www.washingtonpost.com/wp-srv/politics/special/clinton/stories/drama012898.htm"
+  ],
+  "answer": " Andy Bleiler"
+ },
+ {
+  "id": "simpleqa-1717",
+  "area": "Other",
+  "question": "How many people were killed when a tractor-trolley returning from a temple fell into a pond in Kanpur on October 2, 2022?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/2022_in_India",
+   "https://en.wikipedia.org/wiki/2022_Kanpur_road_accident",
+   "https://www.indiatoday.in/india/story/kanpur-road-accident-cm-yogi-meets-survivors-uttar-pradesh-2007448-2022-10-02",
+   "https://www.newindianexpress.com/nation/2022/Oct/01/27devotees-returning-after-mundan-ceremony-killed-in-road-mishap-in-ups-kanpur-2503992.html"
+  ],
+  "answer": "27"
+ },
+ {
+  "id": "simpleqa-1819",
+  "area": "Science and technology",
+  "question": "What is the surname of the individual who won the Perkin Medal, an award given annually by the Society of Chemical Industry (American Section) to a scientist residing in America for an \"innovation in applied chemistry resulting in outstanding commercial development,\" in 1918?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Perkin_Medal#:~:text=1918%20Auguste%20J.%20Rossi",
+   "https://en.wikipedia.org/wiki/Perkin_Medal",
+   "https://www.soci.org/awards/past-recipients/perkin-medal"
+  ],
+  "answer": "Rossi"
+ },
+ {
+  "id": "simpleqa-1880",
+  "area": "Geography",
+  "question": "What year was the municipality of Paya, Boyac\u00e1, Colombia, founded?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Paya,_Boyac%C3%A1",
+   "https://en.wikipedia.org/wiki/Paya,_Boyac%C3%A1#:~:text=Before%20the%20Spanish%20conquest%20in,founded%20on%20September%2014%2C%201600.",
+   "https://www.wikidata.org/wiki/Q2022761"
+  ],
+  "answer": "1600"
+ },
+ {
+  "id": "simpleqa-1882",
+  "area": "Science and technology",
+  "question": "What is the name of the astronomer who discovered 86 Semele?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/86_Semele",
+   "https://thesolarsystem.fandom.com/wiki/86_Semele",
+   "https://www.minorplanetcenter.net/iau/lists/NumberedMPs000001.html"
+  ],
+  "answer": "Friedrich Tietjen"
+ },
+ {
+  "id": "simpleqa-1971",
+  "area": "Geography",
+  "question": "What is the list entry name for the National Heritage List entry number 1090695 in Stonehouse, Stroud, Gloucestershire?",
+  "gold_urls": [
+   "https://historicengland.org.uk/listing/the-list/list-entry/1090695?section=official-list-entry",
+   "https://historicengland.org.uk/listing/the-list/list-entry/1090695",
+   "https://britishlistedbuildings.co.uk/101090695-bede-cottage-stonehouse"
+  ],
+  "answer": "Bede Cottage"
+ },
+ {
+  "id": "simpleqa-1989",
+  "area": "History",
+  "question": "How many days was school out after the fire in 1961 at Tomball High School in Harris County, Texas?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/Tomball_High_School",
+   "https://ths.tomballisd.net/our-school#:~:text=School%20was%20dismissed%20for%20four,could%20complete%20the%20school%20year.&text=By%201974%2C%20students%20began%20attending,which%20later%20became%20Quinn%20Road."
+  ],
+  "answer": "four days"
+ },
+ {
+  "id": "simpleqa-2032",
+  "area": "Science and technology",
+  "question": "Who was awarded the IEEE/RSE James Clerk Maxwell Medal in 2021?",
+  "gold_urls": [
+   "https://en.wikipedia.org/wiki/IEEE_Frank_Rosenblatt_Award",
+   "https://en.wikipedia.org/wiki/IEEE/RSE_James_Clerk_Maxwell_Medal",
+   "https://rse.org.uk/funding-collaboration/ieee-rse-james-clerk-maxwell-medal/",
+   "https://ias.hkust.edu.hk/news-media/news/prof-evelyn-hu-receives-the-2021-ieeerse-james-clerk-maxwell-medal"
+  ],
+  "answer": "Evelyn Lynn Hu"
+ }
+]

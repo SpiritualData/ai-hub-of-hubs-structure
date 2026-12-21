@@ -33,14 +33,17 @@ Part of [The Tools](../README.md)
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 255 more
 
 ### Top implementations of Edit files as asked
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
 | 1 | One-Call File Edit (`fast_edit`) | score 0.99 (30 of 30 cases) | $0.0005 | selected |
-| 2 | `none` | score 0.30 (0 of 30 cases) | n/a |  |
+| 2 | Exact String Replacement (Claude Edit Tool Format) (`str_replace`) | score 0.99 (30 of 30 cases) | $0.0005 |  |
+| 3 | Unified Diff (Aider Format) (`udiff`) | score 0.98 (30 of 30 cases) | $0.0007 |  |
+
+2 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-edit-files-as-asked)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -50,6 +53,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[One-Call File Edit](SPECS.md#edit-files-as-askedfast_edit)** | `edit-files-as-asked:fast_edit` | Lands a bounded file edit in one model call, using the context already gathered. | [`fast_edit.py`](fast_edit.py) | selected | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md) |
+| **[Exact String Replacement (Claude Edit Tool Format)](SPECS.md#edit-files-as-askedstr_replace)** | `edit-files-as-asked:str_replace` | Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use. | [`str_replace_edit.py`](str_replace_edit.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md) |
+| **[Claude Code Read and Edit Tools](SPECS.md#edit-files-as-askedclaude_code_edit)** | `edit-files-as-asked:claude_code_edit` | One headless Claude Code session in the file's folder, allowed only its own Read and Edit tools (the tool format the model is trained on), on the subscription login with no key. | [`claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md) |
+| **[Unified Diff (Aider Format)](SPECS.md#edit-files-as-askedudiff)** | `edit-files-as-asked:udiff` | One model call answered as a unified diff without line numbers (Aider's udiff format), each hunk found in the file by its context and removed lines and applied in-process, with one retry that shows the failure. | [`udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py) |  | [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../../model_plumbing/vendor_model_caller/README.md) |
+| **[Codex apply_patch Format (not built)](SPECS.md#edit-files-as-askedapply_patch)** | `edit-files-as-asked:apply_patch` | Would answer in OpenAI Codex's apply_patch envelope (Begin Patch, Update File, context and +/- lines, End Patch; Apache-2.0 in the openai/codex repository) and apply it with Codex's own parser. | no code yet |  | none |
 
 ## Metrics
 

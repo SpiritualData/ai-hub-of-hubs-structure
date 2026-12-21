@@ -8,9 +8,9 @@
 
 ### search-the-web
 
-<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=77449024 problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=a9cbbe29 interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
+<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=77449024 problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=d718eae2 interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
 
-> Chosen now: [Gemini Grounding](#search-the-webgemini) (it is the one selected and the metric determines it best, 32 of 40 cases).
+> Chosen now: [Gemini Grounding](#search-the-webgemini) (it is the one selected). [Claude Code Login Search](#search-the-webclaude_login) is a challenger at whole.
 
 **Name:** Search the web
 
@@ -76,6 +76,12 @@
 - [searxng](#search-the-websearxng) (SearXNG Metasearch)
 - [serper](#search-the-webserper) (Serper Google Search)
 - [tavily](#search-the-webtavily) (Tavily Search API)
+- [claude_web](#search-the-webclaude_web) (Claude Code Login Web Tools, Answer with Sources)
+- [searxng_trafilatura](#search-the-websearxng_trafilatura) (SearXNG, Page Fetch, Trafilatura, Answer)
+- [searxng_builtin](#search-the-websearxng_builtin) (SearXNG, Page Fetch, Built-in Extractor, Answer)
+- [crawl4ai](#search-the-webcrawl4ai) (Crawl4AI Page Reading (not built))
+- [gpt_researcher](#search-the-webgpt_researcher) (GPT Researcher and STORM Research Agents (not built))
+- [firecrawl](#search-the-webfirecrawl) (Firecrawl Scrape and Search (not built))
 
 **Interface name:** SearchBackend
 
@@ -167,7 +173,7 @@
 
 ### search-the-web:searxng
 
-<!-- esoi-base: name=f40bc02c description=9d4c7e3e advantages=1635f0cf disadvantages=5d9d7fe6 artifacts=e271935f solution_id=a95d326d -->
+<!-- esoi-base: name=f40bc02c description=9d4c7e3e advantages=1635f0cf disadvantages=804cad98 artifacts=e271935f solution_id=a95d326d -->
 
 **Name:** SearXNG Metasearch
 
@@ -175,7 +181,7 @@
 
 **Advantages:** Open source and self-hosted, no per-query fee.
 
-**Disadvantages:** Needs an instance to run and keep; no run is recorded yet.
+**Disadvantages:** Needs an instance to run and keep; its engines throttle bursts (a full question set returned almost nothing from the default engines until bing, brave, google, yahoo, mojeek and startpage were enabled); on the top-five source check (2026-12-21) it landed in the Gemini arm's range with no key.
 
 **Artifacts:**
 - [hubofhubs/world/tools/web_search/backends.py](backends.py)
@@ -222,11 +228,129 @@
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
+### search-the-web:crawl4ai
+
+<!-- esoi-base: name=3d44fa90 description=87b73df5 advantages=d270df8e disadvantages=9b3f7c82 solution_id=a95d326d -->
+
+**Name:** Crawl4AI Page Reading (not built)
+
+**Description:** Would read the top hits with Crawl4AI (Apache-2.0, 89k stars), a browser-driven crawler that returns clean markdown, instead of the plain page fetch and extractor.
+
+**Advantages:** Renders pages that need JavaScript, which the plain fetch cannot read.
+
+**Disadvantages:** Not built: it needs a browser install per machine and reads pages, not a search; no published accuracy number; the plain fetch with trafilatura is the arm measured. Recorded 2026-12-21 (inv-2026-12-21-open-source-web-lookup-tools).
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
+
+### search-the-web:gpt_researcher
+
+<!-- esoi-base: name=c3a6b6ab description=d86fc5e2 advantages=20a68bd0 disadvantages=f4113214 solution_id=a95d326d -->
+
+**Name:** GPT Researcher and STORM Research Agents (not built)
+
+**Description:** Would hand the question to an open-source research agent (GPT Researcher, Apache-2.0; STORM, MIT) that plans queries, reads many pages and writes a cited report.
+
+**Advantages:** Published research-report agents with citations.
+
+**Disadvantages:** Not built: both need a paid LLM key and a search key by default, which the hub's rule (a subscription login only) does not allow, and their model layer is not the hub's; Claude Code's own search and fetch session (claude_web) already is a research agent on the login. Recorded 2026-12-21.
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
+
+### search-the-web:firecrawl
+
+<!-- esoi-base: name=c25e3764 description=63867cc9 advantages=5f47273e disadvantages=8428da85 solution_id=a95d326d -->
+
+**Name:** Firecrawl Scrape and Search (not built)
+
+**Description:** Would search and scrape through a self-hosted Firecrawl (AGPL-3.0 core) or its hosted service.
+
+**Advantages:** One call from query to clean markdown with crawling.
+
+**Disadvantages:** Not built: hosted use needs an account and credits (1,000 a month free at the time read), self-hosting is a multi-service AGPL stack for what SearXNG and the page fetch already do. Recorded 2026-12-21.
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
+
+### search-the-web:claude_web
+
+<!-- esoi-base: name=0919eb6c description=3d2175f9 advantages=db878070 disadvantages=fb84e495 artifacts=c5e5a20b solution_id=a95d326d uses_solution_ids=258a2881 -->
+
+**Name:** Claude Code Login Web Tools, Answer with Sources
+
+**Description:** One headless Claude Code call allowed only WebSearch and WebFetch, asked to answer a factual question and list the pages it relied on (the answer in direct_answer, the pages as hits); no key, on the Claude login.
+
+**Advantages:** Reads the pages itself and answers in one process; the highest accuracy of the answer arms measured on lookup_answer (fast tier, 2026-12-21).
+
+**Disadvantages:** Dearest and slowest of the answer arms by far (millions of input tokens, mostly cache reads, for the question set; the figures are in the results log); counted against the login's usage limit; the pages it cites are the model's report. Evaluation arm, not yet hub code beyond the search arm claude_login.
+
+**Artifacts:**
+- [evaluation/lookup_answer/impls/claude_web.py](../../../../evaluation/lookup_answer/impls/claude_web.py)
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### search-the-web:searxng_trafilatura
+
+<!-- esoi-base: name=935204f3 description=bffb9cd2 advantages=8e7a7f8f disadvantages=223c9419 artifacts=f8cfab82 solution_id=a95d326d uses_solution_ids=258a2881 -->
+
+**Name:** SearXNG, Page Fetch, Trafilatura, Answer
+
+**Description:** Searches a self-hosted SearXNG, reads the top three pages with the hub's page fetcher, takes the main text with trafilatura (Apache-2.0), keeps the passages that bear on the question and has one model call answer with the pages it relied on.
+
+**Advantages:** Open source from end to end (SearXNG is AGPL-3.0 run as a service, trafilatura Apache-2.0), no key, a fraction of a cent per question; trafilatura leads the published extraction benchmarks (ScrapingHub article extraction benchmark).
+
+**Disadvantages:** Answered one question fewer than the stdlib extractor on lookup_answer, which is inside the noise of the case set; needs a SearXNG instance whose upstream engines throttle a burst of queries.
+
+**Artifacts:**
+- [evaluation/lookup_answer/pipeline.py](../../../../evaluation/lookup_answer/pipeline.py)
+- [evaluation/lookup_answer/impls/searxng_trafilatura.py](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py)
+- [hubofhubs/world/tools/web_search/page_extract.py](page_extract.py)
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### search-the-web:searxng_builtin
+
+<!-- esoi-base: name=ecaea3e7 description=3439f567 advantages=f6f4fc06 disadvantages=9d9270e7 artifacts=968c4c5a solution_id=a95d326d uses_solution_ids=258a2881 -->
+
+**Name:** SearXNG, Page Fetch, Built-in Extractor, Answer
+
+**Description:** The same pipeline as SearXNG, Page Fetch, Trafilatura, Answer with the hub's standard-library extractor, which the hub falls back to when trafilatura is not installed.
+
+**Advantages:** Needs no library beyond httpx; the best balanced score of the three answer arms on lookup_answer (2026-12-21), at a fraction of a cent and a few seconds per question.
+
+**Disadvantages:** Its accuracy is below the Claude web session's, a difference the metric's balance outweighs with cost and time but that this case set cannot separate.
+
+**Artifacts:**
+- [evaluation/lookup_answer/pipeline.py](../../../../evaluation/lookup_answer/pipeline.py)
+- [evaluation/lookup_answer/impls/searxng_builtin.py](../../../../evaluation/lookup_answer/impls/searxng_builtin.py)
+- [hubofhubs/world/tools/web_search/page_extract.py](page_extract.py)
+
+**Solution id:** [search-the-web](#search-the-web) (Search the web)
+
+**Uses solution ids:**
+- [choose-a-model-for-each-tier](../../model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
 ## Metrics
 
 ### Metric for Search the web
 
-<!-- esoi-base: purpose=b86aa681 limitations=13fd8892 cascading_conditionals=b3a71d4b formula=9d49b0e4 cascading_conditionals_when=0ae5813e solution_ids=a95d326d measuring_solution_ids=b3bcafd0 ideal_ids=f52f1be1 command=3bb7ea36 parent_metric_ids=e8d06384 -->
+<!-- esoi-base: purpose=3901efcd limitations=13fd8892 cascading_conditionals=b3a71d4b formula=9d49b0e4 cascading_conditionals_when=0ae5813e solution_ids=a95d326d measuring_solution_ids=b3bcafd0 ideal_ids=f52f1be1 command=3044eaeb parent_metric_ids=e8d06384 -->
 
 **Metric id:** metric-web-search · **Measures:** [search-the-web](#search-the-web)
 
@@ -239,7 +363,7 @@
 > - **resource-metering** ([resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering))
 > - **when-metrics-are-run** ([when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run))
 
-**Purpose:** Cases passed over SimpleQA questions against their named source pages. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
+**Purpose:** Cases passed over SimpleQA questions against their named source pages. A second case set, lookup_answer (the first 20 of those questions answered end to end: the answer must contain the gold answer and cite a gold source; balance fixed in [balance.lookup_answer]), measures the arms that read pages and answer. Cannot see: A right site can still be the wrong page, and answers on sources the dataset does not list are missed.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
@@ -267,7 +391,7 @@
 **Ideal ids:**
 - [HI4](../../../SPECS.md#hi4) (Swappable parts)
 
-**Command:** esoi run search_backend --impl gemini; esoi run search_backend --impl provider; esoi run search_backend --impl searxng; esoi run search_backend --impl brave; esoi run search_backend --impl serper; esoi run search_backend --impl tavily
+**Command:** esoi run search_backend --impl gemini; esoi run search_backend --impl provider; esoi run search_backend --impl searxng; esoi run search_backend --impl brave; esoi run search_backend --impl serper; esoi run search_backend --impl tavily; esoi run lookup_answer --impl claude_web; esoi run lookup_answer --impl searxng_trafilatura; esoi run lookup_answer --impl searxng_builtin; esoi run search_backend --impl searxng; esoi run search_backend --impl claude_login
 
 **Parent metric ids:**
 - [metric-the-world](../../../SPECS.md#metric-for-bring-in-the-outside-world)

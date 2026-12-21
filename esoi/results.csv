@@ -795,4 +795,19 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-21,read_certainty,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,861050ff,9cebf6f8,,none,none_passed=5/5; reads_passed=2/2
 2026-12-21,form_a_prompt,records_render,13,13,13/13,0/0,0,0,0,0.0,0.0,1.0,861050ff-dirty,9c2c34e6,,none,override_passed=1/1; parse_passed=3/3; refuse_passed=3/3; render_passed=5/5; supply_passed=1/1
 2026-12-21,rate_a_prompt_solution,checks_then_tier_one,9,9,9/9,0/0,0,0,0,0.0,0.1,0.9983,861050ff-dirty,d6b7ee0a,,none,badly-formed_passed=6/6; formed_passed=1/1; registered_passed=2/2
+2026-12-21,file_edit_apply,claude_code_edit,17,17,17/17,0/0,17,6314604,23210,0.6667,153.8,0.9186,518f5810,155b8c7b,,claude-haiku-5-5,
+2026-12-21,file_edit_apply,udiff,17,14,14/17,0/0,23,279320,40639,0.0709,173.0,0.8448,518f5810,155b8c7b,,claude-haiku-5-5,
+2026-12-21,file_edit_apply,fast_edit,17,15,15/17,0/0,17,222392,75540,0.0776,230.7,0.8769,518f5810-dirty,155b8c7b,,claude-haiku-5-5,
 2026-12-21,brief_a_worker_session,recorded_lines,34,34,34/34,0/0,0,0,0,0.0,1.7,0.9925,518f5810-dirty,8eb8aee7,,none,equals_passed=29/29; refused_passed=5/5
+2026-12-21,lookup_answer,claude_web,20,14,14/20,0/0,20,7544078,17437,0.941,295.3,0.6242,518f5810-dirty,91e9b6d8,,claude-haiku-5-5,
+2026-12-21,file_edit_goals,udiff,30,30,30/30,0/0,33,35747,27735,0.021,180.5,0.9839,79d7f373,01f923df,,claude-haiku-5-5,
+2026-12-21,file_edit_goals,claude_code_edit,30,30,30/30,0/0,30,14373726,54998,1.2199,356.1,0.9093,437d232f,01f923df,,claude-haiku-5-5,
+2026-12-21,search_backend,searxng,40,29,29/40,0/0,40,0,0,,40.4,,437d232f,0fb68e3d,,unknown,
+2026-12-21,lookup_answer,searxng_trafilatura,20,10,10/20,0/0,40,77813,3484,0.0173,107.2,0.6385,437d232f-dirty,91e9b6d8,,claude-haiku-5-5,
+2026-12-21,lookup_answer,searxng_builtin,20,11,11/20,0/0,40,88516,2822,0.0188,86.9,0.6749,437d232f-dirty,91e9b6d8,,claude-haiku-5-5,
+2026-12-21,file_edit_apply,str_replace,17,17,17/17,0/0,17,220549,15988,0.0521,72.5,0.9847,437d232f,155b8c7b,,claude-haiku-5-5,
+2026-12-21,file_edit_goals,str_replace,30,30,30/30,0/0,30,45212,13927,0.016,87.1,0.9919,437d232f,01f923df,,claude-haiku-5-5,
+2026-12-21,search_backend,claude_login,40,39,39/40,0/0,40,0,0,,514.4,,437d232f,0fb68e3d,,unknown,offline guard refused 1 attempted model call(s) (metered 40); declare the arm live (PAID = True) to call a model
+2026-12-21,file_edit_goals,fast_edit,30,30,30/30,0/0,30,48062,10530,0.0149,68.0,0.9936,437d232f-dirty,01f923df,,claude-haiku-5-5,
+2026-12-21,file_edit_apply,none,17,0,0/17,0/0,0,0,0,0.0,0.0,0.3,437d232f-dirty,155b8c7b,,none,forced past unsolved failures: the zero bound: it fails every case by design
+2026-12-21,lookup_answer,none,20,0,0/20,0/0,0,0,0,0.0,0.0,0.3,437d232f,91e9b6d8,,none,

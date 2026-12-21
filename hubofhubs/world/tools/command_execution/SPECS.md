@@ -8,7 +8,7 @@
 
 ### run-commands-safely
 
-<!-- esoi-base: name=8b241171 approach=d7bbcd0e purpose=6d96ae57 description=e169ee67 out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=fc68dddd inputs=ad6bdae5 outputs=a289c3bf effects=e772dc3b usage_notes=0513dd14 application_question=40025caa problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=71336d5b interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
+<!-- esoi-base: name=8b241171 approach=d7bbcd0e purpose=6d96ae57 description=e169ee67 out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=fc68dddd inputs=ad6bdae5 outputs=a289c3bf effects=e772dc3b usage_notes=0513dd14 application_question=40025caa problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=9c75ffc8 interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
 
 > Chosen now: [Bubblewrap Wrapper](#run-commands-safelybubblewrap_wrapper) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -66,6 +66,7 @@
 - [refusal_floor](#run-commands-safelyrefusal_floor) (Refusal Floor Alone)
 - [bubblewrap_wrapper](#run-commands-safelybubblewrap_wrapper) (Bubblewrap Wrapper)
 - [sandbox_runtime](#run-commands-safelysandbox_runtime) (Anthropic Sandbox Runtime (not built))
+- [openhands_runtime](#run-commands-safelyopenhands_runtime) (OpenHands Docker Runtime (not built))
 
 **Interface name:** CommandExecution
 
@@ -117,7 +118,7 @@
 
 ### run-commands-safely:sandbox_runtime
 
-<!-- esoi-base: name=0a2a609c description=05ca5a1d advantages=42fff1bc disadvantages=c738af78 solution_id=2d8ee40e -->
+<!-- esoi-base: name=0a2a609c description=05ca5a1d advantages=42fff1bc disadvantages=abf7adb4 solution_id=2d8ee40e -->
 
 **Name:** Anthropic Sandbox Runtime (not built)
 
@@ -125,7 +126,23 @@
 
 **Advantages:** Network confinement as well as files, and macOS support; the runtime is built for the same agents this hub drives. Not built: the metric has no network case yet.
 
-**Disadvantages:** Not built. Beta research preview; a Node program to install; the case set does not yet measure what it adds over the wrapper.
+**Disadvantages:** Not built. Beta research preview (npm @anthropic-ai/sandbox-runtime 0.0.84, Apache-2.0, checked 2026-12-21); on Linux it needs bubblewrap plus socat and ripgrep, and socat and ripgrep are not installed on the measuring machine; the case set has no network case yet, so what it adds over the wrapper could not be scored (investigation inv-2026-12-21-open-source-agent-harnesses-and-command-sandboxes).
+
+**Solution id:** [run-commands-safely](#run-commands-safely) (Run commands safely)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
+
+### run-commands-safely:openhands_runtime
+
+<!-- esoi-base: name=815dfaf5 description=54f26d19 advantages=13b50af3 disadvantages=fa8bfcfd solution_id=2d8ee40e -->
+
+**Name:** OpenHands Docker Runtime (not built)
+
+**Description:** Would run each command inside the OpenHands sandbox runtime (MIT), a Docker container per session with the workspace mounted, reached through its action server.
+
+**Advantages:** A full container boundary including processes and network, with a long public record as the runtime of an open-source coding agent.
+
+**Disadvantages:** Not built: it needs Docker and a container image per session and its action server protocol, far heavier than a process group with a wrapper for one command; the command metric (writes outside the folder, bounded output, refusals, a scratch folder) has no case that a container would win over the wrapper. Recorded 2026-12-21.
 
 **Solution id:** [run-commands-safely](#run-commands-safely) (Run commands safely)
 

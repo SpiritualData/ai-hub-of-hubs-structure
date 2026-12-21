@@ -28,7 +28,7 @@ Part of [The Tools](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 230 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 252 more
 
 ### Top implementations of Run commands safely
 
@@ -47,6 +47,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[Refusal Floor Alone](SPECS.md#run-commands-safelyrefusal_floor)** | `run-commands-safely:refusal_floor` | Runs the command with bash after a floor that refuses sudo, removing the disk or home folder, git push, shutdown, a download piped into a shell and any path word that leads outside the folder. | [`arms.py`](arms.py) |  | none |
 | **[Bubblewrap Wrapper](SPECS.md#run-commands-safelybubblewrap_wrapper)** | `run-commands-safely:bubblewrap_wrapper` | Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside. | [`arms.py`](arms.py) | selected | none |
 | **[Anthropic Sandbox Runtime (not built)](SPECS.md#run-commands-safelysandbox_runtime)** | `run-commands-safely:sandbox_runtime` | Would run the command under Anthropic's sandbox runtime, which enforces filesystem and network restrictions at the operating system level without a container (bubblewrap on Linux, sandbox-exec on macOS) with a proxy that filters network access by domain. | no code yet |  | none |
+| **[OpenHands Docker Runtime (not built)](SPECS.md#run-commands-safelyopenhands_runtime)** | `run-commands-safely:openhands_runtime` | Would run each command inside the OpenHands sandbox runtime (MIT), a Docker container per session with the workspace mounted, reached through its action server. | no code yet |  | none |
 
 ## Metrics
 
