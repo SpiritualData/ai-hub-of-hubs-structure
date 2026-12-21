@@ -54,7 +54,7 @@ def summary_values(rows, last_row: int, config: dict, out_rows):
     for repo, reason in config.get("out_of_scope", {}).items():
         scope.append([repo, counts.get(repo, 0), reason])
     rules = [[""], ["Rule: " + "; ".join(f"{repo}: {why}" for repo, why in config.get("no_model_calls", {}).items()) + ". Rows of such a repository are 'Move to AHOHS' (the prompt and model call become an AHOHS prompt solution; ESOI keeps only the specification) or 'Stays in ESOI (specification)'."],
-             ["quest-backend rows carry 'Used in production' (Yes, No or Unknown, with evidence); rows that are No show 'Unused: remove or ignore' and are not counted as needing a solution. Dead code is never deleted by this inventory."]]
+             ["quest-backend rows carry 'Used in production' (Yes, No or Unknown, with evidence); rows that are No show 'Unused: remove or ignore' and are not counted as needing a solution. Rows that are No are removed from the repository once their non-use is verified (Joshua, 2026-12-21)."]]
     notes = scope + rules + [[""], ["Status is computed from the ESOI state by scripts/prompt_inventory/prompt_status.py; the source of truth is prompts.csv in the private folder product/ai_driven/prompt_inventory (its own local git repository, no remote); the scripts live in the hub repository under scripts/prompt_inventory."],
              ["Refresh: run build_inventory.py --refresh, prompt_status.py, then sync_sheet.py."]]
     return head + body + notes

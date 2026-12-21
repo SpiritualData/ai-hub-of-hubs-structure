@@ -7,7 +7,7 @@
 Per row, in order:
   0. Before any of these: a repository listed under ``[out_of_scope]`` gives "Out of scope for now"; one under ``[no_model_calls]`` (ESOI, which
      only specifies AI behaviour and may not call a model) gives "Move to AHOHS", or "Stays in ESOI (specification)" for a file listed in
-     ``[stays_in_spec]``; a row whose "Used in production" starts with "No" gives "Unused: remove or ignore" (dead code is left alone, never deleted).
+     ``[stays_in_spec]``; a row whose "Used in production" starts with "No" gives "Unused: remove or ignore" (dead code is removed from the repository once its non-use is verified; this inventory only flags it).
      "Yes" and "Unknown" rows continue below.
   1. "Needs solution": no ESOI solution record serves the call site. A solution is found in the row's own repository (and the hub) by
      (a) an implementation whose ``artifacts`` names the row's file or a folder above it, else (b) the one solution of the nearest folder
