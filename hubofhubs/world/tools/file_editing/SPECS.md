@@ -37,9 +37,9 @@
 
 ### edit-files-as-asked
 
-<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 application_question=2732f07b problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ae878fec interface_name=fe02c53d selected=ea9c8f2c authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
+<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 application_question=2732f07b problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ae878fec interface_name=fe02c53d selected=2e4da7b3 authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
 
-> Chosen now: [One-Call File Edit](#edit-files-as-askedfast_edit) (it is the one selected and the metric determines it best, 30 of 30 cases).
+> Chosen now: [Exact String Replacement (Claude Edit Tool Format)](#edit-files-as-askedstr_replace) (it is the one selected). [One-Call File Edit](#edit-files-as-askedfast_edit) is a challenger at staged.
 
 **Name:** Edit files as asked
 
@@ -101,7 +101,7 @@
 
 **Interface name:** FileEditing
 
-**Selected:** [fast_edit](#edit-files-as-askedfast_edit) (One-Call File Edit)
+**Selected:** [str_replace](#edit-files-as-askedstr_replace) (Exact String Replacement (Claude Edit Tool Format))
 
 **Authoritative metric id:** [metric-file-editing](#metric-for-edit-files-as-asked)
 
@@ -136,13 +136,13 @@
 
 ### edit-files-as-asked:str_replace
 
-<!-- esoi-base: name=8afe6fad description=cb7f83e3 advantages=dad62876 disadvantages=e6f38743 artifacts=11e6107d solution_id=ce8b3228 uses_solution_ids=461ebb95 -->
+<!-- esoi-base: name=8afe6fad description=cb7f83e3 advantages=7a113811 disadvantages=e6f38743 artifacts=11e6107d solution_id=ce8b3228 uses_solution_ids=461ebb95 -->
 
 **Name:** Exact String Replacement (Claude Edit Tool Format)
 
 **Description:** Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use.
 
-**Advantages:** The format the Claude models are used with in Claude Code, so it needs no format teaching; output is only the changed lines, so it is the cheapest in output tokens on large files; the unique-match rule refuses a wrong place instead of editing it. Measured on real past edits of this repository (file_edit_apply) it passed every case where the one-call file edit missed two; the numbers are in the results log.
+**Advantages:** The format the Claude models are used with in Claude Code, so it needs no format teaching; output is only the changed lines, the cheapest in output tokens on large files; the unique-match rule refuses a wrong place instead of editing it. Selected 2026-12-21: the best balanced score on real past edits (file_edit_apply) and on HumanEval (file_edit_goals), with the one-call file edit and the Read and Edit session run in the same pass.
 
 **Disadvantages:** One attempt plus one retry with no tool loop; an old_string that is not unique or not exact is refused, not guessed (Aider's flexible matching, which fast_edit vendors, would recover some of these); the model must copy old_string exactly, so an edit that rewrites most of a short file costs more output than a whole-file rewrite.
 

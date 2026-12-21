@@ -344,14 +344,15 @@
   }
  },
  "edit-files-as-asked": {
-  "default": "fast_edit",
+  "default": "str_replace",
   "evidence": {
-   "detail": "best guess, not yet significant: none 0.298 against fast_edit 0.991 on the point estimate; no case counts or per-case rows allow a test",
-   "p": null,
+   "detail": "str_replace is better than claude_code_edit (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.59e-09, 30 of 30 cases disagree); str_replace leads fast_edit (fast_edit 0.971 against str_replace 0.992; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0428, 30 of 30 cases disagree); best guess, not yet significant: none 0.298 against str_replace 0.992 on the point estimate; no case counts or per-case rows allow a test; str_replace is better than udiff (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=5.59e-09, 30 of 30 cases disagree)",
+   "p": 0.0,
    "verdict": "WIN"
   },
   "modules": {
-   "fast_edit": "hubofhubs.world.tools.file_editing.fast_edit"
+   "fast_edit": "hubofhubs.world.tools.file_editing.fast_edit",
+   "str_replace": "hubofhubs.world.tools.file_editing.str_replace_edit"
   }
  },
  "execute-actions-in-the-models-format": {
@@ -762,10 +763,10 @@
   }
  },
  "search-the-web": {
-  "default": "gemini",
+  "default": "claude_login",
   "evidence": {
-   "detail": "gemini is better than provider (two-sided exact McNemar test, Holm-adjusted p=1.1e-05, 22 of 40 cases disagree)",
-   "p": 1.1e-05,
+   "detail": "claude_login leads gemini (gemini 0.8 against claude_login 0.875; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 13 of 40 cases disagree); claude_login is better than provider (two-sided exact McNemar test, Holm-adjusted p=4.65e-06, 25 of 40 cases disagree); claude_login leads searxng (searxng 0.85 against claude_login 0.875; best guess, not yet significant, two-sided exact McNemar test, Holm-adjusted p=1, 7 of 40 cases disagree)",
+   "p": 5e-06,
    "verdict": "WIN"
   },
   "modules": {

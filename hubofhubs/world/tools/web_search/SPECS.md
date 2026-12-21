@@ -8,9 +8,9 @@
 
 ### search-the-web
 
-<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=77449024 problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=d718eae2 interface_name=81143226 selected=5d724362 authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
+<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=77449024 problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=d718eae2 interface_name=81143226 selected=c143089a authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
 
-> Chosen now: [Gemini Grounding](#search-the-webgemini) (it is the one selected). [Claude Code Login Search](#search-the-webclaude_login) is a challenger at whole.
+> Chosen now: [Claude Code Login Search](#search-the-webclaude_login) (it is the one selected and the metric determines it best, 35 of 40 cases).
 
 **Name:** Search the web
 
@@ -85,7 +85,7 @@
 
 **Interface name:** SearchBackend
 
-**Selected:** [gemini](#search-the-webgemini) (Gemini Grounding)
+**Selected:** [claude_login](#search-the-webclaude_login) (Claude Code Login Search)
 
 **Authoritative metric id:** [metric-web-search](#metric-for-search-the-web)
 
@@ -116,7 +116,7 @@
 
 ### search-the-web:claude_login
 
-<!-- esoi-base: name=97963f00 description=4c662372 advantages=2f83d3ca disadvantages=836b8da6 artifacts=a5b05105 solution_id=a95d326d -->
+<!-- esoi-base: name=97963f00 description=4c662372 advantages=2f83d3ca disadvantages=596ea5d5 artifacts=a5b05105 solution_id=a95d326d -->
 
 **Name:** Claude Code Login Search
 
@@ -124,7 +124,7 @@
 
 **Advantages:** Needs no search key, only the login the deployment already holds; the CLI's own search tool, with no search service to sign up for.
 
-**Disadvantages:** One agent process per search, so slower than a search API; the results are the model's transcription of the tool's results, so a link can be mistranscribed; subject to the login's usage limits; declared paid because every call is a model call; named in the settings, never chosen automatically.
+**Disadvantages:** One agent process per search, so slower than a search API; the results are the model's transcription of the tool's results, so a link can be mistranscribed; subject to the login's usage limits; declared paid because every call is a model call; named in the settings, never chosen automatically. Selected 2026-12-21 on the top-five source check (two full runs ahead of the Gemini arm's best run of 2026-10-31; the Gemini arm could not be re-run without a key, so the tool's same-code pairing was waived by the owner's decision that the metric decides). It is also the default when a deployment configures no service and has the claude program on its path.
 
 **Artifacts:**
 - [hubofhubs/world/tools/web_search/claude_login.py](claude_login.py)
@@ -278,13 +278,13 @@
 
 ### search-the-web:claude_web
 
-<!-- esoi-base: name=0919eb6c description=3d2175f9 advantages=db878070 disadvantages=fb84e495 artifacts=c5e5a20b solution_id=a95d326d uses_solution_ids=258a2881 -->
+<!-- esoi-base: name=0919eb6c description=3d2175f9 advantages=6856e8dd disadvantages=fb84e495 artifacts=c5e5a20b solution_id=a95d326d uses_solution_ids=258a2881 -->
 
 **Name:** Claude Code Login Web Tools, Answer with Sources
 
 **Description:** One headless Claude Code call allowed only WebSearch and WebFetch, asked to answer a factual question and list the pages it relied on (the answer in direct_answer, the pages as hits); no key, on the Claude login.
 
-**Advantages:** Reads the pages itself and answers in one process; the highest accuracy of the answer arms measured on lookup_answer (fast tier, 2026-12-21).
+**Advantages:** Reads the pages itself and answers in one process; the highest accuracy of the answer arms on the questions of lookup_answer (2026-12-21, fast tier).
 
 **Disadvantages:** Dearest and slowest of the answer arms by far (millions of input tokens, mostly cache reads, for the question set; the figures are in the results log); counted against the login's usage limit; the pages it cites are the model's report. Evaluation arm, not yet hub code beyond the search arm claude_login.
 
@@ -300,15 +300,15 @@
 
 ### search-the-web:searxng_trafilatura
 
-<!-- esoi-base: name=935204f3 description=bffb9cd2 advantages=8e7a7f8f disadvantages=223c9419 artifacts=f8cfab82 solution_id=a95d326d uses_solution_ids=258a2881 -->
+<!-- esoi-base: name=935204f3 description=bffb9cd2 advantages=74bfff86 disadvantages=452accad artifacts=f8cfab82 solution_id=a95d326d uses_solution_ids=258a2881 -->
 
 **Name:** SearXNG, Page Fetch, Trafilatura, Answer
 
 **Description:** Searches a self-hosted SearXNG, reads the top three pages with the hub's page fetcher, takes the main text with trafilatura (Apache-2.0), keeps the passages that bear on the question and has one model call answer with the pages it relied on.
 
-**Advantages:** Open source from end to end (SearXNG is AGPL-3.0 run as a service, trafilatura Apache-2.0), no key, a fraction of a cent per question; trafilatura leads the published extraction benchmarks (ScrapingHub article extraction benchmark).
+**Advantages:** Open source from end to end (SearXNG is AGPL-3.0 run as a service, trafilatura Apache-2.0), no key, under a tenth of a cent per question; the best balanced score of the three answer arms on lookup_answer (2026-12-21, cost and time weighed) and the extractor leads the published extraction benchmarks (ScrapingHub article extraction benchmark).
 
-**Disadvantages:** Answered one question fewer than the stdlib extractor on lookup_answer, which is inside the noise of the case set; needs a SearXNG instance whose upstream engines throttle a burst of queries.
+**Disadvantages:** Answers fewer questions than the Claude web session (seven fewer of sixty); needs a SearXNG instance whose upstream engines throttle a burst of queries. Not a seat arm: it composes a search, the hub's page fetch and one answer call, so it informs which extractor to install (trafilatura, the hub's optional `pages` extra) rather than replacing the search arm.
 
 **Artifacts:**
 - [evaluation/lookup_answer/pipeline.py](../../../../evaluation/lookup_answer/pipeline.py)
@@ -324,15 +324,15 @@
 
 ### search-the-web:searxng_builtin
 
-<!-- esoi-base: name=ecaea3e7 description=3439f567 advantages=f6f4fc06 disadvantages=9d9270e7 artifacts=968c4c5a solution_id=a95d326d uses_solution_ids=258a2881 -->
+<!-- esoi-base: name=ecaea3e7 description=3439f567 advantages=9ba26b29 disadvantages=1879ea10 artifacts=968c4c5a solution_id=a95d326d uses_solution_ids=258a2881 -->
 
 **Name:** SearXNG, Page Fetch, Built-in Extractor, Answer
 
 **Description:** The same pipeline as SearXNG, Page Fetch, Trafilatura, Answer with the hub's standard-library extractor, which the hub falls back to when trafilatura is not installed.
 
-**Advantages:** Needs no library beyond httpx; the best balanced score of the three answer arms on lookup_answer (2026-12-21), at a fraction of a cent and a few seconds per question.
+**Advantages:** Needs no library beyond httpx; a fraction of a cent and a few seconds per question.
 
-**Disadvantages:** Its accuracy is below the Claude web session's, a difference the metric's balance outweighs with cost and time but that this case set cannot separate.
+**Disadvantages:** Four cases behind the trafilatura extractor and seven behind the Claude web session on the questions of lookup_answer (2026-12-21); the hub falls back to it when trafilatura is not installed.
 
 **Artifacts:**
 - [evaluation/lookup_answer/pipeline.py](../../../../evaluation/lookup_answer/pipeline.py)

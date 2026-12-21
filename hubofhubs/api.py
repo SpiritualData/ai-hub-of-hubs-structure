@@ -1040,6 +1040,9 @@ NAMES = {
     "hubofhubs.world.tools.file_editing.fast_edit": (
         "FastEditRunner",
     ),
+    "hubofhubs.world.tools.file_editing.str_replace_edit": (
+        "StrReplaceEditRunner",
+    ),
     "hubofhubs.world.tools.file_editing.interface": (
         "FileEditing",
     ),

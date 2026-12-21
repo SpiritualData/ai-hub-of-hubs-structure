@@ -23,7 +23,7 @@ Part of [The Tools](../README.md)
 - **Uses:** [Choose a model for each tier](../../model_plumbing/model_tier_chooser/README.md)
 - **Used by:** [Bring in public science](../../SPECS.md#bring-in-public-science), [Keep recommendations current](../../learning/README.md), [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
-- **Selected implementation:** **[Gemini Grounding](SPECS.md#search-the-webgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
+- **Selected implementation:** **[Claude Code Login Search](SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -31,17 +31,15 @@ Part of [The Tools](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`evaluation/lookup_answer/impls/claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py), [`evaluation/lookup_answer/impls/searxng_builtin.py`](../../../../evaluation/lookup_answer/impls/searxng_builtin.py), [`evaluation/lookup_answer/impls/searxng_trafilatura.py`](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py), [`evaluation/lookup_answer/pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 256 more
+- Implemented by: [`evaluation/lookup_answer/impls/claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py), [`evaluation/lookup_answer/impls/searxng_builtin.py`](../../../../evaluation/lookup_answer/impls/searxng_builtin.py), [`evaluation/lookup_answer/impls/searxng_trafilatura.py`](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py), [`evaluation/lookup_answer/pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 262 more
 
 ### Top implementations of Search the web
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | Claude Code Login Search (`claude_login`) | 98% (39 of 40 cases) | 1.0 calls |  |
-| 2 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 | selected |
-| 3 | SearXNG Metasearch (`searxng`) | 72% (29 of 40 cases) | 1.4 calls |  |
-
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+| 1 | Claude Code Login Search (`claude_login`) | 88% (35 of 40 cases) | 1.1 calls | selected |
+| 2 | SearXNG Metasearch (`searxng`) | 85% (34 of 40 cases) | 1.2 calls |  |
+| 3 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 |  |
 
 1 more compared; the full list is in the results log.
 
@@ -53,8 +51,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[Brave Search API](SPECS.md#search-the-webbrave)** | `search-the-web:brave` | Searches the Brave Search API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  | none |
-| **[Claude Code Login Search](SPECS.md#search-the-webclaude_login)** | `search-the-web:claude_login` | Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON. | [`claude_login.py`](claude_login.py) |  | none |
-| **[Gemini Grounding](SPECS.md#search-the-webgemini)** | `search-the-web:gemini` | Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages. | [`gemini.py`](gemini.py) | selected | none |
+| **[Claude Code Login Search](SPECS.md#search-the-webclaude_login)** | `search-the-web:claude_login` | Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON. | [`claude_login.py`](claude_login.py) | selected | none |
+| **[Gemini Grounding](SPECS.md#search-the-webgemini)** | `search-the-web:gemini` | Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages. | [`gemini.py`](gemini.py) |  | none |
 | **[Provider-Native Search](SPECS.md#search-the-webprovider)** | `search-the-web:provider` | Wraps any model provider object that exposes web_search(query, model, max_results). | [`backends.py`](backends.py) |  | none |
 | **[SearXNG Metasearch](SPECS.md#search-the-websearxng)** | `search-the-web:searxng` | Searches a self-hosted SearXNG instance by base url. | [`backends.py`](backends.py) |  | none |
 | **[Serper Google Search](SPECS.md#search-the-webserper)** | `search-the-web:serper` | Searches the Serper API through the generic JSON-API backend; the entry is data. | [`backends.py`](backends.py) |  | none |
@@ -68,7 +66,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `claude_login`, 39 of 40 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `claude_login`, 35 of 40 cases)
 
 ## Where to go next
 

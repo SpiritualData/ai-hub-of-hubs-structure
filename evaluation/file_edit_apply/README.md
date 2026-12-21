@@ -8,16 +8,16 @@ Can an arm apply a stated edit to a real file correctly, and at what cost in tok
 - **Balance**: `[balance.file_edit_apply]` in `esoi.toml`, fixed before any arm was scored (accuracy 0.70, cost 0.15 at ten cents a case, time 0.15 at a minute a case).
 - **Run**: `PYTHONPATH=.:../evolvable-structure/implementations/python python3 -m esoi run file_edit_apply --impl str_replace --keep-going --record`.
 
-## Result, 2026-12-21 (Claude fast tier)
+## Result, 2026-12-21 (Claude fast tier, all four arms run in one pass at one commit)
 
 | Arm | Passed | Tokens in / out | Cost at list price | Seconds | Balanced |
 |---|---|---|---|---|---|
-| `str_replace` | 17 of 17 | 220,549 / 15,988 | $0.052 | 73 | 0.985 |
-| `claude_code_edit` | 17 of 17 | 6,314,604 / 23,210 | $0.667 | 154 | 0.919 |
-| `fast_edit` | 15 of 17 | 222,392 / 75,540 | $0.078 | 231 | 0.877 |
-| `udiff` | 14 of 17 | 279,320 / 40,639 | $0.071 | 173 | 0.845 |
+| `str_replace` | 16 of 17 | 260,223 / 16,798 | $0.019 | 79 | 0.946 |
+| `claude_code_edit` | 17 of 17 | 6,166,883 / 23,112 | $0.670 | 153 | 0.918 |
+| `udiff` | 15 of 17 | 264,991 / 31,132 | $0.069 | 133 | 0.892 |
+| `fast_edit` | 15 of 17 | 222,392 / 74,601 | $0.040 | 223 | 0.881 |
 
-The two `fast_edit` failures are the two CLAUDE.md cases (short files, so the whole-file path), where the rewritten file differed from the commit's file; the three `udiff` failures are hunks whose copied context did not match the file. The metric picks `str_replace` here. On the first case set (`file_edit_goals`, 30 HumanEval problems) the same arms all pass 30 of 30 (balanced: `str_replace` 0.992, `fast_edit` 0.991, `udiff` 0.984, `claude_code_edit` 0.909), so that set does not separate the formats; the real edits do.
+An earlier run the same day gave `str_replace` 17 of 17 and `udiff` 14 of 17: a model run varies by a case or two, which is why the pick rests on both case sets and on balanced score, not on one pass count. On the first case set (`file_edit_goals`, 30 HumanEval problems) `str_replace` passed 30 of 30 (0.992), `udiff` 30 (0.987), `claude_code_edit` 30 (0.919) and `fast_edit` 29 (0.971). The metric picks `str_replace`, which became the selected arm of Edit files as asked on 2026-12-21.
 
 ## Limits
 

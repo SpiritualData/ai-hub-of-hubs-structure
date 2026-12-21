@@ -270,5 +270,9 @@
  "write-the-response": [
   "cited_results",
   "model_synthesis"
+ ],
+ "edit-files-as-asked": [
+  "fast_edit",
+  "str_replace"
  ]
 }
