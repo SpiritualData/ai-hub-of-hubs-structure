@@ -108,7 +108,7 @@
 
 ### read-from-a-connected-source
 
-<!-- esoi-base: name=abfdf61e approach=6da85b05 purpose=419ea7c5 description=865c6938 out_of_scope=83e47551 measures_of_success=3bc8f942 milestones=d085cf52 tags=51262688 parameters=4df89364 inputs=766ba46f outputs=0f1876bc effects=2852daab usage_notes=adb56897 application_question=9043c0ce problem_ids=1b140d9f ideal_ids=218dc476 metric_ids=c32010bf implementations=52ee760d interface_name=e848439e selected=3d7db37d authoritative_metric_id=c32010bf milestones_sentence=d4e711e2 -->
+<!-- esoi-base: name=abfdf61e approach=6da85b05 purpose=419ea7c5 description=865c6938 out_of_scope=83e47551 measures_of_success=3bc8f942 milestones=d085cf52 tags=51262688 parameters=4df89364 inputs=766ba46f outputs=0f1876bc effects=2852daab usage_notes=adb56897 application_question=9043c0ce problem_ids=1b140d9f ideal_ids=218dc476 metric_ids=c32010bf implementations=afcade5e interface_name=e848439e selected=3d7db37d authoritative_metric_id=c32010bf milestones_sentence=d4e711e2 -->
 
 > Chosen now: [Local File Tree Reader](#read-from-a-connected-sourcefiles) (it is the one selected).
 
@@ -158,6 +158,8 @@
 - [google_chat](#read-from-a-connected-sourcegoogle_chat) (Chat Conversation Reader)
 - [google_drive](#read-from-a-connected-sourcegoogle_drive) (Drive Document Reader)
 - [notion](#read-from-a-connected-sourcenotion) (Notion Database Reader)
+- [composite](#read-from-a-connected-sourcecomposite) (Parallel Multi-Source Composite)
+- [mcp_server](#read-from-a-connected-sourcemcp_server) (MCP Server Reader)
 
 **Interface name:** SourceReading
 
@@ -285,6 +287,44 @@
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
+### read-from-a-connected-source:composite
+
+<!-- esoi-base: name=10276dd1 description=392954bf advantages=67cbe0d4 disadvantages=9f2417e5 artifacts=4a559832 solution_id=0c36fe9c -->
+
+**Name:** Parallel Multi-Source Composite
+
+**Description:** Runs a list of source readers in separate threads and merges the results: reads grouped by source and path, searches deduplicated, queries combined with source attribution, and discovery merged. For named reads it tries each member and keeps the first non-error answer.
+
+**Advantages:** A single reader slot reaches every source, and one slow or failing member does not stop the others. Source attribution lets the planner cite where evidence came from.
+
+**Disadvantages:** Unscoped searches are broadcast to every member, which costs more when a member is remote or paid. Merge rules are simple, so ranking across sources is not relevance-aware.
+
+**Artifacts:**
+- [hubofhubs/world/tools/connected_system_operations/composite_retrieval_adapter.py](composite_retrieval_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### read-from-a-connected-source:mcp_server
+
+<!-- esoi-base: name=e1440c41 description=6ac911b0 advantages=ee90ae5e disadvantages=0f80f71d artifacts=d252ca3f solution_id=0c36fe9c -->
+
+**Name:** MCP Server Reader
+
+**Description:** Maps the discovery and read surface onto one MCP server: resources list and read for sources and sections, tools list and describe for operations, and tool calls for queries gated by an explicit allowlist. Every name is prefixed with an alias so servers never collide.
+
+**Advantages:** Reaches any MCP-speaking system without bespoke code, and the allowlist keeps a tool it was not granted from ever being called.
+
+**Disadvantages:** Search is delegated to the server so its quality varies, and plain regex search is not supported. It is read-only by design, so mutations need an operation writer.
+
+**Artifacts:**
+- [hubofhubs/world/tools/connected_system_operations/mcp_retrieval_adapter.py](mcp_retrieval_adapter.py)
+
+**Solution id:** [read-from-a-connected-source](#read-from-a-connected-source) (Read from a connected source)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
 ## Metrics
 
 ### Metric for Operate connected systems
@@ -328,7 +368,7 @@
 
 ### Metric for Read from a connected source
 
-<!-- esoi-base: purpose=ef98ec9e limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c solution_ids=0c36fe9c measuring_solution_ids=ef3edf3e ideal_ids=218dc476 command=9b08f168 parent_metric_ids=dccdef10 -->
+<!-- esoi-base: purpose=ef98ec9e limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c solution_ids=0c36fe9c measuring_solution_ids=ef3edf3e ideal_ids=218dc476 command=6864b254 parent_metric_ids=dccdef10 -->
 
 **Metric id:** metric-read-connected-sources · **Measures:** [read-from-a-connected-source](#read-from-a-connected-source)
 
@@ -355,7 +395,7 @@
 **Ideal ids:**
 - [hideal-tools-chosen-by-category](../../SPECS.md#hideal-tools-chosen-by-category) (The best tool for each kind of task)
 
-**Command:** python3 -m pytest hubofhubs/world/tools/file_reading/tests hubofhubs/world/tools/connected_system_operations/tests/test_notion_adapter.py hubofhubs/world/tools/connected_system_operations/tests/test_google_drive_adapter.py
+**Command:** python3 -m pytest hubofhubs/world/tools/file_reading/tests hubofhubs/world/tools/connected_system_operations/tests/test_notion_adapter.py hubofhubs/world/tools/connected_system_operations/tests/test_google_drive_adapter.py; esoi run read_connected_sources --impl chat_threads; esoi run read_connected_sources --impl drive_files; esoi run read_connected_sources --impl notion_pages; esoi run read_connected_sources --impl remote_files; esoi run read_connected_sources --impl mcp_server
 
 **Parent metric ids:**
 - [metric-the-tools](../../SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools)

@@ -811,3 +811,8 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-21,file_edit_goals,fast_edit,30,30,30/30,0/0,30,48062,10530,0.0149,68.0,0.9936,437d232f-dirty,01f923df,,claude-haiku-5-5,
 2026-12-21,file_edit_apply,none,17,0,0/17,0/0,0,0,0,0.0,0.0,0.3,437d232f-dirty,155b8c7b,,none,forced past unsolved failures: the zero bound: it fails every case by design
 2026-12-21,lookup_answer,none,20,0,0/20,0/0,0,0,0,0.0,0.0,0.3,437d232f,91e9b6d8,,none,
+2026-12-21,read_connected_sources,chat_threads,21,19,19/21,0/0,0,0,0,0.0,1.8,0.9205,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"
+2026-12-21,read_connected_sources,drive_files,21,19,19/21,0/0,0,0,0,0.0,1.9,0.9198,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"
+2026-12-21,read_connected_sources,notion_pages,21,16,16/21,0/0,0,0,0,0.0,1.9,0.8198,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 16/21 (76%), mean recall 76%, top-1 14/21, answer readable 16/21"
+2026-12-21,read_connected_sources,remote_files,21,19,19/21,0/0,0,0,0,0.0,25.2,0.7833,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"
+2026-12-21,read_connected_sources,mcp_server,21,19,19/21,0/0,0,0,0,0.0,2.0,0.919,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"

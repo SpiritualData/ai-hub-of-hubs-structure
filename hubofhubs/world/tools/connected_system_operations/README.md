@@ -29,7 +29,7 @@ Part of [The Tools](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 252 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 258 more
 
 ### Top implementations of Operate connected systems
 
@@ -61,11 +61,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/world/tools/connected_system_operations/google_chat_adapter.py`](google_chat_adapter.py), [`hubofhubs/world/tools/connected_system_operations/google_drive_adapter.py`](google_drive_adapter.py), [`hubofhubs/world/tools/connected_system_operations/notion_adapter.py`](notion_adapter.py), [`hubofhubs/world/tools/file_reading/files_adapter.py`](../file_reading/files_adapter.py), [`hubofhubs/world/tools/file_reading/remote_files_adapter.py`](../file_reading/remote_files_adapter.py)
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 258 more
 
 ### Top implementations of Read from a connected source
 
-*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | `chat_threads` | score 0.92 (19 of 21 cases) | free |  |
+| 2 | `drive_files` | score 0.92 (19 of 21 cases) | free |  |
+| 3 | MCP Server Reader (`mcp_server`) | score 0.92 (19 of 21 cases) | free |  |
+
+The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+
+2 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -80,11 +88,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[Chat Conversation Reader](SPECS.md#read-from-a-connected-sourcegoogle_chat)** | `read-from-a-connected-source:google_chat` | Lists spaces, pulls recent messages and groups them into conversations by thread or space, exposing them through read, search and query, with optional pre-flight assembly. Auth is injected and failures come back as error observations. | [`google_chat_adapter.py`](google_chat_adapter.py) |  | none |
 | **[Drive Document Reader](SPECS.md#read-from-a-connected-sourcegoogle_drive)** | `read-from-a-connected-source:google_drive` | Lists folders and reads file text from a workspace drive (documents, sheets, PDFs, plain text) through the standard retrieval surface, with injected auth and lazy PDF support. Unsupported types and permission errors return error observations. | [`google_drive_adapter.py`](google_drive_adapter.py) |  | none |
 | **[Notion Database Reader](SPECS.md#read-from-a-connected-sourcenotion)** | `read-from-a-connected-source:notion` | A read-only adapter over a configured set of Notion databases: list them, query rows with simple filters, read a page's properties and bounded block text, and search across rows. Auth is injected, only configured databases may be read, and only reads can be sent. | [`notion_adapter.py`](notion_adapter.py) |  | none |
+| **[Parallel Multi-Source Composite](SPECS.md#read-from-a-connected-sourcecomposite)** | `read-from-a-connected-source:composite` | Runs a list of source readers in separate threads and merges the results: reads grouped by source and path, searches deduplicated, queries combined with source attribution, and discovery merged. For named reads it tries each member and keeps the first non-error answer. | [`composite_retrieval_adapter.py`](composite_retrieval_adapter.py) |  | none |
+| **[MCP Server Reader](SPECS.md#read-from-a-connected-sourcemcp_server)** | `read-from-a-connected-source:mcp_server` | Maps the discovery and read surface onto one MCP server: resources list and read for sources and sections, tools list and describe for operations, and tool calls for queries gated by an explicit allowlist. Every name is prefixed with an alias so servers never collide. | [`mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) |  | none |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-- **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+- **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `chat_threads`, 19 of 21 cases)
 
 ## Problems
 

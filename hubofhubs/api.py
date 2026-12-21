@@ -51,6 +51,8 @@ MODULES = (
     "hubofhubs.world.tools.file_reading.files_server", "hubofhubs.world.tools.file_reading.remote_files_adapter",
     "hubofhubs.world.tools.web_search.google_link_reader",
     "hubofhubs.intelligence.subconscious.context_retriever.card_scoped_learning",
+    "hubofhubs.world.tools.connected_system_operations.composite_retrieval_adapter",
+    "hubofhubs.world.tools.connected_system_operations.mcp_retrieval_adapter",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1118,6 +1120,12 @@ NAMES = {
     ),
     "hubofhubs.world.tools.web_search.search_port": (
         "SearchBackendError", "SearchHit", "SearchResponse",
+    ),
+    "hubofhubs.world.tools.connected_system_operations.composite_retrieval_adapter": (
+        "CompositeRetrievalAdapter",
+    ),
+    "hubofhubs.world.tools.connected_system_operations.mcp_retrieval_adapter": (
+        "DEFAULT_MAX_BYTES", "MCPRetrievalAdapter",
     ),
 }
 

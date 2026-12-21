@@ -158,6 +158,12 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
+# read-from-a-connected-source (per-source conformance, evaluation/read_connected_sources): one case is a question put to one reader over a fake edge in memory, so a case is worth at most a tenth of a cent and one second. The weights are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/read_connected_sources/cases.json.
+[balance.read_connected_sources]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
 # run-an-ai-session-in-a-terminal: one scripted session is a handful of lines through a stub front door in memory, so a session is worth at most a tenth of a cent and one second. The weights
 # are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/terminal_session/build_cases.py.
 [balance.terminal_session]
