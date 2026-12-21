@@ -1,0 +1,33 @@
+# Configuration of the prompt inventory (scripts/prompt_inventory). Paths are relative to the hub repository root.
+# The inventory lists every LLM prompt of the repositories below, one row per prompt template; `prompts.csv` is its source of truth.
+
+# Until the shared AHOHS prompt path (hubofhubs PromptSpec / PromptRegistry, bound by a consumer) is declared ready, no call site
+# can be better than "Needs solution integration". Set to true when the hub's prompt path is built and a call site's use of it
+# can count as integration.
+shared_path_ready = false
+
+# The esoi package the status script runs `esoi next` with (read only).
+esoi_python_path = "../evolvable-structure/implementations/python"
+
+# Prompt call-site logs ("QAR_CALL_LOG_PATH" format: one JSON line per model call with spec_id, tokens_in, tokens_out). Average tokens
+# is measured from these only; with no file listed or no matching line the cell stays blank. Never an estimate.
+call_logs = []
+
+# Files a scanner may list that are data, not prompts (one entry per "repo:path"): rows from them are rejected at build time.
+exclude_files = ["ai-feedback-system:team_iteration/principles.json"]
+
+[repos]
+ai-hub-of-hubs-structure = "."
+quest-ai-runner = "../quest-ai-runner"
+quest-backend = "../quest-backend"
+quest-frontend = "../quest-frontend"
+quest-admin = "../quest-admin"
+ai-feedback-system = "../ai-feedback-system"
+conceptai = "../../truth_estimation/code/conceptai"
+shared-domains = "../../truth_estimation/code/shared-domains"
+evolvable-structure = "../evolvable-structure"
+
+[sheet]
+# The one Google Sheet of this dataset; export rewrites it in place (same id and URL). Set after the first creation.
+id = "1ZDH5kYaiNhlZRK_4VwX2mEUZ8kSUpMDVlgc2diAvVB4"
+tab = "Prompts"
