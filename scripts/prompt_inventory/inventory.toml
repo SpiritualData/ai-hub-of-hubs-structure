@@ -16,6 +16,10 @@ call_logs = []
 # Files a scanner may list that are data, not prompts (one entry per "repo:path"): rows from them are rejected at build time.
 exclude_files = ["ai-feedback-system:team_iteration/principles.json"]
 
+# The source of truth: the private folder holding prompts.csv (it carries the full text of private repositories' prompts, so it never lives in
+# this public repository). Relative to the hub root; the scripts here hold no prompt text.
+inventory_csv = "../../ai_driven/prompt_inventory/prompts.csv"
+
 [repos]
 ai-hub-of-hubs-structure = "."
 quest-ai-runner = "../quest-ai-runner"

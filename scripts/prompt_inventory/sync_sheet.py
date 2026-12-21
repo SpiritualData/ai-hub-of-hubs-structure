@@ -47,7 +47,7 @@ def summary_values(rows, last_row: int):
         body.append(cells)
     total_row = len(repos) + 3
     body.append(["Total"] + [f"=SUM({chr(ord('B') + i)}3:{chr(ord('B') + i)}{total_row - 1})" for i in range(len(statuses) + 1)])
-    notes = [[""], ["Status is computed from the ESOI state by scripts/prompt_inventory/prompt_status.py; the source of truth is prompts.csv in the hub repository."],
+    notes = [[""], ["Status is computed from the ESOI state by scripts/prompt_inventory/prompt_status.py; the source of truth is prompts.csv in the private folder product/ai_driven/prompt_inventory (its own local git repository, no remote); the scripts live in the hub repository under scripts/prompt_inventory."],
              ["Refresh: run build_inventory.py --refresh, prompt_status.py, then sync_sheet.py."]]
     return head + body + notes
 

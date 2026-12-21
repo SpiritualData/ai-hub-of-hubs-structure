@@ -16,8 +16,8 @@ from typing import Dict, List, Optional, Tuple
 
 HERE = Path(__file__).resolve().parent
 HUB_ROOT = HERE.parent.parent
-CSV_PATH = HERE / "prompts.csv"
 CONFIG_PATH = HERE / "inventory.toml"
+CSV_PATH = (HUB_ROOT / tomllib.loads(CONFIG_PATH.read_text(encoding="utf-8"))["inventory_csv"]).resolve()
 
 # The columns in the order the sheet shows them. The first twelve are the requested ones; the rest are helpers the status computation uses.
 COLUMNS = ["Status", "Repository", "Solution name", "Purpose", "Approach", "Measures of success", "Problems (one-liners)", "Ideals (one-liners)",
