@@ -25,6 +25,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import shutil
 import threading
 import time
 from dataclasses import dataclass
@@ -418,8 +419,9 @@ def select_search_backend(
     Settings, under the names in ``keys``:
       enabled         -- "false"/"0"/"off"/"no" disables web search entirely (default on).
       backend         -- force exactly one: serper|brave|tavily|searxng|gemini|provider|claude_login, or a name from the apis file.
-                         ``claude_login`` searches through the Claude Code login with no key (one agent process per search); it is
-                         never part of "auto", only chosen by name.
+                         ``claude_login`` searches through the Claude Code login with no key (one agent process per search, about
+                         13 seconds, under the call's 120 second cap); it is the default only when no service is configured and the
+                         ``claude`` program is on the PATH of ``env``, and otherwise chosen by name.
                          If its key/config is missing, logs a warning and returns None rather than silently falling back.
       apis_file       -- path to a JSON file of search APIs described as data (``apis.py``); their names join the chain.
       model           -- Gemini grounding model (default: chosen from the hub's tier tables for the ``web_search`` role, see
@@ -428,7 +430,7 @@ def select_search_backend(
     Vendor keys keep their vendors' names: SERPER_API_KEY, BRAVE_SEARCH_API_KEY / BRAVE_API_KEY, TAVILY_API_KEY /
     WEB_SEARCH_API_KEY, SEARXNG_URL (or ``keys.searxng_url``), GEMINI_API_KEY / GOOGLE_API_KEY / GOOGLE_AI_API_KEY.
 
-    "auto" (no forced backend): collects every backend whose config is present, in this order -- serper, brave, tavily,
+    "auto" (no forced backend; with none collected, ``claude_login`` when ``claude`` is on the PATH): collects every backend whose config is present, in this order -- serper, brave, tavily,
     searxng, gemini, provider-native, then the apis file's -- and wraps more than one in a ``FallbackSearchBackend``.
     ``provider`` (anything with ``supports_web_search(model)`` and ``web_search(...)``) is only used for "provider", and only
     when ``provider_model`` is also set and the provider reports support for that model. Returns ``None`` when nothing is
@@ -496,6 +498,11 @@ def select_search_backend(
 
     order = ["serper", "brave", "tavily", "searxng", "gemini", "provider", *file_backends]
     available = [b for b in (build(name) for name in order) if b is not None]
+    if not available and shutil.which("claude", path=env.get("PATH", "")):
+        # The metric's pick (claude_login beat the keyed arms on the top-five source check, 2026-12-21) is the keyless default: a deployment
+        # that configured no search service and has the Claude Code program on its path searches through the login. A configured service still leads.
+        backend = build("claude_login")
+        return backend
     if not available:
         return None
     if len(available) == 1:

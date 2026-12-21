@@ -449,6 +449,15 @@ def test_select_auto_no_config_returns_none():
     assert select_search_backend({}) is None
 
 
+def test_select_auto_with_no_service_uses_the_claude_login_when_the_program_is_on_the_path(tmp_path):
+    program = tmp_path / "claude"
+    program.write_text("#!/bin/sh\n")
+    program.chmod(0o755)
+    assert type(select_search_backend({"PATH": str(tmp_path)})).__name__ == "ClaudeLoginBackend"
+    assert select_search_backend({"PATH": str(tmp_path), "SERPER_API_KEY": "k"}).name == "serper"   # a configured service still leads
+    assert select_search_backend({"PATH": str(tmp_path), "WEB_SEARCH_ENABLED": "false"}) is None
+
+
 def test_select_provider_native_requires_model_and_support():
     class SupportingProvider:
         def supports_web_search(self, model):

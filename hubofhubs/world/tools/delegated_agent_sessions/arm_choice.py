@@ -182,12 +182,16 @@ def measured_choice(declared: Iterable[str], snapshot: Dict[str, Any], in_use: s
                      uncompared=uncompared)
 
 
+# esoi's library no longer carries default weights (its DEFAULT_WEIGHTS is empty), so a table with no weights falls back to the accuracy 70%, cost 15%, time 15% of the other balances of this repository.
+FALLBACK_WEIGHTS = {"accuracy": 0.70, "cost": 0.15, "time": 0.15}
+
+
 def prior_balanced(row: Dict[str, str], balance: Optional[Dict[str, Any]]) -> float:
     """The balanced score of a prior row: the prior as the pass rate, the row's cost and seconds per case where it states them, and
     the whole budget (nothing scored) where it does not."""
-    from esoi.optimization.measurement_harness.balance import DEFAULT_WEIGHTS, clamp
+    from esoi.optimization.measurement_harness.balance import clamp
     table = balance or {}
-    weights = {**DEFAULT_WEIGHTS, **(table.get("weights") or {})}
+    weights = {**FALLBACK_WEIGHTS, **(table.get("weights") or {})}
     cost, seconds = number(row.get("cost_per_case_usd")), number(row.get("seconds_per_case"))
     cost_budget, seconds_budget = number(table.get("cost_per_case_usd")), number(table.get("seconds_per_case"))
     cost_part = clamp(1 - cost / cost_budget) if cost is not None and cost_budget else 0.0

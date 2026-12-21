@@ -11,7 +11,7 @@ sys.path.insert(0, str(EVALUATION))
 score = importlib.import_module("file_edit_goals.score")
 arm = importlib.import_module("file_edit_goals.impls.fast_edit")
 from esoi import RunError  # noqa: E402
-from esoi.optimization.measurement_harness.call_meter import CallMeter  # noqa: E402
+from esoi.optimization.measurement_harness.resource_metering.call_meter import CallMeter  # noqa: E402
 
 
 def test_the_tier_is_the_arm_names_else_the_variable_else_fast():
