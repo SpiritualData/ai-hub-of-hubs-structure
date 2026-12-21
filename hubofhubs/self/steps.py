@@ -87,3 +87,14 @@ def listing(steps: Sequence[Step]) -> List[Dict[str, Any]]:
 def done(found: Step) -> Any:
     """What a step returned, or None when it did not run."""
     return found.output if found.status == DONE else None
+
+
+from hubofhubs.self.step_action import DEFAULT_STEP_ACTION, declares_step_action  # noqa: E402,F401  (declared beside the interfaces, read here)
+
+
+def step_action_of(solution_id: str, default: str = DEFAULT_STEP_ACTION) -> str:
+    """The kind of step applying ``solution_id`` is, as its interface declares it (``default`` when it declares none or the solution is unknown)."""
+    from hubofhubs.self.assembler.resolution import HUB  # late: the hub's records and seats load only when a flow runs
+    HUB.prepare()      # the interface modules are imported, so every declared field is there
+    found = declared(HUB, solution_id)
+    return str(getattr(getattr(found, "interface", None), "step_action", "") or default)

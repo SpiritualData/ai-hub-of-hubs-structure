@@ -10,7 +10,7 @@ Opportunities: What the Mind is shown, how it breaks a request into pieces and h
 
 ## How the solutions fit together
 
-Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Nervous System gives a risk signal before the piece is passed on. Judgment Calls then decides for the person whether to proceed or ask. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile.
+Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile.
 
 ## Diagram
 
@@ -19,8 +19,10 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     s0["Plan a request into pieces<br/>(plan-a-request-into-pieces)"]
-    s1["Route a request<br/>(route-a-request)"]
+    s1["Replan the pieces that did not deliver<br/>(replan-the-pieces-that-did-not-deliver)"]
+    s2["Route a request<br/>(route-a-request)"]
     s0 -->|"pieces"| s1
+    s0 -->|"pieces"| s2
 ```
 
 ## Code view
@@ -30,7 +32,9 @@ Each solution as a function call: inputs by position, parameters by name, output
 ```python
 context_view, sources, instructions_used, instruction_tokens = merge_context_into_one_view(request, prepared_context, world_context)
 piece_result = delegate_work_with_its_authority(piece, authority, done_standard, spend_limit=spend_limit)
+decision, refused, decided, taken = gate_a_piece_before_it_is_handed_on(piece, request, person, weights, handled, evidence)
 pieces = plan_a_request_into_pieces(request, context, target, guidance)
+pieces = replan_the_pieces_that_did_not_deliver(request, results, short, reason, context, target, guidance)
 outcome, candidate_id, reason = resolve_a_reference(phrase, candidates, model_call)
 path, coarse_route, reason = route_a_request(request, mind_view)
 written_output = write_the_response(piece_results, reader, quality_profile)
@@ -42,6 +46,8 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 - **[One prompt carries every instruction](SPECS.md#hprob-one-prompt-carries-every-instruction):** As standing instructions and corrections pile up, they are often all added to every task's prompt, so cost grows and quality can fall.
 - **[Two intakes wired by hand](SPECS.md#hprob-mind-has-two-intakes-wired-by-hand):** What the Mind sees for a request comes from two sources, the system's internal context and the outside, and each product wires both to the Mind its own way.
+- **[The Mind judges risk in its own flow](SPECS.md#hprob-the-mind-judges-risk-in-its-own-flow):** Which step a piece is, how risky it is and whether to ask were worked out by code inside the Mind's flow, with a table of tools and their actions kept there, so the order that keeps a person's consent had no solution of its own and a new tool had to be added to the Mind.
+- **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **[Handoff loses authority and done standard](delegation/SPECS.md#hprob-handoff-loses-authority-and-done-standard):** A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
 - **[A reference is settled by shared words](reference_resolver/SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 - **[The route of a request is decided in many places](request_router/SPECS.md#hprob-request-route-decided-in-many-places):** What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
@@ -49,6 +55,8 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Ideals**
 
 - **[Only the instructions a task needs](SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
+- **[The Mind only applies solutions](SPECS.md#hideal-the-mind-only-applies-solutions):** Every action of the Mind is the application of a solution, and what the Mind itself does is choose which one.
+- **[A retry does only what is left](SPECS.md#hideal-a-retry-does-only-what-is-left):** A second attempt plans only the pieces the first did not deliver, and says why.
 - **[Every handoff carries authority and a standard](delegation/SPECS.md#hideal-every-handoff-carries-authority-and-done-standard):** Each handoff names the authority it carries and the done-standard of its sub-goal.
 - **[No match without the thing itself](reference_resolver/SPECS.md#hideal-no-reference-without-the-thing-itself):** A phrase is tied to a candidate only when it is that candidate; otherwise the system says it does not know and goes on without guessing.
 - **[A request goes where it asks](request_router/SPECS.md#hideal-a-request-goes-where-it-asks):** Each request is understood once, as what it asks for, and every later part works from that one reading.
@@ -103,6 +111,31 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
+### [Gate a piece before it is handed on](delegation/README.md) (`gate-a-piece-before-it-is-handed-on`)
+
+**Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
+
+**Approach:** Read what kind of step a piece is from the solution that does it, have the Nervous System rank its risk for the person, and have Judgment Calls decide on the whole report; a piece nobody decided on is not handed on.
+
+**Application question:** Which kinds of step may the AI take for you without asking, and which must it ask about first?
+
+**Out of scope:** Raising the risk signal (the Nervous System does that), the decision itself and what the person's thresholds are (Judgment Calls and Feedback Learning), handing the piece on (Delegation does that) and waiting for the person's answer.
+
+- **Problems:**
+  - **[The Mind judges risk in its own flow](SPECS.md#hprob-the-mind-judges-risk-in-its-own-flow):** Which step a piece is, how risky it is and whether to ask were worked out by code inside the Mind's flow, with a table of tools and their actions kept there, so the order that keeps a person's consent had no solution of its own and a new tool had to be added to the Mind.
+- **Ideals:**
+  - **[The Mind only applies solutions](SPECS.md#hideal-the-mind-only-applies-solutions):** Every action of the Mind is the application of a solution, and what the Mind itself does is choose which one.
+  - **[Asked only when wanted](../../consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Uses:** [Decide when to ask a person](../../consciousness/judgment_calls/README.md), [Signal risks before risky steps](../nervous_system/README.md)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", ...)`
+- **Selected implementation:** **[Risk Report Then Judgment](delegation/SPECS.md#gate-a-piece-before-it-is-handed-onrisk_then_judgment):** Reads the kind of step from the solution the piece names (its declared action; an answer when the piece names none), asks the Nervous System for one digest and the ranked risk report of that step for the person (their weights, the classes already answered, the evidence the caller has), then asks Judgment Calls to decide on the whole report with the answered classes in its context. It returns the decision, why the piece was refused when it was, and the steps it took.
+- **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
 ### [Plan a request into pieces](planner/README.md) (`plan-a-request-into-pieces`)
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
@@ -118,7 +151,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Ideals:**
   - **[Only the instructions a task needs](SPECS.md#hideal-only-the-instructions-a-task-needs):** Each task is given the instructions that bear on it and no others, so quality holds and cost stays low as the system learns more.
 - **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
-- **Used by:** [Route a request](request_router/README.md), [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Used by:** [Replan the pieces that did not deliver](planner/README.md), [Route a request](request_router/README.md), [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("plan-a-request-into-pieces", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Split and Route by Cues](planner/SPECS.md#plan-a-request-into-piecescue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
 - **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -126,6 +159,31 @@ written_output = write_the_response(piece_results, reader, quality_profile)
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+
+### [Replan the pieces that did not deliver](planner/README.md) (`replan-the-pieces-that-did-not-deliver`)
+
+**Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
+
+**Approach:** Read from the last attempt's results which pieces were refused, failed or fell short of their sub-goal, tell the Planner those and why, and plan only them again.
+
+**Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
+
+**Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
+
+- **Problems:**
+  - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
+- **Ideals:**
+  - **[A retry does only what is left](SPECS.md#hideal-a-retry-does-only-what-is-left):** A second attempt plans only the pieces the first did not deliver, and says why.
+  - **[The Mind only applies solutions](SPECS.md#hideal-the-mind-only-applies-solutions):** Every action of the Mind is the application of a solution, and what the Mind itself does is choose which one.
+- **Uses:** [Plan a request into pieces](planner/README.md)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", ...)`
+- **Selected implementation:** **[Plan Again What Failed](planner/SPECS.md#replan-the-pieces-that-did-not-deliverplan_again_what_failed):** Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again.
+- **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
 ### [Resolve a reference](reference_resolver/README.md) (`resolve-a-reference`)
 
@@ -209,7 +267,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 - **[Merge context into one view](context_intake/README.md)** (solution with implementations): Give the Planner one view of what is known for a request, whatever its source.
 - **[Delegate work with its authority](delegation/README.md)** (solution with implementations): Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
+- **[Gate a piece before it is handed on](delegation/README.md)** (solution with implementations): Hand a piece of work to a worker only when the person it is done for would want it done without asking.
 - **[Plan a request into pieces](planner/README.md)** (solution with implementations): Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
+- **[Replan the pieces that did not deliver](planner/README.md)** (solution with implementations): Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 - **[Resolve a reference](reference_resolver/README.md)** (solution with implementations): Tie a phrase to the thing it names only when it is that thing.
 - **[Route a request](request_router/README.md)** (solution with implementations): Understand what a request asks for before the system answers, acts or writes, in one place.
 - **[Write the response](response_writer/README.md)** (solution with implementations): Write what the Mind outputs for its reader.

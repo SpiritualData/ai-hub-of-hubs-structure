@@ -2,9 +2,11 @@
 import typing
 from typing import List, Optional, Union, runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 from hubofhubs.world.observation import Observation
 
 
+@declares_step_action("search")
 @solution("bring-in-public-science", kind="event", entry="search", example="meditation and attention")
 @runtime_checkable
 class WorldKnowing(typing.Protocol):

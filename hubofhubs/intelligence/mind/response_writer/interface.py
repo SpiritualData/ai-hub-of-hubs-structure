@@ -2,8 +2,10 @@
 import typing
 from typing import Any, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 
 
+@declares_step_action("answer")
 @solution("write-the-response", kind="event", entry="write", example={"results": [], "profile": None})
 @runtime_checkable
 class ResponseWriting(typing.Protocol):

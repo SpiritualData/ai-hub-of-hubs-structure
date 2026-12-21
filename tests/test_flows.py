@@ -117,6 +117,10 @@ def test_the_mind_checks_the_risk_signal_and_the_persons_decision_before_it_dele
     assert [s for s, _ in order].count("decide-when-to-ask-a-person") == 2
 
 
+from hubofhubs.intelligence.mind.delegation.gate import RiskThenJudgment as gate_of  # noqa: E402
+from hubofhubs.intelligence.mind.planner.replan import PlanAgainWhatFailed as replanner_of  # noqa: E402
+
+
 class Absent:
     """A seat that has no arm: reading any method of it fails the way an unbuilt seat does."""
     def __getattr__(self, name):
@@ -126,7 +130,7 @@ class Absent:
 
 def test_a_piece_whose_risk_cannot_be_checked_is_not_handed_on():
     delegation = Delegation()
-    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), Absent(), Judgment())
+    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), gate_of(Absent(), Judgment()), replanner_of(Planner()))
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
     assert [s["status"] for s in out["steps"] if s["solution"] == "signal-risks-before-risky-steps"] == ["pending", "pending"]
@@ -214,7 +218,7 @@ def test_an_unmet_goal_returns_to_the_planner_within_the_budget():
     out = intelligence(critical, thinker).process("do it", representative={"person": "p1"})
     assert len(thinker.calls) == 2 and out["attempts"] == 2 and out["stopped"] == "" and out["escalation"] is None
     assert thinker.calls[0] == (None, None)
-    assert thinker.calls[1][0] == {"failed_pieces": ["p1"], "reason": "the piece failed"}       # the Planner is told what failed
+    assert thinker.calls[1][0]["reason"] == "the piece failed" and [r["piece"] for r in thinker.calls[1][0]["results"]] == ["p1"]       # the Mind is told what the last attempt delivered and why it fell short
     assert thinker.calls[1][1]["items"] == [{"url": "https://e.org/a"}]                          # and Context Intake takes in what the workers brought
 
 
@@ -274,7 +278,7 @@ def test_a_failed_worker_is_never_met_and_a_refused_one_is_not_either():
 
 def test_a_piece_nobody_decided_on_is_not_handed_on_and_a_missing_judgment_is_never_proceed():
     delegation = Delegation()
-    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), Watch(), Absent())
+    mind = hubofhubs.resolve("plan-and-respond-to-a-request", "mind")(Intake(), Planner(), delegation, Writer(), gate_of(Watch(), Absent()), replanner_of(Planner()))
     out = mind.think("tidy up")
     assert delegation.handed == [([], {})]
     assert [r["refused"] for r in out["results"] if r.get("refused")] == ["no decision could be made", "no decision could be made"]
@@ -400,7 +404,7 @@ def test_the_mind_resolves_the_phrases_it_is_given_and_routes_the_request_before
             return {"route": self.route_is, "reason": "scripted"}
 
     def mind(route, delegation):
-        return MindComposition(Intake(), Planner(), delegation, Writer(), Watch(), Judgment(), resolver=Resolver(), router=Router(route))
+        return MindComposition(Intake(), Planner(), delegation, Writer(), gate_of(Watch(), Judgment()), replanner_of(Planner()), resolver=Resolver(), router=Router(route))
     ann = {"phrase": "Ann", "candidates": [{"id": "u1", "name": "Ann"}, {"id": "u2", "name": "Bo"}]}
     delegation = Delegation()
     out = mind("act", delegation).think("tidy up", authority={"person": "p1"}, prepared={"references": [ann]})
@@ -411,4 +415,4 @@ def test_the_mind_resolves_the_phrases_it_is_given_and_routes_the_request_before
     clarify = Delegation()
     out = mind("clarify", clarify).think("do the thing", authority={"person": "p1"})
     assert all(not pieces for pieces, _ in clarify.handed) and all(r["refused"] == "request needs clarifying" for r in out["results"])
-    assert MindComposition(Intake(), Planner(), Delegation(), Writer(), Watch(), Judgment()).think("tidy up", authority={"person": "p1"})["route"] is None
+    assert MindComposition(Intake(), Planner(), Delegation(), Writer(), gate_of(Watch(), Judgment()), replanner_of(Planner())).think("tidy up", authority={"person": "p1"})["route"] is None

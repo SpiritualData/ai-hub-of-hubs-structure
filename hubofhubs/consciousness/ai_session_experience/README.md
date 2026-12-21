@@ -10,7 +10,7 @@ Opportunities: The terminal, a separate frontend and the view of how ESOI is inv
 
 ## How the solutions fit together
 
-AI Session Experience keeps one contract: typed events going out of a run and typed controls going back, with the adapters that make any harness satisfy it. Structure In View reads the events and the ESOI records and shows which solutions the AI is working on, which sub-agent is on which, and, only when a person opens a solution, its fields and connections. Frontend Interface carries the events, the controls, the run facts and that structure as plain data for a separate web or mobile frontend. Terminal Experience is the reference surface: it draws the run and the structure as lines, reads keys and is the interactive entry.
+AI Session Experience keeps one contract: typed events going out of a run and typed controls going back, with the adapters that make any harness satisfy it. Structure In View reads the events and the ESOI records and shows which solutions the AI is working on, which sub-agent is on which, and, only when a person opens a solution, its fields and connections. Frontend Interface carries the events, the controls, the run facts and that structure as plain data for a separate web or mobile frontend. Terminal Experience is the reference surface: it draws the run and the structure as lines, reads keys and is the interactive entry. Choose Who Answers a Pending Input tells the session, for an input the work is waiting on, whether to put it to the person (as an open question, as buttons or as one confirmation) or to leave it to the person's AI representative, so the terminal asks only what only the person can answer.
 
 ## Code view
 
@@ -20,6 +20,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 run_picture, wire_dict, wire_object = connect_a_frontend_to_an_ai_session(events, controls, structure_in_view)
 solution_tree, unassigned_agents, unknown_ids, expanded_ids = show_which_solutions_the_ai_works_on(session_events, records_root, open_solution_ids=open_solution_ids)
 written_text, session_report, structure_lines = run_an_ai_session_in_a_terminal(harness, goal, text_stream, key_source, earlier_session, lines, front_door, prompt_text=prompt_text, line_width=line_width)
+answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(pending, person, context)
 ```
 
 ## Problems and ideals
@@ -31,6 +32,7 @@ written_text, session_report, structure_lines = run_an_ai_session_in_a_terminal(
 - **[The hub runs one input per command](terminal_experience/SPECS.md#hprob-the-hub-runs-one-input-at-a-time-from-a-command-line):** The hub can be run from a command line one input at a time, and each run starts without the earlier ones, so a person cannot try it or steer it by talking with it, answer a question it asks, or see what it is doing between one line and the next.
 - **[The same update is shown twice while the AI works](terminal_experience/SPECS.md#hprob-the-same-update-is-shown-twice-while-the-ai-works):** While a run is in progress the same update appears at the bottom and at the top of the terminal: in the full-screen arm each finished step, helper and queued message was written to the transcript and kept in the live panel, and in the reference terminal a row wider than the screen wrapped, so the in-place redraw erased too few rows and left the previous frame above the new one.
 - **[Every app rebuilds the terminal rules people settled on](terminal_experience/SPECS.md#hprob-every-app-rebuilds-the-terminal-rules-people-settled-on):** An app that polishes its terminal over many rounds of use ends with rules the hub's thin screen does not have: a note typed while the AI works is queued, counted and sent as one next message, a stopped run flushes it and a failed one does not, one closing line comes from structured fields, warnings fold to one line with the rest in a file, a clock shows at every wait over three seconds, the prompt stays at the bottom and everything fits 80 columns. The next app, and the hub's own screen, start again from none of it.
+- **[A person is asked what an AI could answer](who_answers/SPECS.md#hprob-a-person-is-asked-what-an-ai-could-answer):** Pending inputs of solutions reach a person whether or not only a person can answer them: a rubric already decided, an answer already on record, a free reversible action, a setting with a default, and asks assigned to an account nobody answers.
 
 **Ideals**
 
@@ -38,6 +40,7 @@ written_text, session_report, structure_lines = run_an_ai_session_in_a_terminal(
 - **[Structure in view, detail one action away](structure_in_view/SPECS.md#hideal-structure-is-in-view-and-detail-is-one-action-away):** A person sees at a glance which solutions the AI is working on and what each sub-agent does there, and reaches a solution's fields and connections only by asking.
 - **[Converse with the hub in a plain terminal](terminal_experience/SPECS.md#hideal-a-person-can-converse-with-the-hub-in-a-terminal):** A person can converse with the hub in a plain terminal and always see what it is doing and what it asks.
 - **[A terminal screen keeps the rules people settled on](terminal_experience/SPECS.md#hideal-a-terminal-screen-keeps-the-rules-people-settled-on):** A terminal for working with the AI keeps every rule its users settled on over many rounds of use and any app on the hub gets them without rebuilding them.
+- **[A person answers only what only a person holds](who_answers/SPECS.md#hideal-a-person-answers-only-what-only-a-person-holds):** Money, credentials, calibration verdicts, open reflections and policy preferences are put to the person; everything else is answered by an AI representative in the person's name and told afterwards.
 
 ## Solutions
 
@@ -126,6 +129,31 @@ written_text, session_report, structure_lines = run_an_ai_session_in_a_terminal(
     - **[second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
+### [Choose who answers a pending input](who_answers/README.md) (`choose-who-answers-a-pending-input`)
+
+**Purpose:** Keep a person's attention for what only that person can answer, and let an AI representative answer the rest in the person's name.
+
+**Approach:** Settle each pending input by what is known of it: what only a person holds goes to the person, a short list of alternatives becomes buttons with the AI's default preselected, an AI default is confirmed, and what is already known or is nobody's to answer is not asked.
+
+**Application question:** Which of these decisions are yours alone, and which may your AI representative settle and tell you afterwards?
+
+**Out of scope:** Whether a risky step needs a person (Decide when to ask a person does that), the order and batch of the asks (Prioritization), carrying an ask to a person and the answer back, and wording the question.
+
+- **Problems:**
+  - **[A person is asked what an AI could answer](who_answers/SPECS.md#hprob-a-person-is-asked-what-an-ai-could-answer):** Pending inputs of solutions reach a person whether or not only a person can answer them: a rubric already decided, an answer already on record, a free reversible action, a setting with a default, and asks assigned to an account nobody answers.
+- **Ideals:**
+  - **[A person answers only what only a person holds](who_answers/SPECS.md#hideal-a-person-answers-only-what-only-a-person-holds):** Money, credentials, calibration verdicts, open reflections and policy preferences are put to the person; everything else is answered by an AI representative in the person's name and told afterwards.
+  - **[Asked only when wanted](../SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Used by:** [Align with the people served](../../README.md), [Work with the AI during a session](../SPECS.md#work-with-the-ai-during-a-session)
+- **Entry call:** `hubofhubs.run("choose-who-answers-a-pending-input", ...)`
+- **Selected implementation:** **[By What Only a Person Holds](who_answers/SPECS.md#choose-who-answers-a-pending-inputby_what_only_a_person_holds):** Rules over what is stated of the input, with no model call, in a fixed order: an answer already on record, derivable, covered by a standing answer of the Representative, or nobody's to give is applied by the representative and not asked; money, a credential, a calibration verdict, an open reflection or a policy preference goes to the person, as buttons when the solution names two or more alternatives; a declared default or an input nobody asks an end user is applied; two or more named alternatives become buttons; an AI default is confirmed, by the representative only when reversible, free and internal. Its decision comes back in the shape of Decide when to ask a person.
+- **Metric:** **[Measure implementations on real cases](who_answers/SPECS.md#metric-for-choose-who-answers-a-pending-input):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -133,10 +161,11 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Connect a frontend to an AI session](frontend_interface/README.md)** (solution with implementations): Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 - **[Show which solutions the AI works on](structure_in_view/README.md)** (solution with implementations): Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 - **[Run an AI session in a terminal](terminal_experience/README.md)** (solution with implementations): Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
+- **[Choose who answers a pending input](who_answers/README.md)** (solution with implementations): Keep a person's attention for what only that person can answer, and let an AI representative answer the rest in the person's name.
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/consciousness/ai_session_experience/frontend_interface](frontend_interface/README.md), [hubofhubs/consciousness/ai_session_experience/structure_in_view](structure_in_view/README.md), [hubofhubs/consciousness/ai_session_experience/terminal_experience](terminal_experience/README.md)
+- Specifications beside the code: [hubofhubs/consciousness/ai_session_experience/frontend_interface](frontend_interface/README.md), [hubofhubs/consciousness/ai_session_experience/structure_in_view](structure_in_view/README.md), [hubofhubs/consciousness/ai_session_experience/terminal_experience](terminal_experience/README.md), [hubofhubs/consciousness/ai_session_experience/who_answers](who_answers/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

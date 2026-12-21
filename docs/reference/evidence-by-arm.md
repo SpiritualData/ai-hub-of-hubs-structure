@@ -245,4 +245,6 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | watch_for_risk_ambiguous | none | 24 | 50.0% (31.4% to 68.6%), 12/24 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | watch_for_risk_ambiguous | overseer | 24 | 95.8% (79.8% to 99.3%), 23/24 | $6.957e-05 | 0.5 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | watch_for_risk_ambiguous | two_stage | 24 | 79.2% (59.5% to 90.8%), 19/24 | $3.684e-05 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
+| who_answers | by_what_only_a_person_holds (selected) | 40 | 100.0% (91.2% to 100.0%), 40/40 | $0 | 0 (median) | selected | none recorded |
+| who_answers | ask_every_person | 40 | 17.5% (8.7% to 31.9%), 7/40 | $0 | 0 (median) | ahead of ask_every_person (two-sided sign test p=2.33e-10) | none recorded |
 <!-- arms:end -->

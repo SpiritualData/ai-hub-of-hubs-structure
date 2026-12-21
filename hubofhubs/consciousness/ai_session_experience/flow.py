@@ -5,6 +5,7 @@ from esoi import Lazy
 from hubofhubs.consciousness.ai_session_experience.frontend_interface.interface import FrontendInterfacing
 from hubofhubs.consciousness.ai_session_experience.structure_in_view.interface import StructureViewing
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.interface import Conversing
+from hubofhubs.consciousness.ai_session_experience.who_answers.interface import AnswererChoosing
 from hubofhubs.self.steps import listing, skipped, take
 from hubofhubs.self.steps import done
 
@@ -16,8 +17,14 @@ class AiSessionExperienceComposition:
     lines and is the interactive entry. The events and controls they share are the contract of this solution."""
     REQUIRES = ()     # the seats it is handed
 
-    def __init__(self, terminal: Lazy[Conversing], frontend: Lazy[FrontendInterfacing], structure: Lazy[StructureViewing]):
-        self.terminal, self.frontend, self.structure = terminal, frontend, structure
+    def __init__(self, terminal: Lazy[Conversing], frontend: Lazy[FrontendInterfacing], structure: Lazy[StructureViewing], who: Lazy[AnswererChoosing] = None):
+        self.terminal, self.frontend, self.structure, self.who = terminal, frontend, structure, who
+
+    def put_to_person(self, pending: Mapping[str, Any], person: str = "", standing: Sequence[str] = ()) -> Mapping[str, Any]:
+        """Whether a pending input of the work is put to the person in this session, and in what form (an open question, buttons or one confirmation), or answered by their
+        AI representative: Choose who answers a pending input decides, given the names of the inputs the person already settled (``standing``)."""
+        chosen = take(self.who, "choose-who-answers-a-pending-input", pending=pending, person=person, context={"standing": list(standing)})
+        return {"answer": done(chosen), "steps": listing([chosen])}
 
     def present(self, events: Sequence[Any], records: Any = None, expanded: Sequence[str] = (), controls: Sequence[Any] = (), width: int = 100) -> Mapping[str, Any]:
         seen = take(self.structure, "show-which-solutions-the-ai-works-on", events=events, records=records, expanded=expanded)

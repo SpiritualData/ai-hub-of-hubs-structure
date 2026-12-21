@@ -314,7 +314,7 @@ HUB_TREE = (
     ("give-the-ai-a-systems-internal-context", "fit-the-hub-to-a-system"), ("store-and-find-cards", "give-the-ai-a-systems-internal-context"), ("declare-and-read-request-sources", "fit-the-hub-to-a-system"),
     ("make-integrations-accessible-to-the-ai", "fit-the-hub-to-a-system"), ("answer-requests-with-practiced-operations", "fit-the-hub-to-a-system"),
     ("turn-a-request-into-a-response", ""),
-    ("plan-and-respond-to-a-request", "turn-a-request-into-a-response"), ("merge-context-into-one-view", "plan-and-respond-to-a-request"), ("plan-a-request-into-pieces", "plan-and-respond-to-a-request"),
+    ("plan-and-respond-to-a-request", "turn-a-request-into-a-response"), ("merge-context-into-one-view", "plan-and-respond-to-a-request"), ("plan-a-request-into-pieces", "plan-and-respond-to-a-request"), ("gate-a-piece-before-it-is-handed-on", "plan-and-respond-to-a-request"), ("replan-the-pieces-that-did-not-deliver", "plan-and-respond-to-a-request"),
     ("delegate-work-with-its-authority", "plan-and-respond-to-a-request"), ("write-the-response", "plan-and-respond-to-a-request"), ("route-a-request", "plan-and-respond-to-a-request"), ("resolve-a-reference", "plan-and-respond-to-a-request"),
     ("keep-working-toward-what-matters-beyond-the-request", "turn-a-request-into-a-response"), ("remember-across-requests", "keep-working-toward-what-matters-beyond-the-request"), ("track-live-objectives", "keep-working-toward-what-matters-beyond-the-request"), ("guide-toward-longer-term-outcomes", "keep-working-toward-what-matters-beyond-the-request"),
     ("prepare-information-for-the-mind", "turn-a-request-into-a-response"), ("surface-useful-information-unasked", "prepare-information-for-the-mind"), ("propose-cards-from-files", "provide-local-file-context"),
@@ -334,7 +334,7 @@ HUB_TREE = (
     ("keep-recommendations-current", "bring-in-the-outside-world"), ("report-research-freshness", "keep-recommendations-current"),
     ("align-with-the-people-served", ""),
     ("act-as-a-representative", "align-with-the-people-served"), ("simulate-people-for-measurement", "align-with-the-people-served"), ("decide-when-to-ask-a-person", "align-with-the-people-served"), ("learn-from-feedback", "align-with-the-people-served"),
-    ("prioritize-what-competes-for-attention", "align-with-the-people-served"), ("take-in-requests-once", "align-with-the-people-served"), ("carry-an-ask-to-a-person-and-the-answer-back", "align-with-the-people-served"),
+    ("prioritize-what-competes-for-attention", "align-with-the-people-served"), ("take-in-requests-once", "align-with-the-people-served"), ("carry-an-ask-to-a-person-and-the-answer-back", "align-with-the-people-served"), ("choose-who-answers-a-pending-input", "align-with-the-people-served"),
     ("work-with-the-ai-during-a-session", "align-with-the-people-served"), ("run-an-ai-session-in-a-terminal", "work-with-the-ai-during-a-session"), ("connect-a-frontend-to-an-ai-session", "work-with-the-ai-during-a-session"),
     ("show-which-solutions-the-ai-works-on", "work-with-the-ai-during-a-session"),
 )

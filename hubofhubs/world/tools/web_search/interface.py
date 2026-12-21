@@ -2,9 +2,11 @@
 import typing
 from typing import Optional, runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 from hubofhubs.world.tools.web_search.search_port import SearchResponse
 
 
+@declares_step_action("search")
 @solution("search-the-web", kind="event", entry="search", example="latest Rust version")
 @runtime_checkable
 class SearchBackend(typing.Protocol):

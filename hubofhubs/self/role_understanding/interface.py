@@ -2,8 +2,10 @@
 import typing
 from typing import Any, Mapping, runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 
 
+@declares_step_action("read")
 @solution("define-each-parts-role", kind="event", entry="state_role", example="assemble-the-whole-hub")
 @runtime_checkable
 class RoleUnderstanding(typing.Protocol):

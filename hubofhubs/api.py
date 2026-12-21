@@ -235,6 +235,12 @@ NAMES = {
     "hubofhubs.consciousness.asks_and_answers.esoi_queue": (
         "EsoiQueue",
     ),
+    "hubofhubs.consciousness.ai_session_experience.who_answers.interface": (
+        "AnswererChoosing",
+    ),
+    "hubofhubs.consciousness.ai_session_experience.who_answers.answerers": (
+        "AskEveryPerson", "ByWhatOnlyAPersonHolds",
+    ),
     "hubofhubs.consciousness.feedback_learning.interface": (
         "FeedbackLearning",
     ),
@@ -546,7 +552,7 @@ NAMES = {
         "ContextTaking",
     ),
     "hubofhubs.intelligence.mind.delegation.interface": (
-        "Delegating",
+        "Delegating", "PieceGating",
     ),
     "hubofhubs.intelligence.mind.delegation.limits": (
         "AUTO_FOLLOWUP_ASK_MAX_CHARS", "AUTO_FOLLOWUP_DONE_MAX_CHARS", "AUTO_FOLLOWUP_MAX_RUNS", "AUTO_FOLLOWUP_REMAINING_MAX_CHARS",
@@ -584,8 +590,14 @@ NAMES = {
         "CONFIDENCE_LEVELS", "ESCALATABLE_ACTIONS", "apply_review", "escalation_spec", "should_escalate", "truncate_keep_both_ends",
         "user_goal_fallback",
     ),
+    "hubofhubs.intelligence.mind.delegation.gate": (
+        "RiskThenJudgment",
+    ),
+    "hubofhubs.intelligence.mind.planner.replan": (
+        "PlanAgainWhatFailed", "failed_pieces",
+    ),
     "hubofhubs.intelligence.mind.planner.interface": (
-        "Planning",
+        "Planning", "Replanning",
     ),
     "hubofhubs.intelligence.mind.planner.plan": (
         "PlanDecision",

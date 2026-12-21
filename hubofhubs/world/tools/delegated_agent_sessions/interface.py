@@ -2,9 +2,11 @@
 import typing
 from typing import runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 from hubofhubs.world.tools.goal_running import GoalRunning
 
 
+@declares_step_action("execute")
 @solution("delegate-work-to-agent-sessions", kind="event", entry="run_goal", example={"goal": "read notes.txt and tell me which city the meeting is in", "brief": "read the file, then report the city"})
 @runtime_checkable
 class AgentSessions(GoalRunning, typing.Protocol):

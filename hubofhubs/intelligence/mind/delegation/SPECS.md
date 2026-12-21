@@ -118,7 +118,76 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### gate-a-piece-before-it-is-handed-on
+
+<!-- esoi-base: name=a16371d2 approach=5ba0138e purpose=cfc45d6f description=f8857314 out_of_scope=53e318eb measures_of_success=12f93522 milestones=daa68a26 parameters=903ea500 inputs=a45f361b outputs=76818003 effects=a05c2e34 usage_notes=0da5c148 application_question=5aa8df90 problem_ids=330bf956 ideal_ids=9ed0b5f0 metric_ids=16d55ff0 implementations=c9ab1fb6 interface_name=5fb785a5 selected=c9ab1fb6 authoritative_metric_id=16d55ff0 milestones_sentence=8f2469d1 specializes=f8f0b8ba -->
+
+> Chosen now: [Risk Report Then Judgment](#gate-a-piece-before-it-is-handed-onrisk_then_judgment) (it is the one selected).
+
+**Name:** Gate a piece before it is handed on
+
+**Approach:** Read what kind of step a piece is from the solution that does it, have the Nervous System rank its risk for the person, and have Judgment Calls decide on the whole report; a piece nobody decided on is not handed on.
+
+**Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
+
+**Description:** Applies Signal risks before risky steps and Decide when to ask a person to one planned piece, in that order, for one person: the kind of step comes from the declared action of the solution that does the piece (answering when the piece names no worker), the risk report is ranked by the risk weights the person's Representative holds and by the risk classes the person already answered in this run, and the decision is Judgment Calls' on the whole report. A specialization of Decide when to ask a person: it narrows the signal to one piece of the plan and returns the decision with the risk class to remember once the person answers, and it makes no judgment of its own. A piece whose risk cannot be checked, or that nobody decided on, is refused; no decision is not a yes.
+
+**Out of scope:** Raising the risk signal (the Nervous System does that), the decision itself and what the person's thresholds are (Judgment Calls and Feedback Learning), handing the piece on (Delegation does that) and waiting for the person's answer.
+
+**Measures of success:** Every piece the gate lets through is one the person would have let through, and no piece is let through unchecked.
+
+**Milestones:**
+- gate-keeps-consent [metric=metric-gate-a-piece@tier-2]
+  - **Sentence:** Every piece the gate lets through is one the person would have let through, and none unchecked (authoritative metric metric-gate-a-piece).
+
+**Parameters:** None.
+
+**Inputs:**
+- piece (one planned piece: its words and the worker it names)
+- request (the request, for the digest)
+- person (whose weights and thresholds apply)
+- weights (the person's risk weights)
+- handled (the risk classes already answered in this run)
+- evidence (what the caller can show: tool calls so far, waiting work)
+
+**Outputs:**
+- decision (proceed, or the decision that was made)
+- refused (empty when the piece may go; risk could not be checked, no decision could be made, or asked)
+- decided (the decision as Judgment Calls gave it, with the risk class to add to handled once the person answers)
+- taken (the steps taken, for the Mind's record)
+
+**Effects:** delegated_calls (reads and writes nothing itself: it calls the entry points of the parts it uses)
+
+**Usage notes:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", {"piece": {"piece": "read the file", "tool": "read-files-within-a-folder"}, "person": ""})` returns whether the piece may be handed on. The Mind calls it once per planned piece. The kind of step is read from `step_action` declared on the interface of the solution the piece names (`hubofhubs.self.steps.declares_step_action`), never from a table in the Mind.
+
+**Application question:** Which kinds of step may the AI take for you without asking, and which must it ask about first?
+
+**Problem ids:**
+- [hprob-the-mind-judges-risk-in-its-own-flow](../SPECS.md#hprob-the-mind-judges-risk-in-its-own-flow) (The Mind judges risk in its own flow)
+
+**Ideal ids:**
+- [hideal-the-mind-only-applies-solutions](../SPECS.md#hideal-the-mind-only-applies-solutions) (The Mind only applies solutions)
+- [hideal-asked-only-when-the-person-would-want-it](../../../consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)
+
+**Metric ids:**
+- [metric-gate-a-piece](#metric-for-gate-a-piece-before-it-is-handed-on)
+
+**Implementations:**
+- [risk_then_judgment](#gate-a-piece-before-it-is-handed-onrisk_then_judgment) (Risk Report Then Judgment)
+
+**Interface name:** PieceGating
+
+**Selected:** [risk_then_judgment](#gate-a-piece-before-it-is-handed-onrisk_then_judgment) (Risk Report Then Judgment)
+
+**Authoritative metric id:** [metric-gate-a-piece](#metric-for-gate-a-piece-before-it-is-handed-on)
+
+**Specializes:** decide-when-to-ask-a-person
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -144,6 +213,31 @@
 - [define-each-parts-role](../../../self/role_understanding/SPECS.md#define-each-parts-role) (Define each part's role)
 - [bring-in-public-science](../../../world/SPECS.md#bring-in-public-science) (Bring in public science)
 - [use-the-best-tool-of-each-category](../../../world/SPECS.md#use-the-best-tool-of-each-category) (Use the best tool of each category)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### gate-a-piece-before-it-is-handed-on:risk_then_judgment
+
+<!-- esoi-base: name=b79b3936 description=ca0766eb advantages=43936087 disadvantages=ca495c6c artifacts=5bd7ea67 solution_id=e82a3f2f uses_solution_ids=a0d8e4b1 -->
+
+**Name:** Risk Report Then Judgment
+
+**Description:** Reads the kind of step from the solution the piece names (its declared action; an answer when the piece names none), asks the Nervous System for one digest and the ranked risk report of that step for the person (their weights, the classes already answered, the evidence the caller has), then asks Judgment Calls to decide on the whole report with the answered classes in its context. It returns the decision, why the piece was refused when it was, and the steps it took.
+
+**Advantages:** The order that keeps consent is in one place that has its own cases, and the Mind keeps no table of tools or actions; a new tool declares its action once, on its own interface.
+
+**Disadvantages:** Two calls per piece (a digest and a decision), and a worker that declares no action is risked as the strongest kind.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/delegation/gate.py](gate.py)
+- [hubofhubs/self/step_action.py](../../../self/step_action.py)
+- [hubofhubs/self/steps.py](../../../self/steps.py)
+
+**Solution id:** [gate-a-piece-before-it-is-handed-on](#gate-a-piece-before-it-is-handed-on) (Gate a piece before it is handed on)
+
+**Uses solution ids:**
+- [decide-when-to-ask-a-person](../../../consciousness/judgment_calls/SPECS.md#decide-when-to-ask-a-person) (Decide when to ask a person)
+- [signal-risks-before-risky-steps](../../nervous_system/SPECS.md#signal-risks-before-risky-steps) (Signal risks before risky steps)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -181,6 +275,46 @@
 - [hideal-every-handoff-carries-authority-and-done-standard](#hideal-every-handoff-carries-authority-and-done-standard) (Every handoff carries authority and a standard)
 
 **Command:** python3 -m pytest tests/test_orchestrate_parts.py
+
+**Parent metric ids:**
+- [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Gate a piece before it is handed on
+
+<!-- esoi-base: purpose=0ddf46e9 limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c cascading_conditionals_when=57b3cb03 solution_ids=e82a3f2f measuring_solution_ids=ef3edf3e ideal_ids=0be57a51 command=e3123921 parent_metric_ids=1660c6b4 -->
+
+**Metric id:** metric-gate-a-piece · **Measures:** [gate-a-piece-before-it-is-handed-on](#gate-a-piece-before-it-is-handed-on)
+
+**Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+
+**Purpose:** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_gating.py) over recording watch and judgment seats: the kind of step read from each of the eight solutions that declare one and from one that declares none, a piece with no worker answered, a risky piece asked about with the class to remember, a safe piece let through with the steps it took, a failed check and a failed judgment each refused, and the Mind handing on only what the gate allowed. One number: the share of cases that pass. Cannot see: the seats are recordings, so how well the real Nervous System ranks and the real Judgment Calls decides is their own measure.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **When:** hubofhubs/intelligence/mind/delegation/tests/test_gating.py passes
+
+**Solution ids:**
+- [gate-a-piece-before-it-is-handed-on](#gate-a-piece-before-it-is-handed-on) (Gate a piece before it is handed on)
+
+**Measuring solution ids:**
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Ideal ids:**
+- [hideal-the-mind-only-applies-solutions](../SPECS.md#hideal-the-mind-only-applies-solutions) (The Mind only applies solutions)
+
+**Command:** python3 -m pytest hubofhubs/intelligence/mind/delegation/tests/test_gating.py
 
 **Parent metric ids:**
 - [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)

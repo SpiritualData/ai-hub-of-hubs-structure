@@ -14,7 +14,7 @@ from hubofhubs.intelligence.nervous_system.interface import RiskWatching
 from hubofhubs.intelligence.subconscious.interface import Remembering
 from hubofhubs.self.steps import DONE, Step, listing, skipped, support, take
 from hubofhubs.self.steps import done
-from hubofhubs.intelligence.mind.flow import failed_pieces, outside_of
+from hubofhubs.intelligence.mind.flow import outside_of
 
 
 def most_important(long_view: Mapping[str, Any]) -> Optional[Mapping[str, Any]]:
@@ -133,8 +133,7 @@ class IntelligenceComposition:
             if attempt >= attempts:
                 stopped = "budget"
                 break
-            unmet = {"failed_pieces": [str(r.get("piece", "")) for r in failed_pieces(results)] + [str(p.get("piece", "")) for p in short],
-                     "reason": goal.get("reason", "")}
+            unmet = {"results": results, "short": short, "reason": goal.get("reason", "")}      # the Mind's Replanning solution reads from these which pieces did not deliver
             outside = outside_of(results)
         if with_solutions:      # what the passes and the last checks taught, written back for the next request's prompts
             log.append(support(self.critical, "think-critically-about-a-request", method="write_back", considered=considered, checked=done(pieces_checked) or {}, today=now[:10]))

@@ -9,6 +9,8 @@ from hubofhubs.consciousness.flow import ConsciousnessComposition  # noqa: E402
 from hubofhubs.consciousness.judgment_calls.judgment import SeverityPolicy  # noqa: E402
 from hubofhubs.consciousness.representatives.representatives import DeclaredAuthority  # noqa: E402
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit  # noqa: E402
+from hubofhubs.intelligence.mind.delegation.gate import RiskThenJudgment
+from hubofhubs.intelligence.mind.planner.replan import PlanAgainWhatFailed
 from hubofhubs.intelligence.mind.flow import MindComposition  # noqa: E402
 from hubofhubs.intelligence.nervous_system.ranked_report import RankedReport  # noqa: E402
 
@@ -45,7 +47,7 @@ def asked_about(records, handled=()):
     row) works down the report. Returns the decision Judgment Calls made."""
     representative = DeclaredAuthority({"p1": {"person": "p1"}}, records=records.source).represent("p1", "p1")
     policy = SeverityPolicy({"p1": records.records["policies"]["policy-p1"]})
-    mind = MindComposition(Intake(), Planner(), Delegation(), Writer(), RankedReport(), policy)
+    mind = MindComposition(Intake(), Planner(), Delegation(), Writer(), RiskThenJudgment(RankedReport(), policy), PlanAgainWhatFailed(Planner()))
     out = mind.think("tidy up", authority=representative, handled=handled)
     return next(s for s in out["steps"] if s["solution"] == "decide-when-to-ask-a-person"), out
 

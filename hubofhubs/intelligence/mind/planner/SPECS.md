@@ -68,7 +68,73 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### replan-the-pieces-that-did-not-deliver
+
+<!-- esoi-base: name=ea93315d approach=7b02f080 purpose=74854f18 description=a2b0d3be out_of_scope=a4b4f47f measures_of_success=83e406c8 milestones=3fc8cc22 parameters=903ea500 inputs=3bb2142f outputs=12cc77ad effects=a05c2e34 usage_notes=a3ecbd0f application_question=800ba7c0 problem_ids=f99a83e7 ideal_ids=a53a5712 metric_ids=d46bf08b implementations=be5e189c interface_name=3055a89c selected=be5e189c authoritative_metric_id=d46bf08b milestones_sentence=ee2425ad specializes=52ff1c49 -->
+
+> Chosen now: [Plan Again What Failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (it is the one selected).
+
+**Name:** Replan the pieces that did not deliver
+
+**Approach:** Read from the last attempt's results which pieces were refused, failed or fell short of their sub-goal, tell the Planner those and why, and plan only them again.
+
+**Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
+
+**Description:** A specialization of Plan a request into pieces for the second and later attempts at one request: it takes the last attempt's results, the pieces that delivered but fell short of their own solution's target and the reason the goal was unmet, names the pieces that did not deliver, and gives the Planner that list as what is unmet. A piece that met its sub-goal is not planned again. It decides nothing about whether to try again (the budget and the checks of the flow do) and it plans nothing itself: the pieces come from the Planner.
+
+**Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
+
+**Measures of success:** A replan names exactly the pieces that did not deliver and gives the Planner what it needs to plan only them.
+
+**Milestones:**
+- replan-names-failures [metric=metric-replan-failed-pieces@tier-2]
+  - **Sentence:** A replan names exactly the pieces that did not deliver (authoritative metric metric-replan-failed-pieces).
+
+**Parameters:** None.
+
+**Inputs:**
+- request (the request)
+- results (one per piece of the last attempt)
+- short (pieces that delivered but fell short of their own solution's target)
+- reason (why the goal was unmet)
+- context (its context)
+- target (its target)
+- guidance (the guidance, when there is some)
+
+**Outputs:** pieces (the pieces to do next, each with the sub-goal it must meet)
+
+**Effects:** delegated_calls (reads and writes nothing itself: it calls the entry points of the parts it uses)
+
+**Usage notes:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", {"request": ..., "results": [...], "reason": ...})` returns the pieces to do next. The Mind calls it when it is handed what the last attempt left unmet.
+
+**Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
+
+**Problem ids:**
+- [hprob-a-retry-forgets-what-already-worked](../SPECS.md#hprob-a-retry-forgets-what-already-worked) (A retry forgets what already worked)
+
+**Ideal ids:**
+- [hideal-a-retry-does-only-what-is-left](../SPECS.md#hideal-a-retry-does-only-what-is-left) (A retry does only what is left)
+- [hideal-the-mind-only-applies-solutions](../SPECS.md#hideal-the-mind-only-applies-solutions) (The Mind only applies solutions)
+
+**Metric ids:**
+- [metric-replan-failed-pieces](#metric-for-replan-the-pieces-that-did-not-deliver)
+
+**Implementations:**
+- [plan_again_what_failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (Plan Again What Failed)
+
+**Interface name:** Replanning
+
+**Selected:** [plan_again_what_failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (Plan Again What Failed)
+
+**Authoritative metric id:** [metric-replan-failed-pieces](#metric-for-replan-the-pieces-that-did-not-deliver)
+
+**Specializes:** plan-a-request-into-pieces
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -132,6 +198,28 @@
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
+### replan-the-pieces-that-did-not-deliver:plan_again_what_failed
+
+<!-- esoi-base: name=1ddc6c29 description=e9377eec advantages=48766c79 disadvantages=cf0e0b0a artifacts=ac040bd5 solution_id=c769e0cb uses_solution_ids=52ff1c49 -->
+
+**Name:** Plan Again What Failed
+
+**Description:** Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again.
+
+**Advantages:** The Planner keeps one contract (a request and what is unmet), and which pieces failed is read in one place with its own cases.
+
+**Disadvantages:** A piece named only by its words can be matched wrongly when two pieces share a wording.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/planner/replan.py](replan.py)
+
+**Solution id:** [replan-the-pieces-that-did-not-deliver](#replan-the-pieces-that-did-not-deliver) (Replan the pieces that did not deliver)
+
+**Uses solution ids:**
+- [plan-a-request-into-pieces](#plan-a-request-into-pieces) (Plan a request into pieces)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
 ## Metrics
 
 ### Metric for Plan a request into pieces
@@ -166,6 +254,46 @@
 - [hideal-only-the-instructions-a-task-needs](../SPECS.md#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)
 
 **Command:** esoi run request_planning --impl cue_router; esoi run request_planning --impl one_piece
+
+**Parent metric ids:**
+- [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Replan the pieces that did not deliver
+
+<!-- esoi-base: purpose=81303bba limitations=13fd8892 cascading_conditionals=4a64665a formula=99ce181c cascading_conditionals_when=136e0f42 solution_ids=c769e0cb measuring_solution_ids=ef3edf3e ideal_ids=46e2df23 command=fd8a7451 parent_metric_ids=1660c6b4 -->
+
+**Metric id:** metric-replan-failed-pieces · **Measures:** [replan-the-pieces-that-did-not-deliver](#replan-the-pieces-that-did-not-deliver)
+
+**Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+
+**Purpose:** Written cases (hubofhubs/intelligence/mind/planner/tests/test_replanning.py) over a recording Planner: a refused, a failed and an unmet result each count as not delivered and a met one and one with no answer do not, the Planner is given the failed and the short pieces with the reason and plans only those, and a plain plan call passes through. One number: the share of cases that pass. Cannot see: how well a real Planner uses the list it is given.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **When:** hubofhubs/intelligence/mind/planner/tests/test_replanning.py passes
+
+**Solution ids:**
+- [replan-the-pieces-that-did-not-deliver](#replan-the-pieces-that-did-not-deliver) (Replan the pieces that did not deliver)
+
+**Measuring solution ids:**
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Ideal ids:**
+- [hideal-a-retry-does-only-what-is-left](../SPECS.md#hideal-a-retry-does-only-what-is-left) (A retry does only what is left)
+
+**Command:** python3 -m pytest hubofhubs/intelligence/mind/planner/tests/test_replanning.py
 
 **Parent metric ids:**
 - [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)

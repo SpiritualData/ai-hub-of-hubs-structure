@@ -2,8 +2,10 @@
 import typing
 from typing import Mapping, Sequence, runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 
 
+@declares_step_action("read")
 @solution("read-files-within-a-folder", kind="event", entry="read", example={"root": ".", "paths": []})
 @runtime_checkable
 class FileReading(typing.Protocol):

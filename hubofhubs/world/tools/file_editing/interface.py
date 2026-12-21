@@ -2,9 +2,11 @@
 import typing
 from typing import runtime_checkable
 from esoi import solution
+from hubofhubs.self.step_action import declares_step_action
 from hubofhubs.world.tools.goal_running import GoalRunning
 
 
+@declares_step_action("update")
 @solution("edit-files-as-asked", kind="event", entry="run_goal", example={"goal": "add a line to NOTES.md", "brief": "one line, then stop"})
 @runtime_checkable
 class FileEditing(GoalRunning, typing.Protocol):

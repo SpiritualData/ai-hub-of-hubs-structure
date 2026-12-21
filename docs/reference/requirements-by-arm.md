@@ -51,6 +51,8 @@ at the repository root.
 | Choose folder files to show first, Folders Judged by Evidence, Files Ranked by What the Work Points at (`choose-folder-files-to-show-first:evidence_ranked`) | none | none | none | none | no |
 | Choose folder files to show first, Evidence Candidates, Then One Cheap Model Call (`choose-folder-files-to-show-first:model_pick`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Choose folder files to show first, Names, Whole Folder, Shared Words (the harness as it was) (`choose-folder-files-to-show-first:ported_baseline`) | none | none | none | none | no |
+| Choose who answers a pending input, Ask Every Person (`choose-who-answers-a-pending-input:ask_every_person`) | none | none | none | none | no |
+| Choose who answers a pending input, By What Only a Person Holds (`choose-who-answers-a-pending-input:by_what_only_a_person_holds`) | none | none | none | none | no |
 | Connect a frontend to an AI session, Plain JSON Picture of the Session (`connect-a-frontend-to-an-ai-session:json_wire`) | none | none | none | none | no |
 | Decide when to ask a person, Ask about Every Risk (`decide-when-to-ask-a-person:ask_every_time`) | none | none | none | none | no |
 | Decide when to ask a person, Per-Person Severity Policy (`decide-when-to-ask-a-person:severity_policy`) | none | none | none | none | no |
@@ -78,6 +80,7 @@ at the repository root.
 | Find relevant solutions, Records Index (`find-relevant-solutions:records_index`) | none | none | none | none | no |
 | Find relevant solutions, Records Index, Then a Cheap Model (`find-relevant-solutions:records_then_model`) | none | none | none | none | no |
 | Fit the hub to a system, The Body (`fit-the-hub-to-a-system:body`) | none | none | none | none | no |
+| Gate a piece before it is handed on, Risk Report Then Judgment (`gate-a-piece-before-it-is-handed-on:risk_then_judgment`) | none | none | none | none | no |
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`give-the-ai-a-systems-internal-context:composition`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`ground-conversations-in-structure:none`) | none | none | none | none | no |
 | Ground conversations in structure, Structure Move (`ground-conversations-in-structure:structure_move`) | none | none | none | none | no |
@@ -127,6 +130,7 @@ at the repository root.
 | Remember across requests, Card Store Recall (`remember-across-requests:card_store_recall`) | none | none | none | none | no |
 | Remember across requests, File Recall (`remember-across-requests:file_recall`) | none | none | none | none | no |
 | Remember across requests, Recent Window (`remember-across-requests:recent_window`) | none | none | none | none | no |
+| Replan the pieces that did not deliver, Plan Again What Failed (`replan-the-pieces-that-did-not-deliver:plan_again_what_failed`) | none | none | none | none | no |
 | Report research freshness, Registry Date Scan (`report-research-freshness:registry_scan`) | none | none | none | none | no |
 | Resolve a reference, ID and Exact Match (`resolve-a-reference:exact_match`) | none | none | none | none | no |
 | Resolve a reference, A Model Judges Sameness (`resolve-a-reference:model_judged`) | none | none | none | none | no |

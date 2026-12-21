@@ -69,6 +69,6 @@ def test_the_flow_considers_each_solution_ties_pieces_returns_a_short_piece_and_
     out = flow.process(REQUEST, records=str(ROOT), ask=ask, now="2026-11-08T00:00:00")
     considered = out["considered"]
     assert considered["findings"][0]["solution_id"] == "propose-cards-from-files" and "propose-cards-from-files" in considered["prompts"]
-    assert mind.seen[0][0]["findings"] and mind.seen[1][1]["failed_pieces"] == ["keep the arm"]      # short of its target: back to the Planner
+    assert mind.seen[0][0]["findings"] and [p["piece"] for p in mind.seen[1][1]["short"]] == ["keep the arm"]      # short of its target: back to the Planner
     assert out["attempts"] == 2
     assert any(c.get("table") == "knowledge" and "popularity" in c["fields"]["claim"] for c in records.changes)

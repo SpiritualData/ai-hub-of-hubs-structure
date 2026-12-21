@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from hubofhubs.intelligence.mind.delegation.delegation import SUPPORTING, ToTools  # noqa: E402
-from hubofhubs.intelligence.mind.flow import failed_pieces  # noqa: E402
+from hubofhubs.intelligence.mind.planner.replan import failed_pieces  # noqa: E402
 from hubofhubs.self.steps import DONE, SUPPORTING as SUPPORTING_KIND, UNAVAILABLE, Step, support, take  # noqa: E402
 
 

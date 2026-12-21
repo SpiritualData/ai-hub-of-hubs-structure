@@ -10,6 +10,7 @@ from hubofhubs.consciousness.representatives.interface import Representing
 from hubofhubs.consciousness.request_intake.interface import RequestIntaking
 from hubofhubs.consciousness.ai_session_experience.interface import SessionExperiencing
 from hubofhubs.consciousness.simulated_people.interface import Casting
+from hubofhubs.consciousness.ai_session_experience.who_answers.interface import AnswererChoosing
 from hubofhubs.self.steps import DONE, listing, skipped, take
 from hubofhubs.self.steps import done
 
@@ -23,9 +24,9 @@ class ConsciousnessComposition:
 
     def __init__(self, representatives: Lazy[Representing], priorities: Lazy[Prioritizing], judgment: Lazy[JudgmentCalling],
                  feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None,
-                 casting: Lazy[Casting] = None):
+                 casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None):
         self.representatives, self.priorities, self.judgment, self.feedback, self.esoi = representatives, priorities, judgment, feedback, esoi
-        self.intake, self.session, self.casting = intake, session, casting
+        self.intake, self.session, self.casting, self.who = intake, session, casting, who
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
         who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
@@ -50,6 +51,14 @@ class ConsciousnessComposition:
     def decide(self, signal: Mapping[str, Any], person: str = "") -> Mapping[str, Any]:
         found = take(self.judgment, "decide-when-to-ask-a-person", signal=signal, person=person)
         return {"decision": done(found), "steps": listing([found])}
+
+    def who_answers(self, pending: Mapping[str, Any], person: str = "") -> Mapping[str, Any]:
+        """Who answers one pending input of a solution, the person or their AI representative, and in what form. The person's Representative gives the standing answers it holds
+        (its preferences' ``standing_answers``: names of inputs the person already settled), so an input the person decided once is not put to them again."""
+        who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
+        held = ((done(who) or {}).get("preferences") or {}).get("standing_answers") or ()
+        chosen = take(self.who, "choose-who-answers-a-pending-input", pending=pending, person=person, context={"standing": list(held)})
+        return {"answer": done(chosen), "steps": listing([who, chosen])}
 
     def order_asks(self, asks: Sequence[Mapping[str, Any]], person: str = "", stated: Optional[Mapping[str, Any]] = None, batch_limit: int = 0,
                    now: str = "") -> Mapping[str, Any]:

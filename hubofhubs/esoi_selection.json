@@ -126,7 +126,10 @@
    "verify-system-integrity": "hubofhubs",
    "watch-the-structure": "hubofhubs",
    "work-with-the-ai-during-a-session": "hubofhubs",
-   "write-the-response": "hubofhubs"
+   "write-the-response": "hubofhubs",
+   "choose-who-answers-a-pending-input": "hubofhubs",
+   "gate-a-piece-before-it-is-handed-on": "hubofhubs",
+   "replan-the-pieces-that-did-not-deliver": "hubofhubs"
   }
  },
  "act-as-a-representative": {
@@ -946,6 +949,30 @@
   "modules": {
    "cited_results": "hubofhubs.intelligence.mind.response_writer.writer",
    "model_synthesis": "hubofhubs.intelligence.mind.response_writer.writer"
+  }
+ },
+ "choose-who-answers-a-pending-input": {
+  "default": "by_what_only_a_person_holds",
+  "evidence": {
+   "detail": "the selected implementation has no recorded row",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "ask_every_person": "hubofhubs.consciousness.ai_session_experience.who_answers.answerers",
+   "by_what_only_a_person_holds": "hubofhubs.consciousness.ai_session_experience.who_answers.answerers"
+  }
+ },
+ "gate-a-piece-before-it-is-handed-on": {
+  "default": "risk_then_judgment",
+  "modules": {
+   "risk_then_judgment": "hubofhubs.intelligence.mind.delegation.gate"
+  }
+ },
+ "replan-the-pieces-that-did-not-deliver": {
+  "default": "plan_again_what_failed",
+  "modules": {
+   "plan_again_what_failed": "hubofhubs.intelligence.mind.planner.replan"
   }
  }
 }

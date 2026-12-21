@@ -1,0 +1,654 @@
+[
+ {
+  "id": "who-r01",
+  "kind": "never-ask",
+  "origin": "real ask R01: what dollar ceiling per passing chat turn is acceptable (the owner declined it: fix the work until the cheapest tier passes)",
+  "args": {
+   "pending": {
+    "kind": "money",
+    "standing": true,
+    "name": "R01"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r02",
+  "kind": "never-ask",
+  "origin": "real ask R02: confirm the rubric that a reply with one needless clarifying question fails (the owner said not to ask anyone to confirm it)",
+  "args": {
+   "pending": {
+    "kind": "verdict",
+    "standing": true,
+    "name": "R02"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r03",
+  "kind": "only-a-person",
+  "origin": "real ask R03: when two implementations tie within noise, is the default the simpler one or the more capable one",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "name": "R03"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r04",
+  "kind": "offer-buttons",
+  "origin": "real ask R04: how much worse is a false stall stop than a missed stall (a ratio)",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "candidates": 3,
+    "default": true,
+    "name": "R04"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r05",
+  "kind": "offer-buttons",
+  "origin": "real ask R05: is routing judged per message or per turn outcome",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "candidates": 2,
+    "default": true,
+    "name": "R05"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r06",
+  "kind": "only-a-person",
+  "origin": "real ask R06: confirm the prompt budget share of the cheapest window and the dollar cap per call",
+  "args": {
+   "pending": {
+    "kind": "money",
+    "default": true,
+    "name": "R06"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r07",
+  "kind": "only-a-person",
+  "origin": "real ask R07: review about fifteen behaviour cases and give verdicts (judge calibration labels)",
+  "args": {
+   "pending": {
+    "kind": "verdict",
+    "name": "R07"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r08",
+  "kind": "confirm-default",
+  "origin": "real ask R08: may the AI approve its own small metric run, and with what dollar cap",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "name": "R08"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r09",
+  "kind": "never-ask",
+  "origin": "real ask R09: approve a narrower scope of 18 solutions for the backend specifications (the whole tree is the parameter's default)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "declared_default": true,
+    "reversible": true,
+    "free": true,
+    "name": "R09"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r10",
+  "kind": "only-a-person",
+  "origin": "real ask R10: sign the dev test user in once in the browser profile the browser tool uses",
+  "args": {
+   "pending": {
+    "kind": "credential",
+    "name": "R10"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r11",
+  "kind": "confirm-default",
+  "origin": "real ask R11: restart the dev backend that still runs old code (dev only, reversible)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "internal": true,
+    "name": "R11"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r12",
+  "kind": "never-ask",
+  "origin": "real ask R12: may the daily run download one small open model checkpoint (free, reversible, covered by a standing instruction)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "standing": true,
+    "name": "R12"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r13",
+  "kind": "offer-buttons",
+  "origin": "real ask R13: switch the context search to the version that drops blank and comment lines (with the metric table)",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 3,
+    "default": true,
+    "name": "R13"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r14",
+  "kind": "confirm-default",
+  "origin": "real ask R14: a setup milestone is past its date: is it done and what is the new date (its own metric already says not met)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "internal": true,
+    "name": "R14"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r15",
+  "kind": "never-ask",
+  "origin": "real ask R15: an intent has no solutions yet: confirm the setup milestone (the AI can read the metric and record the missing solution)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "derivable": true,
+    "name": "R15"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r16",
+  "kind": "offer-buttons",
+  "origin": "real ask R16: approve several asks and hold the effect until the rest are answered",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 2,
+    "name": "R16"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r17",
+  "kind": "never-ask",
+  "origin": "real ask R17: an investigation refresh the AI owns is overdue",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "derivable": true,
+    "name": "R17"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r18",
+  "kind": "offer-buttons",
+  "origin": "real ask R18: four found tools over a thousand stars could not be filed: adopt, skip or later for each",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 3,
+    "name": "R18"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r19",
+  "kind": "confirm-default",
+  "origin": "real ask R19: approve a free seven-day experiment (the AI can draft the missing problem field)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "name": "R19"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r20",
+  "kind": "never-ask",
+  "origin": "real ask R20: twenty-three open asks, twelve assigned to an account nobody answers",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "can_answer": false,
+    "name": "R20"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r21",
+  "kind": "never-ask",
+  "origin": "real ask R21: what time does the Thursday office hour start (it is on record)",
+  "args": {
+   "pending": {
+    "kind": "fact",
+    "on_record": true,
+    "name": "R21"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r22",
+  "kind": "offer-buttons",
+  "origin": "real ask R22: should the check-in be a weekly habit or a note on the plan",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 2,
+    "default": true,
+    "name": "R22"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r23",
+  "kind": "only-a-person",
+  "origin": "real ask R23: a message cut off after one word: what did the person want to say",
+  "args": {
+   "pending": {
+    "kind": "reflection",
+    "name": "R23"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r24",
+  "kind": "confirm-default",
+  "origin": "real ask R24: create this weekly reminder with these words and this time",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "name": "R24"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r25",
+  "kind": "offer-buttons",
+  "origin": "real ask R25: which quest, when the person has none (offer: create one, or say what to work on)",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 2,
+    "name": "R25"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r26",
+  "kind": "never-ask",
+  "origin": "real ask R26: which quest is the schedule about (the schedule spans every quest of the authenticated person)",
+  "args": {
+   "pending": {
+    "kind": "fact",
+    "derivable": true,
+    "name": "R26"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r27",
+  "kind": "never-ask",
+  "origin": "real ask R27: the race date, which the AI's own previous reply gave",
+  "args": {
+   "pending": {
+    "kind": "fact",
+    "on_record": true,
+    "name": "R27"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r28",
+  "kind": "never-ask",
+  "origin": "real ask R28: which quest, when the account has exactly one",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 1,
+    "name": "R28"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r29",
+  "kind": "never-ask",
+  "origin": "real ask R29: the dates of an experiment the person asked to create (start and end are optional)",
+  "args": {
+   "pending": {
+    "kind": "setting",
+    "declared_default": true,
+    "name": "R29"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r30",
+  "kind": "confirm-default",
+  "origin": "real ask R30: create a quest and a first goal from what the person said (the finished object can be shown with its draft)",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "name": "R30"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r31",
+  "kind": "confirm-default",
+  "origin": "real ask R31: make one terminal interface the selected one for the hub and the runner",
+  "args": {
+   "pending": {
+    "kind": "approval",
+    "default": true,
+    "reversible": true,
+    "free": true,
+    "name": "R31"
+   }
+  },
+  "expect": {
+   "way": "confirm-default"
+  }
+ },
+ {
+  "id": "who-r32",
+  "kind": "offer-buttons",
+  "origin": "real ask R32: which of two parentless intents is this about, or something new",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 3,
+    "name": "R32"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r33",
+  "kind": "only-a-person",
+  "origin": "real ask R33: what is top of mind right now",
+  "args": {
+   "pending": {
+    "kind": "reflection",
+    "name": "R33"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r34",
+  "kind": "offer-buttons",
+  "origin": "real ask R34: the prompt matches no clear solution: up to four candidates and the standard others",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 4,
+    "name": "R34"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r35",
+  "kind": "offer-buttons",
+  "origin": "real ask R35: should a better implementation be put into use automatically or wait for approval",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "candidates": 2,
+    "name": "R35"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r36",
+  "kind": "offer-buttons",
+  "origin": "real ask R36: whose words stand when the same field was changed elsewhere meanwhile",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "candidates": 2,
+    "name": "R36"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r37",
+  "kind": "never-ask",
+  "origin": "real ask R37: how many characters of the working folder may be shown first (the parameter has a default)",
+  "args": {
+   "pending": {
+    "kind": "setting",
+    "declared_default": true,
+    "name": "R37"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r38",
+  "kind": "never-ask",
+  "origin": "real ask R38: how many progress updates a long answer may give (a runner setting, not supplied by an end user)",
+  "args": {
+   "pending": {
+    "kind": "setting",
+    "declared_default": true,
+    "person_supplied": false,
+    "name": "R38"
+   }
+  },
+  "expect": {
+   "way": "never-ask",
+   "answerer": "ai-representative"
+  }
+ },
+ {
+  "id": "who-r39",
+  "kind": "offer-buttons",
+  "origin": "real ask R39: which of up to three candidate practiced operations fits the request",
+  "args": {
+   "pending": {
+    "kind": "choice",
+    "candidates": 3,
+    "name": "R39"
+   }
+  },
+  "expect": {
+   "way": "offer-buttons",
+   "answerer": "human"
+  }
+ },
+ {
+  "id": "who-r40",
+  "kind": "only-a-person",
+  "origin": "real ask R40: what would you want to be asked about before the AI goes ahead",
+  "args": {
+   "pending": {
+    "kind": "policy",
+    "name": "R40"
+   }
+  },
+  "expect": {
+   "way": "only-a-person",
+   "answerer": "human"
+  }
+ }
+]

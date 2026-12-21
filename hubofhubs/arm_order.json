@@ -48,6 +48,10 @@
   "model_pick",
   "ported_baseline"
  ],
+ "choose-who-answers-a-pending-input": [
+  "by_what_only_a_person_holds",
+  "ask_every_person"
+ ],
  "decide-when-to-ask-a-person": [
   "severity_policy",
   "ask_every_time"
