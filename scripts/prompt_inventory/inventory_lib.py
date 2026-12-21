@@ -20,8 +20,8 @@ CONFIG_PATH = HERE / "inventory.toml"
 CSV_PATH = (HUB_ROOT / tomllib.loads(CONFIG_PATH.read_text(encoding="utf-8"))["inventory_csv"]).resolve()
 
 # The columns in the order the sheet shows them. The first twelve are the requested ones; the rest are helpers the status computation uses.
-COLUMNS = ["Status", "Repository", "Solution name", "Purpose", "Approach", "Measures of success", "Problems (one-liners)", "Ideals (one-liners)",
-           "Metric formula", "Prompt template", "Variables", "Data sources", "Model tier", "Average tokens", "File and line", "Call site id",
+COLUMNS = ["Status", "Repository", "Used in production", "Solution name", "Purpose", "Approach", "Measures of success", "Problems (one-liners)", "Ideals (one-liners)",
+           "Metric formula", "Prompt template", "Variables", "Data sources", "Model tier", "Average tokens", "Baseline captured", "Instruction accounting", "File and line", "Call site id",
            "Solution id", "Solution match", "Kind", "Shared prompt path"]
 
 

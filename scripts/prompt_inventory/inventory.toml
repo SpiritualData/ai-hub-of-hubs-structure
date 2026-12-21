@@ -20,6 +20,29 @@ exclude_files = ["ai-feedback-system:team_iteration/principles.json"]
 # this public repository). Relative to the hub root; the scripts here hold no prompt text.
 inventory_csv = "../../ai_driven/prompt_inventory/prompts.csv"
 
+# Repositories left out of the inventory and the status counts for now (their rows stay in the CSV, status "Out of scope for now", and the Summary
+# tab lists them with their counts so nothing is hidden). One line of reason each.
+# Files the prompt-migration tool writes (relative to the hub root; private folder). Until they exist every row reads "No" / "Not started".
+# baselines.csv: columns call_site_id, date, case_set (one row per prompt whose baseline is captured).
+# instruction_accounting.csv: columns call_site_id, status (Complete or Incomplete); a prompt with no row is "Not started".
+baselines_csv = "../../ai_driven/prompt_inventory/baselines.csv"
+instruction_accounting_csv = "../../ai_driven/prompt_inventory/instruction_accounting.csv"
+
+[out_of_scope]
+conceptai = "deprecated for now"
+shared-domains = "deprecated for now"
+ai-feedback-system = "deprecated for now"
+quest-frontend = "its one row is dev tooling (scripts/mobile-loop.sh asks Claude to fix failing mobile UI tests), not an app prompt"
+
+# The rule behind the status "Move to AHOHS": ESOI only specifies; any AI behaviour is AHOHS's. A row of one of these repositories that calls a
+# model or holds a prompt must move into AHOHS as a prompt solution (ESOI keeps only the specification, e.g. a rating scale's definition).
+[no_model_calls]
+evolvable-structure = "ESOI sits below AHOHS and cannot depend on it; for AI it only specifies what AHOHS does (Joshua, 2026-12-21)"
+
+# Rows of a no_model_calls repository that are pure specification and stay (file:symbol), with the reason.
+[stays_in_spec]
+"evolvable-structure:implementations/python/esoi/optimization/leaderboard/rating_scale.py" = "a named rating scale's definition (levels, questions, weights): specification text read by esoi.named_scale, not a call"
+
 [repos]
 ai-hub-of-hubs-structure = "."
 quest-ai-runner = "../quest-ai-runner"

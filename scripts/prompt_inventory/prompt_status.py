@@ -5,6 +5,10 @@
   python3 scripts/prompt_inventory/prompt_status.py --check    # print the counts and what would change, write nothing
 
 Per row, in order:
+  0. Before any of these: a repository listed under ``[out_of_scope]`` gives "Out of scope for now"; one under ``[no_model_calls]`` (ESOI, which
+     only specifies AI behaviour and may not call a model) gives "Move to AHOHS", or "Stays in ESOI (specification)" for a file listed in
+     ``[stays_in_spec]``; a row whose "Used in production" starts with "No" gives "Unused: remove or ignore" (dead code is left alone, never deleted).
+     "Yes" and "Unknown" rows continue below.
   1. "Needs solution": no ESOI solution record serves the call site. A solution is found in the row's own repository (and the hub) by
      (a) an implementation whose ``artifacts`` names the row's file or a folder above it, else (b) the one solution of the nearest folder
      above the file that holds a ``solutions.csv``, else (c) the slug of the row's "Solution name" equal to a solution id, else (d) the
@@ -12,7 +16,9 @@ Per row, in order:
   2. "Needs solution integration": a solution exists but the call site does not use the shared AHOHS prompt path (a hubofhubs
      ``PromptSpec`` / ``PromptRegistry``, detected by code in the file that holds the template), or ``shared_path_ready`` in
      inventory.toml is still false (the path is not declared ready, so no row can be better than this).
-  3. "Needs Tier N": the next tier ``esoi next <solution> --json`` reports for the solution's chain (the highest tier not yet passed);
+  3. "Needs baseline and instruction accounting": integrated, but "Baseline captured" is not Yes or "Instruction accounting" is not Complete
+     (read from the files the prompt-migration tool writes, see ``baselines_csv`` and ``instruction_accounting_csv`` in inventory.toml); no row reaches a tier before both.
+  4. "Needs Tier N": the next tier ``esoi next <solution> --json`` reports for the solution's chain (the highest tier not yet passed);
      "Tiers passed" when every milestone's tier has passed.
 Also fills: Measures of success, Problems and Ideals (one-liners: their names) from the matched solution (blank until one exists), Metric formula (the matched solution's authoritative metric formula), Average tokens (only from call logs listed in
 inventory.toml, matched by spec id; blank otherwise), Shared prompt path (yes/no).
@@ -164,10 +170,34 @@ def average_tokens(config: dict) -> Dict[str, str]:
     return {k: str(round(sum(v) / len(v))) for k, v in total.items()}
 
 
+def migration_state(config: dict):
+    """``({call site id: "Yes, date, case set"}, {call site id: "Complete" | "Incomplete"})`` from the files the prompt-migration tool writes (empty until they exist)."""
+    def table(key: str):
+        path = (lib.HUB_ROOT / config.get(key, "")).resolve() if config.get(key) else None
+        return {r.get("call_site_id", ""): r for r in read_csv(path)} if path else {}
+    return table("baselines_csv"), table("instruction_accounting_csv")
+
+
 def compute(rows: List[Dict[str, str]], config: dict) -> List[Dict[str, str]]:
     tokens = average_tokens(config)
+    baselines, accounting = migration_state(config)
     ready = bool(config.get("shared_path_ready"))
+    out_of_scope, no_calls, stays = config.get("out_of_scope", {}), config.get("no_model_calls", {}), config.get("stays_in_spec", {})
     for row in rows:
+        file = lib.parse_location(row["File and line"])[0]
+        base = baselines.get(row["Call site id"])
+        row["Baseline captured"] = f"Yes, {base.get('date', '')}, {base.get('case_set', '')}" if base else "No"
+        row["Instruction accounting"] = (accounting.get(row["Call site id"]) or {}).get("status", "") or "Not started"
+        if row["Repository"] in out_of_scope:
+            row["Status"] = "Out of scope for now"
+            continue
+        if row["Repository"] in no_calls:
+            kept = any(f"{row['Repository']}:{file}" == k for k in stays)
+            row["Status"] = "Stays in ESOI (specification)" if kept else "Move to AHOHS"
+            continue
+        if row.get("Used in production", "").startswith("No"):
+            row["Status"] = "Unused: remove or ignore"
+            continue
         owner, solution_id, rule = match_solution(config, row)
         row["Solution id"], row["Solution match"] = solution_id, rule
         shared = uses_shared_path(config, row)
@@ -190,6 +220,9 @@ def compute(rows: List[Dict[str, str]], config: dict) -> List[Dict[str, str]]:
         row["Ideals (one-liners)"] = one_liners(config, owner, solution.get("ideal_ids", ""), "ideals")
         if not (shared and ready):
             row["Status"] = "Needs solution integration"
+            continue
+        if not (base and row["Instruction accounting"] == "Complete"):   # no Tier 1 without a captured baseline and a complete instruction accounting
+            row["Status"] = "Needs baseline and instruction accounting"
             continue
         tier = next_tier(config["esoi_python_path"], str(lib.repo_root(config, owner)), solution_id)
         row["Status"] = "Tiers passed" if not tier else f"Needs Tier {tier}"

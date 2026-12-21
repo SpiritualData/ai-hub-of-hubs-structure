@@ -19,8 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory_lib as lib  # noqa: E402
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
-WIDTHS = {"Status": 150, "Repository": 150, "Solution name": 260, "Purpose": 320, "Approach": 320, "Measures of success": 320, "Problems (one-liners)": 300, "Ideals (one-liners)": 300, "Data sources": 420, "Metric formula": 260, "Prompt template": 640,
-          "Variables": 220, "Model tier": 110, "Average tokens": 90, "File and line": 320, "Call site id": 360, "Solution id": 220,
+WIDTHS = {"Status": 150, "Repository": 150, "Used in production": 330, "Solution name": 260, "Purpose": 320, "Approach": 320, "Measures of success": 320, "Problems (one-liners)": 300, "Ideals (one-liners)": 300, "Data sources": 420, "Metric formula": 260, "Prompt template": 640,
+          "Variables": 220, "Model tier": 110, "Average tokens": 90, "Baseline captured": 200, "Instruction accounting": 130, "File and line": 320, "Call site id": 360, "Solution id": 220,
           "Solution match": 90, "Kind": 100, "Shared prompt path": 90}
 CLIPPED = {"Prompt template", "Metric formula", "Measures of success", "Problems (one-liners)", "Ideals (one-liners)", "Data sources"}   # full text stays in the cell; the row stays one line high until the cell is opened
 
@@ -34,7 +34,7 @@ def services(key: str, subject: str):
     return build("sheets", "v4", credentials=creds, cache_discovery=False), build("drive", "v3", credentials=creds, cache_discovery=False)
 
 
-def summary_values(rows, last_row: int):
+def summary_values(rows, last_row: int, config: dict, out_rows):
     statuses = sorted({r["Status"] for r in rows})
     repos = sorted({r["Repository"] for r in rows})
     col = {name: chr(ord("A") + i) for i, name in enumerate(lib.COLUMNS)}
@@ -47,7 +47,15 @@ def summary_values(rows, last_row: int):
         body.append(cells)
     total_row = len(repos) + 3
     body.append(["Total"] + [f"=SUM({chr(ord('B') + i)}3:{chr(ord('B') + i)}{total_row - 1})" for i in range(len(statuses) + 1)])
-    notes = [[""], ["Status is computed from the ESOI state by scripts/prompt_inventory/prompt_status.py; the source of truth is prompts.csv in the private folder product/ai_driven/prompt_inventory (its own local git repository, no remote); the scripts live in the hub repository under scripts/prompt_inventory."],
+    scope = [[""], ["Out of scope for now (their prompts are counted here only; the Prompts tab and the counts above leave them out)"], ["Repository", "Prompts", "Reason"]]
+    counts = {}
+    for r in out_rows:
+        counts[r["Repository"]] = counts.get(r["Repository"], 0) + 1
+    for repo, reason in config.get("out_of_scope", {}).items():
+        scope.append([repo, counts.get(repo, 0), reason])
+    rules = [[""], ["Rule: " + "; ".join(f"{repo}: {why}" for repo, why in config.get("no_model_calls", {}).items()) + ". Rows of such a repository are 'Move to AHOHS' (the prompt and model call become an AHOHS prompt solution; ESOI keeps only the specification) or 'Stays in ESOI (specification)'."],
+             ["quest-backend rows carry 'Used in production' (Yes, No or Unknown, with evidence); rows that are No show 'Unused: remove or ignore' and are not counted as needing a solution. Dead code is never deleted by this inventory."]]
+    notes = scope + rules + [[""], ["Status is computed from the ESOI state by scripts/prompt_inventory/prompt_status.py; the source of truth is prompts.csv in the private folder product/ai_driven/prompt_inventory (its own local git repository, no remote); the scripts live in the hub repository under scripts/prompt_inventory."],
              ["Refresh: run build_inventory.py --refresh, prompt_status.py, then sync_sheet.py."]]
     return head + body + notes
 
@@ -60,7 +68,9 @@ def main() -> int:
     parser.add_argument("--share-with", nargs="*", default=[], help="emails to give edit access (a one-time grant after creation)")
     args = parser.parse_args()
     config = lib.load_config()
-    rows = lib.read_rows()
+    all_rows = lib.read_rows()
+    rows = [r for r in all_rows if r["Status"] != "Out of scope for now"]
+    out_rows = [r for r in all_rows if r["Status"] == "Out of scope for now"]
     sheets, drive = services(args.service_account, args.subject)
     sheet_id = args.sheet or config["sheet"].get("id", "")
     tab = config["sheet"].get("tab", "Prompts")
@@ -84,7 +94,7 @@ def main() -> int:
     values = [lib.COLUMNS] + [[r.get(c, "") for c in lib.COLUMNS] for r in rows]
     for start in range(0, len(values), 150):   # chunks keep each request small
         sheets.spreadsheets().values().update(spreadsheetId=sheet_id, range=f"{tab}!A{start + 1}", valueInputOption="RAW", body={"values": values[start:start + 150]}).execute()
-    sheets.spreadsheets().values().update(spreadsheetId=sheet_id, range="Summary!A1", valueInputOption="USER_ENTERED", body={"values": summary_values(rows, len(values))}).execute()
+    sheets.spreadsheets().values().update(spreadsheetId=sheet_id, range="Summary!A1", valueInputOption="USER_ENTERED", body={"values": summary_values(rows, len(values), config, out_rows)}).execute()
     requests = [
         {"updateSheetProperties": {"properties": {"sheetId": tab_id, "gridProperties": {"frozenRowCount": 1, "frozenColumnCount": 2}}, "fields": "gridProperties.frozenRowCount,gridProperties.frozenColumnCount"}},
         {"setBasicFilter": {"filter": {"range": {"sheetId": tab_id, "startRowIndex": 0, "endRowIndex": len(values), "startColumnIndex": 0, "endColumnIndex": len(lib.COLUMNS)}}}},
