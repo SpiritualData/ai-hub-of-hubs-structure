@@ -63,6 +63,7 @@ MODULES = (
     "hubofhubs.body.internal_context.card_store.context_store_cards",
     "hubofhubs.body.intake_sources.drive_comments",
     "hubofhubs.world.tools.delegated_agent_sessions.receipts",
+    "hubofhubs.body.internal_context.card_store.card_store_fence",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1179,6 +1180,9 @@ NAMES = {
     "hubofhubs.world.tools.delegated_agent_sessions.receipts": (
         "ID_PREFIX", "OPEN_TOOLS", "SEARCH_TOOLS", "kilobytes", "plural", "receipt_ids", "receipt_lines", "split_before", "tool_records",
         "written_bytes",
+    ),
+    "hubofhubs.body.internal_context.card_store.card_store_fence": (
+        "StoreFencedVectorStore",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
