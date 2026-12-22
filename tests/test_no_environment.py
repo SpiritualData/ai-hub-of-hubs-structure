@@ -80,7 +80,7 @@ print(json.dumps(dict(name=picked.name, layer=picked.layer, cls=obj.__name__, fi
                       same_path=before == list(sys.path), names=hubofhubs.names('choose-a-model-for-each-tier'))))
 """, work)
     assert out["file"].startswith(str(site)) and (out["name"], out["cls"]) == ("tier_selector", "TierSelector")
-    assert out["same_path"] and out["names"] == ["tier_selector", "usage_limit"]
+    assert out["same_path"] and out["names"] == ["model_registry", "tier_selector", "usage_limit"]
     assert out["layer"] == choice(SEAT).layer
 
 

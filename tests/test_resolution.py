@@ -23,7 +23,7 @@ def test_replacing_or_shadowing_a_hub_declared_name_raises():
 def test_a_consumer_selection_beats_the_hub_default_and_two_consumers_do_not_see_each_other():
     register(SEAT, "first-selector", type("First", (), {}))
     register(SEAT, "second-selector", type("Second", (), {}))
-    assert choice(SEAT).layer == "hubofhubs default" and names(SEAT) == ["first-selector", "second-selector", "tier_selector", "usage_limit"]
+    assert choice(SEAT).layer == "hubofhubs default" and names(SEAT) == ["first-selector", "model_registry", "second-selector", "tier_selector", "usage_limit"]
     built = [assemble(AssemblyConfig(solutions=(SEAT,), selections=sel))[SEAT] for sel in
              ({SEAT: "first-selector"}, {SEAT: "second-selector"}, {})]
     assert [type(obj).__name__ for obj in built] == ["First", "Second", "TierSelector"]

@@ -70,7 +70,7 @@ class RepoRecords:
         """Put a field back through ESOI's own Roll back a change, which keeps a person's changes only: an AI's change is refused in its words, with where its history is."""
         try:
             from esoi.structure.intent_registry import corrections, rowedit
-            from esoi.structure.intent_registry.roll_back_a_change import rollback
+            from esoi.structure.intent_registry.roll_back_a_change.rollback import plan as plan_rollback  # not a model call, so not named as one
         except ImportError:
             return {"status": "proposed", "reason": "the installed esoi cannot roll back a change yet; the edit waits"}
         config, target = self.config(), str(edit.get("target") or "")
@@ -79,7 +79,7 @@ class RepoRecords:
             return {"status": "refused", "reason": f"no change a person made to {target} is recorded, so there is nothing to put back here; its history is in the repository"}
         field = kept[-1]["field"]
         before = str(rowedit.locate(config, target).row.get(field) or "")
-        _, error = rollback.plan(config, target, field, str(edit.get("words") or "taken back on request"), True, str(edit.get("by") or "ai"))
+        _, error = plan_rollback(config, target, field, str(edit.get("words") or "taken back on request"), True, str(edit.get("by") or "ai"))
         if error:
             return {"status": "refused", "reason": error}
         forget(self.root)
