@@ -295,6 +295,12 @@ NAMES = {
     "hubofhubs.intelligence.subconscious.find_applicable_solution.fused": (
         "FusedSimilarity",
     ),
+    "hubofhubs.consciousness.judgment_calls.next_focus.interface": (
+        "FocusJudging",
+    ),
+    "hubofhubs.consciousness.judgment_calls.next_focus.judging": (
+        "RulesThenJudgement",
+    ),
     "hubofhubs.consciousness.judgment_calls.next_question.interface": (
         "QuestionChoosing",
     ),

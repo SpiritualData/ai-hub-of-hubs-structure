@@ -154,6 +154,7 @@
    "track-live-objectives": "hubofhubs",
    "translate-success-into-metrics": "hubofhubs",
    "turn-a-request-into-a-response": "hubofhubs",
+   "understand-next-focus": "hubofhubs",
    "use-the-best-tool-of-each-category": "hubofhubs",
    "verify-system-integrity": "hubofhubs",
    "watch-the-structure": "hubofhubs",
@@ -1233,6 +1234,12 @@
   "default": "intelligence",
   "modules": {
    "intelligence": "hubofhubs.intelligence.flow"
+  }
+ },
+ "understand-next-focus": {
+  "default": "rules_then_judgement",
+  "modules": {
+   "rules_then_judgement": "hubofhubs.consciousness.judgment_calls.next_focus.judging"
   }
  },
  "use-the-best-tool-of-each-category": {

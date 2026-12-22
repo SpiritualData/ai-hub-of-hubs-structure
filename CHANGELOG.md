@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**Understand next focus, with judgement** (`understand-next-focus`, adopted from ESOI; `FocusJudging`). What could come next and its order are ESOI's. The hub weighs whether each is worth interrupting this person for, one at a time in that order, and asks a model only when ESOI's rules leave a tie and the caller gives one. Needs the next ESOI release.
+
 **Drafting every input of an application.** Beside `elicit`: `input_facts` (what a model states of each input, never reading the answer), `known_values` (which words given elsewhere say which value) and `join_values` (one value by precedence, the rest as options; an amount, sign-in or verdict only when the person stated it).
 
 `signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. `in_turn` is public too: the first items taking one from each source in turn. No change in behaviour.

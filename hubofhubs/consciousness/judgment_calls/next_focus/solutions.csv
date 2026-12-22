@@ -1,0 +1,2 @@
+solution_id,name,approach,purpose,description,out_of_scope,measures_of_success,milestones,knowledge,tags,parameters,inputs,outputs,effects,usage_notes,application_question,problem_ids,ideal_ids,metric_ids,implementations,interface_name,selected,authoritative_metric_id,milestones_sentence,milestones_end_condition,specializes,adopts
+understand-next-focus,Understand next focus,,,,,,,,,,,,,,,,,,rules_then_judgement,FocusJudging,rules_then_judgement,,,,,@esoi/understand-next-focus
