@@ -26,6 +26,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Stated only",
@@ -74,6 +75,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
@@ -122,6 +124,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
@@ -170,6 +173,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Partly shown",
@@ -190,6 +194,104 @@
   },
   "id": "tie-same-level",
   "kind": "tie"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "prefers": "One folder",
+   "ratings": {
+    "Folder and board": [
+     "Partly shown",
+     "Converging",
+     "Built"
+    ],
+    "One folder": [
+     "Partly shown",
+     "Some agreement",
+     "Built"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "One folder",
+   "out": [],
+   "settled_by": "head to head"
+  },
+  "id": "tie-head-to-head",
+  "kind": "tie"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "prefers": "",
+   "ratings": {
+    "Folder and board": [
+     "Partly shown",
+     "One view",
+     "Running"
+    ],
+    "One folder": [
+     "Partly shown",
+     "n/a",
+     "Built"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "tied"
+  },
+  "id": "gap-less-known-is-not-ahead",
+  "kind": "gap"
  },
  {
   "args": {
@@ -223,6 +325,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
@@ -278,6 +381,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
@@ -331,6 +435,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
@@ -379,6 +484,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Stated only",
@@ -428,6 +534,7 @@
      "A note is kept in one place"
     ]
    },
+   "prefers": "",
    "ratings": {
     "Folder and board": [
      "Shown",
