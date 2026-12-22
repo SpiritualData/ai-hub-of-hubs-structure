@@ -60,7 +60,7 @@
 
 ### judge-response-quality
 
-<!-- esoi-base: name=5410d6f0 approach=88918557 purpose=65b267d0 description=313e15da out_of_scope=80bb344c measures_of_success=52b4d500 milestones=60fad30f knowledge=e8197fe1 parameters=275a5bc2 inputs=95d49eb4 outputs=ce11775c effects=dee589a9 usage_notes=b20bb8c5 application_question=930587aa problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=d1d179d1 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 milestones_sentence=2e2b503b -->
+<!-- esoi-base: name=5410d6f0 approach=88918557 purpose=65b267d0 description=313e15da out_of_scope=80bb344c measures_of_success=52b4d500 milestones=60fad30f knowledge=0f7c6953 parameters=275a5bc2 inputs=95d49eb4 outputs=ce11775c effects=dee589a9 usage_notes=b20bb8c5 application_question=930587aa problem_ids=c9185f05 ideal_ids=8eb71d9b metric_ids=0694b7d1 implementations=d1d179d1 interface_name=91a80d5c selected=dcff1939 authoritative_metric_id=0694b7d1 milestones_sentence=2e2b503b -->
 
 > Chosen now: [Links Held to Their Evidence](#judge-response-qualityevidence_check) (it is the one selected). [Day Counts That Match the Calendar](#judge-response-qualitydate_arithmetic) is a challenger at free.
 
@@ -88,7 +88,9 @@
 - gap-3-self-and-person-agreement
   - **Sentence:** The judge's disagreement with itself on a second reading of the same output, and with a person, are produced: levelled_rating.LevelledRating.rate and levelled_rating.scored return the levels, reasons and weighted score only, so today neither is counted.
 
-**Knowledge:** knowledge.csv: k-response-quality-1, k-response-quality-2, k-response-quality-3, k-response-quality-4, k-response-quality-5, k-response-quality-6
+**Knowledge:**
+- knowledge.csv: k-response-quality-1, k-response-quality-2, k-response-quality-3, k-response-quality-4, k-response-quality-5, k-response-quality-6
+- - 2026-12-22, standing rule from the owner ("What even is the length limit I never specified one"): no built-in sentence or character limit on any kind of reply, and no rewrite or trim that enforces one. Length applies only when the person, or a preference they set, asks for it, and even then completeness and truth come first. A reply read aloud keeps brevity as guidance, never by cutting.
 
 **Parameters:**
 - blind_judge (whether the judge is kept blind to who wrote the work, yes when none is given)

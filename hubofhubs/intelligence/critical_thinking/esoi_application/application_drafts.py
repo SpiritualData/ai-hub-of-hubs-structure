@@ -30,10 +30,12 @@ For every listed input return:
 - "default_option_id": the option you would pick, or "".
 - "suggested_value": your default answer in the person's own first-person words when the words about the work or the solution allow one, otherwise "". Invent no facts about the person.
 - "why": one short plain sentence a person can read about why you chose that default, or "".
+- "contradicts": when the suggested value goes against the solution's own words, one short sentence to the person naming the words it goes against, in their language; otherwise "".
 
-Return ONLY a valid JSON object (no markdown fences, no prose): {"inputs": [{"name": "<the input name exactly as given>", "kind": "...", "derivable": false, "reversible": true, "free": true, "internal": true, "options": [], "list": "", "pick": "none", "default_option_id": "", "suggested_value": "", "why": ""}]}
+Return ONLY a valid JSON object (no markdown fences, no prose): {"inputs": [{"name": "<the input name exactly as given>", "kind": "...", "derivable": false, "reversible": true, "free": true, "internal": true, "options": [], "list": "", "pick": "none", "default_option_id": "", "suggested_value": "", "why": "", "contradicts": ""}]}
 Rules:
 - One row per listed input, in the order given. Never invent an input.
+- A suggested value and every option keep to the solution's own words (its name, purpose, application question and the input's description): how often, when, how long, how much and with whom as it says them. A weekly thing is never drafted as daily. Only words the person themselves gave may depart from it, and then "contradicts" says so.
 - Money, credentials and a person's own verdicts or reflections are never "derivable" from other words. Give no options and no suggested value for money, a credential or a verdict."""
 
 KNOWN_PROMPT = """A person is applying a solution. Below are numbered blocks of words they already gave elsewhere. Find which of the listed values those words give.
@@ -153,4 +155,6 @@ def join_values(found: Mapping[str, Candidate], fact: Mapping[str, Any], lists: 
         options, pick, default = options_from(fact, candidates[1:], first.value, lists, suggested_label)
         if len(options) >= (1 if first.value or (lists or {}).get(str(fact.get("list") or "")) else 2):
             out.update({"options": options, "pick": pick, "default_option_id": default})
+    if out["value"] and str(fact.get("contradicts") or "").strip():
+        out["contradicts"] = str(fact["contradicts"]).strip()
     return out
