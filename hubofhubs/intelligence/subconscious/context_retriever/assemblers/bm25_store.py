@@ -77,14 +77,32 @@ _MAX_SEARCH_WORKERS = 8
 # Lines of context to include in a BM25 hit snippet.
 _SNIPPET_LINES = 3
 
-# The standard query-generation prompt, as editable data; a consumer that registers its prompts passes ``query_prompt``.
-QUERY_TEMPLATE = (
-    "Generate {num_queries} short keyword or phrase queries "
-    "suitable for a BM25 full-text search over source files. "
-    "Each query should be different and help find files relevant to the task. "
-    "Output one query per line, no numbering, no extra text.\n\n"
-    "Task: {task_text}"
-)
+RECORDS = Path(__file__).resolve().parents[1]      # the records of the query prompt solution (``solutions.csv`` of Context Retriever)
+
+
+def queries_read(read: Any, count: int) -> Optional[List[str]]:
+    """The ``queries`` slot of a read reply, cut to ``count`` non-empty strings, or None when the reply cannot be read."""
+    value = read.values.get("queries")
+    if not read.ok or not isinstance(value, list):
+        return None
+    return [str(q).strip() for q in value if str(q).strip()][:count]
+
+
+def keyword_queries_for(task: str, count: int, ask: Callable[[str], str]) -> List[str]:
+    """The keyword or phrase queries a model wrote for ``task`` (at most ``count``) through the prompt formed from the record of
+    ``write-keyword-queries-for-a-task``; empty when the reply cannot be read."""
+    from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+    from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
+    return queries_read(run_prompt(own_records(RECORDS), "write-keyword-queries-for-a-task", {"task": task, "count": count}, ask), count) or []
+
+
+@implementation("write-keyword-queries-for-a-task", "formed_prompt")
+class FormedKeywordQueries:
+    """Writes the keyword queries through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def write(self, task: str, count: int, ask: Callable[[str], str]) -> List[str]:
+        return keyword_queries_for(task, count, ask)
 
 
 # ---------------------------------------------------------------------------
@@ -196,8 +214,6 @@ class BM25ContentStore(ContextAssemblerBase):
         ``root -> set of bare directory names`` the walk never enters. The consumer's own never-search directories (its
         store folder, backups, archives) are added by passing its function; the default is the hub's baseline set plus
         the root's ``.gitignore``.
-    query_prompt:
-        ``(num_queries, task_text) -> prompt`` for the query-generation step; the default is ``QUERY_TEMPLATE``.
     analyzer:
         How words are normalised before indexing and searching. ``""`` (the default) keeps every token as written (lower case,
         letters and digits only): the right choice for code and identifiers. ``"english"`` drops English stop words and stems with the
@@ -223,7 +239,6 @@ class BM25ContentStore(ContextAssemblerBase):
         max_in_view: int = 8,
         confidence_threshold: float = 0.0,
         skip_dirs: Optional[Callable[[Path], Set[str]]] = None,
-        query_prompt: Optional[Callable[[int, str], str]] = None,
         analyzer: str = "",
     ) -> None:
         # Lazy-import bm25s so the package stays importable without the extra.
@@ -260,8 +275,6 @@ class BM25ContentStore(ContextAssemblerBase):
         # Computed once from the baseline + root/.gitignore so the walk never
         # crawls SDK trees, build artifacts, or anything the project ignores.
         self._skip_dirs: Set[str] = (skip_dirs or effective_skip_dirs)(self._root)
-        self._query_prompt = query_prompt or (
-            lambda num_queries, task_text: QUERY_TEMPLATE.format(num_queries=num_queries, task_text=task_text))
 
         # Internal index state.  None until first build.
         self._bm25_index: Any = None  # bm25s.BM25 instance
@@ -452,17 +465,11 @@ class BM25ContentStore(ContextAssemblerBase):
         if self._provider is None or self._num_queries <= 0:
             return []
         try:
-            prompt = self._query_prompt(self._num_queries, task_text)
-            raw = self._provider.answer(
-                [{"role": "user", "content": prompt}],
-                model=self._query_model,
-            )
-            queries = [
-                line.strip()
-                for line in raw.splitlines()
-                if line.strip() and not line.strip().startswith("#")
-            ]
-            return queries[: self._num_queries]
+            from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+            from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
+            read = run_prompt(own_records(RECORDS), "write-keyword-queries-for-a-task", {"task": task_text, "count": self._num_queries},
+                              lambda prompt: self._provider.answer([{"role": "user", "content": prompt}], model=self._query_model))
+            return queries_read(read, self._num_queries) or []
         except Exception:  # noqa: BLE001
             logger.debug("BM25ContentStore._generate_queries failed", exc_info=True)
             return []

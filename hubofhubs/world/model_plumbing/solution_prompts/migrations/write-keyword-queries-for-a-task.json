@@ -1,0 +1,153 @@
+{
+ "solution_id": "write-keyword-queries-for-a-task",
+ "old_prompt": "Generate {num_queries} short keyword or phrase queries suitable for a BM25 full-text search over source files. Each query should be different and help find files relevant to the task. Output one query per line, no numbering, no extra text.\n\nTask: {task_text}",
+ "old_source": "hubofhubs bm25_store.QUERY_TEMPLATE (a consumer's spec select-context.bm25-queries) before 2026-12-21",
+ "homes": [
+  {
+   "unit": 0,
+   "home": "spec_field",
+   "target": "application_question",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 1,
+   "home": "spec_field",
+   "target": "inputs.queries",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 2,
+   "home": "spec_field",
+   "target": "inputs.queries",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 3,
+   "home": "spec_field",
+   "target": "inputs.task",
+   "reason": "the one home of this instruction"
+  }
+ ],
+ "digest": "4110f338ca42",
+ "cases": [],
+ "comparison": {
+  "cases": 16,
+  "runs": 6,
+  "old_mean": 0.9375,
+  "new_mean": 0.9271,
+  "difference": -0.0104,
+  "ok": false,
+  "old_tokens_per_case": 81.4,
+  "new_tokens_per_case": 187.3,
+  "per_run": [
+   [
+    0.9375,
+    0.9375
+   ],
+   [
+    0.9375,
+    0.9375
+   ],
+   [
+    0.9375,
+    0.9375
+   ],
+   [
+    0.9375,
+    0.9375
+   ],
+   [
+    0.9375,
+    0.875
+   ],
+   [
+    0.9375,
+    0.9375
+   ]
+  ],
+  "per_case": [
+   {
+    "case": "VEC-001",
+    "old": 0.0,
+    "new": 0.0
+   },
+   {
+    "case": "VEC-002",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-003",
+    "old": 1.0,
+    "new": 0.8333333333333334
+   },
+   {
+    "case": "VEC-004",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-005",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-006",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-007",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-008",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-009",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-010",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-011",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-012",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-013",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-014",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-015",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-016",
+    "old": 1.0,
+    "new": 1.0
+   }
+  ],
+  "model": "claude-haiku"
+ },
+ "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
+}

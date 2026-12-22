@@ -1,8 +1,9 @@
-"""The hub's vector context assembler: gate, ranking, render order, scope fence, seed, record, and the injected prompts.
+"""The hub's vector context assembler: gate, ranking, render order, scope fence, seed, record, and the prompts formed from their records.
 
 The consumer's integration tests of the same code (through its binding) stay with the consumer; these pin what the hub
 promises on its own, with a fake vector store and a scripted provider and no network.
 """
+import json
 import logging
 import threading
 
@@ -10,7 +11,7 @@ import pytest
 
 from hubofhubs.body.internal_context.context import VectorHit, VectorStoreBase
 from hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler import (
-    MAX_SEED_ITEMS_DEFAULT, VectorContextAssembler, VectorPrompts, seed_source_takes_limit, snippet, task_slug)
+    MAX_SEED_ITEMS_DEFAULT, VectorContextAssembler, seed_source_takes_limit, snippet, task_slug)
 from hubofhubs.body.internal_context.card_store.vector_scopes import CARD_SEED_SCOPE, SeedItems
 
 
@@ -120,28 +121,32 @@ def test_record_upserts_one_association_per_task_and_bounds_the_count():
     assert store.evicted == [(2, {"goal": "g"})]
 
 
-def test_the_consumers_prompts_are_what_the_model_is_asked_and_a_repeat_costs_no_call():
+def said(slot, value):
+    return json.dumps({"values": {slot: {"value": value, "certainty": "Decided"}}})
+
+
+def test_each_step_asks_the_prompt_formed_from_its_record_and_a_repeat_costs_no_call():
     store = FakeStore([hit("c1", 0.9), hit("c2", 0.9)])
-    provider = Provider("first query\nsecond query", "0")
-    prompts = VectorPrompts(queries=lambda n, task: f"Q{n}:{task}", review=lambda task, items: f"R:{task}:{items[:3]}",
-                            association=lambda task, region: f"A:{task}:{region}", excerpt=lambda task: task[:5])
-    assembler = VectorContextAssembler(store, provider=provider, num_queries=2, prompts=prompts)
+    provider = Provider(said("queries", ["first query", "second query"]), said("relevant", [0]))
+    assembler = VectorContextAssembler(store, provider=provider, num_queries=2, excerpt=lambda task: task[:5])
     ctx = assembler.assemble("abcdefghij")
-    assert provider.prompts[0] == "Q2:abcde" and provider.prompts[1].startswith("R:abcdefghij:[0]")
+    assert provider.prompts[0].startswith("Question: Which short, diverse search queries would help retrieve the context this task needs?")
+    assert '<given name="task">abcde</given>' in provider.prompts[0] and '<given name="count">2</given>' in provider.prompts[0]
+    assert provider.prompts[1].startswith("Question: Which of these candidates are genuinely relevant to the task?") and "[0] id=c1" in provider.prompts[1]
     assert ctx.card_ids == ["c1"]
     calls = len(provider.prompts)
     assembler.assemble("abcdefghij")
     assert len(provider.prompts) == calls                      # the selection memo: same task, same candidates
-    provider.replies = ["one sentence"]
+    provider.replies = [said("description", "Fixes a task in a.py.")]
     assembler.record("task text", {"files": ["a.py"]})
-    assert provider.prompts[-1] == "A:task text:files: a.py"
+    assert provider.prompts[-1].startswith("Question: What does this task do, and which region does it touch?")
+    assert store.upserts[-1][0][0]["text"] == "Fixes a task in a.py."
 
 
-def test_the_default_prompts_are_the_standard_texts_with_no_consumer_wording():
+def test_an_unreadable_reply_gives_no_queries_and_keeps_every_candidate():
     provider = Provider("q one", "none")
-    VectorContextAssembler(FakeStore([hit("c1", 0.9)]), provider=provider, num_queries=1).assemble("find the thing")
-    assert provider.prompts[0].startswith("Generate 1 short, diverse search queries") and "find the thing" in provider.prompts[0]
-    assert "Output ONLY the indices" in provider.prompts[1]
+    ctx = VectorContextAssembler(FakeStore([hit("c1", 0.9)]), provider=provider, num_queries=1).assemble("find the thing")
+    assert len(provider.prompts) == 2 and ctx.card_ids == ["c1"]
 
 
 def test_a_snippet_is_capped_even_when_the_text_has_no_newline():

@@ -1,0 +1,101 @@
+{
+ "solution_id": "describe-what-a-task-touches",
+ "old_prompt": "Write ONE short sentence (max 20 words) describing what this task does and which code region it touches.  No lists.\n\nTask: {task_text}\nRegion: {region_desc}",
+ "old_source": "hubofhubs vector_assembler.ASSOCIATION_TEMPLATE (a consumer's spec index-by-meaning.association) before 2026-12-21",
+ "homes": [
+  {
+   "unit": 0,
+   "home": "spec_field",
+   "target": "inputs.description",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 1,
+   "home": "spec_field",
+   "target": "inputs.description",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 2,
+   "home": "spec_field",
+   "target": "inputs.task",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 3,
+   "home": "spec_field",
+   "target": "inputs.region",
+   "reason": "the one home of this instruction"
+  }
+ ],
+ "digest": "36feeb6e4946",
+ "cases": [],
+ "comparison": {
+  "cases": 8,
+  "runs": 3,
+  "old_mean": 0.875,
+  "new_mean": 0.9583,
+  "difference": 0.0833,
+  "ok": true,
+  "old_tokens_per_case": 72.8,
+  "new_tokens_per_case": 203.8,
+  "per_run": [
+   [
+    0.875,
+    1.0
+   ],
+   [
+    0.875,
+    1.0
+   ],
+   [
+    0.875,
+    0.875
+   ]
+  ],
+  "per_case": [
+   {
+    "case": "retry-delay",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "login-form",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "csv-export",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "cache-ttl",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "migration",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "docs-typo",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "rate-limit",
+    "old": 0.0,
+    "new": 0.6666666666666666
+   },
+   {
+    "case": "test-flake",
+    "old": 1.0,
+    "new": 1.0
+   }
+  ],
+  "model": "claude-haiku"
+ },
+ "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
+}

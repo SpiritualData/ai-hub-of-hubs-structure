@@ -1,0 +1,153 @@
+{
+ "solution_id": "choose-relevant-candidates-for-a-task",
+ "old_prompt": "You are reviewing candidate context items for relevance to a task.\n\nTask: {task_text}\n\nCandidates:\n{items_text}\n\nOutput ONLY the indices (comma-separated) of the items that are genuinely relevant to the task. If none are relevant, output 'none'.",
+ "old_source": "hubofhubs vector_assembler.REVIEW_TEMPLATE (a consumer's spec index-by-meaning.review) before 2026-12-21",
+ "homes": [
+  {
+   "unit": 0,
+   "home": "drop",
+   "target": "",
+   "reason": "the application question and the task slot already say the items are judged for relevance to a task"
+  },
+  {
+   "unit": 1,
+   "home": "spec_field",
+   "target": "inputs.task",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 2,
+   "home": "spec_field",
+   "target": "inputs.candidates",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 3,
+   "home": "spec_field",
+   "target": "inputs.candidates",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 4,
+   "home": "spec_field",
+   "target": "inputs.relevant",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 5,
+   "home": "spec_field",
+   "target": "inputs.relevant",
+   "reason": "the one home of this instruction"
+  }
+ ],
+ "digest": "22a56a54cf08",
+ "cases": [],
+ "comparison": {
+  "cases": 16,
+  "runs": 3,
+  "old_mean": 0.9062,
+  "new_mean": 0.9375,
+  "difference": 0.0313,
+  "ok": true,
+  "old_tokens_per_case": 575.4,
+  "new_tokens_per_case": 698.9,
+  "per_run": [
+   [
+    0.875,
+    0.9375
+   ],
+   [
+    0.9375,
+    0.9375
+   ],
+   [
+    0.9062,
+    0.9375
+   ]
+  ],
+  "per_case": [
+   {
+    "case": "VEC-001",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-002",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-003",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-004",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-005",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-006",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-007",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-008",
+    "old": 0.8333333333333334,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-009",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-010",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-011",
+    "old": 0.6666666666666666,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-012",
+    "old": 0.0,
+    "new": 0.0
+   },
+   {
+    "case": "VEC-013",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-014",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-015",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-016",
+    "old": 1.0,
+    "new": 1.0
+   }
+  ],
+  "model": "claude-haiku"
+ },
+ "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
+}

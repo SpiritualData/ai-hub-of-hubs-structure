@@ -1,0 +1,723 @@
+[
+ {
+  "id": "queries-are-read-and-cut-to-the-count",
+  "kind": "queries",
+  "args": {
+   "task": "Who do I phone when the boat breaks down?",
+   "count": 2,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "ferry breakdown",
+       "boat rescue phone",
+       "harbour office"
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "ferry breakdown",
+    "boat rescue phone"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "an-unreadable-reply-is-no-queries",
+  "kind": "queries",
+  "args": {
+   "task": "find it",
+   "count": 3,
+   "reply": "ferry breakdown\nboat rescue"
+  },
+  "expect": {
+   "value": [],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keyword-queries-are-read",
+  "kind": "keywords",
+  "args": {
+   "task": "find legacy_mode",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "legacy_mode",
+       "legacy mode flag"
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "legacy_mode",
+    "legacy mode flag"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "relevant-numbers-are-read-in-range",
+  "kind": "choose",
+  "args": {
+   "task": "fix retry",
+   "candidates": [
+    "[0] net.py retry_delay",
+    "[1] ui.py draw"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       0,
+       5,
+       "1"
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    0,
+    1
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "none-relevant-is-an-empty-list",
+  "kind": "choose",
+  "args": {
+   "task": "fix retry",
+   "candidates": [
+    "[0] ui.py draw"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "an-unreadable-choice-is-none",
+  "kind": "choose",
+  "args": {
+   "task": "fix retry",
+   "candidates": [
+    "[0] ui.py draw"
+   ],
+   "reply": "0"
+  },
+  "expect": {
+   "value": null,
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "the-description-is-one-line",
+  "kind": "describe",
+  "args": {
+   "task": "fix retry",
+   "region": "files: net.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Caps the retry delay in net.py.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Caps the retry delay in net.py.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "an-unreadable-description-is-empty",
+  "kind": "describe",
+  "args": {
+   "task": "fix retry",
+   "region": "files: net.py",
+   "reply": "Caps the retry delay."
+  },
+  "expect": {
+   "value": "",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "findings-are-read",
+  "kind": "find",
+  "args": {
+   "values": {
+    "need": "What hurts?",
+    "background": "(none given)",
+    "group": "Log",
+    "records": "[log:7] knee pain after every 10k run",
+    "most_findings": 6,
+    "finding_length": 300
+   },
+   "reply": {
+    "values": {
+     "findings": {
+      "value": [
+       {
+        "text": "Knee pain after every 10k run.",
+        "source_ids": [
+         "log:7"
+        ],
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    {
+     "text": "Knee pain after every 10k run.",
+     "source_ids": [
+      "log:7"
+     ],
+     "quote": ""
+    }
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "a-failing-call-reaches-the-caller",
+  "kind": "queries",
+  "args": {
+   "task": "find it",
+   "count": 3,
+   "reply": "",
+   "raises": true
+  },
+  "expect": {
+   "value": "raised",
+   "calls": 1
+  }
+ },
+ {
+  "id": "queries-0-fenced-reply-is-read",
+  "kind": "queries",
+  "args": {
+   "task": "When does the island ferry leave on weekdays?",
+   "count": 3,
+   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"does schedule\", \"weekdays details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+  },
+  "expect": {
+   "value": [
+    "does schedule",
+    "weekdays details",
+    "harbor office"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keywords-0-empty-strings-are-dropped",
+  "kind": "keywords",
+  "args": {
+   "task": "When does the island ferry leave on weekdays?",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "",
+       "does schedule",
+       "  "
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "does schedule"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "choose-0-numbers-out-of-range-are-ignored",
+  "kind": "choose",
+  "args": {
+   "task": "When does the island ferry leave on weekdays?",
+   "candidates": [
+    "[0] card 0",
+    "[1] card 1"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       1,
+       7,
+       -1
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    1
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "describe-0-spaces-are-collapsed",
+  "kind": "describe",
+  "args": {
+   "task": "When does the island ferry leave on weekdays?",
+   "region": "files: part0.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Does  part 0\nwork.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Does part 0 work.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "queries-1-fenced-reply-is-read",
+  "kind": "queries",
+  "args": {
+   "task": "Where is the retry delay computed?",
+   "count": 3,
+   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"is schedule\", \"computed details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+  },
+  "expect": {
+   "value": [
+    "is schedule",
+    "computed details",
+    "harbor office"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keywords-1-empty-strings-are-dropped",
+  "kind": "keywords",
+  "args": {
+   "task": "Where is the retry delay computed?",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "",
+       "is schedule",
+       "  "
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "is schedule"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "choose-1-numbers-out-of-range-are-ignored",
+  "kind": "choose",
+  "args": {
+   "task": "Where is the retry delay computed?",
+   "candidates": [
+    "[0] card 0",
+    "[1] card 1",
+    "[2] card 2"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       2,
+       8,
+       -1
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    2
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "describe-1-spaces-are-collapsed",
+  "kind": "describe",
+  "args": {
+   "task": "Where is the retry delay computed?",
+   "region": "files: part1.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Does  part 1\nwork.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Does part 1 work.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "queries-2-fenced-reply-is-read",
+  "kind": "queries",
+  "args": {
+   "task": "How much does it cost to park a yacht overnight?",
+   "count": 3,
+   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"much schedule\", \"overnight details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+  },
+  "expect": {
+   "value": [
+    "much schedule",
+    "overnight details",
+    "harbor office"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keywords-2-empty-strings-are-dropped",
+  "kind": "keywords",
+  "args": {
+   "task": "How much does it cost to park a yacht overnight?",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "",
+       "much schedule",
+       "  "
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "much schedule"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "choose-2-numbers-out-of-range-are-ignored",
+  "kind": "choose",
+  "args": {
+   "task": "How much does it cost to park a yacht overnight?",
+   "candidates": [
+    "[0] card 0",
+    "[1] card 1",
+    "[2] card 2",
+    "[3] card 3"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       3,
+       9,
+       -1
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    3
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "describe-2-spaces-are-collapsed",
+  "kind": "describe",
+  "args": {
+   "task": "How much does it cost to park a yacht overnight?",
+   "region": "files: part2.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Does  part 2\nwork.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Does part 2 work.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "queries-3-fenced-reply-is-read",
+  "kind": "queries",
+  "args": {
+   "task": "Add a CSV export of the monthly report",
+   "count": 3,
+   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"a schedule\", \"report details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+  },
+  "expect": {
+   "value": [
+    "a schedule",
+    "report details",
+    "harbor office"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keywords-3-empty-strings-are-dropped",
+  "kind": "keywords",
+  "args": {
+   "task": "Add a CSV export of the monthly report",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "",
+       "a schedule",
+       "  "
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "a schedule"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "choose-3-numbers-out-of-range-are-ignored",
+  "kind": "choose",
+  "args": {
+   "task": "Add a CSV export of the monthly report",
+   "candidates": [
+    "[0] card 0",
+    "[1] card 1",
+    "[2] card 2",
+    "[3] card 3",
+    "[4] card 4"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       4,
+       10,
+       -1
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    4
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "describe-3-spaces-are-collapsed",
+  "kind": "describe",
+  "args": {
+   "task": "Add a CSV export of the monthly report",
+   "region": "files: part3.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Does  part 3\nwork.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Does part 3 work.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "queries-4-fenced-reply-is-read",
+  "kind": "queries",
+  "args": {
+   "task": "Who may vote at the yearly meeting?",
+   "count": 3,
+   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"may schedule\", \"meeting details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+  },
+  "expect": {
+   "value": [
+    "may schedule",
+    "meeting details",
+    "harbor office"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "keywords-4-empty-strings-are-dropped",
+  "kind": "keywords",
+  "args": {
+   "task": "Who may vote at the yearly meeting?",
+   "count": 3,
+   "reply": {
+    "values": {
+     "queries": {
+      "value": [
+       "",
+       "may schedule",
+       "  "
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    "may schedule"
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "choose-4-numbers-out-of-range-are-ignored",
+  "kind": "choose",
+  "args": {
+   "task": "Who may vote at the yearly meeting?",
+   "candidates": [
+    "[0] card 0",
+    "[1] card 1",
+    "[2] card 2",
+    "[3] card 3",
+    "[4] card 4",
+    "[5] card 5"
+   ],
+   "reply": {
+    "values": {
+     "relevant": {
+      "value": [
+       5,
+       11,
+       -1
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": [
+    5
+   ],
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "describe-4-spaces-are-collapsed",
+  "kind": "describe",
+  "args": {
+   "task": "Who may vote at the yearly meeting?",
+   "region": "files: part4.py",
+   "reply": {
+    "values": {
+     "description": {
+      "value": "Does  part 4\nwork.",
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": "Does part 4 work.",
+   "calls": 1,
+   "prompt_ok": true
+  }
+ }
+]

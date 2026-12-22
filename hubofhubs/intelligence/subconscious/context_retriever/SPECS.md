@@ -123,7 +123,327 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### write-search-queries-for-a-task
+
+<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=9239dcc2 out_of_scope=c2ea4555 measures_of_success=c09b06f6 milestones=580933c5 parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected).
+
+**Name:** Write search queries for a task
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: the queries, each short and different from the others.
+
+**Purpose:** Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
+
+**Description:** A prompt solution that specializes the core. The vector assembler searches each query in parallel with the task text; a reply that is not the standard shape gives no queries, and the task text alone is searched.
+
+**Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
+
+**Measures of success:** The queries found the labelled context at least as often as the hand-written prompt they replaced on the same cases, within 1.5 times its tokens.
+
+**Milestones:**
+- queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
+  - **Sentence:** The queries are read from a prompt formed from this record and searched in parallel (metric-context-prompts).
+
+**Parameters:** None.
+
+**Inputs:**
+- task (the task to find context for, as data to read)
+- count (how many queries to write)
+- queries (the queries: a list of short search strings, no numbering)
+
+**Outputs:** hits (the context found by searching each query)
+
+**Effects:** None.
+
+**Usage notes:** `VectorContextAssembler._generate_queries` calls it once per new task text (repeats are served by the selection memo).
+
+**Application question:** Which short, diverse search queries would help retrieve the context this task needs?
+
+**Problem ids:**
+- [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+**Metric ids:**
+- [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Implementations:**
+- [formed_prompt](#write-search-queries-for-a-taskformed_prompt) (Formed Prompt)
+
+**Interface name:** QueryWriting
+
+**Selected:** [formed_prompt](#write-search-queries-for-a-taskformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
+### write-keyword-queries-for-a-task
+
+<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=2a64eb31 out_of_scope=4112900d measures_of_success=27b1b7d2 milestones=f87ace9f parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected).
+
+**Name:** Write keyword queries for a task
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: keyword or phrase queries for a full-text search over source files.
+
+**Purpose:** Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
+
+**Description:** A prompt solution that specializes the core, beside Write search queries for a task: the same slots, asked for words that occur in files rather than for meaning, so the meaning lessons of that solution (name the kind of document that would hold the answer) do not reach it. The BM25 content store searches each query in parallel.
+
+**Out of scope:** Indexing and searching files (the BM25 content store does that).
+
+**Measures of success:** The keyword queries found the labelled file at least as often as the hand-written prompt they replaced on the same cases, within 1.5 times its tokens.
+
+**Milestones:**
+- keyword-queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
+  - **Sentence:** The keyword queries are read from a prompt formed from this record and searched in parallel (metric-context-prompts).
+
+**Parameters:** None.
+
+**Inputs:**
+- task (the task to find files for, as data to read)
+- count (how many queries to write)
+- queries (the queries: a list of short keyword or phrase strings, each different, no numbering)
+
+**Outputs:** hits (the files found by searching each query)
+
+**Effects:** None.
+
+**Usage notes:** `BM25ContentStore._generate_queries` calls it when a model is given.
+
+**Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
+
+**Problem ids:**
+- [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+**Metric ids:**
+- [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Implementations:**
+- [formed_prompt](#write-keyword-queries-for-a-taskformed_prompt) (Formed Prompt)
+
+**Interface name:** KeywordQueryWriting
+
+**Selected:** [formed_prompt](#write-keyword-queries-for-a-taskformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
+### choose-relevant-candidates-for-a-task
+
+<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=fc8c15fe out_of_scope=919fd2ab measures_of_success=c8b5163e milestones=360be80f parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected).
+
+**Name:** Choose relevant candidates for a task
+
+**Approach:** Give the model the task and the numbered candidates as data, and have it fill one input: the numbers of the candidates that are genuinely relevant, or none.
+
+**Purpose:** Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
+
+**Description:** A prompt solution that specializes the core. Numbers outside the candidates are ignored; an empty list keeps none; a reply that is not the standard shape keeps every candidate (best effort, never memoized).
+
+**Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
+
+**Measures of success:** The labelled item was kept at least as often as with the hand-written prompt it replaced on the same cases, within 1.5 times its tokens.
+
+**Milestones:**
+- candidates-chosen-from-the-record [metric=metric-context-prompts@tier-2]
+  - **Sentence:** The kept candidates are read from a prompt formed from this record (metric-context-prompts).
+
+**Parameters:** None.
+
+**Inputs:**
+- task (the task the context is for, as data to read)
+- candidates (the candidate items, each after its number in square brackets, as data to read)
+- relevant (the numbers of the candidates genuinely relevant to the task, as a list of integers; an empty list when none is)
+
+**Outputs:** kept (the candidates whose numbers were named)
+
+**Effects:** None.
+
+**Usage notes:** `VectorContextAssembler._llm_review` calls it once per new task and candidate set (repeats are served by the selection memo).
+
+**Application question:** Which of these candidates are genuinely relevant to the task?
+
+**Problem ids:**
+- [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+**Metric ids:**
+- [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Implementations:**
+- [formed_prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (Formed Prompt)
+
+**Interface name:** CandidateChoosing
+
+**Selected:** [formed_prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
+### describe-what-a-task-touches
+
+<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=648d0191 out_of_scope=9d74303b measures_of_success=c76aa7b7 milestones=5e661c4f parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected).
+
+**Name:** Describe what a task touches
+
+**Approach:** Give the model the task and the region it touched (files and symbols) as data, and have it fill one input: one short sentence.
+
+**Purpose:** Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
+
+**Description:** A prompt solution that specializes the core. The sentence is embedded in place of the task and region text; an empty or unreadable reply keeps the structural description.
+
+**Out of scope:** Recording the association (the vector assembler's record does that).
+
+**Measures of success:** Every reply is one sentence of at most 20 words with no list, as often as with the hand-written prompt it replaced on the same cases.
+
+**Milestones:**
+- description-formed-from-the-record [metric=metric-context-prompts@tier-2]
+  - **Sentence:** The association sentence is read from a prompt formed from this record (metric-context-prompts).
+
+**Parameters:** None.
+
+**Inputs:**
+- task (the task that was done, as data to read)
+- region (the files and symbols the task touched, as data to read)
+- description (one short sentence of at most 20 words: what the task does and which region it touches, with no list)
+
+**Outputs:** association (the text embedded for the task)
+
+**Effects:** None.
+
+**Usage notes:** `VectorContextAssembler.record` calls it when a model is given and the outcome names files or symbols.
+
+**Application question:** What does this task do, and which region does it touch?
+
+**Problem ids:**
+- [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+**Metric ids:**
+- [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Implementations:**
+- [formed_prompt](#describe-what-a-task-touchesformed_prompt) (Formed Prompt)
+
+**Interface name:** TaskDescribing
+
+**Selected:** [formed_prompt](#describe-what-a-task-touchesformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
+### find-what-records-say-about-a-need
+
+<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=ed5cdb53 out_of_scope=9f42f1ea measures_of_success=68ac9cdb milestones=cf287da0 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected).
+
+**Name:** Find what records say about a need
+
+**Approach:** Give the model one need, the background it is asked in and one group of a person's records under their source ids as data, and have it fill the findings that bear on the need, each citing the ids it rests on.
+
+**Purpose:** Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
+
+**Description:** A prompt solution that specializes the core. Digest by need calls it once per window of one group; code keeps only ids that were in the window, clips each finding and quote, and merges groups in a stable order.
+
+**Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
+
+**Measures of success:** The cited ids equal the labelled ones at least as often as with the hand-written prompt it replaced on the same cases, within 1.5 times its tokens.
+
+**Milestones:**
+- findings-formed-from-the-record [metric=metric-context-prompts@tier-2]
+  - **Sentence:** The findings are read from a prompt formed from this record and keep only ids shown in the window (metric-context-prompts).
+
+**Parameters:** None.
+
+**Inputs:**
+- need (the question another step is answering for one person, as data to read)
+- background (what the need is asked in, as data to read)
+- group (the title of the group of records)
+- records (the person's own records, each under its source id in square brackets, as data to read)
+- most_findings (the most findings to report)
+- finding_length (the most characters one finding may have)
+- findings (what in the group bears on the need, directly or indirectly (something the person tried, noticed or measured): a list of objects with text (one finding in your own words, at most finding_length characters), source_ids (the source ids it rests on, exactly as written) and quote (a short verbatim quote only when the exact words matter, else empty); records that say the same thing are one finding citing them all; an empty list when nothing bears)
+- reason (optional: when nothing bears, one short sentence on why)
+
+**Outputs:** digest (the findings of every group, merged in code)
+
+**Effects:** None.
+
+**Usage notes:** `Digester.read_window` calls it once per window that is not cached.
+
+**Application question:** What in this group of records bears on the need?
+
+**Problem ids:**
+- [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+- [hideal-context-needed-and-little-else](../../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)
+
+**Metric ids:**
+- [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Implementations:**
+- [formed_prompt](#find-what-records-say-about-a-needformed_prompt) (Formed Prompt)
+
+**Interface name:** NeedFinding
+
+**Selected:** [formed_prompt](#find-what-records-say-about-a-needformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -1099,6 +1419,116 @@
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
+### write-search-queries-for-a-task:formed_prompt
+
+<!-- esoi-base: name=47590202 description=5ca2de8e advantages=74ed70bb disadvantages=cced3b90 artifacts=aab25801 solution_id=f90a9677 uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+
+**Advantages:** The wording lives in the record and its knowledge, not in code; a consumer changes it by a record, never by a template of its own.
+
+**Disadvantages:** A few dozen more tokens than the hand-written prompt for the standard reply, and the reply is JSON rather than plain lines.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/vector_assembler.py](assemblers/vector_assembler.py)
+
+**Solution id:** [write-search-queries-for-a-task](#write-search-queries-for-a-task) (Write search queries for a task)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### write-keyword-queries-for-a-task:formed_prompt
+
+<!-- esoi-base: name=47590202 description=5ca2de8e advantages=74ed70bb disadvantages=cced3b90 artifacts=d54dd76c solution_id=68879bd6 uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+
+**Advantages:** The wording lives in the record and its knowledge, not in code; a consumer changes it by a record, never by a template of its own.
+
+**Disadvantages:** A few dozen more tokens than the hand-written prompt for the standard reply, and the reply is JSON rather than plain lines.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py](assemblers/bm25_store.py)
+
+**Solution id:** [write-keyword-queries-for-a-task](#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### choose-relevant-candidates-for-a-task:formed_prompt
+
+<!-- esoi-base: name=47590202 description=5ca2de8e advantages=74ed70bb disadvantages=cced3b90 artifacts=aab25801 solution_id=b92ee8df uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+
+**Advantages:** The wording lives in the record and its knowledge, not in code; a consumer changes it by a record, never by a template of its own.
+
+**Disadvantages:** A few dozen more tokens than the hand-written prompt for the standard reply, and the reply is JSON rather than plain lines.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/vector_assembler.py](assemblers/vector_assembler.py)
+
+**Solution id:** [choose-relevant-candidates-for-a-task](#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### describe-what-a-task-touches:formed_prompt
+
+<!-- esoi-base: name=47590202 description=5ca2de8e advantages=74ed70bb disadvantages=cced3b90 artifacts=aab25801 solution_id=9441c55c uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+
+**Advantages:** The wording lives in the record and its knowledge, not in code; a consumer changes it by a record, never by a template of its own.
+
+**Disadvantages:** A few dozen more tokens than the hand-written prompt for the standard reply, and the reply is JSON rather than plain lines.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/vector_assembler.py](assemblers/vector_assembler.py)
+
+**Solution id:** [describe-what-a-task-touches](#describe-what-a-task-touches) (Describe what a task touches)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### find-what-records-say-about-a-need:formed_prompt
+
+<!-- esoi-base: name=47590202 description=5ca2de8e advantages=74ed70bb disadvantages=cced3b90 artifacts=9df9cb48 solution_id=2b1bf343 uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+
+**Advantages:** The wording lives in the record and its knowledge, not in code; a consumer changes it by a record, never by a template of its own.
+
+**Disadvantages:** A few dozen more tokens than the hand-written prompt for the standard reply, and the reply is JSON rather than plain lines.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py](assemblers/digest_by_need.py)
+
+**Solution id:** [find-what-records-say-about-a-need](#find-what-records-say-about-a-need) (Find what records say about a need)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
 ## Metrics
 
 ### Metric for Retrieve context within a token budget
@@ -1148,3 +1578,53 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Write search queries for a task
+
+<!-- esoi-base: name=9bec8184 purpose=106a7c4e limitations=08886b9d cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=37a4f135 measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=c2eb7122 parent_metric_ids=700b532d -->
+
+**Metric id:** metric-context-prompts · **Measures:** [write-search-queries-for-a-task](#write-search-queries-for-a-task)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Name:** Context prompts read the same
+
+**Purpose:** Per arm, the share of written cases (scripted replies, no model call) whose result equals what is expected for each context prompt solution: the prompt carries its data as named fields with the application question first, and the asked slot is read from the standard reply, with an unreadable reply handled as each solution says. The real-case comparison of the hand-written and formed prompts on the same cases through the subscription is stored per solution in the migration accounting.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: how a real model answers real tasks, beyond the migration's paired real-case run.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+
+**Solution ids:**
+- [write-search-queries-for-a-task](#write-search-queries-for-a-task) (Write search queries for a task)
+- [write-keyword-queries-for-a-task](#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+- [choose-relevant-candidates-for-a-task](#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](#describe-what-a-task-touches) (Describe what a task touches)
+- [find-what-records-say-about-a-need](#find-what-records-say-about-a-need) (Find what records say about a need)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Command:** esoi run context_prompts --impl formed_prompt
+
+**Parent metric ids:**
+- [metric-context-retriever](#metric-for-retrieve-context-within-a-token-budget)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Expiration:** text` to fill one): Expiration, Parameters.

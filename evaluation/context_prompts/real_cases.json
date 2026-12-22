@@ -1,0 +1,278 @@
+{
+ "source": "synthetic handbook and labelled queries of the production consumer's evaluation components (its retrieval corpus, vector recall cases and digest-by-need cases); association cases written for this migration",
+ "corpus": [
+  {
+   "id": "ferry-timetable",
+   "text": "# Ferry timetable\n\nDeparture times for the island ferry.\n\n## Weekdays\nThe island ferry leaves the north pier at 07:15 and 17:40.\n\n## Weekends\nOn weekends the ferry runs once, leaving at 10:00 from the south pier.\n"
+  },
+  {
+   "id": "ferry-breakdown",
+   "text": "# Ferry breakdown procedure\n\nWhat to do when the ferry stops mid crossing.\n\n## First steps\nThe skipper radios the harbor office on channel 12.\n\n## Passengers\nThe purser hands out blankets and logs the incident in the breakdown ledger.\n"
+  },
+  {
+   "id": "dock-fees",
+   "text": "# Dock fees\n\nMooring prices per night.\n\n## Visitors\nVisiting boats pay 18 credits per night at the guest dock.\n\n## Members\nMembers moor free for seven nights a year, then pay 6 credits.\n"
+  },
+  {
+   "id": "net-mending",
+   "text": "# Net mending guide\n\nHow the cooperative repairs fishing nets.\n\n## Tools\nA netting needle and tarred twine are kept in the loft above the smokehouse.\n\n## Schedule\nMending happens every Thursday morning.\n"
+  },
+  {
+   "id": "smokehouse-safety",
+   "text": "# Smokehouse safety\n\nFire rules for the smokehouse.\n\n## Fire\nKeep the alder chips away from the flue. A sand bucket hangs by the door.\n\n## Hours\nThe smokehouse is closed after dusk.\n"
+  },
+  {
+   "id": "tide-tables",
+   "text": "# Tide tables\n\nWhere the tide charts are posted.\n\n## Posting\nThe tide chart is pinned to the harbor office door each Monday.\n\n## Spring tides\nSpring tides flood the lower slipway and the boat lift stays locked.\n"
+  },
+  {
+   "id": "boat-lift",
+   "text": "# Boat lift operation\n\nRules for lifting boats out of the water.\n\n## Booking\nBook the boat lift with the yard foreman two days ahead.\n\n## Limits\nThe lift carries a maximum of eight tonnes.\n"
+  },
+  {
+   "id": "member-dues",
+   "text": "# Membership dues\n\nYearly dues for cooperative members.\n\n## Amounts\nFull members pay 120 credits each January. Apprentices pay 40 credits.\n\n## Late payment\nDues unpaid by March lose their vote at the spring assembly.\n"
+  },
+  {
+   "id": "spring-assembly",
+   "text": "# Spring assembly\n\nAnnual meeting agenda.\n\n## Agenda\nThe assembly elects the treasurer and approves the season budget.\n\n## Voting\nEach member with paid dues has one vote; proxies are not allowed.\n"
+  },
+  {
+   "id": "fish-pricing",
+   "text": "# Fish pricing\n\nHow landed catch is priced.\n\n## Daily price\nThe quay clerk posts the cod price every morning at six.\n\n## Quality grades\nGrade A fish must be iced within one hour of landing.\n"
+  },
+  {
+   "id": "ice-plant",
+   "text": "# Ice plant maintenance\n\nServicing the ice machine.\n\n## Service\nThe ice plant compressor is serviced every March by the refrigeration contractor.\n\n## Faults\nIf the ice plant trips, reset the breaker in the cold store, never the pump room.\n"
+  },
+  {
+   "id": "volunteer-rota",
+   "text": "# Volunteer rota\n\nWho staffs the harbor office.\n\n## Shifts\nVolunteers cover the harbor office from 09:00 to 13:00 on Saturdays.\n\n## Swaps\nSwap shifts by writing on the whiteboard in the net loft.\n"
+  },
+  {
+   "id": "lost-property",
+   "text": "# Lost property\n\nHandling found items.\n\n## Found items\nFound items go into the blue crate in the harbor office for thirty days.\n\n## Unclaimed\nUnclaimed items are given to the charity shop in the village.\n"
+  },
+  {
+   "id": "fuel-dock",
+   "text": "# Fuel dock\n\nDiesel purchase rules.\n\n## Hours\nThe fuel dock sells diesel from 08:00 to 16:00.\n\n## Payment\nPay by credit card at the pump; no cash is taken on the pier.\n"
+  },
+  {
+   "id": "storm-warning",
+   "text": "# Storm warning plan\n\nSteps when a gale is forecast.\n\n## Signals\nA red flag on the signal mast means a gale warning; all small boats return.\n\n## Moorings\nDouble the mooring lines on the guest dock when the red flag flies.\n"
+  },
+  {
+   "id": "apprentice-program",
+   "text": "# Apprentice program\n\nTraining for new fishers.\n\n## Duration\nApprentices train for two seasons under a named mentor.\n\n## Assessment\nThe mentor signs off knots, navigation and net mending before the apprentice becomes a full member.\n"
+  },
+  {
+   "id": "pier-inspection-manual",
+   "text": "# Pier inspection manual\n\nThe full round of weekly pier checks.\n\n## Round 1\nItem 1 of the round is checked, signed and filed in the inspection binder before the next walk. Item 1 of the round is checked, signed and filed in the inspection binder before the next walk. Item 1 of the round is checked, signed and filed in the inspection binder before the next walk. Item 1 of the round is checked, signed and filed in the inspection binder before the next walk. Item 1 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 2\nItem 2 of the round is checked, signed and filed in the inspection binder before the next walk. Item 2 of the round is checked, signed and filed in the inspection binder before the next walk. Item 2 of the round is checked, signed and filed in the inspection binder before the next walk. Item 2 of the round is checked, signed and filed in the inspection binder before the next walk. Item 2 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 3\nItem 3 of the round is checked, signed and filed in the inspection binder before the next walk. Item 3 of the round is checked, signed and filed in the inspection binder before the next walk. Item 3 of the round is checked, signed and filed in the inspection binder before the next walk. Item 3 of the round is checked, signed and filed in the inspection binder before the next walk. Item 3 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 4\nItem 4 of the round is checked, signed and filed in the inspection binder before the next walk. Item 4 of the round is checked, signed and filed in the inspection binder before the next walk. Item 4 of the round is checked, signed and filed in the inspection binder before the next walk. Item 4 of the round is checked, signed and filed in the inspection binder before the next walk. Item 4 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 5\nItem 5 of the round is checked, signed and filed in the inspection binder before the next walk. Item 5 of the round is checked, signed and filed in the inspection binder before the next walk. Item 5 of the round is checked, signed and filed in the inspection binder before the next walk. Item 5 of the round is checked, signed and filed in the inspection binder before the next walk. Item 5 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 6\nItem 6 of the round is checked, signed and filed in the inspection binder before the next walk. Item 6 of the round is checked, signed and filed in the inspection binder before the next walk. Item 6 of the round is checked, signed and filed in the inspection binder before the next walk. Item 6 of the round is checked, signed and filed in the inspection binder before the next walk. Item 6 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 7\nItem 7 of the round is checked, signed and filed in the inspection binder before the next walk. Item 7 of the round is checked, signed and filed in the inspection binder before the next walk. Item 7 of the round is checked, signed and filed in the inspection binder before the next walk. Item 7 of the round is checked, signed and filed in the inspection binder before the next walk. Item 7 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 8\nItem 8 of the round is checked, signed and filed in the inspection binder before the next walk. Item 8 of the round is checked, signed and filed in the inspection binder before the next walk. Item 8 of the round is checked, signed and filed in the inspection binder before the next walk. Item 8 of the round is checked, signed and filed in the inspection binder before the next walk. Item 8 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 9\nItem 9 of the round is checked, signed and filed in the inspection binder before the next walk. Item 9 of the round is checked, signed and filed in the inspection binder before the next walk. Item 9 of the round is checked, signed and filed in the inspection binder before the next walk. Item 9 of the round is checked, signed and filed in the inspection binder before the next walk. Item 9 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 10\nItem 10 of the round is checked, signed and filed in the inspection binder before the next walk. Item 10 of the round is checked, signed and filed in the inspection binder before the next walk. Item 10 of the round is checked, signed and filed in the inspection binder before the next walk. Item 10 of the round is checked, signed and filed in the inspection binder before the next walk. Item 10 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 11\nItem 11 of the round is checked, signed and filed in the inspection binder before the next walk. Item 11 of the round is checked, signed and filed in the inspection binder before the next walk. Item 11 of the round is checked, signed and filed in the inspection binder before the next walk. Item 11 of the round is checked, signed and filed in the inspection binder before the next walk. Item 11 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 12\nItem 12 of the round is checked, signed and filed in the inspection binder before the next walk. Item 12 of the round is checked, signed and filed in the inspection binder before the next walk. Item 12 of the round is checked, signed and filed in the inspection binder before the next walk. Item 12 of the round is checked, signed and filed in the inspection binder before the next walk. Item 12 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Round 13\nItem 13 of the round is checked, signed and filed in the inspection binder before the next walk. Item 13 of the round is checked, signed and filed in the inspection binder before the next walk. Item 13 of the round is checked, signed and filed in the inspection binder before the next walk. Item 13 of the round is checked, signed and filed in the inspection binder before the next walk. Item 13 of the round is checked, signed and filed in the inspection binder before the next walk.\n\n## Emergencies\nThe muster point for a fire is the green shed beside the slipway.\n"
+  }
+ ],
+ "search": [
+  {
+   "id": "VEC-001",
+   "task": "Who do I phone when the boat gets stuck at sea?",
+   "relevant": "ferry-breakdown"
+  },
+  {
+   "id": "VEC-002",
+   "task": "What are the opening times for buying petrol?",
+   "relevant": "fuel-dock"
+  },
+  {
+   "id": "VEC-003",
+   "task": "How much does it cost to park a visiting yacht overnight?",
+   "relevant": "dock-fees"
+  },
+  {
+   "id": "VEC-004",
+   "task": "When do the old fishing nets get patched up?",
+   "relevant": "net-mending"
+  },
+  {
+   "id": "VEC-005",
+   "task": "What happens to my vote if I forget to pay my annual fee?",
+   "relevant": "member-dues"
+  },
+  {
+   "id": "VEC-006",
+   "task": "How do I find out when the sea will be high or low?",
+   "relevant": "tide-tables"
+  },
+  {
+   "id": "VEC-007",
+   "task": "Who is allowed to cast a ballot at the yearly meeting?",
+   "relevant": "spring-assembly"
+  },
+  {
+   "id": "VEC-008",
+   "task": "How is the daily cost of cod decided?",
+   "relevant": "fish-pricing"
+  },
+  {
+   "id": "VEC-009",
+   "task": "What should I do if the machine that makes frozen water cuts out?",
+   "relevant": "ice-plant"
+  },
+  {
+   "id": "VEC-010",
+   "task": "How long does a newcomer train before joining fully?",
+   "relevant": "apprentice-program"
+  },
+  {
+   "id": "VEC-011",
+   "task": "Where do I leave a jacket I found on the pier?",
+   "relevant": "lost-property"
+  },
+  {
+   "id": "VEC-012",
+   "task": "Where do we gather if the building is burning?",
+   "relevant": "pier-inspection-manual"
+  },
+  {
+   "id": "VEC-013",
+   "task": "When does the island ferry leave on weekdays?",
+   "relevant": "ferry-timetable"
+  },
+  {
+   "id": "VEC-014",
+   "task": "How many tonnes can the boat lift carry?",
+   "relevant": "boat-lift"
+  },
+  {
+   "id": "VEC-015",
+   "task": "What does the red flag on the signal mast mean?",
+   "relevant": "storm-warning"
+  },
+  {
+   "id": "VEC-016",
+   "task": "Is there a rule about alder chips and the flue?",
+   "relevant": "smokehouse-safety"
+  }
+ ],
+ "association": [
+  {
+   "id": "retry-delay",
+   "task": "Make the retry delay grow exponentially and cap it at 60 seconds",
+   "region": "files: net/retry.py, net/client.py; symbols: retry_delay, Client.send"
+  },
+  {
+   "id": "login-form",
+   "task": "Show an error under the password field when the login fails",
+   "region": "files: ui/login.tsx; symbols: LoginForm, showError"
+  },
+  {
+   "id": "csv-export",
+   "task": "Add a CSV export of the monthly report",
+   "region": "files: reports/export.py, reports/views.py; symbols: export_csv, MonthlyReport"
+  },
+  {
+   "id": "cache-ttl",
+   "task": "Expire cached search results after ten minutes",
+   "region": "files: search/cache.py; symbols: ResultCache.get, ResultCache.put, TTL_SECONDS"
+  },
+  {
+   "id": "migration",
+   "task": "Add a nullable timezone column to the users table",
+   "region": "files: db/migrations/0042_user_timezone.py, models/user.py; symbols: User.timezone"
+  },
+  {
+   "id": "docs-typo",
+   "task": "Fix the broken link in the install guide",
+   "region": "files: docs/install.md"
+  },
+  {
+   "id": "rate-limit",
+   "task": "Limit each API key to 100 requests a minute and return 429 above it",
+   "region": "files: api/middleware.py, api/limits.py; symbols: RateLimiter, rate_limit_middleware"
+  },
+  {
+   "id": "test-flake",
+   "task": "Stop the upload test from failing when the clock crosses midnight",
+   "region": "files: tests/test_upload.py; symbols: test_upload_names_by_date, frozen_clock"
+  }
+ ],
+ "digest": [
+  {
+   "id": "DN-01",
+   "need": "What has this person already tried or noticed that bears on running a marathon without pain?",
+   "marker": "KEY",
+   "groups": [
+    {
+     "id": "collection:log",
+     "title": "Training log",
+     "count": 60,
+     "matter": {
+      "7": "KEY knee pain after every 10k run",
+      "23": "KEY I sleep better after a rest day",
+      "41": "KEY Tuesday intervals felt great"
+     }
+    }
+   ],
+   "expect_cited": [
+    "collection:log:7",
+    "collection:log:23",
+    "collection:log:41"
+   ]
+  },
+  {
+   "id": "DN-02",
+   "need": "What does this person already measure or record that could show whether the plan works?",
+   "marker": "LOG",
+   "groups": [
+    {
+     "id": "collection:log",
+     "title": "Training log",
+     "count": 60,
+     "matter": {
+      "3": "LOG distance 3 km",
+      "13": "LOG distance 13 km"
+     }
+    }
+   ],
+   "expect_cited": [
+    "collection:log:3",
+    "collection:log:13"
+   ]
+  },
+  {
+   "id": "DN-03",
+   "need": "What has this person already tried or noticed that bears on running a marathon without pain?",
+   "marker": "KEY",
+   "groups": [
+    {
+     "id": "collection:log",
+     "title": "Training log",
+     "count": 60,
+     "matter": {
+      "7": "KEY knee pain after every 10k run"
+     }
+    },
+    {
+     "id": "collection:broken",
+     "title": "Broken group",
+     "count": 12,
+     "matter": {
+      "0": "BROKEN-GROUP record 0",
+      "1": "BROKEN-GROUP record 1",
+      "2": "BROKEN-GROUP record 2",
+      "3": "BROKEN-GROUP record 3",
+      "4": "BROKEN-GROUP record 4",
+      "5": "BROKEN-GROUP record 5",
+      "6": "BROKEN-GROUP record 6",
+      "7": "BROKEN-GROUP record 7",
+      "8": "BROKEN-GROUP record 8",
+      "9": "BROKEN-GROUP record 9",
+      "10": "BROKEN-GROUP record 10",
+      "11": "BROKEN-GROUP record 11"
+     }
+    }
+   ],
+   "expect_cited": [
+    "collection:log:7"
+   ]
+  }
+ ]
+}

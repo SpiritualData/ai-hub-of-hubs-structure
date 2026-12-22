@@ -28,6 +28,7 @@ MODULES = (
     "hubofhubs.consciousness.ai_session_experience.terminal_experience.render", "hubofhubs.consciousness.ai_session_experience.terminal_experience.strings",
     "hubofhubs.consciousness.ai_session_experience.terminal_experience.trail", "hubofhubs.intelligence.critical_thinking.goal_completion.sufficiency",
     "hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store",
+    "hubofhubs.intelligence.subconscious.context_retriever.assemblers.digest_by_need",
     "hubofhubs.intelligence.subconscious.context_retriever.assemblers.hybrid_assembler",
     "hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler",
     "hubofhubs.intelligence.subconscious.context_retriever.context_cards.card_selection", "hubofhubs.self.assembler.arm_needs",
@@ -757,7 +758,7 @@ NAMES = {
         "Candidates", "FeatureRerank", "FeatureRerankNoPriors", "HybridRrf",
     ),
     "hubofhubs.intelligence.subconscious.context_retriever.interface": (
-        "ContextRetrieval",
+        "CandidateChoosing", "ContextRetrieval", "KeywordQueryWriting", "NeedFinding", "QueryWriting", "TaskDescribing",
     ),
     "hubofhubs.intelligence.subconscious.context_retriever.learned": (
         "LearnedRerank",

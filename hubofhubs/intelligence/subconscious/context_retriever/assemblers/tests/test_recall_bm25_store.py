@@ -4,6 +4,7 @@ The stand-in scores a document by how many query tokens it holds, so these tests
 (source extensions, size cap, skipped directories), the refresh of only changed files, the parallel multi-query search
 with the best score kept per path, the confidence gate, the snippet and the injected skip set and query prompt.
 """
+import json
 import sys
 import types
 from pathlib import Path
@@ -78,16 +79,15 @@ def test_generated_queries_run_in_parallel_and_the_best_score_per_path_wins(stor
     class Provider:
         def answer(self, messages, model=None, **kwargs):
             asked.append(messages[-1]["content"])
-            return "legacy_mode\n# a comment line\nnotes"
+            return json.dumps({"values": {"queries": {"value": ["legacy_mode", "notes"], "certainty": "Decided"}}})
 
-    store = store_class(root=str(root), provider=Provider(), num_queries=2, skip_dirs=lambda path: {"mirror"},
-                        query_prompt=lambda n, task: f"own prompt {n}: {task}")
+    store = store_class(root=str(root), provider=Provider(), num_queries=2, skip_dirs=lambda path: {"mirror"})
     ctx = store.assemble("something else entirely")
-    assert asked == ["own prompt 2: something else entirely"]
+    assert len(asked) == 1 and '<given name="task">something else entirely</given>' in asked[0]
     assert set(ctx.card_ids) >= {"alpha.py", "beta.md"} and len(ctx.card_ids) == len(set(ctx.card_ids))
 
 
-def test_the_default_query_prompt_is_the_standard_text(store_class, tmp_path):
+def test_the_query_prompt_is_formed_from_its_record(store_class, tmp_path):
     seen = []
 
     class Provider:
@@ -96,7 +96,7 @@ def test_the_default_query_prompt_is_the_standard_text(store_class, tmp_path):
             return ""
 
     store_class(root=str(corpus(tmp_path)), provider=Provider(), num_queries=3).assemble("find it")
-    assert seen[0].startswith("Generate 3 short keyword or phrase queries") and seen[0].endswith("Task: find it")
+    assert seen[0].startswith("Question: Which keyword or phrase queries would a full-text search over source files need") and '<given name="count">3</given>' in seen[0]
 
 
 def test_a_missing_library_raises_with_the_hubs_install_hint(monkeypatch, tmp_path):

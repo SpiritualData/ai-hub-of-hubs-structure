@@ -69,6 +69,7 @@ import logging
 import re
 import threading
 import time
+from pathlib import Path
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
@@ -193,40 +194,68 @@ def task_slug(task_text: str) -> str:
     return slug or "task"
 
 
-QUERIES_TEMPLATE = (
-    "Generate {num_queries} short, diverse search queries that "
-    "would help retrieve relevant context for the following task. "
-    "Output one query per line, no numbering, no extra text.\n\n"
-    "Task: {task_text}"
-)
-REVIEW_TEMPLATE = (
-    "You are reviewing candidate context items for relevance to a task.\n\n"
-    "Task: {task_text}\n\n"
-    "Candidates:\n{items_text}\n\n"
-    "Output ONLY the indices (comma-separated) of the items that are genuinely "
-    "relevant to the task. If none are relevant, output 'none'."
-)
-ASSOCIATION_TEMPLATE = (
-    "Write ONE short sentence (max 20 words) describing what this task does "
-    "and which code region it touches.  No lists.\n\n"
-    "Task: {task_text}\nRegion: {region_desc}"
-)
+RECORDS = Path(__file__).resolve().parents[1]      # the records of the prompt solutions this assembler applies (``solutions.csv`` of Context Retriever)
+QUERIES, REVIEW, ASSOCIATION = "write-search-queries-for-a-task", "choose-relevant-candidates-for-a-task", "describe-what-a-task-touches"
 
 
-@dataclass(frozen=True)
-class VectorPrompts:
-    """The prompts of the assembler's three model steps, as renderers the consumer owns (the defaults are the standard texts).
+def formed(solution_id: str, values: Dict[str, Any], ask: Callable[[str], str]) -> Any:
+    """The read reply (``Filled``) of the prompt formed from ``solution_id``'s record by the Solution Prompts path, asked through ``ask``."""
+    from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+    from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
+    return run_prompt(own_records(RECORDS), solution_id, values, ask)
 
-    ``queries(num_queries, task_text)``, ``review(task_text, items_text)`` and ``association(task_text, region_desc)``
-    return the finished prompt. ``excerpt(task)`` trims a long brief to the gist query generation needs.
-    """
-    queries: Callable[[int, str], str] = lambda num_queries, task_text: QUERIES_TEMPLATE.format(
-        num_queries=num_queries, task_text=task_text)
-    review: Callable[[str, str], str] = lambda task_text, items_text: REVIEW_TEMPLATE.format(
-        task_text=task_text, items_text=items_text)
-    association: Callable[[str, str], str] = lambda task_text, region_desc: ASSOCIATION_TEMPLATE.format(
-        task_text=task_text, region_desc=region_desc)
-    excerpt: Callable[[str], str] = keep_whole_task
+
+def queries_for(task: str, count: int, ask: Callable[[str], str], solution_id: str = QUERIES) -> Optional[List[str]]:
+    """The queries a model wrote for ``task`` (at most ``count``), or None when the reply cannot be read."""
+    from hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store import queries_read
+    return queries_read(formed(solution_id, {"task": task, "count": count}, ask), count)
+
+
+
+def relevant_of(task: str, candidates: Any, size: int, ask: Callable[[str], str]) -> Optional[List[int]]:
+    """The numbers (below ``size``) of the candidates a model chose as relevant to ``task``, in order, or None when the reply cannot be read."""
+    read = formed(REVIEW, {"task": task, "candidates": candidates}, ask)
+    value = read.values.get("relevant")
+    if not read.ok or not isinstance(value, list):
+        return None
+    return sorted({int(v) for v in value if str(v).strip().lstrip("-").isdigit() and 0 <= int(v) < size})
+
+
+def description_of(task: str, region: str, ask: Callable[[str], str]) -> str:
+    """The one sentence a model wrote for what ``task`` did and the region it touched ("" when the reply cannot be read)."""
+    return " ".join(str(formed(ASSOCIATION, {"task": task, "region": region}, ask).values.get("description") or "").split())
+
+
+def asking(provider: Any, model: str, step: str) -> Callable[[str], str]:
+    return lambda prompt: answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=step)
+
+
+@implementation(QUERIES, "formed_prompt")
+class FormedQueries:
+    """Writes the queries through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def write(self, task: str, count: int, ask: Callable[[str], str]) -> List[str]:
+        return queries_for(task, count, ask) or []
+
+
+@implementation(REVIEW, "formed_prompt")
+class FormedChoice:
+    """Chooses the relevant candidates through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def choose(self, task: str, candidates: Any, ask: Callable[[str], str]) -> Optional[List[int]]:
+        lines = candidates if isinstance(candidates, list) else [line for line in str(candidates).splitlines() if line.strip()]
+        return relevant_of(task, candidates, len(lines), ask)
+
+
+@implementation(ASSOCIATION, "formed_prompt")
+class FormedDescription:
+    """Describes what a task touched through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def describe(self, task: str, region: str, ask: Callable[[str], str]) -> str:
+        return description_of(task, region, ask)
 
 
 class NoVectors(VectorStoreBase):
@@ -347,7 +376,7 @@ class VectorContextAssembler(ContextAssemblerBase):
         max_card_ref_chars: int = VECTOR_HIT_MAX_CARD_REF_CHARS,
         clock: Optional[Callable[[], float]] = None,
         seed_scope: Optional[Dict[str, Any]] = None,
-        prompts: Optional[VectorPrompts] = None,
+        excerpt: Callable[[str], str] = keep_whole_task,
         seed_thread_name: str = "vector-seed",
     ) -> None:
         self._store = vector_store if vector_store is not None else NoVectors()
@@ -375,7 +404,7 @@ class VectorContextAssembler(ContextAssemblerBase):
         # The scope seeded cards are written under (see ``hubofhubs.body.internal_context.card_store.vector_scopes``): the store must be built with
         # the same one.
         self._seed_scope = seed_scope if seed_scope is not None else CARD_SEED_SCOPE
-        self._prompts = prompts or VectorPrompts()
+        self._excerpt = excerpt      # trims a long brief to the gist query generation needs
         self._seed_thread_name = seed_thread_name
         self._seed_source: Optional[_SeedSource] = seed_source
         self._seed_takes_limit = seed_source is not None and seed_source_takes_limit(seed_source)
@@ -565,14 +594,7 @@ class VectorContextAssembler(ContextAssemblerBase):
         # Optionally generate a one-line LLM summary (cheap, best-effort).
         if self._provider is not None and region_desc:
             try:
-                prompt = self._prompts.association(task_text, region_desc)
-                llm_summary = answer_with_reasoning(
-                    self._provider,
-                    [{"role": "user", "content": prompt}],
-                    model=self._query_model,
-                    step=STEP_SUMMARIZE,
-                )
-                llm_summary = llm_summary.strip()
+                llm_summary = description_of(task_text, region_desc, asking(self._provider, self._query_model, STEP_SUMMARIZE))
                 if llm_summary:
                     embed_text = llm_summary
             except Exception:
@@ -645,7 +667,7 @@ class VectorContextAssembler(ContextAssemblerBase):
         memoized, never a failure, so a transient error is retried next time rather than pinned.
         """
         # The gist of the task is what query generation needs, never a whole composed brief.
-        task_text = self._prompts.excerpt(task_text)
+        task_text = self._excerpt(task_text)
         if self._provider is None:
             return []
         memo_key = selection_key(
@@ -659,19 +681,9 @@ class VectorContextAssembler(ContextAssemblerBase):
 
     def _generate_queries_uncached(self, task_text: str, memo_key: str) -> List[str]:
         try:
-            prompt = self._prompts.queries(self._num_queries, task_text)
-            raw = answer_with_reasoning(
-                self._provider,
-                [{"role": "user", "content": prompt}],
-                model=self._query_model,
-                step=STEP_SELECT,
-            )
-            queries = [
-                line.strip()
-                for line in raw.splitlines()
-                if line.strip() and not line.strip().startswith("#")
-            ]
-            queries = queries[: self._num_queries]
+            queries = queries_for(task_text, self._num_queries, asking(self._provider, self._query_model, STEP_SELECT))
+            if queries is None:
+                return []      # an unreadable reply is no queries, and is not memoized
             memo_put(self._provider, memo_key, list(queries))
             return queries
         except Exception:
@@ -755,31 +767,13 @@ class VectorContextAssembler(ContextAssemblerBase):
                 f"[{i}] id={h.id} | score={h.score:.3f} | {snippet(h.text or str(h.payload))}"
                 for i, h in enumerate(candidates)
             )
-            prompt = self._prompts.review(task_text, items_text)
-            raw = answer_with_reasoning(
-                self._provider,
-                [{"role": "user", "content": prompt}],
-                model=self._query_model,
-                step=STEP_SELECT,
-            )
-            raw = raw.strip().lower()
-            if raw == "none" or not raw:
-                memo_put(self._provider, memo_key, [])
-                return []
-            # Parse indices; ignore anything that doesn't parse as int.
-            kept_indices = set()
-            for part in raw.replace(";", ",").split(","):
-                part = part.strip()
-                try:
-                    idx = int(part)
-                    if 0 <= idx < len(candidates):
-                        kept_indices.add(idx)
-                except ValueError:
-                    pass
+            kept_indices = relevant_of(task_text, items_text, len(candidates), asking(self._provider, self._query_model, STEP_SELECT))
+            if kept_indices is None:
+                return candidates      # an unreadable reply keeps every candidate (best effort) and is not memoized
             if not kept_indices:
                 memo_put(self._provider, memo_key, [])
                 return []
-            kept = [candidates[i] for i in sorted(kept_indices)]
+            kept = [candidates[i] for i in kept_indices]
             memo_put(self._provider, memo_key, [h.id for h in kept])
             return kept
         except Exception:
