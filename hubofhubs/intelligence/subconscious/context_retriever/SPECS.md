@@ -8,7 +8,7 @@
 
 ### retrieve-context-within-a-token-budget
 
-<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab application_question=16cc6058 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=b419afd7 interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
+<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab application_question=16cc6058 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=d60b79a7 interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
 
 > Chosen now: [Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can...](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap) (it is the one selected and the metric determines it best, 235 of 395 cases).
 
@@ -112,6 +112,8 @@
 - [bm25_capped_outline_floorpathrare_memcap](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap) (Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can...)
 - [bm25_capped_outline_floorpathrare_focus](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_focus) (Outline Search with Full Units Only Near the Leading File)
 - [bm25_capped_outline_newfile](#retrieve-context-within-a-token-budgetbm25_capped_outline_newfile) (Capped Search That Outlines Only Files Not Yet Shown)
+- [bm25](#retrieve-context-within-a-token-budgetbm25) (Exact-Content BM25 Arm)
+- [vector](#retrieve-context-within-a-token-budgetvector) (Semantic Card Retrieval)
 
 **Interface name:** ContextRetrieval
 
@@ -1054,6 +1056,44 @@
 
 **Artifacts:**
 - [hubofhubs/intelligence/subconscious/context_retriever/capped_outline_floorpathrare_focus.py](capped_outline_floorpathrare_focus.py)
+
+**Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### retrieve-context-within-a-token-budget:vector
+
+<!-- esoi-base: name=66e6e684 description=6deae4f9 advantages=18cb20dc disadvantages=e7fba381 artifacts=aab25801 solution_id=f8329745 -->
+
+**Name:** Semantic Card Retrieval
+
+**Description:** Searches a vector store with the task text and optionally several model-generated queries in parallel, optionally has a model review the hits, applies a raw-similarity confidence floor so an unrelated query returns nothing, resolves card references fresh, and renders survivors in a stable order by card id so prompt caches stay valid.
+
+**Advantages:** Finds paraphrased and conceptual matches, abstains on unrelated queries, and works with any vector store behind the protocol.
+
+**Disadvantages:** Needs an embedder and index, the agentic variants add model calls and latency, and a card is embedded from its beginning so facts deep inside a long card can be missed. Its call is the assembler one (assemble a task text into a rendered context), not the retrieve call of the units-and-ranking arms; a consumer that wires a ContextAssembler selects it by name.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/vector_assembler.py](assemblers/vector_assembler.py)
+
+**Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### retrieve-context-within-a-token-budget:bm25
+
+<!-- esoi-base: name=4db204f5 description=03ea40e6 advantages=8a3330ff disadvantages=b35188b0 artifacts=d54dd76c solution_id=f8329745 -->
+
+**Name:** Exact-Content BM25 Arm
+
+**Description:** Indexes the actual text of files in a corpus with BM25, refreshing only files whose hash changed, and optionally has a model generate several keyword queries that are searched in parallel and merged by best score per path.
+
+**Advantages:** Finds rare identifiers and exact phrases that neither card summaries nor embeddings contain, and updates itself cheaply.
+
+**Disadvantages:** Needs an optional dependency and indexes whole file bodies, so memory and build time grow with the corpus. It matches words, not meaning, and is not part of the measured default path. Its call is the assembler one (assemble a task text into a rendered context), not the retrieve call of the units-and-ranking arms; a consumer that wires a ContextAssembler selects it by name.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py](assemblers/bm25_store.py)
 
 **Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
 

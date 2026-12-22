@@ -72,6 +72,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
+from esoi import implementation
 from hubofhubs.body.internal_context.interface import AssembledContext, ContextAssemblerBase, VectorHit, VectorStore, VectorStoreBase
 from hubofhubs.world.model_plumbing.model import STEP_SELECT, STEP_SUMMARIZE, answer_with_reasoning
 from hubofhubs.intelligence.subconscious.context_retriever.context_cards.card_content_render import (
@@ -242,6 +243,7 @@ class NoVectors(VectorStoreBase):
         return 0
 
 
+@implementation("retrieve-context-within-a-token-budget", "vector")
 class VectorContextAssembler(ContextAssemblerBase):
     """ContextAssembler that retrieves context via vector (semantic) search.
 

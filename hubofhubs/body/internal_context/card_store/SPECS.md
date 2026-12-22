@@ -77,6 +77,66 @@
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
+### index-by-meaning
+
+<!-- esoi-base: name=0d9d885a approach=a298b2df purpose=7717844d description=8fe3d2b3 out_of_scope=168d0f75 measures_of_success=23a43eb3 milestones=0ec92cca knowledge=6acc11b7 parameters=0d6caeab inputs=03e81e0f outputs=ec54d7a4 effects=f52da7dd usage_notes=94b62295 application_question=8656b43e problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=8dcb4f31 implementations=cfc35d18 interface_name=c547afb8 selected=cfc35d18 authoritative_metric_id=8dcb4f31 milestones_sentence=19263dbf -->
+
+> Chosen now: [Qdrant Vector Store](#index-by-meaningqdrant) (it is the one selected).
+
+**Name:** Index by meaning
+
+**Approach:** Embeds each item and ranks stored items by how close their meaning is to the question.
+
+**Purpose:** Helps a person or a run find the card or note they need by meaning, including when they ask in different words.
+
+**Description:** A card is found by what it means, however the question is worded.
+
+**Out of scope:** Looking up an exact identifier or literal string, which needs keyword or content search, keeping the record of the cards it indexes (store-and-find-cards does that) and choosing which cards a request reads (retrieve-context-within-a-token-budget does that).
+
+**Measures of success:** The labelled card is among the first few results for most questions, mostly paraphrases, and median and tail latency stay under the interactive caps at the stated corpus size.
+
+**Milestones:**
+- labelled-card-among [metric=metric-index-by-meaning@tier-3]
+  - **Sentence:** The labelled card is among the first three results for most questions, and median and tail query latency stay under the interactive caps at a fixed corpus size, measured against a Qdrant server.
+
+**Knowledge:** Embedding only the start of a long item loses facts near its end, an incident pinned by a failing case. Latency of an embedded local store is not the latency of a networked server, and the local embedder is smaller than the deployed one. Multi-tenant isolation by payload filter is preferred over a collection per tenant.
+
+**Parameters:** collection_prefix (collection prefix), storage (storage path or server url), embedder (embedder and vector size), per_call (per-call scope and number of results)
+
+**Inputs:** search_input (a query string and optional scope for search), upsert_input (item dictionaries with id, text, payload and fingerprint for upsert and sync)
+
+**Outputs:** search_hits (ranked hits with id, score, text and payload for search), counts (counts for sync and count), deleted_count (the number deleted for eviction)
+
+**Effects:** write_points (writes embedded points to the collection and re-embeds only items whose fingerprint changed), never_raises (never raises, returning empty or zero on error)
+
+**Usage notes:** Call sync on every run to keep the index fresh, pass a scope so private points stay private, and treat unscoped points as shared. Add a second store by implementing the protocol.
+
+**Application question:** What do you want to find by meaning, and how many results do you want back?
+
+**Problem ids:**
+- [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
+- [HP5](../../../SPECS.md#hp5) (Parts not judged by what they add to the whole)
+- [hprob-system-context-not-declared](../../SPECS.md#hprob-system-context-not-declared) (System context not declared)
+
+**Ideal ids:**
+- [HI4](../../../SPECS.md#hi4) (Swappable parts)
+
+**Metric ids:**
+- [metric-index-by-meaning](#metric-for-index-by-meaning)
+
+**Implementations:**
+- [qdrant](#index-by-meaningqdrant) (Qdrant Vector Store)
+
+**Interface name:** MeaningIndexing
+
+**Selected:** [qdrant](#index-by-meaningqdrant) (Qdrant Vector Store)
+
+**Authoritative metric id:** [metric-index-by-meaning](#metric-for-index-by-meaning)
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+
 ## Implementations
 
 ### store-and-find-cards:local_card_store
@@ -95,6 +155,25 @@
 - [hubofhubs/body/internal_context/card_store/cardstore.py](cardstore.py)
 
 **Solution id:** [store-and-find-cards](#store-and-find-cards) (Store and find cards)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### index-by-meaning:qdrant
+
+<!-- esoi-base: name=b381f994 description=1c139177 advantages=e694e674 disadvantages=7b78360e artifacts=9d9fc79b solution_id=d838e880 -->
+
+**Name:** Qdrant Vector Store
+
+**Description:** Embeds each item and keeps it as a point of one Qdrant collection (embedded on disk or on a server) with the scope as a payload filter; sync re-embeds only the items whose fingerprint changed, and a search embeds the query and ranks by cosine closeness. Settings (collection prefix, default folder, seeded-card scope, embed batch size and length cap) come in as a VectorStoreSettings value.
+
+**Advantages:** Real vector search with no server needed, scoped so private points stay private, and incremental so a run pays only for what changed.
+
+**Disadvantages:** Needs the qdrant extra (qdrant-client, fastembed); the local model is small, so long items are embedded from their start only (the length cap), and an embedded store is not a networked one.
+
+**Artifacts:**
+- [hubofhubs/body/internal_context/card_store/qdrant_store.py](qdrant_store.py)
+
+**Solution id:** [index-by-meaning](#index-by-meaning) (Index by meaning)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
@@ -141,3 +220,37 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Index by meaning
+
+<!-- esoi-base: purpose=ecb079da cascading_conditionals=2b4e5f28 formula=898aec96 solution_ids=d838e880 measuring_solution_ids=54af77c5 parent_metric_ids=5c0b922b -->
+
+**Metric id:** metric-index-by-meaning · **Measures:** [index-by-meaning](#index-by-meaning)
+
+**Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
+
+> **Measured by:**
+>
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+> - **reference-set-check** ([reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check))
+
+**Purpose:** Draft: no cases or runs exist in this repository yet. Quest AI Runner measures the arm on its own labelled cards (vector_recall: the pass rate, passed cases out of cases run, with the recorded cost as the tie-break); this repository takes the measure over when the cases move here.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+
+**Solution ids:**
+- [index-by-meaning](#index-by-meaning) (Index by meaning)
+
+**Measuring solution ids:**
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+- [reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)
+
+**Parent metric ids:**
+- [metric-internal-context](../SPECS.md#metric-for-give-the-ai-a-systems-internal-context)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Limitations, Expiration, Parameters, Ideal ids, Command.

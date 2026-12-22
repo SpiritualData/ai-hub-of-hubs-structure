@@ -208,10 +208,10 @@ NAMES = {
         "EMBED_BATCH_DEFAULT", "EMBED_MAX_CHARS_DEFAULT", "FASTEMBED_EMBEDDER_ID",
     ),
     "hubofhubs.body.internal_context.card_store.interface": (
-        "CardStore",
+        "CardStore", "MeaningIndexing",
     ),
     "hubofhubs.body.internal_context.card_store.qdrant_store": (
-        "QdrantVectorStore", "point_id", "scope_hash",
+        "QdrantVectorStore", "VectorStoreSettings", "point_id", "scope_hash",
     ),
     "hubofhubs.body.internal_context.card_store.text_sampling": (
         "extract_terms", "keywords_from_text", "select_representatives",

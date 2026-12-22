@@ -87,7 +87,10 @@ import hashlib
 import logging
 import os
 
+from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence
+
+from esoi import implementation
 
 from hubofhubs.body.internal_context.interface import VectorHit, VectorStoreBase
 from hubofhubs.body.internal_context.card_store.card_store_merge import PointMove
@@ -139,6 +142,19 @@ def point_id(item_id: Any, scope_digest: Optional[str]) -> int:
     return int(hashlib.sha256(ns.encode()).hexdigest()[:15], 16)
 
 
+@dataclass(frozen=True)
+class VectorStoreSettings:
+    """What a consumer states, once and as data, about the points it keeps (this module reads no environment): the collection prefix and the embedded store's
+    default folder (what points already stored were written under), the seeded-card scope, and the memory bounds of embedding (texts per call, characters per text).
+    ``QdrantVectorStore(settings=...)`` takes them at construction."""
+    collection_prefix: str = "vectors"
+    default_path: str = ".vector-store/qdrant"
+    seed_scope: Dict[str, Any] = field(default_factory=lambda: dict(CARD_SEED_SCOPE))
+    embed_batch_size: int = EMBED_BATCH_DEFAULT
+    embed_max_chars: int = EMBED_MAX_CHARS_DEFAULT
+
+
+@implementation("index-by-meaning", "qdrant")
 class QdrantVectorStore(VectorStoreBase):
     """VectorStore backed by a local-filesystem or remote Qdrant instance.
 
@@ -197,11 +213,20 @@ class QdrantVectorStore(VectorStoreBase):
         query_embedder: Optional[Callable[[List[str]], List[List[float]]]] = None,
         vector_size: int = 384,
         embedder_id: Optional[str] = None,
-        default_path: str = ".vector-store/qdrant",
+        default_path: Optional[str] = None,
         seed_scope: Optional[Dict[str, Any]] = None,
         embed_batch_size: Optional[int] = None,
         embed_max_chars: Optional[int] = None,
+        settings: Optional[VectorStoreSettings] = None,
     ) -> None:
+        stated = settings is not None
+        settings = settings or VectorStoreSettings()
+        if collection_prefix == "vectors":
+            collection_prefix = settings.collection_prefix
+        default_path = default_path or settings.default_path
+        seed_scope = seed_scope if seed_scope is not None else (settings.seed_scope if stated else None)
+        embed_batch_size = embed_batch_size if embed_batch_size is not None else settings.embed_batch_size
+        embed_max_chars = embed_max_chars if embed_max_chars is not None else settings.embed_max_chars
         # --- Lazy imports with a clear install hint --------------------------
         try:
             from qdrant_client import QdrantClient  # noqa: F401

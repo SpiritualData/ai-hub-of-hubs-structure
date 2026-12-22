@@ -50,6 +50,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
+from esoi import implementation
 from hubofhubs.body.internal_context.interface import AssembledContext, ContextAssemblerBase
 from hubofhubs.body.internal_context.card_store.walk import effective_skip_dirs, is_claude_state_file, prune_dirnames
 from hubofhubs.self.assembler import arm_needs as needs
@@ -159,6 +160,7 @@ def _best_snippet(content: str, query_tokens: Set[str], n_lines: int = _SNIPPET_
 # BM25ContentStore
 # ---------------------------------------------------------------------------
 
+@implementation("retrieve-context-within-a-token-budget", "bm25")
 class BM25ContentStore(ContextAssemblerBase):
     """ContextAssembler using BM25 over the ACTUAL CONTENT of files in ``root``.
 
