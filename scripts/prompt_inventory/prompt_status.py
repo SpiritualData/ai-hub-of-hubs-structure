@@ -13,8 +13,8 @@ Per row, in order:
      (a) an implementation whose ``artifacts`` names the row's file or a folder above it, else (b) the one solution of the nearest folder
      above the file that holds a ``solutions.csv``, else (c) the slug of the row's "Solution name" equal to a solution id, else (d) the
      id typed in the row's "Solution id" cell (the only curated input; "Solution match" says which rule matched).
-  2. "Needs solution integration": a solution exists but the call site does not use the shared AHOHS prompt path (a hubofhubs
-     ``PromptSpec`` / ``PromptRegistry``, detected by code in the file that holds the template), or ``shared_path_ready`` in
+  2. "Needs solution integration": a solution exists but the call site does not use the shared AHOHS prompt path (the hub's Solution Prompts core:
+     the row's prompt is a solution row of a ``solutions.csv``, or the file that holds the template forms prompts through the core), or ``shared_path_ready`` in
      inventory.toml is still false (the path is not declared ready, so no row can be better than this).
   3. "Needs baseline and instruction accounting": integrated, but "Baseline captured" is not Yes or "Instruction accounting" is not Complete
      (read from the files the prompt-migration tool writes, see ``baselines_csv`` and ``instruction_accounting_csv`` in inventory.toml); no row reaches a tier before both.
@@ -40,7 +40,9 @@ from typing import Dict, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory_lib as lib  # noqa: E402
 
-SHARED_PATH = re.compile(r"\b(PromptSpec|PromptRegistry|bind_spec_class|render_prompt)\b")
+# The shared path is the hub's Solution Prompts core: a prompt formed from its solution's record (``run_prompt``, ``render`` of solution_prompts, ``brief_text``).
+# A consumer's own spec registry (PromptSpec, PromptRegistry) is the path being migrated away from, so it does not count.
+SHARED_PATH = re.compile(r"hubofhubs\.world\.model_plumbing\.solution_prompts|\bbrief_text\(")
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "venv", ".venv", "dist", "build", "_archive", "Downloads"}
 
 
@@ -144,7 +146,10 @@ def next_tier(esoi_path: str, root: str, solution_id: str) -> str:
 
 
 def uses_shared_path(config: dict, row: Dict[str, str]) -> bool:
+    """A row is on the shared path when its prompt is a recorded solution (its file is a records file, solutions.csv) or its file forms prompts through the core."""
     file = lib.parse_location(row["File and line"])[0]
+    if file.endswith("solutions.csv"):
+        return True
     try:
         text = (lib.repo_root(config, row["Repository"]) / file).read_text(encoding="utf-8", errors="replace")
     except OSError:

@@ -1,10 +1,9 @@
 # Configuration of the prompt inventory (scripts/prompt_inventory). Paths are relative to the hub repository root.
 # The inventory lists every LLM prompt of the repositories below, one row per prompt template; `prompts.csv` is its source of truth.
 
-# Until the shared AHOHS prompt path (hubofhubs PromptSpec / PromptRegistry, bound by a consumer) is declared ready, no call site
-# can be better than "Needs solution integration". Set to true when the hub's prompt path is built and a call site's use of it
-# can count as integration.
-shared_path_ready = false
+# The shared AHOHS prompt path is the hub's Solution Prompts core (run_prompt, render, brief_text; docs/how-to/make-a-prompt-a-solution.md),
+# declared ready on 2026-12-21 when its first migrations were gated on real cases. A consumer's own PromptSpec registry does not count.
+shared_path_ready = true
 
 # The esoi package the status script runs `esoi next` with (read only).
 esoi_python_path = "../evolvable-structure/implementations/python"
