@@ -6,11 +6,19 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > The Too
 
 This sub-intent is an implementation of the solution `use-the-best-tool-of-each-category` of its parent intent [`world`](../README.md).
 
-Opportunities: Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
+**Opportunities:** Each tool category is a solution and each integration an implementation, so a better search, file editor, operation caller or agent runner can replace an older one on its own measure.
+
+**Description:** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
+
+**Advantages:** A product wires none.
+
+**Disadvantages:** Web Search is the only category with a selected arm that works without a key.
+
+**Artifacts:** [hubofhubs/world/tools/flow.py](flow.py)
 
 ## How the solutions fit together
 
-Tools lets the AI use the tool of a category and refuses a category the authority does not allow. Web Search brings in the live web. File Reading reads the files of a folder. File Editing changes one file by instruction. Connected System Operations calls a write operation of a connected system. Delegated Agent Sessions gives open-ended work to an agent that runs in its own session. Command Execution runs one shell command in a folder, bounded in time and output, refusing what must not run unattended and, where a sandbox exists, containing writes to the folder; the agent runners that execute a model's commands use it. Agent Action Format reads a model's reply in the format that model is trained on (a provider's native tool calls or the hub's text protocol) and runs each action in the folder; the loops that own their turn taking use it, and Delegated Agent Sessions is where the harnesses that do both are compared.
+Tools lets the AI use the tool of a category and refuses a category the authority does not allow. Web Search brings in the live web. File Reading reads the files of a folder. File Editing changes one file by instruction. Connected System Operations calls a write operation of a connected system. Delegated Agent Sessions gives open-ended work to an agent that runs in its own session. Command Execution runs one shell command in a folder, bounded in time and output, refusing what must not run unattended and, where a sandbox exists, containing writes to the folder; the agent runners that execute a model's commands use it. Agent Action Format reads a model's reply in the format that model is trained on (a provider's native tool calls or the hub's text protocol) and runs each action in the folder; the loops that own their turn taking use it, and Delegated Agent Sessions is where the harnesses that do both are compared. A harness (Claude Code, Codex CLI, opencode and the hub's own loops) is an implementation of Delegated Agent Sessions, chosen by that solution's leaderboard; Web Search, File Reading, File Editing and Command Execution are the narrow categories, used when one search, one read, one edit or one command is enough, each with its best implementation chosen by its own metric. A harness's own Read, Edit, Bash and web tools are implementations of those narrow categories as well, in the format the model is trained on (for Claude, Claude Code's native tools). Choosing between a narrow category and a harness is the choice of worker category for each piece (Plan a request into pieces) and the ladder of the narrow arms, which are tried first and verified and decline or fail into the harness (File Editing declines when it cannot name its file); it is decided by what the piece needs (files touched, steps, risk) and by the practiced-operations ranking (Answer requests with practiced operations), never by words in the request, so Tools adds no solution of its own for it. The brief a harness receives is formed by Brief a worker session (a prompt solution of Model Plumbing); the harness itself is not a prompt solution.
 
 ## Code view
 
@@ -20,6 +28,8 @@ Each solution as a function call: inputs by position, parameters by name, output
 action_outcomes = execute_actions_in_the_models_format(model_reply, working_folder, environment=environment)
 result = run_commands_safely(command, working_folder, timeout=timeout, environment=environment, scratch_folder=scratch_folder, output_limit=output_limit)
 operation_result, decline_reason = operate_connected_systems(goal, brief, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
+observation = read_from_a_connected_source(request, token_provider=token_provider, settings=settings)
+write_result, writable_operations = write_through_mcp(operation, discovery_call, server=server, write_allowlist=write_allowlist, timeout=timeout)
 goal_result = delegate_work_to_agent_sessions(goal, brief, done_standard, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, provider_and_tier=provider_and_tier, writer=writer)
 change_report, decline_reason = edit_files_as_asked(file_instruction, writable_folder, model=model, max_turns=max_turns, run_id=run_id, context_preamble=context_preamble, writer=writer)
 file_paths, file_texts = read_files_within_a_folder(folder, paths, suffixes)
@@ -47,7 +57,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 ## Solutions
 
-### [Execute actions in the model's format](agent_action_format/README.md) (`execute-actions-in-the-models-format`)
+### [Execute actions in the model's format](agent_action_format/README.md) ([`execute-actions-in-the-models-format`](agent_action_format/SPECS.md#execute-actions-in-the-models-format))
 
 **Purpose:** Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 
@@ -71,7 +81,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Run commands safely](command_execution/README.md) (`run-commands-safely`)
+### [Run commands safely](command_execution/README.md) ([`run-commands-safely`](command_execution/SPECS.md#run-commands-safely))
 
 **Purpose:** Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 
@@ -96,7 +106,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Operate connected systems](connected_system_operations/README.md) (`operate-connected-systems`)
+### [Operate connected systems](connected_system_operations/README.md) ([`operate-connected-systems`](connected_system_operations/SPECS.md#operate-connected-systems))
 
 **Purpose:** Carry out an operation of a connected system on the AI's behalf.
 
@@ -115,14 +125,61 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
   - **[The best tool for each kind of task](../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("operate-connected-systems", ...)`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[One-Call MCP Write](connected_system_operations/SPECS.md#operate-connected-systemsmcp_operations):** Picks at most one writable operation of an MCP server and its arguments in one model call and runs it.
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (build-a-world-for-a-request-to-act-on, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
 
-### [Delegate work to agent sessions](delegated_agent_sessions/README.md) (`delegate-work-to-agent-sessions`)
+### [Read from a connected source](connected_system_operations/README.md) ([`read-from-a-connected-source`](connected_system_operations/SPECS.md#read-from-a-connected-source))
+
+**Purpose:** Ground an answer in the material of a system the AI is connected to.
+
+**Approach:** Read one connected source through a shared vocabulary of read-a-part, search-by-pattern, query and discovery, with the credentials and settings handed in as data, and report what was found or why it could not be read.
+
+**Application question:** Which of your connected systems may your assistant read, and with whose access?
+
+**Out of scope:** Writing to a source (Operate connected systems does that), choosing which sources a request needs (Context Retriever and the Planner do that), storing cards (Card Store) and reading the public web (Search the web).
+
+- **Problems:**
+  - **[System operations wired by hand](connected_system_operations/SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+  - **[Parts not compared on the job at hand](../../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+- **Ideals:**
+  - **[The best tool for each kind of task](../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("read-from-a-connected-source", 'notes/README.md')`
+- **Selected implementation:** **[Local File Tree Reader](connected_system_operations/SPECS.md#read-from-a-connected-sourcefiles):** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
+- **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Write through MCP](connected_system_operations/README.md) ([`write-through-mcp`](connected_system_operations/SPECS.md#write-through-mcp))
+
+**Purpose:** Carry out one named change on an external tool server, and only when an explicit allowlist permits that operation.
+
+**Approach:** Permit a write to an external tool server only when it is on the write allowlist, and run it once with the exact arguments given.
+
+**Application question:** What change do you want made on your connected tool, and what changes may it make at all?
+
+**Out of scope:** Reads from a tool server (read-from-a-connected-source does that), any operation that is not on the write allowlist, and deciding which change a request asks for (the planner and the consumer's own operations do that).
+
+- **Problems:**
+  - **[System operations wired by hand](connected_system_operations/SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+- **Ideals:**
+  - **[The best tool for each kind of task](../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("write-through-mcp", ...)`
+- **Selected implementation:** **[MCP Operation Writer](connected_system_operations/SPECS.md#write-through-mcpmcp):** Lists the allow-listed subset of a server's tools as writable operations and executes one by name through the client, refusing anything off the allowlist before the network, with alias namespacing and an audit detail on every result.
+- **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Delegate work to agent sessions](delegated_agent_sessions/README.md) ([`delegate-work-to-agent-sessions`](delegated_agent_sessions/SPECS.md#delegate-work-to-agent-sessions))
 
 **Purpose:** Get open-ended work done by an agent in its own session.
 
@@ -187,7 +244,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Edit files as asked](file_editing/README.md) (`edit-files-as-asked`)
+### [Edit files as asked](file_editing/README.md) ([`edit-files-as-asked`](file_editing/SPECS.md#edit-files-as-asked))
 
 **Purpose:** Make the file change that was asked for, and no other.
 
@@ -207,7 +264,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Uses:** [Choose a model for each tier](../model_plumbing/model_tier_chooser/README.md), [Call a vendor's model](../model_plumbing/vendor_model_caller/README.md)
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("edit-files-as-asked", ...)`
-- **Selected implementation:** **[One-Call File Edit](file_editing/SPECS.md#edit-files-as-askedfast_edit):** Lands a bounded file edit in one model call, using the context already gathered.
+- **Selected implementation:** **[Exact String Replacement (Claude Edit Tool Format)](file_editing/SPECS.md#edit-files-as-askedstr_replace):** Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use.
 - **Metric:** **[Measure implementations on real cases](file_editing/SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
@@ -217,7 +274,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[public-evidence](../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Read files within a folder](file_reading/README.md) (`read-files-within-a-folder`)
+### [Read files within a folder](file_reading/README.md) ([`read-files-within-a-folder`](file_reading/SPECS.md#read-files-within-a-folder))
 
 **Purpose:** Read the files a task or a card builder needs, without leaving the folder it was given.
 
@@ -240,7 +297,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Search the web](web_search/README.md) (`search-the-web`)
+### [Search the web](web_search/README.md) ([`search-the-web`](web_search/SPECS.md#search-the-web))
 
 **Purpose:** Run one web search and return its hits with their sources.
 
@@ -256,9 +313,10 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
   - **[Every product wires its own tools](SPECS.md#hprob-each-product-wires-its-own-tools):** Each product wires its own integrations and finds a person's data its own way, so a new kind of integration means new code and a person's data locations are asked for again by every product.
 - **Ideals:**
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Uses:** [Choose a model for each tier](../model_plumbing/model_tier_chooser/README.md)
 - **Used by:** [Bring in public science](../SPECS.md#bring-in-public-science), [Keep recommendations current](../learning/README.md), [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
-- **Selected implementation:** **[Gemini Grounding](web_search/SPECS.md#search-the-webgemini):** Searches through Gemini's Google Search grounding tool and resolves the redirect links to the real pages.
+- **Selected implementation:** **[Claude Code Login Search](web_search/SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
 - **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -274,6 +332,8 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Execute actions in the model's format](agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 - **[Run commands safely](command_execution/README.md)** (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 - **[Operate connected systems](connected_system_operations/README.md)** (solution with implementations): Carry out an operation of a connected system on the AI's behalf.
+- **[Read from a connected source](connected_system_operations/README.md)** (solution with implementations): Ground an answer in the material of a system the AI is connected to.
+- **[Write through MCP](connected_system_operations/README.md)** (solution with implementations): Carry out one named change on an external tool server, and only when an explicit allowlist permits that operation.
 - **[Delegate work to agent sessions](delegated_agent_sessions/README.md)** (solution with implementations): Get open-ended work done by an agent in its own session.
 - **[Edit files as asked](file_editing/README.md)** (solution with implementations): Make the file change that was asked for, and no other.
 - **[Read files within a folder](file_reading/README.md)** (solution with implementations): Read the files a task or a card builder needs, without leaving the folder it was given.

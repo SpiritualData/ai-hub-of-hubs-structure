@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../esoi/README.md) > The Self
 
 This sub-intent is an implementation of the solution `run-the-parts-as-one-whole` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
-Opportunities: An assembled system that checks itself, and parts that each state what they are for, are things a whole needs and rarely gets from its parts alone. Whoever builds on the hub gets them without writing the glue.
+**Opportunities:** An assembled system that checks itself, and parts that each state what they are for, are things a whole needs and rarely gets from its parts alone. Whoever builds on the hub gets them without writing the glue.
+
+**Description:** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
+
+**Advantages:** One call answers for the whole; each container can improve without changing the call.
+
+**Disadvantages:** It adds a level between the caller and the Assembler, and Body, Intelligence and Consciousness are specifications that no arm carries out yet.
+
+**Artifacts:** [hubofhubs/self/respond.py](respond.py)
 
 ## How the solutions fit together
 
@@ -37,7 +45,7 @@ role, contradictions = define_each_parts_role(part_id)
 
 ## Solutions
 
-### [Assemble the whole hub](assembler/README.md) (`assemble-the-whole-hub`)
+### [Assemble the whole hub](assembler/README.md) ([`assemble-the-whole-hub`](assembler/SPECS.md#assemble-the-whole-hub))
 
 **Purpose:** Build the whole from the best-measured arm of every seat and report its coverage, with no glue written by the consumer.
 
@@ -72,7 +80,7 @@ role, contradictions = define_each_parts_role(part_id)
     - **[measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Verify system integrity](integrity/README.md) (`verify-system-integrity`)
+### [Verify system integrity](integrity/README.md) ([`verify-system-integrity`](integrity/SPECS.md#verify-system-integrity))
 
 **Purpose:** Keep the whole honest and usable by any consumer: what the system says about itself and what it did matches the record.
 
@@ -88,7 +96,7 @@ role, contradictions = define_each_parts_role(part_id)
   - **[Parts forget their role](SPECS.md#hprob-parts-forget-their-role):** Parts assembled together drift: one does another part's work, hides its own failure or claims more than its evidence shows, and no part is responsible for the coherence of the whole.
 - **Ideals:**
   - **[Generic and thin](../SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Keep recommendations current](../world/learning/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness), [scripted-check](integrity/measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](integrity/measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](integrity/measuring_methods/SPECS.md#reference-set-check), [resource-metering](integrity/measuring_methods/SPECS.md#resource-metering), [real-use-replay](integrity/measuring_methods/SPECS.md#real-use-replay), [outcome-observation](integrity/measuring_methods/SPECS.md#outcome-observation), [second-reading](integrity/measuring_methods/SPECS.md#second-reading), [public-evidence](integrity/measuring_methods/SPECS.md#public-evidence), [parent-confirmation](integrity/measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](integrity/measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on)
+- **Uses:** [Keep recommendations current](../world/learning/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](integrity/measuring_methods/SPECS.md#measurement-harness), [scripted-check](integrity/measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](integrity/measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](integrity/measuring_methods/SPECS.md#reference-set-check), [resource-metering](integrity/measuring_methods/SPECS.md#resource-metering), [real-use-replay](integrity/measuring_methods/SPECS.md#real-use-replay), [outcome-observation](integrity/measuring_methods/SPECS.md#outcome-observation), [second-reading](integrity/measuring_methods/SPECS.md#second-reading), [public-evidence](integrity/measuring_methods/SPECS.md#public-evidence), [parent-confirmation](integrity/measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](integrity/measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on), [Measure likelihood calibration](integrity/measuring_methods/SPECS.md#measure-likelihood-calibration)
 - **Used by:** [Run the parts as one whole](../README.md)
 - **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
@@ -108,7 +116,7 @@ role, contradictions = define_each_parts_role(part_id)
   - **Measured by:**
     - **[measure-measurement-quality](integrity/measuring_methods/SPECS.md#measure-measurement-quality)**
 
-### [Define each part's role](role_understanding/README.md) (`define-each-parts-role`)
+### [Define each part's role](role_understanding/README.md) ([`define-each-parts-role`](role_understanding/SPECS.md#define-each-parts-role))
 
 **Purpose:** Give every part a role in the whole that the part and the Assembler can both read.
 

@@ -1,12 +1,12 @@
-# Retrieve context within a token budget
+# context_retriever
 
-**Purpose:** Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
-
-Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > Retrieve context within a token budget
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > context_retriever
 
 Part of [The Subconscious](../README.md)
 
-## [Retrieve context within a token budget](README.md) (`retrieve-context-within-a-token-budget`)
+## [Retrieve context within a token budget](README.md) ([`retrieve-context-within-a-token-budget`](SPECS.md#retrieve-context-within-a-token-budget))
+
+**Purpose:** Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
 
 **Approach:** Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number.
 
@@ -18,7 +18,7 @@ Part of [The Subconscious](../README.md)
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
 - **Ideals:**
   - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
-- **Uses:** [Call a vendor's model](../../../world/model_plumbing/vendor_model_caller/README.md)
+- **Uses:** [Call a vendor's model](../../../world/model_plumbing/vendor_model_caller/README.md), [Write search queries for a task](README.md), [Choose relevant candidates for a task](README.md), [Describe what a task touches](README.md), [Write keyword queries for a task](README.md)
 - **Used by:** [Select knowledge for a slot](../../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("retrieve-context-within-a-token-budget", ...)`
 - **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
@@ -29,7 +29,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/interface.py`](../../critical_thinking/context_sufficiency/interface.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/judge.py`](../../critical_thinking/context_sufficiency/judge.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/tests/test_judge.py`](../../critical_thinking/context_sufficiency/tests/test_judge.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](../../critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](../../critical_thinking/decision_check/agreement.py) and 356 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
 
 ### Top implementations of Retrieve context within a token budget
 
@@ -43,6 +43,203 @@ Part of [The Subconscious](../README.md)
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-retrieve-context-within-a-token-budget)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Write search queries for a task](README.md) ([`write-search-queries-for-a-task`](SPECS.md#write-search-queries-for-a-task))
+
+**Purpose:** Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: the queries, each short and different from the others.
+
+**Application question:** Which short, diverse search queries would help retrieve the context this task needs?
+
+**Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
+
+- **Problems:**
+  - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("write-search-queries-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#write-search-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
+
+### Top implementations of Write search queries for a task
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (30 of 30 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Write keyword queries for a task](README.md) ([`write-keyword-queries-for-a-task`](SPECS.md#write-keyword-queries-for-a-task))
+
+**Purpose:** Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: keyword or phrase queries for a full-text search over source files.
+
+**Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
+
+**Out of scope:** Indexing and searching files (the BM25 content store does that).
+
+- **Problems:**
+  - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("write-keyword-queries-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#write-keyword-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
+
+### Top implementations of Write keyword queries for a task
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (30 of 30 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Choose relevant candidates for a task](README.md) ([`choose-relevant-candidates-for-a-task`](SPECS.md#choose-relevant-candidates-for-a-task))
+
+**Purpose:** Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
+
+**Approach:** Give the model the task and the numbered candidates as data, and have it fill one input: the numbers of the candidates that are genuinely relevant, or none.
+
+**Application question:** Which of these candidates are genuinely relevant to the task?
+
+**Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
+
+- **Problems:**
+  - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("choose-relevant-candidates-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#choose-relevant-candidates-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
+
+### Top implementations of Choose relevant candidates for a task
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (30 of 30 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Describe what a task touches](README.md) ([`describe-what-a-task-touches`](SPECS.md#describe-what-a-task-touches))
+
+**Purpose:** Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
+
+**Approach:** Give the model the task and the region it touched (files and symbols) as data, and have it fill one input: one short sentence.
+
+**Application question:** What does this task do, and which region does it touch?
+
+**Out of scope:** Recording the association (the vector assembler's record does that).
+
+- **Problems:**
+  - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("describe-what-a-task-touches", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#describe-what-a-task-touchesformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
+
+### Top implementations of Describe what a task touches
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (30 of 30 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## [Find what records say about a need](README.md) ([`find-what-records-say-about-a-need`](SPECS.md#find-what-records-say-about-a-need))
+
+**Purpose:** Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
+
+**Approach:** Give the model one need, the background it is asked in and one group of a person's records under their source ids as data, and have it fill the findings that bear on the need, each citing the ids it rests on.
+
+**Application question:** What in this group of records bears on the need?
+
+**Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
+
+- **Problems:**
+  - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-what-records-say-about-a-need", ...)`
+- **Selected implementation:** **[Formed Prompt](SPECS.md#find-what-records-say-about-a-needformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 365 more
+
+### Top implementations of Find what records say about a need
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | Formed Prompt (`formed_prompt`) | score 1.00 (30 of 30 cases) | free | selected |
+
+**How it is scored:** **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task)**. Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Diagram
+
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
+
+```mermaid
+flowchart LR
+    s0["Retrieve context within a token budget<br/>(retrieve-context-within-a-token-budget)"]
+    s1["Write search queries for a task<br/>(write-search-queries-for-a-task)"]
+    s2["Write keyword queries for a task<br/>(write-keyword-queries-for-a-task)"]
+    s3["Choose relevant candidates for a task<br/>(choose-relevant-candidates-for-a-task)"]
+    s4["Describe what a task touches<br/>(describe-what-a-task-touches)"]
+    s1 -->|"hits"| s0
+    s2 -->|"hits"| s0
+    s3 -->|"kept"| s0
+    s4 -->|"association"| s0
+```
 
 ## Implementations
 
@@ -97,12 +294,18 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[Rare Named File Floor Search That Stops at the Largest Score Drop Where No Floor Can Be Learned](SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_gap)** | `retrieve-context-within-a-token-budget:bm25_capped_outline_floorpathrare_gap` | The rare named file floor outline search with the same ranking, floor, cap, named files and outline fill; a corpus with too little labelled history to learn a silence floor (memory sessions, a new folder) is walked only down to the largest fall in score between neighbouring ranked units, so weak matches no longer fill the budget. | [`capped_outline_floorpathrare_gap.py`](capped_outline_floorpathrare_gap.py) |  | none |
 | **[Rare Named File Floor Search That Keeps the Files Above the Largest Drop Between File Scores Where No Floor Can Be Learned](SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_filegap)** | `retrieve-context-within-a-token-budget:bm25_capped_outline_floorpathrare_filegap` | The rare named file floor outline search with the same ranking, floor, cap, named files and outline fill; a corpus with too little labelled history to learn a silence floor (memory sessions, a new folder) ranks each file by its best unit and walks only the files above the largest fall between neighbouring file scores, so a second session the answer needs is kept with the first. | [`capped_outline_floorpathrare_filegap.py`](capped_outline_floorpathrare_filegap.py) |  | none |
 | **[Outline Search with Full Units Only Near the Leading File](SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_focus)** | `retrieve-context-within-a-token-budget:bm25_capped_outline_floorpathrare_focus` | The rare named file floor outline search whose full units belong to the leading file, the files it imports or is imported by, and the files the request names by a rare path word; every other file the cap would show in full is outlined, so the room goes to naming more files. | [`capped_outline_floorpathrare_focus.py`](capped_outline_floorpathrare_focus.py) |  | none |
-| **[Semantic Card Retrieval](SPECS.md#retrieve-context-within-a-token-budgetvector)** | `retrieve-context-within-a-token-budget:vector` | Searches a vector store with the task text and optionally several model-generated queries in parallel, optionally has a model review the hits, applies a raw-similarity confidence floor so an unrelated query returns nothing, resolves card references fresh, and renders survivors in a stable order by card id so prompt caches stay valid. | [`vector_assembler.py`](assemblers/vector_assembler.py) |  | none |
-| **[Exact-Content BM25 Arm](SPECS.md#retrieve-context-within-a-token-budgetbm25)** | `retrieve-context-within-a-token-budget:bm25` | Indexes the actual text of files in a corpus with BM25, refreshing only files whose hash changed, and optionally has a model generate several keyword queries that are searched in parallel and merged by best score per path. | [`bm25_store.py`](assemblers/bm25_store.py) |  | none |
+| **[Semantic Card Retrieval](SPECS.md#retrieve-context-within-a-token-budgetvector)** | `retrieve-context-within-a-token-budget:vector` | Searches a vector store with the task text and optionally several model-generated queries in parallel, optionally has a model review the hits, applies a raw-similarity confidence floor so an unrelated query returns nothing, resolves card references fresh, and renders survivors in a stable order by card id so prompt caches stay valid. | [`vector_assembler.py`](assemblers/vector_assembler.py) |  | [Write search queries for a task](README.md), [Choose relevant candidates for a task](README.md), [Describe what a task touches](README.md) |
+| **[Exact-Content BM25 Arm](SPECS.md#retrieve-context-within-a-token-budgetbm25)** | `retrieve-context-within-a-token-budget:bm25` | Indexes the actual text of files in a corpus with BM25, refreshing only files whose hash changed, and optionally has a model generate several keyword queries that are searched in parallel and merged by best score per path. | [`bm25_store.py`](assemblers/bm25_store.py) |  | [Write keyword queries for a task](README.md) |
+| **[Formed Prompt](SPECS.md#write-search-queries-for-a-taskformed_prompt)** | `write-search-queries-for-a-task:formed_prompt` | The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply. | [`vector_assembler.py`](assemblers/vector_assembler.py) | selected | [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md) |
+| **[Formed Prompt](SPECS.md#write-keyword-queries-for-a-taskformed_prompt)** | `write-keyword-queries-for-a-task:formed_prompt` | The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply. | [`bm25_store.py`](assemblers/bm25_store.py) | selected | [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md) |
+| **[Formed Prompt](SPECS.md#choose-relevant-candidates-for-a-taskformed_prompt)** | `choose-relevant-candidates-for-a-task:formed_prompt` | The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply. | [`vector_assembler.py`](assemblers/vector_assembler.py) | selected | [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md) |
+| **[Formed Prompt](SPECS.md#describe-what-a-task-touchesformed_prompt)** | `describe-what-a-task-touches:formed_prompt` | The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply. | [`vector_assembler.py`](assemblers/vector_assembler.py) | selected | [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md) |
+| **[Formed Prompt](SPECS.md#find-what-records-say-about-a-needformed_prompt)** | `find-what-records-say-about-a-need:formed_prompt` | The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply. | [`digest_by_need.py`](assemblers/digest_by_need.py) | selected | [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md) |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `bm25_capped_outline_floorpathrare_memcap`, 235 of 395 cases)
+- **[Check promises with scripts](SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it. (leader `formed_prompt`, 30 of 30 cases)
 
 ## Where to go next
 

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../esoi/README.md) > Intelligence
 
 This sub-intent is an implementation of the solution `turn-a-request-into-a-response` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
-Opportunities: Long-term memory, objectives and guidance, and what comes to mind unasked, are opportunities beyond the parts that answer one request. Turning a request into a measured target, and judging quality against a profile, can each be improved without changing how a single request is answered.
+**Opportunities:** Long-term memory, objectives and guidance, and what comes to mind unasked, are opportunities beyond the parts that answer one request. Turning a request into a measured target, and judging quality against a profile, can each be improved without changing how a single request is answered.
+
+**Description:** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+
+**Advantages:** Each way of processing information can be measured and replaced on its own.
+
+**Disadvantages:** A specification only: each second-level solution has its own implementations, and this one adds none.
+
+**Artifacts:** [hubofhubs/intelligence/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -67,7 +75,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 ## Solutions
 
-### [Think critically about a request](SPECS.md#think-critically-about-a-request) (`think-critically-about-a-request`)
+### [Think critically about a request](SPECS.md#think-critically-about-a-request) ([`think-critically-about-a-request`](SPECS.md#think-critically-about-a-request))
 
 **Purpose:** Say what success means for a request, reach it by judgements likely to hold, and check that it was reached.
 
@@ -90,10 +98,10 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[Guards earn their place](SPECS.md#hideal-guards-earn-their-place):** A guard is kept only when it catches something the model or harness would miss.
   - **[A goal is pursued until met or honestly reported](critical_thinking/SPECS.md#hideal-a-goal-is-pursued-until-met-or-honestly-reported):** A request is worked on until its goal is met, and when it cannot be, the person is told exactly what was tried and what is missing.
   - **[Reasoned, calibrated judgement](critical_thinking/SPECS.md#hideal-reasoned-calibrated-judgement):** A judgement is worth what its reasoning is worth, and its reasoning is worth what its outcomes have shown.
-- **Uses:** [Choose approaches by likelihood](critical_thinking/approach_choice/README.md), [Judge whether context is sufficient](critical_thinking/context_sufficiency/README.md), [Check a decision with independent views](critical_thinking/decision_check/README.md), [Apply changes to ESOI specifications](critical_thinking/esoi_application/README.md), [Read how sure a person is from their words](critical_thinking/esoi_application/README.md), [Check goal completion](critical_thinking/goal_completion/README.md), [Translate success into metrics](critical_thinking/metric_translation/README.md), [Keep milestones measurable](critical_thinking/metric_upkeep/README.md), [Judge response quality](critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](critical_thinking/solution_passes/README.md), [Ground conversations in structure](critical_thinking/structure_in_conversation/README.md)
+- **Uses:** [Choose approaches by likelihood](critical_thinking/approach_choice/README.md), [Judge whether context is sufficient](critical_thinking/context_sufficiency/README.md), [Check a decision with independent views](critical_thinking/decision_check/README.md), [Judge a claim against evidence](critical_thinking/decision_check/README.md), [Apply changes to ESOI specifications](critical_thinking/esoi_application/README.md), [Read how sure a person is from their words](critical_thinking/esoi_application/README.md), [Check goal completion](critical_thinking/goal_completion/README.md), [Translate success into metrics](critical_thinking/metric_translation/README.md), [Keep milestones measurable](critical_thinking/metric_upkeep/README.md), [Judge response quality](critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](critical_thinking/solution_passes/README.md), [Ground conversations in structure](critical_thinking/structure_in_conversation/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("think-critically-about-a-request", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **Critical Thinking:** Holding a request to a measure by reasoned judgement. Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
+- **Selected implementation:** **[Critical Thinking](critical_thinking/README.md):** Holding a request to a measure by reasoned judgement. Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-think-critically-about-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2), (outcome-observation, 0.2)]
   - **Measured by:**
@@ -103,7 +111,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
 
-### [Prepare information for the Mind](SPECS.md#prepare-information-for-the-mind) (`prepare-information-for-the-mind`)
+### [Prepare information for the Mind](SPECS.md#prepare-information-for-the-mind) ([`prepare-information-for-the-mind`](SPECS.md#prepare-information-for-the-mind))
 
 **Purpose:** Give the Mind the information a request needs and nothing from another person's scope: cards, file chunks and memory, found and prepared.
 
@@ -121,17 +129,17 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Ideals:**
   - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
   - **[Every part earns its place in the whole](../SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
-- **Uses:** [Give the AI a system's internal context](../body/internal_context/README.md), [Retrieve context within a token budget](subconscious/context_retriever/README.md), [Find an applicable solution](subconscious/find_applicable_solution/README.md), [Measure solution applicability](subconscious/find_applicable_solution/README.md), [Start from the person's focus](subconscious/focus_context/README.md), [Surface useful information unasked](subconscious/intuition/README.md), [Provide local file context](subconscious/local_file_context/README.md), [Offer steps that similar requests needed](subconscious/neural_pathways/README.md), [Find relevant solutions](subconscious/relevant_solutions/README.md), [Propose cards from files](subconscious/local_file_context/cards_from_files/README.md), [Choose folder files to show first](subconscious/local_file_context/folder_view/README.md)
+- **Uses:** [Give the AI a system's internal context](../body/internal_context/README.md), [Retrieve context within a token budget](subconscious/context_retriever/README.md), [Write search queries for a task](subconscious/context_retriever/README.md), [Write keyword queries for a task](subconscious/context_retriever/README.md), [Choose relevant candidates for a task](subconscious/context_retriever/README.md), [Describe what a task touches](subconscious/context_retriever/README.md), [Find what records say about a need](subconscious/context_retriever/README.md), [Find an applicable solution](subconscious/find_applicable_solution/README.md), [Measure solution applicability](subconscious/find_applicable_solution/README.md), [Start from the person's focus](subconscious/focus_context/README.md), [Surface useful information unasked](subconscious/intuition/README.md), [Provide local file context](subconscious/local_file_context/README.md), [Offer steps that similar requests needed](subconscious/neural_pathways/README.md), [Find relevant solutions](subconscious/relevant_solutions/README.md), [Propose cards from files](subconscious/local_file_context/cards_from_files/README.md), [Group overlapping topic cards](subconscious/local_file_context/cards_from_files/README.md), [Choose folder files to show first](subconscious/local_file_context/folder_view/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("prepare-information-for-the-mind", 'rust release')`
-- **Selected implementation:** **The Subconscious:** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
+- **Selected implementation:** **[The Subconscious](subconscious/README.md):** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prepare-information-for-the-mind):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
 
-### [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request) (`plan-and-respond-to-a-request`)
+### [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request) ([`plan-and-respond-to-a-request`](SPECS.md#plan-and-respond-to-a-request))
 
 **Purpose:** Turn one request and its context into a plan and a response.
 
@@ -155,13 +163,13 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Uses:** [Decide when to ask a person](../consciousness/judgment_calls/README.md), [Gate a piece before it is handed on](mind/delegation/README.md), [Replan the pieces that did not deliver](mind/planner/README.md), [Signal risks before risky steps](nervous_system/README.md), [Merge context into one view](mind/context_intake/README.md), [Delegate work with its authority](mind/delegation/README.md), [Plan a request into pieces](mind/planner/README.md), [Resolve a reference](mind/reference_resolver/README.md), [Route a request](mind/request_router/README.md), [Write the response](mind/response_writer/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("plan-and-respond-to-a-request", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **The Mind:** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.
+- **Selected implementation:** **[The Mind](mind/README.md):** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-and-respond-to-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Keep working toward what matters beyond the request](SPECS.md#keep-working-toward-what-matters-beyond-the-request) (`keep-working-toward-what-matters-beyond-the-request`)
+### [Keep working toward what matters beyond the request](SPECS.md#keep-working-toward-what-matters-beyond-the-request) ([`keep-working-toward-what-matters-beyond-the-request`](SPECS.md#keep-working-toward-what-matters-beyond-the-request))
 
 **Purpose:** Keep the AI working toward what matters beyond the request in front of it.
 
@@ -179,13 +187,13 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Uses:** [Prioritize what competes for attention](../consciousness/prioritization/README.md), [Guide toward longer-term outcomes](higher_mind/guidance/README.md), [Remember across requests](higher_mind/long_term_memory/README.md), [Track live objectives](higher_mind/objectives/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("keep-working-toward-what-matters-beyond-the-request", {'request': 'what is the latest Rust version?'})`
-- **Selected implementation:** **The Higher Mind:** The long view across requests. Reads the objectives, the memory and the guidance for a request and reports every step.
+- **Selected implementation:** **[The Higher Mind](higher_mind/README.md):** The long view across requests. Reads the objectives, the memory and the guidance for a request and reports every step.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-working-toward-what-matters-beyond-the-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Signal risks before risky steps](nervous_system/README.md) (`signal-risks-before-risky-steps`)
+### [Signal risks before risky steps](nervous_system/README.md) ([`signal-risks-before-risky-steps`](nervous_system/SPECS.md#signal-risks-before-risky-steps))
 
 **Purpose:** Send the top risk signals, most important first, before irreversible or person-owned steps, without slowing ordinary work and without routing.
 
@@ -224,7 +232,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Start standing work when due](proactivity/README.md) (`start-standing-work-when-due`)
+### [Start standing work when due](proactivity/README.md) ([`start-standing-work-when-due`](proactivity/SPECS.md#start-standing-work-when-due))
 
 **Purpose:** Let the system start its standing work when it is due, without being asked.
 
@@ -266,7 +274,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[second-reading](../self/integrity/measuring_methods/SPECS.md#second-reading)**
 
-### [Watch the structure](nervous_system/structure_watch/README.md) (`watch-the-structure`)
+### [Watch the structure](nervous_system/structure_watch/README.md) ([`watch-the-structure`](nervous_system/structure_watch/SPECS.md#watch-the-structure))
 
 **Purpose:** Say where the structure needs attention before more work is built on it, with few tokens and without being asked.
 

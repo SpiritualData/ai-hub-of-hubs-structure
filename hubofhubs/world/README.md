@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../esoi/README.md) > The World
 
 This sub-intent is an implementation of the solution `bring-in-the-outside-world` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
-Opportunities: Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
+**Opportunities:** Tool categories as solutions, with integrations as their implementations, go beyond bringing in a web search, and a category can gain a better integration without any product rewriting its code. The models the hub asks and the freshness of its research change with the outside too.
+
+**Description:** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+
+**Advantages:** One call brings in sources and papers.
+
+**Disadvantages:** Only the web search and papers are brought in today.
+
+**Artifacts:** [hubofhubs/world/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -64,7 +72,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 ## Solutions
 
-### [Send model calls through one path](SPECS.md#send-model-calls-through-one-path) (`send-model-calls-through-one-path`)
+### [Send model calls through one path](SPECS.md#send-model-calls-through-one-path) ([`send-model-calls-through-one-path`](SPECS.md#send-model-calls-through-one-path))
 
 **Purpose:** Give every part one measured path to a model, so cost and failover are chosen once, and spend the model calls of the goal record's budget.
 
@@ -80,10 +88,10 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 - **Ideals:**
   - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
-- **Uses:** [Choose a model for each tier](model_plumbing/model_tier_chooser/README.md), [Form a prompt from its solution](model_plumbing/solution_prompts/README.md), [Select knowledge for a slot](model_plumbing/solution_prompts/README.md), [Rate a prompt solution](model_plumbing/solution_prompts/README.md), [Write a prompt solution spec](model_plumbing/solution_prompts/README.md), [specification-writing](model_plumbing/solution_prompts/README.md), [Get the data for named slots](model_plumbing/solution_prompts/README.md), [Migrate a prompt to a solution](model_plumbing/solution_prompts/README.md), [Brief a worker session](model_plumbing/solution_prompts/README.md), [Call a vendor's model](model_plumbing/vendor_model_caller/README.md)
+- **Uses:** [Choose a model for each tier](model_plumbing/model_tier_chooser/README.md), [Form a prompt from its solution](model_plumbing/solution_prompts/README.md), [Select knowledge for a slot](model_plumbing/solution_prompts/README.md), [Rate a prompt solution](model_plumbing/solution_prompts/README.md), [Write a prompt solution spec](model_plumbing/solution_prompts/README.md), [specification-writing](model_plumbing/solution_prompts/README.md), [Get the data for named slots](model_plumbing/solution_prompts/README.md), [Migrate a prompt to a solution](model_plumbing/solution_prompts/README.md), [Brief a worker session](model_plumbing/solution_prompts/README.md), [Form a compact prompt from its solution](model_plumbing/solution_prompts/README.md), [Call a vendor's model](model_plumbing/vendor_model_caller/README.md)
 - **Used by:** [Learn from feedback](../consciousness/feedback_learning/README.md), [Simulate people for measurement](../consciousness/simulated_people/README.md), [Keep recommendations current](learning/README.md), [Bring in public science](SPECS.md#bring-in-public-science), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [Check goal completion](../intelligence/critical_thinking/goal_completion/README.md), [Translate success into metrics](../intelligence/critical_thinking/metric_translation/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](../intelligence/critical_thinking/solution_passes/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Plan a request into pieces](../intelligence/mind/planner/README.md), [Resolve a reference](../intelligence/mind/reference_resolver/README.md), [Route a request](../intelligence/mind/request_router/README.md), [Write the response](../intelligence/mind/response_writer/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("send-model-calls-through-one-path", ...)`
-- **Selected implementation:** **Model Plumbing:** Asking a model through one measured path. Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
+- **Selected implementation:** **[Model Plumbing](model_plumbing/README.md):** Asking a model through one measured path. Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-send-model-calls-through-one-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -91,7 +99,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Bring in public science](SPECS.md#bring-in-public-science) (`bring-in-public-science`)
+### [Bring in public science](SPECS.md#bring-in-public-science) ([`bring-in-public-science`](SPECS.md#bring-in-public-science))
 
 **Purpose:** Bring in public science a reader can check.
 
@@ -131,7 +139,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-### [Use the best tool of each category](SPECS.md#use-the-best-tool-of-each-category) (`use-the-best-tool-of-each-category`)
+### [Use the best tool of each category](SPECS.md#use-the-best-tool-of-each-category) ([`use-the-best-tool-of-each-category`](SPECS.md#use-the-best-tool-of-each-category))
 
 **Purpose:** Let the AI use the best tool of each category (web search, reading files, editing files, connected systems, agent sessions) without a product wiring each one, refusing a category the Representative's authority does not allow and data outside its data scope.
 
@@ -147,10 +155,10 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[The best tool for each kind of task](SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
   - **[The best of the outside is in use](SPECS.md#hideal-the-outside-is-adopted-by-measurement):** A better model or tool outside the system is adopted because it measured better, with no part rewritten.
-- **Uses:** [Execute actions in the model's format](tools/agent_action_format/README.md), [Run commands safely](tools/command_execution/README.md), [Operate connected systems](tools/connected_system_operations/README.md), [Delegate work to agent sessions](tools/delegated_agent_sessions/README.md), [Edit files as asked](tools/file_editing/README.md), [Read files within a folder](tools/file_reading/README.md), [Search the web](tools/web_search/README.md)
+- **Uses:** [Execute actions in the model's format](tools/agent_action_format/README.md), [Run commands safely](tools/command_execution/README.md), [Operate connected systems](tools/connected_system_operations/README.md), [Read from a connected source](tools/connected_system_operations/README.md), [Write through MCP](tools/connected_system_operations/README.md), [Delegate work to agent sessions](tools/delegated_agent_sessions/README.md), [Edit files as asked](tools/file_editing/README.md), [Read files within a folder](tools/file_reading/README.md), [Search the web](tools/web_search/README.md)
 - **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("use-the-best-tool-of-each-category", ...)`
-- **Selected implementation:** **The Tools:** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
+- **Selected implementation:** **[The Tools](tools/README.md):** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
@@ -183,7 +191,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Keep recommendations current](learning/README.md) (`keep-recommendations-current`)
+### [Keep recommendations current](learning/README.md) ([`keep-recommendations-current`](learning/SPECS.md#keep-recommendations-current))
 
 **Purpose:** Keep what the hub recommends current with the outside.
 
@@ -231,7 +239,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
     - **[real-use-replay](../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Report research freshness](learning/research_freshness_reader/README.md) (`report-research-freshness`)
+### [Report research freshness](learning/research_freshness_reader/README.md) ([`report-research-freshness`](learning/research_freshness_reader/SPECS.md#report-research-freshness))
 
 **Purpose:** Read the registry's recorded dates and report how old each area's research is.
 

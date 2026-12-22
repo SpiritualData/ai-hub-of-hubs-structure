@@ -6,11 +6,19 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The 
 
 This sub-intent is an implementation of the solution `prepare-information-for-the-mind` of its parent intent [`intelligence`](../README.md).
 
-Opportunities: How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
+**Opportunities:** How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
+
+**Description:** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
+
+**Advantages:** One store, one assembler and one builder serve every consumer; each is measured on its own.
+
+**Disadvantages:** Recall is only as good as the cards the store holds and the assembler's ranking.
+
+**Artifacts:** [hubofhubs/intelligence/subconscious/card_recall.py](card_recall.py)
 
 ## How the solutions fit together
 
-This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
+This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
 ## Diagram
 
@@ -18,14 +26,23 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Find an applicable solution<br/>(find-applicable-solution)"]
-    s1["Measure solution applicability<br/>(measure-solution-applicability)"]
-    s2["Provide local file context<br/>(provide-local-file-context)"]
-    s3["Propose cards from files<br/>(propose-cards-from-files)"]
-    s4["Choose folder files to show first<br/>(choose-folder-files-to-show-first)"]
-    s1 --> s0
-    s3 -->|"cards, changed_card_ids"| s2
-    s4 -->|"picks, left_out, pass_over_counts"| s2
+    s0["Retrieve context within a token budget<br/>(retrieve-context-within-a-token-budget)"]
+    s1["Write search queries for a task<br/>(write-search-queries-for-a-task)"]
+    s2["Write keyword queries for a task<br/>(write-keyword-queries-for-a-task)"]
+    s3["Choose relevant candidates for a task<br/>(choose-relevant-candidates-for-a-task)"]
+    s4["Describe what a task touches<br/>(describe-what-a-task-touches)"]
+    s5["Find an applicable solution<br/>(find-applicable-solution)"]
+    s6["Measure solution applicability<br/>(measure-solution-applicability)"]
+    s7["Provide local file context<br/>(provide-local-file-context)"]
+    s8["Propose cards from files<br/>(propose-cards-from-files)"]
+    s9["Choose folder files to show first<br/>(choose-folder-files-to-show-first)"]
+    s1 -->|"hits"| s0
+    s2 -->|"hits"| s0
+    s3 -->|"kept"| s0
+    s4 -->|"association"| s0
+    s6 --> s5
+    s8 -->|"cards, changed_card_ids"| s7
+    s9 -->|"picks, left_out, pass_over_counts"| s7
 ```
 
 ## Code view
@@ -34,6 +51,11 @@ Each solution as a function call: inputs by position, parameters by name, output
 
 ```python
 hits = retrieve_context_within_a_token_budget(request, corpus, change_history, token_budget=token_budget, arm_settings=arm_settings)
+hits = write_search_queries_for_a_task(task, count, queries)
+hits = write_keyword_queries_for_a_task(task, count, queries)
+kept = choose_relevant_candidates_for_a_task(task, candidates, relevant)
+association = describe_what_a_task_touches(task, region, description)
+digest = find_what_records_say_about_a_need(need, background, group, records, most_findings, finding_length, findings, reason)
 find_applicable_solution()
 measure_solution_applicability()
 notes_to_show, brief_text, screen_line = start_from_the_persons_focus(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
@@ -42,6 +64,7 @@ files_to_show, folder_cards = provide_local_file_context(goal, working_folder, c
 steps = offer_steps_that_similar_requests_needed(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
 solutions = find_relevant_solutions(request, records_source, limit=limit, depth=depth)
 cards, changed_card_ids = propose_cards_from_files(folder_root, files, kept_cards, model_provider=model_provider)
+merged_cards = group_overlapping_topic_cards(cards, groups)
 picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, context, working_folder, file_trail, character_budget=character_budget, scan_cap=scan_cap)
 ```
 
@@ -66,7 +89,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 ## Solutions
 
-### [Retrieve context within a token budget](context_retriever/README.md) (`retrieve-context-within-a-token-budget`)
+### [Retrieve context within a token budget](context_retriever/README.md) ([`retrieve-context-within-a-token-budget`](context_retriever/SPECS.md#retrieve-context-within-a-token-budget))
 
 **Purpose:** Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
 
@@ -80,7 +103,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
 - **Ideals:**
   - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
-- **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md)
+- **Uses:** [Call a vendor's model](../../world/model_plumbing/vendor_model_caller/README.md), [Write search queries for a task](context_retriever/README.md), [Choose relevant candidates for a task](context_retriever/README.md), [Describe what a task touches](context_retriever/README.md), [Write keyword queries for a task](context_retriever/README.md)
 - **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("retrieve-context-within-a-token-budget", ...)`
 - **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
@@ -92,7 +115,137 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Find an applicable solution](find_applicable_solution/README.md) (`find-applicable-solution`)
+### [Write search queries for a task](context_retriever/README.md) ([`write-search-queries-for-a-task`](context_retriever/SPECS.md#write-search-queries-for-a-task))
+
+**Purpose:** Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: the queries, each short and different from the others.
+
+**Application question:** Which short, diverse search queries would help retrieve the context this task needs?
+
+**Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("write-search-queries-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#write-search-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Write keyword queries for a task](context_retriever/README.md) ([`write-keyword-queries-for-a-task`](context_retriever/SPECS.md#write-keyword-queries-for-a-task))
+
+**Purpose:** Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
+
+**Approach:** Give the model the task as data and the number of queries, and have it fill one input: keyword or phrase queries for a full-text search over source files.
+
+**Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
+
+**Out of scope:** Indexing and searching files (the BM25 content store does that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("write-keyword-queries-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#write-keyword-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Choose relevant candidates for a task](context_retriever/README.md) ([`choose-relevant-candidates-for-a-task`](context_retriever/SPECS.md#choose-relevant-candidates-for-a-task))
+
+**Purpose:** Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
+
+**Approach:** Give the model the task and the numbered candidates as data, and have it fill one input: the numbers of the candidates that are genuinely relevant, or none.
+
+**Application question:** Which of these candidates are genuinely relevant to the task?
+
+**Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("choose-relevant-candidates-for-a-task", ...)`
+- **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#choose-relevant-candidates-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Describe what a task touches](context_retriever/README.md) ([`describe-what-a-task-touches`](context_retriever/SPECS.md#describe-what-a-task-touches))
+
+**Purpose:** Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
+
+**Approach:** Give the model the task and the region it touched (files and symbols) as data, and have it fill one input: one short sentence.
+
+**Application question:** What does this task do, and which region does it touch?
+
+**Out of scope:** Recording the association (the vector assembler's record does that).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("describe-what-a-task-touches", ...)`
+- **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#describe-what-a-task-touchesformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Find what records say about a need](context_retriever/README.md) ([`find-what-records-say-about-a-need`](context_retriever/SPECS.md#find-what-records-say-about-a-need))
+
+**Purpose:** Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
+
+**Approach:** Give the model one need, the background it is asked in and one group of a person's records under their source ids as data, and have it fill the findings that bear on the need, each citing the ids it rests on.
+
+**Application question:** What in this group of records bears on the need?
+
+**Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
+
+- **Problems:**
+  - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+  - **[The context a task needs, and little else](../SPECS.md#hideal-context-needed-and-little-else):** A task is shown the pieces it needs, in order of need, within a budget, and nothing when it needs nothing.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-what-records-say-about-a-need", ...)`
+- **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#find-what-records-say-about-a-needformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Find an applicable solution](find_applicable_solution/README.md) ([`find-applicable-solution`](find_applicable_solution/SPECS.md#find-applicable-solution))
 
 - **Uses:** [Measure solution applicability](find_applicable_solution/README.md)
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
@@ -104,13 +257,13 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[Measure solution applicability](find_applicable_solution/README.md)**
       - **Parameters:** Judges: two independent judges label every candidate any finder returned. Jobs: 30 solution purposes of ESOI, this hub and quest-ai-runner, plus function docstrings, each searched as if new against only what existed before it. Rank weights: D4 of the Weighing assumptions applied down the ranks.
 
-### [Measure solution applicability](find_applicable_solution/README.md) (`measure-solution-applicability`)
+### [Measure solution applicability](find_applicable_solution/README.md) ([`measure-solution-applicability`](find_applicable_solution/SPECS.md#measure-solution-applicability))
 
 - **Used by:** [Find an applicable solution](find_applicable_solution/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Selected implementation:** **[Model Judge of Applicability](find_applicable_solution/SPECS.md#measure-solution-applicabilitymodel_judge):** A model of the hub's fast tier reads the job (the purpose, and the approach, problems and ideals when given) and each candidate with its purpose, approach, parameters and the problems and ideals connected to it in the intent that created it, and gives each a likelihood on five equally spaced levels, a one-sentence reason and the parameters of the candidate, by name, with the values that would fit the job. With more than one judge, each reads the candidates in its own order and sees no other judge's answer, and the judges are compared by Second reading. A reply that is not the JSON asked for, a level that is not one of the five, or a parameter the candidate does not have is not accepted. The judgement is made through the library's Apply philosophy, inside the interpretive framework the call carries (the caller's, else the project's, else the author's), and the assumptions the judge applied are recorded with its result.
 
-### [Start from the person's focus](focus_context/README.md) (`start-from-the-persons-focus`)
+### [Start from the person's focus](focus_context/README.md) ([`start-from-the-persons-focus`](focus_context/SPECS.md#start-from-the-persons-focus))
 
 **Purpose:** Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
 
@@ -135,7 +288,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Surface useful information unasked](intuition/README.md) (`surface-useful-information-unasked`)
+### [Surface useful information unasked](intuition/README.md) ([`surface-useful-information-unasked`](intuition/SPECS.md#surface-useful-information-unasked))
 
 **Purpose:** Let useful information surface unasked.
 
@@ -162,7 +315,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Provide local file context](local_file_context/README.md) (`provide-local-file-context`)
+### [Provide local file context](local_file_context/README.md) ([`provide-local-file-context`](local_file_context/SPECS.md#provide-local-file-context))
 
 **Purpose:** Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 
@@ -186,7 +339,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
 
-### [Offer steps that similar requests needed](neural_pathways/README.md) (`offer-steps-that-similar-requests-needed`)
+### [Offer steps that similar requests needed](neural_pathways/README.md) ([`offer-steps-that-similar-requests-needed`](neural_pathways/SPECS.md#offer-steps-that-similar-requests-needed))
 
 **Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 
@@ -211,7 +364,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Find relevant solutions](relevant_solutions/README.md) (`find-relevant-solutions`)
+### [Find relevant solutions](relevant_solutions/README.md) ([`find-relevant-solutions`](relevant_solutions/SPECS.md#find-relevant-solutions))
 
 **Purpose:** Find, for any request, every solution of the consumer's records that deserves its own consideration, so none is skipped.
 
@@ -238,7 +391,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Propose cards from files](local_file_context/cards_from_files/README.md) (`propose-cards-from-files`)
+### [Propose cards from files](local_file_context/cards_from_files/README.md) ([`propose-cards-from-files`](local_file_context/cards_from_files/SPECS.md#propose-cards-from-files))
 
 **Purpose:** Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
 
@@ -264,7 +417,32 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Choose folder files to show first](local_file_context/folder_view/README.md) (`choose-folder-files-to-show-first`)
+### [Group overlapping topic cards](local_file_context/cards_from_files/README.md) ([`group-overlapping-topic-cards`](local_file_context/cards_from_files/SPECS.md#group-overlapping-topic-cards))
+
+**Purpose:** Decide which topic cards of a candidate cluster describe one concept, so they can be merged into one card.
+
+**Approach:** Give the model the numbered cards of one candidate cluster as data and have it fill one input: the groups of card numbers that describe the same concept, each card in exactly one group.
+
+**Application question:** Which of these topic cards describe the same concept?
+
+**Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
+
+- **Problems:**
+  - **[Files without cards](local_file_context/cards_from_files/SPECS.md#hprob-files-without-cards):** A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("group-overlapping-topic-cards", {'cards': 'Card 1: a'})`
+- **Selected implementation:** **[Formed Prompt](local_file_context/cards_from_files/SPECS.md#group-overlapping-topic-cardsformed_prompt):** The prompt is formed from this solution's own row by the core, with the numbered cards given and the groups asked.
+- **Metric:** **[Check promises with scripts](local_file_context/cards_from_files/SPECS.md#metric-for-group-overlapping-topic-cards):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Choose folder files to show first](local_file_context/folder_view/README.md) ([`choose-folder-files-to-show-first`](local_file_context/folder_view/SPECS.md#choose-folder-files-to-show-first))
 
 **Purpose:** Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
 
@@ -294,6 +472,11 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Retrieve context within a token budget](context_retriever/README.md)** (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
+- **[Write search queries for a task](context_retriever/README.md)** (solution with implementations): Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
+- **[Write keyword queries for a task](context_retriever/README.md)** (solution with implementations): Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
+- **[Choose relevant candidates for a task](context_retriever/README.md)** (solution with implementations): Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
+- **[Describe what a task touches](context_retriever/README.md)** (solution with implementations): Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
+- **[Find what records say about a need](context_retriever/README.md)** (solution with implementations): Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
 - **[Find an applicable solution](find_applicable_solution/README.md)** (solution with implementations)
 - **[Measure solution applicability](find_applicable_solution/README.md)** (solution with implementations)
 - **[Start from the person's focus](focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.

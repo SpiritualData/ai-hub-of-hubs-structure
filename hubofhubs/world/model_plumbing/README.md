@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > Model P
 
 This sub-intent is an implementation of the solution `send-model-calls-through-one-path` of its parent intent [`world`](../README.md).
 
-Opportunities: New models, vendors and prices appear outside the system, so the tier choice and the vendor adapters are improved by what is measured about them and not by what was configured once.
+**Opportunities:** New models, vendors and prices appear outside the system, so the tier choice and the vendor adapters are improved by what is measured about them and not by what was configured once.
+
+**Description:** Asking a model through one measured path. Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
+
+**Advantages:** A consumer needs no model object of its own; cost and failover are chosen once.
+
+**Disadvantages:** Needs a vendor arm and, for a tier name, the chooser's measurements.
+
+**Artifacts:** [hubofhubs/world/model_plumbing/via_vendor.py](via_vendor.py)
 
 ## How the solutions fit together
 
@@ -25,11 +33,13 @@ flowchart LR
     s4["specification-writing"]
     s5["Get the data for named slots<br/>(get-the-data-for-named-slots)"]
     s6["Migrate a prompt to a solution<br/>(migrate-a-prompt-to-a-solution)"]
+    s7["Form a compact prompt from its solution<br/>(form-a-compact-prompt-from-its-solution)"]
     s0 -->|"prompt, schema, filled"| s2
     s0 -->|"prompt, schema, filled"| s3
     s0 -->|"prompt, schema, filled"| s6
-    s1 -->|"selection"| s0
-    s1 -->|"selection"| s5
+    s0 -->|"prompt, schema, filled"| s7
+    s1 -->|"selection, standards"| s0
+    s1 -->|"selection, standards"| s5
     s2 -->|"checks, brief, rating"| s6
     s4 --> s3
     s5 -->|"data, selections, problems"| s0
@@ -42,13 +52,14 @@ Each solution as a function call: inputs by position, parameters by name, output
 ```python
 tier_choices = choose_a_model_for_each_tier(provider_accounts, credits_left, tier_results, price_list, defaults, quality_bars=quality_bars, role=role, today=today)
 prompt, schema, filled = form_a_prompt_from_its_solution(solution_id, values, ask, request, fields=fields, fills=fills, tags=tags, limitations=limitations, certainty=certainty)
-selection = select_knowledge_for_a_slot(solution_id, slots, request, threshold=threshold, limit=limit)
+selection, standards = select_knowledge_for_a_slot(solution_id, slots, request, threshold=threshold, limit=limit)
 checks, brief, rating = rate_a_prompt_solution(solution_id, cases, answers, token_budget=token_budget)
 row, certainty = write_a_prompt_solution_spec(request, feedback, spec_name, spec_purpose, spec_approach, spec_application_question, spec_parameters, spec_inputs, spec_outputs)
 specification_writing()
 data, selections, problems = get_the_data_for_named_slots(solution_id, slots, given, request, max_workers=max_workers, threshold=threshold)
 accounting, comparison, guard = migrate_a_prompt_to_a_solution(old_prompt_units, new_spec_places, homes)
 brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, part=part, options=options)
+prompt = form_a_compact_prompt_from_its_solution(solution_id, values)
 text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request, vendor_settings=vendor_settings)
 ```
 
@@ -77,7 +88,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 ## Solutions
 
-### [Choose a model for each tier](model_tier_chooser/README.md) (`choose-a-model-for-each-tier`)
+### [Choose a model for each tier](model_tier_chooser/README.md) ([`choose-a-model-for-each-tier`](model_tier_chooser/SPECS.md#choose-a-model-for-each-tier))
 
 **Purpose:** Pick, for each model tier, the model that best fits what the tier is for, by that tier's own metric.
 
@@ -96,7 +107,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
   - **[The best option for each case is in use](../../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Agent work at the lowest cost that does it well](../../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
-- **Used by:** [Edit files as asked](../tools/file_editing/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Edit files as asked](../tools/file_editing/README.md), [Search the web](../tools/web_search/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("choose-a-model-for-each-tier", {'available': ['anthropic']})`
 - **Selected implementation:** **[Tier Metric Selector](model_tier_chooser/SPECS.md#choose-a-model-for-each-tiertier_selector):** Keeps the arms at least as good as the tier's held default on public evaluations (anchored minimums) and picks the cheapest and fastest of them by list price and published speed (public_metric.py); passing work per dollar on shared cases stays available as select and pick over measured arms. Role_tiers.py computes the tier of each per-call role from the same public rows (the lowest tier unless the next tier up shows a significant gain on the evaluations of the role's kind) and applies the owner's hard constraints after; a deep-run role takes the cheapest tier whose recorded pass rate on the deep-work cases (for file editing, on its own component, own_pass_rates) meets the sufficiency bar (sufficient_tier), and choose_tier, escalate and sub_agent_choice resolve a person's tier (current request, then standing guidance through the StandingTierGuidance port), a one-rung per-task escalation with a recorded reason, and a sub-agent's own default.
 - **Metric:** **[Measure implementations on real cases](model_tier_chooser/SPECS.md#metric-for-choose-a-model-for-each-tier-model-tier-chooser):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -164,7 +175,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Form a prompt from its solution](solution_prompts/README.md) (`form-a-prompt-from-its-solution`)
+### [Form a prompt from its solution](solution_prompts/README.md) ([`form-a-prompt-from-its-solution`](solution_prompts/SPECS.md#form-a-prompt-from-its-solution))
 
 **Purpose:** Make every model prompt the application of a solution, formed the same way from its record.
 
@@ -179,7 +190,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Ideals:**
   - **[Every prompt is a solution](SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
 - **Uses:** [Select knowledge for a slot](solution_prompts/README.md), [Get the data for named slots](solution_prompts/README.md)
-- **Used by:** [Read how sure a person is from their words](../../intelligence/critical_thinking/esoi_application/README.md), [Rate a prompt solution](solution_prompts/README.md), [Write a prompt solution spec](solution_prompts/README.md), [Migrate a prompt to a solution](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Judge a claim against evidence](../../intelligence/critical_thinking/decision_check/README.md), [Read how sure a person is from their words](../../intelligence/critical_thinking/esoi_application/README.md), [Write search queries for a task](../../intelligence/subconscious/context_retriever/README.md), [Write keyword queries for a task](../../intelligence/subconscious/context_retriever/README.md), [Choose relevant candidates for a task](../../intelligence/subconscious/context_retriever/README.md), [Describe what a task touches](../../intelligence/subconscious/context_retriever/README.md), [Find what records say about a need](../../intelligence/subconscious/context_retriever/README.md), [Rate a prompt solution](solution_prompts/README.md), [Write a prompt solution spec](solution_prompts/README.md), [Migrate a prompt to a solution](solution_prompts/README.md), [Form a compact prompt from its solution](solution_prompts/README.md), [Group overlapping topic cards](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("form-a-prompt-from-its-solution", ...)`
 - **Selected implementation:** **[Records Render](solution_prompts/SPECS.md#form-a-prompt-from-its-solutionrecords_render):** Forms the prompt from the solution's row and the knowledge rows beside it, one section per chosen field, with the standard reply schema generated from the slots asked and ESOI's certainty scale for each value.
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
@@ -188,7 +199,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Select knowledge for a slot](solution_prompts/README.md) (`select-knowledge-for-a-slot`)
+### [Select knowledge for a slot](solution_prompts/README.md) ([`select-knowledge-for-a-slot`](solution_prompts/SPECS.md#select-knowledge-for-a-slot))
 
 **Purpose:** Give each parameter or input the knowledge that bears on it, without a cost that grows with the knowledge kept.
 
@@ -203,7 +214,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Ideals:**
   - **[Prompt knowledge fits the slot](SPECS.md#hideal-prompt-knowledge-fits-the-slot):** Each parameter or input is asked about with the knowledge that bears on it, and the cost of a prompt does not depend on how much knowledge exists.
 - **Uses:** [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Offer steps that similar requests needed](../../intelligence/subconscious/neural_pathways/README.md), [Answer requests with practiced operations](../../body/muscle_memory/README.md)
-- **Used by:** [Form a prompt from its solution](solution_prompts/README.md), [Get the data for named slots](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Judge a claim against evidence](../../intelligence/critical_thinking/decision_check/README.md), [Form a prompt from its solution](solution_prompts/README.md), [Get the data for named slots](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("select-knowledge-for-a-slot", ...)`
 - **Selected implementation:** **[Direct Then Ranked Knowledge](solution_prompts/SPECS.md#select-knowledge-for-a-slotdirect_then_ranked):** Includes a place's items as they are when there are a threshold number or fewer, and otherwise ranks them with the selected Context Retriever, the person's own items first and the offers of Neural Pathways and Muscle Memory next, cut to a limit.
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
@@ -212,7 +223,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Rate a prompt solution](solution_prompts/README.md) (`rate-a-prompt-solution`)
+### [Rate a prompt solution](solution_prompts/README.md) ([`rate-a-prompt-solution`](solution_prompts/SPECS.md#rate-a-prompt-solution))
 
 **Purpose:** Help an agent give the Tier 1 rating of one prompt, cheap checks before judgement.
 
@@ -236,7 +247,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Write a prompt solution spec](solution_prompts/README.md) (`write-a-prompt-solution-spec`)
+### [Write a prompt solution spec](solution_prompts/README.md) ([`write-a-prompt-solution-spec`](solution_prompts/SPECS.md#write-a-prompt-solution-spec))
 
 **Purpose:** Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
 
@@ -260,13 +271,13 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [specification-writing](solution_prompts/README.md) (`specification-writing`)
+### [specification-writing](solution_prompts/README.md) ([`specification-writing`](solution_prompts/SPECS.md#specification-writing))
 
 - **Used by:** [Write a prompt solution spec](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Get the data for named slots](solution_prompts/README.md) (`get-the-data-for-named-slots`)
+### [Get the data for named slots](solution_prompts/README.md) ([`get-the-data-for-named-slots`](solution_prompts/SPECS.md#get-the-data-for-named-slots))
 
 **Purpose:** Make every datum of a prompt a named slot with a known source.
 
@@ -290,7 +301,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Migrate a prompt to a solution](solution_prompts/README.md) (`migrate-a-prompt-to-a-solution`)
+### [Migrate a prompt to a solution](solution_prompts/README.md) ([`migrate-a-prompt-to-a-solution`](solution_prompts/SPECS.md#migrate-a-prompt-to-a-solution))
 
 **Purpose:** Move a hand-written prompt into a prompt solution without losing any instruction or quality.
 
@@ -314,7 +325,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Brief a worker session](solution_prompts/README.md) (`brief-a-worker-session`)
+### [Brief a worker session](solution_prompts/README.md) ([`brief-a-worker-session`](solution_prompts/SPECS.md#brief-a-worker-session))
 
 **Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 
@@ -337,7 +348,31 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Call a vendor's model](vendor_model_caller/README.md) (`call-a-vendors-model`)
+### [Form a compact prompt from its solution](solution_prompts/README.md) ([`form-a-compact-prompt-from-its-solution`](solution_prompts/SPECS.md#form-a-compact-prompt-from-its-solution))
+
+**Purpose:** Spend fewer tokens on a high-volume call where critical thinking is not the point and the context of why the solution exists does not change the answer.
+
+**Approach:** Form the prompt as the core does with fewer fields: the application question and the slots with their phrases, without the one-liners of the connected problems and ideals and without the measures of success. A solution takes it only through its parameter:form row, written by form_choice.choose_form from its own paired measurement.
+
+**Application question:** Which form should this call's prompt take: the standard one with its context, or the compact one?
+
+**Out of scope:** Deciding which form a solution takes (its measurement and form_choice do) and the slots and knowledge themselves (the core).
+
+- **Problems:**
+  - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Every prompt is a solution](SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Uses:** [Form a prompt from its solution](solution_prompts/README.md)
+- **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Entry call:** `hubofhubs.run("form-a-compact-prompt-from-its-solution", ...)`
+- **Selected implementation:** **[Compact Fields](solution_prompts/SPECS.md#form-a-compact-prompt-from-its-solutioncompact_fields):** The core's render with the compact field set (question and slots), chosen per solution by its parameter:form row.
+- **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Call a vendor's model](vendor_model_caller/README.md) ([`call-a-vendors-model`](vendor_model_caller/SPECS.md#call-a-vendors-model))
 
 **Purpose:** Reach one vendor's model, and step to the next provider when one fails.
 
@@ -376,6 +411,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Get the data for named slots](solution_prompts/README.md)** (solution with implementations): Make every datum of a prompt a named slot with a known source.
 - **[Migrate a prompt to a solution](solution_prompts/README.md)** (solution with implementations): Move a hand-written prompt into a prompt solution without losing any instruction or quality.
 - **[Brief a worker session](solution_prompts/README.md)** (solution with implementations): Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
+- **[Form a compact prompt from its solution](solution_prompts/README.md)** (solution with implementations): Spend fewer tokens on a high-volume call where critical thinking is not the point and the context of why the solution exists does not change the answer.
 - **[Call a vendor's model](vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 
 ## Solutions from a library

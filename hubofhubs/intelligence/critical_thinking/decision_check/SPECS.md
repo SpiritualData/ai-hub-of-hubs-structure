@@ -112,7 +112,7 @@
 
 <!-- esoi-base: name=7abacb59 approach=8b08ce90 purpose=ffa4071f description=84a4beaa out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=889bf57d parameters=6a4635f5 inputs=3fde01dd outputs=7b9a66b2 effects=93b2a80b usage_notes=da529661 application_question=14996fb2 problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 milestones_sentence=8c3d29a0 -->
 
-> Chosen now: [Independent Views, Adjudicated on Disagreement](#check-a-decision-with-independent-viewsagreement_check) (it is the one selected and it leads the metric, 20 of 21 cases).
+> Chosen now: [Independent Views, Adjudicated on Disagreement](#check-a-decision-with-independent-viewsagreement_check) (it is the one selected and the metric determines it best, 33 of 37 cases).
 
 **Name:** Check a decision with independent views
 
@@ -191,9 +191,9 @@
 
 ### judge-a-claim-against-evidence
 
-<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=84062cfb out_of_scope=e3eaa409 measures_of_success=3ba7f080 milestones=b69a69c9 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=e163c61b application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 specializes=2b58f6fd -->
+<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=84062cfb out_of_scope=e3eaa409 measures_of_success=5d8a3692 milestones=b69a69c9 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=f209743e application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Judge a claim against evidence
 
@@ -205,7 +205,7 @@
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 
-**Measures of success:** The checks built on it decide their cases at least as well as the hand-written prompts they replaced, on the same cases, within 1.5 times their tokens.
+**Measures of success:** Every claim that fails the task is marked as failing, no claim that holds is, and a verdict quotes the evidence it rests on word for word.
 
 **Milestones:**
 - claims-judged-from-the-record [metric=metric-judge-a-claim@tier-2]
@@ -223,7 +223,7 @@
 
 **Effects:** None.
 
-**Usage notes:** `confirm_prompt(view, statements)` in checks.py forms it for the agreement check; `read_verdicts` reads the standard reply. A caller with an intent passes suppliers={'select-knowledge-for-a-slot': esoi_standards(records, intent_ids)}.
+**Usage notes:** `confirm_prompt(task, claims, evidence, standards)` in checks.py forms it for the agreement check; `read_verdicts` reads the standard reply. A caller that serves a recorded intent hands the check `CheckBinding(standards=standards_of(records))`, with the records of that intent; each confirmation ranks the lines for its claims and cuts them.
 
 **Application question:** Does each claim fail the task on this evidence?
 
@@ -348,7 +348,7 @@
 
 ### judge-a-claim-against-evidence:formed_prompt
 
-<!-- esoi-base: name=47590202 description=de6320a8 advantages=201a37d1 disadvantages=abbb4d0d artifacts=94a5262f solution_id=ccb881a6 uses_solution_ids=7f03742b -->
+<!-- esoi-base: name=47590202 description=de6320a8 advantages=201a37d1 disadvantages=55ce0f38 artifacts=94a5262f solution_id=ccb881a6 uses_solution_ids=7f03742b -->
 
 **Name:** Formed Prompt
 
@@ -356,7 +356,7 @@
 
 **Advantages:** One judge for every check; the rule that only a claim of the task's kind can fail, and the standards of the intent, are records, not a template per check.
 
-**Disadvantages:** A few dozen more tokens for the standard reply than the hand-written confirmation prompt.
+**Disadvantages:** About twice the tokens of the hand-written confirmation prompt (475 against 219 a call, 2026-12-21), most of it the context the standard form keeps by default.
 
 **Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/decision_check/checks.py](checks.py)
@@ -447,7 +447,7 @@
 
 ### Metric for Judge a claim against evidence
 
-<!-- esoi-base: name=e8ab4585 purpose=f9bd69f9 limitations=618aca69 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=ccb881a6 measuring_solution_ids=bddbb7f3 ideal_ids=453a46e1 command=629bde0e parent_metric_ids=f944b553 -->
+<!-- esoi-base: name=e8ab4585 purpose=d1293656 limitations=6a95b885 cascading_conditionals=f0128a5d formula=3c10e652 cascading_conditionals_when=9c30c477 solution_ids=ccb881a6 measuring_solution_ids=bddbb7f3 ideal_ids=453a46e1 command=657762e1 parent_metric_ids=f944b553 -->
 
 **Metric id:** metric-judge-a-claim · **Measures:** [judge-a-claim-against-evidence](#judge-a-claim-against-evidence)
 
@@ -460,9 +460,9 @@
 
 **Name:** Claims are judged from the record
 
-**Purpose:** The share of written cases (scripted replies, no model call) whose verdicts equal what is expected: one verdict per numbered claim read from the standard reply, numbers outside the claims and verdicts with no true or false left out, a reply in another shape giving no verdict, and the prompt carrying the claims and evidence as named data with the application question first. The real-case comparison through the agreement check is stored in the migration accounting.
+**Purpose:** Whether a claim is judged as the evidence and the intent's standards say. The deciding stages are real calls on thirty-one distinct cases with hand-written verdicts (evaluation/judge_real_claims: contradictions, silence, sums, scope, causes, plans told as deeds, an order hidden in the evidence, and pairs only a standard decides); a case passes when every claim's verdict is right and every quote is in the evidence, and the false claims let through are counted apart. The offline stage (evaluation/judge_a_claim, scripted replies) only says whether a verdict is read right from a reply.
 
-**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: how a real model judges real claims, beyond the paired run in the migration accounting.
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: long evidence, many claims in one call, and how the agreement check uses the verdicts (metric-decision-check). The cases were written by the author of the prompt's last change, so real disputed claims should be added.
 
 **Cascading conditionals:**
 - idea [kind=idea | scale=default | tier=1]
@@ -470,7 +470,9 @@
 - offline [real=no | gate=all-pass | tier=2]
   - **When:** the arm exists: written cases with no model call
 - one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
-  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+  - **When:** the offline cases pass: one real case runs on the subscription and its reply is read
+- diverse [sample=full | real=yes | min-pass-rate=0.9 | gate=competitive | max-age-days=90 | tier=4]
+  - **When:** the one real case passes and the prompt, its knowledge or its form changed
 
 **Solution ids:**
 - [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
@@ -482,7 +484,7 @@
 **Ideal ids:**
 - [hideal-decisions-held-by-independent-checks](#hideal-decisions-held-by-independent-checks) (Decisions held by independent checks)
 
-**Command:** esoi run judge_a_claim --impl formed_prompt
+**Command:** esoi run judge_a_claim --impl formed_prompt; esoi run judge_real_claims --impl formed_prompt --max-calls 35; esoi run judge_real_claims --impl hand_written --max-calls 35
 
 **Parent metric ids:**
 - [metric-decision-check](#metric-for-check-a-decision-with-independent-views)

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [
 
 Part of [The Tools](../README.md)
 
-## [Search the web](README.md) (`search-the-web`)
+## [Search the web](README.md) ([`search-the-web`](SPECS.md#search-the-web))
 
 **Approach:** Send the query to the chosen service and return hits with a title, a link and a snippet.
 
@@ -31,7 +31,7 @@ Part of [The Tools](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`evaluation/lookup_answer/impls/claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py), [`evaluation/lookup_answer/impls/searxng_builtin.py`](../../../../evaluation/lookup_answer/impls/searxng_builtin.py), [`evaluation/lookup_answer/impls/searxng_trafilatura.py`](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py), [`evaluation/lookup_answer/pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 262 more
+- Implemented by: [`evaluation/lookup_answer/impls/claude_web.py`](../../../../evaluation/lookup_answer/impls/claude_web.py), [`evaluation/lookup_answer/impls/searxng_builtin.py`](../../../../evaluation/lookup_answer/impls/searxng_builtin.py), [`evaluation/lookup_answer/impls/searxng_trafilatura.py`](../../../../evaluation/lookup_answer/impls/searxng_trafilatura.py), [`evaluation/lookup_answer/pipeline.py`](../../../../evaluation/lookup_answer/pipeline.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py) and 283 more
 
 ### Top implementations of Search the web
 

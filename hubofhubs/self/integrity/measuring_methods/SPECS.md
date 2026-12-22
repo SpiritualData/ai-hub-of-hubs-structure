@@ -56,6 +56,7 @@
 > - [when-metrics-are-run](#when-metrics-are-run) No implementation is selected yet.
 > - [measure-measurement-quality](#measure-measurement-quality) No implementation is selected yet.
 > - [build-a-world-for-a-request-to-act-on](#build-a-world-for-a-request-to-act-on): Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply. Chosen now: [The Built World](built_world/SPECS.md#built_world) (it is the one selected).
+> - [measure-likelihood-calibration](#measure-likelihood-calibration) No implementation is selected yet.
 
 ### measurement-harness
 
@@ -409,6 +410,30 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Interface name, Adopts.
+
+### measure-likelihood-calibration
+
+<!-- esoi-base: name=f479a0e5 adopts=c5b42fd5 -->
+
+> No implementation is selected yet.
+
+**Name:** Measure likelihood calibration
+
+**Approach:**
+
+**Purpose:**
+
+**Description:**
+
+**Measures of success:**
+
+**Milestones:**
+
+**Adopts:** @esoi/measure-likelihood-calibration
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Metric ids, Implementations, Interface name, Selected, Authoritative metric id.
 
 ## Metrics
 

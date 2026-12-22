@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > AI 
 
 This sub-intent is an implementation of the solution `work-with-the-ai-during-a-session` of its parent intent [`consciousness`](../README.md).
 
-Opportunities: The terminal, a separate frontend and the view of how ESOI is involved each improve on their own measure without changing the contract between a harness and a surface, so a new surface or a better way to show sub-agents on solutions never needs a new harness adapter.
+**Opportunities:** The terminal, a separate frontend and the view of how ESOI is involved each improve on their own measure without changing the contract between a harness and a surface, so a new surface or a better way to show sub-agents on solutions never needs a new harness adapter.
+
+**Description:** Working with the AI while it works. Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
+
+**Advantages:** Each surface improves on its own measure without changing the contract; a new surface is one more child.
+
+**Disadvantages:** A level between the caller and the parts; the structure is computed once per call, so a live surface calls it again on each event.
+
+**Artifacts:** [hubofhubs/consciousness/ai_session_experience/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -44,7 +52,7 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
 
 ## Solutions
 
-### [Connect a frontend to an AI session](frontend_interface/README.md) (`connect-a-frontend-to-an-ai-session`)
+### [Connect a frontend to an AI session](frontend_interface/README.md) ([`connect-a-frontend-to-an-ai-session`](frontend_interface/SPECS.md#connect-a-frontend-to-an-ai-session))
 
 **Purpose:** Let any frontend that is not a terminal draw and steer an AI session from plain data, without knowing the harness or the terminal.
 
@@ -68,7 +76,7 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Show which solutions the AI works on](structure_in_view/README.md) (`show-which-solutions-the-ai-works-on`)
+### [Show which solutions the AI works on](structure_in_view/README.md) ([`show-which-solutions-the-ai-works-on`](structure_in_view/SPECS.md#show-which-solutions-the-ai-works-on))
 
 **Purpose:** Let a person see which solutions the AI is working on and what each sub-agent does there, on any interface, with detail only when they look for it.
 
@@ -92,7 +100,7 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Run an AI session in a terminal](terminal_experience/README.md) (`run-an-ai-session-in-a-terminal`)
+### [Run an AI session in a terminal](terminal_experience/README.md) ([`run-an-ai-session-in-a-terminal`](terminal_experience/SPECS.md#run-an-ai-session-in-a-terminal))
 
 **Purpose:** Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
 
@@ -129,7 +137,7 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
     - **[second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Choose who answers a pending input](who_answers/README.md) (`choose-who-answers-a-pending-input`)
+### [Choose who answers a pending input](who_answers/README.md) ([`choose-who-answers-a-pending-input`](who_answers/SPECS.md#choose-who-answers-a-pending-input))
 
 **Purpose:** Keep a person's attention for what only that person can answer, and let an AI representative answer the rest in the person's name.
 

@@ -4,7 +4,7 @@ Breadcrumb: [Top](../esoi/README.md) > hubofhubs
 
 Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/README.md)
 
-## [Bring in the outside world](README.md) (`bring-in-the-outside-world`)
+## [Bring in the outside world](README.md) ([`bring-in-the-outside-world`](SPECS.md#bring-in-the-outside-world))
 
 **Purpose:** Bring in what is outside the system and let the AI act on it through the best available tool.
 
@@ -25,22 +25,26 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
 - **Uses:** [Send model calls through one path](world/SPECS.md#send-model-calls-through-one-path), [Bring in public science](world/SPECS.md#bring-in-public-science), [Use the best tool of each category](world/SPECS.md#use-the-best-tool-of-each-category), [Keep recommendations current](world/learning/README.md), [Report research freshness](world/learning/research_freshness_reader/README.md)
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("bring-in-the-outside-world", 'latest Rust version')`
-- **Selected implementation:** **The World:** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+- **Selected implementation:** **[The World](world/README.md):** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 233 more
+- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 279 more
 
 ### Top implementations of Bring in the outside world
+
+| Implementation | Result | In use |
+|---|---|---|
+| The World (`world`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-bring-in-the-outside-world)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Run the parts as one whole](README.md) (`run-the-parts-as-one-whole`)
+## [Run the parts as one whole](README.md) ([`run-the-parts-as-one-whole`](SPECS.md#run-the-parts-as-one-whole))
 
 **Purpose:** Keep every part working as one whole for one request.
 
@@ -60,7 +64,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Every part earns its place in the whole](SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - **Uses:** [Fit the hub to a system](README.md), [Align with the people served](README.md), [Turn a request into a response](README.md), [Bring in the outside world](README.md), [Assemble the whole hub](self/assembler/README.md), [Verify system integrity](self/integrity/README.md), [Define each part's role](self/role_understanding/README.md)
 - **Entry call:** `hubofhubs.run("run-the-parts-as-one-whole", ...)`
-- **Selected implementation:** **The Self:** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
+- **Selected implementation:** **[The Self](self/README.md):** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (scripted-check, 0.25), (judge-response-quality, 0.25)]
   - **Measured by:**
@@ -94,7 +98,7 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Fit the hub to a system](README.md) (`fit-the-hub-to-a-system`)
+## [Fit the hub to a system](README.md) ([`fit-the-hub-to-a-system`](SPECS.md#fit-the-hub-to-a-system))
 
 **Purpose:** Fit the hub to one particular system from that system's own declarations.
 
@@ -109,25 +113,29 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Ideals:**
   - **[Swappable parts](SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Generic and thin](SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Match requests to labeled examples](body/example_matching/README.md), [Make integrations accessible to the AI](body/hands/README.md), [Declare and read request sources](body/intake_sources/README.md), [Give the AI a system's internal context](body/internal_context/README.md), [Answer requests with practiced operations](body/muscle_memory/README.md), [Store and find cards](body/internal_context/card_store/README.md)
+- **Uses:** [Match requests to labeled examples](body/example_matching/README.md), [Make integrations accessible to the AI](body/hands/README.md), [Declare and read request sources](body/intake_sources/README.md), [Give the AI a system's internal context](body/internal_context/README.md), [Answer requests with practiced operations](body/muscle_memory/README.md), [Store and find cards](body/internal_context/card_store/README.md), [Index by meaning](body/internal_context/card_store/README.md)
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("fit-the-hub-to-a-system", '')`
-- **Selected implementation:** **The Body:** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
+- **Selected implementation:** **[The Body](body/README.md):** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/example_matching/__init__.py`](body/example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](body/example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](body/example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](body/example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](body/example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](body/example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](body/example_matching/masking.py) and 93 more
+- Implemented by: [`hubofhubs/body/__init__.py`](body/__init__.py), [`hubofhubs/body/example_matching/__init__.py`](body/example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](body/example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](body/example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](body/example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](body/example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](body/example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](body/example_matching/masking.py) and 105 more
 
 ### Top implementations of Fit the hub to a system
+
+| Implementation | Result | In use |
+|---|---|---|
+| The Body (`body`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-fit-the-hub-to-a-system)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Turn a request into a response](README.md) (`turn-a-request-into-a-response`)
+## [Turn a request into a response](README.md) ([`turn-a-request-into-a-response`](SPECS.md#turn-a-request-into-a-response))
 
 **Purpose:** Turn one request and what is known into a response that meets its goal.
 
@@ -145,22 +153,26 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Uses:** [Decide when to ask a person](consciousness/judgment_calls/README.md), [Prioritize what competes for attention](consciousness/prioritization/README.md), [Think critically about a request](intelligence/SPECS.md#think-critically-about-a-request), [Prepare information for the Mind](intelligence/SPECS.md#prepare-information-for-the-mind), [Plan and respond to a request](intelligence/SPECS.md#plan-and-respond-to-a-request), [Keep working toward what matters beyond the request](intelligence/SPECS.md#keep-working-toward-what-matters-beyond-the-request), [Signal risks before risky steps](intelligence/nervous_system/README.md), [Start standing work when due](intelligence/proactivity/README.md), [Watch the structure](intelligence/nervous_system/structure_watch/README.md)
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("turn-a-request-into-a-response", ...)`
-- **Selected implementation:** **Intelligence:** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+- **Selected implementation:** **[Intelligence](intelligence/README.md):** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/interface.py`](intelligence/critical_thinking/context_sufficiency/interface.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/judge.py`](intelligence/critical_thinking/context_sufficiency/judge.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/tests/test_judge.py`](intelligence/critical_thinking/context_sufficiency/tests/test_judge.py), [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](intelligence/critical_thinking/decision_check/__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](intelligence/critical_thinking/decision_check/agreement.py) and 344 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](intelligence/critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](intelligence/critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](intelligence/critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](intelligence/critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py) and 365 more
 
 ### Top implementations of Turn a request into a response
+
+| Implementation | Result | In use |
+|---|---|---|
+| `intelligence` | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-turn-a-request-into-a-response)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Align with the people served](README.md) (`align-with-the-people-served`)
+## [Align with the people served](README.md) ([`align-with-the-people-served`](SPECS.md#align-with-the-people-served))
 
 **Purpose:** Keep the system aligned with the humans and policies it works for.
 
@@ -177,15 +189,19 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Uses:** [Apply changes to ESOI specifications](intelligence/critical_thinking/esoi_application/README.md), [Choose who answers a pending input](consciousness/ai_session_experience/who_answers/README.md), [Work with the AI during a session](consciousness/SPECS.md#work-with-the-ai-during-a-session), [Carry an ask to a person and the answer back](consciousness/asks_and_answers/README.md), [Learn from feedback](consciousness/feedback_learning/README.md), [Decide when to ask a person](consciousness/judgment_calls/README.md), [Prioritize what competes for attention](consciousness/prioritization/README.md), [Act as a representative](consciousness/representatives/README.md), [Take in requests once](consciousness/request_intake/README.md), [Simulate people for measurement](consciousness/simulated_people/README.md)
 - **Used by:** [Run the parts as one whole](README.md)
 - **Entry call:** `hubofhubs.run("align-with-the-people-served", '')`
-- **Selected implementation:** **Consciousness:** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
+- **Selected implementation:** **[Consciousness](consciousness/README.md):** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 203 more
+- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 208 more
 
 ### Top implementations of Align with the people served
+
+| Implementation | Result | In use |
+|---|---|---|
+| `consciousness` | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -224,6 +240,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Choose approaches by likelihood](intelligence/critical_thinking/approach_choice/README.md)** (solution with implementations)
 - **[Judge whether context is sufficient](intelligence/critical_thinking/context_sufficiency/README.md)** (solution with implementations): Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 - **[Check a decision with independent views](intelligence/critical_thinking/decision_check/README.md)** (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
+- **[Judge a claim against evidence](intelligence/critical_thinking/decision_check/README.md)** (solution with implementations): Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 - **[Apply changes to ESOI specifications](intelligence/critical_thinking/esoi_application/README.md)** (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
 - **[Read how sure a person is from their words](intelligence/critical_thinking/esoi_application/README.md)** (solution with implementations): Turn how a person words an answer into a level of ESOI's certainty scale.
 - **[Check goal completion](intelligence/critical_thinking/goal_completion/README.md)** (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
@@ -244,6 +261,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Route a request](intelligence/mind/request_router/README.md)** (solution with implementations): Understand what a request asks for before the system answers, acts or writes, in one place.
 - **[Write the response](intelligence/mind/response_writer/README.md)** (solution with implementations): Write what the Mind outputs for its reader.
 - **[Retrieve context within a token budget](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Pick, from a corpus of files, cards or memory, the pieces of text a task needs within a token budget.
+- **[Write search queries for a task](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
+- **[Write keyword queries for a task](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
+- **[Choose relevant candidates for a task](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
+- **[Describe what a task touches](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
+- **[Find what records say about a need](intelligence/subconscious/context_retriever/README.md)** (solution with implementations): Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
 - **[Find an applicable solution](intelligence/subconscious/find_applicable_solution/README.md)** (solution with implementations)
 - **[Measure solution applicability](intelligence/subconscious/find_applicable_solution/README.md)** (solution with implementations)
 - **[Start from the person's focus](intelligence/subconscious/focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
@@ -260,10 +282,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[Get the data for named slots](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Make every datum of a prompt a named slot with a known source.
 - **[Migrate a prompt to a solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Move a hand-written prompt into a prompt solution without losing any instruction or quality.
 - **[Brief a worker session](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
+- **[Form a compact prompt from its solution](world/model_plumbing/solution_prompts/README.md)** (solution with implementations): Spend fewer tokens on a high-volume call where critical thinking is not the point and the context of why the solution exists does not change the answer.
 - **[Call a vendor's model](world/model_plumbing/vendor_model_caller/README.md)** (solution with implementations): Reach one vendor's model, and step to the next provider when one fails.
 - **[Execute actions in the model's format](world/tools/agent_action_format/README.md)** (solution with implementations): Execute a model's actions in the format that model is trained on, so no call is spent on a protocol it must be taught.
 - **[Run commands safely](world/tools/command_execution/README.md)** (solution with implementations): Run an agent's commands in its folder without hanging, flooding its prompt or touching what the person did not hand over.
 - **[Operate connected systems](world/tools/connected_system_operations/README.md)** (solution with implementations): Carry out an operation of a connected system on the AI's behalf.
+- **[Read from a connected source](world/tools/connected_system_operations/README.md)** (solution with implementations): Ground an answer in the material of a system the AI is connected to.
+- **[Write through MCP](world/tools/connected_system_operations/README.md)** (solution with implementations): Carry out one named change on an external tool server, and only when an explicit allowlist permits that operation.
 - **[Delegate work to agent sessions](world/tools/delegated_agent_sessions/README.md)** (solution with implementations): Get open-ended work done by an agent in its own session.
 - **[Edit files as asked](world/tools/file_editing/README.md)** (solution with implementations): Make the file change that was asked for, and no other.
 - **[Read files within a folder](world/tools/file_reading/README.md)** (solution with implementations): Read the files a task or a card builder needs, without leaving the folder it was given.
@@ -330,65 +355,7 @@ flowchart LR
 ## Where to go next
 
 - Intent: [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/README.md)
-- Down: [hubofhubs/body/example_matching](body/example_matching/README.md)
-- Down: [hubofhubs/body/hands](body/hands/README.md)
-- Down: [hubofhubs/body/intake_sources](body/intake_sources/README.md)
-- Down: [hubofhubs/body/internal_context](body/internal_context/README.md)
-- Down: [hubofhubs/body/muscle_memory](body/muscle_memory/README.md)
-- Down: [hubofhubs/consciousness/asks_and_answers](consciousness/asks_and_answers/README.md)
-- Down: [hubofhubs/consciousness/feedback_learning](consciousness/feedback_learning/README.md)
-- Down: [hubofhubs/consciousness/judgment_calls](consciousness/judgment_calls/README.md)
-- Down: [hubofhubs/consciousness/prioritization](consciousness/prioritization/README.md)
-- Down: [hubofhubs/consciousness/representatives](consciousness/representatives/README.md)
-- Down: [hubofhubs/consciousness/request_intake](consciousness/request_intake/README.md)
-- Down: [hubofhubs/consciousness/simulated_people](consciousness/simulated_people/README.md)
-- Down: [hubofhubs/intelligence/nervous_system](intelligence/nervous_system/README.md)
-- Down: [hubofhubs/intelligence/proactivity](intelligence/proactivity/README.md)
-- Down: [hubofhubs/self/assembler](self/assembler/README.md)
-- Down: [hubofhubs/self/integrity](self/integrity/README.md)
-- Down: [hubofhubs/self/role_understanding](self/role_understanding/README.md)
-- Down: [hubofhubs/world/learning](world/learning/README.md)
 - Down: [hubofhubs/world/science](world/science/README.md)
-- Down: [hubofhubs/consciousness/ai_session_experience/frontend_interface](consciousness/ai_session_experience/frontend_interface/README.md)
-- Down: [hubofhubs/consciousness/ai_session_experience/structure_in_view](consciousness/ai_session_experience/structure_in_view/README.md)
-- Down: [hubofhubs/consciousness/ai_session_experience/terminal_experience](consciousness/ai_session_experience/terminal_experience/README.md)
-- Down: [hubofhubs/consciousness/ai_session_experience/who_answers](consciousness/ai_session_experience/who_answers/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/approach_choice](intelligence/critical_thinking/approach_choice/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/context_sufficiency](intelligence/critical_thinking/context_sufficiency/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/decision_check](intelligence/critical_thinking/decision_check/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/esoi_application](intelligence/critical_thinking/esoi_application/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/goal_completion](intelligence/critical_thinking/goal_completion/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/metric_translation](intelligence/critical_thinking/metric_translation/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/metric_upkeep](intelligence/critical_thinking/metric_upkeep/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/response_quality](intelligence/critical_thinking/response_quality/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/solution_passes](intelligence/critical_thinking/solution_passes/README.md)
-- Down: [hubofhubs/intelligence/critical_thinking/structure_in_conversation](intelligence/critical_thinking/structure_in_conversation/README.md)
-- Down: [hubofhubs/intelligence/higher_mind/guidance](intelligence/higher_mind/guidance/README.md)
-- Down: [hubofhubs/intelligence/higher_mind/long_term_memory](intelligence/higher_mind/long_term_memory/README.md)
-- Down: [hubofhubs/intelligence/higher_mind/objectives](intelligence/higher_mind/objectives/README.md)
-- Down: [hubofhubs/intelligence/mind/context_intake](intelligence/mind/context_intake/README.md)
-- Down: [hubofhubs/intelligence/mind/delegation](intelligence/mind/delegation/README.md)
-- Down: [hubofhubs/intelligence/mind/planner](intelligence/mind/planner/README.md)
-- Down: [hubofhubs/intelligence/mind/reference_resolver](intelligence/mind/reference_resolver/README.md)
-- Down: [hubofhubs/intelligence/mind/request_router](intelligence/mind/request_router/README.md)
-- Down: [hubofhubs/intelligence/mind/response_writer](intelligence/mind/response_writer/README.md)
-- Down: [hubofhubs/intelligence/subconscious/context_retriever](intelligence/subconscious/context_retriever/README.md)
-- Down: [hubofhubs/intelligence/subconscious/find_applicable_solution](intelligence/subconscious/find_applicable_solution/README.md)
-- Down: [hubofhubs/intelligence/subconscious/focus_context](intelligence/subconscious/focus_context/README.md)
-- Down: [hubofhubs/intelligence/subconscious/intuition](intelligence/subconscious/intuition/README.md)
-- Down: [hubofhubs/intelligence/subconscious/local_file_context](intelligence/subconscious/local_file_context/README.md)
-- Down: [hubofhubs/intelligence/subconscious/neural_pathways](intelligence/subconscious/neural_pathways/README.md)
-- Down: [hubofhubs/intelligence/subconscious/relevant_solutions](intelligence/subconscious/relevant_solutions/README.md)
-- Down: [hubofhubs/world/model_plumbing/model_tier_chooser](world/model_plumbing/model_tier_chooser/README.md)
-- Down: [hubofhubs/world/model_plumbing/solution_prompts](world/model_plumbing/solution_prompts/README.md)
-- Down: [hubofhubs/world/model_plumbing/vendor_model_caller](world/model_plumbing/vendor_model_caller/README.md)
-- Down: [hubofhubs/world/tools/agent_action_format](world/tools/agent_action_format/README.md)
-- Down: [hubofhubs/world/tools/command_execution](world/tools/command_execution/README.md)
-- Down: [hubofhubs/world/tools/connected_system_operations](world/tools/connected_system_operations/README.md)
-- Down: [hubofhubs/world/tools/delegated_agent_sessions](world/tools/delegated_agent_sessions/README.md)
-- Down: [hubofhubs/world/tools/file_editing](world/tools/file_editing/README.md)
-- Down: [hubofhubs/world/tools/file_reading](world/tools/file_reading/README.md)
-- Down: [hubofhubs/world/tools/web_search](world/tools/web_search/README.md)
 - Repository: [top README](../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

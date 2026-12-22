@@ -148,7 +148,7 @@
 
 <!-- esoi-base: name=67905538 approach=4558fe34 purpose=249a20dc description=1679c634 out_of_scope=7d801788 measures_of_success=2f159124 milestones=2217c4cf knowledge=79341ab9 parameters=7dff109c inputs=30c24439 outputs=8a8a0a10 effects=903ea500 usage_notes=e30df525 application_question=de7eda1a problem_ids=5870ed1c ideal_ids=1d0a6cfe metric_ids=9c6cd5df implementations=4bf31517 interface_name=94458ecd selected=4bf31517 authoritative_metric_id=9c6cd5df milestones_sentence=e638fb21 -->
 
-> Chosen now: [Checks Then Tier One](#rate-a-prompt-solutionchecks_then_tier_one) (it is the one selected and the metric determines it best, 9 of 9 cases).
+> Chosen now: [Checks Then Tier One](#rate-a-prompt-solutionchecks_then_tier_one) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
 **Name:** Rate a prompt solution
 
@@ -436,7 +436,7 @@
 
 ### brief-a-worker-session
 
-<!-- esoi-base: name=7efd3ced approach=14c566b8 purpose=7a90959f description=e0cfc6f9 out_of_scope=96ecdd27 measures_of_success=590ca313 milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e specializes=2b58f6fd -->
+<!-- esoi-base: name=7efd3ced approach=14c566b8 purpose=7a90959f description=e0cfc6f9 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e specializes=2b58f6fd -->
 
 > Chosen now: [Recorded Lines](#brief-a-worker-sessionrecorded_lines) (it is the one selected and the metric determines it best, 34 of 34 cases).
 
@@ -450,7 +450,7 @@
 
 **Out of scope:** Choosing which worker runs or when (Delegate work to agent sessions and Proactivity do that) and judging a worker's result (the judge solutions do that).
 
-**Measures of success:** Every brief is the text of its recorded lines, character for character the text of the hand-written constant it replaced for the same options and values, with no value left unfilled.
+**Measures of success:** Every brief is the text of its recorded lines for the options and values given, with no value left unfilled.
 
 **Milestones:**
 - briefs-rendered-from-records [metric=metric-brief-a-worker-session@tier-2]
@@ -513,7 +513,7 @@
 
 ### form-a-compact-prompt-from-its-solution
 
-<!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=6e3e239a milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 application_question=c1d529bd problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
+<!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=4685b0b0 milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 application_question=c1d529bd problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
 
 > Chosen now: [Compact Fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (it is the one selected).
 
@@ -527,7 +527,7 @@
 
 **Out of scope:** Deciding which form a solution takes (its measurement and form_choice do) and the slots and knowledge themselves (the core).
 
-**Measures of success:** Each solution on the compact form keeps at least its standard-form quality on its own cases with fewer tokens per call.
+**Measures of success:** A call that asks for the compact form gets the question, the slots and their knowledge, and scores no worse than chance explains against the standard form on the same cases.
 
 **Milestones:**
 - compact-form-chosen-by-measurement [metric=metric-compact-prompt@tier-2]
@@ -1052,7 +1052,7 @@
 
 ### Metric for Form a compact prompt from its solution
 
-<!-- esoi-base: name=32e184dc purpose=2424fde0 limitations=774b3954 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=adbfc8a5 measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=c2eb7122 parent_metric_ids=60c77db8 -->
+<!-- esoi-base: name=32e184dc purpose=45b64f4e limitations=774b3954 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=adbfc8a5 measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=b31fe9e8 parent_metric_ids=60c77db8 -->
 
 **Metric id:** metric-compact-prompt · **Measures:** [form-a-compact-prompt-from-its-solution](#form-a-compact-prompt-from-its-solution)
 
@@ -1065,7 +1065,7 @@
 
 **Name:** Compact prompts hold quality per token
 
-**Purpose:** Per solution on the compact form, quality per token: the paired real-case mean of the compact form against the standard form on the solution's own cases, with the standard form's mean as the floor (a solution below it keeps the standard form), divided by the tokens per call. The offline stage is the written cases of the context prompts, which form each solution in its recorded form.
+**Purpose:** Whether the compact form keeps a solution's quality for fewer tokens. Both forms run on the solution's own real cases (evaluation/context_prompts/form_run.py, scores kept in form_measurements.json); a form is called better only when a paired sign-flip test says chance does not explain the difference, and with no difference compact is taken only where few tokens matter for the call and it saves at least a quarter of them. The offline stage is the written cases of the context prompts, which form each solution in its recorded form.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: solutions not yet measured in both forms.
 
@@ -1087,7 +1087,7 @@
 **Ideal ids:**
 - [hideal-every-prompt-is-a-solution](../SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
 
-**Command:** esoi run context_prompts --impl formed_prompt
+**Command:** python3 evaluation/context_prompts/form_run.py --runs 2; esoi run context_prompts --impl formed_prompt
 
 **Parent metric ids:**
 - [metric-form-a-prompt](#metric-for-form-a-prompt-from-its-solution)

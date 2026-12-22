@@ -9,7 +9,7 @@
 
 ### subconscious
 
-<!-- esoi-base: name=309e92c7 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=317a55eb implements=430c9acd uses_solution_ids=425e28cb artifacts=76f970d0 description=3de8ecf5 advantages=92838da0 disadvantages=f8277849 -->
+<!-- esoi-base: name=309e92c7 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=f86068a0 implements=430c9acd uses_solution_ids=425e28cb artifacts=76f970d0 description=3de8ecf5 advantages=92838da0 disadvantages=f8277849 -->
 
 **Name:** The Subconscious
 
@@ -17,7 +17,7 @@
 
 **Opportunities:** How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
 
-**Solution coherence:** This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
+**Solution coherence:** This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
 **Implements:** [prepare-information-for-the-mind](../SPECS.md#prepare-information-for-the-mind) (Prepare information for the Mind)
 
@@ -39,7 +39,7 @@
 
 ### hprob-context-too-broad-or-missing
 
-<!-- esoi-base: name=797ec8d1 description=11e59460 who_has_it=442ec52b significance=67072810 impediment=fe39c351 workarounds=ceebe414 solution_ids=51838cdd ideal_ids=b53ec256 parent_problem_ids=64e5f6f4 -->
+<!-- esoi-base: name=797ec8d1 description=11e59460 who_has_it=442ec52b significance=67072810 impediment=fe39c351 workarounds=ceebe414 solution_ids=1901ab93 ideal_ids=b53ec256 parent_problem_ids=64e5f6f4 -->
 
 **Name:** Context too broad or missing
 
@@ -57,6 +57,11 @@
 - [retrieve-context-within-a-token-budget](context_retriever/SPECS.md#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
 - [surface-useful-information-unasked](intuition/SPECS.md#surface-useful-information-unasked) (Surface useful information unasked)
 - [find-relevant-solutions](relevant_solutions/SPECS.md#find-relevant-solutions) (Find relevant solutions)
+- [write-search-queries-for-a-task](context_retriever/SPECS.md#write-search-queries-for-a-task) (Write search queries for a task)
+- [write-keyword-queries-for-a-task](context_retriever/SPECS.md#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+- [choose-relevant-candidates-for-a-task](context_retriever/SPECS.md#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](context_retriever/SPECS.md#describe-what-a-task-touches) (Describe what a task touches)
+- [find-what-records-say-about-a-need](context_retriever/SPECS.md#find-what-records-say-about-a-need) (Find what records say about a need)
 
 **Ideal ids:**
 - [hideal-context-needed-and-little-else](../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)

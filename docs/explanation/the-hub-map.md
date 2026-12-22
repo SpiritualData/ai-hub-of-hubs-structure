@@ -141,6 +141,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Prepare information for the Mind | Turn a request into a response | 11 | 8 | 79 | 2026-10-30 | `prepare-information-for-the-mind` |
 | Surface useful information unasked | Prepare information for the Mind | 0 | 0 | 0 | none | `surface-useful-information-unasked` |
 | Propose cards from files | Provide local file context | 0 | 0 | 0 | none | `propose-cards-from-files` |
+| Group overlapping topic cards | Provide local file context | 0 | 0 | 0 | none | `group-overlapping-topic-cards` |
 | Retrieve context within a token budget | Prepare information for the Mind | 0 | 0 | 0 | none | `retrieve-context-within-a-token-budget` |
 | Find relevant solutions | Prepare information for the Mind | 0 | 0 | 0 | none | `find-relevant-solutions` |
 | Provide local file context | Prepare information for the Mind | 0 | 0 | 0 | none | `provide-local-file-context` |
@@ -187,6 +188,43 @@ The table below is generated from the specifications. Names lead, each part says
 | Run an AI session in a terminal | Work with the AI during a session | 2 | 2 | 24 | 2026-11-11 | `run-an-ai-session-in-a-terminal` |
 | Connect a frontend to an AI session | Work with the AI during a session | 0 | 0 | 0 | none | `connect-a-frontend-to-an-ai-session` |
 | Show which solutions the AI works on | Work with the AI during a session | 0 | 0 | 0 | none | `show-which-solutions-the-ai-works-on` |
+| Match requests to labeled examples | Answer requests with practiced operations | 0 | 0 | 0 | none | `match-requests-to-labeled-examples` |
+| Index by meaning | Store and find cards | 0 | 0 | 0 | none | `index-by-meaning` |
+| Choose approaches by likelihood | Think critically about a request | 0 | 0 | 0 | none | `choose-approaches-by-likelihood` |
+| Judge whether context is sufficient | Think critically about a request | 0 | 0 | 0 | none | `judge-whether-context-is-sufficient` |
+| Judge a claim against evidence | Check a decision with independent views | 0 | 0 | 0 | none | `judge-a-claim-against-evidence` |
+| Read how sure a person is from their words | Apply changes to ESOI specifications | 0 | 0 | 0 | none | `read-how-sure-a-person-is-from-their-words` |
+| Write search queries for a task | Retrieve context within a token budget | 0 | 0 | 0 | none | `write-search-queries-for-a-task` |
+| Write keyword queries for a task | Retrieve context within a token budget | 0 | 0 | 0 | none | `write-keyword-queries-for-a-task` |
+| Choose relevant candidates for a task | Retrieve context within a token budget | 0 | 0 | 0 | none | `choose-relevant-candidates-for-a-task` |
+| Describe what a task touches | Retrieve context within a token budget | 0 | 0 | 0 | none | `describe-what-a-task-touches` |
+| Find what records say about a need | Retrieve context within a token budget | 0 | 0 | 0 | none | `find-what-records-say-about-a-need` |
+| Find an applicable solution | Find relevant solutions | 0 | 0 | 0 | none | `find-applicable-solution` |
+| Measure solution applicability | Find relevant solutions | 0 | 0 | 0 | none | `measure-solution-applicability` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `measurement-harness` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `scripted-check` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `labelled-answer-check` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `reference-set-check` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `resource-metering` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `real-use-replay` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `outcome-observation` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `second-reading` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `public-evidence` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `parent-confirmation` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `when-metrics-are-run` |
+|  | Verify system integrity | 0 | 0 | 0 | none | `measure-measurement-quality` |
+| Build a world for a request to act on | Verify system integrity | 0 | 0 | 0 | none | `build-a-world-for-a-request-to-act-on` |
+| Form a prompt from its solution | Send model calls through one path | 0 | 0 | 0 | none | `form-a-prompt-from-its-solution` |
+| Select knowledge for a slot | Send model calls through one path | 0 | 0 | 0 | none | `select-knowledge-for-a-slot` |
+| Rate a prompt solution | Send model calls through one path | 0 | 0 | 0 | none | `rate-a-prompt-solution` |
+| Write a prompt solution spec | Send model calls through one path | 0 | 0 | 0 | none | `write-a-prompt-solution-spec` |
+|  | Send model calls through one path | 0 | 0 | 0 | none | `specification-writing` |
+| Get the data for named slots | Send model calls through one path | 0 | 0 | 0 | none | `get-the-data-for-named-slots` |
+| Migrate a prompt to a solution | Send model calls through one path | 0 | 0 | 0 | none | `migrate-a-prompt-to-a-solution` |
+| Brief a worker session | Send model calls through one path | 0 | 0 | 0 | none | `brief-a-worker-session` |
+| Form a compact prompt from its solution | Send model calls through one path | 0 | 0 | 0 | none | `form-a-compact-prompt-from-its-solution` |
+| Read from a connected source | Operate connected systems | 0 | 0 | 0 | none | `read-from-a-connected-source` |
+| Write through MCP | Operate connected systems | 0 | 0 | 0 | none | `write-through-mcp` |
 
 79 areas and 532 researched candidates in all; every area is listed in [../reference/registry.md](../reference/registry.md).
 <!-- seats:end -->

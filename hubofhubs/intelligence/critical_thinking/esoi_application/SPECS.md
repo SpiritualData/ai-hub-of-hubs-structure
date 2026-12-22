@@ -8,7 +8,7 @@
 
 ### apply-changes-to-esoi-specifications
 
-<!-- esoi-base: name=93ef3fc7 approach=ed104934 purpose=ef78550f description=362ae60e out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 knowledge=02964bf6 parameters=903ea500 inputs=c7e24fe3 outputs=399bc862 effects=24ddc908 usage_notes=85a04b19 application_question=9fc0cd8b problem_ids=e761637b ideal_ids=796002d4 metric_ids=be5f78ce implementations=c1fd3e07 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c milestones_sentence=ca1b22da -->
+<!-- esoi-base: name=93ef3fc7 approach=ed104934 purpose=ef78550f description=362ae60e out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 knowledge=02964bf6 parameters=903ea500 inputs=c7e24fe3 outputs=4b9e01fa effects=24ddc908 usage_notes=7ded793f application_question=9fc0cd8b problem_ids=e761637b ideal_ids=796002d4 metric_ids=be5f78ce implementations=c1fd3e07 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c milestones_sentence=ca1b22da -->
 
 > Chosen now: [Record Field Edit](#apply-changes-to-esoi-specificationsrecord_field_edit) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -40,7 +40,7 @@
 - subject (optionally, the subject whose records it concerns)
 
 **Outputs:**
-- change_made (what changed: table, target, field, before and after, or the record created or already there)
+- change_made (what changed: table, target, field, before and after, or the record created, already there, retired or put back)
 - pending_approval (that it is proposed and waiting for approval)
 - refusal_reason (why the change was refused)
 
@@ -48,7 +48,7 @@
 - record_edits (edits the records at the records location it was given, a RecordsSource: tables in memory by default, the rows of a service for a consumer that keeps them there)
 - write_back (writing in-memory tables back to files is the caller's)
 
-**Usage notes:** Construct with the records as `{table: {id: row}}` (problems, ideals, solutions, implementations, metrics, profiles), or with a `source` (a RecordsSource: `read(subject)` and `apply(edit)`) that says where the consumer's records live; call `apply` with a change from Feedback Learning or an `edit` of the same shape: a field edit (`spec_edit`, `metric_edit`, `problem_edit`, `ideal_edit`, `implementation_edit`, `quality_profile_edit`), or an ensure-one addition (`record_add` with a table, a key and fields; `milestone_add` with a solution, the milestone sentence and its metric). A result is applied, proposed (held for approval, not done) or refused with the reason. Beside the arm, `elicit(request, interface, ask, known)`, `interface_of(row)`, `use_record(solution_id, values, certainty, by)`, `open_to_experiment(record)` and `certainty_from_words(text, ask)` (all in `hubofhubs.api`) turn a request into a structured use of a solution: they take the values the person already gave, ask only the missing part of the solution's Application Question, and record the answer and a five-level certainty (`CERTAINTY_SCALE`) per use, never in the specification.
+**Usage notes:** Construct with the records as `{table: {id: row}}` (problems, ideals, solutions, implementations, metrics, profiles), or with a `source` (a RecordsSource: `read(subject)` and `apply(edit)`) that says where the consumer's records live; call `apply` with a change from Feedback Learning or an `edit` of the same shape: a field edit (`spec_edit`, `metric_edit`, `problem_edit`, `ideal_edit`, `implementation_edit`, `quality_profile_edit`), or an ensure-one addition (`record_add` with a table, a key and fields; `milestone_add` with a solution, the milestone sentence and its metric), or a record taken out of use with its reason (`record_retire`, with `why`; nothing is deleted) or put back to what it said before its latest change (`record_undo`). `words` on a change are the person's own words asking for it: the records location keeps them and decides what they allow. A setting a person states that no parameter takes comes back from `elicit` as an `unplaced` finding with `said`, and `parameter_change(row, said, name)` makes it the edit that adds the parameter. A result is applied, proposed (held for approval, not done) or refused with the reason. Beside the arm, `elicit(request, interface, ask, known)`, `interface_of(row)`, `use_record(solution_id, values, certainty, by)`, `open_to_experiment(record)` and `certainty_from_words(text, ask)` (all in `hubofhubs.api`) turn a request into a structured use of a solution: they take the values the person already gave, ask only the missing part of the solution's Application Question, and record the answer and a five-level certainty (`CERTAINTY_SCALE`) per use, never in the specification.
 
 **Application question:** What change do you want made to your specifications, and what subject do they belong to?
 
@@ -79,7 +79,7 @@
 
 ### read-how-sure-a-person-is-from-their-words
 
-<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=cb1d5e19 milestones=6d9b4142 knowledge=639db427 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
+<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=6d79f50a milestones=6d9b4142 knowledge=639db427 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
 
 > Chosen now: [Formed Prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
@@ -93,7 +93,7 @@
 
 **Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
 
-**Measures of success:** The prompt passes every check of Rate a prompt solution and reads the same levels as the hand-written prompt it replaced on the same replies.
+**Measures of success:** The level read is the one the person's own words express, and words that say nothing about sureness give none.
 
 **Milestones:**
 - certainty-read-through-the-core [metric=metric-read-certainty@tier-2]

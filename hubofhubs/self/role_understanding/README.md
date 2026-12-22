@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Define e
 
 Part of [The Self](../README.md)
 
-## [Define each part's role](README.md) (`define-each-parts-role`)
+## [Define each part's role](README.md) ([`define-each-parts-role`](SPECS.md#define-each-parts-role))
 
 **Approach:** State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states.
 

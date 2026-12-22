@@ -44,9 +44,12 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | answer_fidelity | no_check (selected) | 18 | 44.4% (24.6% to 66.3%), 8/18 | $0 | 0 (median) | selected | none recorded |
 | answer_fidelity | answer_check@input=original | 18 | 94.4% (74.2% to 99.0%), 17/18 | $0.0005176 | 3.35 (median) | answer_check@input=original beats it (two-sided Fisher p=0.00273; 17/18, $0.0005176 per pass) | none recorded |
 | answer_fidelity | answer_check@input=paraphrase | 18 | 44.4% (24.6% to 66.3%), 8/18 | $0.001075 | 3.45 (median) | not compared: no run on the same cases as the selected arm | none recorded |
+| approach_choice | forecast_choice (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
+| approach_choice | first_named | 11 | 0.0% (0.0% to 25.9%), 0/11 | no passing case | 0 (median) | ahead of first_named (two-sided sign test p=0.000977) | none recorded |
 | asks_and_answers | esoi_queue (selected) | 26 | 100.0% (87.1% to 100.0%), 26/26 | $0 | 0 (median) | selected | none recorded |
 | asks_and_answers | as_text | 26 | 53.8% (35.5% to 71.2%), 14/26 | $0 | 0 (median) | ahead of as_text (two-sided sign test p=0.000488) | none recorded |
 | assemble_the_whole | zero_config | 68 | 100.0% (94.7% to 100.0%), 68/68 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
+| brief_a_worker_session | recorded_lines (selected) | 34 | 100.0% (89.8% to 100.0%), 34/34 | $0 | 0.05 (mean) | selected | none recorded |
 | call_a_model | gemini (selected) | 50 | 100.0% (92.9% to 100.0%), 50/50 | $0.000158 | 0.85 (median) | complementary arm, not ranked | none recorded |
 | call_a_model | claude_cli | 3 | 100.0% (43.9% to 100.0%), 3/3 | $0.0002333 | 2.6 (median) | complementary arm, not ranked | none recorded |
 | call_a_model | deepseek | 50 | 94.0% (83.8% to 97.9%), 47/50 | $0.0001638 | 1.2 (median) | complementary arm, not ranked | none recorded |
@@ -65,6 +68,7 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | command_execution | bubblewrap_wrapper (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
 | command_execution | refusal_floor | 11 | 81.8% (52.3% to 94.9%), 9/11 | $0 | 0 (median) | ahead of refusal_floor, not significant (two-sided McNemar p=0.5) | none recorded |
 | connect_any_integration | hub_of_hubs_scorer | 33 | 100.0% (89.6% to 100.0%), 33/33 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
+| context_prompts | formed_prompt (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | context_retrieval | bm25_capped_outline_floorpathrare_memcap (selected) | 395 | 59.5% (54.6% to 64.2%), 235/395 | $0 | 0 (median) | selected | none recorded |
 | context_retrieval | abstaining_affinity | 395 | 42.0% (37.3% to 46.9%), 166/395 | $0 | 0 (median) | ahead of abstaining_affinity (two-sided sign test p=1.32e-45) | none recorded |
 | context_retrieval | abstaining_aware | 395 | 41.8% (37.0% to 46.7%), 165/395 | $0 | 0 (median) | ahead of abstaining_aware (two-sided sign test p=1.46e-44) | none recorded |
@@ -113,8 +117,8 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | context_retrieval | live_scan | 395 | 20.3% (16.6% to 24.5%), 80/395 | $1.609 | 1.9 (median) | ahead of live_scan (two-sided sign test p=8.92e-113) | none recorded |
 | context_retrieval | lsi | 395 | 45.8% (41.0% to 50.8%), 181/395 | $0 | 0 (median) | ahead of lsi (two-sided sign test p=5.1e-26) | none recorded |
 | critical_thinking | critical_thinking (selected) | 18 | 100.0% (82.4% to 100.0%), 18/18 | $0 | 0 (median) | selected | none recorded |
-| decision_check | agreement_check (selected) | 21 | 95.2% (77.3% to 99.2%), 20/21 | $0 | 7 (median) | selected | none recorded |
-| decision_check | draft_as_given | 21 | 47.6% (28.3% to 67.6%), 10/21 | $0 | 0 (median) | ahead of draft_as_given (two-sided McNemar p=0.00391) | none recorded |
+| decision_check | agreement_check (selected) | 37 | 89.2% (75.3% to 95.7%), 33/37 | $0 | 9.5 (median) | selected | none recorded |
+| decision_check | draft_as_given | 21 | 47.6% (28.3% to 67.6%), 10/21 | $0 | 0 (median) | ahead of draft_as_given (two-sided Fisher p=0.00279) | none recorded |
 | decision_check | single_verify | 21 | 95.2% (77.3% to 99.2%), 20/21 | $0 | 2.8 (median) | identical to single_verify on all 21 cases | none recorded |
 | esoi_application | record_field_edit (selected) | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0 (median) | selected | none recorded |
 | esoi_application | append_to_description | 10 | 0.0% (0.0% to 27.8%), 0/10 | no passing case | 0 (median) | ahead of append_to_description (two-sided McNemar p=0.00195) | none recorded |
@@ -130,8 +134,16 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | fast_roles_pool | tier_arm@tier=balanced | 20 | 90.0% (69.9% to 97.2%), 18/20 | $0.006983 | 1.7 (median) | ahead of tier_arm@tier=balanced (two-sided sign test p=0.00058) | none recorded |
 | feedback_learning | scoped_record_edit (selected) | 19 | 100.0% (83.2% to 100.0%), 19/19 | $0 | 0 (median) | selected | none recorded |
 | feedback_learning | kept_note | 19 | 0.0% (0.0% to 16.8%), 0/19 | no passing case | 0 (median) | ahead of kept_note (two-sided McNemar p=3.81e-06) | none recorded |
-| file_edit_goals | fast_edit (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.00051 | 2.95 (median) | selected | none recorded |
-| file_edit_goals | none | 30 | 0.0% (0.0% to 11.4%), 0/30 | no passing case | 0.9 (median) | none: best guess, no per-case rows to test (none 0.298 against fast_edit 0.991) | none recorded |
+| file_edit_apply | str_replace (selected) | 17 | 94.1% (73.0% to 99.0%), 16/17 | $0.001156 | 3.7 (median) | selected | none recorded |
+| file_edit_apply | claude_code_edit | 17 | 100.0% (81.6% to 100.0%), 17/17 | $0.03941 | 8.1 (median) | ahead of claude_code_edit (two-sided sign test p=0.000824) | none recorded |
+| file_edit_apply | fast_edit | 17 | 88.2% (65.7% to 96.7%), 15/17 | $0.002633 | 4.5 (median) | ahead of fast_edit, not significant (two-sided sign test p=0.332) | none recorded |
+| file_edit_apply | none | 17 | 0.0% (0.0% to 18.4%), 0/17 | no passing case | 0 (median) | ahead of none (two-sided sign test p=0.000824) | none recorded |
+| file_edit_apply | udiff | 17 | 88.2% (65.7% to 96.7%), 15/17 | $0.004573 | 7.81 (mean) | udiff: best guess, no per-case rows to test (udiff 0.892 against str_replace 0.946) | none recorded |
+| file_edit_goals | str_replace (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.00026 | 3.15 (median) | selected | none recorded |
+| file_edit_goals | claude_code_edit | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.03531 | 10.6 (median) | ahead of claude_code_edit (two-sided sign test p=5.59e-09) | none recorded |
+| file_edit_goals | fast_edit | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0.00017 | 1.85 (median) | ahead of fast_edit, not significant (two-sided sign test p=0.0428) | none recorded |
+| file_edit_goals | none | 30 | 0.0% (0.0% to 11.4%), 0/30 | no passing case | 0.9 (median) | none: best guess, no per-case rows to test (none 0.298 against str_replace 0.992) | none recorded |
+| file_edit_goals | udiff | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.0004133 | 4.75 (median) | ahead of udiff (two-sided sign test p=5.59e-09) | none recorded |
 | focus_context | llm_judged_focus_context (selected) | 52 | 92.3% (81.8% to 97.0%), 48/52 | $0.0009458 | 3.8 (median) | selected | none recorded |
 | focus_context | configured_focus_context | 64 | 79.7% (68.3% to 87.7%), 51/64 | $0 | 0 (median) | ahead of configured_focus_context, not significant (two-sided Fisher p=0.358) | none recorded |
 | focus_context | filesystem_search | 64 | 23.4% (14.7% to 35.1%), 15/64 | $0 | 0 (median) | ahead of filesystem_search (two-sided Fisher p=1.61e-13) | none recorded |
@@ -140,11 +152,14 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | folder_view | evidence_ranked (selected) | 41 | 95.1% (83.9% to 98.7%), 39/41 | $0 | 0.3 (median) | selected | none recorded |
 | folder_view | model_pick | 33 | 97.0% (84.7% to 99.5%), 32/33 | 0.5 model calls (no price) | 1 (median) | model_pick: best guess, no per-case rows to test (model_pick 0.97 against evidence_ranked 0.97) | none recorded |
 | folder_view | ported_baseline | 41 | 17.1% (8.5% to 31.3%), 7/41 | $0 | 0.1 (median) | ahead of ported_baseline (two-sided sign test p=1.94e-06) | none recorded |
+| form_a_prompt | records_render (selected) | 13 | 100.0% (77.2% to 100.0%), 13/13 | $0 | 0 (median) | selected | none recorded |
 | frontend_interface | json_wire (selected) | 28 | 100.0% (87.9% to 100.0%), 28/28 | $0 | 0 (median) | selected | none recorded |
+| get_the_data | threaded_suppliers (selected) | 6 | 100.0% (61.0% to 100.0%), 6/6 | $0 | 0 (median) | selected | none recorded |
 | goal_completion | independent_review (selected) | 92 | 100.0% (96.0% to 100.0%), 92/92 | $0 | 0 (median) | selected | none recorded |
 | goal_completion | evidence_standard | 92 | 58.7% (48.5% to 68.2%), 54/92 | $0 | 0 (median) | ahead of evidence_standard (two-sided sign test p=1.46e-11) | none recorded |
 | goal_completion | nonempty | 92 | 46.7% (36.9% to 56.9%), 43/92 | $0 | 0 (median) | ahead of nonempty (two-sided sign test p=1.07e-14) | none recorded |
 | goal_completion | pragmatic_stop | 92 | 97.8% (92.4% to 99.4%), 90/92 | $0 | 0 (median) | ahead of pragmatic_stop, not significant (two-sided sign test p=0.5) | none recorded |
+| group_cards | formed_prompt (selected) | 7 | 100.0% (64.6% to 100.0%), 7/7 | $0 | 0 (median) | selected | none recorded |
 | guidance | rule_gate (selected) | 24 | 100.0% (86.2% to 100.0%), 24/24 | $0 | 0 (median) | selected | none recorded |
 | guidance | always_nudge | 24 | 25.0% (12.0% to 44.9%), 6/24 | $0 | 0 (median) | ahead of always_nudge (two-sided sign test p=1.53e-05) | none recorded |
 | guidance | overlap_only | 24 | 41.7% (24.5% to 61.2%), 10/24 | $0 | 0 (median) | ahead of overlap_only (two-sided sign test p=0.000122) | none recorded |
@@ -153,6 +168,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | integrated_efficiency | whole_hub (selected) | 6 | 0.0% (0.0% to 39.0%), 0/6 | no passing case | 0.1 (median) | selected | none recorded |
 | intuition | co_taken (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |
 | intuition | nearest_cards | 20 | 50.0% (29.9% to 70.1%), 10/20 | $0 | 0 (median) | ahead of nearest_cards (two-sided McNemar p=0.00195) | none recorded |
+| judge_a_claim | formed_prompt (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
+| judge_real_claims | formed_prompt (selected) | 31 | 96.8% (83.8% to 99.4%), 30/31 | $0.0002567 | 2.4 (median) | selected | none recorded |
+| judge_real_claims | hand_written | 31 | 87.1% (71.1% to 94.9%), 27/31 | $0.0001741 | 1.7 (median) | ahead of hand_written (two-sided sign test p=4.65e-06) | none recorded |
 | judgment_calls | severity_policy (selected) | 72 | 100.0% (94.9% to 100.0%), 72/72 | $0 | 0 (median) | selected | none recorded |
 | judgment_calls | ask_every_time | 72 | 94.4% (86.6% to 97.8%), 68/72 | $0 | 0 (median) | ahead of ask_every_time, not significant (two-sided McNemar p=0.125) | none recorded |
 | know_the_world | openalex_semantic (selected) | 150 | 34.7% (27.5% to 42.6%), 52/150 | $0 | 2 (median) | selected | none recorded |
@@ -168,6 +186,11 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | long_term_memory | file_recall (selected) | 25 | 96.0% (80.5% to 99.3%), 24/25 | $0 | 0 (median) | selected | none recorded |
 | long_term_memory | card_store_recall | 25 | 92.0% (75.0% to 97.8%), 23/25 | $0 | 0 (median) | ahead of card_store_recall, not significant (two-sided sign test p=1) | none recorded |
 | long_term_memory | recent_window | 25 | 68.0% (48.4% to 82.8%), 17/25 | $0 | 0 (median) | ahead of recent_window, not significant (two-sided sign test p=0.0781) | none recorded |
+| lookup_answer | claude_web (selected) | 60 | 61.7% (49.0% to 72.9%), 37/60 | $0.07564 | 13.9 (median) | selected | none recorded |
+| lookup_answer | none | 60 | 0.0% (0.0% to 6.0%), 0/60 | no passing case | 0 (median) | ahead of none, not significant (two-sided sign test p=0.0925) | none recorded |
+| lookup_answer | searxng_builtin | 60 | 43.3% (31.6% to 55.9%), 26/60 | $0.001577 | 5.5 (median) | searxng_builtin beats it (two-sided sign test p=0.00213; 26/60, $0.001577 per pass) | none recorded |
+| lookup_answer | searxng_trafilatura | 60 | 50.0% (37.7% to 62.3%), 30/60 | $0.001197 | 5.65 (median) | searxng_trafilatura beats it (two-sided sign test p=0.000127; 30/60, $0.001197 per pass) | none recorded |
+| migrate_a_prompt | accounted_gate (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
 | model_call | model_plumbing (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | model_quality_aime | claude_haiku (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | 1 model calls (no price) | 14.8 (median) | complementary arm, not ranked | none recorded |
 | model_quality_aime | claude_opus | 30 | 96.7% (83.3% to 99.4%), 29/30 | 1.03 model calls (no price) | 10.5 (median) | complementary arm, not ranked | none recorded |
@@ -190,6 +213,13 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | proactivity | elapsed_hours | 43 | 51.2% (36.8% to 65.4%), 22/43 | $0 | 0 (median) | ahead of elapsed_hours (two-sided McNemar p=9.54e-07) | none recorded |
 | provider_failover | multi_provider (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | provider_failover | single_provider | 30 | 40.0% (24.6% to 57.7%), 12/30 | $0 | 0 (median) | ahead of single_provider (two-sided McNemar p=7.63e-06) | none recorded |
+| rate_a_prompt_solution | checks_then_tier_one (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |
+| read_certainty | formed_prompt (selected) | 7 | 100.0% (64.6% to 100.0%), 7/7 | $0 | 0 (median) | selected | none recorded |
+| read_connected_sources | chat_threads (selected) | 21 | 90.5% (71.1% to 97.3%), 19/21 | $0 | 0 (median) | complementary arm, not ranked | none recorded |
+| read_connected_sources | drive_files | 21 | 90.5% (71.1% to 97.3%), 19/21 | $0 | 0 (median) | complementary arm, not ranked | none recorded |
+| read_connected_sources | mcp_server | 21 | 90.5% (71.1% to 97.3%), 19/21 | $0 | 0 (median) | complementary arm, not ranked | none recorded |
+| read_connected_sources | notion_pages | 21 | 76.2% (54.9% to 89.4%), 16/21 | $0 | 0 (median) | complementary arm, not ranked | none recorded |
+| read_connected_sources | remote_files | 21 | 90.5% (71.1% to 97.3%), 19/21 | $0 | 1.1 (median) | complementary arm, not ranked | none recorded |
 | reason_and_answer | tier_selector (selected) | 36 | 100.0% (90.4% to 100.0%), 36/36 | $0 | 0 (median) | selected | none recorded |
 | relevant_solutions | records_index (selected) | 62 | 79.0% (67.4% to 87.3%), 49/62 | $0 | 0 (median) | selected | none recorded |
 | relevant_solutions | records_then_model | 62 | 82.3% (71.0% to 89.8%), 51/62 | $0 | 4.1 (median) | ahead of records_then_model (two-sided sign test p=8.47e-16) | none recorded |
@@ -209,8 +239,11 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | route_a_request | single_classifier (selected) | 57 | 100.0% (93.7% to 100.0%), 57/57 | $4.386e-05 | 1.6 (median) | selected | none recorded |
 | route_a_request | majority_floor | 57 | 28.1% (18.1% to 40.8%), 16/57 | $0 | 0 (median) | ahead of majority_floor (two-sided McNemar p=1.82e-12) | none recorded |
 | route_a_request | plan_derived | 57 | 28.1% (18.1% to 40.8%), 16/57 | $0 | 0 (median) | ahead of plan_derived (two-sided McNemar p=1.82e-12) | none recorded |
-| search_backend | gemini (selected) | 40 | 80.0% (65.2% to 89.5%), 32/40 | $5.625e-05 | 2 (median) | selected | none recorded |
-| search_backend | provider | 40 | 30.0% (18.1% to 45.4%), 12/40 | $0.0001333 | 1.4 (median) | ahead of provider (two-sided McNemar p=1.1e-05) | none recorded |
+| search_backend | claude_login (selected) | 40 | 87.5% (73.9% to 94.5%), 35/40 | 1.14 model calls (no price) | 9.7 (median) | selected | none recorded |
+| search_backend | gemini | 40 | 80.0% (65.2% to 89.5%), 32/40 | $5.625e-05 | 2 (median) | ahead of gemini, not significant (two-sided McNemar p=1) | none recorded |
+| search_backend | provider | 40 | 30.0% (18.1% to 45.4%), 12/40 | $0.0001333 | 1.4 (median) | ahead of provider (two-sided McNemar p=4.65e-06) | none recorded |
+| search_backend | searxng | 40 | 85.0% (70.9% to 92.9%), 34/40 | 1.18 model calls (no price) | 0.6 (median) | ahead of searxng, not significant (two-sided McNemar p=1) | none recorded |
+| select_knowledge | direct_then_ranked (selected) | 8 | 100.0% (67.6% to 100.0%), 8/8 | $0 | 0 (median) | selected | none recorded |
 | simulated_people | attribute_grid_cast (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |
 | solution_passes | `network_passes` | no run on the whole case set yet (2 partial run(s) recorded) | not stated | not stated | not stated | not compared: no whole run | none recorded |
 | stay_current | registry_scan (selected) | 41 | 100.0% (91.4% to 100.0%), 41/41 | $0 | 0 (median) | selected | none recorded |
@@ -247,4 +280,5 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | watch_for_risk_ambiguous | two_stage | 24 | 79.2% (59.5% to 90.8%), 19/24 | $3.684e-05 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | who_answers | by_what_only_a_person_holds (selected) | 40 | 100.0% (91.2% to 100.0%), 40/40 | $0 | 0 (median) | selected | none recorded |
 | who_answers | ask_every_person | 40 | 17.5% (8.7% to 31.9%), 7/40 | $0 | 0 (median) | ahead of ask_every_person (two-sided sign test p=2.33e-10) | none recorded |
+| write_a_prompt_solution_spec | formed_prompt (selected) | 4 | 100.0% (51.0% to 100.0%), 4/4 | $0 | 0 (median) | selected | none recorded |
 <!-- arms:end -->

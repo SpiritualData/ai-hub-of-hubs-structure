@@ -15,11 +15,13 @@ flowchart LR
     s4["specification-writing"]
     s5["Get the data for named slots<br/>(get-the-data-for-named-slots)"]
     s6["Migrate a prompt to a solution<br/>(migrate-a-prompt-to-a-solution)"]
+    s7["Form a compact prompt from its solution<br/>(form-a-compact-prompt-from-its-solution)"]
     s0 -->|"prompt, schema, filled"| s2
     s0 -->|"prompt, schema, filled"| s3
     s0 -->|"prompt, schema, filled"| s6
-    s1 -->|"selection"| s0
-    s1 -->|"selection"| s5
+    s0 -->|"prompt, schema, filled"| s7
+    s1 -->|"selection, standards"| s0
+    s1 -->|"selection, standards"| s5
     s2 -->|"checks, brief, rating"| s6
     s4 --> s3
     s5 -->|"data, selections, problems"| s0

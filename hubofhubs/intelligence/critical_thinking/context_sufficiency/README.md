@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) 
 
 Part of [Critical Thinking](../README.md)
 
-## [Judge whether context is sufficient](README.md) (`judge-whether-context-is-sufficient`)
+## [Judge whether context is sufficient](README.md) ([`judge-whether-context-is-sufficient`](SPECS.md#judge-whether-context-is-sufficient))
 
 **Approach:** Score what a person gave for one item against that item's own rules, from categorical answers weighted in code into a 0 to 100 score, and call it sufficient at a line fixed from labelled cases, never by hand.
 
@@ -29,6 +29,10 @@ Part of [Critical Thinking](../README.md)
 - Implemented by: [`hubofhubs/intelligence/critical_thinking/context_sufficiency/judge.py`](judge.py)
 
 ### Top implementations of Judge whether context is sufficient
+
+| Implementation | Result | In use |
+|---|---|---|
+| Scored Against a Line (`scored_against_a_line`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

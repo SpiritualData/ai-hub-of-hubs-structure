@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [The World](../../README.md) > [
 
 Part of [The Tools](../README.md)
 
-## [Edit files as asked](README.md) (`edit-files-as-asked`)
+## [Edit files as asked](README.md) ([`edit-files-as-asked`](SPECS.md#edit-files-as-asked))
 
 **Approach:** Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
 
@@ -33,7 +33,7 @@ Part of [The Tools](../README.md)
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 261 more
+- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 282 more
 
 ### Top implementations of Edit files as asked
 

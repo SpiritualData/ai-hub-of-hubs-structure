@@ -35,7 +35,7 @@
 
 ### HP2
 
-<!-- esoi-base: name=ec64439e description=aee413ac who_has_it=ebf13609 significance=4419785f impediment=dcabede2 workarounds=23d998ba solution_ids=8b98bea6 ideal_ids=38294d4e parent_problem_ids=65c534e6 -->
+<!-- esoi-base: name=ec64439e description=aee413ac who_has_it=ebf13609 significance=4419785f impediment=dcabede2 workarounds=23d998ba solution_ids=8504cb0f ideal_ids=38294d4e parent_problem_ids=65c534e6 -->
 
 **Name:** Parts not compared on the job at hand
 
@@ -64,6 +64,8 @@
 - [search-the-web](world/tools/web_search/SPECS.md#search-the-web) (Search the web)
 - [call-a-vendors-model](world/model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
 - [choose-a-model-for-each-tier](world/model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+- [read-from-a-connected-source](world/tools/connected_system_operations/SPECS.md#read-from-a-connected-source) (Read from a connected source)
+- [index-by-meaning](body/internal_context/card_store/SPECS.md#index-by-meaning) (Index by meaning)
 
 **Ideal ids:**
 - [HI1](#hi1) (The best option for each case is in use)
@@ -105,7 +107,7 @@
 
 ### HP5
 
-<!-- esoi-base: name=a81b551f description=dae127d6 who_has_it=ebf13609 significance=938ce265 impediment=11de8094 workarounds=0c690cc3 solution_ids=ac92417a ideal_ids=1293bc8f -->
+<!-- esoi-base: name=a81b551f description=dae127d6 who_has_it=ebf13609 significance=938ce265 impediment=11de8094 workarounds=0c690cc3 solution_ids=e7d2ca40 ideal_ids=1293bc8f -->
 
 **Name:** Parts not judged by what they add to the whole
 
@@ -129,6 +131,7 @@
 - [assemble-the-whole-hub](self/assembler/SPECS.md#assemble-the-whole-hub) (Assemble the whole hub)
 - [store-and-find-cards](body/internal_context/card_store/SPECS.md#store-and-find-cards) (Store and find cards)
 - [run-the-parts-as-one-whole](#run-the-parts-as-one-whole) (Run the parts as one whole)
+- [index-by-meaning](body/internal_context/card_store/SPECS.md#index-by-meaning) (Index by meaning)
 
 **Ideal ids:**
 - [HI5](#hi5) (Every part earns its place in the whole)
@@ -371,7 +374,7 @@
 
 ### HI4
 
-<!-- esoi-base: name=9597399d principle=4d477a5f state_description=f16b4e19 hints_of_measurement=90a6d83b problem_ids=922778b4 solution_ids=fdd836c3 parent_ideal_ids=d27c0117 -->
+<!-- esoi-base: name=9597399d principle=4d477a5f state_description=f16b4e19 hints_of_measurement=90a6d83b problem_ids=922778b4 solution_ids=f2dec25b parent_ideal_ids=d27c0117 -->
 
 **Name:** Swappable parts
 
@@ -397,6 +400,7 @@
 - [call-a-vendors-model](world/model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
 - [read-files-within-a-folder](world/tools/file_reading/SPECS.md#read-files-within-a-folder) (Read files within a folder)
 - [search-the-web](world/tools/web_search/SPECS.md#search-the-web) (Search the web)
+- [index-by-meaning](body/internal_context/card_store/SPECS.md#index-by-meaning) (Index by meaning)
 
 **Parent ideal ids:**
 - [HI2](#hi2) (One-step assembly)

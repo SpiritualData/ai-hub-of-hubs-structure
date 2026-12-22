@@ -111,9 +111,9 @@
 
 ### group-overlapping-topic-cards
 
-<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=3518e773 out_of_scope=a8eb20c4 measures_of_success=25dec5e2 milestones=a63add4e parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=544d76d0 implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=544d76d0 milestones_sentence=7181ff28 specializes=2b58f6fd -->
+<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=3518e773 out_of_scope=a8eb20c4 measures_of_success=29c8120d milestones=90f978b2 parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=77d759bb implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=77d759bb milestones_sentence=07b6b8bd specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
 **Name:** Group overlapping topic cards
 
@@ -125,11 +125,11 @@
 
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 
-**Measures of success:** The prompt passes every check of Rate a prompt solution and groups the same cards as the hand-written prompt it replaced on the same replies.
+**Measures of success:** Cards about one concept are in one group, and cards about different concepts are never grouped.
 
 **Milestones:**
-- cards-grouped-through-the-core [metric=metric-group-cards@tier-2]
-  - **Sentence:** The groups a model names are used only when they cover every card exactly once, and the cluster stays as it was otherwise (metric-group-cards).
+- cards-grouped-through-the-core [metric=metric-group-overlap@tier-2]
+  - **Sentence:** The groups a model names are used only when they cover every card exactly once, and the cluster stays as it was otherwise (metric-group-overlap).
 
 **Parameters:** None.
 
@@ -153,7 +153,7 @@
 - [hideal-every-prompt-is-a-solution](../../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
 
 **Metric ids:**
-- [metric-group-cards](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
+- [metric-group-overlap](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
 
 **Implementations:**
 - [formed_prompt](#group-overlapping-topic-cardsformed_prompt) (Formed Prompt)
@@ -162,7 +162,7 @@
 
 **Selected:** [formed_prompt](#group-overlapping-topic-cardsformed_prompt) (Formed Prompt)
 
-**Authoritative metric id:** [metric-group-cards](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
+**Authoritative metric id:** [metric-group-overlap](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
 
 **Specializes:** form-a-prompt-from-its-solution
 
@@ -388,7 +388,7 @@
 
 <!-- esoi-base: name=92ccd462 purpose=766c23a5 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=7b8cddec measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=57a07f80 parent_metric_ids=60c77db8 -->
 
-**Metric id:** metric-group-cards · **Measures:** [group-overlapping-topic-cards](#group-overlapping-topic-cards)
+**Metric id:** metric-group-overlap · **Measures:** [group-overlapping-topic-cards](#group-overlapping-topic-cards)
 
 **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
 

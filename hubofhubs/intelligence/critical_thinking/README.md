@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > Crit
 
 This sub-intent is an implementation of the solution `think-critically-about-a-request` of its parent intent [`intelligence`](../README.md).
 
-Opportunities: Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
+**Opportunities:** Translating a request into a metric, creating and editing the specs and metrics, judging goal completion, replanning an unmet goal and judging response quality and checking a draft decision with independent views are six ML tasks, each improvable on its own accuracy. Judging a request separately for each solution it concerns is a seventh task, improvable on whether the record that decides a case reaches the right pass. Weighing a judgement before acting on it, and calibrating that weighing against recorded outcomes, is an eighth task, improvable on calibration.
+
+**Description:** Holding a request to a measure by reasoned judgement. Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
+
+**Advantages:** The flow is real code and reports what has no arm.
+
+**Disadvantages:** Only the evidence check has an arm. No step weighs a judgement on the think-critically-about-a-request scale yet, and Approach Choice is adopted but not yet called.
+
+**Artifacts:** [hubofhubs/intelligence/critical_thinking/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -19,12 +27,14 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
-    s1["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
-    s2["Keep milestones measurable<br/>(keep-milestones-measurable)"]
-    s3["Judge response quality<br/>(judge-response-quality)"]
-    s0 -->|"outcome, result, calls_used, agreement, findings"| s2
+    s1["Judge a claim against evidence<br/>(judge-a-claim-against-evidence)"]
+    s2["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
+    s3["Keep milestones measurable<br/>(keep-milestones-measurable)"]
+    s4["Judge response quality<br/>(judge-response-quality)"]
     s0 -->|"outcome, result, calls_used, agreement, findings"| s3
-    s1 -->|"change_made, pending_approval, refusal_reason"| s2
+    s0 -->|"outcome, result, calls_used, agreement, findings"| s4
+    s1 -->|"failing"| s0
+    s2 -->|"change_made, pending_approval, refusal_reason"| s3
 ```
 
 ## Code view
@@ -35,6 +45,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 choose_approaches_by_likelihood()
 verdict = judge_whether_context_is_sufficient(item, value, scorers, line=line)
 outcome, result, calls_used, agreement, findings = check_a_decision_with_independent_views(draft, draft_kind, options, views, call_cap=call_cap, parallelism=parallelism, mistake_tokens=mistake_tokens, model_call=model_call)
+failing = judge_a_claim_against_evidence(task, claims, evidence, verdicts, standards=standards)
 change_made, pending_approval, refusal_reason = apply_changes_to_esoi_specifications(proposed_change, subject)
 level_number = read_how_sure_a_person_is_from_their_words(words, level)
 goal_met, stop_decision, facts_used, what_is_left = check_goal_completion(goal, done_standard, outcome, iteration_history)
@@ -75,13 +86,19 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 ## Solutions
 
-### [Choose approaches by likelihood](approach_choice/README.md) (`choose-approaches-by-likelihood`)
+### [Choose approaches by likelihood](approach_choice/README.md) ([`choose-approaches-by-likelihood`](approach_choice/SPECS.md#choose-approaches-by-likelihood))
 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
-- **Entry call:** No entry declared
-- **Selected implementation:** None selected
+- **Entry call:** `hubofhubs.run("choose-approaches-by-likelihood", ...)`
+- **Selected implementation:** **[Forecast Choice](approach_choice/SPECS.md#choose-approaches-by-likelihoodforecast_choice):** A candidate that breaks a settled rule is out, on its own quoted words and a second call asked only that. Each rater then reads one candidate at a time and gives three parts (effectiveness for the decision's ideals, the perspectives it answers, and whether what would carry it works here) a level with a reason. ESOI's forecast turns the levels into a likelihood, updated on recorded outcomes. Candidates are compared only on parts all of them could be rated on. The highest is chosen; when others reach the same level the best few are put head to head, an ideal counting only when every rater agrees in both orders, and otherwise the answer is a tie.
+- **Metric:** **[Check answers against labels](approach_choice/SPECS.md#metric-for-choose-approaches-by-likelihood):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
+  - **Formula:** [(labelled-answer-check, 0.5), (second-reading, 0.25), (measure-likelihood-calibration, 0.25)]
+  - **Measured by:**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)**
+    - **[Measure likelihood calibration](../../self/integrity/measuring_methods/SPECS.md#measure-likelihood-calibration)**
 
-### [Judge whether context is sufficient](context_sufficiency/README.md) (`judge-whether-context-is-sufficient`)
+### [Judge whether context is sufficient](context_sufficiency/README.md) ([`judge-whether-context-is-sufficient`](context_sufficiency/SPECS.md#judge-whether-context-is-sufficient))
 
 **Purpose:** Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 
@@ -104,7 +121,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
 
-### [Check a decision with independent views](decision_check/README.md) (`check-a-decision-with-independent-views`)
+### [Check a decision with independent views](decision_check/README.md) ([`check-a-decision-with-independent-views`](decision_check/SPECS.md#check-a-decision-with-independent-views))
 
 **Purpose:** Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
 
@@ -120,7 +137,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Ideals:**
   - **[Decisions held by independent checks](decision_check/SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
   - **[Found mistakes not repeated](decision_check/SPECS.md#hideal-found-mistakes-not-repeated):** A mistake found once becomes a short lesson in the check that made it, kept only while the metric says it pays.
-- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path), [Judge a claim against evidence](decision_check/README.md)
 - **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Judge response quality](response_quality/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
 - **Entry call:** `hubofhubs.run("check-a-decision-with-independent-views")`
 - **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](decision_check/SPECS.md#check-a-decision-with-independent-viewsagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
@@ -131,7 +148,33 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Apply changes to ESOI specifications](esoi_application/README.md) (`apply-changes-to-esoi-specifications`)
+### [Judge a claim against evidence](decision_check/README.md) ([`judge-a-claim-against-evidence`](decision_check/SPECS.md#judge-a-claim-against-evidence))
+
+**Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+
+**Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.
+
+**Application question:** Does each claim fail the task on this evidence?
+
+**Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
+
+- **Problems:**
+  - **[Cheap model decisions are unreliable](decision_check/SPECS.md#hprob-cheap-model-decisions-unreliable):** A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
+  - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
+- **Ideals:**
+  - **[Decisions held by independent checks](decision_check/SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
+  - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
+- **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md), [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md)
+- **Used by:** [Check a decision with independent views](decision_check/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Entry call:** `hubofhubs.run("judge-a-claim-against-evidence", ...)`
+- **Selected implementation:** **[Formed Prompt](decision_check/SPECS.md#judge-a-claim-against-evidenceformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the task, claims and evidence given, the standards supplied from ESOI records when the caller names an intent, and the verdicts asked.
+- **Metric:** **[Check promises with scripts](decision_check/SPECS.md#metric-for-judge-a-claim-against-evidence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+  - **Measured by:**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+
+### [Apply changes to ESOI specifications](esoi_application/README.md) ([`apply-changes-to-esoi-specifications`](esoi_application/SPECS.md#apply-changes-to-esoi-specifications))
 
 **Purpose:** Carry a proposed change into the system's own specifications exactly as proposed.
 
@@ -161,7 +204,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
 
-### [Read how sure a person is from their words](esoi_application/README.md) (`read-how-sure-a-person-is-from-their-words`)
+### [Read how sure a person is from their words](esoi_application/README.md) ([`read-how-sure-a-person-is-from-their-words`](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words))
 
 **Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
 
@@ -187,7 +230,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Check goal completion](goal_completion/README.md) (`check-goal-completion`)
+### [Check goal completion](goal_completion/README.md) ([`check-goal-completion`](goal_completion/SPECS.md#check-goal-completion))
 
 **Purpose:** Check that the goal was met, and that unasked iteration stops when it should.
 
@@ -214,7 +257,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Translate success into metrics](metric_translation/README.md) (`translate-success-into-metrics`)
+### [Translate success into metrics](metric_translation/README.md) ([`translate-success-into-metrics`](metric_translation/SPECS.md#translate-success-into-metrics))
 
 **Purpose:** Make what success means explicit and measurable, for a request or for a milestone.
 
@@ -240,7 +283,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Keep milestones measurable](metric_upkeep/README.md) (`keep-milestones-measurable`)
+### [Keep milestones measurable](metric_upkeep/README.md) ([`keep-milestones-measurable`](metric_upkeep/SPECS.md#keep-milestones-measurable))
 
 **Purpose:** Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.
 
@@ -264,7 +307,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Judge response quality](response_quality/README.md) (`judge-response-quality`)
+### [Judge response quality](response_quality/README.md) ([`judge-response-quality`](response_quality/SPECS.md#judge-response-quality))
 
 **Purpose:** Judge a piece of work against the criteria that apply to it.
 
@@ -293,7 +336,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Pass requests through every relevant solution](solution_passes/README.md) (`pass-requests-through-every-relevant-solution`)
+### [Pass requests through every relevant solution](solution_passes/README.md) ([`pass-requests-through-every-relevant-solution`](solution_passes/SPECS.md#pass-requests-through-every-relevant-solution))
 
 **Purpose:** Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 
@@ -326,7 +369,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Ground conversations in structure](structure_in_conversation/README.md) (`ground-conversations-in-structure`)
+### [Ground conversations in structure](structure_in_conversation/README.md) ([`ground-conversations-in-structure`](structure_in_conversation/SPECS.md#ground-conversations-in-structure))
 
 **Purpose:** Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
 
@@ -359,6 +402,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Choose approaches by likelihood](approach_choice/README.md)** (solution with implementations)
 - **[Judge whether context is sufficient](context_sufficiency/README.md)** (solution with implementations): Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 - **[Check a decision with independent views](decision_check/README.md)** (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
+- **[Judge a claim against evidence](decision_check/README.md)** (solution with implementations): Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 - **[Apply changes to ESOI specifications](esoi_application/README.md)** (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
 - **[Read how sure a person is from their words](esoi_application/README.md)** (solution with implementations): Turn how a person words an answer into a level of ESOI's certainty scale.
 - **[Check goal completion](goal_completion/README.md)** (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.

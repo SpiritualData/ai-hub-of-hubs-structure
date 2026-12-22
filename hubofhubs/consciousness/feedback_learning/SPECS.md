@@ -125,11 +125,11 @@
 
 ### learn-from-feedback:recognised_correction
 
-<!-- esoi-base: name=c6f0ce5a description=ae8c90f0 advantages=8e9c9a95 disadvantages=c6c1f627 artifacts=f8ea1c9a solution_id=3921d114 uses_solution_ids=b6c95c58 -->
+<!-- esoi-base: name=c6f0ce5a description=7dbd3a27 advantages=8e9c9a95 disadvantages=c6c1f627 artifacts=f8ea1c9a solution_id=3921d114 uses_solution_ids=b6c95c58 -->
 
 **Name:** Correction Recognised and Traced
 
-**Description:** A fast model decides whether a person's message or edit corrects the work it answers and states the correction in one sentence. Relevant Solutions names the specifications the work rested on, and the proposal names the one that allowed the mistake, the improvement to it and the knowledge item to keep.
+**Description:** A fast model decides whether a person's message or edit corrects the work it answers and states the correction in one sentence. Relevant Solutions names the specifications the work rested on, and the proposal names the one that allowed the mistake, the improvement to it, worded from the person's own words and adding nothing they did not say, and the knowledge item to keep.
 
 **Advantages:** A person corrects in their own words, once, with no form to fill in, and the learning lands where the next actor reads it.
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) 
 
 Part of [Critical Thinking](../README.md)
 
-## [Keep milestones measurable](README.md) (`keep-milestones-measurable`)
+## [Keep milestones measurable](README.md) ([`keep-milestones-measurable`](SPECS.md#keep-milestones-measurable))
 
 **Approach:** Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person.
 
@@ -30,6 +30,10 @@ Part of [Critical Thinking](../README.md)
 - Implemented by: [`hubofhubs/intelligence/critical_thinking/metric_upkeep/upkeep.py`](upkeep.py)
 
 ### Top implementations of Keep milestones measurable
+
+| Implementation | Result | In use |
+|---|---|---|
+| Record Fields (`record_fields`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

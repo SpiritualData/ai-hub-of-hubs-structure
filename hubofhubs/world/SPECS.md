@@ -228,7 +228,7 @@
 
 ### hideal-tools-chosen-by-category
 
-<!-- esoi-base: name=a780500a principle=6e999f89 state_description=a419609b hints_of_measurement=964420b8 problem_ids=c86910a7 solution_ids=c89e565a parent_ideal_ids=f52f1be1 -->
+<!-- esoi-base: name=a780500a principle=6e999f89 state_description=a419609b hints_of_measurement=964420b8 problem_ids=c86910a7 solution_ids=fdc5a66b parent_ideal_ids=f52f1be1 -->
 
 **Name:** The best tool for each kind of task
 
@@ -245,6 +245,8 @@
 **Solution ids:**
 - [use-the-best-tool-of-each-category](#use-the-best-tool-of-each-category) (Use the best tool of each category)
 - [operate-connected-systems](tools/connected_system_operations/SPECS.md#operate-connected-systems) (Operate connected systems)
+- [read-from-a-connected-source](tools/connected_system_operations/SPECS.md#read-from-a-connected-source) (Read from a connected source)
+- [write-through-mcp](tools/connected_system_operations/SPECS.md#write-through-mcp) (Write through MCP)
 
 **Parent ideal ids:**
 - [HI4](../SPECS.md#hi4) (Swappable parts)

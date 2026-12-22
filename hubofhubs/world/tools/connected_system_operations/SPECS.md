@@ -41,7 +41,7 @@
 
 <!-- esoi-base: name=03dbee08 approach=1bbafed2 purpose=b60cf88a description=c03a9f76 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=6c7331ae inputs=3d2b316c outputs=3169f579 effects=5fcff6cc usage_notes=58d6c530 application_question=11d9bf58 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a milestones_sentence=2789a435 -->
 
-> No implementation is selected yet.
+> Chosen now: [One-Call MCP Write](#operate-connected-systemsmcp_operations) (it is the one selected).
 
 **Name:** Operate connected systems
 

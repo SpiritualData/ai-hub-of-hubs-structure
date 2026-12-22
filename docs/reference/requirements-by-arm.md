@@ -48,10 +48,14 @@ at the repository root.
 | Check goal completion, Independent Review, Then the Stop Rule (`check-goal-completion:independent_review`) | none | none | none | none | no |
 | Check goal completion, Outcome is Not Empty (`check-goal-completion:nonempty`) | none | none | none | none | no |
 | Check goal completion, Pragmatic Stop Rule (`check-goal-completion:pragmatic_stop`) | none | none | none | none | no |
+| Choose a model for each tier, Live Tier Registry (`choose-a-model-for-each-tier:model_registry`) | none | none | none | none | no |
 | Choose a model for each tier, Tier Metric Selector (`choose-a-model-for-each-tier:tier_selector`) | none | none | none | none | no |
+| Choose approaches by likelihood, First Named (`choose-approaches-by-likelihood:first_named`) | none | none | none | none | no |
+| Choose approaches by likelihood, Forecast Choice (`choose-approaches-by-likelihood:forecast_choice`) | none | none | none | none | no |
 | Choose folder files to show first, Folders Judged by Evidence, Files Ranked by What the Work Points at (`choose-folder-files-to-show-first:evidence_ranked`) | none | none | none | none | no |
 | Choose folder files to show first, Evidence Candidates, Then One Cheap Model Call (`choose-folder-files-to-show-first:model_pick`) | none | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Choose folder files to show first, Names, Whole Folder, Shared Words (the harness as it was) (`choose-folder-files-to-show-first:ported_baseline`) | none | none | none | none | no |
+| Choose relevant candidates for a task, Formed Prompt (`choose-relevant-candidates-for-a-task:formed_prompt`) | none | none | none | none | no |
 | Choose who answers a pending input, Ask Every Person (`choose-who-answers-a-pending-input:ask_every_person`) | none | none | none | none | no |
 | Choose who answers a pending input, By What Only a Person Holds (`choose-who-answers-a-pending-input:by_what_only_a_person_holds`) | none | none | none | none | no |
 | Connect a frontend to an AI session, Plain JSON Picture of the Session (`connect-a-frontend-to-an-ai-session:json_wire`) | none | none | none | none | no |
@@ -72,24 +76,32 @@ at the repository root.
 | Delegate work to agent sessions, Claude Code, Steerable Session (`delegate-work-to-agent-sessions:stream_json_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Delegate work to agent sessions, Claude Code, One Shot (`delegate-work-to-agent-sessions:subprocess_goal_runner`) | `HUBOFHUBS_WRITE_ROOT` | none | none | program `claude`<br>account note: Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free claude.ai plan does not include it); a run bills that account (https://code.claude.com/docs/en/setup) | cli |
 | Delegate work with its authority, Route to Tools and Science (`delegate-work-with-its-authority:to_tools`) | none | none | none | none | no |
+| Describe what a task touches, Formed Prompt (`describe-what-a-task-touches:formed_prompt`) | none | none | none | none | no |
 | Edit files as asked, One-Call File Edit (`edit-files-as-asked:fast_edit`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
+| Edit files as asked, Exact String Replacement (Claude Edit Tool Format) (`edit-files-as-asked:str_replace`) | `HUBOFHUBS_WRITE_ROOT` | none | none | none | no |
 | Execute actions in the model's format, Either Format (`execute-actions-in-the-models-format:any_format`) | none | none | none | none | no |
 | Execute actions in the model's format, OpenAI Apply_patch and Shell (`execute-actions-in-the-models-format:apply_patch_v4a`) | none | none | none | none | no |
 | Execute actions in the model's format, Native Tool Calls (`execute-actions-in-the-models-format:native_tool_calls`) | none | none | none | none | no |
 | Execute actions in the model's format, Hub Text Protocol (`execute-actions-in-the-models-format:text_protocol`) | none | none | none | none | no |
 | Find an applicable solution, Fused Similarity (`find-applicable-solution:fused_similarity`) | none | none | none | none | no |
+| Find an applicable solution, Judged Top of the Fused Similarity (`find-applicable-solution:judged_top_fused`) | none | none | none | none | no |
 | Find relevant solutions, Records Index (`find-relevant-solutions:records_index`) | none | none | none | none | no |
 | Find relevant solutions, Records Index, Then a Cheap Model (`find-relevant-solutions:records_then_model`) | none | none | none | none | no |
+| Find what records say about a need, Formed Prompt (`find-what-records-say-about-a-need:formed_prompt`) | none | none | none | none | no |
 | Fit the hub to a system, The Body (`fit-the-hub-to-a-system:body`) | none | none | none | none | no |
+| Form a compact prompt from its solution, Compact Fields (`form-a-compact-prompt-from-its-solution:compact_fields`) | none | none | none | none | no |
 | Form a prompt from its solution, Records Render (`form-a-prompt-from-its-solution:records_render`) | none | none | none | none | no |
 | Gate a piece before it is handed on, Risk Report Then Judgment (`gate-a-piece-before-it-is-handed-on:risk_then_judgment`) | none | none | none | none | no |
 | Get the data for named slots, Threaded Suppliers (`get-the-data-for-named-slots:threaded_suppliers`) | none | none | none | none | no |
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`give-the-ai-a-systems-internal-context:composition`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`ground-conversations-in-structure:none`) | none | none | none | none | no |
 | Ground conversations in structure, Structure Move (`ground-conversations-in-structure:structure_move`) | none | none | none | none | no |
+| Group overlapping topic cards, Formed Prompt (`group-overlapping-topic-cards:formed_prompt`) | none | none | none | none | no |
 | Guide toward longer-term outcomes, Always Nudge (`guide-toward-longer-term-outcomes:always_nudge`) | none | none | none | none | no |
 | Guide toward longer-term outcomes, Overlap Only (`guide-toward-longer-term-outcomes:overlap_only`) | none | none | none | none | no |
 | Guide toward longer-term outcomes, Rule Gate (`guide-toward-longer-term-outcomes:rule_gate`) | none | none | none | none | no |
+| Index by meaning, Qdrant Vector Store (`index-by-meaning:qdrant`) | none | none | `qdrant_client` via extra `qdrant` (optional)<br>`fastembed` via extra `qdrant` (optional) | none | no |
+| Judge a claim against evidence, Formed Prompt (`judge-a-claim-against-evidence:formed_prompt`) | none | none | none | none | no |
 | Judge response quality, Day Counts That Match the Calendar (`judge-response-quality:date_arithmetic`) | none | none | none | none | no |
 | Judge response quality, No Em Dash (`judge-response-quality:em_dash_free`) | none | none | none | none | no |
 | Judge response quality, Links Held to Their Evidence (`judge-response-quality:evidence_check`) | none | none | none | none | no |
@@ -102,10 +114,13 @@ at the repository root.
 | Keep recommendations current, Systematic Review (`keep-recommendations-current:systematic_review`) | none | none | none | none | no |
 | Keep working toward what matters beyond the request, The Higher Mind (`keep-working-toward-what-matters-beyond-the-request:higher_mind`) | none | none | none | none | no |
 | Learn from feedback, Kept Note (`learn-from-feedback:kept_note`) | none | none | none | none | no |
+| Learn from feedback, File-Backed Feedback Ledger (`learn-from-feedback:ledger`) | none | none | none | none | no |
 | Learn from feedback, Correction Recognised and Traced (`learn-from-feedback:recognised_correction`) | none | none | none | none | no |
 | Learn from feedback, Scoped Record Edit (`learn-from-feedback:scoped_record_edit`) | none | none | none | none | no |
 | Make integrations accessible to the AI, Declaration Only (`make-integrations-accessible-to-the-ai:declaration_only`) | none | none | none | none | no |
 | Make integrations accessible to the AI, Declared and Used (`make-integrations-accessible-to-the-ai:declared_and_used`) | none | none | none | none | no |
+| Match requests to labeled examples, Plain and Masked Rankings Fused (`match-requests-to-labeled-examples:fused_masked_examples`) | none | none | none | none | no |
+| Match requests to labeled examples, Nearest Example over Masked Requests (`match-requests-to-labeled-examples:masked_examples`) | none | none | none | none | no |
 | Match requests to labeled examples, One Nearest Example (`match-requests-to-labeled-examples:nearest_example`) | none | none | none | none | no |
 | Match requests to labeled examples, Vote of the Nearest Three (`match-requests-to-labeled-examples:voted_examples`) | none | none | none | none | no |
 | Merge context into one view, Merge into One Labelled View (`merge-context-into-one-view:one_view`) | none | none | none | none | no |
@@ -132,9 +147,11 @@ at the repository root.
 | Provide local file context, Folder View and Card Builder, Called as They are Selected (`provide-local-file-context:composition`) | none | none | none | none | no |
 | Rate a prompt solution, Checks Then Tier One (`rate-a-prompt-solution:checks_then_tier_one`) | none | none | none | none | no |
 | Read files within a folder, Folder Reader (`read-files-within-a-folder:folder_reader`) | none | none | none | none | no |
+| Read from a connected source, Parallel Multi-Source Composite (`read-from-a-connected-source:composite`) | none | none | none | none | no |
 | Read from a connected source, Local File Tree Reader (`read-from-a-connected-source:files`) | none | none | none | none | no |
 | Read from a connected source, Chat Conversation Reader (`read-from-a-connected-source:google_chat`) | none | none | none | none | no |
 | Read from a connected source, Drive Document Reader (`read-from-a-connected-source:google_drive`) | none | none | `pypdf` via extra `pages` (optional) | none | no |
+| Read from a connected source, MCP Server Reader (`read-from-a-connected-source:mcp_server`) | none | none | `mcp` via extra `mcp` | none | no |
 | Read from a connected source, Notion Database Reader (`read-from-a-connected-source:notion`) | none | none | none | none | no |
 | Read how sure a person is from their words, Formed Prompt (`read-how-sure-a-person-is-from-their-words:formed_prompt`) | none | none | none | none | no |
 | Remember across requests, Card Store Recall (`remember-across-requests:card_store_recall`) | none | none | none | none | no |
@@ -151,6 +168,7 @@ at the repository root.
 | Retrieve context within a token budget, Hybrid That Can Say Nothing (`retrieve-context-within-a-token-budget:abstaining_hybrid`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Retrieve context within a token budget, Learned Reranker That Can Say Nothing (`retrieve-context-within-a-token-budget:abstaining_learned`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Retrieve context within a token budget, Hybrid That Prefers Newer Items (`retrieve-context-within-a-token-budget:abstaining_recency`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
+| Retrieve context within a token budget, Exact-Content BM25 Arm (`retrieve-context-within-a-token-budget:bm25`) | none | none | `bm25s` via extra `bm25`<br>`Stemmer` via extra `bm25` | none | no |
 | Retrieve context within a token budget, BM25 over Chunk Text (`retrieve-context-within-a-token-budget:bm25_body`) | none | none | none | none | no |
 | Retrieve context within a token budget, BM25 over Chunk Text That Can Say Nothing (`retrieve-context-within-a-token-budget:bm25_body_silent`) | none | none | none | none | no |
 | Retrieve context within a token budget, Silent BM25 with a Cap of Units per File (`retrieve-context-within-a-token-budget:bm25_body_silent_capped`) | none | none | none | none | no |
@@ -194,7 +212,10 @@ at the repository root.
 | Retrieve context within a token budget, Scan of the Live Sources (`retrieve-context-within-a-token-budget:live_scan`) | none | none | none | none | no |
 | Retrieve context within a token budget, Model Reranker (`retrieve-context-within-a-token-budget:llm_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Retrieve context within a token budget, Latent Semantic Index (`retrieve-context-within-a-token-budget:lsi`) | none | none | `sklearn` via extra `retrieval` | none | no |
+| Retrieve context within a token budget, Semantic Card Retrieval (`retrieve-context-within-a-token-budget:vector`) | none | Voyage AI (`VOYAGE_API_KEY`) (optional) | `qdrant_client` via extra `qdrant` (optional)<br>`fastembed` via extra `qdrant` (optional)<br>`voyageai` via extra `voyage` (optional) | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional)<br>service Qdrant (`QDRANT_URL`, default http://localhost:6333) (optional) | no |
+| Route a request, One call with the nearest labelled requests (`route-a-request:examples_classifier`) | none | none | none | none | no |
 | Route a request, Always Information (`route-a-request:majority_floor`) | none | none | none | none | no |
+| Route a request, Vote of the nearest labelled requests (`route-a-request:nearest_vote`) | none | none | none | none | no |
 | Route a request, Route Read Off the Plan (`route-a-request:plan_derived`) | none | none | none | none | no |
 | Route a request, One Cheap Classifier Call (`route-a-request:single_classifier`) | none | none | none | none | no |
 | Run an AI session in a terminal, ACP Client Session (an existing agent terminal draws the hub) (`run-an-ai-session-in-a-terminal:acp_client_session`) | none | none | `acp` via extra `acp` | program `toad` | no |
@@ -247,8 +268,11 @@ at the repository root.
 | Watch the structure, Findings Only (`watch-the-structure:findings_only`) | none | none | none | none | no |
 | Work with the AI during a session, AI Session Experience (`work-with-the-ai-during-a-session:ai_session_experience`) | none | none | none | none | no |
 | Write a prompt solution spec, Formed Prompt (`write-a-prompt-solution-spec:formed_prompt`) | none | none | none | none | no |
+| Write keyword queries for a task, Formed Prompt (`write-keyword-queries-for-a-task:formed_prompt`) | none | none | none | none | no |
+| Write search queries for a task, Formed Prompt (`write-search-queries-for-a-task:formed_prompt`) | none | none | none | none | no |
 | Write the response, Cited Results (`write-the-response:cited_results`) | none | none | none | none | no |
 | Write the response, Model Synthesis (`write-the-response:model_synthesis`) | none | none | none | none | no |
+| Write through MCP, MCP Operation Writer (`write-through-mcp:mcp`) | none | none | `mcp` via extra `mcp` | none | no |
 
 ### External services and accounts
 
@@ -262,4 +286,5 @@ at the repository root.
 | OpenAlex | `OPENALEX_API_KEY` | works | works with no key; a free key gives 10 times the keyless daily budget (each free account gets $1 a day, key works once its email is verified) | 10 requests per second with no key, 30 with a free key; semantic search 1 request per second; the daily budget resets at midnight UTC | [sign up](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication), [docs](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication), [pricing](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication) | 2026-10-31 |
 | Serper | `SERPER_API_KEY` | needs the key | 2,500 free queries on signup, no credit card required | not stated here | [sign up](https://serper.dev/), [docs](https://serper.dev/), [pricing](https://serper.dev/) | 2026-10-31 |
 | Tavily | `TAVILY_API_KEY` or `WEB_SEARCH_API_KEY` | needs the key | 1,000 free API credits every month | not stated here | [sign up](https://app.tavily.com/), [docs](https://docs.tavily.com/), [pricing](https://docs.tavily.com/documentation/api-credits) | 2026-10-31 |
+| Voyage AI | `VOYAGE_API_KEY` | needs the key | new accounts get 200 million free tokens on the voyage-4 family; older models get none | not stated here | [sign up](https://dashboard.voyageai.com/), [docs](https://docs.voyageai.com/), [pricing](https://docs.voyageai.com/docs/pricing) | 2026-10-31 |
 <!-- requirements:end -->

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [The Self](../../README.md) > Me
 
 This sub-intent is an implementation of the solution `verify-system-integrity` of its parent intent [`self`](../../README.md).
 
-Opportunities: A measure improved once reaches every metric that applies it, and a measure that many metrics apply can be found by what it measures. A request that acts on accounts, records or outside services can be measured end to end in a built world with no real system touched.
+**Opportunities:** A measure improved once reaches every metric that applies it, and a measure that many metrics apply can be found by what it measures. A request that acts on accounts, records or outside services can be measured end to end in a built world with no real system touched.
+
+**Description:** The measuring solutions the hub applies. The hub's measuring hierarchy, mirroring ESOI's Measuring Solutions: it adopts from ESOI each measuring solution that a metric of the hub applies, keeping the ESOI id as the local id, and holds the measuring solutions the hub defines for itself (Built World). The hub's other measuring solutions stay with the runtime parts whose code they are (Response Quality with its model judge and claim-support check, Decision Check) and are named here as the solutions this hierarchy uses.
+
+**Advantages:** Every measure of the hub is found in one place, one definition per way of measuring, with each metric's own answers beside it in the metric's parameters.
+
+**Disadvantages:** Response Quality and Decision Check guard answers at run time as well, so their records stay beside their code in Critical Thinking and this hierarchy refers to them instead of holding them.
+
+**Artifacts:** [hubofhubs/self/integrity/measuring_methods/](.)
 
 ## How the solutions fit together
 
@@ -30,83 +38,84 @@ parent_confirmation()
 when_metrics_are_run()
 measure_measurement_quality()
 case_changes, case_reply = build_a_world_for_a_request_to_act_on(implementation, case_state=case_state, earlier_turns=earlier_turns, expected_changes=expected_changes, forbidden_changes=forbidden_changes, recorded_services=recorded_services, fixed_day=fixed_day)
+measure_likelihood_calibration()
 ```
 
 ## Solutions
 
-### [measurement-harness](SPECS.md#measurement-harness) (`measurement-harness`)
+### [measurement-harness](SPECS.md#measurement-harness) ([`measurement-harness`](SPECS.md#measurement-harness))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [scripted-check](SPECS.md#scripted-check) (`scripted-check`)
+### [scripted-check](SPECS.md#scripted-check) ([`scripted-check`](SPECS.md#scripted-check))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [labelled-answer-check](SPECS.md#labelled-answer-check) (`labelled-answer-check`)
+### [labelled-answer-check](SPECS.md#labelled-answer-check) ([`labelled-answer-check`](SPECS.md#labelled-answer-check))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [reference-set-check](SPECS.md#reference-set-check) (`reference-set-check`)
+### [reference-set-check](SPECS.md#reference-set-check) ([`reference-set-check`](SPECS.md#reference-set-check))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [resource-metering](SPECS.md#resource-metering) (`resource-metering`)
+### [resource-metering](SPECS.md#resource-metering) ([`resource-metering`](SPECS.md#resource-metering))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [real-use-replay](SPECS.md#real-use-replay) (`real-use-replay`)
+### [real-use-replay](SPECS.md#real-use-replay) ([`real-use-replay`](SPECS.md#real-use-replay))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [outcome-observation](SPECS.md#outcome-observation) (`outcome-observation`)
+### [outcome-observation](SPECS.md#outcome-observation) ([`outcome-observation`](SPECS.md#outcome-observation))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [second-reading](SPECS.md#second-reading) (`second-reading`)
+### [second-reading](SPECS.md#second-reading) ([`second-reading`](SPECS.md#second-reading))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [public-evidence](SPECS.md#public-evidence) (`public-evidence`)
+### [public-evidence](SPECS.md#public-evidence) ([`public-evidence`](SPECS.md#public-evidence))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [parent-confirmation](SPECS.md#parent-confirmation) (`parent-confirmation`)
+### [parent-confirmation](SPECS.md#parent-confirmation) ([`parent-confirmation`](SPECS.md#parent-confirmation))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [when-metrics-are-run](SPECS.md#when-metrics-are-run) (`when-metrics-are-run`)
+### [when-metrics-are-run](SPECS.md#when-metrics-are-run) ([`when-metrics-are-run`](SPECS.md#when-metrics-are-run))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [measure-measurement-quality](SPECS.md#measure-measurement-quality) (`measure-measurement-quality`)
+### [measure-measurement-quality](SPECS.md#measure-measurement-quality) ([`measure-measurement-quality`](SPECS.md#measure-measurement-quality))
 
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
 
-### [Build a world for a request to act on](SPECS.md#build-a-world-for-a-request-to-act-on) (`build-a-world-for-a-request-to-act-on`)
+### [Build a world for a request to act on](SPECS.md#build-a-world-for-a-request-to-act-on) ([`build-a-world-for-a-request-to-act-on`](SPECS.md#build-a-world-for-a-request-to-act-on))
 
 **Purpose:** Build the accounts, records and outside services a request acts on and run the request end to end in them.
 
@@ -123,7 +132,7 @@ case_changes, case_reply = build_a_world_for_a_request_to_act_on(implementation,
   - **[Changes that match the request](built_world/SPECS.md#hideal-what-changed-is-what-was-meant):** What a request did is what changed in the world it acted on, and a measurement reads the change and not the claim.
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
-- **Selected implementation:** **The Built World:** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
+- **Selected implementation:** **[The Built World](built_world/README.md):** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-build-a-world-for-a-request-to-act-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -131,6 +140,12 @@ case_changes, case_reply = build_a_world_for_a_request_to_act_on(implementation,
       - **Parameters:** Draft, no cases or runs yet. Intended pass rule: what a request changes in the world built for it matches what must change and nothing that must not.
     - **[scripted-check](SPECS.md#scripted-check)**
       - **Parameters:** Promise: the changes the built state shows equal the expected changes and include no forbidden change. No scripts are written yet. A request that needs a real outside system is measured only against recorded responses.
+
+### [Measure likelihood calibration](SPECS.md#measure-likelihood-calibration) ([`measure-likelihood-calibration`](SPECS.md#measure-likelihood-calibration))
+
+- **Used by:** [Verify system integrity](../README.md)
+- **Entry call:** No entry declared
+- **Selected implementation:** None selected
 
 ## One level below
 
@@ -149,6 +164,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[parent-confirmation](SPECS.md#parent-confirmation)**
 - **[when-metrics-are-run](SPECS.md#when-metrics-are-run)**
 - **[measure-measurement-quality](SPECS.md#measure-measurement-quality)**
+- **[Measure likelihood calibration](SPECS.md#measure-likelihood-calibration)**
 
 ## Solutions from a library
 
@@ -164,6 +180,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - [Confirm against the parent metric](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`parent-confirmation`): Checks the leading implementations of a part against the whole it serves, because the part's own measure can rank them differently from the whole. Adopted from the library `esoi`.
 - [Run metrics when they can change a decision](../../../../../evolvable-structure/implementations/python/esoi/optimization/README.md) (`when-metrics-are-run`): Measures only where what may be learned is worth more than the cost, so a measurement that cannot change a decision is declined: one whose outcome is already known, one of an implementation that cannot surpass a result already kept, or one that others have measured well enough. Adopted from the library `esoi`.
 - [Measure measurement quality](../../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/README.md) (`measure-measurement-quality`): A measure is relied on only as far as its result shows whether the solution it measures fulfils its role, and that can be judged from the measure's written specification before anyone runs it. Adopted from the library `esoi`.
+- [Measure likelihood calibration](../../../../../evolvable-structure/implementations/python/esoi/optimization/provide_measuring_solutions/measuring/metric_refinement/measurement-quality/likelihood_calibration/README.md) (`measure-likelihood-calibration`): Scores a metric's results against what later happened, so an owner can tell whether a result of 0.75 really is a three in four chance. Adopted from the library `esoi`.
 
 ## Specification files
 

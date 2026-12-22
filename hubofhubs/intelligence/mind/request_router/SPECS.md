@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=b6ce87c2 approach=e81c99f1 purpose=9e28e3e1 description=4e01832e out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=7912b429 effects=dfca2bc2 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
+<!-- esoi-base: name=b6ce87c2 approach=e81c99f1 purpose=9e28e3e1 description=4e01832e out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
 
 > Chosen now: [One Cheap Classifier Call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
@@ -91,7 +91,7 @@
 - mind_view (optionally, the view of what the Mind can already see)
 
 **Outputs:**
-- path (the path: no_action, direct_reply, quick_operation, account_read, quest_docs, web_search, external_environment, ask_first or decline)
+- path (the path: no_action, direct_reply, quick_operation, account_read, product_docs, web_search, external_environment, ask_first or decline)
 - coarse_route (the coarse route it implies: information, act, draft or clarify)
 - reason (a one sentence reason)
 

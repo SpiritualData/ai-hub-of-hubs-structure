@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Declare 
 
 Part of [The Body](../README.md)
 
-## [Declare and read request sources](README.md) (`declare-and-read-request-sources`)
+## [Declare and read request sources](README.md) ([`declare-and-read-request-sources`](SPECS.md#declare-and-read-request-sources))
 
 **Approach:** Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
 
@@ -30,6 +30,10 @@ Part of [The Body](../README.md)
 - Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 105 more
 
 ### Top implementations of Declare and read request sources
+
+| Implementation | Result | In use |
+|---|---|---|
+| Folder of Queued Requests (`folder_queue`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

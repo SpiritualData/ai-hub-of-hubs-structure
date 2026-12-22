@@ -8,9 +8,9 @@
 
 ### ground-conversations-in-structure
 
-<!-- esoi-base: name=37f3f36c approach=7d10dea7 purpose=db9acd71 description=c100852f out_of_scope=012de72d measures_of_success=364658a8 milestones=9c2ad6b6 parameters=903ea500 inputs=7d249245 outputs=eb1152ae effects=3f566718 usage_notes=61fefb9d application_question=213fbe0b problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 milestones_sentence=bdf048c8 -->
+<!-- esoi-base: name=37f3f36c approach=7d10dea7 purpose=db9acd71 description=c100852f out_of_scope=012de72d measures_of_success=364658a8 milestones=9c2ad6b6 parameters=903ea500 inputs=12936f61 outputs=eb1152ae effects=3f566718 usage_notes=6fe51eb9 application_question=213fbe0b problem_ids=f9ad9988 ideal_ids=ae8b2816 metric_ids=c6bb7088 implementations=2206cf27 interface_name=2b749fef selected=5dc593a4 authoritative_metric_id=c6bb7088 milestones_sentence=bdf048c8 -->
 
-> Chosen now: [Structure Move](#ground-conversations-in-structurestructure_move) (it is the one selected and the metric determines it best, 36 of 36 cases).
+> Chosen now: [Structure Move](#ground-conversations-in-structurestructure_move) (it is the one selected and it leads the metric, 36 of 36 cases).
 
 **Name:** Ground conversations in structure
 
@@ -34,7 +34,7 @@
 - move (the move: none, frame, compare, review or focus)
 - records (the records held as {table: {id: row}})
 - relevant_solution_ids (the relevant solution ids)
-- draft_pieces (the caller's draft of the missing pieces)
+- draft_pieces (the caller's draft of the missing pieces: solution_name, alternatives, metric, milestone, and the problem and ideal a new solution is there for)
 - declined_offers (the offers declined before)
 - own_solutions (the solutions held as the person's own)
 
@@ -45,7 +45,7 @@
 
 **Effects:** decides_only (none: it only decides; an accepted offer is applied by ESOI Application)
 
-**Usage notes:** Construct an arm and call `decide(turn)`. A reply is written from the block, and the same block is what a screen shows. Existing records are never edited: a held solution gets no milestone, and a declined offer key is not made again. The words a reply uses are in `terms.py`; the advisory judged checks of a reply are in `advisory.py` and are not part of the metric.
+**Usage notes:** Construct an arm and call `decide(turn)`. A reply is written from the block, and the same block is what a screen shows. Existing records are never edited: a held solution gets no milestone, and a declined offer key is not made again. A new solution is offered with its problem and ideal only when the records hold none of that kind; an addition that hangs on a record of the same batch names it by `solution_key`, `problem_key` or `ideal_key`, and the caller fills in the id once that record exists. The words a reply uses are in `terms.py`; the advisory judged checks of a reply are in `advisory.py` and are not part of the metric.
 
 **Application question:** What are you trying to get clear on, and what solutions of your own should the reply build on?
 
@@ -116,7 +116,7 @@
 
 ### Metric for Ground conversations in structure
 
-<!-- esoi-base: purpose=963248b1 limitations=13fd8892 cascading_conditionals=d0d53fab formula=debea65d cascading_conditionals_when=ad1bda31 solution_ids=b37f4c60 measuring_solution_ids=01e87353 ideal_ids=ae8b2816 command=65ab2c3a parent_metric_ids=22b78ed3 -->
+<!-- esoi-base: purpose=cb4389c1 limitations=13fd8892 cascading_conditionals=d0d53fab formula=debea65d cascading_conditionals_when=ad1bda31 solution_ids=b37f4c60 measuring_solution_ids=01e87353 ideal_ids=ae8b2816 command=65ab2c3a parent_metric_ids=22b78ed3 -->
 
 **Metric id:** metric-structure-in-conversation · **Measures:** [ground-conversations-in-structure](#ground-conversations-in-structure)
 
@@ -130,7 +130,7 @@
 > - **real-use-replay** ([real-use-replay](../../../self/integrity/measuring_methods/SPECS.md#real-use-replay))
 > - **resource-metering** ([resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering))
 
-**Purpose:** Thirty-six written cases (evaluation/structure_in_conversation/build_cases.py) over neutral records, scored on the structured fields a turn emits and never on prose: six plain turns, four frames over bare records, three over held structure, two with nothing missing, three comparisons, five reviews, three focus turns, two declined offers, two held solutions and six over a quest that holds several solutions (the matched one keeps its own problem, ideal, metric with its value and milestone and gets no second metric; when none fits a new solution is proposed). One number: the share of cases whose move, parts, held or proposed state of each part, alternatives held and new, metric value shown, offer pieces and number of edits all equal what is expected. Weights are fixed before any arm is scored: every case counts once, and the share by kind shows where an arm is weak. Two advisory judged checks (the six terms used consistently, and the reply standing on its own for a newcomer) are built beside the arm and kept apart from this number. Cannot see: The cases are written, and the move is given to the arm as the planner would emit it, so the number does not measure whether the move was classified right; that is measured on real turns by a replay. A name match decides that an alternative is already held. The judged checks share a model's bias and no real newcomer has read the replies.
+**Purpose:** Thirty-nine written cases (evaluation/structure_in_conversation/build_cases.py) over neutral records, scored on the structured fields a turn emits and never on prose: six plain turns, four frames over bare records, three over held structure, two with nothing missing, three comparisons, five reviews, three focus turns, two declined offers, two held solutions, three on the problem and ideal a new solution is there for (offered when none is held, never beside held ones, never for a held solution) and six over a quest that holds several solutions (the matched one keeps its own problem, ideal, metric with its value and milestone and gets no second metric; when none fits a new solution is proposed). One number: the share of cases whose move, parts, held or proposed state of each part, alternatives held and new, metric value shown, offer pieces and number of edits all equal what is expected. Weights are fixed before any arm is scored: every case counts once, and the share by kind shows where an arm is weak. Two advisory judged checks (the six terms used consistently, and the reply standing on its own for a newcomer) are built beside the arm and kept apart from this number. Cannot see: The cases are written, and the move is given to the arm as the planner would emit it, so the number does not measure whether the move was classified right; that is measured on real turns by a replay. A name match decides that an alternative is already held. The judged checks share a model's bias and no real newcomer has read the replies.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 

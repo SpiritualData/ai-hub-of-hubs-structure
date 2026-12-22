@@ -4,7 +4,7 @@
 
 Breadcrumb: Top
 
-Opportunities: Any product that needs an AI grounded in a person's or a team's own goals can start from the assembled whole, and a production consumer is the hardest test of the assembly. A method that needs judgement gets its intelligence here once, for every project that uses the method.
+**Opportunities:** Any product that needs an AI grounded in a person's or a team's own goals can start from the assembled whole, and a production consumer is the hardest test of the assembly. A method that needs judgement gets its intelligence here once, for every project that uses the method.
 
 ## How the solutions fit together
 
@@ -74,7 +74,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 
 ## Solutions
 
-### [Bring in the outside world](../hubofhubs/README.md) (`bring-in-the-outside-world`)
+### [Bring in the outside world](../hubofhubs/README.md) ([`bring-in-the-outside-world`](../hubofhubs/SPECS.md#bring-in-the-outside-world))
 
 **Purpose:** Bring in what is outside the system and let the AI act on it through the best available tool.
 
@@ -95,14 +95,14 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Uses:** [Send model calls through one path](../hubofhubs/world/SPECS.md#send-model-calls-through-one-path), [Bring in public science](../hubofhubs/world/SPECS.md#bring-in-public-science), [Use the best tool of each category](../hubofhubs/world/SPECS.md#use-the-best-tool-of-each-category), [Keep recommendations current](../hubofhubs/world/learning/README.md), [Report research freshness](../hubofhubs/world/learning/research_freshness_reader/README.md)
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("bring-in-the-outside-world", 'latest Rust version')`
-- **Selected implementation:** **The World:** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+- **Selected implementation:** **[The World](../hubofhubs/world/README.md):** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](../hubofhubs/self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Run the parts as one whole](../hubofhubs/README.md) (`run-the-parts-as-one-whole`)
+### [Run the parts as one whole](../hubofhubs/README.md) ([`run-the-parts-as-one-whole`](../hubofhubs/SPECS.md#run-the-parts-as-one-whole))
 
 **Purpose:** Keep every part working as one whole for one request.
 
@@ -122,7 +122,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
   - **[Every part earns its place in the whole](../hubofhubs/SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - **Uses:** [Fit the hub to a system](../hubofhubs/README.md), [Align with the people served](../hubofhubs/README.md), [Turn a request into a response](../hubofhubs/README.md), [Bring in the outside world](../hubofhubs/README.md), [Assemble the whole hub](../hubofhubs/self/assembler/README.md), [Verify system integrity](../hubofhubs/self/integrity/README.md), [Define each part's role](../hubofhubs/self/role_understanding/README.md)
 - **Entry call:** `hubofhubs.run("run-the-parts-as-one-whole", ...)`
-- **Selected implementation:** **The Self:** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
+- **Selected implementation:** **[The Self](../hubofhubs/self/README.md):** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (scripted-check, 0.25), (judge-response-quality, 0.25)]
   - **Measured by:**
@@ -144,7 +144,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
     - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../hubofhubs/self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Fit the hub to a system](../hubofhubs/README.md) (`fit-the-hub-to-a-system`)
+### [Fit the hub to a system](../hubofhubs/README.md) ([`fit-the-hub-to-a-system`](../hubofhubs/SPECS.md#fit-the-hub-to-a-system))
 
 **Purpose:** Fit the hub to one particular system from that system's own declarations.
 
@@ -159,17 +159,17 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Ideals:**
   - **[Swappable parts](../hubofhubs/SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Generic and thin](../hubofhubs/SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Match requests to labeled examples](../hubofhubs/body/example_matching/README.md), [Make integrations accessible to the AI](../hubofhubs/body/hands/README.md), [Declare and read request sources](../hubofhubs/body/intake_sources/README.md), [Give the AI a system's internal context](../hubofhubs/body/internal_context/README.md), [Answer requests with practiced operations](../hubofhubs/body/muscle_memory/README.md), [Store and find cards](../hubofhubs/body/internal_context/card_store/README.md)
+- **Uses:** [Match requests to labeled examples](../hubofhubs/body/example_matching/README.md), [Make integrations accessible to the AI](../hubofhubs/body/hands/README.md), [Declare and read request sources](../hubofhubs/body/intake_sources/README.md), [Give the AI a system's internal context](../hubofhubs/body/internal_context/README.md), [Answer requests with practiced operations](../hubofhubs/body/muscle_memory/README.md), [Store and find cards](../hubofhubs/body/internal_context/card_store/README.md), [Index by meaning](../hubofhubs/body/internal_context/card_store/README.md)
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("fit-the-hub-to-a-system", '')`
-- **Selected implementation:** **The Body:** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
+- **Selected implementation:** **[The Body](../hubofhubs/body/README.md):** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Turn a request into a response](../hubofhubs/README.md) (`turn-a-request-into-a-response`)
+### [Turn a request into a response](../hubofhubs/README.md) ([`turn-a-request-into-a-response`](../hubofhubs/SPECS.md#turn-a-request-into-a-response))
 
 **Purpose:** Turn one request and what is known into a response that meets its goal.
 
@@ -187,14 +187,14 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Uses:** [Decide when to ask a person](../hubofhubs/consciousness/judgment_calls/README.md), [Prioritize what competes for attention](../hubofhubs/consciousness/prioritization/README.md), [Think critically about a request](../hubofhubs/intelligence/SPECS.md#think-critically-about-a-request), [Prepare information for the Mind](../hubofhubs/intelligence/SPECS.md#prepare-information-for-the-mind), [Plan and respond to a request](../hubofhubs/intelligence/SPECS.md#plan-and-respond-to-a-request), [Keep working toward what matters beyond the request](../hubofhubs/intelligence/SPECS.md#keep-working-toward-what-matters-beyond-the-request), [Signal risks before risky steps](../hubofhubs/intelligence/nervous_system/README.md), [Start standing work when due](../hubofhubs/intelligence/proactivity/README.md), [Watch the structure](../hubofhubs/intelligence/nervous_system/structure_watch/README.md)
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("turn-a-request-into-a-response", ...)`
-- **Selected implementation:** **Intelligence:** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+- **Selected implementation:** **[Intelligence](../hubofhubs/intelligence/README.md):** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#reference-set-check)**
 
-### [Align with the people served](../hubofhubs/README.md) (`align-with-the-people-served`)
+### [Align with the people served](../hubofhubs/README.md) ([`align-with-the-people-served`](../hubofhubs/SPECS.md#align-with-the-people-served))
 
 **Purpose:** Keep the system aligned with the humans and policies it works for.
 
@@ -211,7 +211,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Uses:** [Apply changes to ESOI specifications](../hubofhubs/intelligence/critical_thinking/esoi_application/README.md), [Choose who answers a pending input](../hubofhubs/consciousness/ai_session_experience/who_answers/README.md), [Work with the AI during a session](../hubofhubs/consciousness/SPECS.md#work-with-the-ai-during-a-session), [Carry an ask to a person and the answer back](../hubofhubs/consciousness/asks_and_answers/README.md), [Learn from feedback](../hubofhubs/consciousness/feedback_learning/README.md), [Decide when to ask a person](../hubofhubs/consciousness/judgment_calls/README.md), [Prioritize what competes for attention](../hubofhubs/consciousness/prioritization/README.md), [Act as a representative](../hubofhubs/consciousness/representatives/README.md), [Take in requests once](../hubofhubs/consciousness/request_intake/README.md), [Simulate people for measurement](../hubofhubs/consciousness/simulated_people/README.md)
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("align-with-the-people-served", '')`
-- **Selected implementation:** **Consciousness:** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
+- **Selected implementation:** **[Consciousness](../hubofhubs/consciousness/README.md):** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**

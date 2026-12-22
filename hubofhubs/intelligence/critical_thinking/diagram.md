@@ -9,10 +9,12 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
-    s1["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
-    s2["Keep milestones measurable<br/>(keep-milestones-measurable)"]
-    s3["Judge response quality<br/>(judge-response-quality)"]
-    s0 -->|"outcome, result, calls_used, agreement, findings"| s2
+    s1["Judge a claim against evidence<br/>(judge-a-claim-against-evidence)"]
+    s2["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
+    s3["Keep milestones measurable<br/>(keep-milestones-measurable)"]
+    s4["Judge response quality<br/>(judge-response-quality)"]
     s0 -->|"outcome, result, calls_used, agreement, findings"| s3
-    s1 -->|"change_made, pending_approval, refusal_reason"| s2
+    s0 -->|"outcome, result, calls_used, agreement, findings"| s4
+    s1 -->|"failing"| s0
+    s2 -->|"change_made, pending_approval, refusal_reason"| s3
 ```

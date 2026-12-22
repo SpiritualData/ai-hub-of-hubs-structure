@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Give the
 
 Part of [The Body](../README.md)
 
-## [Give the AI a system's internal context](README.md) (`give-the-ai-a-systems-internal-context`)
+## [Give the AI a system's internal context](README.md) ([`give-the-ai-a-systems-internal-context`](SPECS.md#give-the-ai-a-systems-internal-context))
 
 **Approach:** Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
 
@@ -27,9 +27,13 @@ Part of [The Body](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 93 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 105 more
 
 ### Top implementations of Give the AI a system's internal context
+
+| Implementation | Result | In use |
+|---|---|---|
+| Declared Sources, Cards Kept and Built from Files (`composition`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
@@ -39,6 +43,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 ## One level below
 
 - **[Store and find cards](card_store/README.md)** (solution with implementations): Keep cards and find them again.
+- **[Index by meaning](card_store/README.md)** (solution with implementations): Helps a person or a run find the card or note they need by meaning, including when they ask in different words.
 
 ## Diagram
 
@@ -65,7 +70,6 @@ flowchart LR
 
 - Up: [hubofhubs](../../README.md)
 - Intent: [The Body](../README.md)
-- Down: [hubofhubs/body/internal_context/card_store](card_store/README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

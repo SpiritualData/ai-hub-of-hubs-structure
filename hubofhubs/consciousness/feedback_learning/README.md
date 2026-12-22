@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > Lea
 
 Part of [Consciousness](../README.md)
 
-## [Learn from feedback](README.md) (`learn-from-feedback`)
+## [Learn from feedback](README.md) ([`learn-from-feedback`](SPECS.md#learn-from-feedback))
 
 **Approach:** Recognise a mistake in what a person says, changes or does next, find the specification that allowed it, and propose what would have prevented it, in words that carry nothing private.
 
@@ -48,7 +48,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 |---|---|---|---|---|---|
 | **[Kept Note](SPECS.md#learn-from-feedbackkept_note)** | `learn-from-feedback:kept_note` | Keeps the feedback text as a note for the next reply: the common way, which changes the next answer and proposes no edit, so the person gives the correction again once the note is gone. | [`propose.py`](propose.py) |  | none |
 | **[Scoped Record Edit](SPECS.md#learn-from-feedbackscoped_record_edit)** | `learn-from-feedback:scoped_record_edit` | A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would change behaviour for someone on a misreading. A turn reported as handled badly (structured signals: unmet goal, error, empty reply, work pushed back to the person, unhappy follow-up) becomes one proposed new case for a dataset of badly handled inputs, for a person to prioritise. | [`propose.py`](propose.py) | selected | none |
-| **[Correction Recognised and Traced](SPECS.md#learn-from-feedbackrecognised_correction)** | `learn-from-feedback:recognised_correction` | A fast model decides whether a person's message or edit corrects the work it answers and states the correction in one sentence. Relevant Solutions names the specifications the work rested on, and the proposal names the one that allowed the mistake, the improvement to it and the knowledge item to keep. | [`recognised_correction.py`](recognised_correction.py) |  | [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path) |
+| **[Correction Recognised and Traced](SPECS.md#learn-from-feedbackrecognised_correction)** | `learn-from-feedback:recognised_correction` | A fast model decides whether a person's message or edit corrects the work it answers and states the correction in one sentence. Relevant Solutions names the specifications the work rested on, and the proposal names the one that allowed the mistake, the improvement to it, worded from the person's own words and adding nothing they did not say, and the knowledge item to keep. | [`recognised_correction.py`](recognised_correction.py) |  | [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path) |
 | **[File-Backed Feedback Ledger](SPECS.md#learn-from-feedbackledger)** | `learn-from-feedback:ledger` | Keeps every tracked item in one small JSON document beside the lane's state, locked across threads and processes and written atomically, with a state machine of open, in progress, partially applied, needs reapplying and done. It exposes a two-method store seam so another store can replace the file, and offers standing rules to a guidance writer. | [`feedback_ledger.py`](feedback_ledger.py) |  | none |
 
 ## Metrics

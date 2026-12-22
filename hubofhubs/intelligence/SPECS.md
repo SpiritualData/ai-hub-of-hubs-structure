@@ -157,7 +157,7 @@
 
 ### hideal-context-needed-and-little-else
 
-<!-- esoi-base: name=672e722f principle=0b65e6f7 state_description=63ebd1c2 hints_of_measurement=ebd79235 problem_ids=33d1a5dd solution_ids=4b1a5d27 parent_ideal_ids=f52f1be1 -->
+<!-- esoi-base: name=672e722f principle=0b65e6f7 state_description=63ebd1c2 hints_of_measurement=ebd79235 problem_ids=33d1a5dd solution_ids=c5f550de parent_ideal_ids=f52f1be1 -->
 
 **Name:** The context a task needs, and little else
 
@@ -175,6 +175,11 @@
 - [turn-a-request-into-a-response](../SPECS.md#turn-a-request-into-a-response) (Turn a request into a response)
 - [retrieve-context-within-a-token-budget](subconscious/context_retriever/SPECS.md#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
 - [surface-useful-information-unasked](subconscious/intuition/SPECS.md#surface-useful-information-unasked) (Surface useful information unasked)
+- [write-search-queries-for-a-task](subconscious/context_retriever/SPECS.md#write-search-queries-for-a-task) (Write search queries for a task)
+- [write-keyword-queries-for-a-task](subconscious/context_retriever/SPECS.md#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+- [choose-relevant-candidates-for-a-task](subconscious/context_retriever/SPECS.md#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](subconscious/context_retriever/SPECS.md#describe-what-a-task-touches) (Describe what a task touches)
+- [find-what-records-say-about-a-need](subconscious/context_retriever/SPECS.md#find-what-records-say-about-a-need) (Find what records say about a need)
 
 **Parent ideal ids:**
 - [HI4](../SPECS.md#hi4) (Swappable parts)

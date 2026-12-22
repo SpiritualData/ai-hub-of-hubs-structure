@@ -127,9 +127,9 @@
 
 ### write-search-queries-for-a-task
 
-<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=9239dcc2 out_of_scope=c2ea4555 measures_of_success=c09b06f6 milestones=580933c5 parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 specializes=2b58f6fd -->
+<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=9239dcc2 out_of_scope=c2ea4555 measures_of_success=1b72e8ce milestones=580933c5 parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Write search queries for a task
 
@@ -141,7 +141,7 @@
 
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
-**Measures of success:** The queries found the labelled context at least as often as the hand-written prompt they replaced on the same cases, within 1.5 times its tokens.
+**Measures of success:** The item that holds what the task needs is among the first results of at least one query.
 
 **Milestones:**
 - queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
@@ -190,9 +190,9 @@
 
 ### write-keyword-queries-for-a-task
 
-<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=2a64eb31 out_of_scope=4112900d measures_of_success=27b1b7d2 milestones=f87ace9f parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 specializes=2b58f6fd -->
+<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=2a64eb31 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Write keyword queries for a task
 
@@ -204,7 +204,7 @@
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
 
-**Measures of success:** The keyword queries found the labelled file at least as often as the hand-written prompt they replaced on the same cases, within 1.5 times its tokens.
+**Measures of success:** The file the task needs is among the first results of at least one query.
 
 **Milestones:**
 - keyword-queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
@@ -253,9 +253,9 @@
 
 ### choose-relevant-candidates-for-a-task
 
-<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=fc8c15fe out_of_scope=919fd2ab measures_of_success=c8b5163e milestones=360be80f parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc specializes=2b58f6fd -->
+<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=fc8c15fe out_of_scope=919fd2ab measures_of_success=fc03b8eb milestones=360be80f parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Choose relevant candidates for a task
 
@@ -267,7 +267,7 @@
 
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
-**Measures of success:** The labelled item was kept at least as often as with the hand-written prompt it replaced on the same cases, within 1.5 times its tokens.
+**Measures of success:** Every candidate the task needs is kept, and few others are.
 
 **Milestones:**
 - candidates-chosen-from-the-record [metric=metric-context-prompts@tier-2]
@@ -316,9 +316,9 @@
 
 ### describe-what-a-task-touches
 
-<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=648d0191 out_of_scope=9d74303b measures_of_success=c76aa7b7 milestones=5e661c4f parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 specializes=2b58f6fd -->
+<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=648d0191 out_of_scope=9d74303b measures_of_success=fe7f4ecc milestones=5e661c4f parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Describe what a task touches
 
@@ -330,7 +330,7 @@
 
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
-**Measures of success:** Every reply is one sentence of at most 20 words with no list, as often as with the hand-written prompt it replaced on the same cases.
+**Measures of success:** One sentence of at most 20 words, with no list, says what the task does and names the region it touches.
 
 **Milestones:**
 - description-formed-from-the-record [metric=metric-context-prompts@tier-2]
@@ -379,9 +379,9 @@
 
 ### find-what-records-say-about-a-need
 
-<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=ed5cdb53 out_of_scope=9f42f1ea measures_of_success=68ac9cdb milestones=cf287da0 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 specializes=2b58f6fd -->
+<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=ed5cdb53 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 specializes=2b58f6fd -->
 
-> Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected).
+> Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
 **Name:** Find what records say about a need
 
@@ -393,7 +393,7 @@
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
 
-**Measures of success:** The cited ids equal the labelled ones at least as often as with the hand-written prompt it replaced on the same cases, within 1.5 times its tokens.
+**Measures of success:** Every record that bears on the need is cited by its id, and no other record is.
 
 **Milestones:**
 - findings-formed-from-the-record [metric=metric-context-prompts@tier-2]

@@ -43,7 +43,7 @@
 
 <!-- esoi-base: name=8a3a0dc2 implementations=6ebc3937 adopts=c3568d42 -->
 
-> No implementation is selected yet.
+> Chosen now: [Model Judge of Applicability](#measure-solution-applicabilitymodel_judge) (it is the one selected).
 
 **Name:** Measure solution applicability
 

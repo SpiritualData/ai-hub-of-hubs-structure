@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The 
 
 This sub-intent is an implementation of the solution `plan-and-respond-to-a-request` of its parent intent [`intelligence`](../README.md).
 
-Opportunities: What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
+**Opportunities:** What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
+
+**Description:** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.
+
+**Advantages:** The flow is real code and reports what has no arm.
+
+**Disadvantages:** Every part but the flow has no arm yet, so no response is written by it.
+
+**Artifacts:** [hubofhubs/intelligence/mind/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -63,7 +71,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 ## Solutions
 
-### [Merge context into one view](context_intake/README.md) (`merge-context-into-one-view`)
+### [Merge context into one view](context_intake/README.md) ([`merge-context-into-one-view`](context_intake/SPECS.md#merge-context-into-one-view))
 
 **Purpose:** Give the Planner one view of what is known for a request, whatever its source.
 
@@ -87,7 +95,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Delegate work with its authority](delegation/README.md) (`delegate-work-with-its-authority`)
+### [Delegate work with its authority](delegation/README.md) ([`delegate-work-with-its-authority`](delegation/SPECS.md#delegate-work-with-its-authority))
 
 **Purpose:** Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
 
@@ -111,7 +119,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Gate a piece before it is handed on](delegation/README.md) (`gate-a-piece-before-it-is-handed-on`)
+### [Gate a piece before it is handed on](delegation/README.md) ([`gate-a-piece-before-it-is-handed-on`](delegation/SPECS.md#gate-a-piece-before-it-is-handed-on))
 
 **Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
 
@@ -136,7 +144,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Plan a request into pieces](planner/README.md) (`plan-a-request-into-pieces`)
+### [Plan a request into pieces](planner/README.md) ([`plan-a-request-into-pieces`](planner/SPECS.md#plan-a-request-into-pieces))
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 
@@ -160,7 +168,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
 
-### [Replan the pieces that did not deliver](planner/README.md) (`replan-the-pieces-that-did-not-deliver`)
+### [Replan the pieces that did not deliver](planner/README.md) ([`replan-the-pieces-that-did-not-deliver`](planner/SPECS.md#replan-the-pieces-that-did-not-deliver))
 
 **Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 
@@ -185,7 +193,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Resolve a reference](reference_resolver/README.md) (`resolve-a-reference`)
+### [Resolve a reference](reference_resolver/README.md) ([`resolve-a-reference`](reference_resolver/SPECS.md#resolve-a-reference))
 
 **Purpose:** Tie a phrase to the thing it names only when it is that thing.
 
@@ -211,7 +219,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[parent-confirmation](../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Route a request](request_router/README.md) (`route-a-request`)
+### [Route a request](request_router/README.md) ([`route-a-request`](request_router/SPECS.md#route-a-request))
 
 **Purpose:** Understand what a request asks for before the system answers, acts or writes, in one place.
 
@@ -237,7 +245,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
     - **[parent-confirmation](../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
-### [Write the response](response_writer/README.md) (`write-the-response`)
+### [Write the response](response_writer/README.md) ([`write-the-response`](response_writer/SPECS.md#write-the-response))
 
 **Purpose:** Write what the Mind outputs for its reader.
 

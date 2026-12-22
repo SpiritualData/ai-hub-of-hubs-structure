@@ -36,7 +36,7 @@
 
 ### hprob-system-context-not-declared
 
-<!-- esoi-base: name=34b3469a description=6047c92d who_has_it=ea9fbb6c significance=4c84a12f impediment=71cfd6ec workarounds=bcc2f7e1 solution_ids=0e57ab19 ideal_ids=ab2a0581 parent_problem_ids=64e5f6f4 -->
+<!-- esoi-base: name=34b3469a description=6047c92d who_has_it=ea9fbb6c significance=4c84a12f impediment=71cfd6ec workarounds=bcc2f7e1 solution_ids=fa1e0289 ideal_ids=ab2a0581 parent_problem_ids=64e5f6f4 -->
 
 **Name:** System context not declared
 
@@ -54,6 +54,7 @@
 - [give-the-ai-a-systems-internal-context](internal_context/SPECS.md#give-the-ai-a-systems-internal-context) (Give the AI a system's internal context)
 - [store-and-find-cards](internal_context/card_store/SPECS.md#store-and-find-cards) (Store and find cards)
 - [declare-and-read-request-sources](intake_sources/SPECS.md#declare-and-read-request-sources) (Declare and read request sources)
+- [index-by-meaning](internal_context/card_store/SPECS.md#index-by-meaning) (Index by meaning)
 
 **Ideal ids:**
 - [hideal-a-system-offers-its-own-context](#hideal-a-system-offers-its-own-context) (A system offers its own context)

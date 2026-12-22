@@ -66,7 +66,7 @@
 
 ### hprob-prompts-written-by-hand
 
-<!-- esoi-base: name=c204af21 description=86e2a854 who_has_it=f24c8a6d significance=24b7d517 impediment=73cc634f constraints=111377ac workarounds=d1b10083 solution_ids=2da1fbe4 ideal_ids=d5456260 parent_problem_ids=bc98d611 -->
+<!-- esoi-base: name=c204af21 description=86e2a854 who_has_it=f24c8a6d significance=24b7d517 impediment=73cc634f constraints=111377ac workarounds=d1b10083 solution_ids=3c4a1be5 ideal_ids=d5456260 parent_problem_ids=bc98d611 -->
 
 **Name:** Prompts written by hand at each call site
 
@@ -87,6 +87,14 @@
 - [write-a-prompt-solution-spec](solution_prompts/SPECS.md#write-a-prompt-solution-spec) (Write a prompt solution spec)
 - [read-how-sure-a-person-is-from-their-words](../../intelligence/critical_thinking/esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
 - [brief-a-worker-session](solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
+- [group-overlapping-topic-cards](../../intelligence/subconscious/local_file_context/cards_from_files/SPECS.md#group-overlapping-topic-cards) (Group overlapping topic cards)
+- [write-search-queries-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#write-search-queries-for-a-task) (Write search queries for a task)
+- [write-keyword-queries-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+- [choose-relevant-candidates-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](../../intelligence/subconscious/context_retriever/SPECS.md#describe-what-a-task-touches) (Describe what a task touches)
+- [find-what-records-say-about-a-need](../../intelligence/subconscious/context_retriever/SPECS.md#find-what-records-say-about-a-need) (Find what records say about a need)
+- [judge-a-claim-against-evidence](../../intelligence/critical_thinking/decision_check/SPECS.md#judge-a-claim-against-evidence) (Judge a claim against evidence)
+- [form-a-compact-prompt-from-its-solution](solution_prompts/SPECS.md#form-a-compact-prompt-from-its-solution) (Form a compact prompt from its solution)
 
 **Ideal ids:**
 - [hideal-every-prompt-is-a-solution](#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
@@ -206,7 +214,7 @@
 
 ### hideal-every-prompt-is-a-solution
 
-<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8eb99ed9 hints_of_measurement=ba93cdba problem_ids=f1d33b65 solution_ids=2da1fbe4 parent_ideal_ids=f52f1be1 -->
+<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8eb99ed9 hints_of_measurement=ba93cdba problem_ids=f1d33b65 solution_ids=3c4a1be5 parent_ideal_ids=f52f1be1 -->
 
 **Name:** Every prompt is a solution
 
@@ -224,6 +232,14 @@
 - [write-a-prompt-solution-spec](solution_prompts/SPECS.md#write-a-prompt-solution-spec) (Write a prompt solution spec)
 - [read-how-sure-a-person-is-from-their-words](../../intelligence/critical_thinking/esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
 - [brief-a-worker-session](solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
+- [group-overlapping-topic-cards](../../intelligence/subconscious/local_file_context/cards_from_files/SPECS.md#group-overlapping-topic-cards) (Group overlapping topic cards)
+- [write-search-queries-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#write-search-queries-for-a-task) (Write search queries for a task)
+- [write-keyword-queries-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+- [choose-relevant-candidates-for-a-task](../../intelligence/subconscious/context_retriever/SPECS.md#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](../../intelligence/subconscious/context_retriever/SPECS.md#describe-what-a-task-touches) (Describe what a task touches)
+- [find-what-records-say-about-a-need](../../intelligence/subconscious/context_retriever/SPECS.md#find-what-records-say-about-a-need) (Find what records say about a need)
+- [judge-a-claim-against-evidence](../../intelligence/critical_thinking/decision_check/SPECS.md#judge-a-claim-against-evidence) (Judge a claim against evidence)
+- [form-a-compact-prompt-from-its-solution](solution_prompts/SPECS.md#form-a-compact-prompt-from-its-solution) (Form a compact prompt from its solution)
 
 **Parent ideal ids:**
 - [HI4](../../SPECS.md#hi4) (Swappable parts)

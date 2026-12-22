@@ -30,8 +30,8 @@
   "as_text"
  ],
  "check-a-decision-with-independent-views": [
-  "agreement_check",
   "single_verify",
+  "agreement_check",
   "draft_as_given",
   "agreement_with_known_mistakes",
   "majority_vote"
@@ -42,6 +42,15 @@
   "evidence_standard",
   "nonempty",
   "fast_tier_stop"
+ ],
+ "choose-a-model-for-each-tier": [
+  "tier_selector",
+  "model_registry",
+  "usage_limit"
+ ],
+ "choose-approaches-by-likelihood": [
+  "forecast_choice",
+  "first_named"
  ],
  "choose-folder-files-to-show-first": [
   "evidence_ranked",
@@ -73,11 +82,19 @@
   "stream_json_goal_runner",
   "subprocess_goal_runner"
  ],
+ "edit-files-as-asked": [
+  "fast_edit",
+  "str_replace"
+ ],
  "execute-actions-in-the-models-format": [
   "any_format",
   "text_protocol",
   "native_tool_calls",
   "apply_patch_v4a"
+ ],
+ "find-applicable-solution": [
+  "fused_similarity",
+  "judged_top_fused"
  ],
  "find-relevant-solutions": [
   "records_index",
@@ -107,6 +124,7 @@
  "learn-from-feedback": [
   "scoped_record_edit",
   "kept_note",
+  "ledger",
   "recognised_correction"
  ],
  "make-integrations-accessible-to-the-ai": [
@@ -141,6 +159,15 @@
   "graphify_files",
   "file_plus_topic_cards",
   "per_file_symbols"
+ ],
+ "read-from-a-connected-source": [
+  "mcp_server",
+  "composite",
+  "files",
+  "google_chat",
+  "google_drive",
+  "notion",
+  "remote_files_adapter"
  ],
  "remember-across-requests": [
   "file_recall",
@@ -200,8 +227,10 @@
   "hybrid_convex",
   "dense_bge_small",
   "live_scan",
+  "bm25",
   "focus_first",
-  "llm_rerank"
+  "llm_rerank",
+  "vector"
  ],
  "route-a-request": [
   "single_classifier",
@@ -224,11 +253,11 @@
   "refusal_floor"
  ],
  "search-the-web": [
+  "claude_login",
+  "searxng",
   "gemini",
   "provider",
   "brave",
-  "claude_login",
-  "searxng",
   "serper",
   "tavily"
  ],
@@ -270,9 +299,5 @@
  "write-the-response": [
   "cited_results",
   "model_synthesis"
- ],
- "edit-files-as-asked": [
-  "fast_edit",
-  "str_replace"
  ]
 }

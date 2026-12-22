@@ -311,9 +311,9 @@
  "choose-approaches-by-likelihood": {
   "default": "forecast_choice",
   "evidence": {
-   "detail": "no rival implementation was measured on the same cases",
-   "p": null,
-   "verdict": "UNMEASURED"
+   "detail": "forecast_choice is better than first_named (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.000977, 11 of 11 cases disagree)",
+   "p": 0.000977,
+   "verdict": "WIN"
   },
   "modules": {
    "first_named": "hubofhubs.intelligence.critical_thinking.approach_choice.forecast_choice",

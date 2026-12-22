@@ -4,7 +4,7 @@ Breadcrumb: [Top](../../../../esoi/README.md) > [The Body](../../README.md) > [G
 
 Part of [Give the AI a system's internal context](../README.md)
 
-## [Store and find cards](README.md) (`store-and-find-cards`)
+## [Store and find cards](README.md) ([`store-and-find-cards`](SPECS.md#store-and-find-cards))
 
 **Purpose:** Keep cards and find them again.
 
@@ -29,7 +29,7 @@ Part of [Give the AI a system's internal context](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../../example_matching/masking.py) and 104 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../../example_matching/masking.py) and 105 more
 
 ### Top implementations of Store and find cards
 
@@ -40,7 +40,7 @@ Part of [Give the AI a system's internal context](../README.md)
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-store-and-find-cards)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
-## [Index by meaning](README.md) (`index-by-meaning`)
+## [Index by meaning](README.md) ([`index-by-meaning`](SPECS.md#index-by-meaning))
 
 **Purpose:** Helps a person or a run find the card or note they need by meaning, including when they ask in different words.
 
@@ -64,9 +64,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../../example_matching/masking.py) and 104 more
+- Implemented by: [`hubofhubs/body/__init__.py`](../../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../../example_matching/masking.py) and 105 more
 
 ### Top implementations of Index by meaning
+
+| Implementation | Result | In use |
+|---|---|---|
+| Qdrant Vector Store (`qdrant`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

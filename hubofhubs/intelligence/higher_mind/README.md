@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../esoi/README.md) > [Intelligence](../README.md) > The 
 
 This sub-intent is an implementation of the solution `keep-working-toward-what-matters-beyond-the-request` of its parent intent [`intelligence`](../README.md).
 
-Opportunities: Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
+**Opportunities:** Retention and recall over what the system stores, the live hierarchy of intents and goals, and the nudge each improve on their own measure, so a request is planned in the light of what came before.
+
+**Description:** The long view across requests. Reads the objectives, the memory and the guidance for a request and reports every step.
+
+**Advantages:** One view of the long view.
+
+**Disadvantages:** No part has an arm yet.
+
+**Artifacts:** [hubofhubs/intelligence/higher_mind/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -30,7 +38,7 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
 
 ## Solutions
 
-### [Guide toward longer-term outcomes](guidance/README.md) (`guide-toward-longer-term-outcomes`)
+### [Guide toward longer-term outcomes](guidance/README.md) ([`guide-toward-longer-term-outcomes`](guidance/SPECS.md#guide-toward-longer-term-outcomes))
 
 **Purpose:** Keep the Planner pointed at the longer-term outcome without taking over the request.
 
@@ -54,7 +62,7 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Remember across requests](long_term_memory/README.md) (`remember-across-requests`)
+### [Remember across requests](long_term_memory/README.md) ([`remember-across-requests`](long_term_memory/SPECS.md#remember-across-requests))
 
 **Purpose:** Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
 
@@ -81,7 +89,7 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Track live objectives](objectives/README.md) (`track-live-objectives`)
+### [Track live objectives](objectives/README.md) ([`track-live-objectives`](objectives/SPECS.md#track-live-objectives))
 
 **Purpose:** Let the AI keep working toward a goal over many requests and know which objective a request serves.
 

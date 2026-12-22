@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Verify s
 
 Part of [The Self](../README.md)
 
-## [Verify system integrity](README.md) (`verify-system-integrity`)
+## [Verify system integrity](README.md) ([`verify-system-integrity`](SPECS.md#verify-system-integrity))
 
 **Approach:** Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
 
@@ -20,7 +20,7 @@ Part of [The Self](../README.md)
   - **[Parts forget their role](../SPECS.md#hprob-parts-forget-their-role):** Parts assembled together drift: one does another part's work, hides its own failure or claims more than its evidence shows, and no part is responsible for the coherence of the whole.
 - **Ideals:**
   - **[Generic and thin](../../SPECS.md#hi6):** Any team can use the hub as it is, and can change any default without forking it.
-- **Uses:** [Keep recommendations current](../../world/learning/README.md), [Judge response quality](../../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](measuring_methods/SPECS.md#measurement-harness), [scripted-check](measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](measuring_methods/SPECS.md#reference-set-check), [resource-metering](measuring_methods/SPECS.md#resource-metering), [real-use-replay](measuring_methods/SPECS.md#real-use-replay), [outcome-observation](measuring_methods/SPECS.md#outcome-observation), [second-reading](measuring_methods/SPECS.md#second-reading), [public-evidence](measuring_methods/SPECS.md#public-evidence), [parent-confirmation](measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on)
+- **Uses:** [Keep recommendations current](../../world/learning/README.md), [Judge response quality](../../intelligence/critical_thinking/response_quality/README.md), [Check a decision with independent views](../../intelligence/critical_thinking/decision_check/README.md), [measurement-harness](measuring_methods/SPECS.md#measurement-harness), [scripted-check](measuring_methods/SPECS.md#scripted-check), [labelled-answer-check](measuring_methods/SPECS.md#labelled-answer-check), [reference-set-check](measuring_methods/SPECS.md#reference-set-check), [resource-metering](measuring_methods/SPECS.md#resource-metering), [real-use-replay](measuring_methods/SPECS.md#real-use-replay), [outcome-observation](measuring_methods/SPECS.md#outcome-observation), [second-reading](measuring_methods/SPECS.md#second-reading), [public-evidence](measuring_methods/SPECS.md#public-evidence), [parent-confirmation](measuring_methods/SPECS.md#parent-confirmation), [when-metrics-are-run](measuring_methods/SPECS.md#when-metrics-are-run), [measure-measurement-quality](measuring_methods/SPECS.md#measure-measurement-quality), [Build a world for a request to act on](measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on), [Measure likelihood calibration](measuring_methods/SPECS.md#measure-likelihood-calibration)
 - **Used by:** [Run the parts as one whole](../../README.md)
 - **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
@@ -42,6 +42,11 @@ Part of [The Self](../README.md)
 - Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 36 more
 
 ### Top implementations of Verify system integrity
+
+| Implementation | Result | In use |
+|---|---|---|
+| Audit of Vendor Wording, Staleness and Configuration (`prompts_as_data`) | not measured | selected |
+| Measuring Methods (`measuring_methods`) | not measured |  |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

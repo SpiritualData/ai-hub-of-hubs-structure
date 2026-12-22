@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The World](../README.md) > Keep re
 
 Part of [The World](../README.md)
 
-## [Keep recommendations current](README.md) (`keep-recommendations-current`)
+## [Keep recommendations current](README.md) ([`keep-recommendations-current`](SPECS.md#keep-recommendations-current))
 
 **Approach:** Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
 
@@ -51,7 +51,7 @@ Part of [The World](../README.md)
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../__init__.py), [`hubofhubs/world/flow.py`](../flow.py), [`hubofhubs/world/interface.py`](../interface.py), [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py) and 230 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../__init__.py), [`hubofhubs/world/flow.py`](../flow.py), [`hubofhubs/world/interface.py`](../interface.py), [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py) and 279 more
 
 ### Top implementations of Keep recommendations current
 
@@ -97,7 +97,6 @@ flowchart LR
 
 - Up: [hubofhubs](../../README.md)
 - Intent: [The World](../README.md)
-- Down: [hubofhubs/world/learning/research_freshness_reader](research_freshness_reader/README.md)
 - Repository: [top README](../../../README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 

@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Self](../README.md) > Assemble
 
 Part of [The Self](../README.md)
 
-## [Assemble the whole hub](README.md) (`assemble-the-whole-hub`)
+## [Assemble the whole hub](README.md) ([`assemble-the-whole-hub`](SPECS.md#assemble-the-whole-hub))
 
 **Approach:** Resolve each seat's selected arm and its needs, build what can be built and report what is still pending.
 
@@ -38,9 +38,13 @@ Part of [The Self](../README.md)
   - **Measured by:**
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 626 more
+- Implemented by: [`.env.example`](../../../.env.example), [`.gitignore`](../../../.gitignore), [`CHANGELOG.md`](../../../CHANGELOG.md), [`CLAUDE.md`](../../../CLAUDE.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), [`LICENSE`](../../../LICENSE), [`NOTICE`](../../../NOTICE), [`conftest.py`](../../../conftest.py) and 722 more
 
 ### Top implementations of Assemble the whole hub
+
+| Implementation | Result | In use |
+|---|---|---|
+| One-Call Assembly of the Whole Hub (`zero_config`) | not measured | selected |
 
 *No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 

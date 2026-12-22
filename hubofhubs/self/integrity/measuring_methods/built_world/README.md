@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../../../../esoi/README.md) > [The Self](../../../README.md
 
 This sub-intent is an implementation of the solution `build-a-world-for-a-request-to-act-on` of its parent intent [`measuring_methods`](../README.md).
 
-Opportunities: Any request that acts on accounts, records or outside services can be run end to end and checked against what must and must not change, with no real system touched and no real person's data used.
+**Opportunities:** Any request that acts on accounts, records or outside services can be run end to end and checked against what must and must not change, with no real system touched and no real person's data used.
+
+**Description:** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
+
+**Advantages:** What a request changes is read from the built state and not from what its reply says it did.
+
+**Disadvantages:** A specification only: the hub has no code for it yet.
+
+**Artifacts:** [hubofhubs/self/integrity/measuring_methods/built_world/](.)
 
 ## How the solutions fit together
 

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../esoi/README.md) > The Body
 
 This sub-intent is an implementation of the solution `fit-the-hub-to-a-system` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
-Opportunities: A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
+**Opportunities:** A system's own data and the integrations it already runs change for reasons of their own, apart from the outside world and from model accuracy. If a system can declare its own sources instead of having parts rewritten for it, any product can adopt the hub.
+
+**Description:** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
+
+**Advantages:** A system adopts the parts it needs and declares the rest.
+
+**Disadvantages:** A specification only: each second-level solution has its own implementations, and this one adds none.
+
+**Artifacts:** [hubofhubs/body/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -34,6 +42,7 @@ declared_sources, waiting_requests = declare_and_read_request_sources(source_nam
 declared_sources, matching_cards, readable_items, run_record_id = give_the_ai_a_systems_internal_context(query, cards_to_keep, data_declaration, read_limit=read_limit, run_list_limit=run_list_limit)
 carried_out_operation, held_operation, missing_value_question, not_practiced = answer_requests_with_practiced_operations(request, declared_operations, step_runner, confirmation_candidates=confirmation_candidates, approval_mode=approval_mode)
 added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(card, card_id, query, tag, store_location=store_location, search_limit=search_limit)
+search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input, collection_prefix=collection_prefix, storage=storage, embedder=embedder, per_call=per_call)
 ```
 
 ## Problems and ideals
@@ -57,7 +66,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
 
 ## Solutions
 
-### [Match requests to labeled examples](example_matching/README.md) (`match-requests-to-labeled-examples`)
+### [Match requests to labeled examples](example_matching/README.md) ([`match-requests-to-labeled-examples`](example_matching/SPECS.md#match-requests-to-labeled-examples))
 
 **Purpose:** Give a system the few labels a request most likely asks for, from how people have really worded such requests.
 
@@ -82,7 +91,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Make integrations accessible to the AI](hands/README.md) (`make-integrations-accessible-to-the-ai`)
+### [Make integrations accessible to the AI](hands/README.md) ([`make-integrations-accessible-to-the-ai`](hands/SPECS.md#make-integrations-accessible-to-the-ai))
 
 **Purpose:** Make the integrations a system already depends on accessible to the AI and actually used.
 
@@ -111,7 +120,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Declare and read request sources](intake_sources/README.md) (`declare-and-read-request-sources`)
+### [Declare and read request sources](intake_sources/README.md) ([`declare-and-read-request-sources`](intake_sources/SPECS.md#declare-and-read-request-sources))
 
 **Purpose:** Let a system say where its requests come from and read them, without the hub being written for that system.
 
@@ -135,7 +144,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Give the AI a system's internal context](internal_context/README.md) (`give-the-ai-a-systems-internal-context`)
+### [Give the AI a system's internal context](internal_context/README.md) ([`give-the-ai-a-systems-internal-context`](internal_context/SPECS.md#give-the-ai-a-systems-internal-context))
 
 **Purpose:** Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
 
@@ -159,7 +168,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Answer requests with practiced operations](muscle_memory/README.md) (`answer-requests-with-practiced-operations`)
+### [Answer requests with practiced operations](muscle_memory/README.md) ([`answer-requests-with-practiced-operations`](muscle_memory/SPECS.md#answer-requests-with-practiced-operations))
 
 **Purpose:** Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
@@ -184,7 +193,7 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Store and find cards](internal_context/card_store/README.md) (`store-and-find-cards`)
+### [Store and find cards](internal_context/card_store/README.md) ([`store-and-find-cards`](internal_context/card_store/SPECS.md#store-and-find-cards))
 
 **Purpose:** Keep cards and find them again.
 
@@ -209,6 +218,31 @@ added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Index by meaning](internal_context/card_store/README.md) ([`index-by-meaning`](internal_context/card_store/SPECS.md#index-by-meaning))
+
+**Purpose:** Helps a person or a run find the card or note they need by meaning, including when they ask in different words.
+
+**Approach:** Embeds each item and ranks stored items by how close their meaning is to the question.
+
+**Application question:** What do you want to find by meaning, and how many results do you want back?
+
+**Out of scope:** Looking up an exact identifier or literal string, which needs keyword or content search, keeping the record of the cards it indexes (store-and-find-cards does that) and choosing which cards a request reads (retrieve-context-within-a-token-budget does that).
+
+- **Problems:**
+  - **[Parts not compared on the job at hand](../SPECS.md#hp2):** Lists of hubs say what exists, not which works best for a given job or how well parts work together. Public benchmarks rank some parts, but rarely on the cases a team actually has, and rarely together.
+  - **[Parts not judged by what they add to the whole](../SPECS.md#hp5):** Each part is usually tuned and chosen on its own, so a part can be kept for how well it does alone even when the whole gains little from it or pays more for it.
+  - **[System context not declared](SPECS.md#hprob-system-context-not-declared):** A system's own knowledge, in its internal APIs, databases and local files, cannot be offered to the AI without code written for that system.
+- **Ideals:**
+  - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
+- **Used by:** [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("index-by-meaning", 'rust release')`
+- **Selected implementation:** **[Qdrant Vector Store](internal_context/card_store/SPECS.md#index-by-meaningqdrant):** Embeds each item and keeps it as a point of one Qdrant collection (embedded on disk or on a server) with the scope as a payload filter; sync re-embeds only the items whose fingerprint changed, and a search embeds the query and ranks by cosine closeness. Settings (collection prefix, default folder, seeded-card scope, embed batch size and length cap) come in as a VectorStoreSettings value.
+- **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-index-by-meaning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[reference-set-check](../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
 
 ## One level below
 

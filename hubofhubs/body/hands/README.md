@@ -6,7 +6,7 @@ Breadcrumb: [Top](../../../esoi/README.md) > [The Body](../README.md) > Make int
 
 Part of [The Body](../README.md)
 
-## [Make integrations accessible to the AI](README.md) (`make-integrations-accessible-to-the-ai`)
+## [Make integrations accessible to the AI](README.md) ([`make-integrations-accessible-to-the-ai`](SPECS.md#make-integrations-accessible-to-the-ai))
 
 **Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
 

@@ -6,7 +6,15 @@ Breadcrumb: [Top](../../esoi/README.md) > Consciousness
 
 This sub-intent is an implementation of the solution `align-with-the-people-served` of its parent intent [`hub-of-hubs`](../../esoi/README.md).
 
-Opportunities: Learning when to ask, per person, ordering what reaches the person so their scarce attention goes to what unblocks the most work, and translating priorities that are only implied, are opportunities beyond any risk watch: the same step may need a question for one person and none for another. Feedback can then change specs and metrics without a person repeating a correction.
+**Opportunities:** Learning when to ask, per person, ordering what reaches the person so their scarce attention goes to what unblocks the most work, and translating priorities that are only implied, are opportunities beyond any risk watch: the same step may need a question for one person and none for another. Feedback can then change specs and metrics without a person repeating a correction.
+
+**Description:** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
+
+**Advantages:** Each person's way is learned apart from every other person's.
+
+**Disadvantages:** A specification only: no arm carries any of its solutions out yet.
+
+**Artifacts:** [hubofhubs/consciousness/flow.py](flow.py)
 
 ## How the solutions fit together
 
@@ -59,7 +67,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
 
 ## Solutions
 
-### [Work with the AI during a session](SPECS.md#work-with-the-ai-during-a-session) (`work-with-the-ai-during-a-session`)
+### [Work with the AI during a session](SPECS.md#work-with-the-ai-during-a-session) ([`work-with-the-ai-during-a-session`](SPECS.md#work-with-the-ai-during-a-session))
 
 **Purpose:** Let a person watch, steer, stop and resume the AI while it works, and understand and trust what it did, on any surface and with any harness.
 
@@ -76,13 +84,13 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
 - **Uses:** [Connect a frontend to an AI session](ai_session_experience/frontend_interface/README.md), [Show which solutions the AI works on](ai_session_experience/structure_in_view/README.md), [Run an AI session in a terminal](ai_session_experience/terminal_experience/README.md), [Choose who answers a pending input](ai_session_experience/who_answers/README.md)
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("work-with-the-ai-during-a-session", ...)`
-- **Selected implementation:** **AI Session Experience:** Working with the AI while it works. Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
+- **Selected implementation:** **[AI Session Experience](ai_session_experience/README.md):** Working with the AI while it works. Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-work-with-the-ai-during-a-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
 
-### [Carry an ask to a person and the answer back](asks_and_answers/README.md) (`carry-an-ask-to-a-person-and-the-answer-back`)
+### [Carry an ask to a person and the answer back](asks_and_answers/README.md) ([`carry-an-ask-to-a-person-and-the-answer-back`](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-back))
 
 **Purpose:** Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 
@@ -106,7 +114,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Learn from feedback](feedback_learning/README.md) (`learn-from-feedback`)
+### [Learn from feedback](feedback_learning/README.md) ([`learn-from-feedback`](feedback_learning/SPECS.md#learn-from-feedback))
 
 **Purpose:** Make what went wrong once change behaviour afterwards.
 
@@ -133,7 +141,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Decide when to ask a person](judgment_calls/README.md) (`decide-when-to-ask-a-person`)
+### [Decide when to ask a person](judgment_calls/README.md) ([`decide-when-to-ask-a-person`](judgment_calls/SPECS.md#decide-when-to-ask-a-person))
 
 **Purpose:** Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 
@@ -158,7 +166,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Prioritize what competes for attention](prioritization/README.md) (`prioritize-what-competes-for-attention`)
+### [Prioritize what competes for attention](prioritization/README.md) ([`prioritize-what-competes-for-attention`](prioritization/SPECS.md#prioritize-what-competes-for-attention))
 
 **Purpose:** Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
 
@@ -187,7 +195,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
-### [Act as a representative](representatives/README.md) (`act-as-a-representative`)
+### [Act as a representative](representatives/README.md) ([`act-as-a-representative`](representatives/SPECS.md#act-as-a-representative))
 
 **Purpose:** Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 
@@ -216,7 +224,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Take in requests once](request_intake/README.md) (`take-in-requests-once`)
+### [Take in requests once](request_intake/README.md) ([`take-in-requests-once`](request_intake/SPECS.md#take-in-requests-once))
 
 **Purpose:** Take in every request a person makes, once, from wherever the system listens.
 
@@ -240,7 +248,7 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
-### [Simulate people for measurement](simulated_people/README.md) (`simulate-people-for-measurement`)
+### [Simulate people for measurement](simulated_people/README.md) ([`simulate-people-for-measurement`](simulated_people/SPECS.md#simulate-people-for-measurement))
 
 **Purpose:** Stand in for the people a measurement needs when the real ones cannot be asked.
 
