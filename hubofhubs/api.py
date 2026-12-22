@@ -67,6 +67,7 @@ MODULES = (
     "hubofhubs.body.intake_sources.context_update_state",
     "hubofhubs.body.internal_context.card_store.context_risk_gate",
     "hubofhubs.world.tools.connected_system_operations.mcp_write_adapter",
+    "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1197,6 +1198,9 @@ NAMES = {
     ),
     "hubofhubs.world.tools.connected_system_operations.mcp_write_adapter": (
         "MCPWriteAdapter",
+    ),
+    "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit": (
+        "UsageLimit",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",

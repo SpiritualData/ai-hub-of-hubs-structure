@@ -8,7 +8,7 @@
 
 ### choose-a-model-for-each-tier
 
-<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=c26c4a70 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
+<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=776843c1 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
 
 > Chosen now: [Tier Metric Selector](#choose-a-model-for-each-tiertier_selector) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -75,6 +75,7 @@
 
 **Implementations:**
 - [tier_selector](#choose-a-model-for-each-tiertier_selector) (Tier Metric Selector)
+- [usage_limit](#choose-a-model-for-each-tierusage_limit) (Subscription Allowance Limit Detector)
 
 **Interface name:** TierSelection
 
@@ -102,6 +103,25 @@
 
 **Artifacts:**
 - [hubofhubs/world/model_plumbing/model_tier_chooser/tiers.py](tiers.py)
+
+**Solution id:** [choose-a-model-for-each-tier](#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### choose-a-model-for-each-tier:usage_limit
+
+<!-- esoi-base: name=224ac996 description=2a366d4f advantages=e014cdc9 disadvantages=207d6411 artifacts=a23768bd solution_id=258a2881 -->
+
+**Name:** Subscription Allowance Limit Detector
+
+**Description:** Detects a subscription usage-limit message in a run's result, parses its reset time and zone, computes a resume time, and records the limit lane-wide with optional persistence so other work waits.
+
+**Advantages:** Resumes after the real reset instead of retrying uselessly, and survives a restart when persistence is configured.
+
+**Disadvantages:** Depends on parsing human-readable wording and time zones, which can change without notice.
+
+**Artifacts:**
+- [hubofhubs/world/model_plumbing/model_tier_chooser/usage_limit.py](usage_limit.py)
 
 **Solution id:** [choose-a-model-for-each-tier](#choose-a-model-for-each-tier) (Choose a model for each tier)
 
