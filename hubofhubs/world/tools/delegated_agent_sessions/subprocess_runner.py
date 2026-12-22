@@ -39,6 +39,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.launch import DeepLaunchSett
 from hubofhubs.world.tools.delegated_agent_sessions.session import (
     describe_session_activity, landed_file_changes, monitor_claude_session, read_session_activity_tail, resolve_session_file,
     resolved_model_from_session, session_replay_tokens, subagent_work_in_flight, worker_output_is_thin)
+from hubofhubs.world.tools.delegated_agent_sessions.receipts import receipt_ids, receipt_lines, tool_records
 from hubofhubs.world.tools.delegated_agent_sessions.settings import (
     GoalSettings, GoalSettingsSource, resolve_goal_settings, with_instructions_pack)
 from hubofhubs.self.assembler import arm_needs as needs
@@ -235,18 +236,27 @@ class SubprocessGoalRunner(DeepRunner):
         """The file changes a session already holds, taken before a resumed run so only its own are counted."""
         if not session_id:
             return set()
-        return landed_file_changes(self.cfg.working_dir if working_dir is None else working_dir, session_id,
-                                   self.goal_settings().claude_config_dir)
+        where = self.cfg.working_dir if working_dir is None else working_dir
+        config_dir = self.goal_settings().claude_config_dir
+        # plus the tagged ids of every tool use the session holds, so a resumed run's receipts count only its own work (``receipts.py``)
+        return landed_file_changes(where, session_id, config_dir) | receipt_ids(tool_records(where, session_id, config_dir))
 
     def count_landed(self, res: DeepResult, working_dir: Optional[str], already: Set[str]) -> None:
         """Put the run's file changes on its result (``DeepResult.changes_landed``), read from its own session record.
 
         Counts the file-changing tool uses that finished without an error and that were not in the session before this
         run began. Whatever way the run ended, a change it made before it stopped is a change."""
-        if res.session_id:
-            res.changes_landed = len(landed_file_changes(
-                self.cfg.working_dir if working_dir is None else working_dir, res.session_id,
-                self.goal_settings().claude_config_dir) - already)
+        if not res.session_id:
+            return
+        where = self.cfg.working_dir if working_dir is None else working_dir
+        config_dir = self.goal_settings().claude_config_dir
+        res.changes_landed = len(landed_file_changes(where, res.session_id, config_dir) - already)
+        # The run's receipts: what it did, counted from its session record and never from its prose. They become ``observations``
+        # (``observations_reported`` True) so the interim policy can say what was done. A record that cannot be read adds nothing.
+        records = tool_records(where, res.session_id, config_dir)
+        if records:
+            res.observations = list(res.observations or []) + receipt_lines(records, already)
+            res.observations_reported = True
 
     def run_goal_once(self, *, goal: str, brief: str, model: Optional[str] = None,
                       max_turns: Optional[int] = None,
