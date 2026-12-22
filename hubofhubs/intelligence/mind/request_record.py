@@ -1,0 +1,132 @@
+"""The one record of a request, from the person's words to the reply that is sent. Rules only; no model is called here.
+
+A request goes through steps that read, act, write and check. When each step is handed its own summary of the others, what one of them found is lost on the way to the next. Here every
+step is given the same record and adds to it:
+
+* The person's words stay as they were written. ``meaning`` is added beside them and never stands in for them.
+* What was read and done is kept as the receipts of the system that did it (``Receipt``), so who wrote something, when, whether a read failed and whether it gave only a part all
+  reach the step that writes.
+* Each version of the reply is kept with what was found wrong with it, and the one with the least against it is sent. A rewrite that is worse does not replace what it was meant to
+  repair, and nothing is written into a reply after it was checked, since a later version is only ever another version.
+
+``view`` is the one rendering of the record. A step that plans, writes or judges is given it whole. Standard library and the hub only."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, List, Mapping, Optional, Sequence, Tuple
+
+from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, WAITING, Receipt
+
+#: What a finding is about. ``truth``: it says something the record does not hold, or that contradicts it. ``request``: something asked for, or said by the person, is not honoured.
+#: ``form``: length, tone or layout. Any difference in the first two outweighs every difference in form.
+TRUTH, REQUEST, FORM = "truth", "request", "form"
+FINDINGS = (TRUTH, REQUEST, FORM)
+
+
+@dataclass(frozen=True)
+class Asked:
+    """A request as it came in. ``conversation`` is what was said before it, oldest first, each with ``by`` and ``text``. ``attachments`` are only the ones that arrived."""
+    words: str
+    person: str = ""
+    subject: str = ""                                        # what it is about in the system's own terms, when that is known
+    conversation: Tuple[Mapping[str, Any], ...] = ()
+    attachments: Tuple[Mapping[str, Any], ...] = ()
+    now: str = ""
+
+
+@dataclass(frozen=True)
+class Finding:
+    """One thing wrong with a version of the reply: ``about`` (one of ``FINDINGS``), ``why`` in a sentence, and the words of the reply it is about."""
+    about: str
+    why: str
+    words: str = ""
+
+    def __post_init__(self) -> None:
+        if self.about not in FINDINGS:
+            raise ValueError(f"a finding is about one of {', '.join(FINDINGS)}, not {self.about!r}")
+
+
+@dataclass(frozen=True)
+class Version:
+    """One version of the reply and what was found. ``checked`` is False for one that no check has read, which is not the same as one with nothing wrong."""
+    text: str
+    findings: Tuple[Finding, ...] = ()
+    checked: bool = False
+
+    @property
+    def rank(self) -> Tuple[int, int, int]:
+        """Lower is better: a check that read it first, then what is untrue or unanswered, then form."""
+        serious = sum(f.about != FORM for f in self.findings)
+        return (0 if self.checked else 1, serious, len(self.findings) - serious)
+
+
+@dataclass
+class RequestRecord:
+    """What is known, done and said for one request. Steps add to it; nothing in it is replaced."""
+    asked: Asked
+    meaning: str = ""
+    receipts: List[Receipt] = field(default_factory=list)
+    versions: List[Version] = field(default_factory=list)
+
+    # ---- what the steps ask of it ---------------------------------------------------------------------------------------------------------------------------------------------
+
+    def changed(self) -> List[Receipt]:
+        """What the reply has to account for: every change made, already true, waiting for a yes or handed on."""
+        return [r for r in self.receipts if r.effect != READS and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON)]
+
+    def not_done(self) -> List[Receipt]:
+        """Changes that were tried and did not happen, and for which no later call of the same operation succeeded."""
+        return [r for i, r in enumerate(self.receipts) if r.effect != READS and r.state in (REFUSED, FAILED) and not self.succeeded_after(i)]
+
+    def not_read(self) -> List[Receipt]:
+        """Reads that could not be made, or gave only a part, and that no later read made good. A reply may not say "there is none" while one of these stands."""
+        return [r for i, r in enumerate(self.receipts) if r.effect == READS and (r.state != DONE or r.partial) and not self.succeeded_after(i)]
+
+    def succeeded_after(self, index: int) -> bool:
+        tried = self.receipts[index]
+        return any(r.operation == tried.operation and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in self.receipts[index + 1:])
+
+    def add_version(self, text: str, findings: Optional[Sequence[Finding]] = None) -> Version:
+        """Keep a version of the reply. ``findings`` None means nothing has checked it yet."""
+        version = Version(text, tuple(findings or ()), findings is not None)
+        self.versions.append(version)
+        return version
+
+    def reply(self) -> Optional[Version]:
+        """The version to send: the one with the least against it, and the earlier of two that are equal, since a rewrite has to earn its place."""
+        return min(self.versions, key=lambda v: v.rank) if self.versions else None
+
+    # ---- what every step reads --------------------------------------------------------------------------------------------------------------------------------------------------
+
+    def view(self) -> str:
+        """The record as text, whole. It is not cut here: a caller that has to stay within a size reads less, or asks for less, and says so in a receipt."""
+        parts = ["THE PERSON'S WORDS\n" + self.asked.words]
+        if self.meaning:
+            parts.append("WHAT IT SEEMS TO MEAN (a reading of the words above, which decide)\n" + self.meaning)
+        if self.asked.conversation:
+            parts.append("SAID BEFORE\n" + "\n".join(f"{turn.get('by') or 'unknown'}: {turn.get('text') or ''}" for turn in self.asked.conversation))
+        parts.append("ATTACHED\n" + ("\n".join(str(a.get("name") or a) for a in self.asked.attachments) if self.asked.attachments else "Nothing arrived with this message."))
+        parts += [told(receipt) for receipt in self.receipts]
+        if self.asked.now:
+            parts.append("NOW\n" + self.asked.now)
+        return "\n\n".join(parts)
+
+
+def told(receipt: Receipt) -> str:
+    """One receipt as text: what was called, what became of it, and each passage with who wrote it and when."""
+    if receipt.effect != READS:
+        head = f"CHANGE {receipt.operation}: {receipt.state}"
+    elif receipt.state == FAILED:
+        head = f"READ {receipt.operation}: could not be read. This is not the same as finding nothing"
+    else:
+        head = f"READ {receipt.operation}: {receipt.state}"
+        if receipt.partial:
+            head += f", {len(receipt.passages)} of {receipt.total}. The rest was not read"
+        elif receipt.state == DONE and not receipt.passages and not receipt.said:
+            head += ", nothing found"
+    lines = [head] + [text for text in (receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "") if text]
+    for passage in receipt.passages:
+        source = [passage.where, f"written by {passage.written_by}" if passage.written_by else "writer not recorded",
+                  f"about {passage.about}" if passage.about else "", f"written on {passage.written_on}" if passage.written_on else ""]
+        lines.append("- [" + "; ".join(s for s in source if s) + "] " + passage.text)
+    return "\n".join(lines)

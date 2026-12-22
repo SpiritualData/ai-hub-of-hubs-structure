@@ -1,0 +1,18 @@
+"""The interface of SystemOperating: a Protocol declared with ``@solution``. Importing this module runs nothing."""
+import typing
+from typing import Any, Mapping, Sequence, runtime_checkable
+from esoi import solution
+from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
+
+
+@solution("carry-out-a-systems-operations", kind="event", entry="offered", example={"request": "add a note to my trip"})
+@runtime_checkable
+class SystemOperating(typing.Protocol):
+    """What a system lets the AI read and change, in one list, and the only way it does either. ``offered`` lists the operations that may serve a request for one person, those that
+    are not open to them included, each with the reason. ``subject`` is what the request is about in the system's own terms (the open project, the page), empty when there is none.
+    ``carry_out`` runs one by its name and returns a ``Receipt``. It never raises. It refuses a name it did not declare, says which required inputs are missing, and states for
+    itself what became of the call. A change that a person has to agree to first comes back ``waiting`` with nothing changed. The system checks who may do what; the caller adds no
+    check of its own and reads the answer from the receipt."""
+
+    def offered(self, request: str = "", person: str = "", subject: str = "") -> Sequence[Operation]: ...
+    def carry_out(self, name: str, inputs: Mapping[str, Any], person: str = "", subject: str = "") -> Receipt: ...

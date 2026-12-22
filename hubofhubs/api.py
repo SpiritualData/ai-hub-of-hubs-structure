@@ -87,6 +87,12 @@ NAMES = {
     "hubofhubs.body.hands.interface": (
         "Connecting",
     ),
+    "hubofhubs.body.hands.system_operations.interface": (
+        "SystemOperating",
+    ),
+    "hubofhubs.body.hands.system_operations.words": (
+        "Operation", "Passage", "Receipt",
+    ),
     "hubofhubs.body.muscle_memory.declared_operations": (
         "DeclaredOperations", "documentation_for",
     ),
@@ -654,6 +660,9 @@ NAMES = {
     ),
     "hubofhubs.intelligence.mind.interface": (
         "Reasoning",
+    ),
+    "hubofhubs.intelligence.mind.request_record": (
+        "Asked", "Finding", "RequestRecord", "Version",
     ),
     "hubofhubs.intelligence.mind.phases": (
         "run_phases",
