@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**Problems come from what happened.** New solution Gather context for problems (`SignalsFirst`, under Critical Thinking): reads a ranked share of what a person's own sources hold in one fast call, places each real signal on the problem it shows with its own time, source and exact words, and names a problem for signals that no named problem explains. Another person's private items are withheld before anything is read. Its rival, `SupportWhatIsNamed`, only looks for support for the problems already named.
+
+**Template 14.** Every `problems.csv` has the optional `context` column and every `intent.csv` the optional `definitions` column.
+
 **Stop for a person and go on from there.** Continue a path from kept outputs (`KeptByDigest`, `PathStep`, `FolderKept`, `MemoryKept`) runs each step once for what feeds it, asks once for all that must be asked, and after an answer, a changed answer or a crash runs only what is new; a step that writes is claimed first and never repeated on a guess. `KeptAsk` keeps single model calls on a path. A host with a database gives its own store (three calls).
 
 **Which AI answers a person confirms, when, and how many.** Confirm or proceed on an AI answer weighs the chance of being wrong, corrected by a measured table, against what a mistake would cost through each step that uses the answer. Limit confirmations along a path puts them in one batch, few times, and learns from each person; `ConsciousnessComposition.confirmations` adds their standing answers. `elicit` now returns `sure` for each draft, asked for in the same call.

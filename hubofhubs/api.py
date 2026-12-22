@@ -286,6 +286,9 @@ NAMES = {
     "hubofhubs.consciousness.judgment_calls.path_confirmations.limiting": (
         "BatchedAndLearned", "NeverAsk", "OneByOne",
     ),
+    "hubofhubs.intelligence.subconscious.find_applicable_solution.fused": (
+        "FusedSimilarity",
+    ),
     "hubofhubs.intelligence.mind.kept_path.interface": (
         "KeptOutputs", "NothingHappened", "PathContinuing", "PathResult", "PathStep",
     ),
@@ -475,6 +478,8 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.metric_upkeep.upkeep": (
         "RecordFieldUpkeep", "state_of",
     ),
+    "hubofhubs.intelligence.critical_thinking.problem_context.interface": ("ProblemContextGathering",),
+    "hubofhubs.intelligence.critical_thinking.problem_context.signals_first": ("SignalsFirst", "SupportWhatIsNamed"),
     "hubofhubs.intelligence.critical_thinking.context_sufficiency.interface": (
         "ContextSufficiency",
     ),

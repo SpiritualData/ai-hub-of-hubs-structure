@@ -1,0 +1,1413 @@
+[
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again, so I skipped the run"
+    ]
+   ],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-placed-with-its-own-time-and-source",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     },
+     {
+      "item": "i2",
+      "problem": 2,
+      "quote": "Knee hurt on the hill"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     },
+     {
+      "id": "i2",
+      "owner": "me",
+      "shared": false,
+      "source": "note",
+      "text": "Knee hurt on the hill by the church.",
+      "when": "2026-03-04"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again, so I skipped the run"
+    ],
+    [
+     "p2",
+     "i2",
+     "2026-03-04",
+     "note",
+     "Knee hurt on the hill"
+    ]
+   ],
+   "missing": [],
+   "read": 2,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-two-problems",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "late  shift AGAIN"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again"
+    ]
+   ],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-quote-case-and-spacing",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "I hate running"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-invented-quote-is-dropped",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "gone",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-unknown-item-is-dropped",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 7,
+      "quote": "Late shift again, so I skipped the run"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-unknown-problem-is-dropped",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     },
+     {
+      "item": "i1",
+      "problem": 2,
+      "quote": "Late shift again, so I skipped the run"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again, so I skipped the run"
+    ]
+   ],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-one-item-one-problem",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i5",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Lovely run, five kilometres.",
+      "when": "2026-03-10"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "signal-nothing-found-is-an-answer",
+  "kind": "signal"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "Runs start late because the shoes are not where they should be.",
+      "signals": [
+       {
+        "item": "i3",
+        "quote": "I could not find my shoes"
+       },
+       {
+        "item": "i4",
+        "quote": "Where are my shoes?"
+       }
+      ],
+      "who_has_it": "Me"
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i3",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "I could not find my shoes, left ten minutes late.",
+      "when": "2026-03-06"
+     },
+     {
+      "id": "i5",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Lovely run, five kilometres.",
+      "when": "2026-03-10"
+     },
+     {
+      "id": "i4",
+      "owner": "me",
+      "shared": false,
+      "source": "chat",
+      "text": "Where are my shoes? Second time this month I lose the start of a run to that.",
+      "when": "2026-03-09"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [
+    [
+     "Runs start late because the shoes are not where they should be.",
+     [
+      "i3",
+      "i4"
+     ]
+    ]
+   ],
+   "read": 3,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "missing-problem-from-signals",
+  "kind": "missing"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "Motivation is low.",
+      "signals": [
+       {
+        "item": "i5",
+        "quote": "I feel low"
+       }
+      ]
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i5",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Lovely run, five kilometres.",
+      "when": "2026-03-10"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "missing-with-no-real-signal-is-dropped",
+  "kind": "missing"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "Runs are skipped after late shifts",
+      "signals": [
+       {
+        "item": "i1",
+        "quote": "Late shift again, so I skipped the run"
+       }
+      ]
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "missing-that-repeats-a-held-problem-is-dropped",
+  "kind": "missing"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "Late shifts end the day.",
+      "signals": [
+       {
+        "item": "i1",
+        "quote": "Late shift again, so I skipped the run"
+       }
+      ]
+     },
+     {
+      "description": "The shoes get lost.",
+      "signals": [
+       {
+        "item": "i3",
+        "quote": "I could not find my shoes"
+       },
+       {
+        "item": "i4",
+        "quote": "Where are my shoes?"
+       }
+      ]
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     },
+     {
+      "id": "i3",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "I could not find my shoes, left ten minutes late.",
+      "when": "2026-03-06"
+     },
+     {
+      "id": "i4",
+      "owner": "me",
+      "shared": false,
+      "source": "chat",
+      "text": "Where are my shoes? Second time this month I lose the start of a run to that.",
+      "when": "2026-03-09"
+     }
+    ],
+    "problems": []
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [
+    [
+     "The shoes get lost.",
+     [
+      "i3",
+      "i4"
+     ]
+    ],
+    [
+     "Late shifts end the day.",
+     [
+      "i1"
+     ]
+    ]
+   ],
+   "read": 3,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "missing-most-occasions-first",
+  "kind": "missing"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "Late shifts end the day.",
+      "signals": [
+       {
+        "item": "i1",
+        "quote": "Late shift again, so I skipped the run"
+       }
+      ]
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": []
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [
+    [
+     "Late shifts end the day.",
+     [
+      "i1"
+     ]
+    ]
+   ],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "missing-when-none-is-named-yet",
+  "kind": "missing"
+ },
+ {
+  "args": {
+   "never_shown": "SECRET",
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     },
+     {
+      "item": "i6",
+      "problem": 1,
+      "quote": "my doctor said to stop"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     },
+     {
+      "id": "i6",
+      "owner": "other",
+      "shared": false,
+      "source": "journal",
+      "text": "SECRET my doctor said to stop.",
+      "when": "2026-03-11"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again, so I skipped the run"
+    ]
+   ],
+   "leaked": false,
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 1
+  },
+  "id": "privacy-another-persons-item-is-withheld",
+  "kind": "privacy"
+ },
+ {
+  "args": {
+   "never_shown": "SECRET",
+   "reply": {
+    "missing": [],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i8",
+      "owner": null,
+      "shared": false,
+      "source": "import",
+      "text": "SECRET with no owner.",
+      "when": "2026-03-12"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 0,
+   "context": [],
+   "leaked": false,
+   "missing": [],
+   "read": 0,
+   "unread": false,
+   "withheld": 1
+  },
+  "id": "privacy-an-item-with-no-owner-is-withheld",
+  "kind": "privacy"
+ },
+ {
+  "args": {
+   "private": [
+    "i1"
+   ],
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i1",
+      "problem": 1,
+      "quote": "Late shift again, so I skipped the run"
+     },
+     {
+      "item": "i7",
+      "problem": 1,
+      "quote": "We both skipped"
+     }
+    ]
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     },
+     {
+      "id": "i7",
+      "owner": "other",
+      "shared": true,
+      "source": "team note",
+      "text": "We both skipped after the late shift.",
+      "when": "2026-03-12"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p1",
+     "i1",
+     "2026-03-02",
+     "journal",
+     "Late shift again, so I skipped the run"
+    ],
+    [
+     "p1",
+     "i7",
+     "2026-03-12",
+     "team note",
+     "We both skipped"
+    ]
+   ],
+   "missing": [],
+   "private": [
+    "i1"
+   ],
+   "read": 2,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "privacy-a-shared-item-is-read-and-not-private",
+  "kind": "privacy"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": [
+     {
+      "item": "i2",
+      "problem": 2,
+      "quote": "Knee hurt"
+     }
+    ]
+   },
+   "request": {
+    "decided": [
+     "i1"
+    ],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     },
+     {
+      "id": "i2",
+      "owner": "me",
+      "shared": false,
+      "source": "note",
+      "text": "Knee hurt on the hill by the church.",
+      "when": "2026-03-04"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [
+    [
+     "p2",
+     "i2",
+     "2026-03-04",
+     "note",
+     "Knee hurt"
+    ]
+   ],
+   "missing": [],
+   "read": 1,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "choice-decided-items-are-not-offered-again",
+  "kind": "choice"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [
+     {
+      "description": "The shoes get lost.",
+      "signals": [
+       {
+        "item": "i3",
+        "quote": "I could not find my shoes"
+       }
+      ]
+     }
+    ],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i100",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 0.",
+      "when": "2026-02-01"
+     },
+     {
+      "id": "i101",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 1.",
+      "when": "2026-02-02"
+     },
+     {
+      "id": "i102",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 2.",
+      "when": "2026-02-03"
+     },
+     {
+      "id": "i103",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 3.",
+      "when": "2026-02-04"
+     },
+     {
+      "id": "i104",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 4.",
+      "when": "2026-02-05"
+     },
+     {
+      "id": "i105",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 5.",
+      "when": "2026-02-06"
+     },
+     {
+      "id": "i106",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 6.",
+      "when": "2026-02-07"
+     },
+     {
+      "id": "i107",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 7.",
+      "when": "2026-02-08"
+     },
+     {
+      "id": "i108",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 8.",
+      "when": "2026-02-09"
+     },
+     {
+      "id": "i109",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 9.",
+      "when": "2026-02-10"
+     },
+     {
+      "id": "i110",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 10.",
+      "when": "2026-02-11"
+     },
+     {
+      "id": "i111",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 11.",
+      "when": "2026-02-12"
+     },
+     {
+      "id": "i112",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 12.",
+      "when": "2026-02-13"
+     },
+     {
+      "id": "i113",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 13.",
+      "when": "2026-02-14"
+     },
+     {
+      "id": "i114",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 14.",
+      "when": "2026-02-15"
+     },
+     {
+      "id": "i115",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 15.",
+      "when": "2026-02-16"
+     },
+     {
+      "id": "i116",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 16.",
+      "when": "2026-02-17"
+     },
+     {
+      "id": "i117",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 17.",
+      "when": "2026-02-18"
+     },
+     {
+      "id": "i118",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 18.",
+      "when": "2026-02-19"
+     },
+     {
+      "id": "i119",
+      "owner": "me",
+      "shared": false,
+      "source": "log",
+      "text": "Run logged number 19.",
+      "when": "2026-02-20"
+     },
+     {
+      "id": "i3",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "I could not find my shoes, left ten minutes late.",
+      "when": "2026-03-06"
+     }
+    ],
+    "limit": 4,
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [
+    [
+     "The shoes get lost.",
+     [
+      "i3"
+     ]
+    ]
+   ],
+   "read": 4,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "choice-one-busy-source-does-not-crowd-out-another",
+  "kind": "choice"
+ },
+ {
+  "args": {
+   "reply": {
+    "missing": [],
+    "signals": []
+   },
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 0,
+   "context": [],
+   "missing": [],
+   "read": 0,
+   "unread": false,
+   "withheld": 0
+  },
+  "id": "choice-no-items-no-call",
+  "kind": "choice"
+ },
+ {
+  "args": {
+   "reply": "I think there are many problems here.",
+   "request": {
+    "decided": [],
+    "for_person": "me",
+    "intent": {
+     "background": "I work shifts.",
+     "name": "Run a 10k",
+     "vision": "I run with ease."
+    },
+    "items": [
+     {
+      "id": "i1",
+      "owner": "me",
+      "shared": false,
+      "source": "journal",
+      "text": "Late shift again, so I skipped the run and went to bed.",
+      "when": "2026-03-02"
+     }
+    ],
+    "problems": [
+     {
+      "description": "Runs are skipped after late shifts.",
+      "id": "p1"
+     },
+     {
+      "description": "The left knee hurts on hills.",
+      "id": "p2"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "calls": 1,
+   "context": [],
+   "missing": [],
+   "read": 1,
+   "unread": true,
+   "withheld": 0
+  },
+  "id": "unread-reply-is-said",
+  "kind": "unread"
+ }
+]

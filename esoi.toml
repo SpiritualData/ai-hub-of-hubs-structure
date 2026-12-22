@@ -22,7 +22,7 @@ code_paths = ["hubofhubs", "evaluation", ":(exclude,glob)**/*.md", ":(exclude,gl
               ":(exclude,glob)hubofhubs/**/investigations.csv", ":(exclude,glob)hubofhubs/**/investigation_items.csv", ":(exclude,glob)hubofhubs/**/experiments.csv"]
 
 [records]
-template_version = 12
+template_version = 14
 # Each solution's records live once, in the folder that holds its code (docs/reference/records-beside-code.md in the esoi repository).
 # The top intent stays in esoi/; `esoi records place --apply` moves records here, `esoi readmes` writes the page of each folder.
 beside_code = ["hubofhubs", "hubofhubs/*", "hubofhubs/*/*", "hubofhubs/*/*/*", "hubofhubs/*/*/*/*"]
@@ -440,6 +440,12 @@ seconds_per_case = 1
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
+
+# problem-context: one gathering is one fast call over at most forty short items, wanted while a person waits, so a case is worth at most two cents and twenty seconds. Fixed before any arm was scored.
+[balance.problem_context]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.02
+seconds_per_case = 20
 
 # context-sufficiency: the arm is free and offline (a score turned into a verdict, no model call of its own; a consumer's scorer is the consumer's), so one case is worth at most a tenth of a cent and one second. Fixed before the arm was scored, like structure_watch.
 [balance.context_sufficiency]

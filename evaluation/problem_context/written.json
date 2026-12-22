@@ -1,0 +1,614 @@
+[
+ {
+  "id": "Write a novel",
+  "intent": {
+   "name": "Write a novel",
+   "vision": "My novel is finished and in readers' hands."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Writing time is given to other work."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "journal",
+    "when": "2026-04-01",
+    "text": "Blocked two hours for the book, then took a client call in the middle of it and never went back.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "journal",
+    "when": "2026-04-02",
+    "text": "Nice walk by the river before breakfast.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "notes",
+    "when": "2026-04-03",
+    "text": "Opened chapter 4 and could not remember what Ana already knows. Spent the hour rereading.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "journal",
+    "when": "2026-04-04",
+    "text": "Finished chapter 3. Proud of the ending.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "goal update",
+    "when": "2026-04-05",
+    "text": "No pages this week, the invoice deadline ate every evening.",
+    "owner": "me"
+   },
+   {
+    "id": "e6",
+    "source": "notes",
+    "when": "2026-04-06",
+    "text": "Wrote a scene where Ana is surprised by the letter, then found she read it in chapter 2. Deleted it.",
+    "owner": "me"
+   },
+   {
+    "id": "e7",
+    "source": "notes",
+    "when": "2026-04-07",
+    "text": "Idea: open the last part at the station.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "",
+   "e3": "new",
+   "e4": "",
+   "e5": "p1",
+   "e6": "new",
+   "e7": ""
+  }
+ },
+ {
+  "id": "Learn Spanish",
+  "intent": {
+   "name": "Learn Spanish",
+   "vision": "I speak with my neighbours with ease."
+  },
+  "problems": [],
+  "items": [
+   {
+    "id": "e1",
+    "source": "journal",
+    "when": "2026-04-01",
+    "text": "The baker answered me in English again as soon as I paused.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "habit",
+    "when": "2026-04-02",
+    "text": "Flashcards, 20 minutes.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "habit",
+    "when": "2026-04-03",
+    "text": "Flashcards, 25 minutes.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "journal",
+    "when": "2026-04-04",
+    "text": "Froze when the neighbour asked about the bins. I knew the words afterwards.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "journal",
+    "when": "2026-04-05",
+    "text": "Watched a film with subtitles, enjoyed it.",
+    "owner": "me"
+   },
+   {
+    "id": "e6",
+    "source": "note",
+    "when": "2026-04-06",
+    "text": "Book the exam in June.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "new",
+   "e2": "",
+   "e3": "",
+   "e4": "new",
+   "e5": "",
+   "e6": ""
+  }
+ },
+ {
+  "id": "Sleep well",
+  "intent": {
+   "name": "Sleep well",
+   "vision": "I wake rested."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Screens are used until late."
+   },
+   {
+    "id": "p2",
+    "description": "The bedroom is noisy."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "journal",
+    "when": "2026-04-01",
+    "text": "Said one episode, watched three, lights out at 1:20.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "journal",
+    "when": "2026-04-02",
+    "text": "The bins were collected at five again and I was up.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "journal",
+    "when": "2026-04-03",
+    "text": "Slept eight hours. Felt great.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "feedback",
+    "when": "2026-04-04",
+    "text": "Phone in bed again, scrolled for an hour.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "note",
+    "when": "2026-04-05",
+    "text": "Try the blue pillow.",
+    "owner": "me"
+   },
+   {
+    "id": "e6",
+    "source": "journal",
+    "when": "2026-04-06",
+    "text": "Dinner with Sam, good talk.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "p2",
+   "e3": "",
+   "e4": "p1",
+   "e5": "",
+   "e6": ""
+  }
+ },
+ {
+  "id": "Run the shop",
+  "intent": {
+   "name": "Run the shop",
+   "vision": "The shop pays for itself."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Few people come in on weekdays."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "note",
+    "when": "2026-04-01",
+    "text": "Tuesday: four customers all day.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "note",
+    "when": "2026-04-02",
+    "text": "Third customer this month who asked for the green mug and we had none in the back.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "note",
+    "when": "2026-04-03",
+    "text": "New sign is up and looks good.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "feedback",
+    "when": "2026-04-04",
+    "text": "Ordered mugs too late, supplier needs three weeks and we ran out on the ninth.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "note",
+    "when": "2026-04-05",
+    "text": "Rent is due on the first.",
+    "owner": "me"
+   },
+   {
+    "id": "e6",
+    "source": "goal update",
+    "when": "2026-04-06",
+    "text": "Wednesday was empty until noon.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "new",
+   "e3": "",
+   "e4": "new",
+   "e5": "",
+   "e6": "p1"
+  }
+ },
+ {
+  "id": "Play the piano",
+  "intent": {
+   "name": "Play the piano",
+   "vision": "I play for friends without fear."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Practice stops when a piece gets hard."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "habit",
+    "when": "2026-04-01",
+    "text": "Skipped the left hand part again, played the old songs instead.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "habit",
+    "when": "2026-04-02",
+    "text": "Scales, 15 minutes.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "journal",
+    "when": "2026-04-03",
+    "text": "Mia asked me to play and I said the piano was out of tune. It was not.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "habit",
+    "when": "2026-04-04",
+    "text": "Scales and the waltz, went well.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "journal",
+    "when": "2026-04-05",
+    "text": "Bought new candles for the living room.",
+    "owner": "me"
+   },
+   {
+    "id": "e6",
+    "source": "journal",
+    "when": "2026-04-06",
+    "text": "Closed the lid when the visitors came in.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "",
+   "e3": "new",
+   "e4": "",
+   "e5": "",
+   "e6": "new"
+  }
+ },
+ {
+  "id": "Care for my father",
+  "intent": {
+   "name": "Care for my father",
+   "vision": "My father is safe and we enjoy our time."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Visits are hard to plan with work."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "journal",
+    "when": "2026-04-01",
+    "text": "Meeting ran over and I missed the visiting hour.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "note",
+    "when": "2026-04-02",
+    "text": "The nurse and my brother told me two different doses for the evening pill.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "journal",
+    "when": "2026-04-03",
+    "text": "We laughed about the old boat today.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "note",
+    "when": "2026-04-04",
+    "text": "Called the clinic a second time because nobody wrote down who changed the pill.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "note",
+    "when": "2026-04-05",
+    "text": "He likes the soup from the corner place.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "new",
+   "e3": "",
+   "e4": "new",
+   "e5": ""
+  }
+ },
+ {
+  "id": "Teach the course",
+  "intent": {
+   "name": "Teach the course",
+   "vision": "Students leave able to do it alone."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Students fall behind after week three."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "note",
+    "when": "2026-04-01",
+    "text": "Six of twenty handed in the week four task.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "note",
+    "when": "2026-04-02",
+    "text": "Room 4 has the better projector.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "note",
+    "when": "2026-04-03",
+    "text": "Two students wrote that they stopped at lesson 9 and do not know how to catch up.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "note",
+    "when": "2026-04-04",
+    "text": "Great questions in the first session.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "goal update",
+    "when": "2026-04-05",
+    "text": "Slides for week five are ready.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "p1",
+   "e2": "",
+   "e3": "p1",
+   "e4": "",
+   "e5": ""
+  }
+ },
+ {
+  "id": "Garden",
+  "intent": {
+   "name": "Garden",
+   "vision": "The garden feeds us in summer."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Watering is forgotten in hot weeks."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "journal",
+    "when": "2026-04-01",
+    "text": "Planted the beans along the fence.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "journal",
+    "when": "2026-04-02",
+    "text": "First strawberries, sweet.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "note",
+    "when": "2026-04-03",
+    "text": "Buy string and labels.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "journal",
+    "when": "2026-04-04",
+    "text": "Sat outside with tea for an hour.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "note",
+    "when": "2026-04-05",
+    "text": "The neighbour gave us two tomato plants.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "",
+   "e2": "",
+   "e3": "",
+   "e4": "",
+   "e5": ""
+  }
+ },
+ {
+  "id": "Meditate daily",
+  "intent": {
+   "name": "Meditate daily",
+   "vision": "I am calm in the middle of my day."
+  },
+  "problems": [],
+  "items": [
+   {
+    "id": "e1",
+    "source": "habit",
+    "when": "2026-04-01",
+    "text": "Ten minutes, quiet.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "habit",
+    "when": "2026-04-02",
+    "text": "Twelve minutes, birds outside.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "habit",
+    "when": "2026-04-03",
+    "text": "Ten minutes before work.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "journal",
+    "when": "2026-04-04",
+    "text": "I would like to go on a retreat one day.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "note",
+    "when": "2026-04-05",
+    "text": "The bell sound is nice.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "",
+   "e2": "",
+   "e3": "",
+   "e4": "",
+   "e5": ""
+  }
+ },
+ {
+  "id": "Save for a house",
+  "intent": {
+   "name": "Save for a house",
+   "vision": "We own a home we love."
+  },
+  "problems": [
+   {
+    "id": "p1",
+    "description": "Eating out takes what was meant for savings."
+   }
+  ],
+  "items": [
+   {
+    "id": "e1",
+    "source": "note",
+    "when": "2026-04-01",
+    "text": "Transferred 400 to savings.",
+    "owner": "me"
+   },
+   {
+    "id": "e2",
+    "source": "note",
+    "when": "2026-04-02",
+    "text": "The bank visit is on Thursday.",
+    "owner": "me"
+   },
+   {
+    "id": "e3",
+    "source": "journal",
+    "when": "2026-04-03",
+    "text": "Cooked together, pasta and salad.",
+    "owner": "me"
+   },
+   {
+    "id": "e4",
+    "source": "note",
+    "when": "2026-04-04",
+    "text": "Saw a house with a red door, lovely street.",
+    "owner": "me"
+   },
+   {
+    "id": "e5",
+    "source": "goal update",
+    "when": "2026-04-05",
+    "text": "On plan for March.",
+    "owner": "me"
+   }
+  ],
+  "truth": {
+   "e1": "",
+   "e2": "",
+   "e3": "",
+   "e4": "",
+   "e5": ""
+  }
+ }
+]
