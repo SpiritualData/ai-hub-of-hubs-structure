@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.20 (2026-12-22)
+
+Pins esoi v0.19.3. Adds the names the Quest backend imports: `QuestionChoosing`, `KeptByDigest`, `KeptAsk`, `PathStep`, `SURE_RULE`, `SignalsFirst`, and the fused similarity update, with the solutions listed below.
+
 **The one question worth asking.** New solution Ask the question that matters most (`WorthLessTheInterruption`, under Judgment Calls): among the questions a person has left open it chooses one or none, weighing what the answer would settle against what asking costs this person, learned from what they answered and passed over. On forty drawn people over thirty days it keeps 0.52 of what the best possible asking would be worth with nobody turning it off, against 0.33 and thirty-one people for always asking the most important question. `ConsciousnessComposition.next_question` leaves out what the person settled once.
 
 **Fix.** A date range written with "to" or "through" is read as a range, and the solution applicability judge's second ask is worded differently, so a kept unreadable judgement no longer answers its own retry.
