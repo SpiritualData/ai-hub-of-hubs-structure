@@ -88,3 +88,15 @@ def test_the_rank_weights_follow_d4_and_sum_to_one():
     from evaluation.find_applicable_solution.run import score_job, weights
     assert weights(5) == [0.5, 0.25, 0.125, 0.0625, 0.0625] and abs(sum(weights(7)) - 1) < 1e-12
     assert score_job(["a", "b"], {"a": 1.0, "b": 0.0}) == 1.0 and score_job(["b", "a"], {"a": 1.0, "b": 0.0}) < 1.0 and score_job([], {"a": 0.0}) == 1.0
+
+
+def test_a_reply_that_cannot_be_read_is_asked_again_and_not_answered_from_what_was_kept(tmp_path, monkeypatch):
+    """A kept unreadable judgement answered every retry, and every later request, with itself."""
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
+    by_id = {e["id"]: e for e in ENTRIES}
+    judged_well = reply(**{"search-specifications": (1.0, "")})
+    applicability.judge_once(lambda prompt: applied("not json"), "seed", "bring the reader the specifications", SOLUTIONS[:1], by_id)
+    one = [by_id["search-specifications"]]
+    applicability.judge_once(lambda prompt: applied("not json"), "seed", "a purpose asked before", one, by_id)
+    got = applicability.judge_once(lambda prompt: applied(judged_well if "could not be read" in prompt else "not json"), "seed", "a purpose asked before", one, by_id)
+    assert got["search-specifications"]["likelihood"] == 1.0

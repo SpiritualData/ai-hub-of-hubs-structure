@@ -20,6 +20,7 @@ import importlib
 import json
 import random
 import re
+import uuid
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi import implementation, resolve
@@ -142,12 +143,15 @@ def judge_once(ask: Callable[[str], str], seed: str, purpose: str, candidates: S
     """One judge's judgements of the candidates, in the order the seed gives; a candidate the reply did not judge validly is asked once more (``attempts``)."""
     wanted = {c["id"]: c for c in candidates}
     done: Dict[str, Dict[str, Any]] = {}
-    for _ in range(attempts):
+    for attempt in range(attempts):
         left = [wanted[i] for i in order_for([i for i in wanted if i not in done], seed)]
         if not left:
             break
+        prompt = prompt_for(purpose, left, by_id, approach, problems, ideals)
+        if attempt:          # a reply that was given but could not be read is kept by its text, so the same text would be answered by the same reply
+            prompt += f"\n\nAn earlier reply to this could not be read. Answer in exactly the shape asked. (ask {uuid.uuid4().hex[:8]})"
         try:
-            applied = apply_philosophy(ask, prompt_for(purpose, left, by_id, approach, problems, ideals))
+            applied = apply_philosophy(ask, prompt)
         except Exception as error:   # noqa: BLE001  a call that fails leaves its candidates unjudged; the caller records it
             done.setdefault("__error__", {"reason": str(error)[:200]})
             continue

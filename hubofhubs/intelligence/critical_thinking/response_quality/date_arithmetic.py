@@ -20,11 +20,12 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"\u201c(*\[])|\n+")
 
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec"
 MONTH_NUMBER = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+RANGE_JOIN = r"(?:\s*[-–]\s*|\s+(?:to|through)\s+)"      # "3-7 Jan", "3 to 7 January"
 DAY_THEN_MONTH = re.compile(
-    rf"\b(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:\s*[-–]\s*(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?)?\s+(?:of\s+)?"
+    rf"\b(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:{RANGE_JOIN}(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?)?\s+(?:of\s+)?"
     rf"(?P<mon>(?:{MONTHS})[a-z]*)\b\.?", re.IGNORECASE)
 MONTH_THEN_DAY = re.compile(
-    rf"\b(?P<mon>(?:{MONTHS})[a-z]*)\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:\s*[-–]\s*(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?)?\b",
+    rf"\b(?P<mon>(?:{MONTHS})[a-z]*)\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:{RANGE_JOIN}(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?)?\b",
     re.IGNORECASE)
 ISO_DATE = re.compile(r"(?<!\d)(?P<y>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})(?!\d)")
 
