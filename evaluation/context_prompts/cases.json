@@ -6,15 +6,13 @@
    "task": "Who do I phone when the boat breaks down?",
    "count": 2,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "ferry breakdown",
-       "boat rescue phone",
-       "harbour office"
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "ferry breakdown",
+     "boat rescue phone",
+     "harbour office"
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -48,14 +46,12 @@
    "task": "find legacy_mode",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "legacy_mode",
-       "legacy mode flag"
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "legacy_mode",
+     "legacy mode flag"
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -78,15 +74,13 @@
     "[1] ui.py draw"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       0,
-       5,
-       "1"
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     0,
+     5,
+     "1"
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -108,11 +102,9 @@
     "[0] ui.py draw"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [],
-      "certainty": "Decided"
-     }
+    "relevant": [],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -145,11 +137,9 @@
    "task": "fix retry",
    "region": "files: net.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Caps the retry delay in net.py.",
-      "certainty": "Decided"
-     }
+    "description": "Caps the retry delay in net.py.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },
@@ -186,19 +176,17 @@
     "finding_length": 300
    },
    "reply": {
-    "values": {
-     "findings": {
-      "value": [
-       {
-        "text": "Knee pain after every 10k run.",
-        "source_ids": [
-         "log:7"
-        ],
-        "quote": ""
-       }
+    "findings": [
+     {
+      "text": "Knee pain after every 10k run.",
+      "source_ids": [
+       "log:7"
       ],
-      "certainty": "Decided"
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "findings": "Decided"
     }
    }
   },
@@ -236,7 +224,7 @@
   "args": {
    "task": "When does the island ferry leave on weekdays?",
    "count": 3,
-   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"does schedule\", \"weekdays details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+   "reply": "```json\n{\"queries\": [\"does schedule\", \"weekdays details\", \"harbor office\"], \"sureness\": {\"queries\": \"Decided\"}}\n```"
   },
   "expect": {
    "value": [
@@ -255,15 +243,13 @@
    "task": "When does the island ferry leave on weekdays?",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "",
-       "does schedule",
-       "  "
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "",
+     "does schedule",
+     "  "
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -285,15 +271,13 @@
     "[1] card 1"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       1,
-       7,
-       -1
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     1,
+     7,
+     -1
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -312,11 +296,9 @@
    "task": "When does the island ferry leave on weekdays?",
    "region": "files: part0.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Does  part 0\nwork.",
-      "certainty": "Decided"
-     }
+    "description": "Does  part 0\nwork.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },
@@ -332,7 +314,7 @@
   "args": {
    "task": "Where is the retry delay computed?",
    "count": 3,
-   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"is schedule\", \"computed details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+   "reply": "```json\n{\"queries\": [\"is schedule\", \"computed details\", \"harbor office\"], \"sureness\": {\"queries\": \"Decided\"}}\n```"
   },
   "expect": {
    "value": [
@@ -351,15 +333,13 @@
    "task": "Where is the retry delay computed?",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "",
-       "is schedule",
-       "  "
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "",
+     "is schedule",
+     "  "
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -382,15 +362,13 @@
     "[2] card 2"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       2,
-       8,
-       -1
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     2,
+     8,
+     -1
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -409,11 +387,9 @@
    "task": "Where is the retry delay computed?",
    "region": "files: part1.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Does  part 1\nwork.",
-      "certainty": "Decided"
-     }
+    "description": "Does  part 1\nwork.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },
@@ -429,7 +405,7 @@
   "args": {
    "task": "How much does it cost to park a yacht overnight?",
    "count": 3,
-   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"much schedule\", \"overnight details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+   "reply": "```json\n{\"queries\": [\"much schedule\", \"overnight details\", \"harbor office\"], \"sureness\": {\"queries\": \"Decided\"}}\n```"
   },
   "expect": {
    "value": [
@@ -448,15 +424,13 @@
    "task": "How much does it cost to park a yacht overnight?",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "",
-       "much schedule",
-       "  "
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "",
+     "much schedule",
+     "  "
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -480,15 +454,13 @@
     "[3] card 3"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       3,
-       9,
-       -1
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     3,
+     9,
+     -1
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -507,11 +479,9 @@
    "task": "How much does it cost to park a yacht overnight?",
    "region": "files: part2.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Does  part 2\nwork.",
-      "certainty": "Decided"
-     }
+    "description": "Does  part 2\nwork.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },
@@ -527,7 +497,7 @@
   "args": {
    "task": "Add a CSV export of the monthly report",
    "count": 3,
-   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"a schedule\", \"report details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+   "reply": "```json\n{\"queries\": [\"a schedule\", \"report details\", \"harbor office\"], \"sureness\": {\"queries\": \"Decided\"}}\n```"
   },
   "expect": {
    "value": [
@@ -546,15 +516,13 @@
    "task": "Add a CSV export of the monthly report",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "",
-       "a schedule",
-       "  "
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "",
+     "a schedule",
+     "  "
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -579,15 +547,13 @@
     "[4] card 4"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       4,
-       10,
-       -1
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     4,
+     10,
+     -1
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -606,11 +572,9 @@
    "task": "Add a CSV export of the monthly report",
    "region": "files: part3.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Does  part 3\nwork.",
-      "certainty": "Decided"
-     }
+    "description": "Does  part 3\nwork.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },
@@ -626,7 +590,7 @@
   "args": {
    "task": "Who may vote at the yearly meeting?",
    "count": 3,
-   "reply": "```json\n{\"values\": {\"queries\": {\"value\": [\"may schedule\", \"meeting details\", \"harbor office\"], \"certainty\": \"Decided\"}}}\n```"
+   "reply": "```json\n{\"queries\": [\"may schedule\", \"meeting details\", \"harbor office\"], \"sureness\": {\"queries\": \"Decided\"}}\n```"
   },
   "expect": {
    "value": [
@@ -645,15 +609,13 @@
    "task": "Who may vote at the yearly meeting?",
    "count": 3,
    "reply": {
-    "values": {
-     "queries": {
-      "value": [
-       "",
-       "may schedule",
-       "  "
-      ],
-      "certainty": "Decided"
-     }
+    "queries": [
+     "",
+     "may schedule",
+     "  "
+    ],
+    "sureness": {
+     "queries": "Decided"
     }
    }
   },
@@ -679,15 +641,13 @@
     "[5] card 5"
    ],
    "reply": {
-    "values": {
-     "relevant": {
-      "value": [
-       5,
-       11,
-       -1
-      ],
-      "certainty": "Decided"
-     }
+    "relevant": [
+     5,
+     11,
+     -1
+    ],
+    "sureness": {
+     "relevant": "Decided"
     }
    }
   },
@@ -706,11 +666,9 @@
    "task": "Who may vote at the yearly meeting?",
    "region": "files: part4.py",
    "reply": {
-    "values": {
-     "description": {
-      "value": "Does  part 4\nwork.",
-      "certainty": "Decided"
-     }
+    "description": "Does  part 4\nwork.",
+    "sureness": {
+     "description": "Decided"
     }
    }
   },

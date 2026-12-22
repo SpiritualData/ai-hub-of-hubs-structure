@@ -170,7 +170,7 @@ class CardsMixin:
         once, and the card is written atomically. Returns True on success. Editing ``name``/
         ``description``/``summary`` re-fingerprints the card so the vector store re-embeds it.
         ``scope_tags`` (see ``core/scope_tags.py``), when given, are UNIONED onto the card's
-        existing ``scope_tags`` -- never overwritten, so a card touched from two quests becomes
+        existing ``scope_tags`` -- never overwritten, so a card touched from two scopes becomes
         visible to both.
         """
         try:
@@ -559,7 +559,7 @@ class CardsMixin:
 
         # SCOPE TAGS (see core/scope_tags.py): a turn's outcome may carry ``scope_tags`` (derived by
         # the orchestrator from the scope(s) it is scoped to). UNION them onto the card's own
-        # scope_tags rather than overwrite, so a card touched from two different quests becomes
+        # scope_tags rather than overwrite, so a card touched from two different scopes becomes
         # visible to both -- never removes a tag a card already had, so this is safe even for a
         # consumer-managed card (managed_fields/managed_items above are about content, not tags).
         outcome_scope_tags = outcome.get("scope_tags")

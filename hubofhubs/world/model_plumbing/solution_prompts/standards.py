@@ -2,9 +2,9 @@
 solution that declares the slot) through Select knowledge for a slot.
 
 The standards of an intent are its records, never a prompt's text: each ideal's principle, and each active knowledge item whose kind states how the intent
-sees things (an assumption, a perspective, a theory, a lesson). ``esoi_standards(records)`` returns a supplier for the core's ``suppliers=`` that hands over
-those items as one list; the core's supply step ranks the list for the request and cuts it (``knowledge.select``), so a large intent never reaches a prompt
-whole. Reading only: no model call, and ESOI itself is read, never asked. Standard library plus the hub."""
+sees things (an assumption, a perspective, a theory, a lesson). ``standards_of(records)`` reads them as lines, which a caller hands on (``CheckBinding.standards``,
+``FormedJudge.judge``); ``standards_supplier(lines)`` supplies the slot with them and the core's supply step ranks the list for the request and cuts it
+(``knowledge.select``), so a large intent never reaches a prompt whole. Reading only: no model call, and ESOI itself is read, never asked. Standard library plus the hub."""
 from typing import Any, Dict, List, Mapping, Sequence
 
 from hubofhubs.world.model_plumbing.solution_prompts.records import table_of
@@ -24,8 +24,8 @@ def standards_of(records: Any, kinds: Sequence[str] = STANDARD_KINDS) -> List[st
     return lines
 
 
-def esoi_standards(records: Any, kinds: Sequence[str] = STANDARD_KINDS) -> Supplier:
-    """A supplier of the ``standards`` slot from the ESOI ``records`` of the caller's intent (a location with ``read()``, or a mapping of tables)."""
+def standards_supplier(lines: Sequence[str]) -> Supplier:
+    """The supplier of the ``standards`` slot for ``lines`` (``standards_of(records)`` of the caller's intent): the core's supply step ranks and cuts them."""
     def supply(slots: Sequence[str], given: Mapping[str, Any]) -> Dict[str, Any]:      # noqa: ARG001  the standards do not depend on the given values
-        return {"standards": standards_of(records, kinds)} if "standards" in slots else {}
+        return {"standards": list(lines)} if "standards" in slots else {}
     return supply

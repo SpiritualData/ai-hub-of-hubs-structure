@@ -77,6 +77,7 @@
    "choose-a-model-for-each-tier": "hubofhubs",
    "choose-approaches-by-likelihood": "hubofhubs",
    "choose-folder-files-to-show-first": "hubofhubs",
+   "choose-relevant-candidates-for-a-task": "hubofhubs",
    "choose-who-answers-a-pending-input": "hubofhubs",
    "connect-a-frontend-to-an-ai-session": "hubofhubs",
    "decide-when-to-ask-a-person": "hubofhubs",
@@ -84,18 +85,23 @@
    "define-each-parts-role": "hubofhubs",
    "delegate-work-to-agent-sessions": "hubofhubs",
    "delegate-work-with-its-authority": "hubofhubs",
+   "describe-what-a-task-touches": "hubofhubs",
    "edit-files-as-asked": "hubofhubs",
    "execute-actions-in-the-models-format": "hubofhubs",
    "find-applicable-solution": "hubofhubs",
    "find-relevant-solutions": "hubofhubs",
+   "find-what-records-say-about-a-need": "hubofhubs",
    "fit-the-hub-to-a-system": "hubofhubs",
+   "form-a-compact-prompt-from-its-solution": "hubofhubs",
    "form-a-prompt-from-its-solution": "hubofhubs",
    "gate-a-piece-before-it-is-handed-on": "hubofhubs",
    "get-the-data-for-named-slots": "hubofhubs",
    "give-the-ai-a-systems-internal-context": "hubofhubs",
    "ground-conversations-in-structure": "hubofhubs",
+   "group-overlapping-topic-cards": "hubofhubs",
    "guide-toward-longer-term-outcomes": "hubofhubs",
    "index-by-meaning": "hubofhubs",
+   "judge-a-claim-against-evidence": "hubofhubs",
    "judge-whether-context-is-sufficient": "hubofhubs",
    "keep-milestones-measurable": "hubofhubs",
    "keep-recommendations-current": "hubofhubs",
@@ -148,6 +154,8 @@
    "watch-the-structure": "hubofhubs",
    "work-with-the-ai-during-a-session": "hubofhubs",
    "write-a-prompt-solution-spec": "hubofhubs",
+   "write-keyword-queries-for-a-task": "hubofhubs",
+   "write-search-queries-for-a-task": "hubofhubs",
    "write-the-response": "hubofhubs",
    "write-through-mcp": "hubofhubs"
   }
@@ -260,8 +268,8 @@
  "check-a-decision-with-independent-views": {
   "default": "agreement_check",
   "evidence": {
-   "detail": "agreement_check is better than draft_as_given (two-sided exact McNemar test, Holm-adjusted p=0.00391, 10 of 21 cases disagree); single_verify is exactly equal to agreement_check on the metric (single_verify 0.952 against agreement_check 0.952), so agreement_check stays",
-   "p": 0.003906,
+   "detail": "agreement_check is better than draft_as_given (two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.00279, draft_as_given passed 10 of 21, agreement_check 20 of 21); single_verify is exactly equal to agreement_check on the metric (single_verify 0.952 against agreement_check 0.952), so agreement_check stays",
+   "p": 0.002786,
    "verdict": "TIE"
   },
   "modules": {
@@ -295,6 +303,7 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
+   "model_registry": "hubofhubs.world.model_plumbing.model_tier_chooser.model_registry",
    "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers",
    "usage_limit": "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit"
   }
@@ -310,6 +319,17 @@
    "evidence_ranked": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.evidence_ranked",
    "model_pick": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.model_pick",
    "ported_baseline": "hubofhubs.intelligence.subconscious.local_file_context.folder_view.ported_baseline"
+  }
+ },
+ "choose-relevant-candidates-for-a-task": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler"
   }
  },
  "choose-who-answers-a-pending-input": {
@@ -368,9 +388,9 @@
  "delegate-work-to-agent-sessions": {
   "default": "native_tool_loop_runner@provider=anthropic,tier=fast",
   "evidence": {
-   "detail": "lead 25/27 vs 24/27 not significant at 0.05; native_tool_loop_runner@provider=anthropic,tier=fast cheaper per case",
+   "detail": "beaten by opencode_hub_runner@provider=anthropic,tier=fast: lead 25/27 vs 24/27 not significant at 0.05; opencode_hub_runner@provider=anthropic,tier=fast cheaper per case",
    "p": 1.0,
-   "verdict": "TIE"
+   "verdict": "LOSS"
   },
   "modules": {
    "acp_deep_runner": "hubofhubs.world.tools.delegated_agent_sessions.acp_runner",
@@ -390,6 +410,17 @@
   "default": "to_tools",
   "modules": {
    "to_tools": "hubofhubs.intelligence.mind.delegation.delegation"
+  }
+ },
+ "describe-what-a-task-touches": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler"
   }
  },
  "edit-files-as-asked": {
@@ -437,10 +468,32 @@
    "records_then_model": "hubofhubs.intelligence.subconscious.relevant_solutions.records_then_model"
   }
  },
+ "find-what-records-say-about-a-need": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.digest_by_need"
+  }
+ },
  "fit-the-hub-to-a-system": {
   "default": "body",
   "modules": {
    "body": "hubofhubs.body.flow"
+  }
+ },
+ "form-a-compact-prompt-from-its-solution": {
+  "default": "compact_fields",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "compact_fields": "hubofhubs.world.model_plumbing.solution_prompts.render"
   }
  },
  "form-a-prompt-from-its-solution": {
@@ -489,6 +542,17 @@
    "structure_move": "hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves"
   }
  },
+ "group-overlapping-topic-cards": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.context_card_dedup"
+  }
+ },
  "guide-toward-longer-term-outcomes": {
   "default": "rule_gate",
   "evidence": {
@@ -506,6 +570,17 @@
   "default": "qdrant",
   "modules": {
    "qdrant": "hubofhubs.body.internal_context.card_store.qdrant_store"
+  }
+ },
+ "judge-a-claim-against-evidence": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.critical_thinking.decision_check.checks"
   }
  },
  "judge-response-quality": {
@@ -595,7 +670,7 @@
   }
  },
  "measure-solution-applicability": {
-  "default": "",
+  "default": "model_judge",
   "modules": {
    "model_judge": "hubofhubs.intelligence.subconscious.find_applicable_solution.applicability"
   }
@@ -631,7 +706,7 @@
   }
  },
  "operate-connected-systems": {
-  "default": "",
+  "default": "mcp_operations",
   "modules": {
    "mcp_operations": "hubofhubs.world.tools.connected_system_operations.mcp_operations"
   }
@@ -1119,6 +1194,28 @@
   },
   "modules": {
    "formed_prompt": "hubofhubs.world.model_plumbing.solution_prompts.spec_writer"
+  }
+ },
+ "write-keyword-queries-for-a-task": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store"
+  }
+ },
+ "write-search-queries-for-a-task": {
+  "default": "formed_prompt",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "formed_prompt": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler"
   }
  },
  "write-the-response": {

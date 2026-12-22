@@ -40,7 +40,7 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "8e3fe16a5ff1",
+ "digest": "3a0c009b1272",
  "cases": [],
  "comparison": {
   "cases": 16,
@@ -50,21 +50,7 @@
   "difference": 0.0417,
   "ok": true,
   "old_tokens_per_case": 575.4,
-  "new_tokens_per_case": 872.3,
-  "per_run": [
-   [
-    0.875,
-    0.9375
-   ],
-   [
-    0.9375,
-    0.9375
-   ],
-   [
-    0.875,
-    0.9375
-   ]
-  ],
+  "new_tokens_per_case": 703.0,
   "per_case": [
    {
     "case": "VEC-001",
@@ -147,7 +133,11 @@
     "new": 1.0
    }
   ],
-  "model": "claude-haiku"
+  "model": "claude-haiku",
+  "new_runs": 2,
+  "form": "standard",
+  "measured_on": "2026-12-21",
+  "old_scores": "as first measured; the old prompt has not changed"
  },
  "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
 }

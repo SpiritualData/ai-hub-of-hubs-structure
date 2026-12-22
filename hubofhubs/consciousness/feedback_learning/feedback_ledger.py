@@ -212,7 +212,7 @@ class FeedbackItem:
     """One thing a person asked for, wherever they said it, and where it has got to.
 
     ``key`` is card + source + the source's own id, so the same note is one row however many times
-    it is offered, and two quests watching the same document keep their own records of what each
+    it is offered, and two readers watching the same document keep their own records of what each
     has done about a comment.
     """
     key: str = ""

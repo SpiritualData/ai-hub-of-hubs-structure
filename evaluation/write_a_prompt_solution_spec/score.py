@@ -7,8 +7,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from offline import judge  # noqa: E402
+from offline import judge, standard_reply  # noqa: E402
+from hubofhubs.world.model_plumbing.solution_prompts.records import SPEC_WRITING  # noqa: E402
+from hubofhubs.world.model_plumbing.solution_prompts.knowledge import items_for  # noqa: E402
+from hubofhubs.world.model_plumbing.solution_prompts.spec_writer import writer_records  # noqa: E402
 
+#: What ESOI's specification-writing solution says, read from its records: the prompt must carry at least one of these claims word for word.
+standards = [i.claim for place in items_for(writer_records(), SPEC_WRITING).values() for i in place]
 FIELDS = {"spec_name": "Classify an urgency", "spec_purpose": "Say whether a request is urgent.", "spec_approach": "Read the deadline.", "spec_application_question": "How urgent is it?",
           "spec_parameters": [], "spec_inputs": [{"name": "request", "what": "the request in words"}], "spec_outputs": [{"name": "urgent", "what": "yes or no"}]}
 
@@ -16,11 +21,11 @@ FIELDS = {"spec_name": "Classify an urgency", "spec_purpose": "Say whether a req
 def adapt(implementation, meter):
     def run(kind, args):
         sent = []
-        reply = {"values": {k: {"value": v, "certainty": "Leaning"} for k, v in dict(FIELDS, **args.get("change", {})).items() if k in args.get("fields", FIELDS)}}
+        reply = standard_reply(**{k: v for k, v in dict(FIELDS, **args.get("change", {})).items() if k in args.get("fields", FIELDS)})
         done = implementation().draft("Classify a request as urgent or not.", lambda p: sent.append(p) or json.dumps(reply), args.get("existing"), args.get("feedback", ""))
         row = done["row"]
         return {"ok": done["ok"], "specializes": row.get("specializes"), "inputs": row.get("inputs"), "parameters": row.get("parameters"),
-                "problems": len(done["problems"]), "asks_spec_standards": "k-specification-writing" in sent[0] or "Known about this solution" in sent[0]}
+                "problems": len(done["problems"]), "asks_spec_standards": any(claim in sent[0] for claim in standards)}
     return run
 
 

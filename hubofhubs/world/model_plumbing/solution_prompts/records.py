@@ -87,12 +87,18 @@ def own_records(folder: Any) -> TableRecords:
 
 def one_liners_of(records: Any, row: Mapping[str, Any]) -> Dict[str, List[Tuple[str, str]]]:
     """``{"problems": [(name, one-liner)], "ideals": [...]}`` of the problems and ideals a solution row links to that the records hold: a problem's one-liner is its
-    description, an ideal's is its principle (the template's one-liner fields)."""
+    description, an ideal's is its principle (the template's one-liner fields). What the core itself links to says why prompts are kept as records, which is no help to
+    the model doing the task, so a specialization's prompt leaves it out; a solution linked to nothing else (its task is prompts) keeps it."""
     out: Dict[str, List[Tuple[str, str]]] = {"problems": [], "ideals": []}
+    core = table_of(records, "solutions").get(CORE, {})
+    linked = {cell: [i for i in str(row.get(cell) or "").split(";") if i] for cell in ("problem_ids", "ideal_ids")}
+    of_core = {i for cell in linked for i in str(core.get(cell) or "").split(";") if i}
+    if all(i in of_core for ids in linked.values() for i in ids):
+        of_core = set()
     for table, cell, field in (("problems", "problem_ids", "description"), ("ideals", "ideal_ids", "principle")):
         rows = table_of(records, table)
-        for ident in [i for i in str(row.get(cell) or "").split(";") if i]:
-            if ident in rows:
+        for ident in linked[cell]:
+            if ident in rows and ident not in of_core:
                 out[table].append((str(rows[ident].get("name") or ident), " ".join(str(rows[ident].get(field) or "").split())))
     return out
 

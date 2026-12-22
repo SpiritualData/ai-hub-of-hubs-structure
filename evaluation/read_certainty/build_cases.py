@@ -1,10 +1,14 @@
 """Writes cases.json for the Read how sure a person is from their words component. Run: python3 evaluation/read_certainty/build_cases.py"""
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from offline import standard_reply  # noqa: E402
 
 
 def said(level, certainty="Leaning"):
-    return {"values": {"level": {"value": level, "certainty": certainty}}}
+    return standard_reply(certainty, level=level)
 
 
 def case(cid, kind, args, expect):

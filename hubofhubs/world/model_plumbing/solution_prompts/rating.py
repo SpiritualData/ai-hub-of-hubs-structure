@@ -15,8 +15,11 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 from esoi import implementation
 
 from hubofhubs.world.model_plumbing.solution_prompts import render as forming
-from hubofhubs.world.model_plumbing.solution_prompts.records import (INPUT, PARAMETER, RATING_SOLUTION, PromptSolutionError, one_liners_of, prompt_solution)
+from hubofhubs.world.model_plumbing.solution_prompts.records import (INPUT, MIGRATE_SOLUTION, PARAMETER, RATING_SOLUTION, SPEC_WRITER, PromptSolutionError, one_liners_of, prompt_solution)
 
+# Words that speak of a prompt's own making (the prompt it replaced, its token bound). They belong in the metric and the migration accounting; in a prompt they tell the
+# model about our work instead of its task. A solution whose task is prompts may say them.
+ABOUT_ITS_MAKING = ("hand-written", "it replaced", "they replaced", "its tokens", "their tokens")
 DEFAULT_TOKEN_BUDGET = 1800     # the most tokens one formed prompt may take before its knowledge, fixed before any prompt was rated
 
 
@@ -71,6 +74,7 @@ def check_one_render(records: Any, spec: Any, mode: str, budget: int) -> Tuple[L
     absent = [n for n, v in fields.items() if v and n in shown.fields and v not in text]
     linked = one_liners_of(records, spec.row)
     absent += [f"{table}: {name}" for table in ("problems", "ideals") for name, line in linked[table] if table in shown.fields and line and f"- {name}: {line}" not in text]
+    making = [] if spec.solution_id in (SPEC_WRITER, MIGRATE_SOLUTION) else [w for w in ABOUT_ITS_MAKING if w in text]
     schema_slots = sorted(set(shown.schema.get("properties", {})) - {forming.SURENESS})
     checks = [
         Check(tag + "renders", True),
@@ -81,6 +85,7 @@ def check_one_render(records: Any, spec: Any, mode: str, budget: int) -> Tuple[L
         Check(tag + "certainty_levels", all(n in text for n in levels) and all(set(shown.schema["properties"][forming.SURENESS]["properties"][s]["enum"]) == set(levels)
                                                                                 for s in shown.slots), "every level of the certainty scale is stated and allowed"),
         Check(tag + "no_em_dash", forming.EM_DASH not in text),
+        Check(tag + "speaks_of_the_task", not making, f"tells the model about the prompt's own making: {making}" if making else ""),
         Check(tag + "within_token_budget", shown.tokens <= budget, f"{shown.tokens} tokens against a budget of {budget}"),
     ]
     return checks, shown.tokens

@@ -6,19 +6,17 @@
    "cards": "Card 1: \"a\" \u2014 keywords: [x] \u2014 2 files\nCard 2: \"b\" \u2014 keywords: [x] \u2014 1 files\nCard 3: \"c\" \u2014 keywords: [y] \u2014 1 files",
    "n": 3,
    "reply": {
-    "values": {
-     "groups": {
-      "value": [
-       [
-        1,
-        2
-       ],
-       [
-        3
-       ]
-      ],
-      "certainty": "Decided"
-     }
+    "groups": [
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "sureness": {
+     "groups": "Decided"
     }
    }
   },
@@ -43,21 +41,19 @@
    "cards": "Card 1: \"a\" \u2014 keywords: [x] \u2014 2 files\nCard 2: \"b\" \u2014 keywords: [x] \u2014 1 files\nCard 3: \"c\" \u2014 keywords: [y] \u2014 1 files",
    "n": 3,
    "reply": {
-    "values": {
-     "groups": {
-      "value": [
-       [
-        1
-       ],
-       [
-        2
-       ],
-       [
-        3
-       ]
-      ],
-      "certainty": "Decided"
-     }
+    "groups": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "sureness": {
+     "groups": "Decided"
     }
    }
   },
@@ -84,16 +80,14 @@
    "cards": "Card 1: \"a\" \u2014 keywords: [x] \u2014 2 files\nCard 2: \"b\" \u2014 keywords: [x] \u2014 1 files\nCard 3: \"c\" \u2014 keywords: [y] \u2014 1 files",
    "n": 3,
    "reply": {
-    "values": {
-     "groups": {
-      "value": [
-       [
-        1,
-        2
-       ]
-      ],
-      "certainty": "Decided"
-     }
+    "groups": [
+     [
+      1,
+      2
+     ]
+    ],
+    "sureness": {
+     "groups": "Decided"
     }
    }
   },
@@ -110,20 +104,18 @@
    "cards": "Card 1: \"a\" \u2014 keywords: [x] \u2014 2 files\nCard 2: \"b\" \u2014 keywords: [x] \u2014 1 files\nCard 3: \"c\" \u2014 keywords: [y] \u2014 1 files",
    "n": 3,
    "reply": {
-    "values": {
-     "groups": {
-      "value": [
-       [
-        1,
-        2
-       ],
-       [
-        2,
-        3
-       ]
-      ],
-      "certainty": "Decided"
-     }
+    "groups": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "sureness": {
+     "groups": "Decided"
     }
    }
   },
@@ -140,20 +132,18 @@
    "cards": "Card 1: \"a\" \u2014 keywords: [x] \u2014 2 files\nCard 2: \"b\" \u2014 keywords: [x] \u2014 1 files\nCard 3: \"c\" \u2014 keywords: [y] \u2014 1 files",
    "n": 3,
    "reply": {
-    "values": {
-     "groups": {
-      "value": [
-       [
-        1,
-        2
-       ],
-       [
-        3,
-        4
-       ]
-      ],
-      "certainty": "Decided"
-     }
+    "groups": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "sureness": {
+     "groups": "Decided"
     }
    }
   },

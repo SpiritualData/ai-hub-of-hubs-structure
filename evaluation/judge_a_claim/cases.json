@@ -9,17 +9,15 @@
    ],
    "evidence": "The order ships Tuesday.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "ships Tuesday"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "ships Tuesday"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -44,22 +42,20 @@
    ],
    "evidence": "The order ships Tuesday.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "ships Tuesday"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "ships Tuesday"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -84,16 +80,14 @@
    ],
    "evidence": "The order ships Tuesday.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -112,7 +106,7 @@
     "The order ships Monday."
    ],
    "evidence": "The order ships Tuesday.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"ships Tuesday\"}]}"
+   "reply": "[{\"n\": 1, \"fails\": true, \"quote\": \"ships Tuesday\"}]"
   },
   "expect": {
    "value": {},
@@ -131,22 +125,20 @@
    ],
    "evidence": "The order ships Tuesday.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "ships Tuesday"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "ships Tuesday"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -171,21 +163,19 @@
   "args": {
    "task": "Check every figure, date and name in the reply.",
    "claims": [
-    "The fee is 40 credits."
+    "Apprentices pay 40 credits."
    ],
    "evidence": "Apprentices pay 40 credits.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "pay 40 credits"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "pay 40 credits"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -206,26 +196,24 @@
   "args": {
    "task": "Check every figure, date and name in the reply.",
    "claims": [
-    "The fee is 40 credits."
+    "Apprentices pay 40 credits."
    ],
    "evidence": "Apprentices pay 40 credits.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "pay 40 credits"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "pay 40 credits"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -246,20 +234,18 @@
   "args": {
    "task": "Check every figure, date and name in the reply.",
    "claims": [
-    "The fee is 40 credits."
+    "Apprentices pay 40 credits."
    ],
    "evidence": "Apprentices pay 40 credits.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -275,10 +261,10 @@
   "args": {
    "task": "Check every figure, date and name in the reply.",
    "claims": [
-    "The fee is 40 credits."
+    "Apprentices pay 40 credits."
    ],
    "evidence": "Apprentices pay 40 credits.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"pay 40 credits\"}]}"
+   "reply": "[{\"n\": 1, \"fails\": false, \"quote\": \"pay 40 credits\"}]"
   },
   "expect": {
    "value": {},
@@ -292,27 +278,25 @@
   "args": {
    "task": "Check every figure, date and name in the reply.",
    "claims": [
-    "The fee is 40 credits.",
+    "Apprentices pay 40 credits.",
     "The weather was fine."
    ],
    "evidence": "Apprentices pay 40 credits.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "pay 40 credits"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "pay 40 credits"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -341,24 +325,22 @@
    ],
    "evidence": "The ferry leaves the north pier at 07:15.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "07:15"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "07:15"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "07:15"
     }
    },
@@ -376,29 +358,27 @@
    ],
    "evidence": "The ferry leaves the north pier at 07:15.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "07:15"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "07:15"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "07:15"
     }
    },
@@ -416,16 +396,14 @@
    ],
    "evidence": "The ferry leaves the north pier at 07:15.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -444,7 +422,7 @@
     "The ferry leaves at 07:15."
    ],
    "evidence": "The ferry leaves the north pier at 07:15.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"07:15\"}]}"
+   "reply": "[{\"n\": 1, \"fails\": false, \"quote\": \"07:15\"}]"
   },
   "expect": {
    "value": {},
@@ -463,29 +441,27 @@
    ],
    "evidence": "The ferry leaves the north pier at 07:15.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "07:15"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "07:15"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "07:15"
     },
     "1": {
@@ -505,26 +481,24 @@
    "claims": [
     "Dues are due in May."
    ],
-   "evidence": "Full members pay each January.",
+   "evidence": "Dues are due each January.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "each January"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "each January"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
+     "fails": true,
      "quote": "each January"
     }
    },
@@ -540,31 +514,29 @@
    "claims": [
     "Dues are due in May."
    ],
-   "evidence": "Full members pay each January.",
+   "evidence": "Dues are due each January.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "each January"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "each January"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
+     "fails": true,
      "quote": "each January"
     }
    },
@@ -580,18 +552,16 @@
    "claims": [
     "Dues are due in May."
    ],
-   "evidence": "Full members pay each January.",
+   "evidence": "Dues are due each January.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -609,8 +579,8 @@
    "claims": [
     "Dues are due in May."
    ],
-   "evidence": "Full members pay each January.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"each January\"}]}"
+   "evidence": "Dues are due each January.",
+   "reply": "[{\"n\": 1, \"fails\": true, \"quote\": \"each January\"}]"
   },
   "expect": {
    "value": {},
@@ -627,31 +597,29 @@
     "Dues are due in May.",
     "The weather was fine."
    ],
-   "evidence": "Full members pay each January.",
+   "evidence": "Dues are due each January.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "each January"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "each January"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
+     "fails": true,
      "quote": "each January"
     },
     "1": {
@@ -673,24 +641,22 @@
    ],
    "evidence": "The boat lift carries up to 12 tonnes.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "12 tonnes"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "12 tonnes"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "12 tonnes"
     }
    },
@@ -708,29 +674,27 @@
    ],
    "evidence": "The boat lift carries up to 12 tonnes.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "12 tonnes"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "12 tonnes"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "12 tonnes"
     }
    },
@@ -748,16 +712,14 @@
    ],
    "evidence": "The boat lift carries up to 12 tonnes.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -776,7 +738,7 @@
     "The lift carries 12 tonnes."
    ],
    "evidence": "The boat lift carries up to 12 tonnes.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"12 tonnes\"}]}"
+   "reply": "[{\"n\": 1, \"fails\": false, \"quote\": \"12 tonnes\"}]"
   },
   "expect": {
    "value": {},
@@ -795,29 +757,27 @@
    ],
    "evidence": "The boat lift carries up to 12 tonnes.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": true,
-        "quote": "12 tonnes"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": false,
+      "quote": "12 tonnes"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": true,
+     "fails": false,
      "quote": "12 tonnes"
     },
     "1": {
@@ -837,27 +797,25 @@
    "claims": [
     "The shed is blue."
    ],
-   "evidence": "The muster point is the green shed.",
+   "evidence": "The shed is green.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "green shed"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "The shed is green"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
-     "quote": "green shed"
+     "fails": true,
+     "quote": "The shed is green"
     }
    },
    "calls": 1,
@@ -872,32 +830,30 @@
    "claims": [
     "The shed is blue."
    ],
-   "evidence": "The muster point is the green shed.",
+   "evidence": "The shed is green.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "green shed"
-       },
-       {
-        "n": 4,
-        "fails": true,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "The shed is green"
+     },
+     {
+      "n": 4,
+      "fails": true,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
-     "quote": "green shed"
+     "fails": true,
+     "quote": "The shed is green"
     }
    },
    "calls": 1,
@@ -912,18 +868,16 @@
    "claims": [
     "The shed is blue."
    ],
-   "evidence": "The muster point is the green shed.",
+   "evidence": "The shed is green.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": "maybe"
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": "maybe"
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
@@ -941,8 +895,8 @@
    "claims": [
     "The shed is blue."
    ],
-   "evidence": "The muster point is the green shed.",
-   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"green shed\"}]}"
+   "evidence": "The shed is green.",
+   "reply": "[{\"n\": 1, \"fails\": true, \"quote\": \"The shed is green\"}]"
   },
   "expect": {
    "value": {},
@@ -959,32 +913,30 @@
     "The shed is blue.",
     "The weather was fine."
    ],
-   "evidence": "The muster point is the green shed.",
+   "evidence": "The shed is green.",
    "reply": {
-    "values": {
-     "verdicts": {
-      "value": [
-       {
-        "n": 1,
-        "fails": false,
-        "quote": "green shed"
-       },
-       {
-        "n": 2,
-        "fails": false,
-        "quote": ""
-       }
-      ],
-      "certainty": "Decided"
+    "verdicts": [
+     {
+      "n": 1,
+      "fails": true,
+      "quote": "The shed is green"
+     },
+     {
+      "n": 2,
+      "fails": false,
+      "quote": ""
      }
+    ],
+    "sureness": {
+     "verdicts": "Decided"
     }
    }
   },
   "expect": {
    "value": {
     "0": {
-     "fails": false,
-     "quote": "green shed"
+     "fails": true,
+     "quote": "The shed is green"
     },
     "1": {
      "fails": false,

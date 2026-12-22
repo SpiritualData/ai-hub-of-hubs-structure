@@ -1,12 +1,16 @@
 """Writes cases.json for the Group overlapping topic cards component. Run: python3 evaluation/group_cards/build_cases.py"""
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from offline import standard_reply  # noqa: E402
 
 CARDS = 'Card 1: "a" — keywords: [x] — 2 files\nCard 2: "b" — keywords: [x] — 1 files\nCard 3: "c" — keywords: [y] — 1 files'
 
 
 def said(groups, certainty="Decided"):
-    return {"values": {"groups": {"value": groups, "certainty": certainty}}}
+    return standard_reply(certainty, groups=groups)
 
 
 def case(cid, kind, args, expect):

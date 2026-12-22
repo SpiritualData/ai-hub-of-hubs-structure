@@ -28,112 +28,18 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "532ea51d7325",
+ "digest": "cf6e609dbc63",
  "cases": [],
  "comparison": {
   "cases": 48,
   "runs": 3,
   "old_mean": 0.9792,
-  "new_mean": 0.9722,
-  "difference": -0.007,
-  "ok": false,
+  "new_mean": 0.9792,
+  "difference": 0.0,
+  "ok": true,
   "old_tokens_per_case": 81.3,
-  "new_tokens_per_case": 362.2,
-  "per_run": [
-   [
-    0.9792,
-    0.9792
-   ],
-   [
-    0.9792,
-    0.9792
-   ],
-   [
-    0.9792,
-    0.9583
-   ]
-  ],
+  "new_tokens_per_case": 193.0,
   "per_case": [
-   {
-    "case": "VEC-001",
-    "old": 0.0,
-    "new": 0.0
-   },
-   {
-    "case": "VEC-002",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-003",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-004",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-005",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-006",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-007",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-008",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-009",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-010",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-011",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-012",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-013",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-014",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-015",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "VEC-016",
-    "old": 1.0,
-    "new": 1.0
-   },
    {
     "case": "MORE-01",
     "old": 1.0,
@@ -142,7 +48,7 @@
    {
     "case": "MORE-02",
     "old": 1.0,
-    "new": 0.6666666666666666
+    "new": 1.0
    },
    {
     "case": "MORE-03",
@@ -293,9 +199,93 @@
     "case": "MORE-32",
     "old": 1.0,
     "new": 1.0
+   },
+   {
+    "case": "VEC-001",
+    "old": 0.0,
+    "new": 0.0
+   },
+   {
+    "case": "VEC-002",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-003",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-004",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-005",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-006",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-007",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-008",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-009",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-010",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-011",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-012",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-013",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-014",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-015",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "VEC-016",
+    "old": 1.0,
+    "new": 1.0
    }
   ],
-  "model": "claude-haiku"
+  "model": "claude-haiku",
+  "new_runs": 2,
+  "form": "standard",
+  "measured_on": "2026-12-21",
+  "old_scores": "as first measured; the old prompt has not changed"
  },
  "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
 }

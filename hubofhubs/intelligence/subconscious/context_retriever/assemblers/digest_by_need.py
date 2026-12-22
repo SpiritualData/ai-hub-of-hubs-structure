@@ -183,15 +183,15 @@ def find_in_records(values: Mapping[str, Any], ask: Callable[[str], str]) -> Any
     """One sub-analysis: the prompt formed from ``find-what-records-say-about-a-need``'s record with ``values``, asked through ``ask``, read in the standard shape.
     The group and its records go last (``VOLATILE``), so the part every window of one need shares is a cacheable head."""
     from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
-    from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
-    return run_prompt(own_records(RECORDS), "find-what-records-say-about-a-need", values, ask, volatile=VOLATILE)
+    from hubofhubs.world.model_plumbing.solution_prompts.render import COMPACT, run_prompt      # a window already fills its call's cap, so this caller asks for the compact form
+    return run_prompt(own_records(RECORDS), "find-what-records-say-about-a-need", values, ask, volatile=VOLATILE, form=COMPACT)
 
 
 def find_with_layers(values: Mapping[str, Any], provider: Any, model: Optional[str]) -> Any:
     """``find_in_records`` asked of ``provider`` with the prompt's layers, the shared head marked for the provider's prefix cache."""
     from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
-    from hubofhubs.world.model_plumbing.solution_prompts.render import parse, render
-    shown = render(own_records(RECORDS), "find-what-records-say-about-a-need", values, volatile=VOLATILE)
+    from hubofhubs.world.model_plumbing.solution_prompts.render import COMPACT, parse, render
+    shown = render(own_records(RECORDS), "find-what-records-say-about-a-need", values, volatile=VOLATILE, form=COMPACT)
     reply = answer_with_reasoning(provider, [{"role": "user", "content": shown.text}], model=model, reasoning="minimal", step=STEP_SELECT, layers=shown.layers())
     return parse(shown, reply)
 

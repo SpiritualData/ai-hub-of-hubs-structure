@@ -831,3 +831,14 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-21,file_edit_goals,fast_edit,10,10,10/10,0/0,10,15467,3104,0.0017,23.6,0.9938,26cb8f03,01f923df,sample:10,claude-haiku-5-5,
 2026-12-21,read_connected_sources,remote_files,21,19,19/21,0/0,0,0,0,0.0,25.2,0.7833,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"
 2026-12-21,read_connected_sources,mcp_server,21,19,19/21,0/0,0,0,0,0.0,2.0,0.919,26cb8f03,98f11406,,none,"gathered (recall@3 complete and readable) 19/21 (90%), mean recall 90%, top-1 19/21, answer readable 19/21"
+2026-12-21,judge_real_claims,formed_prompt,30,30,30/30,0/0,30,35960,13588,0.0072,75.5,0.9461,885f2519-dirty,36e9ce2e,,claude-haiku-5-5,facts_passed=20/20; acts_passed=6/6; standards_passed=4/4; wrong_holds=0; wrong_fails=0
+2026-12-21,judge_real_claims,hand_written,30,26,26/30,0/0,30,25965,8665,0.0092,57.2,0.8462,885f2519-dirty,36e9ce2e,,claude-haiku-5-5,facts_passed=18/20; acts_passed=6/6; standards_passed=2/4; wrong_holds=1; wrong_fails=3
+2026-12-21,judge_a_claim,formed_prompt,30,30,30/30,0/0,0,0,0,0.0,0.1,0.9995,885f2519-dirty,51ef6b61,,none,judge_passed=30/30
+2026-12-21,context_prompts,formed_prompt,30,30,30/30,0/0,0,0,0,0.0,0.1,0.9995,885f2519-dirty,9e4ebaaa,,none,choose_passed=8/8; describe_passed=7/7; find_passed=1/1; keywords_passed=6/6; queries_passed=8/8
+2026-12-21,decision_check,agreement_check,37,33,33/37,0/0,0,0,0,0.0,341.1,,885f2519-dirty,6225ff9a,,none,pick_passed=12/13; reply_passed=21/24; wrong_picks=1; calls_per_decision=4.57; agreement=0.885
+2026-12-21,form_a_prompt,records_render,13,13,13/13,0/0,0,0,0,0.0,0.0,1.0,885f2519-dirty,1877274c,,none,override_passed=1/1; parse_passed=3/3; refuse_passed=3/3; render_passed=5/5; supply_passed=1/1
+2026-12-21,rate_a_prompt_solution,checks_then_tier_one,20,20,20/20,0/0,0,0,0,0.0,0.5,0.9962,885f2519-dirty,3fc69fa1,,none,badly-formed_passed=7/7; formed_passed=1/1; registered_passed=12/12
+2026-12-21,read_certainty,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,885f2519,a87fa252,,none,none_passed=5/5; reads_passed=2/2
+2026-12-21,group_cards,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,885f2519,cdf2602c,,none,groups_passed=2/2; none_passed=5/5
+2026-12-21,judge_real_claims,formed_prompt,31,30,30/31,0/0,31,37186,14267,0.0077,84.1,0.9166,885f2519-dirty,40e6f4ee,,claude-haiku-5-5,facts_passed=20/20; acts_passed=6/7; standards_passed=4/4; wrong_holds=0; wrong_fails=1
+2026-12-21,judge_real_claims,hand_written,31,27,27/31,0/0,31,26862,8534,0.0047,57.8,0.8581,885f2519-dirty,40e6f4ee,,claude-haiku-5-5,facts_passed=19/20; acts_passed=6/7; standards_passed=2/4; wrong_holds=1; wrong_fails=3

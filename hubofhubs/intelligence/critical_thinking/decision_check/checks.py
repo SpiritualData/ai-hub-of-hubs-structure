@@ -58,6 +58,9 @@ class CheckBinding:
     #: For a reply: the findings of a view the consumer already holds (view id to the rows ``{"span", "quote"}`` that view would have answered, read from one call that judged
     #: every view together). Such a view is not asked; its rows enter at the step its own answer would have, so the confirmations and the repair that follow are unchanged.
     findings: Mapping[str, Sequence[Mapping[str, Any]]] = field(default_factory=dict)
+    #: The standards of the caller's intent the claims are held to, one line each (``standards_of(records)`` reads them from its ESOI records). Each confirmation ranks them
+    #: for its claims and carries only the best, so a large intent never reaches a prompt whole. Empty when the caller serves no recorded intent.
+    standards: Sequence[str] = ()
 
 
 def as_binding(value: Any) -> CheckBinding:
@@ -278,30 +281,36 @@ JUDGE_CLAIMS = "judge-a-claim-against-evidence"      # the prompt solution of th
 RECORDS = Path(__file__).resolve().parent
 
 
-def confirm_values(instruction: str, spans: Sequence[str], evidence: str, standards: Optional[Sequence[str]] = None) -> Dict[str, Any]:
-    """The named data of a confirmation: the task, the spans numbered as the claims, the evidence and, when the caller has them, the standards."""
-    values: Dict[str, Any] = {"task": instruction, "claims": numbered(spans), "evidence": evidence}
-    if standards:
-        values["standards"] = list(standards)
-    return values
+def confirmation_data(instruction: str, spans: Sequence[str], evidence: str, standards: Sequence[str] = ()) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """``(values, options)`` of a confirmation's prompt: the task, the spans numbered as the claims and the evidence as named data; the ``standards`` go through Select
+    knowledge for a slot, so they are ranked for the task and the claims and cut, never handed over whole."""
+    from hubofhubs.world.model_plumbing.solution_prompts.records import KNOWLEDGE_SOLUTION
+    from hubofhubs.world.model_plumbing.solution_prompts.standards import standards_supplier
+    values = {"task": instruction, "claims": numbered(spans), "evidence": evidence}
+    return values, ({"suppliers": {KNOWLEDGE_SOLUTION: standards_supplier(standards)}, "request": f"{instruction}\n{values['claims']}"} if standards else {})
 
 
-def confirm_prompt(instruction: str, spans: Sequence[str], evidence: str, standards: Optional[Sequence[str]] = None) -> str:
-    """The confirmation prompt: formed from the record of Judge a claim against evidence by the Solution Prompts path, the spans numbered as the claims."""
+def confirm_prompt(instruction: str, spans: Sequence[str], evidence: str, standards: Sequence[str] = ()) -> str:
+    """The confirmation prompt: formed from the record of Judge a claim against evidence by the Solution Prompts path."""
     from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
     from hubofhubs.world.model_plumbing.solution_prompts.render import render
-    return render(own_records(RECORDS), "judge-a-claim-against-evidence", confirm_values(instruction, spans, evidence, standards)).text
+    values, options = confirmation_data(instruction, spans, evidence, standards)
+    return render(own_records(RECORDS), "judge-a-claim-against-evidence", values, **options).text
 
 
 @implementation(JUDGE_CLAIMS, "formed_prompt")
 class FormedJudge:
-    """Judges the claims through the Solution Prompts path with this solution's own record."""
+    """Judges the claims through the Solution Prompts path with this solution's own record. ``form`` overrides the recorded form (a measurement compares both)."""
     REQUIRES = ()
+
+    def __init__(self, form: str = ""):
+        self.form = form
 
     def judge(self, task: str, claims: Sequence[str], evidence: str, ask: Callable[[str], str], standards: Optional[Sequence[str]] = None) -> Dict[int, Dict[str, Any]]:
         from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
         from hubofhubs.world.model_plumbing.solution_prompts.render import render
-        shown = render(own_records(RECORDS), "judge-a-claim-against-evidence", confirm_values(task, claims, evidence, standards))
+        values, options = confirmation_data(task, claims, evidence, standards or ())
+        shown = render(own_records(RECORDS), "judge-a-claim-against-evidence", values, form=self.form, **options)
         return read_verdicts(ask(shown.text), len(claims))
 
 
@@ -314,7 +323,7 @@ def read_verdicts(raw: Any, count: int) -> Dict[int, Dict[str, Any]]:
     true/false for is missing, i.e. not answered."""
     from hubofhubs.world.model_plumbing.solution_prompts.render import entry_of
     found = parse_json(raw)
-    entry = entry_of(found.get("values") if isinstance(found.get("values"), dict) else found, "verdicts")
+    entry = entry_of(found, "verdicts")
     rows = entry[0] if entry else None
     out: Dict[int, Dict[str, Any]] = {}
     for row in rows if isinstance(rows, list) else ():

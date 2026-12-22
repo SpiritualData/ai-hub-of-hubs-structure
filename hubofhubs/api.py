@@ -871,6 +871,9 @@ NAMES = {
     "hubofhubs.world.model_plumbing.solution_prompts.knowledge": (
         "DirectThenRanked", "offers_from", "items_for",
     ),
+    "hubofhubs.world.model_plumbing.solution_prompts.standards": (
+        "standards_of", "standards_supplier",
+    ),
     "hubofhubs.world.model_plumbing.solution_prompts.supply": (
         "Datum", "ThreadedSuppliers", "suppliers_of", "supply",
     ),

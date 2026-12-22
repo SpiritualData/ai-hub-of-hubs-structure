@@ -396,16 +396,12 @@ def clean(value: Any) -> Any:
 
 
 def entry_of(got: Mapping[str, Any], name: str, sure: bool = True) -> Optional[Tuple[Any, Any]]:
-    """``(value, certainty phrase)`` of one slot of a reply, or None when the slot is not answered. The standard reply holds the value under the slot's name and
-    the level under ``sureness``; the object ``{"value", "certainty"}`` of the earlier standard (which recorded cases still hold) reads the same way."""
+    """``(value, certainty phrase)`` of one slot of a reply, or None when the slot is not answered: the value is under the slot's name, its level under ``sureness``."""
     if name not in got:
         return None
-    entry = got[name]
-    if isinstance(entry, dict) and "value" in entry and "certainty" in entry:
-        return entry["value"], entry.get("certainty")
     levels = got.get(SURENESS)
     phrase = levels.get(name) if isinstance(levels, dict) else levels if isinstance(levels, str) else None
-    return entry, (phrase if sure else None)
+    return got[name], (phrase if sure else None)
 
 
 def parse(rendered: RenderedPrompt, reply: Any, scale: Any = None) -> Filled:
@@ -427,14 +423,13 @@ def parse(rendered: RenderedPrompt, reply: Any, scale: Any = None) -> Filled:
         found = json.loads(raw[start:end + 1]) if start >= 0 and end > start else None
     except ValueError:
         found = None
-    got = found.get("values") if isinstance(found, dict) and isinstance(found.get("values"), dict) and not set(rendered.slots) & set(found) else found
-    if not isinstance(got, dict):
+    if not isinstance(found, dict):
         out.problems.append("the reply is not the standard JSON object of slots")
         out.missing = [s for s in rendered.slots if s not in rendered.optional_slots]
         return out
     held = certainty_scale.scale_of(scale)
     for name in rendered.slots:
-        entry = entry_of(got, name, rendered.sure)
+        entry = entry_of(found, name, rendered.sure)
         if entry is None:
             if name not in rendered.optional_slots:
                 out.missing.append(name)
@@ -452,7 +447,7 @@ def parse(rendered: RenderedPrompt, reply: Any, scale: Any = None) -> Filled:
             out.problems.append(f"{name}: no certainty given")
         out.certainty[name] = number
         out.phrases[name] = "" if number is None else str(certainty_scale.name_of(number, held))
-    out.extra = sorted(set(got) - set(rendered.slots) - {SURENESS})
+    out.extra = sorted(set(found) - set(rendered.slots) - {SURENESS})
     return out
 
 

@@ -15,7 +15,7 @@ class Provider:
 
     def answer(self, messages, *, model, system=None):
         self.prompts.append(messages[0]["content"])
-        return json.dumps({"values": {"groups": {"value": self.groups, "certainty": "Decided"}}})
+        return json.dumps({"groups": self.groups, "sureness": {"groups": "Decided"}})
 
 
 def test_the_prompt_is_formed_from_the_record_and_gives_the_cards_as_data():
@@ -23,7 +23,7 @@ def test_the_prompt_is_formed_from_the_record_and_gives_the_cards_as_data():
     cluster = [card("a", "x.py"), card("b", "x.py"), card("c", "y.py")]
     merged = _dedup_cluster_llm(cluster, provider, "m")
     assert len(merged) == 2 and "Which of these topic cards describe the same concept?" in provider.prompts[0]
-    assert 'Card 1: "a"' in provider.prompts[0] and "<given" in provider.prompts[0]
+    assert 'Card 1: "a"' in provider.prompts[0] and "<cards>" in provider.prompts[0]
 
 
 def test_groups_that_do_not_cover_every_card_once_leave_the_cluster_unchanged():

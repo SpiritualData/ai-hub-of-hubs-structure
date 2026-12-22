@@ -1,4 +1,4 @@
-"""Ranked, bounded reading for the subconscious: a model is never handed a whole collection (goals, notes, conversations, quests are unbounded).
+"""Ranked, bounded reading for the subconscious: a model is never handed a whole collection (goals, notes, conversations and projects are unbounded).
 
 Three steps, each in its own role, and a model only at the ends:
 

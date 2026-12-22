@@ -58,9 +58,9 @@ def test_the_reply_is_read_into_values_and_certainty_per_slot():
     shown = render(records(), SID, {"budget": "500"})
     ok = parse(shown, "```json\n" + reply(days="5") + "\n```")
     assert ok.ok and ok.values == {"days": "5"} and ok.certainty == {"days": 0.75} and ok.phrases == {"days": "Leaning"}
-    bad = parse(shown, json.dumps({"values": {"days": {"value": "5—ish", "certainty": "Maybe"}, "color": {"value": 1, "certainty": "Decided"}}}))
+    bad = parse(shown, json.dumps({"days": "5—ish", "color": 1, "sureness": {"days": "Maybe"}}))
     assert not bad.ok and bad.values["days"] == "5,ish" and bad.extra == ["color"] and any("Maybe" in p for p in bad.problems)
-    assert parse(shown, "no json here").missing == ["days"] and parse(shown, json.dumps({"values": {}})).missing == ["days"]
+    assert parse(shown, "no json here").missing == ["days"] and parse(shown, json.dumps({"sureness": {}})).missing == ["days"]
 
 
 def test_one_call_forms_asks_and_reads():
@@ -128,10 +128,9 @@ def test_the_checks_pass_for_a_formed_prompt_and_fail_closed_otherwise():
     good = deterministic_checks(r, SID, [{"values": {"budget": "5"}, "reply": reply(days="3")}, {"values": {"budget": "5"}, "reply": "garbage", "expect_ok": False}])
     assert good.gate and good.share == 1.0 and any(c.name == "case_2_reply_fills_every_slot" for c in good.checks)
     assert not deterministic_checks(r, "count-things").gate and not deterministic_checks(r, "nothing").gate
-    assert "within_token_budget" in deterministic_checks(r, SID, token_budget=50).as_dict()["failed"][0] or True
     over = deterministic_checks(r, SID, token_budget=50)
     assert not over.gate and any("within_token_budget" in c.name and not c.ok for c in over.checks)
-    unfilled = deterministic_checks(r, SID, [{"values": {"budget": "5"}, "reply": json.dumps({"values": {}})}])
+    unfilled = deterministic_checks(r, SID, [{"values": {"budget": "5"}, "reply": json.dumps({"sureness": {}})}])
     assert not unfilled.gate and unfilled.checks[-1].name == "case_1_reply_fills_every_slot"
     mute = deterministic_checks(records(trip={"parameters": "season", "application_question": ""}), SID)
     assert not mute.gate and {"slot_phrases", "[parameters] question_first"} & {c.name for c in mute.checks if not c.ok}
@@ -198,7 +197,7 @@ def test_the_spec_writer_drafts_a_row_that_specializes_the_core_and_checks_each_
     writer = SpecDraft()
     done = writer.draft("Classify a request as urgent or not.", lambda p: asked.append(p) or reply(**row))
     assert done["ok"] and done["row"]["specializes"] == CORE and done["row"]["inputs"] == "request (the request in words)" and done["row"]["parameters"] == "None."
-    assert "k-specification-writing" in asked[0] or "specification" in asked[0].lower()
+    assert "a prompt joined by ', and' or asking two things is two fields" in asked[0]      # a claim of ESOI's specification writing, word for word
     bad = writer.draft("x", lambda p: reply(**dict(row, spec_application_question="Say it.", spec_inputs=[{"name": "request", "what": ""}])))
     assert not bad["ok"] and any("question" in p for p in bad["problems"]) and any("no explanatory phrase" in p for p in bad["problems"])
     assert set(verifiers()) >= {"spec_name", "spec_inputs", "spec_application_question"}
@@ -223,8 +222,25 @@ def test_the_default_is_lean_and_a_recorded_fields_parameter_changes_it_for_one_
     assert render(records([row]), SID, {"budget": "500"}, fields=LEAN_FIELDS).fields == LEAN_FIELDS and lean.tokens < render(records(), SID, {"budget": "500"}, fields=FULL_FIELDS).tokens
 
 
-def test_the_earlier_object_reply_reads_like_the_standard_pair():
+def test_there_is_one_reply_shape_and_a_value_that_is_an_object_is_kept_whole():
     shown = render(records(), SID, {"budget": "500"})
     pair = parse(shown, json.dumps({"days": 3, "sureness": {"days": "Leaning"}}))
+    assert pair.ok and pair.values == {"days": 3} and pair.certainty == {"days": 0.75}
     earlier = parse(shown, json.dumps({"values": {"days": {"value": 3, "certainty": "Leaning"}}}))
-    assert pair.ok and earlier.ok and pair.values == earlier.values == {"days": 3} and pair.certainty == earlier.certainty
+    assert not earlier.ok and earlier.missing == ["days"]
+    held = parse(shown, json.dumps({"days": {"value": 3, "certainty": "x"}, "sureness": {"days": "Leaning"}}))
+    assert held.ok and held.values == {"days": {"value": 3, "certainty": "x"}}
+
+
+def test_a_prompt_speaks_of_its_task_and_never_of_why_prompts_are_records():
+    from hubofhubs.world.model_plumbing.solution_prompts.records import repo_records
+    from pathlib import Path
+    core = records().tables["solutions"][CORE]
+    linked = render(records(trip={"problem_ids": "p-short;" + core["problem_ids"], "ideal_ids": "i-fit;" + core["ideal_ids"]}), SID, {"budget": "500"}).text
+    assert "Trips too short" in linked and "Length fits the budget" in linked
+    assert "Prompts written by hand" not in linked and "Every prompt is a solution" not in linked
+    told = deterministic_checks(records(trip={"measures_of_success": "As good as the hand-written prompt it replaced, within 1.5 times its tokens."}), SID)
+    assert not told.gate and any("speaks_of_the_task" in c.name and not c.ok for c in told.checks)
+    hub = repo_records(Path(__file__).resolve().parents[4])
+    failed = {sid: deterministic_checks(hub, sid).as_dict()["failed"] for sid in prompt_solutions(hub)}
+    assert len(failed) >= 12 and not any(failed.values()), failed

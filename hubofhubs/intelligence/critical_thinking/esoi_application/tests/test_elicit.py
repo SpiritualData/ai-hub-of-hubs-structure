@@ -129,7 +129,7 @@ def test_an_unseen_ai_draft_has_no_certainty_of_the_person():
 
 def test_certainty_from_words_reads_a_level_and_fails_closed():
     def said(level):
-        return {"values": {"level": {"value": level, "certainty": "Leaning"}}}
+        return {"level": level, "sureness": {"level": "Leaning"}}
     assert certainty_from_words("probably Lisbon", scripted(said("Leaning"))) == "Leaning"
     assert certainty_from_words("no idea", scripted('```json\n' + json.dumps(said("open")) + '\n```')) == "Open"
     assert certainty_from_words("Lisbon", scripted(said(None))) is None

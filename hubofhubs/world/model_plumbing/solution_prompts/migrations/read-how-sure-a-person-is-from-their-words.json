@@ -58,45 +58,28 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "db36d597424e",
+ "digest": "98e0dcbf7b3b",
  "cases": [],
  "comparison": {
   "cases": 18,
   "runs": 5,
   "old_mean": 0.9444,
-  "new_mean": 0.9778,
-  "difference": 0.0333,
+  "new_mean": 0.9722,
+  "difference": 0.0278,
   "ok": true,
   "model": "claude-haiku",
   "old_tokens_per_case": 281.4,
-  "new_tokens_per_case": 421.8,
-  "per_run": [
-   [
-    0.9444,
-    0.9444
-   ],
-   [
-    0.8889,
-    1.0
-   ],
-   [
-    0.9444,
-    1.0
-   ],
-   [
-    0.9444,
-    1.0
-   ],
-   [
-    1.0,
-    0.9444
-   ]
-  ],
+  "new_tokens_per_case": 399.0,
   "per_case": [
    {
-    "case": "probably",
-    "old": 0.8,
+    "case": "asked",
+    "old": 1.0,
     "new": 1.0
+   },
+   {
+    "case": "clueless",
+    "old": 1.0,
+    "new": 0.5
    },
    {
     "case": "decided",
@@ -104,22 +87,7 @@
     "new": 1.0
    },
    {
-    "case": "no-idea",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "asked",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "two-options",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "no-sureness",
+    "case": "dont-know",
     "old": 1.0,
     "new": 1.0
    },
@@ -129,18 +97,8 @@
     "new": 1.0
    },
    {
-    "case": "sure",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "prefer",
-    "old": 1.0,
-    "new": 0.8
-   },
-   {
-    "case": "dont-know",
-    "old": 1.0,
+    "case": "hedged-pick",
+    "old": 0.2,
     "new": 1.0
    },
    {
@@ -149,17 +107,7 @@
     "new": 1.0
    },
    {
-    "case": "hedged-pick",
-    "old": 0.2,
-    "new": 1.0
-   },
-   {
     "case": "lean-toward",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "will-not-change",
     "old": 1.0,
     "new": 1.0
    },
@@ -169,20 +117,54 @@
     "new": 1.0
    },
    {
-    "case": "sure-tuesday",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
     "case": "meeting-noon",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "clueless",
+    "case": "no-idea",
     "old": 1.0,
-    "new": 0.8
+    "new": 1.0
+   },
+   {
+    "case": "no-sureness",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "prefer",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "probably",
+    "old": 0.8,
+    "new": 1.0
+   },
+   {
+    "case": "sure",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "sure-tuesday",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "two-options",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "will-not-change",
+    "old": 1.0,
+    "new": 1.0
    }
-  ]
+  ],
+  "new_runs": 2,
+  "form": "standard",
+  "measured_on": "2026-12-21",
+  "old_scores": "as first measured; the old prompt has not changed"
  }
 }

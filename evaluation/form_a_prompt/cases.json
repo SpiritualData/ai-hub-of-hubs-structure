@@ -202,7 +202,7 @@
    "values": {
     "budget": "5"
    },
-   "reply": "{\"values\": {\"days\": {\"value\": \"5\", \"certainty\": \"Leaning\"}}}"
+   "reply": "{\"days\": \"5\", \"sureness\": {\"days\": \"Leaning\"}}"
   },
   "expect": {
    "ok": true,
@@ -224,7 +224,7 @@
    "values": {
     "budget": "5"
    },
-   "reply": "{\"values\": {}}"
+   "reply": "{\"sureness\": {}}"
   },
   "expect": {
    "ok": false,
@@ -270,7 +270,7 @@
     }
    },
    "look": [
-    "<given name=\"budget\" source=\"daily-prices\">40</given>"
+    "<budget source=\"daily-prices\">40</budget>"
    ]
   },
   "expect": {

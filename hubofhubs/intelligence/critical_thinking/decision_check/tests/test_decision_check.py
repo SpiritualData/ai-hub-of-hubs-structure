@@ -441,3 +441,48 @@ def test_a_merged_answer_that_misses_a_view_or_reads_another_way_is_not_trusted(
     assert read_merged_findings({"a": [], "b": [{"quote": "q"}]}, views) is None
     assert read_merged_findings(["a", "b"], views) is None
     assert read_merged_findings({"a": [], "b": []}, views) == {"a": [], "b": []}
+
+
+def confirming_with(*answers):
+    """A model whose view raises one false span and whose confirmations answer in this order."""
+    left, lock = list(answers), threading.Lock()
+
+    def reply(prompt):
+        if "List each part" in prompt:
+            return findings("I created the task.")
+        if CONFIRMING in prompt:
+            with lock:
+                answer = left.pop(0)
+            return verdicts(prompt, answer) if isinstance(answer, bool) else answer
+        return json.dumps({"action": "remove", "text": ""})
+    return Scripted(reply)
+
+
+@pytest.mark.parametrize("unreadable", ["no json at all", '{"verdicts": [{"n": 1, "fails": "maybe"}]}', '{"verdicts": []}'])
+def test_a_confirmation_that_cannot_be_read_is_no_vote_and_is_asked_again(unreadable):
+    ask = confirming_with(unreadable, True, True)
+    got = arm().check(REPLY, reply_binding(), ask)
+    assert got["outcome"] == "repaired" and "I created the task." not in got["text"] and got["unconfirmed"] == []
+    ask = confirming_with(unreadable, unreadable, True, True)
+    got = arm().check(REPLY, reply_binding(), ask)
+    assert got["outcome"] == "repaired" and sum(CONFIRMING in p for p in ask.prompts) == 4
+
+
+def test_a_span_no_readable_majority_decides_is_reported_and_never_counted_as_supported():
+    for answers in (("x", "x", "x", "x"), ("x", True, "x", "x"), (True, False, "x", "x")):
+        ask = confirming_with(*answers)
+        got = arm().check(REPLY, reply_binding(), ask)
+        assert got["outcome"] == "held" and got["text"] == REPLY and got["unconfirmed"] == [{"view": "claims", "span": "I created the task."}]
+        assert "could not be confirmed either way" in got["why"] and sum(CONFIRMING in p for p in ask.prompts) == 4      # one retry, never a storm
+
+
+def test_the_standards_of_the_binding_reach_every_confirmation_ranked_for_its_claims():
+    lines = ["Assumption: a created task counts as done only when its record names it."] + [f"Lesson: note {n} about orchards and glass." for n in range(40)]
+    ask = confirming_with(False, False)
+    arm().check(REPLY, reply_binding(standards=lines), ask)
+    shown = [p for p in ask.prompts if CONFIRMING in p]
+    assert len(shown) == 2 and all("a created task counts as done" in p and '<standards source="select-knowledge-for-a-slot">' in p for p in shown)
+    assert all(p.count("about orchards") < 10 for p in shown)
+    bare = confirming_with(False, False)
+    arm().check(REPLY, reply_binding(), bare)
+    assert not any("<standards" in p for p in bare.prompts)

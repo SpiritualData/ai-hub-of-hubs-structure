@@ -196,25 +196,29 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "ea41334ce3dd",
+ "digest": "f8e20fb4ec06",
  "cases": [],
  "comparison": {
   "cases": 3,
   "windows": 7,
-  "runs": 3,
-  "old_mean": 1.0,
-  "new_mean": 1.0,
+  "runs": 4,
+  "old_mean": 0.9167,
+  "new_mean": 0.9167,
   "difference": 0.0,
   "ok": true,
   "old_tokens_per_case": 4525.3,
-  "new_tokens_per_case": 4645.3,
+  "new_tokens_per_case": 4713.3,
   "per_run": [
+   [
+    1.0,
+    0.6666666666666666
+   ],
    [
     1.0,
     1.0
    ],
    [
-    1.0,
+    0.6666666666666666,
     1.0
    ],
    [
@@ -226,11 +230,11 @@
    {
     "case": "DN-01",
     "old": 1.0,
-    "new": 1.0
+    "new": 0.75
    },
    {
     "case": "DN-02",
-    "old": 1.0,
+    "old": 0.75,
     "new": 1.0
    },
    {

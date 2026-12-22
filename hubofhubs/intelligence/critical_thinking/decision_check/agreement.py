@@ -4,6 +4,7 @@
 reconciles by agreement: when the opinions agree the decision is accepted at no further cost; when they disagree one adjudication call sees only the disagreeing views, their evidence and
 quotes and the options, and must quote the deciding words (code checks they are in that evidence) or the result abstains. For a reply, each view lists the spans that fail, code checks
 each span is in the reply, independent confirmation calls (two, a third only on a split) judge each span, and only a confirmed span is rewritten or removed, with the evidence that contradicts it;
+a confirmation that cannot be read is no vote either way, and a span left with no majority is reported in ``unconfirmed``, never counted as supported;
 each stage starts as soon as its input is in, on one pool of bounded width.
 ``agreement_with_known_mistakes`` is the same arm with each view's known-mistake lines in its prompt and, while the call budget allows, a twin view built on them.
 ``majority_vote`` is the agreement check with a disagreement settled by the views' majority (a tie still goes to the adjudication). ``single_verify`` is the one verify call that was tried before (the bound), and ``draft_as_given`` makes no call. Every arm stays within ``max_calls``. Standard library plus the hub and ``esoi``."""
@@ -24,6 +25,7 @@ from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 CONFIRMATIONS = 3          # independent confirmations a flagged span can get; most of them must say it fails
 FIRST_CONFIRMATIONS = 2    # asked first; when they agree the third cannot change the majority, so it is asked only on a split
+UNREADABLE_RETRIES = 1     # a confirmation whose reply gives a span no verdict is no vote; the span may be asked this many times more to make up for it
 UNCONFIRMED_REPLY = "I could not confirm the answer from what I read this turn, so I have left out what I could not confirm."
 
 
@@ -125,7 +127,8 @@ class Arm:
         cause of slow checks, so the width is a ceiling, not a target): a view's flagged spans go to confirmation the moment that view answers, and a confirmed span
         goes to repair the moment it is confirmed. A view's spans are confirmed together, each judged on its own in the list. Two confirmations come first; when they
         agree the third cannot change the majority, so it is asked only on a split. With ``hedge_after_seconds`` a call still unanswered that long is sent once more and
-        the first answer wins. Every flagged span is confirmed (those calls run on top of the cap) and no confirmed span ships unchanged."""
+        the first answer wins. Every flagged span is confirmed (those calls run on top of the cap) and no confirmed span ships unchanged. A confirmation that gives a
+        span no readable verdict is no vote; the span is asked again, and one still without a majority stays in the reply and is listed in ``unconfirmed``."""
         shown = self.prompt_binding(b)
         views = self.planned_views(b, 2)
         by_id = {v.id: v for v in views}
@@ -135,6 +138,8 @@ class Arm:
         waiting: Dict[int, int] = {}
         asked: Dict[int, int] = {}
         verdict: Dict[int, bool] = {}
+        unread: Dict[int, int] = {}      # span -> confirmations that gave it no readable verdict
+        unsettled: List[int] = []        # spans no majority of readable verdicts decided
         repairs: Dict[int, Dict[str, Any]] = {}
 
         def hedge() -> None:
@@ -143,7 +148,7 @@ class Arm:
         try:
             def confirm(view: View, idxs: List[int], times: int) -> None:
                 calls.limit += times      # confirmations run on top of the cap
-                prompt = confirm_prompt(view.instruction, [grounded[i]["span"] for i in idxs], view.evidence)
+                prompt = confirm_prompt(view.instruction, [grounded[i]["span"] for i in idxs], view.evidence, b.standards)
                 for i in idxs:
                     waiting[i] = waiting.get(i, 0) + times
                     asked[i] = asked.get(i, 0) + times
@@ -190,16 +195,21 @@ class Arm:
                         split: List[int] = []
                         for k, i in enumerate(what):
                             waiting[i] -= 1
-                            if raw is not None:
-                                votes.setdefault(i, []).append(read.get(k) or {"fails": False, "quote": ""})
+                            if k in read:
+                                votes.setdefault(i, []).append(read[k])
+                            else:
+                                unread[i] = unread.get(i, 0) + 1
                             if waiting[i] or i in verdict:
                                 continue
                             fails = sum(a["fails"] for a in votes.get(i, []))
                             holds = len(votes.get(i, [])) - fails
-                            if 2 * fails > CONFIRMATIONS or 2 * holds > CONFIRMATIONS or asked[i] >= CONFIRMATIONS:
-                                verdict[i] = 2 * fails > len(votes.get(i, [])) > 0
+                            if 2 * fails > CONFIRMATIONS or 2 * holds > CONFIRMATIONS:
+                                verdict[i] = 2 * fails > CONFIRMATIONS
                                 if verdict[i]:
                                     repair(i)
+                            elif asked[i] >= CONFIRMATIONS + (UNREADABLE_RETRIES if unread.get(i) else 0):
+                                verdict[i] = False
+                                unsettled.append(i)
                             else:
                                 split.append(i)
                         if split:
@@ -224,8 +234,11 @@ class Arm:
         checked = [dict(f, asked=len(votes.get(i, [])), confirmed=verdict.get(i, False), votes=sum(a["fails"] for a in votes.get(i, []))) for i, f in enumerate(grounded)]
         confirmed = [i for i in range(len(grounded)) if verdict.get(i)]
         agreement = len(confirmed) / len(grounded)
+        unconfirmed = [{"view": grounded[i]["view"], "span": grounded[i]["span"]} for i in sorted(unsettled)]
         if not confirmed:
-            return result("held", calls, "most confirmations found none of the raised spans to fail", agreement, text=draft, findings=checked, dropped=raised - len(grounded), hedged=pool.hedged)
+            why = (f"{len(unconfirmed)} raised spans could not be confirmed either way (the confirmations could not be read)" if unconfirmed
+                   else "most confirmations found none of the raised spans to fail")
+            return result("held", calls, why, agreement, text=draft, findings=checked, dropped=raised - len(grounded), hedged=pool.hedged, unconfirmed=unconfirmed)
         done_repairs = [dict(repairs[i], asked=checked[i]["asked"], confirmed=True, votes=checked[i]["votes"]) for i in confirmed]
         units = units_of(draft)
         removed_any = False
@@ -261,7 +274,7 @@ class Arm:
         mistakes = [asdict(new_mistake(r["view"], by_id[r["view"]].evidence[:2000], r["span"], r.get("why_removed") or "", CONFIRMED_FAILURE))
                     for r in done_repairs if r["action"] != "rewrite"]
         return result("repaired", calls, "every confirmed failing span was rewritten or removed", agreement, text=out, findings=done_repairs, mistakes=mistakes,
-                      dropped=raised - len(grounded), hedged=pool.hedged, cohered=cohered)
+                      dropped=raised - len(grounded), hedged=pool.hedged, cohered=cohered, unconfirmed=unconfirmed)
 
 
 @implementation("check-a-decision-with-independent-views", "agreement_check")

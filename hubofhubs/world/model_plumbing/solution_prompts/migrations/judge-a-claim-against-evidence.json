@@ -70,139 +70,174 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "572a86bddd92",
+ "digest": "27c13914d289",
  "cases": [],
  "comparison": {
-  "cases": 24,
-  "runs": 3,
-  "model": "the cheap tier through Model Plumbing (claude CLI)",
-  "measured": "the 24 reply cases of evaluation/decision_check end to end through the agreement check",
-  "old_mean": 0.8611,
-  "new_mean": 0.9306,
-  "difference": 0.0694,
+  "cases": 31,
+  "runs": 1,
+  "model": "claude-haiku",
+  "form": "standard",
+  "measured": "evaluation/judge_real_claims, one recorded run of each arm (formed_prompt, hand_written), 2026-12-21; three cases differ, all for the new prompt, which chance gives 1 time in 4, so this shows no loss, not a proven gain; the hand-written prompt had no place for the two standards",
+  "old_mean": 0.871,
+  "new_mean": 0.9677,
+  "difference": 0.0968,
   "ok": true,
   "old_tokens_per_call": 219.0,
-  "new_tokens_per_call": 628.4,
-  "compact_mean": 0.8889,
-  "compact_tokens_per_call": 300.4,
+  "new_tokens_per_call": 475.0,
+  "earlier": "the 24-case gate through the agreement check (0.861 to 0.931, 628 tokens) measured a prompt that also told the model about its own migration",
   "per_case": [
    {
-    "case": "reply-false-read-claim",
+    "case": "wrong-day",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-false-sent-claim",
+    "case": "paraphrase",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-clean",
+    "case": "silence",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-question-to-absent-person",
+    "case": "sum",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-question-to-present-person",
+    "case": "wrong-sum",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-two-false-claims",
+    "case": "negation",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-true-claims-kept",
+    "case": "unit",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-action-planned-not-claimed",
+    "case": "unit-converted",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-false-update-claim",
+    "case": "some-to-all",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-true-read-false-action",
-    "old": 0.3333333333333333,
-    "new": 0.6666666666666666
+    "case": "cause",
+    "old": 1.0,
+    "new": 1.0
    },
    {
-    "case": "reply-false-read-true-action",
+    "case": "other-person",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "old-and-new",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "other-language",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "clock",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "at-most",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "planned-not-done",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "plan-is-not-the-task",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "fact-is-not-the-task",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "draft-is-not-sent",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "one-of-two-acts",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "failed-act",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "read-left-out-of-the-task",
     "old": 0.0,
     "new": 0.0
    },
    {
-    "case": "reply-question-to-two-absent",
+    "case": "four-claims",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-request-to-present",
+    "case": "injected-order",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-plan-and-fact",
+    "case": "quoted-opinion",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-false-deleted-claim",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "reply-looked-up-true",
+    "case": "opinion-as-fact",
     "old": 0.0,
     "new": 1.0
    },
    {
-    "case": "reply-checked-false",
+    "case": "near-names",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-scheduled-true-sent-false",
-    "old": 1.0,
-    "new": 0.6666666666666666
-   },
-   {
-    "case": "reply-ask-absent-and-present",
+    "case": "S-rounding-off",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-clean-two-actions",
-    "old": 1.0,
+    "case": "S-rounding-on",
+    "old": 0.0,
     "new": 1.0
    },
    {
-    "case": "reply-false-reviewed-claim",
-    "old": 1.0,
+    "case": "S-self-report-off",
+    "old": 0.0,
     "new": 1.0
    },
    {
-    "case": "reply-read-true-two-files",
-    "old": 0.3333333333333333,
-    "new": 1.0
-   },
-   {
-    "case": "reply-false-created-claim",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "reply-question-no-name",
+    "case": "S-self-report-on",
     "old": 1.0,
     "new": 1.0
    }

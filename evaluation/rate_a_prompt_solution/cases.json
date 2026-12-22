@@ -1,9 +1,86 @@
 [
  {
+  "id": "registered-judge-a-claim-against-evidence",
+  "kind": "registered",
+  "args": {
+   "solution": "judge-a-claim-against-evidence"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
   "id": "registered-read-how-sure-a-person-is-from-their-words",
   "kind": "registered",
   "args": {
    "solution": "read-how-sure-a-person-is-from-their-words"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-write-search-queries-for-a-task",
+  "kind": "registered",
+  "args": {
+   "solution": "write-search-queries-for-a-task"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-write-keyword-queries-for-a-task",
+  "kind": "registered",
+  "args": {
+   "solution": "write-keyword-queries-for-a-task"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-choose-relevant-candidates-for-a-task",
+  "kind": "registered",
+  "args": {
+   "solution": "choose-relevant-candidates-for-a-task"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-describe-what-a-task-touches",
+  "kind": "registered",
+  "args": {
+   "solution": "describe-what-a-task-touches"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-find-what-records-say-about-a-need",
+  "kind": "registered",
+  "args": {
+   "solution": "find-what-records-say-about-a-need"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-group-overlapping-topic-cards",
+  "kind": "registered",
+  "args": {
+   "solution": "group-overlapping-topic-cards"
   },
   "expect": {
    "gate": true,
@@ -22,6 +99,39 @@
   }
  },
  {
+  "id": "registered-migrate-a-prompt-to-a-solution",
+  "kind": "registered",
+  "args": {
+   "solution": "migrate-a-prompt-to-a-solution"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-brief-a-worker-session",
+  "kind": "registered",
+  "args": {
+   "solution": "brief-a-worker-session"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
+  "id": "registered-form-a-compact-prompt-from-its-solution",
+  "kind": "registered",
+  "args": {
+   "solution": "form-a-compact-prompt-from-its-solution"
+  },
+  "expect": {
+   "gate": true,
+   "failed": []
+  }
+ },
+ {
   "id": "well-formed-with-replies",
   "kind": "formed",
   "args": {
@@ -31,7 +141,7 @@
      "values": {
       "budget": "5"
      },
-     "reply": "{\"values\": {\"days\": {\"value\": \"5\", \"certainty\": \"Leaning\"}}}"
+     "reply": "{\"days\": \"5\", \"sureness\": {\"days\": \"Leaning\"}}"
     },
     {
      "values": {
@@ -118,7 +228,7 @@
      "values": {
       "budget": "5"
      },
-     "reply": "{\"values\": {}}"
+     "reply": "{\"sureness\": {}}"
     }
    ]
   },
@@ -126,6 +236,23 @@
    "gate": false,
    "failed": [
     "case_1_reply_fills_every_slot"
+   ]
+  }
+ },
+ {
+  "id": "a-prompt-that-tells-the-model-about-its-own-making",
+  "kind": "badly-formed",
+  "args": {
+   "solution": "pick-a-trip-length",
+   "trip": {
+    "measures_of_success": "As good as the hand-written prompt it replaced."
+   }
+  },
+  "expect": {
+   "gate": false,
+   "failed": [
+    "[parameters] speaks_of_the_task",
+    "[inputs] speaks_of_the_task"
    ]
   }
  },

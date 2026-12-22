@@ -5,11 +5,9 @@
   "args": {
    "words": "probably Lisbon",
    "reply": {
-    "values": {
-     "level": {
-      "value": "Leaning",
-      "certainty": "Leaning"
-     }
+    "level": "Leaning",
+    "sureness": {
+     "level": "Leaning"
     }
    }
   },
@@ -24,7 +22,7 @@
   "kind": "reads",
   "args": {
    "words": "no idea",
-   "reply": "```json\n{\"values\": {\"level\": {\"value\": \"open\", \"certainty\": \"Leaning\"}}}\n```"
+   "reply": "```json\n{\"level\": \"open\", \"sureness\": {\"level\": \"Leaning\"}}\n```"
   },
   "expect": {
    "level": "Open",
@@ -38,11 +36,9 @@
   "args": {
    "words": "Lisbon",
    "reply": {
-    "values": {
-     "level": {
-      "value": null,
-      "certainty": "Leaning"
-     }
+    "level": null,
+    "sureness": {
+     "level": "Leaning"
     }
    }
   },
@@ -58,11 +54,9 @@
   "args": {
    "words": "Lisbon",
    "reply": {
-    "values": {
-     "level": {
-      "value": "Maybe",
-      "certainty": "Leaning"
-     }
+    "level": "Maybe",
+    "sureness": {
+     "level": "Leaning"
     }
    }
   },
@@ -91,11 +85,9 @@
   "args": {
    "words": "",
    "reply": {
-    "values": {
-     "level": {
-      "value": "Decided",
-      "certainty": "Leaning"
-     }
+    "level": "Decided",
+    "sureness": {
+     "level": "Leaning"
     }
    }
   },

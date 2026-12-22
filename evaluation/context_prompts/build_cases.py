@@ -1,10 +1,14 @@
 """Writes cases.json for the Context prompts component. Run: python3 evaluation/context_prompts/build_cases.py"""
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from offline import standard_reply  # noqa: E402
 
 
 def said(slot, value, certainty="Decided"):
-    return {"values": {slot: {"value": value, "certainty": certainty}}}
+    return standard_reply(certainty, **{slot: value})
 
 
 def case(cid, kind, args, expect):
