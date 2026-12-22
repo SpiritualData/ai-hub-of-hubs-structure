@@ -322,7 +322,8 @@ def build(request: str, interface: Mapping[str, Any], ask: Callable[[str], str],
         certainty = None
     for stray in (reply or {}).get("unplaced") or []:
         if text_of(stray):
-            findings.append({"kind": "unplaced", "what": f"the person said \"{text_of(stray)}\" and no parameter or input of {p['sid'] or 'the solution'} takes it"})
+            findings.append({"kind": "unplaced", "what": f"the person said \"{text_of(stray)}\" and no parameter or input of {p['sid'] or 'the solution'} takes it",
+                             "said": text_of(stray)})
     question = question_of(p, got["missing"], (reply or {}).get("asked_by") or {}, findings)
     return {"values": got["values"], "missing": got["missing"], "thin": got["thin"], "question": question, "drafts": got["drafts"], "certainty": certainty, "findings": findings}
 
@@ -399,6 +400,22 @@ def together(request: str, interfaces: Sequence[Mapping[str, Any]], ask: Callabl
         if r["question"] and r["question"] not in texts:
             texts.append(r["question"])
     return {"applications": applications, "questions": ordered, "question": " ".join(texts), "model_calls": calls, "findings": findings}
+
+
+def parameter_change(row: Mapping[str, Any], said: str, name: str = "") -> Optional[Dict[str, Any]]:
+    """The change that makes a solution take, next time, a setting a person stated and none of its parameters or inputs takes (an ``unplaced`` finding's ``said``): a ``spec_edit``
+    that adds one parameter to the end of the solution's Parameters cell and leaves the rest as written, for ESOI Application to apply. It is a proposal: whoever applies it decides
+    that the setting would come up again, and gives a better ``name`` than the first words when they have one. None when nothing was said or the interface already has that name."""
+    words = " ".join(str(said or "").replace(";", ",").replace(EM_DASH, ",").split())
+    sid = str(row.get("solution_id") or row.get("id") or "")
+    given = slug(name or words)
+    face = interface_of(row)
+    if not words or not sid or not given or given in {i["name"] for i in face["parameters"] + face["inputs"]}:
+        return None
+    held = str(row.get("parameters") or "").strip()
+    held = "" if held.strip(" .").lower() in ABSENT else held.rstrip("; \n")
+    item = f"{given} (a setting a person stated when applying this: {words.replace('(', '').replace(')', '')})"
+    return {"kind": "spec_edit", "target": sid, "field": "parameters", "value": (held + "\n" if held else "") + item}
 
 
 def trim(question: str, clauses: Sequence[str], missing: Sequence[str], asked_by: Mapping[str, Any]) -> str:

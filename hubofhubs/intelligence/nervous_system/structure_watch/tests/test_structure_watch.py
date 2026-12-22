@@ -111,3 +111,13 @@ def test_the_stored_review_mark_decides_applied_with_undo_or_proposal():
     assert routes == {"solutions:a": "applied", "solutions:b": "proposal", "solutions:c": "proposal"} and applied == ["a"]
     change = next(i for i in got["items"] if i["subject"] == "solutions:a")["change"]
     assert change["before"] == "p" and change["after"] == "new text" and change["undo"]["value"] == "p"
+
+
+def test_a_kind_of_record_seen_for_the_first_time_is_not_reported_as_added():
+    from hubofhubs.intelligence.nervous_system.structure_watch.digest import changes_since, snapshot
+    solutions = [{"solution_id": "a", "name": "A"}, {"solution_id": "b", "name": "B"}]
+    first = {"tables": {"experiments": [{"experiment_id": "e1", "name": "E"}]}}
+    now = {"tables": {"experiments": first["tables"]["experiments"], "solutions": solutions[:1]}}
+    assert changes_since(now, snapshot(first)) == []
+    later = {"tables": dict(now["tables"], solutions=solutions)}
+    assert changes_since(later, snapshot(now)) == [{"key": "solutions:b", "what": "added"}]

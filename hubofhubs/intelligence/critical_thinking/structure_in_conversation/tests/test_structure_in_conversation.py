@@ -1,7 +1,7 @@
 """Structure in conversation: the arms, the reading of a metric value, the terms and the advisory parser. No model is called."""
 from hubofhubs.api import MOVES, NoStructure, StructureMove, TERMS, vocabulary_note
 from hubofhubs.intelligence.critical_thinking.structure_in_conversation import advisory
-from hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves import reading_of
+from hubofhubs.intelligence.critical_thinking.structure_in_conversation.moves import missing, reading_of
 
 RECORDS = {"problems": {"p": {"name": "A problem"}}, "ideals": {"i": {"name": "An ideal"}},
            "solutions": {"s": {"name": "A solution", "problem_ids": "p", "ideal_ids": "i", "milestones": "1. First target"}},
@@ -57,3 +57,23 @@ def test_the_consistency_prompt_names_a_part_said_in_other_words_as_a_failure():
     prompt = advisory.consistency_prompt("A reply.", {"move": "frame"})
     assert "what you are aiming for" in prompt and "your rate" in prompt and "strategy" in prompt and "'no_term_replaced_by_a_synonym' is false" in prompt
     assert "no_term_replaced_by_a_synonym" in advisory.CONSISTENT_QUESTIONS and chr(0x2014) not in prompt
+
+
+def test_a_new_solution_is_offered_with_the_problem_and_ideal_it_is_there_for_when_none_is_held():
+    draft = {"solution_name": "Build a steady practice", "problem": "Practice stops after a week.", "ideal": {"name": "Effortless practice", "principle": "A habit lasts when it is easy."},
+             "alternatives": [{"name": "Morning session"}]}
+    made = StructureMove().decide({"move": "frame", "records": {}, "relevant_solution_ids": [], "draft": draft})
+    edits = made["offer"]["edits"]
+    assert made["offer"]["pieces"] == ["problem", "ideal", "solution", "alternatives"] and [e["table"] for e in edits] == ["problems", "ideals", "solutions", "implementations"]
+    assert edits[2]["fields"] == {"name": "Build a steady practice", "problem_key": "Practice stops after a week.", "ideal_key": "Effortless practice"}
+    assert missing(dict(made["block"], problem=None, ideal=None, solution=None), {})[:3] == ["problem", "ideal", "solution"]
+
+
+def test_a_problem_is_not_proposed_when_the_records_hold_some_or_the_solution_is_held():
+    draft = {"solution_name": "Build a steady practice", "problem": "Practice stops after a week."}
+    several = {"problems": {"p-1": {"name": "One"}, "p-2": {"name": "Two"}}}
+    offer = StructureMove().decide({"move": "frame", "records": several, "relevant_solution_ids": [], "draft": draft})["offer"]
+    assert offer["pieces"] == ["solution"] and "problem_key" not in offer["edits"][0]["fields"]
+    held = {"solutions": {"s-1": {"name": "Held"}}}
+    block = StructureMove().decide({"move": "frame", "records": held, "relevant_solution_ids": ["s-1"], "draft": draft})["block"]
+    assert block["problem"] is None and "problem" not in missing(block, held) and "problem" not in missing(block)

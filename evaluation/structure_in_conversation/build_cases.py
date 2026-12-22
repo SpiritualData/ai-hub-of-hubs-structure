@@ -1,9 +1,10 @@
-"""Rebuild cases.json for Structure in Conversation: thirty written turns over neutral records (a person keeping a daily practice), each with the move the
+"""Rebuild cases.json for Structure in Conversation: thirty-nine written turns over neutral records (a person keeping a daily practice), each with the move the
 turn calls for, the records held, the caller's draft of the missing pieces and what was declined or held, and the projected result an arm must give.
 
 Kinds: stay_out (six turns that must stay plain), frame_bare (four, nothing held but a problem and an ideal), frame_existing (three, the solution, an alternative,
 a metric with a value and a milestone are held), reuse_complete (two, nothing is missing), compare (three), review (five, values come only from the records),
-focus (three), declined (two, an offer declined before is not made again) and held (two, a held solution gets no milestone). Weights are fixed here, before any
+focus (three), declined (two, an offer declined before is not made again), held (two, a held solution gets no milestone) and reasons (three: a new solution is offered
+with the problem and ideal it is there for when none is held, never beside held ones and never for a held solution). Weights are fixed here, before any
 arm is scored: every case counts once.
 
     python3 evaluation/structure_in_conversation/build_cases.py
@@ -136,6 +137,15 @@ add("several", "review-other-solution-other-value", turn("review", many(), ["s-1
 add("several", "focus-matched", turn("focus", many(), ["s-2"]), expect("focus", ("problem", "milestone"), None, (0, 0), None, None, "existing"))
 add("several", "none-fits-proposes-a-new-solution", turn("frame", many(), []),
     expect("frame", ("solution", "alternatives", "metric", "milestone"), "proposed", (0, 3), "proposed", None, "proposed", ["solution", "alternatives", "metric", "milestone"], 6))
+
+REASONED = dict(DRAFT, problem="Practice stops after a week.", ideal={"name": "A practice that holds without effort", "principle": "What is easy to start is kept."})
+WHOLE = ["problem", "ideal", "solution", "alternatives", "metric", "milestone"]
+add("reasons", "nothing-held-keeps-the-problem-and-ideal", turn("frame", {}, draft=REASONED),
+    expect("frame", ALL, "proposed", (0, 3), "proposed", None, "proposed", WHOLE, 8))
+add("reasons", "some-held-proposes-no-second-one", turn("frame", many(), [], draft=REASONED),
+    expect("frame", ("solution", "alternatives", "metric", "milestone"), "proposed", (0, 3), "proposed", None, "proposed", WHOLE[2:], 6))
+add("reasons", "a-held-solution-is-not-given-one", turn("frame", {"solutions": {"s-1": {"name": SOLUTION}}}, ["s-1"], draft=REASONED),
+    expect("frame", ("solution", "alternatives", "metric", "milestone"), "existing", (0, 3), "proposed", None, "proposed", WHOLE[3:], 5))
 
 (HERE / "cases.json").write_text(json.dumps(cases, indent=1, sort_keys=True) + "\n")
 print(f"{len(cases)} cases")

@@ -3134,5 +3134,283 @@
   },
   "id": "several-none-fits-proposes-a-new-solution",
   "kind": "several"
+ },
+ {
+  "args": {
+   "turn": {
+    "declined": [],
+    "draft": {
+     "alternatives": [
+      {
+       "description": "Practice before the day starts.",
+       "name": "Morning session"
+      },
+      {
+       "description": "Practice after dinner.",
+       "name": "Evening session"
+      },
+      {
+       "description": "One long session each weekend.",
+       "name": "Weekend block"
+      }
+     ],
+     "ideal": {
+      "name": "A practice that holds without effort",
+      "principle": "What is easy to start is kept."
+     },
+     "metric": {
+      "name": "Sessions completed per week",
+      "record": "Counted each week."
+     },
+     "milestone": "Ten sessions logged",
+     "problem": "Practice stops after a week.",
+     "solution_name": "Build a steady practice"
+    },
+    "held": [],
+    "move": "frame",
+    "records": {},
+    "relevant_solution_ids": []
+   }
+  },
+  "expect": {
+   "alternatives": [
+    0,
+    3
+   ],
+   "edits": 8,
+   "metric": "proposed",
+   "milestone": "proposed",
+   "move": "frame",
+   "offer": [
+    "problem",
+    "ideal",
+    "solution",
+    "alternatives",
+    "metric",
+    "milestone"
+   ],
+   "parts": [
+    "alternatives",
+    "ideal",
+    "metric",
+    "milestone",
+    "problem",
+    "solution"
+   ],
+   "reading": null,
+   "solution": "proposed"
+  },
+  "id": "reasons-nothing-held-keeps-the-problem-and-ideal",
+  "kind": "reasons"
+ },
+ {
+  "args": {
+   "turn": {
+    "declined": [],
+    "draft": {
+     "alternatives": [
+      {
+       "description": "Practice before the day starts.",
+       "name": "Morning session"
+      },
+      {
+       "description": "Practice after dinner.",
+       "name": "Evening session"
+      },
+      {
+       "description": "One long session each weekend.",
+       "name": "Weekend block"
+      }
+     ],
+     "ideal": {
+      "name": "A practice that holds without effort",
+      "principle": "What is easy to start is kept."
+     },
+     "metric": {
+      "name": "Sessions completed per week",
+      "record": "Counted each week."
+     },
+     "milestone": "Ten sessions logged",
+     "problem": "Practice stops after a week.",
+     "solution_name": "Build a steady practice"
+    },
+    "held": [],
+    "move": "frame",
+    "records": {
+     "ideals": {
+      "i-1": {
+       "name": "A practice that holds without effort"
+      },
+      "i-2": {
+       "name": "Visible, steady improvement"
+      }
+     },
+     "implementations": {
+      "a-2": {
+       "name": "Daily drill",
+       "solution_id": "s-2"
+      }
+     },
+     "metrics": {
+      "m-1": {
+       "name": "Sessions per week",
+       "record": "Current value: 4 (as of 2026-11-03, from the person's own report)",
+       "solution_ids": [
+        "s-1"
+       ]
+      },
+      "m-2": {
+       "name": "Checkpoint score",
+       "record": "Current value: 7 (as of 2026-11-05, from the person's own report)",
+       "solution_ids": [
+        "s-2"
+       ]
+      }
+     },
+     "problems": {
+      "p-1": {
+       "name": "Practice is irregular"
+      },
+      "p-2": {
+       "name": "Progress is hard to see"
+      },
+      "p-3": {
+       "name": "Energy runs low"
+      }
+     },
+     "solutions": {
+      "s-1": {
+       "authoritative_metric_id": "m-1",
+       "ideal_ids": [
+        "i-1"
+       ],
+       "milestones": "1. Ten sessions logged",
+       "name": "Keep a routine",
+       "problem_ids": [
+        "p-1"
+       ]
+      },
+      "s-2": {
+       "authoritative_metric_id": "m-2",
+       "ideal_ids": [
+        "i-2"
+       ],
+       "milestones": "1. Pass the first checkpoint",
+       "name": "Build a skill",
+       "problem_ids": [
+        "p-2"
+       ]
+      },
+      "s-3": {
+       "ideal_ids": [
+        "i-1"
+       ],
+       "name": "Rest well",
+       "problem_ids": [
+        "p-3"
+       ]
+      }
+     }
+    },
+    "relevant_solution_ids": []
+   }
+  },
+  "expect": {
+   "alternatives": [
+    0,
+    3
+   ],
+   "edits": 6,
+   "metric": "proposed",
+   "milestone": "proposed",
+   "move": "frame",
+   "offer": [
+    "solution",
+    "alternatives",
+    "metric",
+    "milestone"
+   ],
+   "parts": [
+    "alternatives",
+    "metric",
+    "milestone",
+    "solution"
+   ],
+   "reading": null,
+   "solution": "proposed"
+  },
+  "id": "reasons-some-held-proposes-no-second-one",
+  "kind": "reasons"
+ },
+ {
+  "args": {
+   "turn": {
+    "declined": [],
+    "draft": {
+     "alternatives": [
+      {
+       "description": "Practice before the day starts.",
+       "name": "Morning session"
+      },
+      {
+       "description": "Practice after dinner.",
+       "name": "Evening session"
+      },
+      {
+       "description": "One long session each weekend.",
+       "name": "Weekend block"
+      }
+     ],
+     "ideal": {
+      "name": "A practice that holds without effort",
+      "principle": "What is easy to start is kept."
+     },
+     "metric": {
+      "name": "Sessions completed per week",
+      "record": "Counted each week."
+     },
+     "milestone": "Ten sessions logged",
+     "problem": "Practice stops after a week.",
+     "solution_name": "Build a steady practice"
+    },
+    "held": [],
+    "move": "frame",
+    "records": {
+     "solutions": {
+      "s-1": {
+       "name": "Build a steady practice"
+      }
+     }
+    },
+    "relevant_solution_ids": [
+     "s-1"
+    ]
+   }
+  },
+  "expect": {
+   "alternatives": [
+    0,
+    3
+   ],
+   "edits": 5,
+   "metric": "proposed",
+   "milestone": "proposed",
+   "move": "frame",
+   "offer": [
+    "alternatives",
+    "metric",
+    "milestone"
+   ],
+   "parts": [
+    "alternatives",
+    "metric",
+    "milestone",
+    "solution"
+   ],
+   "reading": null,
+   "solution": "existing"
+  },
+  "id": "reasons-a-held-solution-is-not-given-one",
+  "kind": "reasons"
  }
 ]

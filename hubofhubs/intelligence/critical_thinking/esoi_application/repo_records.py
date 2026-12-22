@@ -4,7 +4,8 @@ It reads the solutions and the knowledge items through the library. It writes th
 specification (``esoi.structure.intent_registry.rowedit.set_fields``, with the author named by ``by``: ``person`` or ``ai``, default ``ai``; a field a
 person wrote is refused, ``HumanFieldProtected``, unless the edit says ``replace_human: True`` and ``by == "person"``), a milestone's latest work and
 artifacts (rewritten whole, ``esoi.structure.intent_registry.milestone_work.write``; never protected, any actor may rewrite it), and a knowledge item
-(``esoi.understanding.solution_consideration.knowledge.add``, ensure-one, sourced). After a write the kept network of that root is dropped, so the next
+(``esoi.understanding.solution_consideration.knowledge.add``, ensure-one, sourced). It retires a specification and rolls back a person's change through ESOI's own
+solutions for each (``lifecycle.retire``, ``rollback.plan``). After a write the kept network of that root is dropped, so the next
 request's prompts carry the change. Standard library plus ``esoi``."""
 from pathlib import Path
 from typing import Any, Dict, Mapping
@@ -36,6 +37,8 @@ class RepoRecords:
             return self.set_field(edit)
         if op == "milestone_work":
             return self.write_milestone_work(edit)
+        if op in ("retire", "undo"):
+            return self.retire(edit) if op == "retire" else self.undo(edit)
         if op != "add" or edit.get("table") != "knowledge":
             return {"status": "proposed", "reason": "only a field edit, a milestone's latest work or a knowledge item is written here; this edit waits for a person or the records tool"}
         try:
@@ -50,6 +53,38 @@ class RepoRecords:
         knowledge_id, created = knowledge.add(config_module.load(Path(self.root)), item)
         forget(self.root)
         return {"status": "applied" if created else "unchanged", "target": knowledge_id}
+
+    def retire(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Take a specification out of use through ESOI's own Retire a specification: it is marked archived with the reason and nothing is deleted."""
+        try:
+            from esoi.structure.intent_registry.lifecycle import lifecycle
+        except ImportError:
+            return {"status": "proposed", "reason": "the installed esoi cannot retire a specification yet; the edit waits"}
+        lines, error = lifecycle.retire(self.config(), str(edit.get("target") or ""), str(edit.get("why") or ""), "", str(edit.get("by") or "ai"), True)
+        if error:
+            return {"status": "refused", "reason": error}
+        forget(self.root)
+        return {"status": "unchanged"} if any("is already retired" in line for line in lines) else {"status": "applied"}
+
+    def undo(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Put a field back through ESOI's own Roll back a change, which keeps a person's changes only: an AI's change is refused in its words, with where its history is."""
+        try:
+            from esoi.structure.intent_registry import corrections, rowedit
+            from esoi.structure.intent_registry.roll_back_a_change import rollback
+        except ImportError:
+            return {"status": "proposed", "reason": "the installed esoi cannot roll back a change yet; the edit waits"}
+        config, target = self.config(), str(edit.get("target") or "")
+        kept = [r for r in corrections.read(config) if r["spec_id"] == target and r.get("source") != "rollback" and not r["field"].startswith("(")]
+        if not kept:
+            return {"status": "refused", "reason": f"no change a person made to {target} is recorded, so there is nothing to put back here; its history is in the repository"}
+        field = kept[-1]["field"]
+        before = str(rowedit.locate(config, target).row.get(field) or "")
+        _, error = rollback.plan(config, target, field, str(edit.get("words") or "taken back on request"), True, str(edit.get("by") or "ai"))
+        if error:
+            return {"status": "refused", "reason": error}
+        forget(self.root)
+        after = str(rowedit.locate(config, target).row.get(field) or "")
+        return {"status": "applied", "field": field, "before": before, "after": after} if after != before else {"status": "unchanged"}
 
     def config(self):
         from esoi.structure.intent_registry import config as config_module

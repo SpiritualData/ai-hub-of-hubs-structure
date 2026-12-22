@@ -106,3 +106,39 @@ def test_a_knowledge_item_still_lands(tmp_path):
     out = arm.apply({"edit": add})
     assert out["applied"] is True and out["created"] is True
     assert list(source.read()["knowledge"]) and source.read()["knowledge"][next(iter(source.read()["knowledge"]))]["claim"] == "Names render best without a title."
+
+
+def test_a_record_is_retired_with_its_reason_and_a_change_is_taken_back():
+    arm = RecordFieldEdit(RECORDS)
+    assert "why" in arm.apply({"edit": {"kind": "record_retire", "target": "s"}})["reason"]
+    assert "no record" in arm.apply({"edit": {"kind": "record_retire", "target": "nope", "why": "x"}})["reason"]
+    arm.apply({"edit": {"kind": "spec_edit", "target": "s", "field": "purpose", "value": "new"}})
+    back = arm.apply({"edit": {"kind": "record_undo", "target": "s"}})
+    assert back["applied"] and back["field"] == "purpose" and (back["before"], back["after"]) == ("new", "old") and arm.records["solutions"]["s"]["purpose"] == "old"
+    assert arm.apply({"edit": {"kind": "record_undo", "target": "s"}})["applied"] is False
+    gone = arm.apply({"edit": {"kind": "record_retire", "target": "s", "why": "Merged into another."}})
+    assert gone["applied"] and gone["retired"] and arm.records["solutions"]["s"]["archived"] == "Merged into another."
+
+
+def test_the_persons_words_reach_the_location_only_when_given():
+    seen = []
+
+    class Watching(TableRecords):
+        def apply(self, edit):
+            seen.append(edit)
+            return super().apply(edit)
+    arm = RecordFieldEdit(source=Watching(RECORDS))
+    arm.apply({"edit": {"kind": "spec_edit", "target": "s", "field": "purpose", "value": "calm", "words": "I meant calm"}})
+    arm.apply({"edit": {"kind": "spec_edit", "target": "s", "field": "purpose", "value": "calmer"}})
+    assert seen[0]["words"] == "I meant calm" and "words" not in seen[1]
+
+
+def test_a_repository_retires_and_rolls_back_through_esois_own_solutions(tmp_path):
+    source = repo(tmp_path)
+    arm = RecordFieldEdit(source=source)
+    assert "nothing to put back" in arm.apply({"edit": {"kind": "record_undo", "target": SOLUTION, "by": "person"}})["reason"]
+    arm.apply({"edit": {"kind": "spec_edit", "target": SOLUTION, "field": "purpose", "value": "Owner's own wording.", "by": "person"}})
+    back = arm.apply({"edit": {"kind": "record_undo", "target": SOLUTION, "by": "person"}})
+    assert back["applied"] and source.read()["solutions"][SOLUTION]["purpose"] == "Greet one person by name in plain text."
+    gone = {"edit": {"kind": "record_retire", "target": SOLUTION, "why": "No longer needed."}}
+    assert arm.apply(gone)["applied"] is True and arm.apply(gone).get("note") == "already there"

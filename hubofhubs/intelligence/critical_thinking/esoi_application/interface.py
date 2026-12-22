@@ -9,7 +9,9 @@ class RecordsSource(typing.Protocol):
     service. ``read`` returns the subject's records as ``{table: {record id: {column: value}}}`` (tables: ``problems``, ``ideals``, ``solutions``,
     ``implementations``, ``metrics``, ``profiles``); ``apply`` carries out one normalized edit and answers ``{"status": ...}`` with ``applied``,
     ``unchanged`` (an ensure-one that found the record already there), ``proposed`` (held until a person approves, with the ``decision`` it waits on)
-    or ``refused`` (with the ``reason``, plain)."""
+    or ``refused`` (with the ``reason``, plain). An edit's ``op`` is ``set``, ``add``, ``milestone``, ``milestone_work``, ``retire`` (with ``why``; nothing is deleted) or
+    ``undo`` (answered with the ``field`` put back, its value ``before`` and ``after``); a location that does not offer one refuses it. ``words``, when an edit carries them, are the
+    person's own words asking for the change: the location keeps them and decides what they allow."""
 
     def read(self, subject: str) -> Mapping[str, Mapping[str, Mapping[str, Any]]]: ...
 

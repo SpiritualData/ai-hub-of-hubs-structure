@@ -215,3 +215,14 @@ def test_several_interfaces_are_read_in_one_call_and_asked_together_drafts_then_
     def down(prompt):
         raise RuntimeError("down")
     assert elicit_together("x", [OWN], down)["questions"][0]["reason"] == "missing"
+
+
+def test_a_setting_no_parameter_takes_becomes_a_proposed_parameter_once():
+    from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import parameter_change
+    out = elicit("Lisbon, nothing before 10am", INTERFACE, scripted({"values": {"place": {"value": "Lisbon", "how": "stated"}}, "unplaced": ["nothing before 10am"]}))
+    said = next(f["said"] for f in out["findings"] if f["kind"] == "unplaced")
+    row = {"solution_id": "plan-a-trip", "parameters": "limit (how many options, default 3)", "inputs": "place (where)"}
+    change = parameter_change(row, said, "earliest hour")
+    assert change["field"] == "parameters" and change["value"].startswith("limit (how many options, default 3)\nearliest_hour (") and "nothing before 10am" in change["value"]
+    assert parameter_change(dict(row, parameters=change["value"]), said, "earliest hour") is None and parameter_change(row, " ") is None
+    assert parameter_change(dict(row, parameters="None."), said)["value"].startswith("nothing_before_10am (")

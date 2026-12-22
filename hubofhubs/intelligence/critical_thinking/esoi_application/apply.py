@@ -1,7 +1,7 @@
 """ESOI Application: applies one proposed change to the specs and metrics it is handed, as an edit to a record field and never as a longer prompt,
 and says exactly what changed. Standard library plus ``esoi``."""
 import re
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from esoi import implementation
 
@@ -10,6 +10,7 @@ from hubofhubs.intelligence.critical_thinking.esoi_application.interface import 
 EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile_edit": "profiles", "risk_weights_edit": "risk_weights", "ask_policy_edit": "policies", "problem_edit": "problems", "ideal_edit": "ideals",
             "implementation_edit": "implementations"}
 ADDING = ("record_add", "milestone_add")
+REMOVING = ("record_retire", "record_undo")
 ADDABLE = ("problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
 WORK_EDIT = "milestone_work"
 EM_DASH = "—"
@@ -21,6 +22,7 @@ class TableRecords:
 
     def __init__(self, records: Optional[Mapping[str, Mapping[str, Mapping[str, Any]]]] = None):
         self.tables = {table: {key: dict(row) for key, row in rows.items()} for table, rows in (records or {}).items()}
+        self.earlier: Dict[str, List[Tuple[str, Any]]] = {}      # record id: the (field, value before) of each field edit made here, oldest first
 
     def read(self, subject: str = "") -> Mapping[str, Mapping[str, Mapping[str, Any]]]:
         return self.tables
@@ -32,7 +34,19 @@ class TableRecords:
             row = rows[target]
             before = row.get(edit["field"])      # a class-scoped threshold of an ask policy, or a weight for a risk class, may be new on the row
             row[edit["field"]] = edit["value"]
+            self.earlier.setdefault(target, []).append((edit["field"], before))
             return {"status": "applied", "before": before}
+        if edit["op"] == "retire":
+            if rows[target].get("archived"):
+                return {"status": "unchanged"}
+            rows[target]["archived"] = str(edit["why"])
+            return {"status": "applied"}
+        if edit["op"] == "undo":
+            if not self.earlier.get(target):
+                return {"status": "refused", "reason": "no earlier value of this record is kept, so there is nothing to put back"}
+            field, before = self.earlier[target].pop()
+            now, rows[target][field] = rows[target].get(field), before
+            return {"status": "applied", "field": field, "before": now, "after": before}
         if edit["op"] == "add":
             if target in rows:
                 return {"status": "unchanged"}
@@ -51,7 +65,9 @@ class RecordFieldEdit:
     """Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to
     (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field
     or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the
-    location holds for a person's approval is reported as proposed, never as applied."""
+    location holds for a person's approval is reported as proposed, never as applied. It also takes a record out of use with its reason (``record_retire``, nothing is
+    deleted) and puts back what a record said before its latest change (``record_undo``). ``words`` on a change are the person's own words asking for it: they go to the
+    location unchanged, which decides what they allow and keeps them with the change."""
     REQUIRES = ()     # the records are a constructor argument
 
     def __init__(self, records: Optional[Mapping[str, Mapping[str, Mapping[str, Any]]]] = None, source: Optional[RecordsSource] = None):
@@ -71,6 +87,8 @@ class RecordFieldEdit:
         by, replace_human = str(edit.get("by") or "ai"), bool(edit.get("replace_human", False))
         if kind in ADDING:
             return self.add(subject, kind, edit)
+        if kind in REMOVING:
+            return self.remove(subject, kind, edit, by)
         if kind == WORK_EDIT:
             return self.work(subject, edit, by)
         table = EDITABLE.get(kind)
@@ -90,8 +108,25 @@ class RecordFieldEdit:
         if EM_DASH in str(value):
             return refused("the new value carries an em dash")
         answer = self.source.apply({"op": "set", "subject": subject, "table": table, "target": str(edit["target"]), "field": field, "value": value,
-                                     "by": by, "replace_human": replace_human})
+                                     "by": by, "replace_human": replace_human, **said_words(edit)})
         return report(answer, {"table": table, "target": str(edit["target"]), "field": field, "after": value})
+
+    def remove(self, subject: str, kind: str, edit: Mapping[str, Any], by: str) -> Dict[str, Any]:
+        """``record_retire`` (needs ``why``) and ``record_undo`` (the latest change of the record is taken back), on the record ``target`` wherever it lives."""
+        target = str(edit.get("target") or "")
+        table = next((name for name, rows in self.source.read(subject).items() if target in rows), "")
+        if not target or not table:
+            return refused("no record named " + repr(edit.get("target")))
+        if kind == "record_undo":
+            answer = self.source.apply({"op": "undo", "subject": subject, "table": table, "target": target, "by": by, **said_words(edit)})
+            return report(answer, {"table": table, "target": target, "field": str(answer.get("field") or ""), "after": answer.get("after"), "undone": True})
+        why = str(edit.get("why") or "").strip()
+        if not why:
+            return refused("a retirement needs why, so the reason is kept")
+        if EM_DASH in why:
+            return refused("the reason carries an em dash")
+        answer = self.source.apply({"op": "retire", "subject": subject, "table": table, "target": target, "why": why, "by": by, **said_words(edit)})
+        return report(answer, {"table": table, "target": target, "retired": True})
 
     def work(self, subject: str, edit: Mapping[str, Any], by: str) -> Dict[str, Any]:
         """A ``milestone_work`` edit: rewrites a milestone's latest work and artifacts whole; neither needs ``replace_human``."""
@@ -118,14 +153,14 @@ class RecordFieldEdit:
             table, target = "solutions", str(edit.get("target") or "")
             if target not in self.source.read(subject).get(table, {}):
                 return refused("no solutions record named " + repr(edit.get("target")))
-            answer = self.source.apply({"op": "milestone", "subject": subject, "table": table, "target": target, "key": key, "fields": fields})
+            answer = self.source.apply({"op": "milestone", "subject": subject, "table": table, "target": target, "key": key, "fields": fields, **said_words(edit)})
             return report(answer, {"table": table, "target": target, "field": "milestones", "after": key})
         table = str(edit.get("table") or "")
         if table not in ADDABLE:
             return refused("no records of the table " + repr(edit.get("table")) + " can be added")
         if not fields:
             return refused("an addition needs the fields of the new record")
-        answer = self.source.apply({"op": "add", "subject": subject, "table": table, "target": key, "key": key, "fields": fields})
+        answer = self.source.apply({"op": "add", "subject": subject, "table": table, "target": key, "key": key, "fields": fields, **said_words(edit)})
         return report(answer, {"table": table, "target": str(answer.get("target") or key), "fields": fields})
 
 
@@ -149,6 +184,12 @@ class AppendToDescription:
             return refused("no record named " + repr(edit.get("target")))
         row["description"] = str(row.get("description") or "") + " " + str(edit.get("value") or "")
         return {"applied": True, "table": table, "target": str(edit["target"]), "field": "description", "before": "", "after": row["description"]}
+
+
+def said_words(edit: Mapping[str, Any]) -> Dict[str, str]:
+    """The person's own words asking for the change, as the location's ``words``; nothing when the change carries none."""
+    words = str(edit.get("words") or "").strip()
+    return {"words": words} if words else {}
 
 
 def refused(reason: str) -> Dict[str, Any]:

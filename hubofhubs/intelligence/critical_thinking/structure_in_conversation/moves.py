@@ -10,7 +10,10 @@ The caller (a planner) names the move; this decides the rest, by code, from fiel
 * ``focus``    a person who is stuck: the one problem and the next milestone.
 
 Records the system already holds are used first (a relevant solution, its alternatives, its metric, its milestones); only what is missing is proposed from the
-caller's ``draft``, and at most one offer keeps the missing pieces as one batch of ensure-one additions. An existing record is never edited."""
+caller's ``draft``, and at most one offer keeps the missing pieces as one batch of ensure-one additions. An existing record is never edited.
+
+An addition that hangs on a record of the same batch names it by its key (``solution_key``, ``problem_key``, ``ideal_key``); the caller fills in the id once that record
+exists. A new solution is offered with the problem it answers and the ideal it works toward when the records hold none, because a solution is there because of a problem."""
 import re
 from typing import Any, Dict, List, Mapping, Optional
 
@@ -41,14 +44,22 @@ def ids_of(value: Any) -> List[str]:
     return [str(part).strip() for part in parts if str(part).strip()]
 
 
-def missing(block: Optional[Mapping[str, Any]]) -> List[str]:
+def reason_missing(part: str, block: Mapping[str, Any], records: Mapping[str, Any]) -> bool:
+    """Whether a new solution's ``problem`` or ``ideal`` may be proposed with it: the move carries the part, no solution is held for it (a held one is never edited), and the
+    records hold none of that kind at all. When some are held, the new solution serves one of those, and proposing another would add a near copy."""
+    return part in block and not (block.get(part) or {}).get("existing") and not (block.get("solution") or {}).get("existing") and not rows(records, part + "s")
+
+
+def missing(block: Optional[Mapping[str, Any]], records: Optional[Mapping[str, Any]] = None) -> List[str]:
     """The pieces the reply to this turn may offer to keep, decided before it is written and in order: the solution, metric and milestone the block does not hold,
-    and the alternatives always, because a reply of this move brings options of its own (keeping them is ensure-one by name, so a held one is never added twice)."""
+    and the alternatives always, because a reply of this move brings options of its own (keeping them is ensure-one by name, so a held one is never added twice).
+    With ``records``, also the problem and the ideal a new solution is there for, when the records hold none (``reason_missing``)."""
     if not block or block.get("move") not in OFFERED:
         return []
+    reasons = [part for part in ("problem", "ideal") if records is not None and reason_missing(part, block, records)]
     absent = {"solution": not block.get("solution"), "alternatives": "alternatives" in block, "metric": not block.get("metric"),
               "milestone": "milestone" in block and not block.get("milestone")}
-    return [piece for piece in ("solution", "alternatives", "metric", "milestone") if piece in block and absent[piece]]
+    return reasons + [piece for piece in ("solution", "alternatives", "metric", "milestone") if piece in block and absent[piece]]
 
 
 def reading_of(record_text: Any) -> Optional[Dict[str, str]]:
@@ -109,6 +120,13 @@ def only(table: Mapping[str, Mapping[str, Any]], chosen: Any) -> Optional[Dict[s
     return {"id": key, "name": str(table[key].get("name") or table[key].get("problem") or ""), "existing": True} if key else None
 
 
+def drafted(value: Any) -> Dict[str, str]:
+    """A drafted problem or ideal as ``{"name", "principle"}`` (a plain text is its name); {} when it names nothing."""
+    given = value if isinstance(value, Mapping) else {"name": value}
+    name = " ".join(str(given.get("name") or "").split())
+    return {"name": name, "principle": " ".join(str(given.get("principle") or "").split())} if name else {}
+
+
 def build_block(move: str, records: Mapping[str, Any], solution_id: str, draft: Mapping[str, Any]) -> Dict[str, Any]:
     """The structure block of one reply: each part from the records when they hold it, else from the draft marked ``existing: false``; a part the move does not
     use is absent."""
@@ -121,6 +139,10 @@ def build_block(move: str, records: Mapping[str, Any], solution_id: str, draft: 
         block["problem"] = problem
     if "ideal" in wanted:
         block["ideal"] = linked(solution_row, "ideal_ids", rows(records, "ideals")) or only(rows(records, "ideals"), draft.get("ideal_id"))
+    for part in ("problem", "ideal"):      # a new solution's reason, from the draft, only when the records hold none of that kind
+        proposed = drafted(draft.get(part))
+        if proposed and not solution_id and reason_missing(part, block, records):
+            block[part] = {"id": None, "name": proposed["name"], "existing": False}
     if "solution" in wanted:
         name = draft.get("solution_name")
         block["solution"] = ({"id": solution_id, "name": str(solution_row.get("name") or ""), "existing": True} if solution_id
@@ -168,10 +190,16 @@ def build_offer(move: str, records: Mapping[str, Any], solution_id: str, block: 
     if solution and not solution["existing"]:
         fields = {"name": solution["name"]}
         problem, ideal = block.get("problem"), block.get("ideal")
-        if problem:
-            fields["problem_ids"] = problem["id"]
-        if ideal:
-            fields["ideal_ids"] = ideal["id"]
+        if problem and not problem["existing"]:      # why the solution exists comes first, and the solution names it by its key
+            edits.append({"kind": "record_add", "table": "problems", "key": problem["name"], "fields": {"description": problem["name"]}})
+            pieces.append("problem")
+        if ideal and not ideal["existing"]:
+            principle = drafted(draft.get("ideal")).get("principle")
+            edits.append({"kind": "record_add", "table": "ideals", "key": ideal["name"], "fields": dict({"name": ideal["name"]}, **({"principle": principle} if principle else {}))})
+            pieces.append("ideal")
+        for part, reason in (("problem", problem), ("ideal", ideal)):
+            if reason:
+                fields.update({part + "_ids": reason["id"]} if reason["existing"] else {part + "_key": reason["name"]})
         edits.append({"kind": "record_add", "table": "solutions", "key": solution["name"], "fields": fields})
         pieces.append("solution")
     if solution:

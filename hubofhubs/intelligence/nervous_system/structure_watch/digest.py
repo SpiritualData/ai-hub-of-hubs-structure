@@ -45,11 +45,13 @@ def snapshot(structure: Mapping[str, Any]) -> Dict[str, str]:
 
 
 def changes_since(structure: Mapping[str, Any], before: Mapping[str, str]) -> List[Dict[str, str]]:
-    """The records added, changed or removed since ``before`` (the last watch's snapshot); none when there was no earlier watch."""
+    """The records added, changed or removed since ``before`` (the last watch's snapshot); none when there was no earlier watch. A kind of record the last watch saw none of is
+    seen for the first time (a consumer that starts to hand it over, or its first records), so its records are not reported as added by recent work."""
     if not before:
         return []
     now = snapshot(structure)
-    out = [{"key": k, "what": "added" if k not in before else "changed"} for k, h in now.items() if before.get(k) != h]
+    seen = {k.partition(":")[0] for k in before}
+    out = [{"key": k, "what": "added" if k not in before else "changed"} for k, h in now.items() if before.get(k) != h and k.partition(":")[0] in seen]
     return out + [{"key": k, "what": "removed"} for k in before if k not in now]
 
 
