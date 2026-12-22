@@ -53,6 +53,10 @@ def test_a_gap_waits_while_work_is_due_and_passing_gaps_over_never_quiets_the_qu
     assert ARM.focus(held, history, NOW)["candidate"].kind == "answer"
 
 
+def test_what_was_put_aside_for_good_is_not_asked_even_of_a_person_who_asks_for_more():
+    assert ARM.focus({**ONE, "set_aside": ["use:i0:water"]}, invited=True)["candidate"].solution_id == "prune"
+
+
 def test_nothing_held_and_nothing_worth_it_are_told_apart():
     assert ARM.focus({"now": NOW})["quiet"] == "nothing_open"
     assert ARM.focus(situation({"solutions": [solution("water", "tomatoes", answer="at dawn", has_metric=False)]}, work_due=True))["quiet"] == "not_worth_it"

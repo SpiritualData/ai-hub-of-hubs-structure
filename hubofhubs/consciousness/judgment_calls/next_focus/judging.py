@@ -65,7 +65,7 @@ class RulesThenJudgement:
             first = self.first_of(tied, found, held, ask)
             if first is not None:
                 found = dataclasses.replace(found, candidates=(first, *(c for c in found.candidates if c is not first)))
-        pool: List[Any] = [c for c in found.candidates if c.kind != "do"] if invited else found.interrupting
+        pool: List[Any] = [c for c in found.candidates if c.kind != "do" and not c.set_aside] if invited else found.interrupting
         silent: List[Mapping[str, Any]] = []
         for one in pool:
             verdict = self.questions.choose([facts(one)], history or {}, now or held.now, invited)
