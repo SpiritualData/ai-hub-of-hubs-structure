@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**Fix.** A date range written with "to" or "through" is read as a range, and the solution applicability judge's second ask is worded differently, so a kept unreadable judgement no longer answers its own retry.
+
 **Problems come from what happened.** New solution Gather context for problems (`SignalsFirst`, under Critical Thinking): reads a ranked share of what a person's own sources hold in one fast call, places each real signal on the problem it shows with its own time, source and exact words, and names a problem for signals that no named problem explains. Another person's private items are withheld before anything is read. Its rival, `SupportWhatIsNamed`, only looks for support for the problems already named.
 
 **Template 14.** Every `problems.csv` has the optional `context` column and every `intent.csv` the optional `definitions` column.
