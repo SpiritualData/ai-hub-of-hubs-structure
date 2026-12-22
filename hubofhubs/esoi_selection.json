@@ -67,6 +67,7 @@
    "align-with-the-people-served": "hubofhubs",
    "answer-requests-with-practiced-operations": "hubofhubs",
    "apply-changes-to-esoi-specifications": "hubofhubs",
+   "ask-the-question-that-matters-most": "hubofhubs",
    "assemble-the-whole-hub": "hubofhubs",
    "brief-a-worker-session": "hubofhubs",
    "bring-in-public-science": "hubofhubs",
@@ -97,6 +98,7 @@
    "form-a-compact-prompt-from-its-solution": "hubofhubs",
    "form-a-prompt-from-its-solution": "hubofhubs",
    "gate-a-piece-before-it-is-handed-on": "hubofhubs",
+   "gather-context-for-problems": "hubofhubs",
    "get-the-data-for-named-slots": "hubofhubs",
    "give-the-ai-a-systems-internal-context": "hubofhubs",
    "ground-conversations-in-structure": "hubofhubs",
@@ -199,6 +201,19 @@
   "modules": {
    "append_to_description": "hubofhubs.intelligence.critical_thinking.esoi_application.apply",
    "record_field_edit": "hubofhubs.intelligence.critical_thinking.esoi_application.apply"
+  }
+ },
+ "ask-the-question-that-matters-most": {
+  "default": "worth_less_the_interruption",
+  "evidence": {
+   "detail": "worth_less_the_interruption is better than most_important_always (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.31e-10, 31 of 40 cases disagree); worth_less_the_interruption is better than oldest_first (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=9.31e-10, 32 of 40 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "most_important_always": "hubofhubs.consciousness.judgment_calls.next_question.choosing",
+   "oldest_first": "hubofhubs.consciousness.judgment_calls.next_question.choosing",
+   "worth_less_the_interruption": "hubofhubs.consciousness.judgment_calls.next_question.choosing"
   }
  },
  "assemble-the-whole-hub": {
@@ -551,6 +566,18 @@
   "default": "risk_then_judgment",
   "modules": {
    "risk_then_judgment": "hubofhubs.intelligence.mind.delegation.gate"
+  }
+ },
+ "gather-context-for-problems": {
+  "default": "signals_first",
+  "evidence": {
+   "detail": "signals_first leads support_what_is_named (support_what_is_named 0.859 against signals_first 0.999; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.125, 4 of 20 cases disagree)",
+   "p": 0.125,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "signals_first": "hubofhubs.intelligence.critical_thinking.problem_context.signals_first",
+   "support_what_is_named": "hubofhubs.intelligence.critical_thinking.problem_context.signals_first"
   }
  },
  "get-the-data-for-named-slots": {

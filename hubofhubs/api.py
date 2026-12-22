@@ -289,6 +289,12 @@ NAMES = {
     "hubofhubs.intelligence.subconscious.find_applicable_solution.fused": (
         "FusedSimilarity",
     ),
+    "hubofhubs.consciousness.judgment_calls.next_question.interface": (
+        "QuestionChoosing",
+    ),
+    "hubofhubs.consciousness.judgment_calls.next_question.choosing": (
+        "MostImportantAlways", "OldestFirst", "WorthLessTheInterruption",
+    ),
     "hubofhubs.intelligence.mind.kept_path.interface": (
         "KeptOutputs", "NothingHappened", "PathContinuing", "PathResult", "PathStep",
     ),

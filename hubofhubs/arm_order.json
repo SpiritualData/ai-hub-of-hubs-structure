@@ -9,6 +9,11 @@
   "record_field_edit",
   "append_to_description"
  ],
+ "ask-the-question-that-matters-most": [
+  "worth_less_the_interruption",
+  "most_important_always",
+  "oldest_first"
+ ],
  "bring-in-public-science": [
   "openalex_semantic",
   "openalex_semantic_and_web",
@@ -108,6 +113,10 @@
  "find-relevant-solutions": [
   "records_index",
   "records_then_model"
+ ],
+ "gather-context-for-problems": [
+  "signals_first",
+  "support_what_is_named"
  ],
  "ground-conversations-in-structure": [
   "structure_move",

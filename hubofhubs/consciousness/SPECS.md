@@ -185,6 +185,33 @@
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
 
+### hprob-the-question-that-matters-is-not-asked
+
+<!-- esoi-base: name=79677b5a description=1decf807 who_has_it=6a9e185b significance=6a562ff1 impediment=0deb7ecf workarounds=be7834b3 solution_ids=5136b5b3 ideal_ids=dc314ce8 parent_problem_ids=649253c0 -->
+
+**Name:** The question that matters is never asked
+
+**Description:** A person carries open questions about what they want and how they will do it, and the AI either never raises them, asks them all at once in a form, or asks whichever came first, so the one answer that would settle the most stays missing.
+
+**Who has it:** People who work toward something of their own with an AI beside them.
+
+**Significance:** The person moves without clarity and the AI fills the gap with guesses, so both do confident work on an answer nobody gave.
+
+**Impediment:** What an answer would settle and what an interruption costs are seen in different places, so systems add questions for one reason and take them away for the other.
+
+**Workarounds:** Long setup forms, daily reflection prompts that are the same for everyone, and check-in reminders.
+
+**Solution ids:**
+- [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
+
+**Ideal ids:**
+- [hideal-one-question-worth-answering](#hideal-one-question-worth-answering) (One question worth answering)
+
+**Parent problem ids:**
+- [hprob-ai-treats-every-person-alike](../SPECS.md#hprob-ai-treats-every-person-alike) (Every person treated alike)
+
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
+
 ## Ideals
 
 ### hideal-asked-only-when-the-person-would-want-it
@@ -324,6 +351,27 @@
 **Parent ideal ids:**
 - [HI3](../SPECS.md#hi3) (Always current)
 
+### hideal-one-question-worth-answering
+
+<!-- esoi-base: name=697edf33 principle=a252a2af state_description=aa6b81fc hints_of_measurement=f72b3f86 problem_ids=7b3557c9 solution_ids=5136b5b3 parent_ideal_ids=1293bc8f -->
+
+**Name:** One question worth answering
+
+**Principle:** A question is a gift only when answering it leaves the person clearer than before and costs them less than it gives.
+
+**State description:** I open my day and there is one question, and it is the one I had been walking around. I answer in a sentence and I know what to do. Most days there is nothing to answer, and that feels right too.
+
+**Hints of measurement:** Answers given over questions shown, what each answer settled, questions passed over, and people who turned the questions off, read together.
+
+**Problem ids:**
+- [hprob-the-question-that-matters-is-not-asked](#hprob-the-question-that-matters-is-not-asked) (The question that matters is never asked)
+
+**Solution ids:**
+- [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
+
+**Parent ideal ids:**
+- [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)
+
 ## Solutions
 
 > **Solutions of this intent at a glance** (generated)
@@ -337,6 +385,7 @@
 > - [take-in-requests-once](request_intake/SPECS.md#take-in-requests-once): For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow. Chosen now: [Every Declared Source](request_intake/SPECS.md#take-in-requests-onceevery_declared_source) (it is the one selected).
 > - [simulate-people-for-measurement](simulated_people/SPECS.md#simulate-people-for-measurement): Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own. Chosen now: [Cast Spread over Stated Differences](simulated_people/SPECS.md#simulate-people-for-measurementattribute_grid_cast) (it is the one selected and the metric determines it best, 20 of 20 cases).
 > - [confirm-or-proceed-on-an-ai-answer](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answer): Weigh the chance that an AI's answer is wrong against what being wrong would cost through each step that uses it, and stop a person only where that is more than the cost of asking. Chosen now: [Expected Loss Against One Interruption](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answerexpected_loss) (it is the one selected and the metric determines it best, 480 of 480 cases).
+> - [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most): Weigh what an answer would settle against what asking costs this person, and put one question in front of them only when something is left. Chosen now: [Worth Less the Interruption](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption) (it is the one selected and the metric determines it best, 40 of 40 cases).
 > - [limit-confirmations-along-a-path](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path): Look at all the answers of a path together, ask the costliest few at once, leave what can be put right for the end, and ask less about what this person has kept before. Chosen now: [One Batch and a Record of Each Person](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-pathbatched_and_learned) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
 ### work-with-the-ai-during-a-session

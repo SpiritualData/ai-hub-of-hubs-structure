@@ -45,6 +45,7 @@ representative_profile = act_as_a_representative(representative_id, asking_perso
 requests = take_in_requests_once(sources, person)
 cast, answers = simulate_people_for_measurement(person_kind, real_examples, task, cast_size=cast_size, seed=seed)
 decision, holds, chance_wrong, loss, reason = confirm_or_proceed_on_an_ai_answer(answer, dependents, calibration_table=calibration_table)
+question, why, worth, others, quiet, next_at = ask_the_question_that_matters_most(questions, history, now, invited)
 ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, history, interruptions, batch=batch, most=most)
 ```
 
@@ -57,12 +58,12 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **[Requests from unseen places](SPECS.md#hprob-requests-come-from-places-the-system-cannot-see):** People make requests where they already work (a chat, a task list, the action items of a meeting), and a system that only answers one input cannot take them in, so requests are lost, answered twice or answered to the wrong person.
 - **[A person cannot work with the AI while it works](SPECS.md#hprob-a-person-cannot-work-with-the-ai-while-it-works):** While the AI works the person cannot see what it reads, changes and runs or which helper is acting, cannot stop it without losing the work, resume it, send a correction and see it taken up, or approve a risky step before it happens, and each surface and harness does this differently.
 - **[A representative forgets its own past](SPECS.md#hprob-a-representative-forgets-its-own-past):** An AI representative that works for several people across many projects keeps no history of its own (what it was asked, what it produced, which sources it used, how it was corrected), so each request meets a stranger; and what it does keep can reach an asker who may not see the project it came from.
+- **[The question that matters is never asked](SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and the AI either never raises them, asks them all at once in a form, or asks whichever came first, so the one answer that would settle the most stays missing.
 - **[Decisions wait where the person is not](asks_and_answers/SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
 - **[Priorities implied, not stated](prioritization/SPECS.md#hprob-priorities-are-implied-not-stated):** People often imply their priorities instead of stating them, so an AI weighs everything the same or guesses.
 - **[Asks reach a person in arrival order](prioritization/SPECS.md#hprob-asks-arrive-in-arrival-order):** The questions, decisions and approvals an AI puts to a person reach them in the order they arrived, whatever each one unblocks, so the answer that would free five waiting tasks sits behind a question nothing waits on, and a person with many open asks is shown all of them at once.
 - **[A person's milestones are a flat list](prioritization/SPECS.md#hprob-goals-are-a-flat-list):** The milestones of the solutions of a person's intents (what each solution is to reach next, with its target time and what it depends on) are held as a flat list, so the AI cannot tell which matters most to the person: a milestone others depend on, one with a near target time and one the person said they care most about look alike, and the AI orders its own work and its questions without knowing.
-- **[Unasked work starts in the order it became due](prioritization/SPECS.md#hprob-unasked-work-starts-in-due-order):** The work the AI is about to start unasked is started in the order it became due, so a daily chore can run before the report the person is waiting for.
-- and 1 more: all 11 are in [simulated_people/SPECS.md](simulated_people/SPECS.md#problems)
+- and 2 more: all 12 are in [prioritization/SPECS.md](prioritization/SPECS.md#problems)
 
 **Ideals**
 
@@ -72,11 +73,11 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **[Every request taken in once](SPECS.md#hideal-every-request-is-taken-in-once):** A request made anywhere the system listens is taken in once and attached to the person who made it.
 - **[Work with the AI while it works](SPECS.md#hideal-a-person-can-work-with-the-ai-while-it-works):** A person can watch, stop, resume, steer and approve the AI while it works, and understand what it did, on any surface and with any harness.
 - **[One continuous representative](SPECS.md#hideal-a-representative-is-one-continuous-self):** A representative remembers its own work, sources and corrections across requests and askers, and shows each asker only what that asker may see.
+- **[One question worth answering](SPECS.md#hideal-one-question-worth-answering):** A question is a gift only when answering it leaves the person clearer than before and costs them less than it gives.
 - **[A decision reaches the person and is applied once](asks_and_answers/SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
 - **[Effort follows what the person cares about](prioritization/SPECS.md#hideal-implied-priorities-reach-esoi):** The system's effort follows what the person cares about most, including what they only imply.
 - **[A person's attention goes to what frees the most work](prioritization/SPECS.md#hideal-scarce-attention-goes-to-what-unblocks-most):** A person's attention is scarce, so the AI puts first in front of them the question whose answer frees the most work, and no more at once than they welcome.
-- **[The AI knows which goals matter most](prioritization/SPECS.md#hideal-the-ai-knows-which-goals-matter-most):** The AI knows which of a person's goals matters most to them, and why, from what they stated, how they reacted, deadlines and what depends on what.
-- and 1 more: all 11 are in [simulated_people/SPECS.md](simulated_people/SPECS.md#ideals)
+- and 2 more: all 12 are in [prioritization/SPECS.md](prioritization/SPECS.md#ideals)
 
 ## Solutions
 
@@ -313,6 +314,31 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
     - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
+### [Ask the question that matters most](judgment_calls/next_question/README.md) ([`ask-the-question-that-matters-most`](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most))
+
+**Purpose:** Give a person clarity through the one question that moves what they care about, without making them regret being asked.
+
+**Approach:** Weigh what an answer would settle against what asking costs this person, and put one question in front of them only when something is left.
+
+**Application question:** What do you want to be asked about first, and how much asking is too much?
+
+**Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
+
+- **Problems:**
+  - **[The question that matters is never asked](SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and the AI either never raises them, asks them all at once in a form, or asks whichever came first, so the one answer that would settle the most stays missing.
+- **Ideals:**
+  - **[One question worth answering](SPECS.md#hideal-one-question-worth-answering):** A question is a gift only when answering it leaves the person clearer than before and costs them less than it gives.
+  - **[Asked only when wanted](SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Used by:** [Align with the people served](../README.md)
+- **Entry call:** `hubofhubs.run("ask-the-question-that-matters-most", ...)`
+- **Selected implementation:** **[Worth Less the Interruption](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption):** One formula of written assumptions: the doubt an answer removes times what waits on it, the person's own order and a milestone, times how likely this person answers that kind of question, less the minutes and the chance of an unwanted interruption; at most one a day and two passed over a week.
+- **Metric:** **[Measure implementations on real cases](judgment_calls/next_question/SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
 ### [Limit confirmations along a path](judgment_calls/path_confirmations/README.md) ([`limit-confirmations-along-a-path`](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path))
 
 **Purpose:** Keep a long piece of work from wearing a person out with questions, without letting through the mistakes they would have caught.
@@ -354,7 +380,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/consciousness/asks_and_answers](asks_and_answers/README.md), [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md), [hubofhubs/consciousness/judgment_calls/confirm_answer](judgment_calls/confirm_answer/README.md), [hubofhubs/consciousness/judgment_calls/path_confirmations](judgment_calls/path_confirmations/README.md)
+- Specifications beside the code: [hubofhubs/consciousness/asks_and_answers](asks_and_answers/README.md), [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md), [hubofhubs/consciousness/judgment_calls/confirm_answer](judgment_calls/confirm_answer/README.md), [hubofhubs/consciousness/judgment_calls/next_question](judgment_calls/next_question/README.md), [hubofhubs/consciousness/judgment_calls/path_confirmations](judgment_calls/path_confirmations/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

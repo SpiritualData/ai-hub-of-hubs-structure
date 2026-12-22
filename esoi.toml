@@ -575,13 +575,18 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
-# confirm-or-proceed-on-an-ai-answer, limit-confirmations-along-a-path and continue-a-path-from-kept-outputs: a case is rules over stated facts and rows in memory, so it is worth at most a tenth of a cent and one second. The weights are the library's defaults and the budgets were fixed before any arm was recorded.
+# confirm-or-proceed-on-an-ai-answer, limit-confirmations-along-a-path, ask-the-question-that-matters-most and continue-a-path-from-kept-outputs: a case is rules over stated facts and rows in memory, so it is worth at most a tenth of a cent and one second. The weights are the library's defaults and the budgets were fixed before any arm was recorded.
 [balance.confirm_answer]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
 [balance.path_confirmations]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
+[balance.next_question]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1

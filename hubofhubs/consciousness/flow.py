@@ -6,6 +6,7 @@ from hubofhubs.intelligence.critical_thinking.esoi_application.interface import 
 from hubofhubs.consciousness.feedback_learning.interface import FeedbackLearning
 from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
 from hubofhubs.consciousness.judgment_calls.path_confirmations.interface import ConfirmationLimiting
+from hubofhubs.consciousness.judgment_calls.next_question.interface import QuestionChoosing
 from hubofhubs.consciousness.prioritization.interface import Prioritizing
 from hubofhubs.consciousness.representatives.interface import Representing
 from hubofhubs.consciousness.request_intake.interface import RequestIntaking
@@ -25,9 +26,11 @@ class ConsciousnessComposition:
 
     def __init__(self, representatives: Lazy[Representing], priorities: Lazy[Prioritizing], judgment: Lazy[JudgmentCalling],
                  feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None,
-                 casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None, limits: Lazy[ConfirmationLimiting] = None):
+                 casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None, limits: Lazy[ConfirmationLimiting] = None,
+                 questions: Lazy[QuestionChoosing] = None):
         self.representatives, self.priorities, self.judgment, self.feedback, self.esoi = representatives, priorities, judgment, feedback, esoi
         self.intake, self.session, self.casting, self.who, self.limits = intake, session, casting, who, limits
+        self.questions = questions
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
         who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
@@ -68,6 +71,14 @@ class ConsciousnessComposition:
         held = {str(n) for n in ((done(who) or {}).get("preferences") or {}).get("standing_answers") or ()}
         given = [dict(p, answer=dict(p.get("answer") or {}, chance_wrong=0.0)) if str(p.get("topic") or p.get("id")) in held else p for p in pending]
         chosen = take(self.limits, "limit-confirmations-along-a-path", pending=given, history=history or {}, interruptions=interruptions)
+        return {**dict(done(chosen) or {}), "steps": listing([who, chosen])}
+
+    def next_question(self, questions: Sequence[Mapping[str, Any]], person: str = "", history: Optional[Mapping[str, Any]] = None, now: str = "", invited: bool = False) -> Mapping[str, Any]:
+        """The one open question worth this person's attention now, or none (Ask the question that matters most). Nobody is blocked on it, so silence is a good answer; what a piece of work is
+        stopped on goes through ``order_asks``. A question the person's Representative holds a standing answer for is not asked."""
+        who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
+        held = {str(n) for n in ((done(who) or {}).get("preferences") or {}).get("standing_answers") or ()}
+        chosen = take(self.questions, "ask-the-question-that-matters-most", questions=[q for q in questions if str(q.get("id")) not in held], history=history or {}, now=now, invited=invited)
         return {**dict(done(chosen) or {}), "steps": listing([who, chosen])}
 
     def order_asks(self, asks: Sequence[Mapping[str, Any]], person: str = "", stated: Optional[Mapping[str, Any]] = None, batch_limit: int = 0,
