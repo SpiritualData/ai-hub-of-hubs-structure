@@ -68,6 +68,8 @@ MODULES = (
     "hubofhubs.body.internal_context.card_store.context_risk_gate",
     "hubofhubs.world.tools.connected_system_operations.mcp_write_adapter",
     "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit",
+    "hubofhubs.world.tools.delegated_agent_sessions.prompt_budget",
+    "hubofhubs.body.intake_sources.managed_blocks",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1201,6 +1203,13 @@ NAMES = {
     ),
     "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit": (
         "UsageLimit",
+    ),
+    "hubofhubs.world.tools.delegated_agent_sessions.prompt_budget": (
+        "PRIORITY_HISTORY", "PRIORITY_REQUEST", "PRIORITY_RETRIEVAL", "PRIORITY_UPDATES", "STALE_UPDATES_NOTE", "Section", "count_blocks", "decision_excerpt",
+        "fit_sections", "split_preamble", "strip_blocks",
+    ),
+    "hubofhubs.body.intake_sources.managed_blocks": (
+        "BLOCK_END", "BLOCK_START", "RECEIPT_RULES", "block_spans",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
