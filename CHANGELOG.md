@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.19 (2026-12-21)
+
+- Fix: the applicability judge often answered in its own shape, so no candidate was judged and matching failed. The prompt says the judgement is the JSON object itself. Pins esoi v0.19.2.
+
 ## 0.7.18 (2026-12-21)
 
 Pins esoi v0.19.1, whose packaged selection names every solution.
