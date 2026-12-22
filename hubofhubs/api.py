@@ -331,7 +331,6 @@ NAMES = {
     "hubofhubs.intelligence.subconscious.local_file_context.interface": (
         "LocalFileContexting",
     ),
-    "hubofhubs.consciousness.ai_session_experience.terminal_experience.render": ("render",),      # the function, imported from its own module: the package also holds a submodule of that name
     "hubofhubs.consciousness.ai_session_experience.terminal_experience": (
         "Block", "TerminalState", "answer_ask", "close_ask", "continue_message", "fold_ask", "settle", "toggle_trail", "toggle_updates",
         "unfold_ask",
@@ -1234,6 +1233,8 @@ NAMES = {
 
 # public name -> module:attribute, where the public name differs from the attribute
 RENAMED = {
+    "render": "hubofhubs.consciousness.ai_session_experience.terminal_experience.render:render",      # the function; the module of that name is public as ``render_module``
+    "render_module": "hubofhubs.consciousness.ai_session_experience.terminal_experience.render",
     "CANDIDATE_FIELDS": "hubofhubs.consciousness.prioritization.types:FIELDS",
     "PRIORITY_SUBJECTS": "hubofhubs.consciousness.prioritization.types:SUBJECTS",
     "structure_watch_due": "hubofhubs.intelligence.proactivity.standing:due",
@@ -1256,9 +1257,8 @@ RENAMED = {
     "ordered_ids": "hubofhubs.consciousness.prioritization.types:ids_of",
 }
 
-# A module is public under its last word, but a name a module defines wins over a module of that word (``render`` is the function, not the module beside it).
-LOCATIONS = {**{module.rsplit(".", 1)[-1]: module for module in MODULES},
-             **{name: f"{module}:{name}" for module, defined in NAMES.items() for name in defined}, **RENAMED}
+LOCATIONS = {**{name: f"{module}:{name}" for module, defined in NAMES.items() for name in defined},
+             **{module.rsplit(".", 1)[-1]: module for module in MODULES}, **RENAMED}
 
 FRONT_DOOR = ("run", "assemble", "needs", "Binding", "AssemblyConfig", "AssemblyError", "Assembly", "Result", "assembler", "choice",
               "evaluate", "evaluate_seats", "check", "metrics", "names", "register", "resolve")
