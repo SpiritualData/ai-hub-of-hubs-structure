@@ -72,6 +72,7 @@ MODULES = (
     "hubofhubs.body.intake_sources.managed_blocks",
     "hubofhubs.world.model_plumbing.model_tier_chooser.model_registry",
     "hubofhubs.intelligence.higher_mind.guidance.guidance_provider",
+    "hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.widgets",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1219,6 +1220,9 @@ NAMES = {
     ),
     "hubofhubs.intelligence.higher_mind.guidance.guidance_provider": (
         "GuidanceCard", "GuidanceProviderBase", "UniversalGuidanceProvider",
+    ),
+    "hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.widgets": (
+        "ContextPanel", "DetailPanel", "WorkPanel",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
