@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.17 (2026-12-21)
+
 **An installed hub forms its prompts.** Prompts are formed from records at run time, and the wheel shipped only the core folder's: the judge, the query, candidate, task-sentence and digest prompts, the certainty reader and the card grouping failed in every installed copy, and the retrieval ones failed silently (no queries). `pyproject.toml` now ships every folder a call reads, and a test reads those folders from the code.
 
 **A prompt speaks of its task.** A specialization's prompt leaves out the problems and ideals the core itself links to, and the measures of success of the migrated solutions state what a good output is, not that it matches the prompt it replaced; Rate a prompt solution refuses the latter (`speaks_of_the_task`). One reply shape is read; the earlier `{"values": ...}` object is gone.
