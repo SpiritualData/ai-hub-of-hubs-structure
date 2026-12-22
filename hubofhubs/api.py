@@ -391,7 +391,7 @@ NAMES = {
         "CheckBinding", "View", "Vote", "as_binding", "merged_findings_block", "read_merged_findings",
     ),
     "hubofhubs.intelligence.critical_thinking.decision_check.interface": (
-        "DecisionChecking", "OUTCOMES",
+        "ClaimJudging", "DecisionChecking", "OUTCOMES",
     ),
     "hubofhubs.intelligence.critical_thinking.decision_check.remainder": (
         "Unit", "cohere", "cohered_text", "complete", "dangling", "joined", "shorten", "shortened_text", "units_of",
@@ -709,7 +709,7 @@ NAMES = {
         "timestamp_in_range", "truncate_transcript_middle",
     ),
     "hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.interface": (
-        "CardsFromFiles",
+        "CardGrouping", "CardsFromFiles",
     ),
     "hubofhubs.intelligence.subconscious.context_retriever.abstain": (
         "AbstainingHybrid", "AbstainingLearned", "CONFIDENCE_FLOOR", "confidence",
@@ -857,7 +857,7 @@ NAMES = {
         "FreshnessReading",
     ),
     "hubofhubs.world.model_plumbing.solution_prompts.interface": (
-        "KnowledgeSelecting", "PromptForming", "PromptMigration", "PromptRating", "SlotSupplying", "SpecWriting", "WorkerBriefing",
+        "CompactPromptForming", "KnowledgeSelecting", "PromptForming", "PromptMigration", "PromptRating", "SlotSupplying", "SpecWriting", "WorkerBriefing",
     ),
     "hubofhubs.world.model_plumbing.solution_prompts.brief": (
         "BriefError", "RecordedLines", "RenderedBrief", "brief_text", "render_brief",

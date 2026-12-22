@@ -92,6 +92,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from esoi import implementation
+from hubofhubs.self.assembler import arm_needs as needs
 
 from hubofhubs.body.internal_context.interface import VectorHit, VectorStoreBase
 from hubofhubs.body.internal_context.card_store.card_store_merge import PointMove
@@ -208,6 +209,7 @@ class QdrantVectorStore(VectorStoreBase):
         size never pins a collection to the wrong dimension (which would make
         Qdrant silently decline every write).
     """
+    REQUIRES = (needs.QDRANT_CLIENT, needs.FASTEMBED)      # the embedded or remote store and its local default embedder (each optional until this arm is chosen)
 
     # Settings with class-level defaults, so a subclass can pin them and a store built without __init__ still has them.
     seed_scope: Dict[str, Any] = CARD_SEED_SCOPE

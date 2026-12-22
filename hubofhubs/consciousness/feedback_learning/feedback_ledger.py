@@ -62,6 +62,7 @@ from pathlib import Path
 from typing import (Any, Callable, Dict, Iterator, List, Optional, Protocol, Sequence,
                     Tuple, runtime_checkable)
 from esoi import implementation
+from hubofhubs.self.assembler import arm_needs as needs
 
 try:                                  # POSIX: the cross-process lock under a shared ledger file
     import fcntl
@@ -371,6 +372,7 @@ class FeedbackLedger:
     atomically, degrading to in-memory when given no path. A lane should not need a database to
     remember that somebody is still waiting on something.
     """
+    REQUIRES = ()      # a small file beside the lane's state; in memory without a path
 
     def __init__(self, path: Optional[str] = None, *, read_only: bool = False,
                  requires_acceptance: bool = False,

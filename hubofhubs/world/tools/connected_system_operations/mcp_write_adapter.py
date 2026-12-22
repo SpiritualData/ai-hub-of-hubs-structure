@@ -39,6 +39,7 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from esoi import implementation
+from hubofhubs.self.assembler import arm_needs as needs
 from hubofhubs.world.tools.connected_system_operations.mcp_client import MCPClient, MCPServerSpec
 from hubofhubs.world.tools.deep import OperationWriterBase, WriteResult
 
@@ -66,6 +67,7 @@ class MCPWriteAdapter(OperationWriterBase):
         client: Injectable for tests; defaults to a real ``MCPClient`` wired to ``spec``.
         search_path: The executable search path (``PATH``) the server's command is looked up on; the caller's, since this module reads no environment.
     """
+    REQUIRES = (needs.MCP_SDK,)      # the MCP protocol client
 
     def __init__(
         self,
