@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.18 (2026-12-21)
+
+Pins esoi v0.19.1, whose packaged selection names every solution.
+
 ## 0.7.17 (2026-12-21)
 
 **An installed hub forms its prompts.** Prompts are formed from records at run time, and the wheel shipped only the core folder's: the judge, the query, candidate, task-sentence and digest prompts, the certainty reader and the card grouping failed in every installed copy, and the retrieval ones failed silently (no queries). `pyproject.toml` now ships every folder a call reads, and a test reads those folders from the code.
