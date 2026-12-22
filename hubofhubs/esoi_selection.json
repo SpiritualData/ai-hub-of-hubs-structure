@@ -79,7 +79,9 @@
    "choose-folder-files-to-show-first": "hubofhubs",
    "choose-relevant-candidates-for-a-task": "hubofhubs",
    "choose-who-answers-a-pending-input": "hubofhubs",
+   "confirm-or-proceed-on-an-ai-answer": "hubofhubs",
    "connect-a-frontend-to-an-ai-session": "hubofhubs",
+   "continue-a-path-from-kept-outputs": "hubofhubs",
    "decide-when-to-ask-a-person": "hubofhubs",
    "declare-and-read-request-sources": "hubofhubs",
    "define-each-parts-role": "hubofhubs",
@@ -107,6 +109,7 @@
    "keep-recommendations-current": "hubofhubs",
    "keep-working-toward-what-matters-beyond-the-request": "hubofhubs",
    "learn-from-feedback": "hubofhubs",
+   "limit-confirmations-along-a-path": "hubofhubs",
    "make-integrations-accessible-to-the-ai": "hubofhubs",
    "match-requests-to-labeled-examples": "hubofhubs",
    "merge-context-into-one-view": "hubofhubs",
@@ -356,6 +359,19 @@
    "by_what_only_a_person_holds": "hubofhubs.consciousness.ai_session_experience.who_answers.answerers"
   }
  },
+ "confirm-or-proceed-on-an-ai-answer": {
+  "default": "expected_loss",
+  "evidence": {
+   "detail": "expected_loss leads ask_every_answer (ask_every_answer 0.988 against expected_loss 0.99; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 0 of 480 cases disagree); expected_loss is better than certainty_line (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0156, 8 of 480 cases disagree)",
+   "p": 0.015625,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "ask_every_answer": "hubofhubs.consciousness.judgment_calls.confirm_answer.judging",
+   "certainty_line": "hubofhubs.consciousness.judgment_calls.confirm_answer.judging",
+   "expected_loss": "hubofhubs.consciousness.judgment_calls.confirm_answer.judging"
+  }
+ },
  "connect-a-frontend-to-an-ai-session": {
   "default": "json_wire",
   "evidence": {
@@ -365,6 +381,18 @@
   },
   "modules": {
    "json_wire": "hubofhubs.consciousness.ai_session_experience.frontend_interface.wire"
+  }
+ },
+ "continue-a-path-from-kept-outputs": {
+  "default": "kept_by_digest",
+  "evidence": {
+   "detail": "kept_by_digest is better than start_over (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1.86e-09, 30 of 30 cases disagree)",
+   "p": 0.0,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "kept_by_digest": "hubofhubs.intelligence.mind.kept_path.continuing",
+   "start_over": "hubofhubs.intelligence.mind.kept_path.continuing"
   }
  },
  "decide-when-to-ask-a-person": {
@@ -653,6 +681,19 @@
    "ledger": "hubofhubs.consciousness.feedback_learning.feedback_ledger",
    "recognised_correction": "hubofhubs.consciousness.feedback_learning.recognised_correction",
    "scoped_record_edit": "hubofhubs.consciousness.feedback_learning.propose"
+  }
+ },
+ "limit-confirmations-along-a-path": {
+  "default": "batched_and_learned",
+  "evidence": {
+   "detail": "batched_and_learned is better than never_ask (two-sided exact sign test on per-case balanced scores, Holm-adjusted p=3.05e-05, 17 of 40 cases disagree); batched_and_learned leads one_by_one (one_by_one 0.496 against batched_and_learned 0.646; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.0625, 5 of 40 cases disagree)",
+   "p": 3.1e-05,
+   "verdict": "WIN"
+  },
+  "modules": {
+   "batched_and_learned": "hubofhubs.consciousness.judgment_calls.path_confirmations.limiting",
+   "never_ask": "hubofhubs.consciousness.judgment_calls.path_confirmations.limiting",
+   "one_by_one": "hubofhubs.consciousness.judgment_calls.path_confirmations.limiting"
   }
  },
  "make-integrations-accessible-to-the-ai": {

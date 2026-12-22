@@ -1,0 +1,5762 @@
+[
+ {
+  "id": "written-01-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-01-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-01-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-01-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-02-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-02-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-02-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-02-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-03-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-03-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-03-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-03-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-04-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-04-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-04-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-04-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-05-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-05-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-05-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-05-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-06-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-06-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-06-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-06-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-07-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-07-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-07-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-07-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-08-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-08-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-08-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-08-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-09-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-09-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-09-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-09-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-10-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-10-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-10-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-10-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-11-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-11-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-11-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-11-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-12-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-12-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-12-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-12-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-13-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-13-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-13-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-13-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-14-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-14-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-14-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-14-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-15-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-15-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-15-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-15-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-16-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-16-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-16-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-16-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-17-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-17-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-17-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-17-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-18-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-18-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-18-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-18-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-19-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-19-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-19-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-19-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-20-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-20-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-20-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-20-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-21-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-21-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-21-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-21-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-22-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-22-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-22-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-22-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-23-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-23-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-23-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-23-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-24-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-24-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-24-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-24-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-25-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-25-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-25-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-25-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-26-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-26-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-26-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-26-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-27-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-27-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-27-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-27-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-28-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-28-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-28-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-28-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-29-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-29-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-29-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-29-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-30-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-30-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-30-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-30-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-31-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-31-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-31-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-31-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-32-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-32-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-32-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-32-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-33-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-33-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-33-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-33-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-34-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-34-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-34-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-34-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-35-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-35-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-35-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-35-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-36-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-36-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-36-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-36-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-37-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-37-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-37-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-37-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-38-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-38-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-38-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-38-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-39-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-39-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-39-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-39-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-40-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-40-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-40-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-40-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-41-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-41-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-41-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-41-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-42-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-42-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-42-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-42-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-43-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-43-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-43-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-43-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-44-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-44-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-44-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-44-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-45-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-45-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-45-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-45-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-46-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-46-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-46-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-46-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-47-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-47-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-47-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-47-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-48-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-48-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-48-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-48-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-49-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-49-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-49-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-49-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-50-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-50-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-50-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-50-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-51-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-51-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-51-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-51-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-52-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-52-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-52-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-52-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-53-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-53-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-53-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-53-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-54-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-54-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-54-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-54-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-55-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-55-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-55-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-55-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-56-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-56-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-56-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-56-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-57-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-57-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-57-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-57-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-58-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-58-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-58-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-58-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-59-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-59-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-59-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-59-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "written-60-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-60-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-60-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "written-60-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "real"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-01-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-01-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-01-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-01-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-02-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-02-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-02-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-02-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-03-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-03-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-03-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-03-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-04-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-04-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-04-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-04-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-05-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-05-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-05-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-05-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-06-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-06-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-06-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-06-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-07-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-07-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-07-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-07-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-08-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-08-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-08-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-08-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-09-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-09-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-09-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-09-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-10-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-10-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-10-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-10-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-11-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-11-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-11-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-11-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-12-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-12-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-12-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-12-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-13-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-13-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-13-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-13-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-14-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-14-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-14-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-14-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-15-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-15-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-15-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-15-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-16-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-16-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-16-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-16-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-17-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-17-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-17-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-17-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-18-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-18-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-18-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-18-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-19-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-19-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-19-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-19-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-20-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-20-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-20-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-20-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-21-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-21-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-21-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-21-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-22-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-22-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-22-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-22-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-23-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-23-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-23-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-23-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-24-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-24-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-24-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-24-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-25-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-25-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-25-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-25-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-26-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.25,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-26-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.25,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-26-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.25,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-26-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.25,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-27-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-27-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-27-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-27-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-28-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-28-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-28-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-28-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-29-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-29-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-29-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-29-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-30-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-30-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-30-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-30-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-31-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-31-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-31-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-31-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-32-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.5,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-32-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.5,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-32-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.5,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-32-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.5,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-33-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-33-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-33-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-33-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-34-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-34-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-34-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-34-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-35-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-35-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-35-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-35-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-36-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-36-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-36-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-36-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-37-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-37-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-37-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-37-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-38-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-38-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-38-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-38-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-39-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-39-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-39-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-39-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-40-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-40-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-40-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-40-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-41-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-41-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-41-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-41-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-42-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-42-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-42-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-42-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-43-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-43-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-43-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-43-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-44-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-44-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-44-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-44-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-45-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-45-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-45-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-45-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-46-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-46-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-46-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-46-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-47-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-47-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-47-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-47-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-48-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-48-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-48-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-48-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-49-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-49-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-49-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-49-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-50-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 0.75,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-50-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 0.75,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-50-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 0.75,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-50-never",
+  "kind": "never",
+  "args": {
+   "sure": 0.75,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-51-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-51-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-51-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-51-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": false
+  }
+ },
+ {
+  "id": "real-52-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-52-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-52-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-52-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-53-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-53-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-53-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-53-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-54-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-54-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-54-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-54-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-55-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-55-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-55-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-55-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-56-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-56-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-56-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-56-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-57-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-57-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-57-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-57-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-58-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-58-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-58-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-58-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-59-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-59-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-59-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-59-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-60-redo",
+  "kind": "redo",
+  "args": {
+   "sure": 1.0,
+   "harm": "redo",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-60-noticed",
+  "kind": "noticed",
+  "args": {
+   "sure": 1.0,
+   "harm": "noticed",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-60-lasting",
+  "kind": "lasting",
+  "args": {
+   "sure": 1.0,
+   "harm": "lasting",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ },
+ {
+  "id": "real-60-never",
+  "kind": "never",
+  "args": {
+   "sure": 1.0,
+   "harm": "never",
+   "fitted_on": "written"
+  },
+  "expect": {
+   "kept": true
+  }
+ }
+]

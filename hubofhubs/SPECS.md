@@ -197,7 +197,7 @@
 
 ### hprob-ai-treats-every-person-alike
 
-<!-- esoi-base: name=29f00060 description=511a552a who_has_it=33259578 significance=3824ff69 impediment=6d5d402e workarounds=a79cf797 solution_ids=cce48f26 ideal_ids=3ae861cb parent_problem_ids=1b618055 -->
+<!-- esoi-base: name=29f00060 description=511a552a who_has_it=33259578 significance=3824ff69 impediment=6d5d402e workarounds=a79cf797 solution_ids=f63438f5 ideal_ids=3ae861cb parent_problem_ids=1b618055 -->
 
 **Name:** Every person treated alike
 
@@ -214,6 +214,7 @@
 **Solution ids:**
 - [align-with-the-people-served](#align-with-the-people-served) (Align with the people served)
 - [act-as-a-representative](consciousness/representatives/SPECS.md#act-as-a-representative) (Act as a representative)
+- [limit-confirmations-along-a-path](consciousness/judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path) (Limit confirmations along a path)
 
 **Ideal ids:**
 - [hideal-asked-only-when-the-person-would-want-it](consciousness/SPECS.md#hideal-asked-only-when-the-person-would-want-it) (Asked only when wanted)

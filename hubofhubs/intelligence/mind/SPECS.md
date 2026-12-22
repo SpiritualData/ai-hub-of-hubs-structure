@@ -9,7 +9,7 @@
 
 ### mind
 
-<!-- esoi-base: name=febc46e1 vision_statement=e7c491a3 opportunities=9943a817 solution_coherence=943970b1 implements=1796ac8f uses_solution_ids=497ad878 artifacts=5d8e292c description=069c3e51 advantages=e0eab558 disadvantages=4331b37d -->
+<!-- esoi-base: name=febc46e1 vision_statement=e7c491a3 opportunities=9943a817 solution_coherence=2cb224f1 implements=1796ac8f uses_solution_ids=497ad878 artifacts=5d8e292c description=069c3e51 advantages=e0eab558 disadvantages=4331b37d -->
 
 **Name:** The Mind
 
@@ -17,7 +17,7 @@
 
 **Opportunities:** What the Mind is shown, how it breaks a request into pieces and how it writes can each be improved on its own measure, and every handoff carries the person's authority and the done-standard of its sub-goal.
 
-**Solution coherence:** Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile.
+**Solution coherence:** Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile. Continue a path from kept outputs uses Limit confirmations along a path when work made of several steps stops for a person, and goes on with their answers without running again what did not change.
 
 **Implements:** [plan-and-respond-to-a-request](../SPECS.md#plan-and-respond-to-a-request) (Plan and respond to a request)
 
@@ -128,7 +128,7 @@
 
 ### hprob-a-retry-forgets-what-already-worked
 
-<!-- esoi-base: name=9df695f7 description=643ad417 who_has_it=fa9ee887 significance=7fdd269d impediment=ddbccf65 workarounds=6585cf86 solution_ids=c769e0cb ideal_ids=46e2df23 parent_problem_ids=a13ac673 -->
+<!-- esoi-base: name=9df695f7 description=643ad417 who_has_it=fa9ee887 significance=7fdd269d impediment=ddbccf65 workarounds=6585cf86 solution_ids=cf7111ad ideal_ids=46e2df23 parent_problem_ids=a13ac673 -->
 
 **Name:** A retry forgets what already worked
 
@@ -144,6 +144,7 @@
 
 **Solution ids:**
 - [replan-the-pieces-that-did-not-deliver](planner/SPECS.md#replan-the-pieces-that-did-not-deliver) (Replan the pieces that did not deliver)
+- [continue-a-path-from-kept-outputs](kept_path/SPECS.md#continue-a-path-from-kept-outputs) (Continue a path from kept outputs)
 
 **Ideal ids:**
 - [hideal-a-retry-does-only-what-is-left](#hideal-a-retry-does-only-what-is-left) (A retry does only what is left)
@@ -201,7 +202,7 @@
 
 ### hideal-a-retry-does-only-what-is-left
 
-<!-- esoi-base: name=899a3879 principle=34f33317 state_description=bdfea1e3 hints_of_measurement=75770e87 problem_ids=f99a83e7 solution_ids=c769e0cb parent_ideal_ids=6b6d74b6 -->
+<!-- esoi-base: name=899a3879 principle=34f33317 state_description=bdfea1e3 hints_of_measurement=75770e87 problem_ids=f99a83e7 solution_ids=cf7111ad parent_ideal_ids=6b6d74b6 -->
 
 **Name:** A retry does only what is left
 
@@ -216,6 +217,7 @@
 
 **Solution ids:**
 - [replan-the-pieces-that-did-not-deliver](planner/SPECS.md#replan-the-pieces-that-did-not-deliver) (Replan the pieces that did not deliver)
+- [continue-a-path-from-kept-outputs](kept_path/SPECS.md#continue-a-path-from-kept-outputs) (Continue a path from kept outputs)
 
 **Parent ideal ids:**
 - [hideal-only-the-instructions-a-task-needs](#hideal-only-the-instructions-a-task-needs) (Only the instructions a task needs)

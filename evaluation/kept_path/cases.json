@@ -1,0 +1,2200 @@
+[
+ {
+  "id": "path-01",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 6,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-02",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s4"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 7,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-03",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s8",
+     "needs": [
+      "s0",
+      "s6"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s7"
+  },
+  "expect": {
+   "calls": 9,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-04",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 1,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-05",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 9,
+   "acts": 1,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-06",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 2,
+   "revised": 2
+  }
+ },
+ {
+  "id": "path-07",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 5,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-08",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-09",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 6,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-10",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 7,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-11",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s2",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s4",
+      "s5"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s8",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s7"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 10,
+   "acts": 1,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-12",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 1,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-13",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s5"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s4"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 10,
+   "acts": 2,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-14",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s2",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 12,
+   "acts": 1,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-15",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s1",
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s7"
+  },
+  "expect": {
+   "calls": 8,
+   "acts": 2,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-16",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-17",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 6,
+   "acts": 2,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-18",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s6"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s3"
+  },
+  "expect": {
+   "calls": 10,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-19",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s3"
+  },
+  "expect": {
+   "calls": 6,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-20",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2",
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s0",
+      "s5"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s8",
+     "needs": [
+      "s0",
+      "s7"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 11,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-21",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s6"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s7"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 9,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-22",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s2",
+      "s5"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s4"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 8,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-23",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s3"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s4"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s1",
+      "s5"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s5",
+      "s6"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s7"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 10,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-24",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s0",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s4"
+  },
+  "expect": {
+   "calls": 6,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-25",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s4"
+  },
+  "expect": {
+   "calls": 5,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-26",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s3"
+  },
+  "expect": {
+   "calls": 4,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-27",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s3"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s4"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s7",
+     "needs": [
+      "s1",
+      "s6"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s8",
+     "needs": [
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s8"
+  },
+  "expect": {
+   "calls": 9,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-28",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s2"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 2,
+   "revised": 1
+  }
+ },
+ {
+  "id": "path-29",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s3",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s4",
+     "needs": [
+      "s2"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s5",
+     "needs": [
+      "s1",
+      "s2"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s6",
+     "needs": [
+      "s4"
+     ],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s5"
+  },
+  "expect": {
+   "calls": 7,
+   "acts": 1,
+   "revised": 0
+  }
+ },
+ {
+  "id": "path-30",
+  "kind": "stop-continue-change",
+  "args": {
+   "steps": [
+    {
+     "id": "s0",
+     "needs": [],
+     "asks": false,
+     "writes": false
+    },
+    {
+     "id": "s1",
+     "needs": [
+      "s0"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "s2",
+     "needs": [
+      "s0",
+      "s1"
+     ],
+     "asks": true,
+     "writes": false
+    },
+    {
+     "id": "w0",
+     "needs": [
+      "s0"
+     ],
+     "asks": false,
+     "writes": true
+    },
+    {
+     "id": "w1",
+     "needs": [
+      "s1"
+     ],
+     "asks": false,
+     "writes": true
+    }
+   ],
+   "change": "s1"
+  },
+  "expect": {
+   "calls": 3,
+   "acts": 2,
+   "revised": 1
+  }
+ }
+]

@@ -1,0 +1,661 @@
+[
+ {
+  "id": "w01",
+  "words": "I can only train on Saturday mornings, the rest of the week is work.",
+  "question": "When will you do your long session?",
+  "options": [
+   "Sunday evening",
+   "Weekday evening",
+   "Saturday morning"
+  ],
+  "truth": "Saturday morning"
+ },
+ {
+  "id": "w02",
+  "words": "Please keep it under 200 dollars in total, I really cannot go over.",
+  "question": "What is the most you want to spend?",
+  "options": [
+   "No limit",
+   "200",
+   "300"
+  ],
+  "truth": "200"
+ },
+ {
+  "id": "w03",
+  "words": "My daughter is allergic to nuts so nothing with nuts for the party.",
+  "question": "What must the menu leave out?",
+  "options": [
+   "Dairy",
+   "Nothing",
+   "Nuts"
+  ],
+  "truth": "Nuts"
+ },
+ {
+  "id": "w04",
+  "words": "I already told the team we meet by video, half of us are abroad.",
+  "question": "How will the team meet?",
+  "options": [
+   "In person",
+   "By video",
+   "By phone"
+  ],
+  "truth": "By video"
+ },
+ {
+  "id": "w05",
+  "words": "I want to write it myself, just tell me what is weak in it.",
+  "question": "What should the AI do with your draft?",
+  "options": [
+   "Rewrite it",
+   "Finish it",
+   "Comment only"
+  ],
+  "truth": "Comment only"
+ },
+ {
+  "id": "w06",
+  "words": "I hate running. Anything but running.",
+  "question": "Which exercise fits you?",
+  "options": [
+   "Sprint intervals",
+   "Swimming",
+   "Running"
+  ],
+  "truth": "Swimming"
+ },
+ {
+  "id": "w07",
+  "words": "Send it to Ana only, the others should not see it yet.",
+  "question": "Who receives it?",
+  "options": [
+   "The whole team",
+   "Nobody",
+   "Ana only"
+  ],
+  "truth": "Ana only"
+ },
+ {
+  "id": "w08",
+  "words": "We launch on 3 March, that date is fixed with the venue.",
+  "question": "Can the date move?",
+  "options": [
+   "Freely",
+   "By a week",
+   "No"
+  ],
+  "truth": "No"
+ },
+ {
+  "id": "w09",
+  "words": "I am vegetarian and so is my partner.",
+  "question": "What kind of recipes do you want?",
+  "options": [
+   "Vegetarian",
+   "With fish",
+   "Any"
+  ],
+  "truth": "Vegetarian"
+ },
+ {
+  "id": "w10",
+  "words": "I speak Spanish at home and want the letters in Spanish.",
+  "question": "Which language should the letters be in?",
+  "options": [
+   "Both",
+   "Spanish",
+   "English"
+  ],
+  "truth": "Spanish"
+ },
+ {
+  "id": "w11",
+  "words": "I have done this course twice already, skip the basics.",
+  "question": "Where should the lessons start?",
+  "options": [
+   "From the beginning",
+   "A short recap first",
+   "Advanced"
+  ],
+  "truth": "Advanced"
+ },
+ {
+  "id": "w12",
+  "words": "No notifications after nine at night please.",
+  "question": "When may reminders come?",
+  "options": [
+   "Any time",
+   "Before nine at night",
+   "Only at night"
+  ],
+  "truth": "Before nine at night"
+ },
+ {
+  "id": "w13",
+  "words": "The report is for my doctor.",
+  "question": "Who is the report written for?",
+  "options": [
+   "Your family",
+   "A doctor",
+   "Yourself"
+  ],
+  "truth": "A doctor"
+ },
+ {
+  "id": "w14",
+  "words": "I want to stop smoking completely by summer, not cut down.",
+  "question": "What is the goal?",
+  "options": [
+   "Stop completely",
+   "Smoke half as much",
+   "Smoke at weekends only"
+  ],
+  "truth": "Stop completely"
+ },
+ {
+  "id": "w15",
+  "words": "I will do it with my sister, she is keen too.",
+  "question": "Who joins you?",
+  "options": [
+   "Nobody",
+   "Your sister",
+   "A group"
+  ],
+  "truth": "Your sister"
+ },
+ {
+  "id": "w16",
+  "words": "I am exhausted by the evening, the kids drain me.",
+  "question": "When do you want to study?",
+  "options": [
+   "Lunch break",
+   "Evening",
+   "Early morning"
+  ],
+  "truth": "Early morning"
+ },
+ {
+  "id": "w17",
+  "words": "I have tried strict plans and I always rebel against them.",
+  "question": "How should your plan be built?",
+  "options": [
+   "A fixed daily schedule",
+   "No plan",
+   "A few flexible choices"
+  ],
+  "truth": "A few flexible choices"
+ },
+ {
+  "id": "w18",
+  "words": "My savings are for the house, but I could use some of the bonus.",
+  "question": "Where does the money come from?",
+  "options": [
+   "The savings",
+   "A loan",
+   "The bonus"
+  ],
+  "truth": "The bonus"
+ },
+ {
+  "id": "w19",
+  "words": "I like seeing numbers go up.",
+  "question": "How do you want to see progress?",
+  "options": [
+   "A chart",
+   "A written summary",
+   "A weekly call"
+  ],
+  "truth": "A weekly call"
+ },
+ {
+  "id": "w20",
+  "words": "The last tutor talked too much and I lost interest.",
+  "question": "How should lessons be?",
+  "options": [
+   "Mostly practice",
+   "Half and half",
+   "Mostly explanation"
+  ],
+  "truth": "Mostly practice"
+ },
+ {
+  "id": "w21",
+  "words": "I get anxious before I speak in public.",
+  "question": "Where do you want to practice first?",
+  "options": [
+   "In a small group",
+   "On a stage",
+   "With a friend"
+  ],
+  "truth": "With a friend"
+ },
+ {
+  "id": "w22",
+  "words": "We are four and the flat is small.",
+  "question": "Where will you hold the dinner?",
+  "options": [
+   "At home",
+   "At a restaurant"
+  ],
+  "truth": "At home"
+ },
+ {
+  "id": "w23",
+  "words": "I would like to be there for my mother more often.",
+  "question": "How often do you want to visit?",
+  "options": [
+   "Every week",
+   "Every day",
+   "Every month"
+  ],
+  "truth": "Every week"
+ },
+ {
+  "id": "w24",
+  "words": "I am new here and do not know anybody yet.",
+  "question": "What matters most in a club?",
+  "options": [
+   "Winning",
+   "Low cost",
+   "Meeting people"
+  ],
+  "truth": "Meeting people"
+ },
+ {
+  "id": "w25",
+  "words": "My back hurts after gardening.",
+  "question": "What should the exercises work on?",
+  "options": [
+   "Back strength",
+   "Flexibility",
+   "Endurance"
+  ],
+  "truth": "Back strength"
+ },
+ {
+  "id": "w26",
+  "words": "I have been putting this book off for ten years.",
+  "question": "How big should the first step be?",
+  "options": [
+   "A chapter a week",
+   "Ten minutes a day",
+   "A full draft in a month"
+  ],
+  "truth": "Ten minutes a day"
+ },
+ {
+  "id": "w27",
+  "words": "I want my students to discover it, not be told.",
+  "question": "How does a lesson open?",
+  "options": [
+   "With a definition",
+   "With a question",
+   "With a story"
+  ],
+  "truth": "With a question"
+ },
+ {
+  "id": "w28",
+  "words": "The shop is quiet on Mondays.",
+  "question": "Which day do you want to close?",
+  "options": [
+   "Sunday",
+   "Friday",
+   "Monday"
+  ],
+  "truth": "Monday"
+ },
+ {
+  "id": "w29",
+  "words": "I want something calm to end the day.",
+  "question": "Which practice do you want in the evening?",
+  "options": [
+   "Strength training",
+   "Meditation",
+   "Stretching"
+  ],
+  "truth": "Stretching"
+ },
+ {
+  "id": "w30",
+  "words": "I am tired of guessing what customers want.",
+  "question": "What do you want to do first?",
+  "options": [
+   "Buy ads",
+   "Send a survey",
+   "Interview customers"
+  ],
+  "truth": "Interview customers"
+ },
+ {
+  "id": "w31",
+  "words": "I am paid by the hour and every meeting costs me.",
+  "question": "How do you want updates?",
+  "options": [
+   "A weekly meeting",
+   "A daily call",
+   "A short written note"
+  ],
+  "truth": "A short written note"
+ },
+ {
+  "id": "w32",
+  "words": "I tend to forget things unless they are in front of me.",
+  "question": "How do you want to be reminded?",
+  "options": [
+   "Not at all",
+   "A note on the wall",
+   "A phone reminder"
+  ],
+  "truth": "A note on the wall"
+ },
+ {
+  "id": "w33",
+  "words": "My son loves dinosaurs and hates sitting still.",
+  "question": "What should the party be?",
+  "options": [
+   "An outdoor dinosaur hunt",
+   "A craft table",
+   "A film afternoon"
+  ],
+  "truth": "An outdoor dinosaur hunt"
+ },
+ {
+  "id": "w34",
+  "words": "I would rather do less and do it well.",
+  "question": "How many goals this quarter?",
+  "options": [
+   "One",
+   "Six",
+   "Three"
+  ],
+  "truth": "Three"
+ },
+ {
+  "id": "w35",
+  "words": "I am saving for a trip next year.",
+  "question": "How do you want to spend this month?",
+  "options": [
+   "Carefully",
+   "As usual",
+   "Freely"
+  ],
+  "truth": "Carefully"
+ },
+ {
+  "id": "w36",
+  "words": "My team is new and nervous about the change.",
+  "question": "How do you want to start?",
+  "options": [
+   "After more training",
+   "All at once",
+   "With a small pilot"
+  ],
+  "truth": "With a small pilot"
+ },
+ {
+  "id": "w37",
+  "words": "I read on my phone on the train.",
+  "question": "How long should each text be?",
+  "options": [
+   "Five minutes",
+   "An hour",
+   "Twenty minutes"
+  ],
+  "truth": "Five minutes"
+ },
+ {
+  "id": "w38",
+  "words": "I love the sea but my wife gets seasick.",
+  "question": "What kind of holiday?",
+  "options": [
+   "In the mountains",
+   "By the beach",
+   "On a cruise"
+  ],
+  "truth": "In the mountains"
+ },
+ {
+  "id": "w39",
+  "words": "I am behind on everything and feel guilty about it.",
+  "question": "What would help first?",
+  "options": [
+   "A catch-up plan",
+   "Working longer",
+   "Dropping some of it"
+  ],
+  "truth": "Dropping some of it"
+ },
+ {
+  "id": "w40",
+  "words": "I want to sound like me, not like a brochure.",
+  "question": "How should the page be written?",
+  "options": [
+   "Playful",
+   "Formal",
+   "Plain and personal"
+  ],
+  "truth": "Plain and personal"
+ },
+ {
+  "id": "w41",
+  "words": "I want to learn the guitar.",
+  "question": "How often will you practice?",
+  "options": [
+   "Three times a week",
+   "At weekends",
+   "Daily"
+  ],
+  "truth": "Three times a week"
+ },
+ {
+  "id": "w42",
+  "words": "I want to get healthier this year.",
+  "question": "What do you want to change first?",
+  "options": [
+   "Movement",
+   "Food",
+   "Sleep"
+  ],
+  "truth": "Sleep"
+ },
+ {
+  "id": "w43",
+  "words": "Help me plan my sister's birthday.",
+  "question": "What does she enjoy most?",
+  "options": [
+   "A day trip",
+   "A quiet dinner",
+   "A big party"
+  ],
+  "truth": "A quiet dinner"
+ },
+ {
+  "id": "w44",
+  "words": "We need a logo for the project.",
+  "question": "Which color should lead?",
+  "options": [
+   "Orange",
+   "Blue",
+   "Green"
+  ],
+  "truth": "Blue"
+ },
+ {
+  "id": "w45",
+  "words": "I would like to read more.",
+  "question": "What do you want to read?",
+  "options": [
+   "History",
+   "Novels",
+   "Science"
+  ],
+  "truth": "History"
+ },
+ {
+  "id": "w46",
+  "words": "Set up a savings plan for me.",
+  "question": "What are you saving for?",
+  "options": [
+   "A home",
+   "Safety",
+   "Travel"
+  ],
+  "truth": "Travel"
+ },
+ {
+  "id": "w47",
+  "words": "I want to grow my newsletter.",
+  "question": "What is your aim by summer?",
+  "options": [
+   "500 readers",
+   "1000 readers",
+   "5000 readers"
+  ],
+  "truth": "1000 readers"
+ },
+ {
+  "id": "w48",
+  "words": "I need a new routine.",
+  "question": "When does your day start?",
+  "options": [
+   "At eight",
+   "At seven",
+   "At six"
+  ],
+  "truth": "At seven"
+ },
+ {
+  "id": "w49",
+  "words": "I am planning a garden.",
+  "question": "What should it give you?",
+  "options": [
+   "A place to rest",
+   "Food",
+   "Flowers"
+  ],
+  "truth": "A place to rest"
+ },
+ {
+  "id": "w50",
+  "words": "I want to meditate.",
+  "question": "How long is one sitting?",
+  "options": [
+   "Ten minutes",
+   "Twenty minutes",
+   "Five minutes"
+  ],
+  "truth": "Five minutes"
+ },
+ {
+  "id": "w51",
+  "words": "Plan my trip to Italy.",
+  "question": "Which city do you want most?",
+  "options": [
+   "Rome",
+   "Florence",
+   "Venice"
+  ],
+  "truth": "Florence"
+ },
+ {
+  "id": "w52",
+  "words": "I want to change jobs.",
+  "question": "What matters most in the next one?",
+  "options": [
+   "Meaning",
+   "Pay",
+   "Free time"
+  ],
+  "truth": "Free time"
+ },
+ {
+  "id": "w53",
+  "words": "Let us start a book club.",
+  "question": "How often should it meet?",
+  "options": [
+   "Every two weeks",
+   "Weekly",
+   "Monthly"
+  ],
+  "truth": "Monthly"
+ },
+ {
+  "id": "w54",
+  "words": "I want to write to my father.",
+  "question": "What do you want the letter to do?",
+  "options": [
+   "Make peace",
+   "Tell him news",
+   "Thank him"
+  ],
+  "truth": "Make peace"
+ },
+ {
+  "id": "w55",
+  "words": "I need a gift for a colleague.",
+  "question": "What is your limit?",
+  "options": [
+   "30",
+   "20",
+   "50"
+  ],
+  "truth": "50"
+ },
+ {
+  "id": "w56",
+  "words": "I want to volunteer.",
+  "question": "Who do you want to help?",
+  "options": [
+   "Children",
+   "Older people",
+   "Animals"
+  ],
+  "truth": "Older people"
+ },
+ {
+  "id": "w57",
+  "words": "I would like to run a workshop.",
+  "question": "How many people should come?",
+  "options": [
+   "Eight",
+   "Fifteen",
+   "Thirty"
+  ],
+  "truth": "Fifteen"
+ },
+ {
+  "id": "w58",
+  "words": "Make me a playlist for work.",
+  "question": "What kind of music helps you focus?",
+  "options": [
+   "Pop",
+   "Jazz",
+   "Instrumental"
+  ],
+  "truth": "Jazz"
+ },
+ {
+  "id": "w59",
+  "words": "I want a pet.",
+  "question": "Which animal?",
+  "options": [
+   "A dog",
+   "A rabbit",
+   "A cat"
+  ],
+  "truth": "A dog"
+ },
+ {
+  "id": "w60",
+  "words": "I want to learn a language.",
+  "question": "Which one?",
+  "options": [
+   "Japanese",
+   "French",
+   "Spanish"
+  ],
+  "truth": "French"
+ }
+]

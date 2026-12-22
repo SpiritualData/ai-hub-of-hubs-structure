@@ -58,7 +58,12 @@ at the repository root.
 | Choose relevant candidates for a task, Formed Prompt (`choose-relevant-candidates-for-a-task:formed_prompt`) | none | none | none | none | no |
 | Choose who answers a pending input, Ask Every Person (`choose-who-answers-a-pending-input:ask_every_person`) | none | none | none | none | no |
 | Choose who answers a pending input, By What Only a Person Holds (`choose-who-answers-a-pending-input:by_what_only_a_person_holds`) | none | none | none | none | no |
+| Confirm or proceed on an AI answer, Ask About Every Answer (`confirm-or-proceed-on-an-ai-answer:ask_every_answer`) | none | none | none | none | no |
+| Confirm or proceed on an AI answer, One Certainty Line (`confirm-or-proceed-on-an-ai-answer:certainty_line`) | none | none | none | none | no |
+| Confirm or proceed on an AI answer, Expected Loss Against One Interruption (`confirm-or-proceed-on-an-ai-answer:expected_loss`) | none | none | none | none | no |
 | Connect a frontend to an AI session, Plain JSON Picture of the Session (`connect-a-frontend-to-an-ai-session:json_wire`) | none | none | none | none | no |
+| Continue a path from kept outputs, Outputs Kept by What Fed Them (`continue-a-path-from-kept-outputs:kept_by_digest`) | none | none | none | none | no |
+| Continue a path from kept outputs, Start Over with the Answers (`continue-a-path-from-kept-outputs:start_over`) | none | none | none | none | no |
 | Decide when to ask a person, Ask about Every Risk (`decide-when-to-ask-a-person:ask_every_time`) | none | none | none | none | no |
 | Decide when to ask a person, Per-Person Severity Policy (`decide-when-to-ask-a-person:severity_policy`) | none | none | none | none | no |
 | Declare and read request sources, Folder of Queued Requests (`declare-and-read-request-sources:folder_queue`) | none | none | none | none | no |
@@ -117,6 +122,9 @@ at the repository root.
 | Learn from feedback, File-Backed Feedback Ledger (`learn-from-feedback:ledger`) | none | none | none | none | no |
 | Learn from feedback, Correction Recognised and Traced (`learn-from-feedback:recognised_correction`) | none | none | none | none | no |
 | Learn from feedback, Scoped Record Edit (`learn-from-feedback:scoped_record_edit`) | none | none | none | none | no |
+| Limit confirmations along a path, One Batch and a Record of Each Person (`limit-confirmations-along-a-path:batched_and_learned`) | none | none | none | none | no |
+| Limit confirmations along a path, Never Ask (`limit-confirmations-along-a-path:never_ask`) | none | none | none | none | no |
+| Limit confirmations along a path, One Question at a Time (`limit-confirmations-along-a-path:one_by_one`) | none | none | none | none | no |
 | Make integrations accessible to the AI, Declaration Only (`make-integrations-accessible-to-the-ai:declaration_only`) | none | none | none | none | no |
 | Make integrations accessible to the AI, Declared and Used (`make-integrations-accessible-to-the-ai:declared_and_used`) | none | none | none | none | no |
 | Match requests to labeled examples, Plain and Masked Rankings Fused (`match-requests-to-labeled-examples:fused_masked_examples`) | none | none | none | none | no |

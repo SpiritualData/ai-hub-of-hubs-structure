@@ -18,7 +18,18 @@ This sub-intent is an implementation of the solution `align-with-the-people-serv
 
 ## How the solutions fit together
 
-Consciousness is where the system adapts to the humans and policies it works for. Each AI rep is a consciousness of its own, real or imagined, and the rest of the system serves it the way it serves a person. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Who Answers decides, for a pending input of a solution, whether a person or an AI representative answers it (what only a person holds goes to the person, an AI default is confirmed, what is already known is never asked, and alternatives become buttons), using the standing answers the person's Representative holds. Asks and Answers then carries an ask to the person as a plain mapping with one button per choice and carries the pressed button back to the source of the decision, applied once, from the source's own record. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it.
+Consciousness is where the system adapts to the humans and policies it works for. Each AI rep is a consciousness of its own, real or imagined, and the rest of the system serves it the way it serves a person. Representatives hold who a rep is and the authority, data scope, preferences and quality profile it carries, with or without a person behind it, and delegate keeping and recalling its history to Long-Term Memory, which recalls through Context Retriever. Request Intake takes in what people ask through Intake Sources. The interactive entry is AI Session Experience: a person types in a plain terminal and each line goes through the front door, and a person can also work with the AI while it works, whatever harness does the work, watching each step and helper, stopping and resuming, sending a correction and seeing it taken up, and approving a risky step. It has three parts on one event and control contract: Terminal Experience draws the work and any question in a terminal, so the next line answers an open question; Frontend Interface carries the same session as plain data for a separate web or mobile frontend; and Structure In View shows which solutions the AI is working on and what each sub-agent does there, opened only on request. Prioritization is the one place that orders three things for a person: the work the system is about to start unasked, which Intelligence says is due; the asks that arrive from Judgment Calls once it has decided to ask; and the person's own goals, which Intelligence keeps live. It also turns priorities a person states or implies into ESOI. Judgment Calls decides whether to ask, proceed or decline when a step is risky, and how the ask is timed. Who Answers decides, for a pending input of a solution, whether a person or an AI representative answers it (what only a person holds goes to the person, an AI default is confirmed, what is already known is never asked, and alternatives become buttons), using the standing answers the person's Representative holds. Asks and Answers then carries an ask to the person as a plain mapping with one button per choice and carries the pressed button back to the source of the decision, applied once, from the source's own record. Feedback Learning proposes edits to specs and metrics, never to prompts. Those edits are applied directly, with no approval step, unless Judgment Calls decides to ask. Simulated People stand in for the people a measurement needs when the real ones cannot be asked: each is cast from a stated population, acts as a Representative of its own, and its judgement is recorded as simulated so that a real person's overrides it. Limit confirmations along a path uses Confirm or proceed on an AI answer to choose, over a whole path of work, the few answers an AI gave that the person confirms now, in one batch, and those they confirm afterwards.
+
+## Diagram
+
+Each arrow points to a solution that uses the outputs of the one it comes from, and its label names those outputs.
+
+```mermaid
+flowchart LR
+    s0["Confirm or proceed on an AI answer<br/>(confirm-or-proceed-on-an-ai-answer)"]
+    s1["Limit confirmations along a path<br/>(limit-confirmations-along-a-path)"]
+    s0 -->|"decision, holds, chance_wrong, loss, reason"| s1
+```
 
 ## Code view
 
@@ -33,6 +44,8 @@ ordered_items, held_back_items, quality_profile_weights = prioritize_what_compet
 representative_profile = act_as_a_representative(representative_id, asking_person)
 requests = take_in_requests_once(sources, person)
 cast, answers = simulate_people_for_measurement(person_kind, real_examples, task, cast_size=cast_size, seed=seed)
+decision, holds, chance_wrong, loss, reason = confirm_or_proceed_on_an_ai_answer(answer, dependents, calibration_table=calibration_table)
+ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, history, interruptions, batch=batch, most=most)
 ```
 
 ## Problems and ideals
@@ -276,6 +289,56 @@ cast, answers = simulate_people_for_measurement(person_kind, real_examples, task
     - **[when-metrics-are-run](../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
+### [Confirm or proceed on an AI answer](judgment_calls/confirm_answer/README.md) ([`confirm-or-proceed-on-an-ai-answer`](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answer))
+
+**Purpose:** Let work go on with the answers an AI can give in a person's place, and put in front of that person the few whose mistakes they would pay for.
+
+**Approach:** Weigh the chance that an AI's answer is wrong against what being wrong would cost through each step that uses it, and stop a person only where that is more than the cost of asking.
+
+**Application question:** What would a wrong answer do through each step that uses it: nothing, a rerun, something you notice, something lasting, or something nobody can undo?
+
+**Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
+
+- **Problems:**
+  - **[Asking by one fixed rule](SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
+- **Ideals:**
+  - **[Asked only when wanted](SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Used by:** [Limit confirmations along a path](judgment_calls/path_confirmations/README.md), [Align with the people served](../README.md)
+- **Entry call:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", ...)`
+- **Selected implementation:** **[Expected Loss Against One Interruption](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answerexpected_loss):** Corrects the stated certainty with the measured table, multiplies the chance of being wrong by the harm of each step that uses the answer, and holds the steps where that is more than one interruption, plus every step that cannot be undone. What is worth a line is listed for later; the rest goes on.
+- **Metric:** **[Measure implementations on real cases](judgment_calls/confirm_answer/SPECS.md#metric-for-confirm-or-proceed-on-an-ai-answer):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
+### [Limit confirmations along a path](judgment_calls/path_confirmations/README.md) ([`limit-confirmations-along-a-path`](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path))
+
+**Purpose:** Keep a long piece of work from wearing a person out with questions, without letting through the mistakes they would have caught.
+
+**Approach:** Look at all the answers of a path together, ask the costliest few at once, leave what can be put right for the end, and ask less about what this person has kept before.
+
+**Application question:** How often may one piece of work stop you, and how many questions may it ask at once?
+
+**Out of scope:** What one answer is worth asking about, carrying the question to the person, and the order of asks from different work.
+
+- **Problems:**
+  - **[Asking by one fixed rule](SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
+  - **[Every person treated alike](../SPECS.md#hprob-ai-treats-every-person-alike):** Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
+- **Ideals:**
+  - **[Asked only when wanted](SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
+- **Uses:** [Confirm or proceed on an AI answer](judgment_calls/confirm_answer/README.md)
+- **Used by:** [Continue a path from kept outputs](../intelligence/mind/kept_path/README.md), [Align with the people served](../README.md)
+- **Entry call:** `hubofhubs.run("limit-confirmations-along-a-path", ...)`
+- **Selected implementation:** **[One Batch and a Record of Each Person](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-pathbatched_and_learned):** Judges every answer with Confirm or proceed on an AI answer, corrected by this person's own record on its topic, asks at most three in one batch and at most two batches, and lists the rest for the end; a step that cannot be undone, or only with real work, waits for the next batch instead.
+- **Metric:** **[Measure implementations on real cases](judgment_calls/path_confirmations/SPECS.md#metric-for-limit-confirmations-along-a-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
 ## One level below
 
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
@@ -283,7 +346,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[AI Session Experience](ai_session_experience/README.md)** (sub-intent): A person works with the AI while it works: they see what it does and which structure it serves, and can stop, steer and approve, on any surface and with any harness.
 - **[Carry an ask to a person and the answer back](asks_and_answers/README.md)** (solution with implementations): Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 - **[Learn from feedback](feedback_learning/README.md)** (solution with implementations): Make what went wrong once change behaviour afterwards.
-- **[Decide when to ask a person](judgment_calls/README.md)** (solution with implementations): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
+- **[Decide when to ask a person](judgment_calls/README.md)** (solution with implementations and parts below it): Ask a person only when that person would want to be asked, and decide how: whether the ask blocks or waits, whether it is batched, what may continue meanwhile, and whether a change to specs or a learning step needs an ask at all (by default it does not).
 - **[Prioritize what competes for attention](prioritization/README.md)** (solution with implementations): Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
 - **[Act as a representative](representatives/README.md)** (solution with implementations): Let each representative act as itself over time: as the person it stands for would want, within the authority that person gave, or as the character it is when no person stands behind it.
 - **[Take in requests once](request_intake/README.md)** (solution with implementations): Take in every request a person makes, once, from wherever the system listens.
@@ -291,9 +354,10 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/consciousness/asks_and_answers](asks_and_answers/README.md), [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md)
+- Specifications beside the code: [hubofhubs/consciousness/asks_and_answers](asks_and_answers/README.md), [hubofhubs/consciousness/feedback_learning](feedback_learning/README.md), [hubofhubs/consciousness/judgment_calls](judgment_calls/README.md), [hubofhubs/consciousness/prioritization](prioritization/README.md), [hubofhubs/consciousness/representatives](representatives/README.md), [hubofhubs/consciousness/request_intake](request_intake/README.md), [hubofhubs/consciousness/simulated_people](simulated_people/README.md), [hubofhubs/consciousness/judgment_calls/confirm_answer](judgment_calls/confirm_answer/README.md), [hubofhubs/consciousness/judgment_calls/path_confirmations](judgment_calls/path_confirmations/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv), [solutions.csv](solutions.csv), [implementations.csv](implementations.csv), [metrics.csv](metrics.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
+- Diagram page: [diagram.md](diagram.md)
 
 *Generated from the CSV files beside this page by `esoi readmes`. Edit the CSV files, not this page.*

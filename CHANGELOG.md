@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**Stop for a person and go on from there.** Continue a path from kept outputs (`KeptByDigest`, `PathStep`, `FolderKept`, `MemoryKept`) runs each step once for what feeds it, asks once for all that must be asked, and after an answer, a changed answer or a crash runs only what is new; a step that writes is claimed first and never repeated on a guess. `KeptAsk` keeps single model calls on a path. A host with a database gives its own store (three calls).
+
+**Which AI answers a person confirms, when, and how many.** Confirm or proceed on an AI answer weighs the chance of being wrong, corrected by a measured table, against what a mistake would cost through each step that uses the answer. Limit confirmations along a path puts them in one batch, few times, and learns from each person; `ConsciousnessComposition.confirmations` adds their standing answers. `elicit` now returns `sure` for each draft, asked for in the same call.
+
 ## 0.7.19 (2026-12-21)
 
 - Fix: the applicability judge often answered in its own shape, so no candidate was judged and matching failed. The prompt says the judgement is the JSON object itself. Pins esoi v0.19.2.

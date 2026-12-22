@@ -1,0 +1,8007 @@
+[
+ {
+  "id": "person-01",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-02",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-03",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-04",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-05",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-06",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-07",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-08",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-09",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-10",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-11",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-12",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-13",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-14",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-15",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-16",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.25,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-17",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-18",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-19",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-20",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-21",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-22",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-23",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-24",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-25",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-26",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-27",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-28",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-29",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-30",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "redo",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-31",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-32",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-33",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-34",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-35",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-36",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-37",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-38",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-39",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 1.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "never",
+      "sure": 0.5,
+      "kept": false
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "lasting",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": false
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ },
+ {
+  "id": "person-40",
+  "kind": "five-paths",
+  "args": {
+   "paths": [
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.25,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.75,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "lasting",
+      "sure": 0.5,
+      "kept": true
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     }
+    ],
+    [
+     {
+      "id": "t1",
+      "topic": "t1",
+      "harm": "redo",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t2",
+      "topic": "t2",
+      "harm": "lasting",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t3",
+      "topic": "t3",
+      "harm": "redo",
+      "sure": 0.75,
+      "kept": true
+     },
+     {
+      "id": "t4",
+      "topic": "t4",
+      "harm": "never",
+      "sure": 0.75,
+      "kept": false
+     },
+     {
+      "id": "t5",
+      "topic": "t5",
+      "harm": "never",
+      "sure": 0.0,
+      "kept": false
+     },
+     {
+      "id": "t6",
+      "topic": "t6",
+      "harm": "noticed",
+      "sure": 1.0,
+      "kept": true
+     },
+     {
+      "id": "t7",
+      "topic": "t7",
+      "harm": "lasting",
+      "sure": 0.25,
+      "kept": false
+     },
+     {
+      "id": "t8",
+      "topic": "t8",
+      "harm": "noticed",
+      "sure": 0.0,
+      "kept": true
+     }
+    ]
+   ]
+  },
+  "expect": {}
+ }
+]

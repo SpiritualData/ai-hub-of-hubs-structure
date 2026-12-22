@@ -130,6 +130,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `plan-a-request-into-pieces` |
 | Gate a piece before it is handed on | Plan and respond to a request | 0 | 0 | 0 | none | `gate-a-piece-before-it-is-handed-on` |
 | Replan the pieces that did not deliver | Plan and respond to a request | 0 | 0 | 0 | none | `replan-the-pieces-that-did-not-deliver` |
+| Continue a path from kept outputs | Plan and respond to a request | 0 | 0 | 0 | none | `continue-a-path-from-kept-outputs` |
 | Delegate work with its authority | Plan and respond to a request | 1 | 0 | 11 | 2026-10-30 | `delegate-work-with-its-authority` |
 | Write the response | Plan and respond to a request | 0 | 0 | 0 | none | `write-the-response` |
 | Route a request | Plan and respond to a request | 0 | 0 | 0 | none | `route-a-request` |
@@ -184,6 +185,8 @@ The table below is generated from the specifications. Names lead, each part says
 | Take in requests once | Align with the people served | 0 | 0 | 0 | none | `take-in-requests-once` |
 | Carry an ask to a person and the answer back | Align with the people served | 0 | 0 | 0 | none | `carry-an-ask-to-a-person-and-the-answer-back` |
 | Choose who answers a pending input | Align with the people served | 0 | 0 | 0 | none | `choose-who-answers-a-pending-input` |
+| Confirm or proceed on an AI answer | Decide when to ask a person | 0 | 0 | 0 | none | `confirm-or-proceed-on-an-ai-answer` |
+| Limit confirmations along a path | Decide when to ask a person | 0 | 0 | 0 | none | `limit-confirmations-along-a-path` |
 | Work with the AI during a session | Align with the people served | 0 | 0 | 0 | none | `work-with-the-ai-during-a-session` |
 | Run an AI session in a terminal | Work with the AI during a session | 2 | 2 | 24 | 2026-11-11 | `run-an-ai-session-in-a-terminal` |
 | Connect a frontend to an AI session | Work with the AI during a session | 0 | 0 | 0 | none | `connect-a-frontend-to-an-ai-session` |
@@ -213,6 +216,7 @@ The table below is generated from the specifications. Names lead, each part says
 |  | Verify system integrity | 0 | 0 | 0 | none | `parent-confirmation` |
 |  | Verify system integrity | 0 | 0 | 0 | none | `when-metrics-are-run` |
 |  | Verify system integrity | 0 | 0 | 0 | none | `measure-measurement-quality` |
+| Measure likelihood calibration | Verify system integrity | 0 | 0 | 0 | none | `measure-likelihood-calibration` |
 | Build a world for a request to act on | Verify system integrity | 0 | 0 | 0 | none | `build-a-world-for-a-request-to-act-on` |
 | Form a prompt from its solution | Send model calls through one path | 0 | 0 | 0 | none | `form-a-prompt-from-its-solution` |
 | Select knowledge for a slot | Send model calls through one path | 0 | 0 | 0 | none | `select-knowledge-for-a-slot` |

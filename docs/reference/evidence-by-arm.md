@@ -67,6 +67,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | cards_from_files | two_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of two_cards (two-sided sign test p=2.76e-70) | none recorded |
 | command_execution | bubblewrap_wrapper (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
 | command_execution | refusal_floor | 11 | 81.8% (52.3% to 94.9%), 9/11 | $0 | 0 (median) | ahead of refusal_floor, not significant (two-sided McNemar p=0.5) | none recorded |
+| confirm_answer | expected_loss (selected) | 480 | 100.0% (99.2% to 100.0%), 480/480 | $0 | 0 (median) | selected | none recorded |
+| confirm_answer | ask_every_answer | 480 | 100.0% (99.2% to 100.0%), 480/480 | $0 | 0 (median) | ahead of ask_every_answer, not significant (two-sided sign test p=1) | none recorded |
+| confirm_answer | certainty_line | 480 | 98.3% (96.7% to 99.2%), 472/480 | $0 | 0 (median) | ahead of certainty_line (two-sided sign test p=0.0156) | none recorded |
 | connect_any_integration | hub_of_hubs_scorer | 33 | 100.0% (89.6% to 100.0%), 33/33 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | context_prompts | formed_prompt (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | context_retrieval | bm25_capped_outline_floorpathrare_memcap (selected) | 395 | 59.5% (54.6% to 64.2%), 235/395 | $0 | 0 (median) | selected | none recorded |
@@ -173,6 +176,8 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | judge_real_claims | hand_written | 31 | 87.1% (71.1% to 94.9%), 27/31 | $0.0001741 | 1.7 (median) | ahead of hand_written (two-sided sign test p=4.65e-06) | none recorded |
 | judgment_calls | severity_policy (selected) | 72 | 100.0% (94.9% to 100.0%), 72/72 | $0 | 0 (median) | selected | none recorded |
 | judgment_calls | ask_every_time | 72 | 94.4% (86.6% to 97.8%), 68/72 | $0 | 0 (median) | ahead of ask_every_time, not significant (two-sided McNemar p=0.125) | none recorded |
+| kept_path | kept_by_digest (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
+| kept_path | start_over | 30 | 0.0% (0.0% to 11.4%), 0/30 | no passing case | 0 (median) | ahead of start_over (two-sided sign test p=1.86e-09) | none recorded |
 | know_the_world | openalex_semantic (selected) | 150 | 34.7% (27.5% to 42.6%), 52/150 | $0 | 2 (median) | selected | none recorded |
 | know_the_world | openalex | 40 | 5.0% (1.4% to 16.5%), 2/40 | $0 | 0.3 (median) | ahead of openalex, not significant (two-sided McNemar p=0.019) | none recorded |
 | know_the_world | openalex_keywords | 40 | 7.5% (2.6% to 19.9%), 3/40 | $0 | 0.4 (median) | ahead of openalex_keywords, not significant (two-sided McNemar p=0.0234) | none recorded |
@@ -205,6 +210,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | neural_pathways | matched_paths (selected) | 48 | 89.6% (77.8% to 95.5%), 43/48 | 2.23 model calls (no price) | 0.1 (median) | selected | none recorded |
 | neural_pathways | no_pathway | 48 | 41.7% (28.8% to 55.7%), 20/48 | $0 | 0 (median) | ahead of no_pathway (two-sided McNemar p=3.05e-05) | none recorded |
 | neural_pathways | strengthened_paths | 48 | 81.2% (68.1% to 89.8%), 39/48 | $0 | 0 (median) | ahead of strengthened_paths, not significant (two-sided McNemar p=0.344) | none recorded |
+| path_confirmations | batched_and_learned (selected) | 40 | 100.0% (91.2% to 100.0%), 40/40 | $0 | 0 (median) | selected | none recorded |
+| path_confirmations | never_ask | 40 | 57.5% (42.2% to 71.5%), 23/40 | $0 | 0 (median) | ahead of never_ask (two-sided sign test p=3.05e-05) | none recorded |
+| path_confirmations | one_by_one | 40 | 87.5% (73.9% to 94.5%), 35/40 | $0 | 0 (median) | ahead of one_by_one, not significant (two-sided sign test p=0.0625) | none recorded |
 | plain_install | front_door (selected) | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0.35 (median) | selected | none recorded |
 | plain_install | real_login | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0 | 0.45 (median) | identical to real_login on all 10 cases | none recorded |
 | prioritization | stated_fields (selected) | 34 | 100.0% (89.8% to 100.0%), 34/34 | $0 | 0 (median) | selected | none recorded |

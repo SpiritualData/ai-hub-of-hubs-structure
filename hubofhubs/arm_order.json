@@ -61,6 +61,15 @@
   "by_what_only_a_person_holds",
   "ask_every_person"
  ],
+ "confirm-or-proceed-on-an-ai-answer": [
+  "expected_loss",
+  "ask_every_answer",
+  "certainty_line"
+ ],
+ "continue-a-path-from-kept-outputs": [
+  "kept_by_digest",
+  "start_over"
+ ],
  "decide-when-to-ask-a-person": [
   "severity_policy",
   "ask_every_time"
@@ -126,6 +135,11 @@
   "kept_note",
   "ledger",
   "recognised_correction"
+ ],
+ "limit-confirmations-along-a-path": [
+  "batched_and_learned",
+  "one_by_one",
+  "never_ask"
  ],
  "make-integrations-accessible-to-the-ai": [
   "declared_and_used",

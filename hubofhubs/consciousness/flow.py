@@ -5,6 +5,7 @@ from esoi import Lazy
 from hubofhubs.intelligence.critical_thinking.esoi_application.interface import EsoiApplying
 from hubofhubs.consciousness.feedback_learning.interface import FeedbackLearning
 from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
+from hubofhubs.consciousness.judgment_calls.path_confirmations.interface import ConfirmationLimiting
 from hubofhubs.consciousness.prioritization.interface import Prioritizing
 from hubofhubs.consciousness.representatives.interface import Representing
 from hubofhubs.consciousness.request_intake.interface import RequestIntaking
@@ -24,9 +25,9 @@ class ConsciousnessComposition:
 
     def __init__(self, representatives: Lazy[Representing], priorities: Lazy[Prioritizing], judgment: Lazy[JudgmentCalling],
                  feedback: Lazy[FeedbackLearning], esoi: Lazy[EsoiApplying], intake: Lazy[RequestIntaking], session: Lazy[SessionExperiencing] = None,
-                 casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None):
+                 casting: Lazy[Casting] = None, who: Lazy[AnswererChoosing] = None, limits: Lazy[ConfirmationLimiting] = None):
         self.representatives, self.priorities, self.judgment, self.feedback, self.esoi = representatives, priorities, judgment, feedback, esoi
-        self.intake, self.session, self.casting, self.who = intake, session, casting, who
+        self.intake, self.session, self.casting, self.who, self.limits = intake, session, casting, who, limits
 
     def represent(self, person: str = "") -> Mapping[str, Any]:
         who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
@@ -59,6 +60,15 @@ class ConsciousnessComposition:
         held = ((done(who) or {}).get("preferences") or {}).get("standing_answers") or ()
         chosen = take(self.who, "choose-who-answers-a-pending-input", pending=pending, person=person, context={"standing": list(held)})
         return {"answer": done(chosen), "steps": listing([who, chosen])}
+
+    def confirmations(self, pending: Sequence[Mapping[str, Any]], person: str = "", history: Optional[Mapping[str, Mapping[str, int]]] = None, interruptions: int = 0) -> Mapping[str, Any]:
+        """Which of the answers an AI gave along one path the person confirms now, in one batch, which afterwards and which not at all (Limit confirmations along a path). A topic the person's
+        Representative holds a standing answer for is not asked, except before a step that cannot be undone."""
+        who = take(self.representatives, "act-as-a-representative", representative=person, person=person)
+        held = {str(n) for n in ((done(who) or {}).get("preferences") or {}).get("standing_answers") or ()}
+        given = [dict(p, answer=dict(p.get("answer") or {}, chance_wrong=0.0)) if str(p.get("topic") or p.get("id")) in held else p for p in pending]
+        chosen = take(self.limits, "limit-confirmations-along-a-path", pending=given, history=history or {}, interruptions=interruptions)
+        return {**dict(done(chosen) or {}), "steps": listing([who, chosen])}
 
     def order_asks(self, asks: Sequence[Mapping[str, Any]], person: str = "", stated: Optional[Mapping[str, Any]] = None, batch_limit: int = 0,
                    now: str = "") -> Mapping[str, Any]:

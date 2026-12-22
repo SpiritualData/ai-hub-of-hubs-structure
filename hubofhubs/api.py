@@ -271,6 +271,30 @@ NAMES = {
     "hubofhubs.consciousness.ai_session_experience.who_answers.answerers": (
         "AskEveryPerson", "ByWhatOnlyAPersonHolds",
     ),
+    "hubofhubs.consciousness.judgment_calls.confirm_answer.interface": (
+        "AnswerConfirming",
+    ),
+    "hubofhubs.consciousness.judgment_calls.confirm_answer.judging": (
+        "AskEveryAnswer", "CertaintyLine", "ExpectedLoss",
+    ),
+    "hubofhubs.consciousness.judgment_calls.confirm_answer.stated": (
+        "SURE_LEVELS", "SURE_RULE",
+    ),
+    "hubofhubs.consciousness.judgment_calls.path_confirmations.interface": (
+        "ConfirmationLimiting",
+    ),
+    "hubofhubs.consciousness.judgment_calls.path_confirmations.limiting": (
+        "BatchedAndLearned", "NeverAsk", "OneByOne",
+    ),
+    "hubofhubs.intelligence.mind.kept_path.interface": (
+        "KeptOutputs", "NothingHappened", "PathContinuing", "PathResult", "PathStep",
+    ),
+    "hubofhubs.intelligence.mind.kept_path.stores": (
+        "FolderKept", "KeptAsk", "MemoryKept",
+    ),
+    "hubofhubs.intelligence.mind.kept_path.continuing": (
+        "KeptByDigest", "StartOver",
+    ),
     "hubofhubs.consciousness.feedback_learning.interface": (
         "FeedbackLearning",
     ),

@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `plan-and-respond-to-a-requ
 
 ## How the solutions fit together
 
-Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile.
+Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile. Continue a path from kept outputs uses Limit confirmations along a path when work made of several steps stops for a person, and goes on with their answers without running again what did not change.
 
 ## Diagram
 
@@ -41,6 +41,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 context_view, sources, instructions_used, instruction_tokens = merge_context_into_one_view(request, prepared_context, world_context)
 piece_result = delegate_work_with_its_authority(piece, authority, done_standard, spend_limit=spend_limit)
 decision, refused, decided, taken = gate_a_piece_before_it_is_handed_on(piece, request, person, weights, handled, evidence)
+status, outputs, asks, later, stuck, check_again, ran, reused = continue_a_path_from_kept_outputs(path, steps, answers, person, store=store, limiter=limiter, lease=lease)
 pieces = plan_a_request_into_pieces(request, context, target, guidance)
 pieces = replan_the_pieces_that_did_not_deliver(request, results, short, reason, context, target, guidance)
 outcome, candidate_id, reason = resolve_a_reference(phrase, candidates, model_call)
@@ -143,6 +144,31 @@ written_output = write_the_response(piece_results, reader, quality_profile)
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Continue a path from kept outputs](kept_path/README.md) ([`continue-a-path-from-kept-outputs`](kept_path/SPECS.md#continue-a-path-from-kept-outputs))
+
+**Purpose:** Let a person take their time, change their mind or lose the connection without the AI paying twice, or doing twice, what it already did.
+
+**Approach:** Keep each step's output under everything that fed it and each write under a claim made before it, so a path that stops goes on from there and a changed answer runs only what rests on it.
+
+**Application question:** Which steps change something outside, and for each: can it look whether it already happened, be changed, or be taken back?
+
+**Out of scope:** What the steps are and what they do, which answers to confirm, and showing the questions.
+
+- **Problems:**
+  - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
+- **Ideals:**
+  - **[A retry does only what is left](SPECS.md#hideal-a-retry-does-only-what-is-left):** A second attempt plans only the pieces the first did not deliver, and says why.
+- **Uses:** [Limit confirmations along a path](../../consciousness/judgment_calls/path_confirmations/README.md)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("continue-a-path-from-kept-outputs", {'path': 'demo', 'steps': []})`
+- **Selected implementation:** **[Outputs Kept by What Fed Them](kept_path/SPECS.md#continue-a-path-from-kept-outputskept_by_digest):** Keeps each output under a digest of what fed it and each write under a claim, sweeps the path until only what waits is left, asks once and goes on with the answers. Digests and versions are ESOI's Reuse unchanged outputs; what it adds is the graph, the person's answers, the claims and a store that can be a database.
+- **Metric:** **[Measure implementations on real cases](kept_path/SPECS.md#metric-for-continue-a-path-from-kept-outputs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
 ### [Plan a request into pieces](planner/README.md) ([`plan-a-request-into-pieces`](planner/SPECS.md#plan-a-request-into-pieces))
 
@@ -276,6 +302,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Merge context into one view](context_intake/README.md)** (solution with implementations): Give the Planner one view of what is known for a request, whatever its source.
 - **[Delegate work with its authority](delegation/README.md)** (solution with implementations): Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
 - **[Gate a piece before it is handed on](delegation/README.md)** (solution with implementations): Hand a piece of work to a worker only when the person it is done for would want it done without asking.
+- **[Continue a path from kept outputs](kept_path/README.md)** (solution with implementations): Let a person take their time, change their mind or lose the connection without the AI paying twice, or doing twice, what it already did.
 - **[Plan a request into pieces](planner/README.md)** (solution with implementations): Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 - **[Replan the pieces that did not deliver](planner/README.md)** (solution with implementations): Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 - **[Resolve a reference](reference_resolver/README.md)** (solution with implementations): Tie a phrase to the thing it names only when it is that thing.
@@ -284,7 +311,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/intelligence/mind/context_intake](context_intake/README.md), [hubofhubs/intelligence/mind/delegation](delegation/README.md), [hubofhubs/intelligence/mind/planner](planner/README.md), [hubofhubs/intelligence/mind/reference_resolver](reference_resolver/README.md), [hubofhubs/intelligence/mind/request_router](request_router/README.md), [hubofhubs/intelligence/mind/response_writer](response_writer/README.md)
+- Specifications beside the code: [hubofhubs/intelligence/mind/context_intake](context_intake/README.md), [hubofhubs/intelligence/mind/delegation](delegation/README.md), [hubofhubs/intelligence/mind/kept_path](kept_path/README.md), [hubofhubs/intelligence/mind/planner](planner/README.md), [hubofhubs/intelligence/mind/reference_resolver](reference_resolver/README.md), [hubofhubs/intelligence/mind/request_router](request_router/README.md), [hubofhubs/intelligence/mind/response_writer](response_writer/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
