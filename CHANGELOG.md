@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+`signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. No change in behaviour.
+
 ## 0.7.20 (2026-12-22)
 
 Pins esoi v0.19.3. Adds the names the Quest backend imports: `QuestionChoosing`, `KeptByDigest`, `KeptAsk`, `PathStep`, `SURE_RULE`, `SignalsFirst`, and the fused similarity update, with the solutions listed below.

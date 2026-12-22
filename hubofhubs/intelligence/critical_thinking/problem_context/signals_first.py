@@ -98,6 +98,15 @@ def occasions(signals: Sequence[Mapping[str, Any]]) -> int:
     return len({(str(s["when"])[:10], s["source"]) for s in signals})
 
 
+def signal_of(item: Mapping[str, Any], quote: Any) -> Optional[Dict[str, Any]]:
+    """The signal a quote of an item makes, with the item's own words, day and source; None when the item does not hold the quote. The one check of what a model says it saw."""
+    words_of_item = quoted(quote, " ".join(str(item.get("text") or "").split()))
+    if not words_of_item:
+        return None
+    return {"item_id": item["id"], "when": str(item.get("when") or ""), "source": str(item.get("source") or ""), "quote": words_of_item, "owner": item.get("owner"),
+            "private": item.get("shared") is not True}
+
+
 class ReadsSources:
     """What both arms share: the choice of items, the one call and the checks on its answer."""
     REQUIRES = ()          # the model call is the one it is given
@@ -120,12 +129,10 @@ class ReadsSources:
         if at is None or items[at]["id"] in used:
             return None
         item = items[at]
-        quote = quoted(raw.get("quote"), " ".join(str(item.get("text") or "").split()))
-        if not quote:
-            return None
-        used.add(item["id"])
-        return {"item_id": item["id"], "when": str(item.get("when") or ""), "source": str(item.get("source") or ""), "quote": quote, "owner": item.get("owner"),
-                "private": item.get("shared") is not True}
+        made = signal_of(item, raw.get("quote"))
+        if made:
+            used.add(item["id"])
+        return made
 
     def gather(self, request: Mapping[str, Any]) -> Mapping[str, Any]:
         intent, problems = request.get("intent") or {}, [p for p in request.get("problems") or () if clean(p.get("description"))]

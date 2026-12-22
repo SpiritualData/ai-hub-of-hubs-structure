@@ -485,7 +485,7 @@ NAMES = {
         "RecordFieldUpkeep", "state_of",
     ),
     "hubofhubs.intelligence.critical_thinking.problem_context.interface": ("ProblemContextGathering",),
-    "hubofhubs.intelligence.critical_thinking.problem_context.signals_first": ("SignalsFirst", "SupportWhatIsNamed"),
+    "hubofhubs.intelligence.critical_thinking.problem_context.signals_first": ("SignalsFirst", "SupportWhatIsNamed", "signal_of"),
     "hubofhubs.intelligence.critical_thinking.context_sufficiency.interface": (
         "ContextSufficiency",
     ),
