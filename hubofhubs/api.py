@@ -1233,6 +1233,8 @@ NAMES = {
 
 # public name -> module:attribute, where the public name differs from the attribute
 RENAMED = {
+    "select_knowledge_items": "hubofhubs.world.model_plumbing.solution_prompts.knowledge:select",      # ranked selection of items for a request (a catalogue is never put into a prompt whole)
+    "KnowledgeItem": "hubofhubs.world.model_plumbing.solution_prompts.knowledge:Item",
     "render": "hubofhubs.consciousness.ai_session_experience.terminal_experience.render:render",      # the function; the module of that name is public as ``render_module``
     "render_module": "hubofhubs.consciousness.ai_session_experience.terminal_experience.render",
     "CANDIDATE_FIELDS": "hubofhubs.consciousness.prioritization.types:FIELDS",
