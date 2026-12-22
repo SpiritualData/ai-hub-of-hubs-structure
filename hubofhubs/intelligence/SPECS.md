@@ -481,7 +481,7 @@
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=b4ffa072 application_question=307959de problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=1c48f631 interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=307959de problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=d8211e24 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
 
 > Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 
@@ -505,6 +505,8 @@
 - selected-arm-cascade [metric=metric-the-mind@tier-4]
   - **Sentence:** The selected arm is the one the cascade of metric-the-mind chooses (rule S33).
 
+**Knowledge:** - 2026-12-22, thirty requests in a consuming product read step by step (15 passed, 17 in the run before): the largest group of wrong replies held the right facts at an earlier step and lost them on the way. A planner's reading was not handed to the writer when the step limit was reached; a rewrite for length dropped the answer; a sentence put on after the check contradicted what the person had just said. So the steps of a request share one record (`hubofhubs.api.RequestRecord`), and the version sent is the best one checked.
+
 **Parameters:** spend_limit (how much the work may spend, the goal record's budget when none is given)
 
 **Inputs:**
@@ -520,7 +522,7 @@
 
 **Effects:** model_call (one model call per request, which costs what the provider charges or draws on the operator's subscription)
 
-**Usage notes:** `hubofhubs.run("plan-and-respond-to-a-request", {"request": ...})` plans, delegates and writes for one request.
+**Usage notes:** `hubofhubs.run("plan-and-respond-to-a-request", {"request": ...})` plans, delegates and writes for one request. A product takes part by selecting its own arm for the solutions the flow applies (its operations, its context, its people and what they allow), never by changing the flow.
 
 **Application question:** What do you want planned and answered, and what is the AI allowed to do for you?
 
@@ -542,6 +544,7 @@
 
 **Implementations:**
 - [mind](mind/SPECS.md#mind) (The Mind)
+- [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker (not built))
 
 **Interface name:** Reasoning
 
@@ -551,7 +554,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
 
 ### keep-working-toward-what-matters-beyond-the-request
 
@@ -614,6 +617,31 @@
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
+## Implementations
+
+### plan-and-respond-to-a-request:one_record
+
+<!-- esoi-base: name=2182b4e0 description=35b64feb advantages=da443c67 disadvantages=d6ac6d60 solution_id=1796ac8f uses_solution_ids=74ec402f -->
+
+**Name:** One Record, Read and Written by One Worker (not built)
+
+**Description:** Would answer a request in one conversation with one model. It is given the record of the request and the operations the system offers, calls them until it can answer, and writes the reply itself. A check reads the reply against the same record. What it finds goes back into the same conversation, which may read or act again, and the best version checked is sent.
+
+**Advantages:** What was read reaches the reply because the same worker holds both. A simple question needs about three model calls: read, answer, check. A product plugs in by offering its operations.
+
+**Disadvantages:** Not built. The record grows with every read. One model has to be good at acting and at writing, so a small one may need a stronger one for either.
+
+**Solution id:** [plan-and-respond-to-a-request](#plan-and-respond-to-a-request) (Plan and respond to a request)
+
+**Uses solution ids:**
+- [carry-out-a-systems-operations](../body/hands/system_operations/SPECS.md#carry-out-a-systems-operations) (Carry out a system's operations)
+- [prepare-information-for-the-mind](#prepare-information-for-the-mind) (Prepare information for the Mind)
+- [gate-a-piece-before-it-is-handed-on](mind/delegation/SPECS.md#gate-a-piece-before-it-is-handed-on) (Gate a piece before it is handed on)
+- [judge-response-quality](critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
+- [send-model-calls-through-one-path](../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ## Metrics
 

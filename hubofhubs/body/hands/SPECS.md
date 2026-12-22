@@ -89,6 +89,33 @@
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
 
+### hprob-an-ai-acts-in-a-system-it-cannot-see
+
+<!-- esoi-base: name=623388ba description=1390555b who_has_it=8ddfc1c2 significance=006eb274 impediment=37939c64 constraints=e568a1a5 workarounds=7411c68d solution_ids=93bf19da ideal_ids=4aca40e5 parent_problem_ids=64e5f6f4 -->
+
+**Name:** An AI acts in a system it cannot see
+
+**Description:** The AI does not know everything a system lets it do, and is not told plainly what became of what it tried.
+
+**Who has it:** Anyone who asks an AI to change something in a product they use.
+
+**Significance:** They are told something was done that was not, or that it cannot be done when it can, and stop trusting every other report.
+
+**Impediment:** Products describe reading and changing in separate ways, and their functions answer with ids and errors meant for programmers.
+
+**Constraints:** Who may do what stays the system's own decision.
+
+**Workarounds:** A second model reads the reply afterwards and looks for claims with nothing behind them.
+
+**Solution ids:**
+- [carry-out-a-systems-operations](system_operations/SPECS.md#carry-out-a-systems-operations) (Carry out a system's operations)
+
+**Ideal ids:**
+- [hideal-words-and-acts-agree](#hideal-words-and-acts-agree) (Words and acts agree)
+
+**Parent problem ids:**
+- [HP2](../../SPECS.md#hp2) (Parts not compared on the job at hand)
+
 ## Ideals
 
 ### hideal-hubs-combined-per-integration
@@ -129,6 +156,27 @@
 
 **Solution ids:**
 - [make-integrations-accessible-to-the-ai](#make-integrations-accessible-to-the-ai) (Make integrations accessible to the AI)
+
+**Parent ideal ids:**
+- [HI4](../../SPECS.md#hi4) (Swappable parts)
+
+### hideal-words-and-acts-agree
+
+<!-- esoi-base: name=8b90ad0a principle=1bcde875 state_description=e8a54149 hints_of_measurement=8f109483 problem_ids=0c7bbae9 solution_ids=93bf19da parent_ideal_ids=f52f1be1 -->
+
+**Name:** Words and acts agree
+
+**Principle:** What an AI says it did is what the system says was done.
+
+**State description:** You ask for a change and read one sentence about it. You open the page, and there it is, as the sentence said.
+
+**Hints of measurement:** Compare each statement about an action with the system before and after.
+
+**Problem ids:**
+- [hprob-an-ai-acts-in-a-system-it-cannot-see](#hprob-an-ai-acts-in-a-system-it-cannot-see) (An AI acts in a system it cannot see)
+
+**Solution ids:**
+- [carry-out-a-systems-operations](system_operations/SPECS.md#carry-out-a-systems-operations) (Carry out a system's operations)
 
 **Parent ideal ids:**
 - [HI4](../../SPECS.md#hi4) (Swappable parts)

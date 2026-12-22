@@ -15,11 +15,11 @@ Part of [Decide when to ask a person](../README.md)
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
 - **Problems:**
-  - **[The question that matters is never asked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and the AI either never raises them, asks them all at once in a form, or asks whichever came first, so the one answer that would settle the most stays missing.
+  - **[The question that matters goes unasked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and most AI assistants leave them unraised, ask them all at once in a form, or ask whichever came first, so the one answer that would settle the most stays missing.
 - **Ideals:**
   - **[One question worth answering](../../SPECS.md#hideal-one-question-worth-answering):** A question is a gift only when answering it leaves the person clearer than before and costs them less than it gives.
   - **[Asked only when wanted](../../SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
-- **Used by:** [Align with the people served](../../../README.md)
+- **Used by:** [Understand next focus](../next_focus/README.md), [Align with the people served](../../../README.md)
 - **Entry call:** `hubofhubs.run("ask-the-question-that-matters-most", ...)`
 - **Selected implementation:** **[Worth Less the Interruption](SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption):** One formula of written assumptions: the doubt an answer removes times what waits on it, the person's own order and a milestone, times how likely this person answers that kind of question, less the minutes and the chance of an unwanted interruption; at most one a day and two passed over a week.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

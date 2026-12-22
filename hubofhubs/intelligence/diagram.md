@@ -8,7 +8,9 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
-    s1["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
-    s1 -->|"risk_report"| s0
+    s0["Prepare information for the Mind<br/>(prepare-information-for-the-mind)"]
+    s1["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
+    s2["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
+    s0 -->|"cards, file_pieces, intuition_offers, part_steps"| s1
+    s2 -->|"risk_report"| s1
 ```

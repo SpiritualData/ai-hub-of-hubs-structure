@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `fit-the-hub-to-a-system` o
 
 ## How the solutions fit together
 
-Body is the form of the system and the context that belongs to it, and it lets anyone apply the hub to their own system by declaring where the data lives, where requests come from and which enduring integrations the AI may use. Internal Context declares where the system's data lives, whether each source belongs to the system or to a person, and which outside tool reads it, keeps what the system knows in Card Store and keeps the run record. Intake Sources declares where the requests come from. Hands makes sure that the system's own AI tool registry, LLM platform and guardrails are accessible to the AI and used by it. Muscle Memory declares the common operations the system supports with the reply each one supports, and carries out a request that a model confirms is one of them, directly and in seconds, leaving every other request to the Mind. Example Matching finds, by nearness in meaning to labeled example requests, the few candidates that Muscle Memory puts to that confirmation, and it measures how often the right one is among them.
+Body is the form of the system and the context that belongs to it, and it lets anyone apply the hub to their own system by declaring where the data lives, where requests come from and which enduring integrations the AI may use. Internal Context declares where the system's data lives, whether each source belongs to the system or to a person, and which outside tool reads it, keeps what the system knows in Card Store and keeps the run record. Intake Sources declares where the requests come from. Hands makes sure that the system's own AI tool registry, LLM platform and guardrails are accessible to the AI and used by it. Carry out a system's operations is how the AI then reads and changes the system: one list of what it may do, and a receipt for every call. Muscle Memory declares the common operations the system supports with the reply each one supports, and carries out a request that a model confirms is one of them, directly and in seconds, leaving every other request to the Mind. Example Matching finds, by nearness in meaning to labeled example requests, the few candidates that Muscle Memory puts to that confirmation, and it measures how often the right one is among them.
 
 ## Diagram
 
@@ -41,6 +41,7 @@ integration_status = make_integrations_accessible_to_the_ai(declared_integration
 declared_sources, waiting_requests = declare_and_read_request_sources(source_name, read_limit=read_limit)
 declared_sources, matching_cards, readable_items, run_record_id = give_the_ai_a_systems_internal_context(query, cards_to_keep, data_declaration, read_limit=read_limit, run_list_limit=run_list_limit)
 carried_out_operation, held_operation, missing_value_question, not_practiced = answer_requests_with_practiced_operations(request, declared_operations, step_runner, confirmation_candidates=confirmation_candidates, approval_mode=approval_mode)
+operations_offered, receipt = carry_out_a_systems_operations(request, person, subject, call, operations=operations, permission=permission)
 added_card_id, card, matching_cards, deleted, card_count = store_and_find_cards(card, card_id, query, tag, store_location=store_location, search_limit=search_limit)
 search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input, collection_prefix=collection_prefix, storage=storage, embedder=embedder, per_call=per_call)
 ```
@@ -54,6 +55,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **[App connections rebuilt by every product](hands/SPECS.md#hp7):** Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
 - **[One integration needs several hubs](hands/SPECS.md#hprob-one-integration-needs-several-hubs):** An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
 - **[Enduring integrations unused](hands/SPECS.md#hprob-enduring-integrations-unused):** A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+- **[An AI acts in a system it cannot see](hands/SPECS.md#hprob-an-ai-acts-in-a-system-it-cannot-see):** The AI does not know everything a system lets it do, and is not told plainly what became of what it tried.
 - **[A common request is planned from scratch each time](muscle_memory/SPECS.md#hprob-common-request-replanned-each-time):** A request the system handles every day, such as asking what is on tomorrow's schedule, is planned again by the model or coded again by a person each time, even though the system already has an operation that serves it and a known reply.
 
 **Ideals**
@@ -62,6 +64,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **[Dependable candidates](example_matching/SPECS.md#hideal-dependable-candidates):** The label a request asks for is among the few candidates nearest it in meaning.
 - **[Every connected app fully usable](hands/SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - **[Enduring integrations reach the AI](hands/SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
+- **[Words and acts agree](hands/SPECS.md#hideal-words-and-acts-agree):** What an AI says it did is what the system says was done.
 - **[A common request runs its practiced operation](muscle_memory/SPECS.md#hideal-a-common-request-runs-its-practiced-operation):** A request the system already supports is carried out by its practiced operation, and the conscious step is only choosing the goal.
 
 ## Solutions
@@ -193,6 +196,30 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
     - **[outcome-observation](../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
     - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
 
+### [Carry out a system's operations](hands/system_operations/README.md) ([`carry-out-a-systems-operations`](hands/system_operations/SPECS.md#carry-out-a-systems-operations))
+
+**Purpose:** Let the AI act in a system it did not build, with each promise and each report resting on what that system says.
+
+**Approach:** State everything a system lets the AI read or change in one list, and answer every call with an account of what it did.
+
+**Application question:** What does your system let someone read and change, and which of those need a person's yes?
+
+**Out of scope:** Choosing which operation a request needs, deciding whether a person should be asked first, and wording the reply.
+
+- **Problems:**
+  - **[An AI acts in a system it cannot see](hands/SPECS.md#hprob-an-ai-acts-in-a-system-it-cannot-see):** The AI does not know everything a system lets it do, and is not told plainly what became of what it tried.
+- **Ideals:**
+  - **[Words and acts agree](hands/SPECS.md#hideal-words-and-acts-agree):** What an AI says it did is what the system says was done.
+- **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Fit the hub to a system](../README.md)
+- **Entry call:** `hubofhubs.run("carry-out-a-systems-operations", {'request': 'add a note to my trip'})`
+- **Selected implementation:** None selected
+- **Metric:** **[Measure implementations on real cases](hands/system_operations/SPECS.md#metric-for-carry-out-a-systems-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+    - **[resource-metering](../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
 ### [Store and find cards](internal_context/card_store/README.md) ([`store-and-find-cards`](internal_context/card_store/SPECS.md#store-and-find-cards))
 
 **Purpose:** Keep cards and find them again.
@@ -249,14 +276,14 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 This intent is implemented by the sub-intents and solutions below it; each shows whether it goes deeper.
 
 - **[Match requests to labeled examples](example_matching/README.md)** (solution with implementations): Give a system the few labels a request most likely asks for, from how people have really worded such requests.
-- **[Make integrations accessible to the AI](hands/README.md)** (solution with implementations): Make the integrations a system already depends on accessible to the AI and actually used.
+- **[Make integrations accessible to the AI](hands/README.md)** (solution with implementations and parts below it): Make the integrations a system already depends on accessible to the AI and actually used.
 - **[Declare and read request sources](intake_sources/README.md)** (solution with implementations): Let a system say where its requests come from and read them, without the hub being written for that system.
 - **[Give the AI a system's internal context](internal_context/README.md)** (solution with implementations and parts below it): Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
 - **[Answer requests with practiced operations](muscle_memory/README.md)** (solution with implementations): Let a common request be answered by the operation the system already supports for it, with the reply it supports, instead of being planned or coded again.
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/body/example_matching](example_matching/README.md), [hubofhubs/body/hands](hands/README.md), [hubofhubs/body/intake_sources](intake_sources/README.md), [hubofhubs/body/internal_context](internal_context/README.md), [hubofhubs/body/muscle_memory](muscle_memory/README.md), [hubofhubs/body/internal_context/card_store](internal_context/card_store/README.md)
+- Specifications beside the code: [hubofhubs/body/example_matching](example_matching/README.md), [hubofhubs/body/hands](hands/README.md), [hubofhubs/body/intake_sources](intake_sources/README.md), [hubofhubs/body/internal_context](internal_context/README.md), [hubofhubs/body/muscle_memory](muscle_memory/README.md), [hubofhubs/body/hands/system_operations](hands/system_operations/README.md), [hubofhubs/body/internal_context/card_store](internal_context/card_store/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
 - Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification

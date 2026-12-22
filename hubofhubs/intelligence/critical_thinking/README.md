@@ -352,7 +352,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
   - **[Quality is judged per profile](response_quality/SPECS.md#hideal-quality-is-per-profile):** A response is high quality by the standard of the person and situation it serves, and good by default for someone who has said nothing yet.
   - **[Shared, measured judgement](../../SPECS.md#hideal-shared-measured-judgement):** A judgement is most trustworthy when its question belongs to whoever asks and its answer comes from the best measured way of answering that anyone knows.
 - **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path), [Check a decision with independent views](decision_check/README.md)
-- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request), [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
 - **Entry call:** `hubofhubs.run("judge-response-quality", ...)`
 - **Selected implementation:** **[Links Held to Their Evidence](response_quality/SPECS.md#judge-response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
 - **Metric:** **[Measure implementations on real cases](response_quality/SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

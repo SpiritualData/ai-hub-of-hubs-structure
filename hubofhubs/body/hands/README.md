@@ -44,6 +44,10 @@ Part of [The Body](../README.md)
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-make-integrations-accessible-to-the-ai)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## One level below
+
+- **[Carry out a system's operations](system_operations/README.md)** (solution with implementations): Let the AI act in a system it did not build, with each promise and each report resting on what that system says.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
@@ -60,11 +64,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **[App connections rebuilt by every product](SPECS.md#hp7):** Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.
 - **[One integration needs several hubs](SPECS.md#hprob-one-integration-needs-several-hubs):** An app connection (a calendar, a drive, a chat) is often served better by several hubs combined than by any one, but a product usually wires a single hub and hand-writes the rest.
 - **[Enduring integrations unused](SPECS.md#hprob-enduring-integrations-unused):** A system often already has enduring integrations, such as its own AI tool registry, LLM platform and guardrails, and the AI cannot reach them or does not use them.
+- **[An AI acts in a system it cannot see](SPECS.md#hprob-an-ai-acts-in-a-system-it-cannot-see):** The AI does not know everything a system lets it do, and is not told plainly what became of what it tried.
 
 ## Ideals
 
 - **[Every connected app fully usable](SPECS.md#hideal-hubs-combined-per-integration):** Each app a user connects offers everything the AI may do with it, and a new app needs no new code.
 - **[Enduring integrations reach the AI](SPECS.md#hideal-enduring-integrations-reach-the-ai):** The integrations a system already governs are accessible to the AI and used by it.
+- **[Words and acts agree](SPECS.md#hideal-words-and-acts-agree):** What an AI says it did is what the system says was done.
 
 ## Where to go next
 

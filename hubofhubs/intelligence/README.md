@@ -26,9 +26,11 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
-    s0["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
-    s1["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
-    s1 -->|"risk_report"| s0
+    s0["Prepare information for the Mind<br/>(prepare-information-for-the-mind)"]
+    s1["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
+    s2["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
+    s0 -->|"cards, file_pieces, intuition_offers, part_steps"| s1
+    s2 -->|"risk_report"| s1
 ```
 
 ## Code view
@@ -130,7 +132,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
   - **[Every part earns its place in the whole](../SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - **Uses:** [Give the AI a system's internal context](../body/internal_context/README.md), [Retrieve context within a token budget](subconscious/context_retriever/README.md), [Write search queries for a task](subconscious/context_retriever/README.md), [Write keyword queries for a task](subconscious/context_retriever/README.md), [Choose relevant candidates for a task](subconscious/context_retriever/README.md), [Describe what a task touches](subconscious/context_retriever/README.md), [Find what records say about a need](subconscious/context_retriever/README.md), [Find an applicable solution](subconscious/find_applicable_solution/README.md), [Measure solution applicability](subconscious/find_applicable_solution/README.md), [Start from the person's focus](subconscious/focus_context/README.md), [Surface useful information unasked](subconscious/intuition/README.md), [Provide local file context](subconscious/local_file_context/README.md), [Offer steps that similar requests needed](subconscious/neural_pathways/README.md), [Find relevant solutions](subconscious/relevant_solutions/README.md), [Propose cards from files](subconscious/local_file_context/cards_from_files/README.md), [Group overlapping topic cards](subconscious/local_file_context/cards_from_files/README.md), [Choose folder files to show first](subconscious/local_file_context/folder_view/README.md)
-- **Used by:** [Turn a request into a response](../README.md)
+- **Used by:** [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request), [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("prepare-information-for-the-mind", 'rust release')`
 - **Selected implementation:** **[The Subconscious](subconscious/README.md):** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prepare-information-for-the-mind):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -160,7 +162,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Agent work at the lowest cost that does it well](../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
   - **[The Mind sees what the request needs](SPECS.md#hideal-the-mind-sees-what-the-request-needs):** What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
-- **Uses:** [Decide when to ask a person](../consciousness/judgment_calls/README.md), [Gate a piece before it is handed on](mind/delegation/README.md), [Replan the pieces that did not deliver](mind/planner/README.md), [Signal risks before risky steps](nervous_system/README.md), [Merge context into one view](mind/context_intake/README.md), [Delegate work with its authority](mind/delegation/README.md), [Continue a path from kept outputs](mind/kept_path/README.md), [Plan a request into pieces](mind/planner/README.md), [Resolve a reference](mind/reference_resolver/README.md), [Route a request](mind/request_router/README.md), [Write the response](mind/response_writer/README.md)
+- **Uses:** [Carry out a system's operations](../body/hands/system_operations/README.md), [Prepare information for the Mind](SPECS.md#prepare-information-for-the-mind), [Gate a piece before it is handed on](mind/delegation/README.md), [Judge response quality](critical_thinking/response_quality/README.md), [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path), [Decide when to ask a person](../consciousness/judgment_calls/README.md), [Replan the pieces that did not deliver](mind/planner/README.md), [Signal risks before risky steps](nervous_system/README.md), [Merge context into one view](mind/context_intake/README.md), [Delegate work with its authority](mind/delegation/README.md), [Continue a path from kept outputs](mind/kept_path/README.md), [Plan a request into pieces](mind/planner/README.md), [Resolve a reference](mind/reference_resolver/README.md), [Route a request](mind/request_router/README.md), [Write the response](mind/response_writer/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("plan-and-respond-to-a-request", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[The Mind](mind/README.md):** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.

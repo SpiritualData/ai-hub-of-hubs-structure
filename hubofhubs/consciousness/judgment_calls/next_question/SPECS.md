@@ -49,7 +49,7 @@
 **Application question:** What do you want to be asked about first, and how much asking is too much?
 
 **Problem ids:**
-- [hprob-the-question-that-matters-is-not-asked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked) (The question that matters is never asked)
+- [hprob-the-question-that-matters-is-not-asked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked) (The question that matters goes unasked)
 
 **Ideal ids:**
 - [hideal-one-question-worth-answering](../../SPECS.md#hideal-one-question-worth-answering) (One question worth answering)
