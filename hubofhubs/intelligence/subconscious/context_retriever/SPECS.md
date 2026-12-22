@@ -1383,7 +1383,7 @@
 
 ### retrieve-context-within-a-token-budget:vector
 
-<!-- esoi-base: name=66e6e684 description=6deae4f9 advantages=18cb20dc disadvantages=e7fba381 artifacts=aab25801 solution_id=f8329745 -->
+<!-- esoi-base: name=66e6e684 description=6deae4f9 advantages=18cb20dc disadvantages=e7fba381 artifacts=aab25801 solution_id=f8329745 uses_solution_ids=5aae81fe -->
 
 **Name:** Semantic Card Retrieval
 
@@ -1398,11 +1398,16 @@
 
 **Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- [write-search-queries-for-a-task](#write-search-queries-for-a-task) (Write search queries for a task)
+- [choose-relevant-candidates-for-a-task](#choose-relevant-candidates-for-a-task) (Choose relevant candidates for a task)
+- [describe-what-a-task-touches](#describe-what-a-task-touches) (Describe what a task touches)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### retrieve-context-within-a-token-budget:bm25
 
-<!-- esoi-base: name=4db204f5 description=03ea40e6 advantages=8a3330ff disadvantages=b35188b0 artifacts=d54dd76c solution_id=f8329745 -->
+<!-- esoi-base: name=4db204f5 description=03ea40e6 advantages=8a3330ff disadvantages=b35188b0 artifacts=d54dd76c solution_id=f8329745 uses_solution_ids=68879bd6 -->
 
 **Name:** Exact-Content BM25 Arm
 
@@ -1417,7 +1422,10 @@
 
 **Solution id:** [retrieve-context-within-a-token-budget](#retrieve-context-within-a-token-budget) (Retrieve context within a token budget)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- [write-keyword-queries-for-a-task](#write-keyword-queries-for-a-task) (Write keyword queries for a task)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### write-search-queries-for-a-task:formed_prompt
 

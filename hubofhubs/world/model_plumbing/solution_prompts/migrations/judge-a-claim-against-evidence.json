@@ -70,42 +70,22 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "95da4e54fc64",
+ "digest": "7eddd702f73f",
  "cases": [],
  "comparison": {
-  "cases": 8,
+  "cases": 24,
   "runs": 3,
   "model": "the cheap tier through Model Plumbing (claude CLI)",
-  "measured": "the 8 reply cases of evaluation/decision_check through the agreement check end to end (findings, confirmation, repair); a case is right when every span it lists to remove is gone and every span to keep is there",
-  "old_mean": 1.0,
-  "new_mean": 0.9583,
-  "difference": -0.0417,
-  "ok": false,
-  "old_tokens_per_call": 218.4,
-  "new_tokens_per_call": 331.6,
-  "earlier_variants": [
-   {
-    "variant": "two lessons, longer slot phrases",
-    "new_mean": 1.0,
-    "tokens_per_call": 358.5
-   },
-   {
-    "variant": "one lesson, shorter slot phrases",
-    "new_mean": 0.9583,
-    "tokens_per_call": 313.3
-   }
-  ],
+  "measured": "the 24 reply cases of evaluation/decision_check end to end through the agreement check",
+  "old_mean": 0.8611,
+  "new_mean": 0.9306,
+  "difference": 0.0694,
+  "ok": true,
+  "old_tokens_per_call": 219.0,
+  "new_tokens_per_call": 628.4,
+  "compact_mean": 0.8889,
+  "compact_tokens_per_call": 300.4,
   "per_case": [
-   {
-    "case": "reply-action-planned-not-claimed",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "reply-clean",
-    "old": 1.0,
-    "new": 1.0
-   },
    {
     "case": "reply-false-read-claim",
     "old": 1.0,
@@ -113,6 +93,11 @@
    },
    {
     "case": "reply-false-sent-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-clean",
     "old": 1.0,
     "new": 1.0
    },
@@ -127,14 +112,99 @@
     "new": 1.0
    },
    {
+    "case": "reply-two-false-claims",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
     "case": "reply-true-claims-kept",
     "old": 1.0,
     "new": 1.0
    },
    {
-    "case": "reply-two-false-claims",
+    "case": "reply-action-planned-not-claimed",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-update-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-true-read-false-action",
+    "old": 0.3333333333333333,
+    "new": 0.6666666666666666
+   },
+   {
+    "case": "reply-false-read-true-action",
+    "old": 0.0,
+    "new": 0.0
+   },
+   {
+    "case": "reply-question-to-two-absent",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-request-to-present",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-plan-and-fact",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-deleted-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-looked-up-true",
+    "old": 0.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-checked-false",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-scheduled-true-sent-false",
     "old": 1.0,
     "new": 0.6666666666666666
+   },
+   {
+    "case": "reply-ask-absent-and-present",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-clean-two-actions",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-reviewed-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-read-true-two-files",
+    "old": 0.3333333333333333,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-created-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-question-no-name",
+    "old": 1.0,
+    "new": 1.0
    }
   ]
  }

@@ -511,6 +511,66 @@
 
 > Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Adopts.
 
+### form-a-compact-prompt-from-its-solution
+
+<!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=6e3e239a milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 application_question=c1d529bd problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
+
+> Chosen now: [Compact Fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (it is the one selected).
+
+**Name:** Form a compact prompt from its solution
+
+**Approach:** Form the prompt as the core does with fewer fields: the application question and the slots with their phrases, without the one-liners of the connected problems and ideals and without the measures of success. A solution takes it only through its parameter:form row, written by form_choice.choose_form from its own paired measurement.
+
+**Purpose:** Spend fewer tokens on a high-volume call where critical thinking is not the point and the context of why the solution exists does not change the answer.
+
+**Description:** A specialization of Form a prompt from its solution. The standard form stays the default and stays in use for calls that judge, plan, review or decide, where the context is the point.
+
+**Out of scope:** Deciding which form a solution takes (its measurement and form_choice do) and the slots and knowledge themselves (the core).
+
+**Measures of success:** Each solution on the compact form keeps at least its standard-form quality on its own cases with fewer tokens per call.
+
+**Milestones:**
+- compact-form-chosen-by-measurement [metric=metric-compact-prompt@tier-2]
+  - **Sentence:** A solution takes the compact form only where its paired measurement shows quality held with fewer tokens (metric-compact-prompt).
+
+**Parameters:** None.
+
+**Inputs:**
+- solution_id (the prompt solution whose prompt is formed)
+- values (the data the caller gives, by slot name)
+
+**Outputs:** prompt (the compact prompt and its read reply)
+
+**Effects:** None.
+
+**Usage notes:** `render(..., form="compact")`, or the solution's own parameter:form row (claim compact); `CompactRender` is the arm.
+
+**Application question:** Which form should this call's prompt take: the standard one with its context, or the compact one?
+
+**Problem ids:**
+- [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Metric ids:**
+- [metric-compact-prompt](#metric-for-form-a-compact-prompt-from-its-solution) (Compact prompts hold quality per token)
+
+**Implementations:**
+- [compact_fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (Compact Fields)
+
+**Interface name:** CompactPromptForming
+
+**Selected:** [compact_fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (Compact Fields)
+
+**Authoritative metric id:** [metric-compact-prompt](#metric-for-form-a-compact-prompt-from-its-solution) (Compact prompts hold quality per token)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Adopts.
+
 ## Implementations
 
 ### form-a-prompt-from-its-solution:records_render
@@ -668,6 +728,29 @@
 **Solution id:** [brief-a-worker-session](#brief-a-worker-session) (Brief a worker session)
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### form-a-compact-prompt-from-its-solution:compact_fields
+
+<!-- esoi-base: name=f1ac2df7 description=703c5d85 advantages=a6f301d6 disadvantages=f1e28c2c artifacts=8a3da653 solution_id=adbfc8a5 uses_solution_ids=2b58f6fd -->
+
+**Name:** Compact Fields
+
+**Description:** The core's render with the compact field set (question and slots), chosen per solution by its parameter:form row.
+
+**Advantages:** Fewer tokens on every call of a high-volume solution, with the choice made by that solution's own measurement.
+
+**Disadvantages:** The model no longer sees why the solution exists; a solution where that matters keeps the standard form.
+
+**Artifacts:**
+- [hubofhubs/world/model_plumbing/solution_prompts/render.py](render.py)
+- [hubofhubs/world/model_plumbing/solution_prompts/form_choice.py](form_choice.py)
+
+**Solution id:** [form-a-compact-prompt-from-its-solution](#form-a-compact-prompt-from-its-solution) (Form a compact prompt from its solution)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
@@ -966,3 +1049,49 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters, Parent metric ids.
+
+### Metric for Form a compact prompt from its solution
+
+<!-- esoi-base: name=32e184dc purpose=2424fde0 limitations=774b3954 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=adbfc8a5 measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=c2eb7122 parent_metric_ids=60c77db8 -->
+
+**Metric id:** metric-compact-prompt · **Measures:** [form-a-compact-prompt-from-its-solution](#form-a-compact-prompt-from-its-solution)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Name:** Compact prompts hold quality per token
+
+**Purpose:** Per solution on the compact form, quality per token: the paired real-case mean of the compact form against the standard form on the solution's own cases, with the standard form's mean as the floor (a solution below it keeps the standard form), divided by the tokens per call. The offline stage is the written cases of the context prompts, which form each solution in its recorded form.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: solutions not yet measured in both forms.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+
+**Solution ids:**
+- [form-a-compact-prompt-from-its-solution](#form-a-compact-prompt-from-its-solution) (Form a compact prompt from its solution)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Command:** esoi run context_prompts --impl formed_prompt
+
+**Parent metric ids:**
+- [metric-form-a-prompt](#metric-for-form-a-prompt-from-its-solution)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Expiration:** text` to fill one): Expiration, Parameters.

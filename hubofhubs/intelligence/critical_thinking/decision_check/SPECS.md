@@ -112,7 +112,7 @@
 
 <!-- esoi-base: name=7abacb59 approach=8b08ce90 purpose=ffa4071f description=84a4beaa out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=889bf57d parameters=6a4635f5 inputs=3fde01dd outputs=7b9a66b2 effects=93b2a80b usage_notes=da529661 application_question=14996fb2 problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 milestones_sentence=8c3d29a0 -->
 
-> Chosen now: [Independent Views, Adjudicated on Disagreement](#check-a-decision-with-independent-viewsagreement_check) (it is the one selected and the metric determines it best, 20 of 21 cases).
+> Chosen now: [Independent Views, Adjudicated on Disagreement](#check-a-decision-with-independent-viewsagreement_check) (it is the one selected and it leads the metric, 20 of 21 cases).
 
 **Name:** Check a decision with independent views
 
@@ -257,7 +257,7 @@
 
 ### check-a-decision-with-independent-views:agreement_check
 
-<!-- esoi-base: name=55c1eaea description=f2bc4cbd advantages=d160992d disadvantages=c78e6893 artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=b6c95c58 -->
+<!-- esoi-base: name=55c1eaea description=f2bc4cbd advantages=d160992d disadvantages=c78e6893 artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=85185175 -->
 
 **Name:** Independent Views, Adjudicated on Disagreement
 
@@ -274,12 +274,13 @@
 
 **Uses solution ids:**
 - [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### check-a-decision-with-independent-views:majority_vote
 
-<!-- esoi-base: name=35dacc11 description=5964e896 advantages=c3c116df disadvantages=a28cdbd2 artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=b6c95c58 -->
+<!-- esoi-base: name=35dacc11 description=5964e896 advantages=c3c116df disadvantages=a28cdbd2 artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=85185175 -->
 
 **Name:** Independent Views, Decided by Majority
 
@@ -296,12 +297,13 @@
 
 **Uses solution ids:**
 - [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ### check-a-decision-with-independent-views:agreement_with_known_mistakes
 
-<!-- esoi-base: name=aa15cd06 description=67dd38dc advantages=5f5e5965 disadvantages=2107445c artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=b6c95c58 -->
+<!-- esoi-base: name=aa15cd06 description=67dd38dc advantages=5f5e5965 disadvantages=2107445c artifacts=ab34ad6a solution_id=fa6bda49 uses_solution_ids=85185175 -->
 
 **Name:** Independent Views with Known Mistakes
 
@@ -318,6 +320,7 @@
 
 **Uses solution ids:**
 - [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
