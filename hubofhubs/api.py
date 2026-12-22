@@ -989,7 +989,7 @@ NAMES = {
     "hubofhubs.world.tools.delegated_agent_sessions.contract": (
         "BALANCED_CLI_MODEL", "CANCEL_POLL_SECONDS", "CLAUDE_CODE_MODEL_PATTERN", "DEEP_REVIEW_CALL_TIMEOUT_SECONDS", "DEEP_REVIEW_PROMPT",
         "DEFAULT_CANCEL_GRACE_SECONDS", "DEFAULT_DEEP_REVIEW_MODEL", "DEFAULT_MONITOR_HEARTBEAT_SECONDS", "ESCALATION_ID_RE", "GoalRunner",
-        "RESUME_TARGET_MISSING_MARKERS", "SubprocessConfig", "WEB_TOOLS", "envelope_reports_no_work", "kill_process_group",
+        "RESUME_TARGET_MISSING_MARKERS", "set_cli_model_translator", "SubprocessConfig", "WEB_TOOLS", "envelope_reports_no_work", "kill_process_group",
         "parse_deep_review", "parse_worker_output", "resume_target_missing", "signal_process_group", "stop_process_group",
     ),
     "hubofhubs.world.tools.delegated_agent_sessions.control": (
@@ -1030,7 +1030,7 @@ NAMES = {
         "HubWrapped", "OpencodeHubRunner",
     ),
     "hubofhubs.world.tools.delegated_agent_sessions.settings": (
-        "GoalSettings",
+        "GoalSettings", "resolve_goal_settings", "set_default_goal_settings",
     ),
     "hubofhubs.world.tools.delegated_agent_sessions.solution_loop": (
         "CallCounter", "LoopResult", "LoopState", "Tool", "run_loop",

@@ -19,7 +19,7 @@ from hubofhubs.body.internal_context.run_store.runs import RunStore
 from hubofhubs.world.tools.deep import ProgressEvent
 from hubofhubs.world.tools.events import EVENT_EXEC, EVENT_STATUS
 from hubofhubs.world.tools.delegated_agent_sessions.contract import DEFAULT_MONITOR_HEARTBEAT_SECONDS, log
-from hubofhubs.world.tools.delegated_agent_sessions.settings import CHARS_PER_TOKEN
+from hubofhubs.world.tools.delegated_agent_sessions.settings import CHARS_PER_TOKEN, resolve_goal_settings
 
 
 def claude_project_bases(working_dir: Optional[str] = None, config_dir: Optional[str] = None) -> List[Path]:
@@ -30,6 +30,8 @@ def claude_project_bases(working_dir: Optional[str] = None, config_dir: Optional
     follow for lanes that run Claude Code with a different config dir than the runner's.
     """
     bases: List[Path] = []
+    if config_dir is None:
+        config_dir = resolve_goal_settings(None).claude_config_dir      # the consumer's registered settings, else none
     if config_dir:
         bases.append(Path(config_dir) / "projects")
     if working_dir:

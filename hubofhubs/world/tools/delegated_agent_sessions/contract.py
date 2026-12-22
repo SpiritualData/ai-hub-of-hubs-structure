@@ -16,7 +16,7 @@ from dataclasses import dataclass
 
 from hubofhubs.world.tools.deep import DeepResult, DeepRunner
 from hubofhubs.world.tools.delegated_agent_sessions.launch import DeepLaunchSettings
-from hubofhubs.world.tools.delegated_agent_sessions.settings import DEFAULT_DEEP_REVIEW_INTERVAL_SECONDS, GoalSettings
+from hubofhubs.world.tools.delegated_agent_sessions.settings import DEFAULT_DEEP_REVIEW_INTERVAL_SECONDS, GoalSettings, resolve_goal_settings
 
 log = logging.getLogger("hubofhubs.deep")
 
@@ -63,20 +63,20 @@ def resolve_deep_timeout_seconds(configured: Optional[float], settings: Optional
     """
     if configured is not None:
         return float(configured) if float(configured) > 0 else None
-    return (settings or GoalSettings()).deep_timeout_seconds
+    return resolve_goal_settings(settings).deep_timeout_seconds
 
 
 def resolve_deep_launch(configured: Optional[DeepLaunchSettings], settings: Optional[GoalSettings] = None) -> DeepLaunchSettings:
     """The launch parameters of the deep worker: ``configured`` (``SubprocessConfig.launch``) when the consumer pinned one, else
     ``settings.deep_launch``. Both default to today's launch."""
-    return configured if configured is not None else (settings or GoalSettings()).deep_launch
+    return configured if configured is not None else resolve_goal_settings(settings).deep_launch
 
 
 def resolve_deep_review_interval_seconds(configured: Optional[float], settings: Optional[GoalSettings] = None) -> Optional[float]:
     """Seconds between liveness reviews, or None when reviews are off (interval 0)."""
     if configured is not None:
         return float(configured) if float(configured) > 0 else None
-    return (settings or GoalSettings()).deep_review_interval_seconds
+    return resolve_goal_settings(settings).deep_review_interval_seconds
 
 
 DEEP_REVIEW_PROMPT = """You are a watchdog for an AI worker running a long task. Below is the tail of its live session log. Decide whether the worker should STILL be running.
@@ -204,6 +204,15 @@ def is_claude_model(model: str) -> bool:
     return bool(CLAUDE_CODE_MODEL_PATTERN.search((model or "").strip().lower()))
 
 
+_cli_model_translator: Optional[Callable[[Optional[str]], Optional[str]]] = None
+
+
+def set_cli_model_translator(translator: Optional[Callable[[Optional[str]], Optional[str]]]) -> None:
+    """Register the process-wide translator ``cli_safe_model`` falls back to when no translator is passed (None clears it)."""
+    global _cli_model_translator
+    _cli_model_translator = translator
+
+
 def cli_safe_model(model: Optional[str],
                    translator: Optional[Callable[[Optional[str]], Optional[str]]] = None
                    ) -> Optional[str]:
@@ -220,6 +229,7 @@ def cli_safe_model(model: Optional[str],
     alias the CLI accepts, non-Claude to None, other Claude ids unchanged). It is INJECTED: ``translator`` if given, and
     with none this degrades to the syntactic gate.
     """
+    translator = translator or _cli_model_translator
     if translator is None:   # nothing wired: fall back to the syntactic gate
         return model if is_claude_model(model or "") else None
     try:
@@ -404,7 +414,7 @@ def compose_goal_prompt_fitted(goal: str, brief: str, *, preamble: str = "",
     re-runs with targeted guidance if it is not yet met. So here the worker just attempts the task
     once and reports concretely what it changed; the done-standard is given as context, not as a
     self-policed directive."""
-    settings = settings or GoalSettings()
+    settings = resolve_goal_settings(settings)
     prompt_budget = settings.prompt_budget
     goal_text = " ".join((goal or "").split())
     body_parts: List[str] = []

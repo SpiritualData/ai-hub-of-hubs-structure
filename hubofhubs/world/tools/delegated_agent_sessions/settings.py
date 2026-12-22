@@ -147,8 +147,20 @@ class GoalSettings:
 GoalSettingsSource = Union[GoalSettings, Callable[[], GoalSettings]]
 
 
+_default_source: Optional[GoalSettingsSource] = None
+
+
+def set_default_goal_settings(source: Optional[GoalSettingsSource]) -> None:
+    """Register the settings every runner, prompt composition and session lookup uses when none is passed (a value, or a callable read on every use;
+    None clears it). A consumer states its deployment's values once, here, as data; this module reads no environment."""
+    global _default_source
+    _default_source = source
+
+
 def resolve_goal_settings(source: Optional[GoalSettingsSource]) -> GoalSettings:
-    """The settings in force right now: a value as it is, a callable called, None the defaults."""
+    """The settings in force right now: a value as it is, a callable called, None the registered default, else the defaults."""
+    if source is None:
+        source = _default_source
     if source is None:
         return GoalSettings()
     return source if isinstance(source, GoalSettings) else source()
