@@ -4,6 +4,7 @@ from typing import runtime_checkable
 from esoi import solution
 from hubofhubs.self.step_action import declares_step_action
 from hubofhubs.world.observation import Observation
+from hubofhubs.world.tools.deep import OperationWriter
 from hubofhubs.world.tools.goal_running import GoalRunning
 
 
@@ -31,3 +32,10 @@ class SourceReading(typing.Protocol):
     def query(self, spec: typing.Dict[str, typing.Any]) -> Observation: ...
     def list_sources(self) -> Observation: ...
     def describe_source(self, name: str, *, path: typing.Optional[str] = None) -> Observation: ...
+
+
+@solution("write-through-mcp", kind="event", entry="write_operation", example={"name": "issues:create", "args": {"title": "Draft the launch note"}})
+@runtime_checkable
+class OperationWriting(OperationWriter, typing.Protocol):
+    """The operation-writer interface (a named, schema-described mutating operation, reported as a value) over the MCP servers a consumer connects:
+    a write is made only when an explicit write allowlist permits it."""

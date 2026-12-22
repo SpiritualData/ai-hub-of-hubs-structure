@@ -164,6 +164,12 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
+# write-through-mcp: one case is one call of the write adapter over a fake client in memory (the real-server arm starts one local process), so a case is worth at most a tenth of a cent and one second. The weights are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/write_through_mcp/cases.json (moved with the adapter from Quest AI Runner, where they were scored).
+[balance.write_through_mcp]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 1
+
 # run-an-ai-session-in-a-terminal: one scripted session is a handful of lines through a stub front door in memory, so a session is worth at most a tenth of a cent and one second. The weights
 # are the library's defaults and the budgets were fixed before any arm was scored on the cases of evaluation/terminal_session/build_cases.py.
 [balance.terminal_session]
