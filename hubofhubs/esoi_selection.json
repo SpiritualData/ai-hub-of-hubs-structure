@@ -95,6 +95,7 @@
    "give-the-ai-a-systems-internal-context": "hubofhubs",
    "ground-conversations-in-structure": "hubofhubs",
    "guide-toward-longer-term-outcomes": "hubofhubs",
+   "index-by-meaning": "hubofhubs",
    "judge-whether-context-is-sufficient": "hubofhubs",
    "keep-milestones-measurable": "hubofhubs",
    "keep-recommendations-current": "hubofhubs",
@@ -294,7 +295,8 @@
    "verdict": "UNMEASURED"
   },
   "modules": {
-   "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers"
+   "tier_selector": "hubofhubs.world.model_plumbing.model_tier_chooser.tiers",
+   "usage_limit": "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit"
   }
  },
  "choose-folder-files-to-show-first": {
@@ -498,6 +500,12 @@
    "always_nudge": "hubofhubs.intelligence.higher_mind.guidance.nudging",
    "overlap_only": "hubofhubs.intelligence.higher_mind.guidance.nudging",
    "rule_gate": "hubofhubs.intelligence.higher_mind.guidance.nudging"
+  }
+ },
+ "index-by-meaning": {
+  "default": "qdrant",
+  "modules": {
+   "qdrant": "hubofhubs.body.internal_context.card_store.qdrant_store"
   }
  },
  "judge-response-quality": {
@@ -801,6 +809,7 @@
    "abstaining_hybrid": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
    "abstaining_learned": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
    "abstaining_recency": "hubofhubs.intelligence.subconscious.context_retriever.aware",
+   "bm25": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store",
    "bm25_body": "hubofhubs.intelligence.subconscious.context_retriever.lexical",
    "bm25_body_silent": "hubofhubs.intelligence.subconscious.context_retriever.silent",
    "bm25_body_silent_capped": "hubofhubs.intelligence.subconscious.context_retriever.capped",
@@ -843,7 +852,8 @@
    "learned_rerank": "hubofhubs.intelligence.subconscious.context_retriever.learned",
    "live_scan": "hubofhubs.intelligence.subconscious.context_retriever.aware",
    "llm_rerank": "hubofhubs.intelligence.subconscious.context_retriever.abstain",
-   "lsi": "hubofhubs.intelligence.subconscious.context_retriever.dense"
+   "lsi": "hubofhubs.intelligence.subconscious.context_retriever.dense",
+   "vector": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.vector_assembler"
   }
  },
  "route-a-request": {
