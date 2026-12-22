@@ -65,6 +65,7 @@ MODULES = (
     "hubofhubs.world.tools.delegated_agent_sessions.receipts",
     "hubofhubs.body.internal_context.card_store.card_store_fence",
     "hubofhubs.body.intake_sources.context_update_state",
+    "hubofhubs.body.internal_context.card_store.context_risk_gate",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1187,6 +1188,9 @@ NAMES = {
     ),
     "hubofhubs.body.intake_sources.context_update_state": (
         "CollectRequest", "PendingMarks", "RelayedItems", "Watermarks", "label_of_card", "relay_log_path_for",
+    ),
+    "hubofhubs.body.internal_context.card_store.context_risk_gate": (
+        "FolderGate", "GateSettings", "folder_gate",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
