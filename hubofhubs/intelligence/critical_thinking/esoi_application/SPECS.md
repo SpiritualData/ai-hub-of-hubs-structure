@@ -166,11 +166,11 @@
 
 ### apply-changes-to-esoi-specifications:record_field_edit
 
-<!-- esoi-base: name=485a297d description=df6ec2ad advantages=96df4919 disadvantages=d891a3ca artifacts=03089aba solution_id=5cb71025 -->
+<!-- esoi-base: name=485a297d description=6ac6702c advantages=96df4919 disadvantages=d891a3ca artifacts=cb24e6db solution_id=5cb71025 uses_solution_ids=b6c95c58 -->
 
 **Name:** Record Field Edit
 
-**Description:** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied.
+**Description:** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied. Text an AI writes into a specification is first rated for structure fit by the cheapest model tier; a refused write has the part the refusal names mended once, else it is not made, and the rating is kept with the implementation it describes.
 
 **Advantages:** Edits exactly the field named, says what it was before and after, and refuses a change that cannot be applied while leaving every record as it was.
 
@@ -178,10 +178,14 @@
 
 **Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/esoi_application/apply.py](apply.py)
+- [hubofhubs/intelligence/critical_thinking/esoi_application/structure_fit.py](structure_fit.py)
 
 **Solution id:** [apply-changes-to-esoi-specifications](#apply-changes-to-esoi-specifications) (Apply changes to ESOI specifications)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### read-how-sure-a-person-is-from-their-words:formed_prompt
 

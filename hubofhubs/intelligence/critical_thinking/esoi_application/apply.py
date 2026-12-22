@@ -1,11 +1,13 @@
 """ESOI Application: applies one proposed change to the specs and metrics it is handed, as an edit to a record field and never as a longer prompt,
-and says exactly what changed. Standard library plus ``esoi``."""
+and says exactly what changed. What an AI writes into a specification is held to structure fit first. Standard library plus ``esoi``."""
 import re
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
-from esoi import implementation
+from esoi import Lazy, implementation
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.interface import RecordsSource
+from hubofhubs.intelligence.critical_thinking.esoi_application import structure_fit
+from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 EDITABLE = {"spec_edit": "solutions", "metric_edit": "metrics", "quality_profile_edit": "profiles", "risk_weights_edit": "risk_weights", "ask_policy_edit": "policies", "problem_edit": "problems", "ideal_edit": "ideals",
             "implementation_edit": "implementations"}
@@ -13,6 +15,8 @@ ADDING = ("record_add", "milestone_add")
 REMOVING = ("record_retire", "record_undo")
 ADDABLE = ("problems", "ideals", "solutions", "implementations", "metrics", "knowledge")
 WORK_EDIT = "milestone_work"
+STRUCTURAL = ("description", "purpose", "approach", "formula", "out_of_scope", "name")     # the fields whose text shapes the structure; readings and settings are not rated
+STRUCTURAL_TABLES = ("problems", "ideals", "solutions", "implementations", "metrics")
 EM_DASH = "—"
 
 
@@ -67,10 +71,14 @@ class RecordFieldEdit:
     or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the
     location holds for a person's approval is reported as proposed, never as applied. It also takes a record out of use with its reason (``record_retire``, nothing is
     deleted) and puts back what a record said before its latest change (``record_undo``). ``words`` on a change are the person's own words asking for it: they go to the
-    location unchanged, which decides what they allow and keeps them with the change."""
+    location unchanged, which decides what they allow and keeps them with the change. Text an AI writes into a specification is first rated for structure fit by the
+    cheapest model tier, when the location can say what it is judged from (``brief``): a refused write has the part the refusal names mended once and is otherwise
+    refused; the rating is kept with the implementation it describes."""
     REQUIRES = ()     # the records are a constructor argument
 
-    def __init__(self, records: Optional[Mapping[str, Mapping[str, Mapping[str, Any]]]] = None, source: Optional[RecordsSource] = None):
+    def __init__(self, records: Optional[Mapping[str, Mapping[str, Mapping[str, Any]]]] = None, source: Optional[RecordsSource] = None,
+                 plumbing: Lazy[ModelPlumbing] = None):
+        self.plumbing = plumbing
         self.source: RecordsSource = source if source is not None else TableRecords(records)
 
     @property
@@ -107,9 +115,29 @@ class RecordFieldEdit:
             return refused("the new value is empty")
         if EM_DASH in str(value):
             return refused("the new value carries an em dash")
+        value, fit_report, keep = self.fitting(table, str(edit["target"]), field, value, by, row)
+        if fit_report.get("passed") is False:
+            return {**refused("structure fit refuses it: " + fit_report["refusal"]), "structure_fit": fit_report}
         answer = self.source.apply({"op": "set", "subject": subject, "table": table, "target": str(edit["target"]), "field": field, "value": value,
                                      "by": by, "replace_human": replace_human, **said_words(edit)})
-        return report(answer, {"table": table, "target": str(edit["target"]), "field": field, "after": value})
+        return rated(report(answer, {"table": table, "target": str(edit["target"]), "field": field, "after": value}), fit_report, keep)
+
+    def fitting(self, table: str, target: str, field: str, value: Any, by: str, row: Mapping[str, Any]) -> Tuple[Any, Dict[str, Any], Any]:
+        """``(value to write, structure fit report or {}, how to keep the rating or None)`` for one text about to be written."""
+        brief_of = getattr(self.source, "brief", None)
+        if by == "person" or self.plumbing is None or brief_of is None or table not in STRUCTURAL_TABLES or field not in STRUCTURAL:
+            return value, {}, None
+        try:
+            brief = brief_of(table, target, field, str(value), row)
+        except Exception as error:      # a supporting check never stops the write
+            return value, {"rated": False, "passed": None, "why": f"not rated: {error}"}, None
+        if brief is None:
+            return value, {}, None
+        written, found, judged, out = structure_fit.check_write(brief, str(value), lambda prompt: self.plumbing.ask(prompt, structure_fit.CHEAPEST_TIER))
+        keep = None
+        if found is not None and table == "implementations":
+            keep = lambda: self.source.keep_fit(target, found, judged)
+        return written, out, keep
 
     def remove(self, subject: str, kind: str, edit: Mapping[str, Any], by: str) -> Dict[str, Any]:
         """``record_retire`` (needs ``why``) and ``record_undo`` (the latest change of the record is taken back), on the record ``target`` wherever it lives."""
@@ -160,8 +188,14 @@ class RecordFieldEdit:
             return refused("no records of the table " + repr(edit.get("table")) + " can be added")
         if not fields:
             return refused("an addition needs the fields of the new record")
+        field = next((name for name in STRUCTURAL if name in fields), "")
+        fit_report, keep = {}, None
+        if field and key not in self.source.read(subject).get(table, {}):
+            fields[field], fit_report, keep = self.fitting(table, key, field, fields[field], str(edit.get("by") or "ai"), fields)
+            if fit_report.get("passed") is False:
+                return {**refused("structure fit refuses it: " + fit_report["refusal"]), "structure_fit": fit_report}
         answer = self.source.apply({"op": "add", "subject": subject, "table": table, "target": key, "key": key, "fields": fields, **said_words(edit)})
-        return report(answer, {"table": table, "target": str(answer.get("target") or key), "fields": fields})
+        return rated(report(answer, {"table": table, "target": str(answer.get("target") or key), "fields": fields}), fit_report, keep)
 
 
 @implementation("apply-changes-to-esoi-specifications", "append_to_description")
@@ -184,6 +218,20 @@ class AppendToDescription:
             return refused("no record named " + repr(edit.get("target")))
         row["description"] = str(row.get("description") or "") + " " + str(edit.get("value") or "")
         return {"applied": True, "table": table, "target": str(edit["target"]), "field": "description", "before": "", "after": row["description"]}
+
+
+def rated(result: Dict[str, Any], fit_report: Mapping[str, Any], keep: Any) -> Dict[str, Any]:
+    """The result with its structure fit report, the rating kept once the write has landed."""
+    if not fit_report:
+        return result
+    out = dict(fit_report, kept=False)
+    if keep is not None and result.get("applied"):
+        try:
+            keep()
+            out["kept"] = True
+        except Exception as error:
+            out["why"] = f"not kept: {error}"
+    return {**result, "structure_fit": out}
 
 
 def said_words(edit: Mapping[str, Any]) -> Dict[str, str]:

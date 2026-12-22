@@ -10,6 +10,7 @@ request's prompts carry the change. Standard library plus ``esoi``."""
 from pathlib import Path
 from typing import Any, Dict, Mapping
 
+from hubofhubs.intelligence.critical_thinking.esoi_application import structure_fit
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget, network_of
 
 
@@ -27,7 +28,31 @@ class RepoRecords:
             tables["knowledge"] = {str(item.get("id")): dict(item) for item in knowledge.all_items(network.config)}
         except ImportError:
             pass
+        from esoi.structure.intent_registry import registry
+        tables["implementations"] = {str(r.get("implementation_id")): dict(r) for r in registry.load(network.config).implementations}
         return tables
+
+    def brief(self, table: str, target: str, field: str, value: str, row: Mapping[str, Any]) -> Any:
+        """What structure fit judges a write from (ESOI's ``Brief``): the places the project states (``[consider] places``), the solution served, its next
+        milestone and what the project's own search finds. None when the installed esoi has no such measure."""
+        try:
+            from esoi.optimization.provide_measuring_solutions.measuring.structure_fit import interface as measure, rate_implementation
+        except ImportError:
+            return None
+        from esoi.structure.intent_registry import registry
+        config = self.config()
+        sid = target if table == "solutions" else str(row.get("solution_id") or str(row.get("solution_ids") or "").split(";")[0])
+        solutions = registry.load(config)
+        solution = next((s for s in solutions.solutions + solutions.specifications if s.get("solution_id") == sid), {})
+        scope = "; ".join(f"{label}: {str(solution[key]).strip()}" for label, key in (("purpose", "purpose"), ("out of scope", "out_of_scope"))
+                          if str(solution.get(key) or "").strip())
+        next_priority = str(solution.get("milestones_sentence") or solution.get("milestones") or "").strip()
+        kind = {"problems": "problem", "ideals": "ideal", "solutions": "solution", "implementations": "implementation", "metrics": "metric"}[table]
+        return measure.Brief(f"The {field} of the {kind} {target} becomes: {value}", rate_implementation.places_of(config), scope, next_priority,
+                             rate_implementation.exists_of(config, value, sid))
+
+    def keep_fit(self, implementation_id: str, found: Any, brief: Any) -> None:
+        structure_fit.keep(self.config(), implementation_id, found, brief)
 
     def apply(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
         op = edit.get("op")
