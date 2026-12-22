@@ -105,8 +105,8 @@ def test_a_removal_in_the_reply_check_leaves_no_dangling_sentence():
     def reply(prompt):
         if "List each part" in prompt:
             return json.dumps({"findings": [{"span": "Your top item is milestone A, due today.", "quote": ""}]})
-        if "For each numbered statement" in prompt:
-            return json.dumps({"verdicts": [{"n": 1, "fails": True, "quote": ""}]})
+        if "Question: Does each claim fail the task on this evidence?" in prompt:
+            return json.dumps({"values": {"verdicts": {"value": [{"n": 1, "fails": True, "quote": ""}], "certainty": "Decided"}}})
         if "point back to something that is no longer said" in prompt:
             return json.dumps({"sentences": [{"n": 1, "action": "rewrite", "text": "The current value is 50 percent, read on Friday."}]})
         return json.dumps({"action": "remove", "text": ""})
@@ -121,8 +121,8 @@ def test_a_span_over_several_sentences_is_removed_whole():
     def reply(prompt):
         if "List each part" in prompt:
             return json.dumps({"findings": [{"span": "Joey owns it. The step is due Sunday.", "quote": ""}]})
-        if "For each numbered statement" in prompt:
-            return json.dumps({"verdicts": [{"n": 1, "fails": True, "quote": ""}]})
+        if "Question: Does each claim fail the task on this evidence?" in prompt:
+            return json.dumps({"values": {"verdicts": {"value": [{"n": 1, "fails": True, "quote": ""}], "certainty": "Decided"}}})
         return json.dumps({"action": "remove", "text": ""})
     got = AgreementCheck(plumbing=None).check(draft, CheckBinding(kind="reply", views=views, max_calls=6), reply)
     assert got["text"] == "I updated the step. The draft is below."
@@ -143,8 +143,8 @@ def test_a_repair_that_leaves_a_fragment_removes_the_whole_sentence():
     def reply(prompt):
         if "List each part" in prompt:
             return json.dumps({"findings": [{"span": "Sunday 8 November.", "quote": ""}]})
-        if "For each numbered statement" in prompt:
-            return json.dumps({"verdicts": [{"n": 1, "fails": True, "quote": ""}]})
+        if "Question: Does each claim fail the task on this evidence?" in prompt:
+            return json.dumps({"values": {"verdicts": {"value": [{"n": 1, "fails": True, "quote": ""}], "certainty": "Decided"}}})
         return json.dumps({"action": "rewrite", "text": "this"})
     got = AgreementCheck(plumbing=None).check(draft, CheckBinding(kind="reply", views=views, max_calls=6), reply)
     assert got["text"] == "The goal is owned by Mary. The draft is kept on the goal."

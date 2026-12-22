@@ -8,7 +8,7 @@
 
 ### hprob-cheap-model-decisions-unreliable
 
-<!-- esoi-base: name=08c8cc71 description=856eebbe who_has_it=0bb44077 significance=c455ce97 impediment=4c5a8811 workarounds=17af171d solution_ids=fa6bda49 ideal_ids=453a46e1 parent_problem_ids=65c534e6 -->
+<!-- esoi-base: name=08c8cc71 description=856eebbe who_has_it=0bb44077 significance=c455ce97 impediment=4c5a8811 workarounds=17af171d solution_ids=bf104d0c ideal_ids=453a46e1 parent_problem_ids=65c534e6 -->
 
 **Name:** Cheap model decisions are unreliable
 
@@ -24,6 +24,7 @@
 
 **Solution ids:**
 - [check-a-decision-with-independent-views](#check-a-decision-with-independent-views) (Check a decision with independent views)
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
 
 **Ideal ids:**
 - [hideal-decisions-held-by-independent-checks](#hideal-decisions-held-by-independent-checks) (Decisions held by independent checks)
@@ -64,7 +65,7 @@
 
 ### hideal-decisions-held-by-independent-checks
 
-<!-- esoi-base: name=767c557a principle=dcdd834a state_description=bc830188 hints_of_measurement=f0369247 problem_ids=852c1f0d solution_ids=fa6bda49 parent_ideal_ids=38294d4e -->
+<!-- esoi-base: name=767c557a principle=dcdd834a state_description=bc830188 hints_of_measurement=f0369247 problem_ids=852c1f0d solution_ids=bf104d0c parent_ideal_ids=38294d4e -->
 
 **Name:** Decisions held by independent checks
 
@@ -79,6 +80,7 @@
 
 **Solution ids:**
 - [check-a-decision-with-independent-views](#check-a-decision-with-independent-views) (Check a decision with independent views)
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
 
 **Parent ideal ids:**
 - [HI1](../../../SPECS.md#hi1) (The best option for each case is in use)
@@ -185,7 +187,71 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### judge-a-claim-against-evidence
+
+<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=84062cfb out_of_scope=e3eaa409 measures_of_success=3ba7f080 milestones=b69a69c9 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=e163c61b application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected).
+
+**Name:** Judge a claim against evidence
+
+**Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.
+
+**Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+
+**Description:** A prompt solution that specializes the core, the one judge the checks of decisions, replies, goals and work build on (C1 of the prompt consolidation). The standards slot is a parameter supplied by Select knowledge for a slot from the ESOI records of the caller's intent (its ideals and its assumption, perspective, theory and lesson items), ranked for the claims and cut; a call site with no intent gives none, and a call site's own criteria are added to the task, never in place of the ESOI ones.
+
+**Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
+
+**Measures of success:** The checks built on it decide their cases at least as well as the hand-written prompts they replaced, on the same cases, within 1.5 times their tokens.
+
+**Milestones:**
+- claims-judged-from-the-record [metric=metric-judge-a-claim@tier-2]
+  - **Sentence:** One verdict per claim is read from the formed prompt in the standard shape, and the agreement check built on it decides its reply cases (metric-judge-a-claim; real cases in its migration accounting).
+
+**Parameters:** standards (the ideals, assumptions and philosophy of the intent the claim serves that bear on it, selected from ESOI records; supplied, never asked)
+
+**Inputs:**
+- task (what a claim is judged for, as data)
+- claims (the numbered claims, each judged on its own, as data)
+- evidence (the only evidence a verdict may rest on, as data)
+- verdicts (one per claim: n, fails (true or false), quote (exact words of the evidence that show it, or empty))
+
+**Outputs:** failing (the claims whose verdict is fails, with the quoted proof)
+
+**Effects:** None.
+
+**Usage notes:** `confirm_prompt(view, statements)` in checks.py forms it for the agreement check; `read_verdicts` reads the standard reply. A caller with an intent passes suppliers={'select-knowledge-for-a-slot': esoi_standards(records, intent_ids)}.
+
+**Application question:** Does each claim fail the task on this evidence?
+
+**Problem ids:**
+- [hprob-cheap-model-decisions-unreliable](#hprob-cheap-model-decisions-unreliable) (Cheap model decisions are unreliable)
+- [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-decisions-held-by-independent-checks](#hideal-decisions-held-by-independent-checks) (Decisions held by independent checks)
+- [hideal-every-prompt-is-a-solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Metric ids:**
+- [metric-judge-a-claim](#metric-for-judge-a-claim-against-evidence) (Claims are judged from the record)
+
+**Implementations:**
+- [formed_prompt](#judge-a-claim-against-evidenceformed_prompt) (Formed Prompt)
+
+**Interface name:** ClaimJudging
+
+**Selected:** [formed_prompt](#judge-a-claim-against-evidenceformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-judge-a-claim](#metric-for-judge-a-claim-against-evidence) (Claims are judged from the record)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -277,6 +343,30 @@
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
+### judge-a-claim-against-evidence:formed_prompt
+
+<!-- esoi-base: name=47590202 description=de6320a8 advantages=201a37d1 disadvantages=abbb4d0d artifacts=94a5262f solution_id=ccb881a6 uses_solution_ids=7f03742b -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row and knowledge by the core, with the task, claims and evidence given, the standards supplied from ESOI records when the caller names an intent, and the verdicts asked.
+
+**Advantages:** One judge for every check; the rule that only a claim of the task's kind can fail, and the standards of the intent, are records, not a template per check.
+
+**Disadvantages:** A few dozen more tokens for the standard reply than the hand-written confirmation prompt.
+
+**Artifacts:**
+- [hubofhubs/intelligence/critical_thinking/decision_check/checks.py](checks.py)
+- [hubofhubs/world/model_plumbing/solution_prompts/standards.py](../../../world/model_plumbing/solution_prompts/standards.py)
+
+**Solution id:** [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+- [select-knowledge-for-a-slot](../../../world/model_plumbing/solution_prompts/SPECS.md#select-knowledge-for-a-slot) (Select knowledge for a slot)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
+
 ## Baselines
 
 ### check-a-decision-with-independent-views:draft_as_given
@@ -351,3 +441,49 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Judge a claim against evidence
+
+<!-- esoi-base: name=e8ab4585 purpose=f9bd69f9 limitations=618aca69 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=ccb881a6 measuring_solution_ids=bddbb7f3 ideal_ids=453a46e1 command=629bde0e parent_metric_ids=f944b553 -->
+
+**Metric id:** metric-judge-a-claim · **Measures:** [judge-a-claim-against-evidence](#judge-a-claim-against-evidence)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Name:** Claims are judged from the record
+
+**Purpose:** The share of written cases (scripted replies, no model call) whose verdicts equal what is expected: one verdict per numbered claim read from the standard reply, numbers outside the claims and verdicts with no true or false left out, a reply in another shape giving no verdict, and the prompt carrying the claims and evidence as named data with the application question first. The real-case comparison through the agreement check is stored in the migration accounting.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node. Cannot see: how a real model judges real claims, beyond the paired run in the migration accounting.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+
+**Solution ids:**
+- [judge-a-claim-against-evidence](#judge-a-claim-against-evidence) (Judge a claim against evidence)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-decisions-held-by-independent-checks](#hideal-decisions-held-by-independent-checks) (Decisions held by independent checks)
+
+**Command:** esoi run judge_a_claim --impl formed_prompt
+
+**Parent metric ids:**
+- [metric-decision-check](#metric-for-check-a-decision-with-independent-views)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Expiration:** text` to fill one): Expiration, Parameters.

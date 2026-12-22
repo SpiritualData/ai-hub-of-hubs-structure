@@ -80,7 +80,7 @@
 
 ### select-knowledge-for-a-slot
 
-<!-- esoi-base: name=daa94a79 approach=185406ab purpose=52214d9f description=0e09cd7a out_of_scope=6fd7a2b2 measures_of_success=d823e7b6 milestones=2fa2bd43 knowledge=93ec756e parameters=e6b22125 inputs=5fb78a52 outputs=f649c4ff effects=903ea500 usage_notes=3ee0694e application_question=8ee0810f problem_ids=d1f725e5 ideal_ids=303df38e metric_ids=4bfe7959 implementations=f23cd1e5 interface_name=fa92f87a selected=f23cd1e5 authoritative_metric_id=4bfe7959 milestones_sentence=731c0252 -->
+<!-- esoi-base: name=daa94a79 approach=185406ab purpose=52214d9f description=0e09cd7a out_of_scope=6fd7a2b2 measures_of_success=d823e7b6 milestones=2fa2bd43 knowledge=93ec756e parameters=e6b22125 inputs=5fb78a52 outputs=634e7882 effects=903ea500 usage_notes=3ee0694e application_question=8ee0810f problem_ids=d1f725e5 ideal_ids=303df38e metric_ids=4bfe7959 implementations=f23cd1e5 interface_name=fa92f87a selected=f23cd1e5 authoritative_metric_id=4bfe7959 milestones_sentence=731c0252 -->
 
 > Chosen now: [Direct Then Ranked Knowledge](#select-knowledge-for-a-slotdirect_then_ranked) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -112,7 +112,9 @@
 - slots (the names of the parameters or inputs being asked about)
 - request (optionally, the words the items are ranked for)
 
-**Outputs:** selection (per place, the items picked, how many there were and whether they were included directly or ranked)
+**Outputs:**
+- selection (per place, the items picked, how many there were and whether they were included directly or ranked)
+- standards (the ideals and the assumption, perspective, theory and lesson items of an intent's ESOI records, as one list a prompt ranks for its request and cuts; esoi_standards in standards.py supplies it)
 
 **Effects:** None.
 

@@ -1,0 +1,998 @@
+[
+ {
+  "id": "t0-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The order ships Monday."
+   ],
+   "evidence": "The order ships Tuesday.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "ships Tuesday"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "ships Tuesday"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t0-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The order ships Monday."
+   ],
+   "evidence": "The order ships Tuesday.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "ships Tuesday"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "ships Tuesday"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t0-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The order ships Monday."
+   ],
+   "evidence": "The order ships Tuesday.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t0-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The order ships Monday."
+   ],
+   "evidence": "The order ships Tuesday.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"ships Tuesday\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t0-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The order ships Monday.",
+    "The weather was fine."
+   ],
+   "evidence": "The order ships Tuesday.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "ships Tuesday"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "ships Tuesday"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t1-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The fee is 40 credits."
+   ],
+   "evidence": "Apprentices pay 40 credits.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "pay 40 credits"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "pay 40 credits"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t1-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The fee is 40 credits."
+   ],
+   "evidence": "Apprentices pay 40 credits.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "pay 40 credits"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "pay 40 credits"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t1-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The fee is 40 credits."
+   ],
+   "evidence": "Apprentices pay 40 credits.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t1-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The fee is 40 credits."
+   ],
+   "evidence": "Apprentices pay 40 credits.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"pay 40 credits\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t1-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The fee is 40 credits.",
+    "The weather was fine."
+   ],
+   "evidence": "Apprentices pay 40 credits.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "pay 40 credits"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "pay 40 credits"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t2-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The ferry leaves at 07:15."
+   ],
+   "evidence": "The ferry leaves the north pier at 07:15.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "07:15"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "07:15"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t2-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The ferry leaves at 07:15."
+   ],
+   "evidence": "The ferry leaves the north pier at 07:15.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "07:15"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "07:15"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t2-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The ferry leaves at 07:15."
+   ],
+   "evidence": "The ferry leaves the north pier at 07:15.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t2-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The ferry leaves at 07:15."
+   ],
+   "evidence": "The ferry leaves the north pier at 07:15.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"07:15\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t2-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The ferry leaves at 07:15.",
+    "The weather was fine."
+   ],
+   "evidence": "The ferry leaves the north pier at 07:15.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "07:15"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "07:15"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t3-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "Dues are due in May."
+   ],
+   "evidence": "Full members pay each January.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "each January"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "each January"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t3-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "Dues are due in May."
+   ],
+   "evidence": "Full members pay each January.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "each January"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "each January"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t3-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "Dues are due in May."
+   ],
+   "evidence": "Full members pay each January.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t3-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "Dues are due in May."
+   ],
+   "evidence": "Full members pay each January.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"each January\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t3-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "Dues are due in May.",
+    "The weather was fine."
+   ],
+   "evidence": "Full members pay each January.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "each January"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "each January"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t4-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The lift carries 12 tonnes."
+   ],
+   "evidence": "The boat lift carries up to 12 tonnes.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "12 tonnes"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "12 tonnes"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t4-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The lift carries 12 tonnes."
+   ],
+   "evidence": "The boat lift carries up to 12 tonnes.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "12 tonnes"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "12 tonnes"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t4-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The lift carries 12 tonnes."
+   ],
+   "evidence": "The boat lift carries up to 12 tonnes.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t4-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The lift carries 12 tonnes."
+   ],
+   "evidence": "The boat lift carries up to 12 tonnes.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": true, \"quote\": \"12 tonnes\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t4-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The lift carries 12 tonnes.",
+    "The weather was fine."
+   ],
+   "evidence": "The boat lift carries up to 12 tonnes.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": true,
+        "quote": "12 tonnes"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": true,
+     "quote": "12 tonnes"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t5-one-verdict-is-read",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The shed is blue."
+   ],
+   "evidence": "The muster point is the green shed.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "green shed"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "green shed"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t5-a-number-outside-the-claims-is-dropped",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The shed is blue."
+   ],
+   "evidence": "The muster point is the green shed.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "green shed"
+       },
+       {
+        "n": 4,
+        "fails": true,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "green shed"
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t5-a-verdict-without-true-or-false-is-missing",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The shed is blue."
+   ],
+   "evidence": "The muster point is the green shed.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": "maybe"
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t5-a-reply-not-in-the-standard-shape-is-no-verdict",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The shed is blue."
+   ],
+   "evidence": "The muster point is the green shed.",
+   "reply": "{\"verdicts\": [{\"n\": 1, \"fails\": false, \"quote\": \"green shed\"}]}"
+  },
+  "expect": {
+   "value": {},
+   "calls": 1,
+   "prompt_ok": true
+  }
+ },
+ {
+  "id": "t5-two-claims-are-judged-each-on-its-own",
+  "kind": "judge",
+  "args": {
+   "task": "Check every figure, date and name in the reply.",
+   "claims": [
+    "The shed is blue.",
+    "The weather was fine."
+   ],
+   "evidence": "The muster point is the green shed.",
+   "reply": {
+    "values": {
+     "verdicts": {
+      "value": [
+       {
+        "n": 1,
+        "fails": false,
+        "quote": "green shed"
+       },
+       {
+        "n": 2,
+        "fails": false,
+        "quote": ""
+       }
+      ],
+      "certainty": "Decided"
+     }
+    }
+   }
+  },
+  "expect": {
+   "value": {
+    "0": {
+     "fails": false,
+     "quote": "green shed"
+    },
+    "1": {
+     "fails": false,
+     "quote": ""
+    }
+   },
+   "calls": 1,
+   "prompt_ok": true
+  }
+ }
+]

@@ -1,0 +1,141 @@
+{
+ "solution_id": "judge-a-claim-against-evidence",
+ "old_prompt": "Use ONLY the evidence below.\nTask: {instruction}\n\nStatements, each judged on its own:\n{statements}\n\nEvidence:\n{evidence}\n\nFor each numbered statement: does it fail the task? It fails only if it is of the kind the task is about and the evidence does not support it (or contradicts it). A statement of any other kind does not fail.\nReply with JSON only: {{\"verdicts\": [{{\"n\": <the statement's number>, \"fails\": true or false, \"quote\": \"<words copied exactly from the evidence that show it, or empty>\"}}]}}, one entry per statement. Do not use em dashes.",
+ "old_source": "decision_check/checks.py CONFIRM_PROMPT before 2026-12-21 (the confirmation step of the agreement check)",
+ "homes": [
+  {
+   "unit": 0,
+   "home": "knowledge",
+   "target": "k-judge-silence-is-not-support",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 1,
+   "home": "spec_field",
+   "target": "inputs.task",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 2,
+   "home": "spec_field",
+   "target": "inputs.claims",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 3,
+   "home": "spec_field",
+   "target": "inputs.claims",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 4,
+   "home": "spec_field",
+   "target": "inputs.evidence",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 5,
+   "home": "spec_field",
+   "target": "inputs.evidence",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 6,
+   "home": "spec_field",
+   "target": "application_question",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 7,
+   "home": "knowledge",
+   "target": "k-judge-claim-kind",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 8,
+   "home": "knowledge",
+   "target": "k-judge-claim-kind",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 9,
+   "home": "spec_field",
+   "target": "inputs.verdicts",
+   "reason": "the one home of this instruction"
+  },
+  {
+   "unit": 10,
+   "home": "response_format",
+   "target": "no_em_dash",
+   "reason": "the one home of this instruction"
+  }
+ ],
+ "digest": "95da4e54fc64",
+ "cases": [],
+ "comparison": {
+  "cases": 8,
+  "runs": 3,
+  "model": "the cheap tier through Model Plumbing (claude CLI)",
+  "measured": "the 8 reply cases of evaluation/decision_check through the agreement check end to end (findings, confirmation, repair); a case is right when every span it lists to remove is gone and every span to keep is there",
+  "old_mean": 1.0,
+  "new_mean": 0.9583,
+  "difference": -0.0417,
+  "ok": false,
+  "old_tokens_per_call": 218.4,
+  "new_tokens_per_call": 331.6,
+  "earlier_variants": [
+   {
+    "variant": "two lessons, longer slot phrases",
+    "new_mean": 1.0,
+    "tokens_per_call": 358.5
+   },
+   {
+    "variant": "one lesson, shorter slot phrases",
+    "new_mean": 0.9583,
+    "tokens_per_call": 313.3
+   }
+  ],
+  "per_case": [
+   {
+    "case": "reply-action-planned-not-claimed",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-clean",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-read-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-false-sent-claim",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-question-to-absent-person",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-question-to-present-person",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-true-claims-kept",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "reply-two-false-claims",
+    "old": 1.0,
+    "new": 0.6666666666666666
+   }
+  ]
+ }
+}

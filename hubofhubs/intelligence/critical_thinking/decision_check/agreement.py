@@ -15,7 +15,7 @@ from esoi import implementation
 from esoi import Lazy
 
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import (
-    ABSTAIN, ADJUDICATE_PROMPT, CONFIRM_PROMPT, CallPool, FINDINGS_PROMPT, PICK, REPAIR_PROMPT, REPLY, Calls, CheckBinding, View, Vote, as_binding,
+    ABSTAIN, ADJUDICATE_PROMPT, CallPool, FINDINGS_PROMPT, confirm_prompt, PICK, REPAIR_PROMPT, REPLY, Calls, CheckBinding, View, Vote, as_binding,
     known_block, numbered, parse_json, pick_view_prompt, quoted, read_pick, read_verdicts, remove_span, run_parallel, sentence_of, spent_view, options_listing)
 from hubofhubs.intelligence.critical_thinking.decision_check.mistakes import CONFIRMED_FAILURE, new_mistake
 from hubofhubs.intelligence.critical_thinking.decision_check.remainder import cohere, complete, figures, joined, units_of
@@ -143,7 +143,7 @@ class Arm:
         try:
             def confirm(view: View, idxs: List[int], times: int) -> None:
                 calls.limit += times      # confirmations run on top of the cap
-                prompt = CONFIRM_PROMPT.format(instruction=view.instruction, statements=numbered([grounded[i]["span"] for i in idxs]), evidence=view.evidence)
+                prompt = confirm_prompt(view.instruction, [grounded[i]["span"] for i in idxs], view.evidence)
                 for i in idxs:
                     waiting[i] = waiting.get(i, 0) + times
                     asked[i] = asked.get(i, 0) + times

@@ -11,6 +11,10 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from pathlib import Path
+
+from esoi import implementation
+
 ABSTAIN = "ABSTAIN"
 PICK, REPLY = "pick", "reply"
 
@@ -270,17 +274,35 @@ def read_merged_findings(data: Any, views: Sequence[View]) -> Optional[Dict[str,
     return out
 
 
-CONFIRM_PROMPT = """Use ONLY the evidence below.
-Task: {instruction}
+JUDGE_CLAIMS = "judge-a-claim-against-evidence"      # the prompt solution of the confirmation step (records: solutions.csv beside this file)
+RECORDS = Path(__file__).resolve().parent
 
-Statements, each judged on its own:
-{statements}
 
-Evidence:
-{evidence}
+def confirm_values(instruction: str, spans: Sequence[str], evidence: str, standards: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+    """The named data of a confirmation: the task, the spans numbered as the claims, the evidence and, when the caller has them, the standards."""
+    values: Dict[str, Any] = {"task": instruction, "claims": numbered(spans), "evidence": evidence}
+    if standards:
+        values["standards"] = list(standards)
+    return values
 
-For each numbered statement: does it fail the task? It fails only if it is of the kind the task is about and the evidence does not support it (or contradicts it). A statement of any other kind does not fail.
-Reply with JSON only: {{"verdicts": [{{"n": <the statement's number>, "fails": true or false, "quote": "<words copied exactly from the evidence that show it, or empty>"}}]}}, one entry per statement. Do not use em dashes."""
+
+def confirm_prompt(instruction: str, spans: Sequence[str], evidence: str, standards: Optional[Sequence[str]] = None) -> str:
+    """The confirmation prompt: formed from the record of Judge a claim against evidence by the Solution Prompts path, the spans numbered as the claims."""
+    from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+    from hubofhubs.world.model_plumbing.solution_prompts.render import render
+    return render(own_records(RECORDS), "judge-a-claim-against-evidence", confirm_values(instruction, spans, evidence, standards)).text
+
+
+@implementation(JUDGE_CLAIMS, "formed_prompt")
+class FormedJudge:
+    """Judges the claims through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def judge(self, task: str, claims: Sequence[str], evidence: str, ask: Callable[[str], str], standards: Optional[Sequence[str]] = None) -> Dict[int, Dict[str, Any]]:
+        from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+        from hubofhubs.world.model_plumbing.solution_prompts.render import render
+        shown = render(own_records(RECORDS), "judge-a-claim-against-evidence", confirm_values(task, claims, evidence, standards))
+        return read_verdicts(ask(shown.text), len(claims))
 
 
 def numbered(spans: Sequence[str]) -> str:
@@ -288,8 +310,11 @@ def numbered(spans: Sequence[str]) -> str:
 
 
 def read_verdicts(raw: Any, count: int) -> Dict[int, Dict[str, Any]]:
-    """The verdicts of one confirmation call, by statement index (0-based); a statement the reply gives no true/false for is missing, i.e. not answered."""
-    rows = parse_json(raw).get("verdicts")
+    """The verdicts of one confirmation call (the standard reply of Judge a claim against evidence), by statement index (0-based); a statement the reply gives no
+    true/false for is missing, i.e. not answered."""
+    found = parse_json(raw)
+    slot = (found.get("values") or {}).get("verdicts") if isinstance(found.get("values"), dict) else None
+    rows = slot.get("value") if isinstance(slot, dict) else None
     out: Dict[int, Dict[str, Any]] = {}
     for row in rows if isinstance(rows, list) else ():
         if not isinstance(row, dict) or not isinstance(row.get("fails"), bool):

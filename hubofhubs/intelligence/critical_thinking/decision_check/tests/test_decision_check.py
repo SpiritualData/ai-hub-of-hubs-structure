@@ -109,14 +109,19 @@ def reply_binding(**more):
     return CheckBinding(kind="reply", views=[View("claims", "Every claim is supported by the evidence read.", READS)], **more)
 
 
-CONFIRMING = "For each numbered statement"
+CONFIRMING = "Question: Does each claim fail the task on this evidence?"
 
 
 def verdicts(prompt, fails, quote=""):
     """A confirmation call's answer: the same verdict for every numbered statement it was shown."""
-    listed = prompt.split("Statements, each judged on its own:")[1].split("Evidence:")[0]
+    listed = prompt.split('<given name="claims">')[1].split("</given>")[0]
     count = len([line for line in listed.splitlines() if line.strip()[:1].isdigit()])
-    return json.dumps({"verdicts": [{"n": n, "fails": fails, "quote": quote} for n in range(1, count + 1)]})
+    return said([{"n": n, "fails": fails, "quote": quote} for n in range(1, count + 1)])
+
+
+def said(verdicts):
+    """The standard reply of Judge a claim against evidence."""
+    return json.dumps({"values": {"verdicts": {"value": verdicts, "certainty": "Decided"}}})
 
 
 def findings(*spans):
@@ -379,7 +384,7 @@ def test_the_third_confirmation_is_asked_only_on_a_split_and_spans_of_one_view_a
     draft = "One is wrong. Two holds."
     views = [View("v", "A statement must hold.", "x")]
     seen = Scripted(lambda prompt: json.dumps({"findings": [{"span": "One is wrong.", "quote": ""}, {"span": "Two holds.", "quote": ""}]}) if "List each part" in prompt
-                    else json.dumps({"verdicts": [{"n": 1, "fails": True}, {"n": 2, "fails": False}]}) if CONFIRMING in prompt
+                    else said([{"n": 1, "fails": True}, {"n": 2, "fails": False}]) if CONFIRMING in prompt
                     else json.dumps({"action": "remove", "text": ""}))
     got = arm().check(draft, CheckBinding(kind="reply", views=views, max_calls=6), seen)
     assert got["text"] == "Two holds." and got["calls"] == 4      # one view, two confirmations covering both spans, one repair

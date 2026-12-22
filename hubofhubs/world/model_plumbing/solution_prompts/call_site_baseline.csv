@@ -63,7 +63,6 @@ intelligence/mind/request_router/routing.py,route,plumbing.ask,2
 intelligence/mind/response_writer/writer.py,write,plumbing.ask,1
 intelligence/nervous_system/structure_watch/watch.py,watch,self.ask,1
 intelligence/subconscious/context_retriever/abstain.py,scores,provider.answer,1
-intelligence/subconscious/context_retriever/assemblers/bm25_store.py,_generate_queries,_provider.answer,1
 intelligence/subconscious/find_applicable_solution/applicability.py,answer,self.ask,1
 intelligence/subconscious/focus_context/judge.py,fast_ask.ask,engine.answer,1
 intelligence/subconscious/focus_context/judge.py,view,ask,1
