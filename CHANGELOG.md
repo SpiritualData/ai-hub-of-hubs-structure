@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-`signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. No change in behaviour.
+`signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. `in_turn` is public too: the first items taking one from each source in turn. No change in behaviour.
 
 ## 0.7.20 (2026-12-22)
 
