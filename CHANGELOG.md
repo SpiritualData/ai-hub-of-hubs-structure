@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**Drafting every input of an application.** Beside `elicit`: `input_facts` (what a model states of each input, never reading the answer), `known_values` (which words given elsewhere say which value) and `join_values` (one value by precedence, the rest as options; an amount, sign-in or verdict only when the person stated it).
+
 `signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. `in_turn` is public too: the first items taking one from each source in turn. No change in behaviour.
 
 ## 0.7.20 (2026-12-22)

@@ -438,6 +438,8 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.esoi_application.interface": (
         "CertaintyReading", "EsoiApplying", "RecordsSource",
     ),
+    "hubofhubs.intelligence.critical_thinking.esoi_application.application_drafts": (
+        "Candidate", "INPUT_KINDS", "ONLY_STATED_KINDS", "PRECEDENCE", "input_facts", "join_values", "known_values"),
     "hubofhubs.intelligence.critical_thinking.esoi_application.elicit": (
         "clarify_first", "elicit", "elicit_together", "interface_of", "open_to_experiment", "parameter_change", "safe_to_act", "use_record", "what_follows",
     ),
