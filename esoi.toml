@@ -569,6 +569,13 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
+# approach-choice: a design decision is rare and costly to get wrong, so its budget covers two raters on a balanced tier over four candidates and a check of each rule said to be broken (nine calls on
+# its first real decision). The weights are the library's defaults.
+[balance.approach_choice]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.10
+seconds_per_case = 120
+
 # ground-conversations-in-structure: every arm is free and offline (scripted or in-memory, no model call), so one case is worth at most a tenth of a cent and one second. Fixed before any arm was scored, like structure_watch.
 [balance.structure_in_conversation]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }

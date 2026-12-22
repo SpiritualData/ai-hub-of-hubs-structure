@@ -842,3 +842,5 @@ date,component,impl,cases,passed,dev,heldout,model_calls,tokens_in,tokens_out,co
 2026-12-21,group_cards,formed_prompt,7,7,7/7,0/0,0,0,0,0.0,0.0,1.0,885f2519,cdf2602c,,none,groups_passed=2/2; none_passed=5/5
 2026-12-21,judge_real_claims,formed_prompt,31,30,30/31,0/0,31,37186,14267,0.0077,84.1,0.9166,885f2519-dirty,40e6f4ee,,claude-haiku-5-5,facts_passed=20/20; acts_passed=6/7; standards_passed=4/4; wrong_holds=0; wrong_fails=1
 2026-12-21,judge_real_claims,hand_written,31,27,27/31,0/0,31,26862,8534,0.0047,57.8,0.8581,885f2519-dirty,40e6f4ee,,claude-haiku-5-5,facts_passed=19/20; acts_passed=6/7; standards_passed=2/4; wrong_holds=1; wrong_fails=3
+2026-12-21,approach_choice,forecast_choice,9,9,9/9,0/0,0,0,0,0.0,1.8,0.9997,5d02b26b-dirty,75b55828,,none,rate_passed=3/3; tie_passed=1/1; gate_passed=3/3; unread_passed=1/1; outcomes_passed=1/1
+2026-12-21,approach_choice,first_named,9,0,0/9,0/0,0,0,0,0.0,0.0,0.3,5d02b26b-dirty,75b55828,,none,rate_passed=0/3; tie_passed=0/1; gate_passed=0/3; unread_passed=0/1; outcomes_passed=0/1 | forced past unsolved failures: the baseline is meant to fail: it weighs nothing

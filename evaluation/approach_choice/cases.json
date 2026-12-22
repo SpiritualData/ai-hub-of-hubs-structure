@@ -1,0 +1,452 @@
+[
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Stated only",
+     "One view",
+     "Described"
+    ],
+    "One folder": [
+     "Shown",
+     "Converging",
+     "Running"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "One folder",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "rate-higher-wins",
+  "kind": "rate"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Running"
+    ],
+    "One folder": [
+     "Stated only",
+     "One view",
+     "Described"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "rate-higher-wins-named-second",
+  "kind": "rate"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     },
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Running"
+    ],
+    "One folder": [
+     "Stated only",
+     "One view",
+     "Described"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "rate-order-named-does-not-matter",
+  "kind": "rate"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Partly shown",
+     "Converging",
+     "Built"
+    ],
+    "One folder": [
+     "Partly shown",
+     "Some agreement",
+     "Built"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "tied"
+  },
+  "id": "tie-same-level",
+  "kind": "tie"
+ },
+ {
+  "args": {
+   "breaks": {
+    "Folder and board": {
+     "quote": "a copy is kept on a board",
+     "rule": 1
+    }
+   },
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Running"
+    ],
+    "One folder": [
+     "Stated only",
+     "One view",
+     "Described"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "One folder",
+   "out": [
+    "Folder and board"
+   ],
+   "settled_by": "forecast"
+  },
+  "id": "gate-a-break-is-out",
+  "kind": "gate"
+ },
+ {
+  "args": {
+   "breaks": {
+    "Folder and board": {
+     "quote": "kept in three places",
+     "rule": 1
+    }
+   },
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Running"
+    ],
+    "One folder": [
+     "Stated only",
+     "One view",
+     "Described"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "gate-a-made-up-quote-is-not",
+  "kind": "gate"
+ },
+ {
+  "args": {
+   "breaks": {
+    "Folder and board": {
+     "quote": "a copy is kept on a board",
+     "rule": 1
+    }
+   },
+   "confirms": false,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Running"
+    ],
+    "One folder": [
+     "Stated only",
+     "One view",
+     "Described"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "gate-an-unconfirmed-break-is-not",
+  "kind": "gate"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {},
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Stated only",
+     "One view",
+     "Described"
+    ],
+    "One folder": null
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "unread-is-never-chosen",
+  "kind": "unread"
+ },
+ {
+  "args": {
+   "breaks": {},
+   "confirms": true,
+   "decision": {
+    "candidates": [
+     {
+      "how": "Every note is a file in one folder.",
+      "name": "One folder"
+     },
+     {
+      "how": "Each note is a file, and a copy is kept on a board.",
+      "name": "Folder and board"
+     }
+    ],
+    "facts": [
+     "Twelve people write notes"
+    ],
+    "ideals": [
+     "A note is found again"
+    ],
+    "outcomes": {
+     "0.75": [
+      0,
+      16
+     ]
+    },
+    "question": "Where should notes live?",
+    "settled": [
+     "A note is kept in one place"
+    ]
+   },
+   "ratings": {
+    "Folder and board": [
+     "Shown",
+     "Converging",
+     "Nothing yet"
+    ],
+    "One folder": [
+     "Shown",
+     "Converging",
+     "Running"
+    ]
+   }
+  },
+  "expect": {
+   "chosen": "Folder and board",
+   "out": [],
+   "settled_by": "forecast"
+  },
+  "id": "outcomes-correct-a-level",
+  "kind": "outcomes"
+ }
+]

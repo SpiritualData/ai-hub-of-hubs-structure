@@ -308,6 +308,18 @@
    "usage_limit": "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit"
   }
  },
+ "choose-approaches-by-likelihood": {
+  "default": "forecast_choice",
+  "evidence": {
+   "detail": "no rival implementation was measured on the same cases",
+   "p": null,
+   "verdict": "UNMEASURED"
+  },
+  "modules": {
+   "first_named": "hubofhubs.intelligence.critical_thinking.approach_choice.forecast_choice",
+   "forecast_choice": "hubofhubs.intelligence.critical_thinking.approach_choice.forecast_choice"
+  }
+ },
  "choose-folder-files-to-show-first": {
   "default": "evidence_ranked",
   "evidence": {

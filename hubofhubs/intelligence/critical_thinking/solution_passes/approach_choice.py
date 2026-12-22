@@ -63,20 +63,22 @@ def normalised(name: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in name.casefold()).split())
 
 
+def propose_approaches(frame: str, requirements: Sequence[str], decide: Callable[[str], str], views: Sequence[str] = DEFAULT_VIEWS, width: int = 3) -> List[Dict[str, str]]:
+    """The distinct approaches the views propose, each ``{name, how, disadvantage}``: one call per view, a reply with no name or no how left out, one per normalised name."""
+    listed = "\n".join(f"- {r}" for r in requirements) or "- (none stated)"
+    jobs = [(lambda instruction=instruction: decide(PROPOSE_PROMPT.format(frame=frame, instruction=instruction, requirements=listed))) for instruction in views]
+    found: Dict[str, Dict[str, str]] = {}
+    for approach in filter(None, map(valid, run_parallel(jobs, width))):
+        found.setdefault(normalised(approach["name"]), approach)
+    return list(found.values())
+
+
 def choose_approach(frame: str, requirements: Sequence[str], decide: Callable[[str], str], views: Sequence[str] = DEFAULT_VIEWS,
                     width: int = 3) -> Dict[str, Any]:
     """``{"chosen": {name, how, disadvantage}, "alternatives": [the others], "calls": n, "reason": str}``; ``chosen`` is None when no view gave a valid approach."""
     listed = "\n".join(f"- {r}" for r in requirements) or "- (none stated)"
-    jobs = [(lambda instruction=instruction: decide(PROPOSE_PROMPT.format(frame=frame, instruction=instruction, requirements=listed))) for instruction in views]
-    replies = run_parallel(jobs, width)
-    calls = len(jobs)
-    found: List[Dict[str, str]] = []
-    seen = set()
-    for reply in replies:
-        approach = valid(reply)
-        if approach is not None and normalised(approach["name"]) not in seen:
-            seen.add(normalised(approach["name"]))
-            found.append(approach)
+    found = propose_approaches(frame, requirements, decide, views, width)
+    calls = len(views)
     if len(found) < 2:
         return {"chosen": found[0] if found else None, "alternatives": [], "calls": calls, "reason": ""}
     order = list(range(len(found)))
