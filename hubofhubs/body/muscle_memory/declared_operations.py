@@ -25,7 +25,8 @@ def documentation_for(operation: Mapping[str, Any], request: str = "", limit: in
     """The documents of ``operation`` a reader of ``request`` needs, never the whole catalogue of a large operation.
 
     An operation declares ``documentation`` as named documents, ``{"name", "text"}`` with an optional ``"always": True`` (every reader gets it) and an optional
-    ``"cues"`` (words people use when the document applies, ranked with its name and text). The ``always`` documents come first in the order declared; the rest
+    ``"cues"`` (words people use when the document applies; a document with cues is ranked on its name and cues alone, so a long text does not dilute them, and one
+    without is ranked on its name and text). The ``always`` documents come first in the order declared; the rest
     are ranked against ``request`` by TF-IDF cosine and those above ``FLOOR`` follow, best first, at most ``limit`` of them (the operation's own
     ``documentation_limit``, else ``DOCUMENT_LIMIT``, when ``limit`` is 0). A request that ranks none of them gets the first ``limit`` in the order declared, so
     an operation with a few documents hands them all and one with many never hands a reader the whole set. No model call."""
@@ -35,7 +36,7 @@ def documentation_for(operation: Mapping[str, Any], request: str = "", limit: in
     ranked = [document for document in documents if not document.get("always")]
     if not ranked:
         return always
-    texts = {str(n): " ".join(str(document.get(key, "")) for key in ("name", "cues", "text")) for n, document in enumerate(ranked)}
+    texts = {str(n): " ".join(str(document.get(key, "")) for key in (("name", "cues") if document.get("cues") else ("name", "text"))) for n, document in enumerate(ranked)}
     scores = similarity.closeness(request, texts) if str(request or "").strip() else {}
     best = sorted(((key, score) for key, score in scores.items() if score >= FLOOR), key=lambda pair: (-pair[1], int(pair[0])))[:max(cap, 0)]
     chosen = [ranked[int(key)] for key, _ in best] or ranked[:max(cap, 0)]

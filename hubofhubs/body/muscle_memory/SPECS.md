@@ -144,7 +144,7 @@
 
 ### answer-requests-with-practiced-operations:declared_operations
 
-<!-- esoi-base: name=69c0b38d description=4682cf11 advantages=b30ce2d1 disadvantages=7d37dab1 artifacts=5b061287 solution_id=2313808d -->
+<!-- esoi-base: name=69c0b38d description=d144605e advantages=b30ce2d1 disadvantages=7d37dab1 artifacts=5b061287 solution_id=2313808d -->
 
 **Name:** Declared Operations by Wording
 
