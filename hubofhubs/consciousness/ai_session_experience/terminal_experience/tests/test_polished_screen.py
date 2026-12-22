@@ -673,3 +673,35 @@ def test_every_text_colour_that_carries_information_reaches_4_5_to_1_in_each_sta
         return found
     found = run_app(build)
     assert {state: rows for state, rows in found.items() if rows} == {}
+
+
+# --- the sources panel (Alt+C): hidden until asked, one line per distinct source, readable in colour --------------------------------------------------
+
+def test_alt_c_opens_the_sources_the_ai_looked_at_and_closes_them():
+    async def build(app, pilot):
+        await pilot.press("alt+c")
+        await pilot.pause()
+        closed_when_empty = app.context_panel.display
+        app.set_context(["- Pricing tiers", "- Pricing tiers", "* Refund policy"])
+        await pilot.pause()
+        hidden_until_asked = app.context_panel.display
+        await pilot.press("alt+c")
+        await pilot.pause()
+        shown = (app.context_panel.display, app.context_panel.lines, app.context_panel.text().plain.splitlines()[0])
+        app.set_context(["- Pricing tiers"], relied=True)
+        await pilot.pause()
+        relied = app.context_panel.text().plain.splitlines()[0]
+        found = low_contrast(app)
+        await pilot.press("alt+c")
+        await pilot.pause()
+        return closed_when_empty, hidden_until_asked, shown, relied, found, app.context_panel.display
+    closed_when_empty, hidden_until_asked, shown, relied, found, closed_again = run_app(build)
+    assert closed_when_empty is False and hidden_until_asked is False
+    assert shown == (True, ["Pricing tiers", "Refund policy"], "Sources looked at (2)")
+    assert relied == "Sources it relied on (1)"
+    assert found == [] and closed_again is False
+
+
+def test_the_sources_key_is_offered_only_when_there_are_sources():
+    assert ("alt+c", "Sources") in text.key_hints(busy=False, asking=False, stopped=False, runs=0, detail=False, structure=False, sources=True)
+    assert all(key != "alt+c" for key, _ in text.key_hints(busy=False, asking=False, stopped=False, runs=0, detail=False, structure=False))

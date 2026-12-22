@@ -20,6 +20,7 @@ WORDS = {
     "polished.key.details": "Details",
     "polished.key.nextRun": "Next run",
     "polished.key.structure": "Structure",
+    "polished.key.context": "Sources",
     "polished.key.resume": "Resume",
     "polished.key.scroll": "Scroll",
     "polished.key.quit": "Quit",
@@ -53,6 +54,10 @@ WORDS = {
     "polished.work.detailPaused": "Scrolled back: PgDn to the end follows again",
     "polished.work.metrics": "Metric results",
     "polished.work.structureHidden": "Structure (Alt+T hides)",
+    # the sources the AI looked at or relied on (Alt+C)
+    "polished.context.lookedAt": "Sources looked at ({{count}})",
+    "polished.context.reliedOn": "Sources it relied on ({{count}})",
+    "polished.context.close": "Alt+C to close",
     # what the person typed while the AI worked
     "polished.note.echo": "You: {{text}}",
     "polished.note.pickedUp_one": "Your note was taken up.",

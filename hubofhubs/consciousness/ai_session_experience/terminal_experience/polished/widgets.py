@@ -2,7 +2,7 @@
 
 ``HangingText`` (a wrapped row starts under its words, not under its marker), ``TranscriptLog`` (follows the tail until the person scrolls away, and drag-to-select with copy),
 ``ActivityBar`` (one live row: dots, the clock once a wait passes three seconds, the status, the count of notes waiting), ``WorkPanel`` (the calm per-run block, click a run to open it),
-``DetailPanel`` (one run's full history with a follow toggle), ``KeyHints`` (the keys that do something now, whole hints only) and ``PromptBox`` (a multi-line prompt docked at the bottom
+``DetailPanel`` (one run's full history with a follow toggle), ``ContextPanel`` (the sources the AI looked at, Alt+C), ``KeyHints`` (the keys that do something now, whole hints only) and ``PromptBox`` (a multi-line prompt docked at the bottom
 that submits on Enter). They know no harness and no consumer: the app feeds them plain text.
 """
 from __future__ import annotations
@@ -414,6 +414,47 @@ class DetailPanel(VerticalScroll):
             self.call_after_refresh(self.scroll_end, animate=False)
 
 
+class ContextPanel(VerticalScroll):
+    """The sources the AI looked at for its answer, or relied on for its work, hidden until asked (Alt+C). It holds plain lines (one per source, a leading bullet is
+    dropped, repeats are shown once) and knows no run: the app hands it what a turn gathered."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.lines: List[str] = []
+        self.relied = False
+        self.display = False
+        self.body = Static(id="context-body")
+
+    def compose(self) -> ComposeResult:
+        yield self.body
+
+    @property
+    def has_lines(self) -> bool:
+        return bool(self.lines)
+
+    def load(self, lines: Sequence[str], relied: bool = False) -> None:
+        """Keep the sources without changing visibility."""
+        cleaned = [(line.strip()[1:].strip() if line.strip().startswith(("-", "*")) else line.strip()) for line in lines if line and line.strip()]
+        self.lines, self.relied = list(dict.fromkeys(cleaned)), relied
+        self.rerender()
+
+    def hide(self) -> None:
+        self.lines, self.relied, self.display = [], False, False
+        self.rerender()
+
+    def text(self) -> Text:
+        if not self.lines:
+            return Text("")
+        t = Text(no_wrap=False)
+        t.append(say("polished.context.reliedOn" if self.relied else "polished.context.lookedAt", count=len(self.lines)) + "\n", style=f"bold {GREEN}")
+        t.append("\n".join(f"  {line}" for line in self.lines) + "\n")
+        t.append("  " + say("polished.context.close"))
+        return t
+
+    def rerender(self) -> None:
+        self.body.update(self.text())
+
+
 class KeyHints(Static):
     """The one line of keys that do something right now, under the prompt: as many whole hints as fit, never a key cut in half."""
 
@@ -513,4 +554,4 @@ class PromptBox(TextArea):
         self.call_after_refresh(self.scroll_cursor_visible)
 
 
-__all__ = ["CYAN", "DIM", "GREEN", "MAGENTA", "RED", "YELLOW", "ActivityBar", "DetailPanel", "HangingText", "KeyHints", "PromptBox", "TranscriptLog", "WorkPanel", "hanging"]
+__all__ = ["CYAN", "DIM", "GREEN", "MAGENTA", "RED", "YELLOW", "ActivityBar", "ContextPanel", "DetailPanel", "HangingText", "KeyHints", "PromptBox", "TranscriptLog", "WorkPanel", "hanging"]

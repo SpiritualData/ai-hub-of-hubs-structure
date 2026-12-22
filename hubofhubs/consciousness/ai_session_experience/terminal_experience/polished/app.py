@@ -22,7 +22,7 @@ from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished 
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished import text as words_of
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.notices import NoticeFolder
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.widgets import (
-    CYAN, DIM, GREEN, MAGENTA, RED, YELLOW, ActivityBar, DetailPanel, KeyHints, PromptBox, TranscriptLog, WorkPanel, hanging)
+    CYAN, DIM, GREEN, MAGENTA, RED, YELLOW, ActivityBar, ContextPanel, DetailPanel, KeyHints, PromptBox, TranscriptLog, WorkPanel, hanging)
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.polished.words import say
 
 
@@ -114,6 +114,8 @@ class PolishedApp(App):
     #work { height: auto; max-height: 14; border-left: thick $warning 60%; padding: 0 1; margin: 0 1; color: $text-muted; overflow: hidden hidden; }
     #detail { height: 2fr; border-left: thick $warning 80%; border-top: dashed $warning 60%; padding: 0 1; margin: 0 1; color: $text-muted; scrollbar-size-vertical: 1; scrollbar-color: #5f87d7; scrollbar-background: #121212; }
     #detail-body { height: auto; }
+    #context { height: auto; max-height: 12; border-left: thick $success 60%; padding: 0 1; margin: 0 1; color: $text-muted; scrollbar-size-vertical: 1; }
+    #context-body { height: auto; }
     #bottom-bar { dock: bottom; height: auto; }
     #activity { height: 1; padding: 0 1; margin: 0 1; }
     #command-menu { height: auto; max-height: 14; margin: 0 1; border: none; background: $panel; display: none; }
@@ -132,6 +134,7 @@ class PolishedApp(App):
         Binding("alt+y", "copy_last", "Copy last reply"),      # not Ctrl+Y: the prompt's own binding for it (redo) answers first
         Binding("alt+d", "toggle_detail", "Details"),
         Binding("alt+t", "toggle_structure", "Structure"),
+        Binding("alt+c", "toggle_context", "Sources"),
         Binding("alt+k", "continue_stopped", "Resume"),
         Binding("tab", "tab", "Next run", priority=True),      # priority: the screen's own Tab (focus next) would otherwise answer first
         Binding("pageup", "scroll_up_or_run", "Scroll up", priority=True),
@@ -175,6 +178,7 @@ class PolishedApp(App):
         yield TranscriptLog(id="transcript", max_lines=20000, wrap=True, min_width=1, highlight=False, markup=False, auto_scroll=True)
         yield WorkPanel(id="work")
         yield DetailPanel(id="detail")
+        yield ContextPanel(id="context")
         with Vertical(id="bottom-bar"):
             yield ActivityBar(id="activity")
             yield OptionList(id="command-menu")
@@ -186,6 +190,7 @@ class PolishedApp(App):
         self.tlog = self.query_one("#transcript", TranscriptLog)
         self.work_panel = self.query_one("#work", WorkPanel)
         self.detail = self.query_one("#detail", DetailPanel)
+        self.context_panel = self.query_one("#context", ContextPanel)
         self.activity = self.query_one("#activity", ActivityBar)
         self.prompt_box = self.query_one("#prompt", PromptBox)
         self.activity.transcript = self.tlog
@@ -331,6 +336,20 @@ class PolishedApp(App):
     def action_toggle_detail(self) -> None:
         self.toggle_detail()
 
+    def set_context(self, lines: Sequence[str], relied: bool = False) -> None:
+        """Hand the panel the sources a turn looked at (``relied``: the worker itself flagged them as what it relied on). Any thread; the panel stays closed until Alt+C."""
+        self.post(self.load_context, list(lines), relied)
+
+    def load_context(self, lines: Sequence[str], relied: bool = False) -> None:
+        self.context_panel.load(lines, relied)
+        if not self.context_panel.has_lines:
+            self.context_panel.display = False
+        self.query_one("#keys", KeyHints).refresh()
+
+    def action_toggle_context(self) -> None:
+        if self.context_panel.has_lines:
+            self.context_panel.display = not self.context_panel.display
+
     def action_toggle_structure(self) -> None:
         if self.press is not None:
             self.press("tree")
@@ -419,7 +438,7 @@ class PolishedApp(App):
         """The keys worth showing now (see ``text.key_hints``)."""
         snap = self.snap
         return words_of.key_hints(busy=snap.busy, asking=snap.asking, stopped=snap.stopped, runs=len(snap.runs), detail=self.detail.display, structure=snap.structure,
-                                  agents=snap.agents_nav, inside=snap.inside)
+                                  agents=snap.agents_nav, inside=snap.inside, sources=self.context_panel.has_lines)
 
     # --- copy, stop, or ask twice to quit ---------------------------------------------------------------------------------------------
 

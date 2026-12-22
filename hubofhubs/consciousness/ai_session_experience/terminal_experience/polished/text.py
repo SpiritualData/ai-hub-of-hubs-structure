@@ -97,7 +97,8 @@ def header_text(view: SessionView, title: str = "", segments: Sequence[str] = ()
     return present.header(view, width, False, segments, title)
 
 
-def key_hints(*, busy: bool, asking: bool, stopped: bool, runs: int, detail: bool, structure: bool, agents: bool = False, inside: bool = False) -> List[Tuple[str, str]]:
+def key_hints(*, busy: bool, asking: bool, stopped: bool, runs: int, detail: bool, structure: bool, agents: bool = False, inside: bool = False,
+              sources: bool = False) -> List[Tuple[str, str]]:
     """The keys worth showing now, most useful first, only those that would do something: Esc only while the AI works, Tab only with more than one run, Ctrl+C only when idle."""
     hints: List[Tuple[str, str]] = []
     if asking:
@@ -117,6 +118,8 @@ def key_hints(*, busy: bool, asking: bool, stopped: bool, runs: int, detail: boo
         hints.append(("tab", say("polished.key.nextRun")))
     if structure:
         hints.append(("alt+t", say("polished.key.structure")))
+    if sources:
+        hints.append(("alt+c", say("polished.key.context")))
     hints.append(("pgup/pgdn", say("polished.key.scroll")))
     if not busy:
         hints.append(("ctrl+c", say("polished.key.quit")))
