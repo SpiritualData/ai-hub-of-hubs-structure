@@ -157,6 +157,8 @@ def judge_once(ask: Callable[[str], str], seed: str, purpose: str, candidates: S
             continue
         done.update(read_reply(applied["judgement"], left))
         done.setdefault("__applied__", []).extend(a["id"] for a in applied["assumptions_applied"] if a["id"] not in done.get("__applied__", []))
+    if all(i in done for i in wanted):
+        done.pop("__error__", None)          # a failed call that the next one made good is no failure of the judge
     return done
 
 

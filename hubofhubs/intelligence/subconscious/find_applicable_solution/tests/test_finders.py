@@ -100,3 +100,12 @@ def test_a_reply_that_cannot_be_read_is_asked_again_and_not_answered_from_what_w
     applicability.judge_once(lambda prompt: applied("not json"), "seed", "a purpose asked before", one, by_id)
     got = applicability.judge_once(lambda prompt: applied(judged_well if "could not be read" in prompt else "not json"), "seed", "a purpose asked before", one, by_id)
     assert got["search-specifications"]["likelihood"] == 1.0
+
+
+def test_a_failed_call_the_next_one_makes_good_does_not_fail_the_judge(tmp_path, monkeypatch):
+    """One reply in about ten without a judgement failed a whole match, though the second ask had judged every candidate."""
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
+    one = [next(e for e in ENTRIES if e["id"] == "search-specifications")]
+    replies = iter(["no judgement here", applied(reply(**{"search-specifications": (1.0, "")}))])
+    got = applicability.judge_once(lambda prompt: next(replies), "seed", "one that fails once", one, {e["id"]: e for e in ENTRIES})
+    assert "__error__" not in got and got["search-specifications"]["likelihood"] == 1.0
