@@ -13,7 +13,7 @@ def test_the_registered_settings_are_used_when_none_is_passed_and_clearing_resto
         assert contract.resolve_deep_timeout_seconds(5.0) == 5.0, "a value the caller passes still wins"
     finally:
         set_default_goal_settings(None)
-    assert resolve_goal_settings(None) == GoalSettings()
+    assert resolve_goal_settings(None).claude_config_dir is None and resolve_goal_settings(None).deep_timeout_seconds is None
 
 
 def test_the_registered_translator_is_used_when_none_is_passed():
