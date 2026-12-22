@@ -114,14 +114,14 @@ CONFIRMING = "Question: Does each claim fail the task on this evidence?"
 
 def verdicts(prompt, fails, quote=""):
     """A confirmation call's answer: the same verdict for every numbered statement it was shown."""
-    listed = prompt.split('<given name="claims">')[1].split("</given>")[0]
+    listed = prompt.split("<claims>")[1].split("</claims>")[0]
     count = len([line for line in listed.splitlines() if line.strip()[:1].isdigit()])
     return said([{"n": n, "fails": fails, "quote": quote} for n in range(1, count + 1)])
 
 
 def said(verdicts):
     """The standard reply of Judge a claim against evidence."""
-    return json.dumps({"values": {"verdicts": {"value": verdicts, "certainty": "Decided"}}})
+    return json.dumps({"verdicts": verdicts, "sureness": {"verdicts": "Decided"}})
 
 
 def findings(*spans):

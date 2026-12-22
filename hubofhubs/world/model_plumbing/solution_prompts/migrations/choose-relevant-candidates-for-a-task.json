@@ -40,17 +40,17 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "22a56a54cf08",
+ "digest": "8e3fe16a5ff1",
  "cases": [],
  "comparison": {
   "cases": 16,
   "runs": 3,
-  "old_mean": 0.9062,
+  "old_mean": 0.8958,
   "new_mean": 0.9375,
-  "difference": 0.0313,
+  "difference": 0.0417,
   "ok": true,
   "old_tokens_per_case": 575.4,
-  "new_tokens_per_case": 698.9,
+  "new_tokens_per_case": 872.3,
   "per_run": [
    [
     0.875,
@@ -61,7 +61,7 @@
     0.9375
    ],
    [
-    0.9062,
+    0.875,
     0.9375
    ]
   ],
@@ -93,7 +93,7 @@
    },
    {
     "case": "VEC-006",
-    "old": 1.0,
+    "old": 0.3333333333333333,
     "new": 1.0
    },
    {
@@ -103,7 +103,7 @@
    },
    {
     "case": "VEC-008",
-    "old": 0.8333333333333334,
+    "old": 1.0,
     "new": 1.0
    },
    {
@@ -118,7 +118,7 @@
    },
    {
     "case": "VEC-011",
-    "old": 0.6666666666666666,
+    "old": 1.0,
     "new": 1.0
    },
    {

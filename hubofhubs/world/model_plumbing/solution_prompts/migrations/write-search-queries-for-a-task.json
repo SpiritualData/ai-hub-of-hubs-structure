@@ -22,30 +22,18 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "21229100ca69",
+ "digest": "80a347c535d1",
  "cases": [],
  "comparison": {
   "cases": 15,
-  "runs": 6,
+  "runs": 3,
   "old_mean": 1.0,
   "new_mean": 1.0,
   "difference": 0.0,
   "ok": true,
   "old_tokens_per_case": 62.9,
-  "new_tokens_per_case": 212.5,
+  "new_tokens_per_case": 184.9,
   "per_run": [
-   [
-    1.0,
-    1.0
-   ],
-   [
-    1.0,
-    1.0
-   ],
-   [
-    1.0,
-    1.0
-   ],
    [
     1.0,
     1.0

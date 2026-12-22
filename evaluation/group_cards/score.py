@@ -22,7 +22,7 @@ def adapt(implementation, meter):
         groups = implementation().group(args["cards"], ask)
         out = {"groups": groups, "calls": len(sent)}
         if sent:
-            out["prompt_ok"] = sent[0].startswith("Question: Which of these topic cards describe the same concept?") and f'<given name="cards">{args["cards"]}</given>' in sent[0]
+            out["prompt_ok"] = sent[0].startswith("Question: Which of these topic cards describe the same concept?") and (f'<cards>{args["cards"]}</cards>' in sent[0] or f'<cards>\n{args["cards"]}\n</cards>' in sent[0])
         return out
     return run
 

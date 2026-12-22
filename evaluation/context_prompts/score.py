@@ -32,7 +32,7 @@ def adapt(implementation, meter):
         out = {"value": value, "calls": len(sent)}
         if sent and not args.get("raises"):
             task = args.get("task") or args["values"]["need"]
-            out["prompt_ok"] = sent[0].startswith(QUESTIONS[kind]) and task in sent[0] and "<given name=" in sent[0]
+            out["prompt_ok"] = sent[0].startswith(QUESTIONS[kind]) and task in sent[0] and ("<task>" in sent[0] or "<need>" in sent[0])
         return out
     return run
 

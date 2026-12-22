@@ -26,7 +26,7 @@ def test_the_application_question_is_first_and_every_slot_carries_its_phrase():
         assert phrase in text
     assert "Measures of success: A day count that fits the budget." in text and "- Trips too short: People pick a length" in text
     assert "- Length fits the budget: A trip lasts as long as the money allows." in text
-    assert "<given name=\"budget\">500</given>" in text and "Limitations" not in text and "Metric formula" not in text and "assumed-prices" in text
+    assert "<budget>500</budget>" in text and "Limitations" not in text and "Metric formula" not in text and "assumed-prices" in text
     assert "duplication" not in text and "a dependency that changes without notice" in text      # the tag's risk class is named in words
 
 
@@ -45,9 +45,9 @@ def test_parameters_are_asked_when_integrating_and_inputs_when_the_structure_exi
     assert render(r, SID, fills=INTEGRATING).slots == ("season",)
     existing = render(r, SID, {"budget": "500"}, fills=EXISTING)
     assert existing.slots == ("days", "place") and existing.optional_slots == ("place",) and existing.given == ("budget",)
-    schema = existing.schema["properties"]["values"]
-    assert sorted(schema["properties"]) == ["days", "place"] and schema["required"] == ["days"]
-    assert schema["properties"]["days"]["properties"]["certainty"]["enum"] == ["Open", "Guessing", "Between a few", "Leaning", "Decided"]
+    schema = existing.schema
+    assert sorted(schema["properties"]) == ["days", "place", "sureness"] and schema["required"] == ["days", "sureness"]
+    assert schema["properties"]["sureness"]["properties"]["days"]["enum"] == ["Open", "Guessing", "Between a few", "Leaning", "Decided"]
     with pytest.raises(PromptSolutionError):
         render(r, SID, {"budget": "1", "days": "2", "place": "x"})
     with pytest.raises(PromptSolutionError):
@@ -146,7 +146,7 @@ def test_a_slot_a_used_solution_declares_is_supplied_once_by_name_and_never_aske
         return {"budget": ["a", "b"], "place_notes": "x"}
     shown = render(records(), SID, {"days": "3"}, suppliers={"daily-prices": prices})
     assert calls == [("budget",)] and "budget" not in shown.slots and shown.slots == ("place",)
-    assert '<given name="budget" source="daily-prices">' in shown.text and {d.name: d.provenance for d in shown.data}["days"] == "given"
+    assert '<budget source="daily-prices">' in shown.text and {d.name: d.provenance for d in shown.data}["days"] == "given"
     assert {d.name: d.provenance for d in shown.data}["budget"] == "daily-prices"
 
     def failing(names, given):
@@ -214,10 +214,17 @@ def test_a_revision_keeps_what_it_was_given_and_asks_only_the_rest():
 
 def test_the_default_is_lean_and_a_recorded_fields_parameter_changes_it_for_one_solution():
     lean = render(records(), SID, {"budget": "500"})
-    assert lean.fields == LEAN_FIELDS and "Purpose" not in lean.text and "Measures of success" not in lean.text and "applying the solution" not in lean.text
-    assert "- days: the number of days to stay [you supply this]" in lean.text and "Outputs" not in lean.text and "Lesson" not in lean.text
+    assert lean.fields == LEAN_FIELDS and "Purpose:" not in lean.text and "Measures of success: A day count that fits the budget." in lean.text and "applying the solution" not in lean.text
+    assert "- days: the number of days to stay" in lean.text and "Fill:" not in lean.text and "<budget>500</budget>" in lean.text and "Outputs" not in lean.text and "Lesson" not in lean.text
     assert all(level in lean.text for level in ("Open", "Guessing", "Between a few", "Leaning", "Decided")) and "the person does not know" not in lean.text
     row = {"knowledge_id": "k-fields", "claim": "application_question, slots, purpose, certainty_levels", "kind": "override", "source": "chosen", "solution_ids": SID, "status": "active", "context": "parameter:fields"}
     recorded = render(records([row]), SID, {"budget": "500"})
     assert recorded.fields == ("application_question", "slots", "purpose", "certainty_levels") and "Purpose: Choose how many days" in recorded.text and "the person does not know" in recorded.text
-    assert render(records([row]), SID, {"budget": "500"}, fields=LEAN_FIELDS).fields == LEAN_FIELDS and lean.tokens < render(records(), SID, {"budget": "500"}, fields=FULL_FIELDS).tokens // 2
+    assert render(records([row]), SID, {"budget": "500"}, fields=LEAN_FIELDS).fields == LEAN_FIELDS and lean.tokens < render(records(), SID, {"budget": "500"}, fields=FULL_FIELDS).tokens
+
+
+def test_the_earlier_object_reply_reads_like_the_standard_pair():
+    shown = render(records(), SID, {"budget": "500"})
+    pair = parse(shown, json.dumps({"days": 3, "sureness": {"days": "Leaning"}}))
+    earlier = parse(shown, json.dumps({"values": {"days": {"value": 3, "certainty": "Leaning"}}}))
+    assert pair.ok and earlier.ok and pair.values == earlier.values == {"days": 3} and pair.certainty == earlier.certainty

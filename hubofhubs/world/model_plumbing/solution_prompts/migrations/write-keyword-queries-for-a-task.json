@@ -28,41 +28,29 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "4110f338ca42",
+ "digest": "532ea51d7325",
  "cases": [],
  "comparison": {
-  "cases": 16,
-  "runs": 6,
-  "old_mean": 0.9375,
-  "new_mean": 0.9271,
-  "difference": -0.0104,
+  "cases": 48,
+  "runs": 3,
+  "old_mean": 0.9792,
+  "new_mean": 0.9722,
+  "difference": -0.007,
   "ok": false,
-  "old_tokens_per_case": 81.4,
-  "new_tokens_per_case": 187.3,
+  "old_tokens_per_case": 81.3,
+  "new_tokens_per_case": 362.2,
   "per_run": [
    [
-    0.9375,
-    0.9375
+    0.9792,
+    0.9792
    ],
    [
-    0.9375,
-    0.9375
+    0.9792,
+    0.9792
    ],
    [
-    0.9375,
-    0.9375
-   ],
-   [
-    0.9375,
-    0.9375
-   ],
-   [
-    0.9375,
-    0.875
-   ],
-   [
-    0.9375,
-    0.9375
+    0.9792,
+    0.9583
    ]
   ],
   "per_case": [
@@ -79,7 +67,7 @@
    {
     "case": "VEC-003",
     "old": 1.0,
-    "new": 0.8333333333333334
+    "new": 1.0
    },
    {
     "case": "VEC-004",
@@ -143,6 +131,166 @@
    },
    {
     "case": "VEC-016",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-01",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-02",
+    "old": 1.0,
+    "new": 0.6666666666666666
+   },
+   {
+    "case": "MORE-03",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-04",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-05",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-06",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-07",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-08",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-09",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-10",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-11",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-12",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-13",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-14",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-15",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-16",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-17",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-18",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-19",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-20",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-21",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-22",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-23",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-24",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-25",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-26",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-27",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-28",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-29",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-30",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-31",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "MORE-32",
     "old": 1.0,
     "new": 1.0
    }

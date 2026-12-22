@@ -62,20 +62,23 @@ def check_one_render(records: Any, spec: Any, mode: str, budget: int) -> Tuple[L
     text = shown.text
     kind = PARAMETER if mode == forming.INTEGRATING else INPUT
     shown_slots = set(shown.slots) | set(shown.given)
-    missing = [f"{s.name}" for k in (PARAMETER, INPUT, "output") for s in spec.slots(k) if (s.name in shown_slots or "outputs" in shown.fields) and (s.name not in text or (s.what and s.what not in text))]
+    # every slot shown appears by name; a slot the model fills carries its phrase (a given slot's phrase is not restated in the lean form)
+    phrased = set(shown.slots) | ({s.name for k in (PARAMETER, INPUT) for s in spec.slots(k)} if {"parameters", "inputs"} & set(shown.fields) else set())
+    missing = [f"{s.name}" for k in (PARAMETER, INPUT, "output") for s in spec.slots(k) if (s.name in shown_slots or "outputs" in shown.fields)
+               and (s.name not in text or (s.what and (s.name in phrased or k == "output") and s.what not in text))]
     levels = forming.level_names()
     fields = {"purpose": spec.purpose, "approach": spec.approach, "measures_of_success": spec.field("measures_of_success")}
     absent = [n for n, v in fields.items() if v and n in shown.fields and v not in text]
     linked = one_liners_of(records, spec.row)
     absent += [f"{table}: {name}" for table in ("problems", "ideals") for name, line in linked[table] if table in shown.fields and line and f"- {name}: {line}" not in text]
-    schema_slots = sorted(shown.schema["properties"]["values"]["properties"])
+    schema_slots = sorted(set(shown.schema.get("properties", {})) - {forming.SURENESS})
     checks = [
         Check(tag + "renders", True),
         Check(tag + "question_first", bool(spec.application_question) and text.startswith(f"Question: {spec.application_question}"),
               "the application question is the first line" if spec.application_question else "the spec has no application question"),
         Check(tag + "spec_coverage", not missing and not absent, f"left out: {missing + absent}" if missing or absent else ""),
         Check(tag + "schema_covers_slots", schema_slots == sorted(shown.slots) and bool(shown.slots), f"schema {schema_slots}, asked {sorted(shown.slots)}"),
-        Check(tag + "certainty_levels", all(n in text for n in levels) and all(set(shown.schema["properties"]["values"]["properties"][s]["properties"]["certainty"]["enum"]) == set(levels)
+        Check(tag + "certainty_levels", all(n in text for n in levels) and all(set(shown.schema["properties"][forming.SURENESS]["properties"][s]["enum"]) == set(levels)
                                                                                 for s in shown.slots), "every level of the certainty scale is stated and allowed"),
         Check(tag + "no_em_dash", forming.EM_DASH not in text),
         Check(tag + "within_token_budget", shown.tokens <= budget, f"{shown.tokens} tokens against a budget of {budget}"),

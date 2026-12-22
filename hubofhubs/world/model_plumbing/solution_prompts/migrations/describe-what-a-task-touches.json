@@ -28,17 +28,17 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "36feeb6e4946",
+ "digest": "b831aee41c1b",
  "cases": [],
  "comparison": {
   "cases": 8,
   "runs": 3,
   "old_mean": 0.875,
-  "new_mean": 0.9583,
-  "difference": 0.0833,
+  "new_mean": 1.0,
+  "difference": 0.125,
   "ok": true,
   "old_tokens_per_case": 72.8,
-  "new_tokens_per_case": 203.8,
+  "new_tokens_per_case": 183.8,
   "per_run": [
    [
     0.875,
@@ -50,7 +50,7 @@
    ],
    [
     0.875,
-    0.875
+    1.0
    ]
   ],
   "per_case": [
@@ -87,7 +87,7 @@
    {
     "case": "rate-limit",
     "old": 0.0,
-    "new": 0.6666666666666666
+    "new": 1.0
    },
    {
     "case": "test-flake",

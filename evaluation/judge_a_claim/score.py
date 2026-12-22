@@ -22,7 +22,7 @@ def adapt(implementation, meter):
         value = implementation().judge(args["task"], args["claims"], args["evidence"], ask)
         out = {"value": {str(k): v for k, v in value.items()}, "calls": len(sent)}
         if sent:
-            out["prompt_ok"] = sent[0].startswith(QUESTION) and f'<given name="evidence">{args["evidence"]}</given>' in sent[0]
+            out["prompt_ok"] = sent[0].startswith(QUESTION) and f'<evidence>{args["evidence"]}</evidence>' in sent[0]
         return out
     return run
 

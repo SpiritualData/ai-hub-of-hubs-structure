@@ -80,3 +80,14 @@ class WorkerBriefing(typing.Protocol):
     of the lines it holds."""
 
     def render(self, part: str, values: Optional[Mapping[str, Any]] = None, options: Sequence[str] = ()) -> Any: ...
+
+
+@solution("form-a-compact-prompt-from-its-solution", kind="event", entry="run", example={"solution_id": "write-search-queries-for-a-task", "values": {"task": "find the ferry times", "count": 3}})
+@runtime_checkable
+class CompactPromptForming(typing.Protocol):
+    """Forms a prompt solution's prompt in the compact form (the question and its slots, without the connection one-liners and measures of success), for a call
+    where critical thinking is not the point and its own measurement shows the compact form holds quality; otherwise as Form a prompt from its solution."""
+
+    def render(self, solution_id: str, values: Optional[Mapping[str, Any]] = None, **options: Any) -> Any: ...
+
+    def run(self, solution_id: str, values: Optional[Mapping[str, Any]], ask: Callable[[str], str], **options: Any) -> Any: ...

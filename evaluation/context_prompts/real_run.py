@@ -9,7 +9,7 @@ through the subscription CLI (no key, no spend). The hand-written texts are the 
 - find-what-records-say-about-a-need: the ids cited over every window of the case (only ids shown in the window count) equal the labelled ones.
 
 Prints the paired comparison per solution; ``--record`` stores it in each ``migrations/<id>.json``.
-Run: python3 evaluation/context_prompts/real_run.py [--record] [--model claude-haiku] [--runs 3] [--only <solution id>]"""
+Run: python3 evaluation/context_prompts/real_run.py [--record] [--model claude-haiku] [--runs 3] [--only <solution id>] [--more]"""
 import json
 import math
 import os
@@ -100,7 +100,8 @@ def query_list(value):
 
 def search_suite(sid, find, emb):
     old = old_text(sid)
-    cases = [c for c in CASES["search"] if sid != "write-search-queries-for-a-task" or c["id"] not in UNREACHABLE_BY_MEANING]
+    pool = CASES["search"] + (CASES.get("search_more", []) if "--more" in sys.argv else [])      # --more: the 32 further labelled questions as well
+    cases = [c for c in pool if sid != "write-search-queries-for-a-task" or c["id"] not in UNREACHABLE_BY_MEANING]
     old_prompt = lambda c: old.replace("{num_queries}", str(COUNT)).replace("{task_text}", c["task"])
     new_prompt = lambda c: render(RECORDS, sid, {"task": c["task"], "count": COUNT}).text
 

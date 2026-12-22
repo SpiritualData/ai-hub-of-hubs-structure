@@ -274,5 +274,167 @@
     "collection:log:7"
    ]
   }
+ ],
+ "search_more": [
+  {
+   "id": "MORE-01",
+   "task": "Which radio channel does the skipper use if we break down mid crossing?",
+   "relevant": "ferry-breakdown"
+  },
+  {
+   "id": "MORE-02",
+   "task": "Where is the incident written down when the boat stalls?",
+   "relevant": "ferry-breakdown"
+  },
+  {
+   "id": "MORE-03",
+   "task": "What time is the evening boat to the island on a Tuesday?",
+   "relevant": "ferry-timetable"
+  },
+  {
+   "id": "MORE-04",
+   "task": "From which pier does the Saturday crossing go?",
+   "relevant": "ferry-timetable"
+  },
+  {
+   "id": "MORE-05",
+   "task": "How much does a guest boat pay to tie up for one night?",
+   "relevant": "dock-fees"
+  },
+  {
+   "id": "MORE-06",
+   "task": "How many free nights at the dock do members get?",
+   "relevant": "dock-fees"
+  },
+  {
+   "id": "MORE-07",
+   "task": "Where are the needles kept for fixing nets?",
+   "relevant": "net-mending"
+  },
+  {
+   "id": "MORE-08",
+   "task": "Which morning do we repair the nets?",
+   "relevant": "net-mending"
+  },
+  {
+   "id": "MORE-09",
+   "task": "Is the smoking shed open in the evening?",
+   "relevant": "smokehouse-safety"
+  },
+  {
+   "id": "MORE-10",
+   "task": "Where is the bucket of sand for a fire?",
+   "relevant": "smokehouse-safety"
+  },
+  {
+   "id": "MORE-11",
+   "task": "Which day is the new chart of high and low water put up?",
+   "relevant": "tide-tables"
+  },
+  {
+   "id": "MORE-12",
+   "task": "Why is the lower ramp flooded some weeks?",
+   "relevant": "tide-tables"
+  },
+  {
+   "id": "MORE-13",
+   "task": "How far ahead must I reserve the hoist to haul my boat out?",
+   "relevant": "boat-lift"
+  },
+  {
+   "id": "MORE-14",
+   "task": "Who do I ask to book lifting my boat out of the water?",
+   "relevant": "boat-lift"
+  },
+  {
+   "id": "MORE-15",
+   "task": "How much does an apprentice pay each year to the cooperative?",
+   "relevant": "member-dues"
+  },
+  {
+   "id": "MORE-16",
+   "task": "In which month are the yearly fees due?",
+   "relevant": "member-dues"
+  },
+  {
+   "id": "MORE-17",
+   "task": "Can I give my vote to someone else at the annual meeting?",
+   "relevant": "spring-assembly"
+  },
+  {
+   "id": "MORE-18",
+   "task": "Who chooses the treasurer?",
+   "relevant": "spring-assembly"
+  },
+  {
+   "id": "MORE-19",
+   "task": "How soon must top grade fish be put on ice?",
+   "relevant": "fish-pricing"
+  },
+  {
+   "id": "MORE-20",
+   "task": "Who puts up the cod price each day?",
+   "relevant": "fish-pricing"
+  },
+  {
+   "id": "MORE-21",
+   "task": "When is the compressor of the freezer serviced?",
+   "relevant": "ice-plant"
+  },
+  {
+   "id": "MORE-22",
+   "task": "Which breaker do I reset when the ice machine stops?",
+   "relevant": "ice-plant"
+  },
+  {
+   "id": "MORE-23",
+   "task": "When is the harbor office staffed by volunteers?",
+   "relevant": "volunteer-rota"
+  },
+  {
+   "id": "MORE-24",
+   "task": "How do I swap my shift at the office?",
+   "relevant": "volunteer-rota"
+  },
+  {
+   "id": "MORE-25",
+   "task": "How long is a found item kept before it is given away?",
+   "relevant": "lost-property"
+  },
+  {
+   "id": "MORE-26",
+   "task": "Where do unclaimed things end up?",
+   "relevant": "lost-property"
+  },
+  {
+   "id": "MORE-27",
+   "task": "Can I pay cash for diesel at the pier?",
+   "relevant": "fuel-dock"
+  },
+  {
+   "id": "MORE-28",
+   "task": "Until what time can I buy fuel?",
+   "relevant": "fuel-dock"
+  },
+  {
+   "id": "MORE-29",
+   "task": "What should I do with my lines when a gale is coming?",
+   "relevant": "storm-warning"
+  },
+  {
+   "id": "MORE-30",
+   "task": "Must small boats come back when the warning flag is up?",
+   "relevant": "storm-warning"
+  },
+  {
+   "id": "MORE-31",
+   "task": "How many seasons does a trainee fisher spend before full membership?",
+   "relevant": "apprentice-program"
+  },
+  {
+   "id": "MORE-32",
+   "task": "Who signs off a trainee's knots and navigation?",
+   "relevant": "apprentice-program"
+  }
  ]
 }

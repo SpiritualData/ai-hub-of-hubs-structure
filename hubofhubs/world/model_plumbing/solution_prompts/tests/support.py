@@ -32,4 +32,4 @@ def item(n, slot="", source="chosen by the author", solution="pick-a-trip-length
 
 
 def reply(**slots):
-    return json.dumps({"values": {k: {"value": v, "certainty": "Leaning"} for k, v in slots.items()}})
+    return json.dumps({**slots, "sureness": {k: "Leaning" for k in slots}})

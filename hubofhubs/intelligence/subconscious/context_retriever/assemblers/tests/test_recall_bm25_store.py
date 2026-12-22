@@ -79,11 +79,11 @@ def test_generated_queries_run_in_parallel_and_the_best_score_per_path_wins(stor
     class Provider:
         def answer(self, messages, model=None, **kwargs):
             asked.append(messages[-1]["content"])
-            return json.dumps({"values": {"queries": {"value": ["legacy_mode", "notes"], "certainty": "Decided"}}})
+            return json.dumps({"queries": ["legacy_mode", "notes"], "sureness": {"queries": "Decided"}})
 
     store = store_class(root=str(root), provider=Provider(), num_queries=2, skip_dirs=lambda path: {"mirror"})
     ctx = store.assemble("something else entirely")
-    assert len(asked) == 1 and '<given name="task">something else entirely</given>' in asked[0]
+    assert len(asked) == 1 and "<task>something else entirely</task>" in asked[0]
     assert set(ctx.card_ids) >= {"alpha.py", "beta.md"} and len(ctx.card_ids) == len(set(ctx.card_ids))
 
 
@@ -96,7 +96,7 @@ def test_the_query_prompt_is_formed_from_its_record(store_class, tmp_path):
             return ""
 
     store_class(root=str(corpus(tmp_path)), provider=Provider(), num_queries=3).assemble("find it")
-    assert seen[0].startswith("Question: Which keyword or phrase queries would a full-text search over source files need") and '<given name="count">3</given>' in seen[0]
+    assert seen[0].startswith("Question: Which keyword or phrase queries would a full-text search over source files need") and "<count>3</count>" in seen[0]
 
 
 def test_a_missing_library_raises_with_the_hubs_install_hint(monkeypatch, tmp_path):

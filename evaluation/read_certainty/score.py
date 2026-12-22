@@ -21,7 +21,7 @@ def adapt(implementation, meter):
         level = implementation().read(args["words"], ask)
         out = {"level": level, "calls": len(sent)}
         if sent:
-            out["prompt_ok"] = sent[0].startswith("Question: How sure does the person sound about their answer?") and f'<given name="words">{args["words"]}</given>' in sent[0]
+            out["prompt_ok"] = sent[0].startswith("Question: How sure does the person sound about their answer?") and f'<words>{args["words"]}</words>' in sent[0]
         return out
     return run
 

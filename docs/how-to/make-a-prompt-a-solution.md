@@ -8,9 +8,13 @@ prompt's wording lives in code.
    `specification-writing` knowledge by its id.
 2. **Form and ask.** `run_prompt(records, "<solution id>", {"words": "..."}, ask)` forms the prompt, calls `ask(prompt)` and returns the value and certainty of each slot.
    The model fills the inputs when the structure exists, or the parameters with `fills="parameters"` when a solution is newly integrated.
-3. **Choose the fields.** The default is lean: the question and each slot with its phrase. A longer prompt is a recorded choice, an `override` knowledge row with the
-   context `parameter:fields` that lists the fields (for example `application_question, slots, certainty_levels`). `FULL_FIELDS` adds purpose, approach, measures of
-   success and the one-liners of the problems and ideals. Keep the shortest prompt that holds its score.
+3. **Choose the fields.** The default carries the question, the measures of success, the one-liners of the connected problems and ideals, and each slot with its
+   phrase (the data in a tag named by its slot), then one reply line: the asked values and a `sureness` level each, in JSON. A solution changes this only by a
+   recorded row: `parameter:fields` lists its fields and settings (`-<section>` or `+<section>` for `certainty`, `json`, `data_note`, `no_em_dash`, `knowledge`,
+   `headings`, `given_phrases`, `field_definitions`; `cap:<slot>=<characters>`; `problems=<n>`), and `parameter:form` with the claim `compact` takes the compact
+   form (Form a compact prompt from its solution: no connection one-liners and no measures of success), written by `form_choice.choose_form` from the
+   solution's own paired measurement, never by hand. Keep the standard form for calls that judge, plan, review or decide. Each setting has a knowledge row
+   saying why.
 4. **Add knowledge.** A lesson is a knowledge row of the solution. Write `slot:<name>` in its `context` to give it to one slot. Up to three items per slot go in directly; more are
    ranked and cut to eight. Only knowledge for a slot being asked reaches a lean prompt.
 5. **Supply data by name.** A slot a used solution declares as an output is supplied by that solution (`suppliers=` maps its id to a callable) and never asked of the model.

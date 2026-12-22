@@ -122,7 +122,7 @@ def test_record_upserts_one_association_per_task_and_bounds_the_count():
 
 
 def said(slot, value):
-    return json.dumps({"values": {slot: {"value": value, "certainty": "Decided"}}})
+    return json.dumps({slot: value, "sureness": {slot: "Decided"}})
 
 
 def test_each_step_asks_the_prompt_formed_from_its_record_and_a_repeat_costs_no_call():
@@ -131,7 +131,7 @@ def test_each_step_asks_the_prompt_formed_from_its_record_and_a_repeat_costs_no_
     assembler = VectorContextAssembler(store, provider=provider, num_queries=2, excerpt=lambda task: task[:5])
     ctx = assembler.assemble("abcdefghij")
     assert provider.prompts[0].startswith("Question: Which short, diverse search queries would help retrieve the context this task needs?")
-    assert '<given name="task">abcde</given>' in provider.prompts[0] and '<given name="count">2</given>' in provider.prompts[0]
+    assert "<task>abcde</task>" in provider.prompts[0] and "<count>2</count>" in provider.prompts[0]
     assert provider.prompts[1].startswith("Question: Which of these candidates are genuinely relevant to the task?") and "[0] id=c1" in provider.prompts[1]
     assert ctx.card_ids == ["c1"]
     calls = len(provider.prompts)

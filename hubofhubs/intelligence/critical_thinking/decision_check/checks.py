@@ -312,9 +312,10 @@ def numbered(spans: Sequence[str]) -> str:
 def read_verdicts(raw: Any, count: int) -> Dict[int, Dict[str, Any]]:
     """The verdicts of one confirmation call (the standard reply of Judge a claim against evidence), by statement index (0-based); a statement the reply gives no
     true/false for is missing, i.e. not answered."""
+    from hubofhubs.world.model_plumbing.solution_prompts.render import entry_of
     found = parse_json(raw)
-    slot = (found.get("values") or {}).get("verdicts") if isinstance(found.get("values"), dict) else None
-    rows = slot.get("value") if isinstance(slot, dict) else None
+    entry = entry_of(found.get("values") if isinstance(found.get("values"), dict) else found, "verdicts")
+    rows = entry[0] if entry else None
     out: Dict[int, Dict[str, Any]] = {}
     for row in rows if isinstance(rows, list) else ():
         if not isinstance(row, dict) or not isinstance(row.get("fails"), bool):

@@ -33,6 +33,7 @@ from hubofhubs.world.model_plumbing.model import STEP_SELECT, answer_with_reason
 log = logging.getLogger(__name__)
 FIND = "find-what-records-say-about-a-need"      # the prompt solution of one sub-analysis (records: solutions.csv of Context Retriever)
 RECORDS = Path(__file__).resolve().parents[1]
+VOLATILE = ("group", "records")      # the slots that change from window to window: they go after the shared head
 
 STATUS_ANALYSED = "analysed"
 STATUS_CACHED = "cached"
@@ -178,10 +179,20 @@ def records_block(records: Sequence[Sequence[str]]) -> str:
 
 
 def find_in_records(values: Mapping[str, Any], ask: Callable[[str], str]) -> Any:
-    """One sub-analysis: the prompt formed from ``find-what-records-say-about-a-need``'s record with ``values``, asked through ``ask``, read in the standard shape."""
+    """One sub-analysis: the prompt formed from ``find-what-records-say-about-a-need``'s record with ``values``, asked through ``ask``, read in the standard shape.
+    The group and its records go last (``VOLATILE``), so the part every window of one need shares is a cacheable head."""
     from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
     from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
-    return run_prompt(own_records(RECORDS), "find-what-records-say-about-a-need", values, ask)
+    return run_prompt(own_records(RECORDS), "find-what-records-say-about-a-need", values, ask, volatile=VOLATILE)
+
+
+def find_with_layers(values: Mapping[str, Any], provider: Any, model: Optional[str]) -> Any:
+    """``find_in_records`` asked of ``provider`` with the prompt's layers, the shared head marked for the provider's prefix cache."""
+    from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+    from hubofhubs.world.model_plumbing.solution_prompts.render import parse, render
+    shown = render(own_records(RECORDS), "find-what-records-say-about-a-need", values, volatile=VOLATILE)
+    reply = answer_with_reasoning(provider, [{"role": "user", "content": shown.text}], model=model, reasoning="minimal", step=STEP_SELECT, layers=shown.layers())
+    return parse(shown, reply)
 
 
 @implementation(FIND, "formed_prompt")
@@ -213,8 +224,7 @@ class Digester:
         values = {"need": need, "background": background or "(none given)", "group": window.group.title, "records": records_block([(u.source_id, u.text) for u in window.units]),
                   "most_findings": self.caps["max_findings"], "finding_length": self.caps["finding_chars"]}
         try:
-            read = find_in_records(values, lambda prompt: answer_with_reasoning(self.provider, [{"role": "user", "content": prompt}], model=self.model,
-                                                                                 reasoning="minimal", step=STEP_SELECT))
+            read = find_with_layers(values, self.provider, self.model)
         except Exception as error:  # noqa: BLE001 - recorded on the group, never fails the call
             log.warning("digest_by_need: reading %s failed: %s", window.group.group_id, error)
             window.status, window.reason = STATUS_FAILED, clip(plain(error), 200) or type(error).__name__

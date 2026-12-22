@@ -21,6 +21,7 @@ DEFAULT_THRESHOLD = 3       # at or below this many items for a place, the items
 DEFAULT_LIMIT = 8           # the most items one place ever contributes to a prompt
 DEFAULT_BUDGET_TOKENS = 1500
 SLOT_PREFIX = "slot:"
+PARAMETER_PREFIX = "parameter:"
 NOT_KNOWLEDGE = ("override", "away", "review", "reviewed", "archived")      # kinds of row that are not knowledge a prompt carries (an override replaces a prompt section instead)
 WHOLE = ""                  # the place of an item that informs the whole solution
 
@@ -61,7 +62,8 @@ def items_for(records: Any, solution_id: str, kinds: Optional[Sequence[str]] = N
         ids = row.get("solution_ids") or ()
         ids = [s for s in str(ids).split(";") if s] if isinstance(ids, str) else list(ids)
         kind = str(row.get("kind") or "").strip()
-        if not wanted.intersection(ids) or str(row.get("status") or "active").strip() != "active" or kind in NOT_KNOWLEDGE or (kinds and kind not in kinds):
+        if not wanted.intersection(ids) or str(row.get("status") or "active").strip() != "active" or kind in NOT_KNOWLEDGE or (kinds and kind not in kinds) \
+                or str(row.get("context") or "").startswith(PARAMETER_PREFIX):      # a recorded setting of the prompt, not knowledge it carries
             continue
         place = slot_of(row)
         grouped.setdefault(place, []).append(Item(str(row.get("knowledge_id") or row.get("id") or key), " ".join(str(row.get("claim") or "").split()),
