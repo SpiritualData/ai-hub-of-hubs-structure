@@ -1,6 +1,7 @@
 """The presentation metric of Terminal Experience (evaluation/terminal_presentation): its records, weights, checks, the layer 2 harness and calibration set, and the
 baseline test (a deliberately broken arm must be caught). The screen-replay tests need the evaluation-only emulator pyte and are skipped without it."""
 import importlib
+import importlib.util
 import json
 import sys
 import tomllib
@@ -23,7 +24,10 @@ CHECKLIST_DIGEST = "29b08c726b8c"       # set when the checklist was frozen on 2
 
 
 def test_cases_are_the_ones_the_builder_writes():
-    build = importlib.import_module("build_cases")
+    # read by path under a name of its own: every evaluation component has a ``build_cases`` and whichever was imported first would answer to the bare name
+    spec = importlib.util.spec_from_file_location("terminal_presentation_build_cases", COMPONENT / "build_cases.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
     assert json.loads((COMPONENT / "cases.json").read_text()) == build.CASES
     assert len({c["id"] for c in build.CASES}) == len(build.CASES) >= 8
 

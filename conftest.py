@@ -27,3 +27,10 @@ def restore_registry():
     for key, (impls, replaced, interface, origin) in before.items():
         entry = selection.REGISTRY[key]
         entry.implementations, entry.replaced, entry.interface, entry.origin = dict(impls), set(replaced), interface, origin
+
+
+@pytest.fixture(autouse=True)
+def own_working_folder(tmp_path, monkeypatch):
+    """A test runs in a folder of its own: the whole-hub assembly opens its embedded vector store under ``.vector-store`` of the working folder, which one
+    process cannot open twice and which would otherwise be written into the repository."""
+    monkeypatch.chdir(tmp_path)

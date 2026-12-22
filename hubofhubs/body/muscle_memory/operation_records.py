@@ -9,7 +9,7 @@ for a missing value, with edited arguments), ``correct_operation`` (apply change
 A consumer declares, on an operation, beside ``steps``/``reply``/``template``:
 
 ``title``: what a person reads as the operation's name. ``fields``: the arguments a person may see and edit, each ``{"name", "label", "type" (text, date, time,
-number, boolean, quest, goal), "required", "default"}`` (when absent they are read from the request steps' arguments). ``question``: the operation's own question
+number, boolean, or a type the consumer declares for things picked from a list, such as a project), "required", "default"}`` (when absent they are read from the request steps' arguments). ``question``: the operation's own question
 when something is missing (``questions``: one for each field, joined for the fields still missing). ``will``: the sentence for "this is what I am about to do" (a ``{name}`` template). ``writes`` on a step marks a step that changes
 something (default: an operation that is not ``read_only`` has its last step as the writer). ``correct``: ``{"steps": [...], "changes": [names the steps can
 apply in place], "template": "..."}``; ``undo``: ``{"steps": [...], "template": "..."}``. A step in ``correct`` or ``undo`` is ``{"call", "arguments"}`` whose
@@ -32,15 +32,15 @@ DATA_VALUE = 200
 OPTIONS_LIMIT = 25
 CONFIDENCE = 0.8
 PLACEHOLDER = re.compile(r"\{([\w.]+)\}")
-FIELD_TYPES = ("text", "date", "time", "number", "boolean", "quest", "goal")
+FIELD_TYPES = ("text", "date", "time", "number", "boolean")      # any other declared type is a consumer's type of thing picked from a list (its options come from ``choices``)
 CORRECT_NAME = "correct_last_operation"
 UNDO_NAME = "undo_last_operation"
 STATES = ("done", "awaiting_approval", "asking", "corrected", "undone", "cancelled")
 
 CORRECT_EXAMPLES = (
-    "no, make it 3pm", "wrong quest, the newsletter one", "actually call it Draft intro", "no, I meant tomorrow", "change that to 10 in the morning",
-    "make that one 45 minutes long", "put it on the Spanish quest instead", "sorry, the title should be Call the plumber", "no, move it to Friday",
-    "that should be at noon", "not that quest, the fitness one", "rename it to Weekly review", "make it 4:30 instead")
+    "no, make it 3pm", "wrong project, the newsletter one", "actually call it Draft intro", "no, I meant tomorrow", "change that to 10 in the morning",
+    "make that one 45 minutes long", "put it on the Spanish project instead", "sorry, the title should be Call the plumber", "no, move it to Friday",
+    "that should be at noon", "not that project, the fitness one", "rename it to Weekly review", "make it 4:30 instead")
 UNDO_EXAMPLES = (
     "undo that", "never mind, remove it", "take that back", "cancel what you just did", "delete the one you just added", "I changed my mind, undo it",
     "revert that", "scratch that", "please undo the last thing", "remove what you just made", "no, forget it, take it away")
@@ -278,7 +278,7 @@ def can_undo(declared: Mapping[str, Any], record: Optional[Mapping[str, Any]] = 
 def practiced_view(record: Mapping[str, Any], show: Optional[Callable[[str, Any], Optional[str]]] = None,
                    choices: Optional[Callable[[str, Mapping[str, Any]], Sequence[Mapping[str, Any]]]] = None) -> Dict[str, Any]:
     """The object a person's screen is built from (the ``practiced`` field of a stored message): the operation, its state, each editable parameter with its raw
-    ``value``, the ``display`` a person reads, where it came from, the ``options`` of a quest or goal (at most 25), and whether it can be corrected or undone."""
+    ``value``, the ``display`` a person reads, where it came from, the ``options`` of a picked-from-a-list field (at most 25), and whether it can be corrected or undone."""
     declared = record.get("declared") or {}
     state = str(record.get("state") or "done")
     read = bool(declared.get("read_only"))
@@ -293,12 +293,12 @@ def practiced_view(record: Mapping[str, Any], show: Optional[Callable[[str, Any]
             entry = (record.get("arguments") or {}).get(name) or {}
             value = entry.get("value")
             kind = str(field.get("type") or "text")
-            kind = kind if kind in FIELD_TYPES else "text"
+            kind = kind if kind in FIELD_TYPES or choices is not None else "text"      # a type the consumer declares keeps its name when it supplies the options
             parameter: Dict[str, Any] = {
                 "name": name, "label": str(field.get("label") or humanize(name)), "type": kind, "value": value,
                 "display": "" if value in (None, "") else str(shown(name, value) or value), "required": bool(field.get("required", not read)),
                 "source": str(entry.get("source") or ("default" if value in (None, "") else "stated"))}
-            if kind in ("quest", "goal") and choices is not None:
+            if kind not in FIELD_TYPES and choices is not None:
                 try:
                     options = [{"value": str(o["value"]), "label": str(o["label"])} for o in (choices(name, field) or ()) if o.get("value") not in (None, "")][:OPTIONS_LIMIT]
                 except Exception:  # noqa: BLE001 -- no options is a plain field
@@ -529,7 +529,7 @@ def follow_up_operations() -> List[Dict[str, Any]]:
     (``last_operation``), with one small model call that says which arguments changed (or that it is an undo)."""
     return [
         {"name": CORRECT_NAME, "title": "Correct the last operation", "property": "follow_up", "read_only": False, "steps": [], "reply": "say",
-         "when": "the person corrects what was just done: a different time, day, title, quest or other detail of the operation just carried out, in a short follow-up",
+         "when": "the person corrects what was just done: a different time, day, title, project or other detail of the operation just carried out, in a short follow-up",
          "examples": list(CORRECT_EXAMPLES), "call": "answered from the record of the last operation", "parameters": {}, "response": "the corrected result",
          "follow_up": "correct"},
         {"name": UNDO_NAME, "title": "Undo the last operation", "property": "follow_up", "read_only": False, "steps": [], "reply": "say",

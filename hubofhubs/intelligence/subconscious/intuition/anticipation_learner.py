@@ -67,7 +67,7 @@ class AskFeatures:
     (10-14), 3=afternoon (14-17), 4=evening (17-21), 5=night (21-24). ``dow`` is
     ``datetime.weekday()`` (0=Monday .. 6=Sunday); ``is_weekend`` is Saturday/Sunday.
     ``keywords`` are the stopword-filtered tokens of the ask text; ``scope`` is the scope key the
-    features were extracted for (e.g. ``"conv:<id>"``, ``"quest:<id>"``, ``"global"``).
+    features were extracted for (e.g. ``"conv:<id>"``, ``"project:<id>"``, ``"global"``).
     """
     hour_bucket: int
     dow: int
@@ -122,11 +122,11 @@ class Prediction:
     # a tap should send this prediction's id (see ``Anticipator.observe(anticipated_id=...)``)
     # rather than rely on keyword matching the display text back to the prediction.
     display_text: str = ""
-    # The quest-kind scope keys active when this prediction was PLANNED (see the module
-    # docstring's SCOPE TAGS section and ``core.scope_tags``), e.g. ``["quest:x"]``. Empty means
-    # untagged (legacy data, or planned with no quest key in scope at all) -- always visible, per
+    # The project-kind scope keys active when this prediction was PLANNED (see the module
+    # docstring's SCOPE TAGS section and ``core.scope_tags``), e.g. ``["project:x"]``. Empty means
+    # untagged (legacy data, or planned with no project key in scope at all) -- always visible, per
     # the shared fence rule. Stamped by ``Anticipator.plan_next``; consulted by
-    # ``Anticipator.observe`` to fence a prediction out of a turn scoped to a different quest.
+    # ``Anticipator.observe`` to fence a prediction out of a turn scoped to a different project.
     scope_tags: List[str] = field(default_factory=list)
 
 
@@ -425,7 +425,7 @@ def match_actual(
 # the conversation just made obsolete), plus up to two brand-new follow-up asks. The PROMPT +
 # PARSER live here so both lanes share one shape; ``apply_refresh`` is the PURE application step
 # (no I/O) both lanes reuse and tests exercise directly. A consumer with a centralized prompt store
-# (e.g. quest-backend) supplies its OWN prompt string and still reuses ``parse_refresh_response`` +
+# (a host application) supplies its OWN prompt string and still reuses ``parse_refresh_response`` +
 # ``apply_refresh``.
 
 # Max novel follow-up predictions accepted from one refresh.

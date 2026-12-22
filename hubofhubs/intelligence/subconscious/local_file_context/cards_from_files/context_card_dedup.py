@@ -5,11 +5,13 @@ Split out of ``file_context_store.py`` by definition; that module re-exports eve
 from __future__ import annotations
 
 import logging
+import re
 
-import json
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Callable, Dict, List, Optional, Set
 
-from hubofhubs.body.internal_context.card_store.context_bootstrap_support import extract_json_array, jaccard, merge_card_group
+from esoi import implementation
+
+from hubofhubs.body.internal_context.card_store.context_bootstrap_support import jaccard, merge_card_group
 from hubofhubs.body.internal_context.card_store.context_card_ceilings import collapse_cards_by_file_set
 
 _log = logging.getLogger("hubofhubs.context")
@@ -23,16 +25,7 @@ _DEDUP_MIN_SHARED_KEYWORDS = 2
 _DEDUP_FALLBACK_JACCARD = 0.30
 
 
-# Prompt for stage 3: given a cluster of possibly-overlapping cards, ask the LLM which to merge.
-_DEDUP_PROMPT = """These topic cards may overlap. Decide which describe the same concept and \
-should be merged.
-
-{card_lines}
-
-Return a JSON array of arrays of 1-based card numbers to group together.
-Cards in the same inner array will be merged. Each card must appear exactly once.
-Example: [[1,2],[3]] merges cards 1+2, keeps 3 separate.
-Return ONLY the JSON array, no prose."""
+GROUP_CARDS = "group-overlapping-topic-cards"      # the prompt solution of the grouping (records: solutions.csv beside this file)
 
 
 class _UnionFind:
@@ -86,9 +79,12 @@ def _keyword_clusters(cards: List[Dict[str, Any]]) -> List[List[int]]:
 # Openers of an agent PREAMBLE: the instruction scaffolding a run is wrapped in, which is
 # identical across every run and says nothing about what any particular card is for.
 _PREAMBLE_OPENERS = (
-    "act as ", "you are ", "user's request", "quest outcome:", "scope:", "task:",
+    "act as ", "you are ", "user's request", "outcome:", "scope:", "task:",
     "system:", "role:", "context:", "instructions:",
 )
+
+
+_NAMED_OUTCOME = re.compile(r"^\w+ outcome:")      # a product's own name for the outcome heading ("<name> outcome:")
 
 
 def is_prompt_echo(summary: str) -> bool:
@@ -96,12 +92,12 @@ def is_prompt_echo(summary: str) -> bool:
 
     A card's summary is meant to say what the card is about. ``record()`` had nothing better to
     hand and used the first 200 characters of the task text, which for a persona run is pure
-    scaffolding: "Act as Batman. Quest outcome: ... Scope: ...". Every such card carries the same
+    scaffolding: "Act as Batman. Outcome: ... Scope: ...". Every such card carries the same
     words, so the field does no work at all -- it cannot distinguish two cards, and it cannot help
     retrieval pick between them.
     """
     head = (summary or "").strip().lower()
-    return any(head.startswith(opener) for opener in _PREAMBLE_OPENERS)
+    return any(head.startswith(opener) for opener in _PREAMBLE_OPENERS) or bool(_NAMED_OUTCOME.match(head))
 
 
 def first_substantive_line(text: Optional[str]) -> str:
@@ -130,20 +126,13 @@ def record_summary(task_text: str, outcome: Dict[str, Any], name: str = "") -> s
     return (name or "").strip()[:200]
 
 
-def _parse_groupings(raw: str, n_cards: int) -> Optional[List[List[int]]]:
-    """Parse an LLM dedup response into 0-based index groups, or None if invalid.
+def _valid_groupings(parsed: Any, n_cards: int) -> Optional[List[List[int]]]:
+    """Validate a parsed grouping into 0-based index groups, or None if invalid.
 
-    Expects a JSON array of arrays of 1-based card numbers covering each card exactly once.
-    Returns None (caller keeps the cluster unchanged) on any parse/validation failure — this is
-    what keeps a mocked provider that returns non-grouping JSON from corrupting the cards.
+    Expects a list of lists of 1-based card numbers covering each card exactly once.
+    Returns None (caller keeps the cluster unchanged) on any validation failure: this is
+    what keeps a reply that is not a grouping from corrupting the cards.
     """
-    payload = extract_json_array(raw or "")
-    if not payload:
-        return None
-    try:
-        parsed = json.loads(payload)
-    except (ValueError, TypeError):
-        return None
     if not isinstance(parsed, list) or not parsed:
         return None
     groups: List[List[int]] = []
@@ -167,26 +156,48 @@ def _parse_groupings(raw: str, n_cards: int) -> Optional[List[List[int]]]:
     return groups
 
 
+def card_lines_of(cluster: List[Dict[str, Any]]) -> str:
+    """The numbered lines of a cluster's cards, as the prompt gives them as data."""
+    return "\n".join(
+        'Card {n}: "{name}" — keywords: [{kws}] — {fc} files'.format(
+            n=i + 1, name=c.get("name", c.get("id", "")), kws=", ".join(str(k) for k in c.get("keywords", [])), fc=len(c.get("files", [])))
+        for i, c in enumerate(cluster))
+
+
+def groups_from_prompt(cards: str, n_cards: int, ask: Optional[Callable[[str], str]] = None, *, provider: Any = None, model: Any = None) -> Optional[List[List[int]]]:
+    """The groups of 0-based indexes one prompt formed from this solution's record names, or None when the reply is unreadable or invalid. Never raises.
+    The model is reached through ``ask`` (a prompt in, the reply text out) or, when none is given, through ``provider`` and ``model``."""
+    from pathlib import Path
+    from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
+    from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
+    try:
+        asking = ask or (lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=model))
+        read = run_prompt(own_records(Path(__file__).parent), "group-overlapping-topic-cards", {"cards": cards}, asking)
+        return _valid_groupings(read.values.get("groups"), n_cards)
+    except Exception:  # noqa: BLE001  an unreadable reply is no grouping
+        return None
+
+
+@implementation(GROUP_CARDS, "formed_prompt")
+class FormedPrompt:
+    """Groups the cards of a cluster through the Solution Prompts path with this solution's own record."""
+    REQUIRES = ()
+
+    def group(self, cards: str, ask: Optional[Callable[[str], str]] = None) -> Any:
+        if ask is None:
+            return None
+        return groups_from_prompt(cards, len([line for line in cards.splitlines() if line.startswith("Card ")]), ask)
+
+
 def _dedup_cluster_llm(cluster: List[Dict[str, Any]], provider, model) -> List[Dict[str, Any]]:
-    """Make ONE LLM call to decide merges within a candidate cluster. Never raises.
+    """Make ONE model call, formed from the grouping solution's record, to decide merges within a candidate cluster. Never raises.
 
     On any failure (no provider, bad response, parse failure) returns the cluster unchanged.
     """
     if provider is None or len(cluster) < 2:
         return cluster
     try:
-        card_lines = "\n".join(
-            'Card {n}: "{name}" — keywords: [{kws}] — {fc} files'.format(
-                n=i + 1,
-                name=c.get("name", c.get("id", "")),
-                kws=", ".join(str(k) for k in c.get("keywords", [])),
-                fc=len(c.get("files", [])),
-            )
-            for i, c in enumerate(cluster)
-        )
-        prompt = _DEDUP_PROMPT.format(card_lines=card_lines)
-        raw = provider.answer([{"role": "user", "content": prompt}], model=model)
-        groups = _parse_groupings(raw, len(cluster))
+        groups = groups_from_prompt(card_lines_of(cluster), len(cluster), provider=provider, model=model)
         if groups is None:
             return cluster
         return [merge_card_group([cluster[i] for i in g]) for g in groups]

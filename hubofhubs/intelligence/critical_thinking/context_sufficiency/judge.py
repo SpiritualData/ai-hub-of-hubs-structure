@@ -1,6 +1,6 @@
 """Scored Against a Line: the hub's implementation of Judge whether context is sufficient.
 
-The scoring is the consumer's: for each item of its interface it gives a scorer (a value in, a score from 0 to 100 out, as Quest's Concept AI domains for current state, preferences and
+The scoring is the consumer's: for each item of its interface it gives a scorer (a value in, a score from 0 to 100 out, as a consumer's own domains for current state, preferences and
 goal do, from categorical answers a model gives and weights fixed in code). This arm turns a score into a verdict and the score into the 0 to 1 number that orders what to ask first.
 The line is not a constant here: it is a parameter, fixed from labelled cases by ``line_from_cases`` (the lowest score at which the verdict agrees with the label as often as it can), and
 a scorer that states its own verdict (a mapping with ``sufficient``) is believed over a line. With neither a line nor a verdict the arm raises: an invented line would be a guess presented

@@ -17,7 +17,7 @@ from esoi.runtime.assemble_by_name.entry import Runner
 from hubofhubs.world.tools.deep import ProgressEvent
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.trace import progress_event, project
 from hubofhubs.self.assembler.availability import stand_ins
-from hubofhubs.self.assembler.resolution import HUB, process_environment
+from hubofhubs.self.assembler.resolution import HUB, process_environment, programs_on
 
 
 @dataclass(frozen=True)
@@ -54,7 +54,8 @@ def needs(target: str = "hub-of-hubs", *, arms: Optional[Mapping[str, str]] = No
     arms, _standing = stand_ins(HUB, env, arms, options, lock)
     env, sid, chosen = esoi_entry.prepare(HUB, target, env, arms)
     try:
-        esoi_entry.build_handle(HUB, sid, env, chosen, options, provided, lock)
+        with programs_on(env):
+            esoi_entry.build_handle(HUB, sid, env, chosen, options, provided, lock)
     except esoi_entry.Pending as pending:
         return tuple(pending.lines)
     return ()
@@ -69,7 +70,8 @@ class HubRunner(Runner):
         env = overrides.pop("environ", None)
         env = process_environment() if env is None else env
         arms, standing = stand_ins(HUB, env, overrides.pop("arms", None), overrides.get("options"), overrides.get("lock"))
-        got = super().__call__(target, input, environ=env, arms=arms, **overrides)
+        with programs_on(env):      # the programs a part looks for are the ones on the PATH of this environ, so environ={} starts none
+            got = super().__call__(target, input, environ=env, arms=arms, **overrides)
         return replace(got, stood_in=tuple(s.to_dict() for s in standing)) if standing and isinstance(got, Result) else got
 
 

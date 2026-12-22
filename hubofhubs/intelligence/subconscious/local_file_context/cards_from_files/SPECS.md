@@ -8,7 +8,7 @@
 
 ### hprob-files-without-cards
 
-<!-- esoi-base: name=3c26e91d description=25d54adf who_has_it=74f646ef significance=d5ac1724 impediment=2489d812 workarounds=94665a50 solution_ids=23515b21 ideal_ids=3b2d9513 parent_problem_ids=64e5f6f4 -->
+<!-- esoi-base: name=3c26e91d description=25d54adf who_has_it=74f646ef significance=d5ac1724 impediment=2489d812 workarounds=94665a50 solution_ids=7f411430 ideal_ids=3b2d9513 parent_problem_ids=64e5f6f4 -->
 
 **Name:** Files without cards
 
@@ -24,6 +24,7 @@
 
 **Solution ids:**
 - [propose-cards-from-files](#propose-cards-from-files) (Propose cards from files)
+- [group-overlapping-topic-cards](#group-overlapping-topic-cards) (Group overlapping topic cards)
 
 **Ideal ids:**
 - [hideal-cards-proportionate-and-current](../SPECS.md#hideal-cards-proportionate-and-current) (Proportionate, current cards)
@@ -106,7 +107,68 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+
+### group-overlapping-topic-cards
+
+<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=3518e773 out_of_scope=a8eb20c4 measures_of_success=25dec5e2 milestones=a63add4e parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=544d76d0 implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=544d76d0 milestones_sentence=7181ff28 specializes=2b58f6fd -->
+
+> Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected).
+
+**Name:** Group overlapping topic cards
+
+**Approach:** Give the model the numbered cards of one candidate cluster as data and have it fill one input: the groups of card numbers that describe the same concept, each card in exactly one group.
+
+**Purpose:** Decide which topic cards of a candidate cluster describe one concept, so they can be merged into one card.
+
+**Description:** A prompt solution that specializes the core. The cards are given as numbered lines; the model supplies the groups with its own certainty; the code checks that every card is in exactly one group and merges each group, and keeps the cluster unchanged when the reply is unreadable or invalid.
+
+**Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
+
+**Measures of success:** The prompt passes every check of Rate a prompt solution and groups the same cards as the hand-written prompt it replaced on the same replies.
+
+**Milestones:**
+- cards-grouped-through-the-core [metric=metric-group-cards@tier-2]
+  - **Sentence:** The groups a model names are used only when they cover every card exactly once, and the cluster stays as it was otherwise (metric-group-cards).
+
+**Parameters:** None.
+
+**Inputs:**
+- cards (the numbered cards of one candidate cluster, each with its name, keywords and file count, as data to read)
+- groups (the 1-based card numbers to merge: a list of lists, each card in exactly one list; a card that stands alone is a list of one)
+
+**Outputs:** merged_cards (the cluster after each group of card numbers is merged into one card)
+
+**Effects:** None.
+
+**Usage notes:** `dedup_topic_cards` calls it once per candidate cluster; an unreadable reply or groups that do not cover every card exactly once leave the cluster unchanged.
+
+**Application question:** Which of these topic cards describe the same concept?
+
+**Problem ids:**
+- [hprob-files-without-cards](#hprob-files-without-cards) (Files without cards)
+- [hprob-prompts-written-by-hand](../../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Metric ids:**
+- [metric-group-cards](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
+
+**Implementations:**
+- [formed_prompt](#group-overlapping-topic-cardsformed_prompt) (Formed Prompt)
+
+**Interface name:** CardGrouping
+
+**Selected:** [formed_prompt](#group-overlapping-topic-cardsformed_prompt) (Formed Prompt)
+
+**Authoritative metric id:** [metric-group-cards](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
+
+**Specializes:** form-a-prompt-from-its-solution
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
 ## Implementations
 
@@ -246,6 +308,28 @@
 
 > Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
 
+### group-overlapping-topic-cards:formed_prompt
+
+<!-- esoi-base: name=47590202 description=855696d1 advantages=e3bbcc69 disadvantages=2e151fd7 artifacts=52c289b8 solution_id=7b8cddec uses_solution_ids=2b58f6fd -->
+
+**Name:** Formed Prompt
+
+**Description:** The prompt is formed from this solution's own row by the core, with the numbered cards given and the groups asked.
+
+**Advantages:** The wording of the question lives in the record, not in code.
+
+**Disadvantages:** The reply is read in the standard shape, so a model that answers a bare array is not read.
+
+**Artifacts:**
+- [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/context_card_dedup.py](context_card_dedup.py)
+
+**Solution id:** [group-overlapping-topic-cards](#group-overlapping-topic-cards) (Group overlapping topic cards)
+
+**Uses solution ids:**
+- [form-a-prompt-from-its-solution](../../../../world/model_plumbing/solution_prompts/SPECS.md#form-a-prompt-from-its-solution) (Form a prompt from its solution)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
 ## Metrics
 
 ### Metric for Propose cards from files
@@ -299,3 +383,49 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Group overlapping topic cards
+
+<!-- esoi-base: name=92ccd462 purpose=766c23a5 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=7b8cddec measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=57a07f80 parent_metric_ids=60c77db8 -->
+
+**Metric id:** metric-group-cards · **Measures:** [group-overlapping-topic-cards](#group-overlapping-topic-cards)
+
+**Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+> - **measurement-harness** ([measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
+
+**Name:** Overlapping cards are grouped
+
+**Purpose:** The prompt of Group overlapping topic cards, rated by Rate a prompt solution, and the behaviour of reading groups from a scripted reply in the written cases: only a grouping that covers every card exactly once is used. Cannot see: how a real model groups real cards.
+
+**Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **When:** a new alternative is described: rate its specification before it is built
+- offline [real=no | gate=all-pass | tier=2]
+  - **When:** the arm exists: written cases with no model call
+- one [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **When:** the offline cases pass: one real prompt runs on the subscription and the replies are read
+
+**Solution ids:**
+- [group-overlapping-topic-cards](#group-overlapping-topic-cards) (Group overlapping topic cards)
+
+**Measuring solution ids:**
+- [scripted-check](../../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+- [measurement-harness](../../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)
+
+**Ideal ids:**
+- [hideal-every-prompt-is-a-solution](../../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution) (Every prompt is a solution)
+
+**Command:** esoi run group_cards --impl formed_prompt
+
+**Parent metric ids:**
+- [metric-form-a-prompt](../../../../world/model_plumbing/solution_prompts/SPECS.md#metric-for-form-a-prompt-from-its-solution)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Expiration:** text` to fill one): Expiration, Parameters.

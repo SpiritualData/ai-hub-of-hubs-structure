@@ -12,7 +12,7 @@ PLACEHOLDERS = (TEXT, NAME, LINK, WHEN, AMOUNT)
 MINIMUM_WORDS = 3
 
 #: A capitalised word that is not a name: pronouns and openers, and the names of tools that say WHICH kind of thing is asked about (so they are kept).
-STOPLIST = frozenset("""i i'm i'll i've i'd quest quests ai ok okay please hey hi hello thanks thank yes no and or but if so then also now just
+STOPLIST = frozenset("""i i'm i'll i've i'd ai ok okay please hey hi hello thanks thank yes no and or but if so then also now just
 google gmail calendar drive docs sheets slides slack notion zoom github youtube linkedin whatsapp discord stripe""".split())
 
 #: Private-use characters stand in for the placeholders while the steps run, so no later step reads inside one (this is what makes masking idempotent).

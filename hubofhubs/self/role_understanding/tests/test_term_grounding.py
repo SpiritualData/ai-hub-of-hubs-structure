@@ -46,7 +46,7 @@ def test_a_name_in_a_repository_beside_the_work_is_found_in_the_files_with_its_p
 
 
 def test_a_name_nothing_defines_is_not_grounded_and_the_view_says_not_to_guess(tmp_path):
-    got = ground_terms("What does WVTQ stand for?", str(make_tree(tmp_path)))
+    got = ground_terms("What does WVTQ stand for?", str(make_tree(tmp_path)), levels_up=0)      # the search climbs folders above the tree: in a shared temporary folder that is never exhausted
     assert got[0]["grounded"] is False and ungrounded(got) == ["WVTQ"]
     assert "Do not guess" in term_lines(got)[0]
 

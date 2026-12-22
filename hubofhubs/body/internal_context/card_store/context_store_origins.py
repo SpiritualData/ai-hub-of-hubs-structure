@@ -193,7 +193,7 @@ class OriginsMixin:
         """The ONE place this store persists a card: stamp the writer origin, ask the card limit, write.
 
         The limit's answer is final for a new derived card; a card already stored, and every learned
-        or quest card, is let through (see ``card_limit``). The repository refuses an id that may
+        or work-item card, is let through (see ``card_limit``). The repository refuses an id that may
         never be stored (``card_origin.card_id_problem``) on its own.
 
         ``victims`` are the cold cards that may move out to make room, chosen by the caller BEFORE it took the

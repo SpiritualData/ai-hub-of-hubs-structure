@@ -35,8 +35,8 @@ _log = logging.getLogger("hubofhubs.context")
 def card_seed_key(card_id: str, card: Dict[str, Any]) -> Tuple[int, float, int, str]:
     """Sort key ranking which cards are worth EMBEDDING first (smallest key first). No I/O.
 
-    Managed cards (one per quest, rebuilt from the consumer's own source of truth) come first: they
-    are what a quest turn is grounded in, they are few, and they carry no timestamps of their own,
+    Managed cards (one per work item, rebuilt from the consumer's own source of truth) come first: they
+    are what a turn on a work item is grounded in, they are few, and they carry no timestamps of their own,
     so ranking them by recency alone would put them last. Then cards that earned their place by
     being used (``usage_count``), then the rest. Within each group the card used, learned or
     changed most recently comes first (``card_origin.last_touched``), then the more used, then the id, so
@@ -183,8 +183,8 @@ class CardsMixin:
         """Store ``card`` whole under ``card_id`` (create or replace). True on success. Never raises.
 
         The write seam for a consumer that DERIVES a card from its own source of truth and owns it
-        outright (``managed_by``), e.g. one card per locally synced quest, rebuilt from that
-        folder's sync file (``runner/quest_folder_index.sync_quest_cards``). Learned cards go
+        outright (``managed_by``), e.g. one card per locally synced work item, rebuilt from that
+        folder's sync file (``the consumer's folder-sync function``). Learned cards go
         through ``record``/``update_card`` instead, which merge rather than replace.
         """
         try:
@@ -310,7 +310,7 @@ class CardsMixin:
 
         ``scope_tags`` (see ``core/scope_tags.py``), when given, are UNIONED onto the card's existing
         ``scope_tags`` -- a pure addition, so it is safe even for a managed card (nothing is ever
-        removed): a card touched from a turn scoped to a new quest becomes visible to that quest too.
+        removed): a card touched from a turn scoped to a new scope becomes visible to that scope too.
         """
         # A vector point id (``card:<id>``) names the card it stands for. Written under its own name
         # it would be a second card, next to the one the edit was meant for. Only this store's own
@@ -558,7 +558,7 @@ class CardsMixin:
             card["content"] = trim_content_by_recency(existing_content)
 
         # SCOPE TAGS (see core/scope_tags.py): a turn's outcome may carry ``scope_tags`` (derived by
-        # the orchestrator from the quest(s) it is scoped to). UNION them onto the card's own
+        # the orchestrator from the scope(s) it is scoped to). UNION them onto the card's own
         # scope_tags rather than overwrite, so a card touched from two different quests becomes
         # visible to both -- never removes a tag a card already had, so this is safe even for a
         # consumer-managed card (managed_fields/managed_items above are about content, not tags).

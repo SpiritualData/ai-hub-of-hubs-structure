@@ -86,6 +86,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import threading
 
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence
@@ -140,6 +141,24 @@ def point_id(item_id: Any, scope_digest: Optional[str]) -> int:
     """
     ns = f"{scope_digest}|{item_id}" if scope_digest else str(item_id)
     return int(hashlib.sha256(ns.encode()).hexdigest()[:15], 16)
+
+
+_EMBEDDED_CLIENTS: Dict[str, Any] = {}
+_EMBEDDED_LOCK = threading.Lock()
+
+
+def embedded_client(path: str, factory: Any) -> Any:
+    """The embedded Qdrant client of ``path``, opened once per process and shared by every store on that folder (the client holds the folder's lock for as long as it lives)."""
+    with _EMBEDDED_LOCK:
+        held = _EMBEDDED_CLIENTS.get(path)
+        if held is not None:
+            try:
+                held.get_collections()      # a client its owner closed is not shared: the folder is opened again
+            except Exception:  # noqa: BLE001
+                held = None
+        if held is None:
+            held = _EMBEDDED_CLIENTS[path] = factory(path=path)
+        return held
 
 
 @dataclass(frozen=True)
@@ -268,9 +287,9 @@ class QdrantVectorStore(VectorStoreBase):
             self.path = None
         else:
             _path = path or default_path
-            self._client = QdrantClient(path=_path)
-            self._server_mode = False
             self.path = os.path.realpath(_path)
+            self._client = embedded_client(self.path, QdrantClient)      # one embedded client per folder in a process: a second one on the same folder is refused by the first's lock
+            self._server_mode = False
 
         # Resolve the document embedder (used by upsert/sync).
         if embedder is not None:

@@ -331,6 +331,7 @@ NAMES = {
     "hubofhubs.intelligence.subconscious.local_file_context.interface": (
         "LocalFileContexting",
     ),
+    "hubofhubs.consciousness.ai_session_experience.terminal_experience.render": ("render",),      # the function, imported from its own module: the package also holds a submodule of that name
     "hubofhubs.consciousness.ai_session_experience.terminal_experience": (
         "Block", "TerminalState", "answer_ask", "close_ask", "continue_message", "fold_ask", "settle", "toggle_trail", "toggle_updates",
         "unfold_ask",
@@ -1255,8 +1256,9 @@ RENAMED = {
     "ordered_ids": "hubofhubs.consciousness.prioritization.types:ids_of",
 }
 
-LOCATIONS = {**{name: f"{module}:{name}" for module, defined in NAMES.items() for name in defined},
-             **{module.rsplit(".", 1)[-1]: module for module in MODULES}, **RENAMED}
+# A module is public under its last word, but a name a module defines wins over a module of that word (``render`` is the function, not the module beside it).
+LOCATIONS = {**{module.rsplit(".", 1)[-1]: module for module in MODULES},
+             **{name: f"{module}:{name}" for module, defined in NAMES.items() for name in defined}, **RENAMED}
 
 FRONT_DOOR = ("run", "assemble", "needs", "Binding", "AssemblyConfig", "AssemblyError", "Assembly", "Result", "assembler", "choice",
               "evaluate", "evaluate_seats", "check", "metrics", "names", "register", "resolve")

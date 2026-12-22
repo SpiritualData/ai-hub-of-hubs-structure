@@ -3,7 +3,7 @@ solution. A solution's Application Question asks for the values of its Parameter
 fills what a stated default or earlier knowledge covers, drafts nothing silently, and asks only for what is still missing, in the question's own words.
 It belongs to ESOI Application (the solution that carries a specification into use), as a function beside the arm and not as a method of the seat, so a
 second caller (a practiced operation with a missing argument) can pass its own interface. Standard library only: no ESOI file, no model of its own; the
-one model call is the ``ask`` the caller hands in. The per-use record of an answer (``use_record``) is stored by the consumer with its task, quest or
+one model call is the ``ask`` the caller hands in. The per-use record of an answer (``use_record``) is stored by the consumer with its task, project or
 request, never in a solutions.csv.
 
 Three things beyond presence (design 12 of the applied-solution design): a ``sufficient(item, value)`` check the caller passes in, so a known, stated or drafted value that is too
@@ -418,7 +418,7 @@ def trim(question: str, clauses: Sequence[str], missing: Sequence[str], asked_by
 
 
 def use_record(solution_id: str, values: Mapping[str, Any], certainty: Any, by: str, scale: Any = None) -> Dict[str, Any]:
-    """The record of one person's answer for one use of a solution, in the shape a consumer stores with its task, quest or request (never in solutions.csv):
+    """The record of one person's answer for one use of a solution, in the shape a consumer stores with its task, project or request (never in solutions.csv):
     ``{"solution_id", "values": {name: value}, "sources": {name: source}, "certainty" (the number), "certainty_name" (the phrase), "by"}``. ``values`` is what
     ``elicit`` returned (``{name: {"value", "source"}}``) or plain ``{name: value}`` (then the source is "stated"). ``certainty`` is text or a number, read by ESOI's
     ``certainty`` scale (``scale``, or ``esoi.named_scale("certainty")``): a number, a numeric string or a level's phrase, and the document's older words

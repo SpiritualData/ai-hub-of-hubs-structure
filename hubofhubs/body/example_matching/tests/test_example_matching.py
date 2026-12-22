@@ -268,7 +268,7 @@ def test_masked_replaces_each_kind_of_content():
     assert masked("pay $40 for the new task now") == "pay <amount> for the new task now"
     assert masked("set a reminder for 30 minutes before it") == "set a reminder for <amount> before it"
     assert masked("Email Priya Rao that the spec is locked") == "Email <name> that the spec is locked"
-    assert masked("Priya is asking, and then Quest Planning is late") == "Priya is asking, and then Quest <name> is late"
+    assert masked("Priya is asking, and then Hello Planning is late") == "Priya is asking, and then Hello <name> is late"
 
 
 def test_masked_keeps_the_verbs_and_the_kinds_of_things():

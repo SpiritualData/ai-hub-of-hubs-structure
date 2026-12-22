@@ -113,7 +113,7 @@ PATH_TABLE = """no_action: an acknowledgement, thanks, or a message that does no
 direct_reply: answerable from the conversation itself or general knowledge, or text written in the reply. No read of the person's data, no search.
 quick_operation: one everyday operation on the person's own data (add, change, complete, move or remove an item), or one plain read.
 account_read: the answer needs the person's own data combined or analysed across several reads.
-quest_docs: a question about how the product works or how to do something in it.
+product_docs: a question about how the product works or how to do something in it.
 web_search: needs current or public information from the web.
 external_environment: truly needs a machine: files or code, long multi-step work, a document built from many sources, browsing with a signed-in session, sending from a server.
 ask_first: an essential detail is missing and guessing would be worse than one short question.

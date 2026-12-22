@@ -52,24 +52,24 @@ def test_the_scoring_of_the_component_passes_every_case_through_the_same_door(do
         assert row["ok"], (case["id"], row["note"])
 
 
-def test_a_question_about_the_hub_is_answered_from_its_records_with_no_search_and_no_model_call(door):
+def test_a_question_about_the_hub_is_answered_from_its_records_with_no_search_and_only_the_routing_call(door):
     result = door("What can you do?")
     assert "hub of hubs" in result.answer and "Intelligence" in result.answer
-    assert door.calls() == 0
+    assert door.calls() == 1      # the one call that routes the request (Route a request); the answer itself and no search make none
     assert result.stopped == ""
 
 
 def test_a_question_that_needs_the_web_is_searched_through_the_login_when_no_search_key_is_set(door):
     result = door("What is the latest stable version of Python?")
-    assert "3.15" in result.answer and door.calls() == 1
+    assert "3.15" in result.answer and door.calls() == 2      # the routing call and the search through the login
     stood = {row["solution"]: row["arm"] for row in result.stood_in}
-    assert stood.get("search-the-web") == "claude_login" and "call-a-vendors-model" in stood      # the detail is kept, and is not a message
+    assert "search-the-web" not in stood and "call-a-vendors-model" in stood      # the selected search arm is the login itself, so nothing stood in for it; the model caller did; the detail is kept, and is not a message
     assert result.note == ""
 
 
 def test_a_local_file_is_read_there_and_not_searched_for(door):
     result = door("What does notes.txt say about the budget?", {"notes.txt": "Budget: 12000 dollars\n"})
-    assert "12000" in result.answer and door.calls() == 0
+    assert "12000" in result.answer and door.calls() == 1      # the routing call only: the file is read there, not searched for
 
 
 def test_a_change_to_a_file_says_how_to_allow_it_and_is_not_a_budget_stop(door):

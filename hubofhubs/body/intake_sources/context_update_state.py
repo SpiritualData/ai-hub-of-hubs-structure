@@ -47,7 +47,7 @@ class Watermarks:
     """Per (card, source) "an assistant last looked at this" timestamps, JSON-backed.
 
     Deliberately per SOURCE and not one stamp per card. The channels move at different speeds and
-    are consumed by different surfaces: an attended chat may read the quest's notes without ever
+    are consumed by different surfaces: an attended chat may read the work item's notes without ever
     touching the document comments, and a single card-wide stamp would then mark the comments as
     seen because something else was. Per source, each channel advances only when that channel was
     actually delivered.
@@ -114,8 +114,8 @@ class Watermarks:
     def scoped(card_id: str, consumer: str = "") -> str:
         """The key a CONSUMER's own stamps live under: ``<card>|<consumer>``; no consumer = the card itself.
 
-        Every consumer of a quest (each autopilot pass, an interactive session, a chat) has its own
-        "last looked", because one shared stamp per quest meant whichever looked first consumed the
+        Every consumer of a work item (each autopilot pass, an interactive session, a chat) has its own
+        "last looked", because one shared stamp per work item meant whichever looked first consumed the
         news for the rest. A consumer with no stamp of its own yet is SEEDED from the old per-card
         stamp (``get`` falls back to it), so switching to per-consumer stamps re-offers nothing.
         """
@@ -233,7 +233,7 @@ class PendingMarks:
 
 
 class RelayedItems:
-    """Which admitted items have already been posted onto Quest as a note, ever.
+    """Which admitted items have already been posted onto the work item as a note, ever.
 
     A relay is not a read like the rest of delivery -- it is a WRITE with a real person's name on
     it, so unlike a watermark (which only says how far a read has gotten, and where a re-offered
@@ -248,7 +248,7 @@ class RelayedItems:
     Same persistence discipline as ``Watermarks``: JSON-backed, atomic write (temp file + rename),
     best-effort (an unreadable file starts fresh rather than raising), and a ``read_only`` mode
     that cannot record a relay whichever method is called on it -- so a read-only engine (built for
-    ``quest-ai-runner context <quest_id>``, or a preview) can never cause the very side effect it
+    a read-only command of the consumer, or a preview) can never cause the very side effect it
     exists to avoid, even if something one day calls ``relay_admitted`` on it by mistake.
     """
 
@@ -326,16 +326,16 @@ def relay_log_path_for(configured: Optional[str] = None,
 class CollectRequest:
     """Everything a source needs to answer "what is new for this card".
 
-    ``card`` is whatever the caller calls a unit of work (a quest row, a goal row, a task row).
+    ``card`` is whatever the caller calls a unit of work (a work-item row, a goal row, a task row).
     Sources read from it by key and tolerate absence; nothing here requires a particular schema,
-    which is what lets the same source serve a quest-shaped caller and a card-shaped one.
+    which is what lets the same source serve a work-item-shaped caller and a card-shaped one.
     """
     card: Dict[str, Any] = field(default_factory=dict)
     card_id: str = ""
-    card_kind: str = "quest"
+    card_kind: str = "card"
     # The caller's own short label for this card. Passed through because the CALLER usually has a
     # better one than the card row does: an autopilot pass already resolved a display label, while
-    # the quest state endpoint returns an outcome sentence and no name at all.
+    # the state endpoint returns an outcome sentence and no name at all.
     card_label: str = ""
     spec: Dict[str, Any] = field(default_factory=dict)
     since: Optional[datetime] = None
@@ -367,7 +367,7 @@ class CollectRequest:
     # What the source wants stored for its next look, by key. Copied to the ``SourceReport`` and
     # only written when a run is actually handed the result (``ContextUpdates.mark_seen``).
     remembered: Dict[str, Dict[str, Any]] = field(default_factory=dict)
-    # The quest's working folder, when the caller or the deployment's ``quest_folder_map`` knows it. Sources
+    # The work item's working folder, when the caller or the deployment's folder map knows it. Sources
     # that read files the work owns (``folder_files``) use it; every other source ignores it.
     folder: str = ""
 
@@ -407,7 +407,7 @@ def label_of_card(card: Dict[str, Any]) -> str:
     An outcome is a sentence about the future and a description is a paragraph; either one in a
     one-line manifest column crowds out the information the column exists for.
     """
-    for key in ("name", "title", "quest_name", "label"):
+    for key in ("name", "title", "item_name", "label"):
         value = str((card or {}).get(key) or "").strip()
         if value:
             return value

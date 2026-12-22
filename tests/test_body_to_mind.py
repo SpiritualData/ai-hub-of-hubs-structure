@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import hubofhubs  # noqa: E402
+from test_oneline import FakeProvider  # noqa: E402
 
 
 def walk(steps):
@@ -18,7 +19,8 @@ def build(tmp_path):
     folder.mkdir()
     (folder / "cats.md").write_text("# Cats\n\nCats sleep for most of the day and wake at dusk.\n", encoding="utf-8")
     (folder / "bees.md").write_text("# Bees\n\nBees dance to tell the hive where the flowers are.\n", encoding="utf-8")
-    return hubofhubs.assemble(options={"give-the-ai-a-systems-internal-context": {"root": str(folder)}}, environ={})
+    # no key and no program: the model is a fake provider that echoes what it is given, so the answer shows what the Mind's view held
+    return hubofhubs.assemble(options={"give-the-ai-a-systems-internal-context": {"root": str(folder)}}, provided={"call-a-vendors-model": FakeProvider()}, environ={})
 
 
 def test_a_request_flows_from_body_through_the_subconscious_to_the_mind_with_the_retriever_running(tmp_path):

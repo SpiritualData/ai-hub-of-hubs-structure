@@ -203,7 +203,7 @@ def _plain(text: str, plain: Optional[Callable[[str], str]]) -> str:
 def _say(request: str, done: Sequence[Mapping[str, Any]], ask: Callable[[str], str],
          plain: Optional[Callable[[str], str]] = None, show: Optional[Callable[[str, Any], Optional[str]]] = None) -> str:
     """One model call words the answer from what the steps found. ``plain`` takes identifiers out of each result's text first, and a step run for one
-    named thing (a ``quest_id`` argument, shown through ``show``) is headed with that thing's name."""
+    named thing (an ``item_id`` argument, shown through ``show``) is headed with that thing's name."""
     parts = []
     for entry in done:
         head = ""
@@ -419,7 +419,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     record of the conversation's last operation: it serves the two generic follow-up entries (``correct_last_operation``, ``undo_last_operation``), which change
     that item in place (``target`` is its updated record). ``pending`` is the record of an operation that waits (``asking`` or ``awaiting_approval``): a message that
     answers it is carried on, one that approves or cancels it is applied, anything else goes on as a new request. ``choices(name, field)`` lists the options
-    of a quest or goal field, ``capture(operation, arguments, done)`` what to remember from before a change, for an undo that restores it, and ``defaults(name,
+    of a picked-from-a-list field, ``capture(operation, arguments, done)`` what to remember from before a change, for an undo that restores it, and ``defaults(name,
     field)`` a value for a declared field the person did not give (a field's own ``default`` comes first): such a value is never asked for and has ``source`` ``default``."""
     from hubofhubs.body.muscle_memory import operation_records as records
     if pending and pending.get("state") in ("asking", "awaiting_approval") and ask is not None:
