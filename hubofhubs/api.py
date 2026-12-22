@@ -991,6 +991,7 @@ NAMES = {
         "DEFAULT_CANCEL_GRACE_SECONDS", "DEFAULT_DEEP_REVIEW_MODEL", "DEFAULT_MONITOR_HEARTBEAT_SECONDS", "ESCALATION_ID_RE", "GoalRunner",
         "RESUME_TARGET_MISSING_MARKERS", "set_cli_model_translator", "SubprocessConfig", "WEB_TOOLS", "envelope_reports_no_work", "kill_process_group",
         "parse_deep_review", "parse_worker_output", "resume_target_missing", "signal_process_group", "stop_process_group",
+        "is_claude_model", "cli_safe_model", "compose_goal_prompt", "compose_goal_prompt_fitted", "resolve_deep_launch", "resolve_deep_review_interval_seconds", "resolve_deep_timeout_seconds", "run_goal_accepts",
     ),
     "hubofhubs.world.tools.delegated_agent_sessions.control": (
         "ControlMessage", "RunControl",
@@ -1013,6 +1014,7 @@ NAMES = {
     "hubofhubs.world.tools.delegated_agent_sessions.session": (
         "SESSION_TAIL_MAX_ACTIONS", "SESSION_TAIL_MAX_BYTES", "SESSION_TAIL_MAX_CHARS", "SESSION_TAIL_THIN_OUTPUT_CHARS",
         "resolve_session_file", "session_record_paths", "subagent_work_in_flight", "worker_output_is_thin",
+        "find_claude_project_dir", "find_session_file", "monitor_claude_session", "describe_session_activity", "landed_file_changes", "read_session_activity_tail", "resolved_model_from_session", "session_file_size", "session_replay_tokens", "claude_project_bases", "truncate_keep_end", "format_message_text",
     ),
     "hubofhubs.world.tools.delegated_agent_sessions.native_runner": (
         "NativeToolLoopRunner",
