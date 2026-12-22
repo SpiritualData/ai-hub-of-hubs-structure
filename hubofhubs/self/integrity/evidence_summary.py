@@ -337,6 +337,17 @@ HUB_TREE = (
     ("prioritize-what-competes-for-attention", "align-with-the-people-served"), ("take-in-requests-once", "align-with-the-people-served"), ("carry-an-ask-to-a-person-and-the-answer-back", "align-with-the-people-served"), ("choose-who-answers-a-pending-input", "align-with-the-people-served"),
     ("work-with-the-ai-during-a-session", "align-with-the-people-served"), ("run-an-ai-session-in-a-terminal", "work-with-the-ai-during-a-session"), ("connect-a-frontend-to-an-ai-session", "work-with-the-ai-during-a-session"),
     ("show-which-solutions-the-ai-works-on", "work-with-the-ai-during-a-session"),
+    # Parts that sit inside a part, placed beside the code that owns them (each is recorded in its own folder's solutions.csv).
+    ("match-requests-to-labeled-examples", "answer-requests-with-practiced-operations"),
+    ("index-by-meaning", "store-and-find-cards"),
+    ("choose-approaches-by-likelihood", "think-critically-about-a-request"), ("judge-whether-context-is-sufficient", "think-critically-about-a-request"),
+    ("judge-a-claim-against-evidence", "check-a-decision-with-independent-views"),
+    ("read-how-sure-a-person-is-from-their-words", "apply-changes-to-esoi-specifications"),
+    ("write-search-queries-for-a-task", "retrieve-context-within-a-token-budget"), ("write-keyword-queries-for-a-task", "retrieve-context-within-a-token-budget"), ("choose-relevant-candidates-for-a-task", "retrieve-context-within-a-token-budget"), ("describe-what-a-task-touches", "retrieve-context-within-a-token-budget"), ("find-what-records-say-about-a-need", "retrieve-context-within-a-token-budget"),
+    ("find-applicable-solution", "find-relevant-solutions"), ("measure-solution-applicability", "find-relevant-solutions"),
+    ("measurement-harness", "verify-system-integrity"), ("scripted-check", "verify-system-integrity"), ("labelled-answer-check", "verify-system-integrity"), ("reference-set-check", "verify-system-integrity"), ("resource-metering", "verify-system-integrity"), ("real-use-replay", "verify-system-integrity"), ("outcome-observation", "verify-system-integrity"), ("second-reading", "verify-system-integrity"), ("public-evidence", "verify-system-integrity"), ("parent-confirmation", "verify-system-integrity"), ("when-metrics-are-run", "verify-system-integrity"), ("measure-measurement-quality", "verify-system-integrity"), ("build-a-world-for-a-request-to-act-on", "verify-system-integrity"),
+    ("form-a-prompt-from-its-solution", "send-model-calls-through-one-path"), ("select-knowledge-for-a-slot", "send-model-calls-through-one-path"), ("rate-a-prompt-solution", "send-model-calls-through-one-path"), ("write-a-prompt-solution-spec", "send-model-calls-through-one-path"), ("specification-writing", "send-model-calls-through-one-path"), ("get-the-data-for-named-slots", "send-model-calls-through-one-path"), ("migrate-a-prompt-to-a-solution", "send-model-calls-through-one-path"), ("brief-a-worker-session", "send-model-calls-through-one-path"), ("form-a-compact-prompt-from-its-solution", "send-model-calls-through-one-path"),
+    ("read-from-a-connected-source", "operate-connected-systems"), ("write-through-mcp", "operate-connected-systems"),
 )
 #: A solution with one of these ids is a hub seat, and its name is the part's name.
 HUB_SEATS = tuple(sid for sid, _inside in HUB_TREE)

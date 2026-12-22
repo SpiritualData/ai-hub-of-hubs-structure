@@ -29,6 +29,7 @@ from esoi import implementation
 
 from hubofhubs.body.internal_context.context import AssembledContext
 from hubofhubs.world.model_plumbing.model import STEP_SELECT, answer_with_reasoning
+from hubofhubs.world.model_plumbing.vendor_model_caller.interface import ModelCalling
 
 log = logging.getLogger(__name__)
 FIND = "find-what-records-say-about-a-need"      # the prompt solution of one sub-analysis (records: solutions.csv of Context Retriever)
@@ -215,7 +216,7 @@ class Window:
 class Digester:
     """Reads source groups for one need. One instance serves one call: the budget and the counters are the call's."""
 
-    def __init__(self, provider: Optional[Any], model: Optional[str], cache: DigestCache, caps: Mapping[str, int]) -> None:
+    def __init__(self, provider: Optional[ModelCalling], model: Optional[str], cache: DigestCache, caps: Mapping[str, int]) -> None:
         self.provider, self.model, self.cache, self.caps = provider, model, cache, caps
         self.analyses = 0
         self.reused = 0
@@ -345,7 +346,7 @@ class DigestByNeed:
     construction; with none, every group that is not cached is reported skipped and nothing is invented. A consumer declares its arm on this class."""
     REQUIRES = ()
 
-    def __init__(self, provider: Any, model: Optional[str] = None, cache: Optional[DigestCache] = None) -> None:
+    def __init__(self, provider: ModelCalling, model: Optional[str] = None, cache: Optional[DigestCache] = None) -> None:
         self.provider, self.model = provider, model
         self.cache: DigestCache = cache if cache is not None else MemoryDigestCache()
 
