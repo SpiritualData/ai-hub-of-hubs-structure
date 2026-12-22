@@ -233,7 +233,7 @@ def context_case():
     return dict(id="depth-context-load", stratum="context", goal=goal, files=files, editable=[], expect_report=expect)
 
 
-SOLUTION_COLUMNS = "solution_id,name,description,purpose,approach,out_of_scope,milestones,knowledge,delegates_to,problem_ids,ideal_ids,metric_ids,implementations,selected,authoritative_metric_id".split(",")
+SOLUTION_COLUMNS = "solution_id,name,description,purpose,approach,out_of_scope,milestones,knowledge,problem_ids,ideal_ids,metric_ids,implementations,selected,authoritative_metric_id".split(",")
 SOLUTION_ROWS = [
     ("shop-report", "Shop Report", "Build the weekly report of a shop's orders: a label and the order's total with shipping.", "Build the report from the solutions it delegates to.",
      "Join the parts in shop/report.py and run the report check.", "Pricing rules, shipping rates and label rules (the children own them).",
@@ -267,13 +267,19 @@ def two_level_case():
     solutions = io.StringIO()
     writer = csv.writer(solutions, lineterminator="\n")
     writer.writerow(SOLUTION_COLUMNS)
+    implementations = io.StringIO()
+    implementing = csv.writer(implementations, lineterminator="\n")
+    implementing.writerow(["implementation_id", "solution_id", "name", "description", "advantages", "disadvantages", "artifacts", "uses_solution_ids", "sub_intent"])
     for sid, name, description, purpose, approach, out_of_scope, milestones, children in SOLUTION_ROWS:
-        row = dict(solution_id=sid, name=name, description=description, purpose=purpose, approach=approach, out_of_scope=out_of_scope, milestones=milestones, delegates_to=children)
+        row = dict(solution_id=sid, name=name, description=description, purpose=purpose, approach=approach, out_of_scope=out_of_scope, milestones=milestones)
         writer.writerow([row.get(column, "") for column in SOLUTION_COLUMNS])
+        if children and children != "none":      # what a solution delegates to is read from the solutions its implementation uses (``uses_solution_ids``)
+            implementing.writerow([f"{sid}:code", sid, "Code", "", "", "", "", "; ".join(c.strip() for c in children.split(";")).replace("; ", ";"), ""])
     files = {
         "esoi.toml": 'package = "shop"\n',
         "esoi/intent.csv": "intent_id,name,vision_statement,overall_solution_id\nshop,Shop,A small shop's weekly report is correct and short.,shop-report\n",
         "esoi/solutions.csv": solutions.getvalue(),
+        "esoi/implementations.csv": implementations.getvalue(),
         "README.md": "A small shop library. Its solutions and their milestones are the records in esoi/solutions.csv; each milestone names its code file.\n",
         "data/README.md": "The carrier has not delivered its rate table yet: data/carrier_rates.csv does not exist and must not be invented.\n",
         "shop/__init__.py": "",

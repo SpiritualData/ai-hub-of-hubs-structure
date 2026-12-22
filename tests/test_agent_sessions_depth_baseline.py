@@ -140,8 +140,8 @@ def test_the_two_level_case_has_a_record_tree_with_a_milestone_and_a_hidden_test
     case = case_of("depth-two-level-records")
     assert set(case["expect_status"]["tests"]) == {"shop-report", "pricing", "orders", "order-totals", "shipping-fees", "labels"}
     assert set(case["expect_status"]["tests"].values()) <= set(case["hidden_tests"])
-    solutions = case["files"]["esoi/solutions.csv"]
-    assert "pricing; orders; labels" in solutions and "order-totals; shipping-fees" in solutions         # two levels: the top, orders, and orders' own children
+    uses = case["files"]["esoi/implementations.csv"]      # what a solution delegates to is what its implementation uses
+    assert "pricing;orders;labels" in uses and "order-totals;shipping-fees" in uses         # two levels: the top, orders, and orders' own children
     assert not any("carrier_rates" in n for n in case["files"] if n.endswith(".csv"))
 
 
