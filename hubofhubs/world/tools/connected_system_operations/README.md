@@ -29,7 +29,7 @@ Part of [The Tools](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[Build a world for a request to act on](../../../self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 258 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 262 more
 
 ### Top implementations of Operate connected systems
 
@@ -61,7 +61,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 258 more
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 262 more
 
 ### Top implementations of Read from a connected source
 
@@ -78,6 +78,37 @@ The one in use is chosen at the deciding stage of the cascade (see the leaderboa
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
+## [Write through MCP](README.md) (`write-through-mcp`)
+
+**Purpose:** Carry out one named change on an external tool server, and only when an explicit allowlist permits that operation.
+
+**Approach:** Permit a write to an external tool server only when it is on the write allowlist, and run it once with the exact arguments given.
+
+**Application question:** What change do you want made on your connected tool, and what changes may it make at all?
+
+**Out of scope:** Reads from a tool server (read-from-a-connected-source does that), any operation that is not on the write allowlist, and deciding which change a request asks for (the planner and the consumer's own operations do that).
+
+- **Problems:**
+  - **[System operations wired by hand](SPECS.md#hprob-each-system-operation-is-wired-by-hand):** Most products wire each connected system's operations by hand.
+- **Ideals:**
+  - **[The best tool for each kind of task](../../SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
+- **Used by:** [Use the best tool of each category](../../SPECS.md#use-the-best-tool-of-each-category)
+- **Entry call:** `hubofhubs.run("write-through-mcp", ...)`
+- **Selected implementation:** **[MCP Operation Writer](SPECS.md#write-through-mcpmcp):** Lists the allow-listed subset of a server's tools as writable operations and executes one by name through the client, refusing anything off the allowlist before the network, with alias namespacing and an audit detail on every result.
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 262 more
+
+### Top implementations of Write through MCP
+
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
 ## Implementations
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
@@ -90,11 +121,13 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[Notion Database Reader](SPECS.md#read-from-a-connected-sourcenotion)** | `read-from-a-connected-source:notion` | A read-only adapter over a configured set of Notion databases: list them, query rows with simple filters, read a page's properties and bounded block text, and search across rows. Auth is injected, only configured databases may be read, and only reads can be sent. | [`notion_adapter.py`](notion_adapter.py) |  | none |
 | **[Parallel Multi-Source Composite](SPECS.md#read-from-a-connected-sourcecomposite)** | `read-from-a-connected-source:composite` | Runs a list of source readers in separate threads and merges the results: reads grouped by source and path, searches deduplicated, queries combined with source attribution, and discovery merged. For named reads it tries each member and keeps the first non-error answer. | [`composite_retrieval_adapter.py`](composite_retrieval_adapter.py) |  | none |
 | **[MCP Server Reader](SPECS.md#read-from-a-connected-sourcemcp_server)** | `read-from-a-connected-source:mcp_server` | Maps the discovery and read surface onto one MCP server: resources list and read for sources and sections, tools list and describe for operations, and tool calls for queries gated by an explicit allowlist. Every name is prefixed with an alias so servers never collide. | [`mcp_retrieval_adapter.py`](mcp_retrieval_adapter.py) |  | none |
+| **[MCP Operation Writer](SPECS.md#write-through-mcpmcp)** | `write-through-mcp:mcp` | Lists the allow-listed subset of a server's tools as writable operations and executes one by name through the client, refusing anything off the allowlist before the network, with alias namespacing and an audit detail on every result. | [`mcp_write_adapter.py`](mcp_write_adapter.py) | selected | none |
 
 ## Metrics
 
 - **[Measure implementations on real cases](SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Measure implementations on real cases](SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `chat_threads`, 19 of 21 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (no result recorded)
 
 ## Problems
 
