@@ -8,7 +8,7 @@
 
 ### choose-a-model-for-each-tier
 
-<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=776843c1 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
+<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=5a1aa287 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
 
 > Chosen now: [Tier Metric Selector](#choose-a-model-for-each-tiertier_selector) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -76,6 +76,7 @@
 **Implementations:**
 - [tier_selector](#choose-a-model-for-each-tiertier_selector) (Tier Metric Selector)
 - [usage_limit](#choose-a-model-for-each-tierusage_limit) (Subscription Allowance Limit Detector)
+- [model_registry](#choose-a-model-for-each-tiermodel_registry) (Live Tier Registry)
 
 **Interface name:** TierSelection
 
@@ -122,6 +123,25 @@
 
 **Artifacts:**
 - [hubofhubs/world/model_plumbing/model_tier_chooser/usage_limit.py](usage_limit.py)
+
+**Solution id:** [choose-a-model-for-each-tier](#choose-a-model-for-each-tier) (Choose a model for each tier)
+
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+
+### choose-a-model-for-each-tier:model_registry
+
+<!-- esoi-base: name=6c7b0993 description=7a1c8cc1 advantages=5de222b1 disadvantages=d60cd8c1 artifacts=7195bbc5 solution_id=258a2881 -->
+
+**Name:** Live Tier Registry
+
+**Description:** Maps a tier name to the newest live model id by bucketing a provider's latest-first list by family, caching the result, using a last-known fallback only when the live list is empty, and exposing the next lower tier and vision capability.
+
+**Advantages:** Tracks new releases automatically and never fails resolution when the provider is unreachable.
+
+**Disadvantages:** The fallback map can go stale, and bucketing by family substring depends on provider naming conventions.
+
+**Artifacts:**
+- [hubofhubs/world/model_plumbing/model_tier_chooser/model_registry.py](model_registry.py)
 
 **Solution id:** [choose-a-model-for-each-tier](#choose-a-model-for-each-tier) (Choose a model for each tier)
 

@@ -70,6 +70,8 @@ MODULES = (
     "hubofhubs.world.model_plumbing.model_tier_chooser.usage_limit",
     "hubofhubs.world.tools.delegated_agent_sessions.prompt_budget",
     "hubofhubs.body.intake_sources.managed_blocks",
+    "hubofhubs.world.model_plumbing.model_tier_chooser.model_registry",
+    "hubofhubs.intelligence.higher_mind.guidance.guidance_provider",
 )
 
 # module -> the names it defines, each public under its own name
@@ -1210,6 +1212,13 @@ NAMES = {
     ),
     "hubofhubs.body.intake_sources.managed_blocks": (
         "BLOCK_END", "BLOCK_START", "RECEIPT_RULES", "block_spans",
+    ),
+    "hubofhubs.world.model_plumbing.model_tier_chooser.model_registry": (
+        "DEFAULT_FALLBACK_TOP", "HUB_TIER_OF", "LEGACY_TIER_ALIASES", "ModelRegistry", "RegistryTiers", "bucket_top", "configured_providers", "drop_unavailable",
+        "is_vision_capable", "next_lower_tier",
+    ),
+    "hubofhubs.intelligence.higher_mind.guidance.guidance_provider": (
+        "GuidanceCard", "GuidanceProviderBase", "UniversalGuidanceProvider",
     ),
     "hubofhubs.body.intake_sources.drive_comments": (
         "COMMENT_READ_SCOPES", "COMMENT_WRITE_SCOPES", "DriveComment", "DriveComments", "DriveFileChange", "DriveReply", "MAX_COMMENT_CHARS",
