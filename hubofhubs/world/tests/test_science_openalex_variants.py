@@ -31,7 +31,7 @@ class Model:
     def __init__(self, reply):
         self.reply, self.asked = reply, []
 
-    def complete(self, prompt, tier=""):
+    def ask(self, prompt, tier=""):
         self.asked.append(prompt)
         if isinstance(self.reply, Exception):
             raise self.reply

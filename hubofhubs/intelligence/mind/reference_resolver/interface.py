@@ -2,9 +2,7 @@
 import typing
 from typing import Any, Callable, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
-
-#: A reference either names one candidate or the resolver abstains; there is no third outcome and no "closest".
-OUTCOMES = ("match", "abstain")
+from hubofhubs.intelligence.mind.reference_resolver.words import OUTCOMES  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
 
 
 @solution("resolve-a-reference", kind="event", entry="resolve",

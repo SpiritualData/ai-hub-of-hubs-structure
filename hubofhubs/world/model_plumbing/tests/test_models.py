@@ -147,7 +147,9 @@ def test_anthropic_web_search_collects_citations_and_family_names_resolve():
                          Obj(type="web_search_tool_result", content=[Obj(type="web_search_result", title="T2", url="u2"),
                                                                      Obj(type="web_search_result", title="dup", url="u1")])])
     p.client.messages.create = lambda **kw: reply
-    assert p.web_search("q", model="x") == {"answer": "a", "results": [{"title": "T", "url": "u1", "snippet": "c"}, {"title": "T2", "url": "u2", "snippet": ""}]}
+    found = p.web_search("q", model="x")
+    assert found["answer"] == "a" and [{k: r[k] for k in ("title", "url", "snippet")} for r in found["results"]] == [{"title": "T", "url": "u1", "snippet": "c"}, {"title": "T2", "url": "u2", "snippet": ""}]
+    assert [(r["passages"], r["passage_kind"]) for r in found["results"]] == [(["c"], "verbatim"), ([], "")]      # a cited text is a verbatim passage; a bare result has none
     q = AnthropicProvider(api_key="k")
     q.listing.models, q.listing.at = ["claude-opus-9", "claude-sonnet-9-1", "claude-sonnet-9"], float("inf")
     assert q.resolve_model("sonnet") == "claude-sonnet-9-1" and q.resolve_model("claude-sonnet-9") == "claude-sonnet-9"
@@ -439,7 +441,8 @@ def test_gemini_fetch_url_and_web_search_count_their_calls_and_tokens(monkeypatc
     assert p.client.models.last["contents"] == "copy it\n\nhttps://example.org/a"
     chunk = Obj(web=Obj(title="T", uri="https://example.org/r"))
     searcher = gemini("found", candidates=[Obj(grounding_metadata=Obj(grounding_chunks=[chunk, chunk]))])
-    assert searcher.web_search("q", model="m", max_results=1) == {"answer": "found", "results": [{"title": "T", "url": "https://example.org/r", "snippet": ""}]}
+    found = searcher.web_search("q", model="m", max_results=1)
+    assert found["answer"] == "found" and [{k: r[k] for k in ("title", "url", "snippet")} for r in found["results"]] == [{"title": "T", "url": "https://example.org/r", "snippet": ""}]
     assert (searcher.call_count, searcher.tokens_in) == (1, 5)
 
 

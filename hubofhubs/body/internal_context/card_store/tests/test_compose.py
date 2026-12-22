@@ -61,5 +61,5 @@ def test_the_whole_hub_asks_for_nothing_up_front():
     with pytest.raises(Pending) as caught:
         hubofhubs.run("search-the-web", "latest Rust version", environ={})
     message = str(caught.value)
-    assert "GEMINI_API_KEY" in message
-    assert "claude" not in message.lower() and "HUBOFHUBS_WRITE_ROOT" not in message
+    assert "install Claude Code" in message      # the default search arm (claude_login) is keyless and needs only the CLI
+    assert "GEMINI_API_KEY" not in message and "HUBOFHUBS_WRITE_ROOT" not in message

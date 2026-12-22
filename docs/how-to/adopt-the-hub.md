@@ -38,8 +38,8 @@ app = pathlib.Path(tempfile.mkdtemp())
 (app / "esoi.toml").write_text(f'package = "notes_app"\nlayers = ["core"]\n[adopts.hub]\nrepo = "{hub}"\n[records]\ntemplate_version = 4\n')
 (app / "esoi" / "solutions.csv").write_text(
     "solution_id,name,adopts,specializes\n"
-    "prioritization,Prioritization,@hub/prioritization,\n"               # adopted: the hub's words are shown on the page
-    "prioritize-notes,Prioritize notes,,@hub/prioritization\n"           # specialized: needs this application's data
+    "prioritization,Prioritization,@hub/prioritize-what-competes-for-attention,\n"               # adopted: the hub's words are shown on the page
+    "prioritize-notes,Prioritize notes,,@hub/prioritize-what-competes-for-attention\n"           # specialized: needs this application's data
     "note-search,Note Search,@hub/no-such-solution,\n")                  # a mistyped id, so the check says so
 checked = subprocess.run([sys.executable, "-m", "esoi", "check", "--findings"], cwd=app, capture_output=True, text=True)
 print([line.strip().split(";")[0] for line in checked.stdout.splitlines() if line.strip().startswith("S53")])

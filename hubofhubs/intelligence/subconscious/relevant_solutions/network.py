@@ -89,7 +89,10 @@ class SolutionNetwork:
         return next((n for n in names if "links" in n), names[0])
 
     def parent(self, sid: str) -> str:
-        return self.prompts.parent_of(self.net, sid)
+        """The scope above ``sid``; empty at the top, and also where it is a solution of the owner's life design (an ``@owner/...`` id that
+        the top intent implements): that solution is not in this network, so it has no prompt to brief from."""
+        above = self.prompts.parent_of(self.net, sid)
+        return "" if str(above).startswith("@") else above
 
     def chain(self, sid: str, depth: int = 3) -> List[str]:
         """The scopes above ``sid``, nearest first, at most ``depth`` of them."""

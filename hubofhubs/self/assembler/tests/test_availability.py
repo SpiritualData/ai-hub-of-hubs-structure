@@ -18,9 +18,9 @@ def standing(environ, arms=None):
     return chosen, {row.solution: row for row in found}
 
 
-def test_with_only_the_claude_cli_the_search_and_the_model_caller_are_covered(tmp_path):
+def test_with_only_the_claude_cli_the_model_caller_is_covered_and_the_search_runs_as_selected(tmp_path):
     chosen, found = standing({"PATH": str(fake_claude.install(tmp_path))})
-    assert chosen["search-the-web"] == "claude_login" and found["search-the-web"].selected == "gemini"
+    assert "search-the-web" not in chosen      # the selected search arm (claude_login) runs on the login itself: nothing stands in for it
     assert chosen["call-a-vendors-model"] == "claude_cli" and found["call-a-vendors-model"].selected == "multi_provider"
     assert all(row.reason for row in found.values())
 
@@ -35,13 +35,13 @@ def test_an_arm_the_caller_named_is_kept(tmp_path):
     assert chosen["search-the-web"] == "gemini" and "search-the-web" not in found
 
 
-def test_the_standing_in_follows_the_measured_order_not_a_preference(tmp_path):
+def test_the_standing_in_follows_the_measured_order_not_a_preference():
     order = availability.arm_order()["search-the-web"]
-    chosen, _found = standing({"PATH": str(fake_claude.install(tmp_path)), "SERPER_API_KEY": "k"})
-    ready = [name for name in order if name in ("claude_login", "serper")]
+    chosen, _found = standing({"SERPER_API_KEY": "k", "BRAVE_SEARCH_API_KEY": "k"})      # no login on the path: the selected arm cannot run, two keyed arms can
+    ready = [name for name in order if name in ("brave", "serper")]
     if importlib.util.find_spec("httpx") is None:
-        ready = ["claude_login"]
-    assert chosen["search-the-web"] == ready[0]
+        ready = []
+    assert ready and chosen["search-the-web"] == ready[0]
 
 
 def test_the_arm_order_file_names_real_arms_and_matches_the_leaderboard():

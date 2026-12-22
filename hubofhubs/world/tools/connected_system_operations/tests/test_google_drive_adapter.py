@@ -296,10 +296,10 @@ def test_query_list_by_url_resolves_to_folder_id():
 # PDF extraction (optional pypdf dependency)
 # ---------------------------------------------------------------------------
 
-def test_query_read_pdf_without_pypdf_installed_returns_clean_error():
-    # pypdf is genuinely not installed in this repo's dependency set (optional [drive] extra),
-    # so this exercises the real ImportError path, not a simulation.
-    sys.modules.pop("pypdf", None)
+def test_query_read_pdf_without_pypdf_installed_returns_clean_error(monkeypatch):
+    # pypdf is an optional dependency that some environments carry, so the test makes the import fail
+    # (a None entry in sys.modules raises ImportError) and exercises the real ImportError path.
+    monkeypatch.setitem(sys.modules, "pypdf", None)
     fake = _FakeDrive()
     a = _adapter(fake)
     obs = a.query({"action": "read", "file_id": fake.PDF_ID})

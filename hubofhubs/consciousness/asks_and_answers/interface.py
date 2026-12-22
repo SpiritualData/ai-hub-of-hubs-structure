@@ -2,12 +2,7 @@
 import typing
 from typing import Any, Callable, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
-
-Runner = Callable[[Sequence[str], Optional[Mapping[str, str]], int], Any]
-"""``(argument list, base environment or None, seconds) -> an object with returncode, stdout and stderr``. Run one program without a shell. The default runs a subprocess."""
-
-Classifier = Callable[[str, Sequence[Mapping[str, str]]], Optional[str]]
-"""``(free text, candidates [{"id", "label"}]) -> the id of the one candidate the text is about, or None``. The caller's fast-tier model call; the hub makes none."""
+from hubofhubs.consciousness.asks_and_answers.words import Runner, Classifier  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
 
 
 class AnswersStore(typing.Protocol):

@@ -6,7 +6,7 @@ from hubofhubs import AssemblyConfig, AssemblyError, assemble, names
 from hubofhubs.world.tools.web_search.search_port import SearchBackendError
 from hubofhubs.world.tools.web_search.backends import FallbackSearchBackend, load_file_specs
 
-ARMS = ["brave", "gemini", "provider", "searxng", "serper", "tavily"]
+ARMS = ["brave", "claude_login", "gemini", "provider", "searxng", "serper", "tavily"]
 
 
 class FakeResponse:
@@ -55,12 +55,13 @@ def test_a_data_described_api_arm_sends_the_key_and_reads_the_fields():
 
 def test_the_search_seat_default_is_the_metric_recorded_selection():
     system = assemble(AssemblyConfig(solutions=("search-the-web",)))
-    assert system.reasons[0].startswith("search-the-web -> gemini (layer: hubofhubs default")
+    assert system.reasons[0].startswith("search-the-web -> claude_login (layer: hubofhubs default")
 
 
-def test_a_seat_with_no_selected_arm_names_the_remedy():
+def test_a_seat_whose_selected_arm_cannot_be_built_names_the_remedy():
+    # every seat now has a selected arm; the model caller's arm needs its primary provider from the consumer
     with pytest.raises(AssemblyError, match="remedy"):
-        assemble(AssemblyConfig(solutions=("define-each-parts-role",)))
+        assemble(AssemblyConfig(solutions=("call-a-vendors-model",)))
 
 
 def test_a_failing_arm_raises_the_seat_error_and_a_chain_moves_on():

@@ -153,14 +153,15 @@ def test_the_iteration_how_to_matches_the_recorded_stages():
     """The how-to names the stages the metric record carries, in the same order, and only paid arm in esoi.toml is the model builder."""
     import csv
     import re
-    rows = {r["metric_id"]: r for r in csv.DictReader(open(ROOT / "hubofhubs" / "recall" / "metrics.csv", newline=""))}
+    rows = {r["metric_id"]: r for r in csv.DictReader(open(ROOT / "hubofhubs" / "intelligence" / "subconscious" / "local_file_context" / "cards_from_files" / "metrics.csv", newline=""))}
     stages = [s.split(" [")[0].strip() for s in rows["metric-cards-from-files"]["cascading_conditionals"].split(" > ")]
     assert stages == ["idea", "free", "one", "sample", "whole"]
     assert {m for m in rows if "cards" in m} == {"metric-cards-from-files"}   # one metric, not a leaderboard per kind
     page = (ROOT / "docs" / "how-to" / "iterate-on-card-builders-without-repeating-model-calls.md").read_text()
     assert [m.group(1) for m in re.finditer(r"^## Stage (\d)", page, re.M)] == ["0", "1", "2"]
     assert all(f"`{name}`" in page for name in ("cards_from_files", "topic_cards_replay")) and "mix.py" in page
-    assert re.search(r'paid_arms = \["cards_from_files/llm_topic_cards"\]', (ROOT / "esoi.toml").read_text())
+    paid = re.search(r"paid_arms = \[(.*?)\]", (ROOT / "esoi.toml").read_text()).group(1)      # other components list their own paid arms in the same table
+    assert re.findall(r'"(cards_from_files/[^"]+)"', paid) == ["cards_from_files/llm_topic_cards"]
     assert "cards_from_files --impl cochange_topic_cards" in rows["metric-cards-from-files"]["command"]
     assert "—" not in page   # no em dashes
 

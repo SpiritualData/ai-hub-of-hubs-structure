@@ -73,7 +73,7 @@ def test_the_whole_hub_needs_no_key_up_front_and_the_part_that_needs_one_says_ex
     with pytest.raises(Pending) as raised:
         hubofhubs.run("search-the-web", "latest Rust version", environ={})
     text = str(raised.value)
-    assert "GEMINI_API_KEY" in text and "HUBOFHUBS_WRITE_ROOT" not in text      # nothing is attempted; the file seats are built on first use
+    assert "install Claude Code" in text and "HUBOFHUBS_WRITE_ROOT" not in text      # nothing is attempted; the file seats are built on first use
     assert {r.kind for r in raised.value.reasons} <= {"key", "install", "needs"}      # keys, installs and the seats waiting on them: no option to pass
 
 
@@ -124,7 +124,7 @@ def test_every_hub_id_answers_or_names_what_to_set():
 
 def test_needs_lists_the_lines_for_any_id():
     lines = hubofhubs.needs("bring-in-the-outside-world", environ={})
-    assert any("GEMINI_API_KEY" in line for line in lines)
+    assert any("install Claude Code" in line for line in lines)      # the keyless default search arm (claude_login) needs the CLI
     assert hubofhubs.needs("search-the-web", arms={"search-the-web": "serper"}, environ={"SERPER_API_KEY": "k"}) == ()
 
 

@@ -2,11 +2,7 @@
 import typing
 from typing import Any, Callable, List, Mapping, Optional, runtime_checkable
 from esoi import solution
-
-#: The states a metric record can be in, decided by code from its fields.
-STATES = ("fresh", "stale", "unmeasured", "no_source")
-#: What upkeep does about a state.
-ACTIONS = ("none", "read", "propose_source", "define_intermediate")
+from hubofhubs.intelligence.critical_thinking.metric_upkeep.words import STATES, ACTIONS  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
 
 
 @solution("keep-milestones-measurable", kind="event", entry="upkeep", example={"spec": {"solution_id": "s1", "moved_by": "ai"}, "metrics": {}})

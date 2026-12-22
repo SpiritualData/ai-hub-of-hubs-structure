@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[6]))
-from esoi.understanding.the_standard.scaffold import init as scaffold_init  # noqa: E402
+from esoi.standards.the_standard.scaffold import init as scaffold_init  # noqa: E402
 
 from hubofhubs.intelligence.critical_thinking.metric_translation.milestone_tier import MilestoneTier, metric_tiers  # noqa: E402
 
@@ -63,7 +63,8 @@ def test_metric_tiers_reads_a_real_projects_cascade(tmp_path):
     scaffold_init(tmp_path, "demo", say=lambda *a: None)
     from esoi.structure.intent_registry import config as config_module, rowedit
     config = config_module.load(tmp_path)
-    rowedit.set_fields(config, "greeting-pass-rate", {"cascading_conditionals": "offline [sample=full | real=no | gate=all-pass] > staged [sample=sample:10 | real=yes | gate=competitive]"}, by="ai")
+    rowedit.set_fields(config, "greeting-pass-rate", {"cascading_conditionals": "offline [sample=full | real=no | gate=all-pass] > staged [sample=sample:10 | real=yes | gate=competitive]",
+                                                    "cascading_conditionals_instruction": ""}, by="ai")
     found = metric_tiers(config_module.load(tmp_path), "greet-a-person")
     assert found and found[0]["id"] == "greeting-pass-rate"
     assert [t["stage"] for t in found[0]["tiers"]] == ["offline", "staged"]

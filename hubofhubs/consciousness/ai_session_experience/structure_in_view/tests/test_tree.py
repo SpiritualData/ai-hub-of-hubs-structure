@@ -36,9 +36,9 @@ def test_the_events_of_the_solution_workers_make_the_right_tree():
 
 def test_terminal_lines_are_one_per_solution_until_opened():
     closed = structure_lines(structure_view(fixture.SESSION, fixture.TABLES))
-    assert len(closed) == 5 and closed[0].startswith("+ Root Solution (root-sol)") and not any("purpose:" in line for line in closed)
+    assert len(closed) == 5 and closed[0].startswith("+ Root Solution (root-sol)") and not any("Purpose:" in line for line in closed)
     opened = structure_lines(structure_view(fixture.SESSION, fixture.TABLES, ["root-sol"]))
-    assert any(line.strip().startswith("purpose: Root purpose text.") for line in opened) and any("metric: Root Metric: 0.91" in line for line in opened)
+    assert any(line.strip().startswith("Purpose: Root purpose text.") for line in opened) and any("Metric: Root Metric: 0.91" in line for line in opened)
 
 
 def test_records_that_cannot_be_read_do_not_break_the_view():

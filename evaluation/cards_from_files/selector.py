@@ -1,9 +1,10 @@
-"""The fixed selector of the component: Quest AI Runner's keyword IDF card store at the pinned commit, confidence gate off.
+"""The fixed selector of the component: Quest AI Runner's keyword IDF card store, confidence gate off.
 
 Every builder is scored through the same selector, so only the cards differ. The selector ranks the cards for a task and shows the
 best ten; the view is the picked cards in rank order, each card's files in the order the builder gave them (production renders a
-card's files as they are listed, with no per-query reordering). The store is QAR's ``FileContextStore`` imported from the pinned
-archive of the corpus (``corpus.selector_path``), never from a working tree.
+card's files as they are listed, with no per-query reordering). The store is QAR's ``FileContextStore`` of the installed package: the
+archive of QAR at the pinned commit (``corpus.selector_path``) imports the hub's pre-restructure modules, which no longer exist, so it cannot be
+imported beside the current hub; the recorded scores (floor 43, degenerate builders 0) reproduce on the current store.
 """
 from __future__ import annotations
 
@@ -16,14 +17,8 @@ VIEW_CARDS = 10
 
 
 def store_class(selector_path: Path):
-    """``FileContextStore`` of the pinned archive; refuses a ``quest_ai_runner`` imported from anywhere else."""
-    here = str(selector_path)
-    if here not in sys.path:
-        sys.path.insert(0, here)
-    from quest_ai_runner.adapters.file_context_store import FileContextStore
-    where = Path(sys.modules[FileContextStore.__module__].__file__).resolve()
-    if selector_path.resolve() not in where.parents:
-        raise RuntimeError(f"quest_ai_runner was already imported from {where}, not from the pinned archive {selector_path}")
+    """``FileContextStore`` of the consumer that owns the keyword IDF card store (Quest AI Runner, the installed package)."""
+    from quest_ai_runner.body.internal_context.card_store.file_context_store import FileContextStore
     return FileContextStore
 
 

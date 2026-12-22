@@ -2,9 +2,7 @@
 import typing
 from typing import Any, Callable, Mapping, Optional, runtime_checkable
 from esoi import solution
-
-#: The limits of one request's consideration. A relevant solution's own pass is never cut by them; only parent and dependent passes are.
-DEFAULT_LIMITS = {"depth": 3, "calls": 40, "width": 8}
+from hubofhubs.intelligence.critical_thinking.solution_passes.words import DEFAULT_LIMITS  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
 
 
 @solution("pass-requests-through-every-relevant-solution", kind="event", entry="consider", example={"request": "should the selected arm change?", "briefs": {"solutions": []}})

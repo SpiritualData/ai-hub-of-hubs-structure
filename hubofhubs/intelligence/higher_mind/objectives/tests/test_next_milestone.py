@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 from esoi.structure.intent_registry import config as config_module, milestones as ms, rowedit  # noqa: E402
-from esoi.understanding.the_standard.scaffold import init as scaffold_init  # noqa: E402
+from esoi.standards.the_standard.scaffold import init as scaffold_init  # noqa: E402
 
 from hubofhubs.intelligence.higher_mind.objectives.next_milestone import NextMilestone  # noqa: E402
 

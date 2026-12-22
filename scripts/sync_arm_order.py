@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from esoi import Assembler  # noqa: E402
+from esoi.structure.intent_registry.assembly_errors import AssemblyError  # noqa: E402
 
-from hubofhubs.self.assembler.resolution import PACKAGE_DIR, SCOPE, interface_modules  # noqa: E402
+from hubofhubs.self.assembler.resolution import HUB, PACKAGE_DIR, SCOPE, interface_modules  # noqa: E402
 
 TARGET = ROOT / "hubofhubs" / "arm_order.json"
 
@@ -25,7 +26,11 @@ def order() -> dict:
     selection = json.loads((PACKAGE_DIR / "esoi_selection.json").read_text())
     found = {}
     for solution in sorted(key for key in selection if key != "@intents"):
-        names = hub.metric_order(solution, "")[0]
+        try:
+            built = set(HUB.names(solution))      # a results row can name an arm that was renamed, removed or is a consumer's: only the hub's own arms are ordered
+            names = [name for name in hub.metric_order(solution, "")[0] if name in built]
+        except AssemblyError:      # a library solution the hub adopts has no arms of the hub's to order
+            continue
         if len(names) > 1:
             found[solution] = list(names)
     return found

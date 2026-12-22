@@ -216,6 +216,8 @@ def test_the_renderers_import_no_ui_library_and_no_consumer():
     for path in PACKAGE.glob("*.py"):
         text = path.read_text()
         assert "—" not in text, path
+        if path.name == "textual_session.py":      # the full-screen arm is the one module that is built on the UI library (the `textual` extra); the renderers below it are not
+            continue
         names = {n.split(".")[0] for node in ast.walk(ast.parse(text)) if isinstance(node, (ast.Import, ast.ImportFrom))
                  for n in ([a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""])}
         assert not names & {"textual", "rich", "prompt_toolkit", "quest_ai_runner"}, (path, names)

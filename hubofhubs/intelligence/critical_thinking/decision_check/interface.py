@@ -2,13 +2,7 @@
 import typing
 from typing import Any, Callable, Mapping, Optional, runtime_checkable
 from esoi import solution
-
-#: How a check ended. ``agreed``: the views that had an opinion agreed. ``adjudicated``: they disagreed and one call decided from quoted evidence.
-#: ``abstained``: they disagreed and nothing decided. ``held``: a reply with no confirmed finding. ``repaired``: only the failing spans changed.
-#: ``unrepaired``: a confirmed finding could not be repaired within the budget. ``kept``: no view had an opinion, so the draft stands.
-OUTCOMES = ("agreed", "majority", "adjudicated", "abstained", "held", "repaired", "unrepaired", "kept")
-
-EXAMPLE_BINDING = {"kind": "pick", "options": [{"id": "a", "text": "Alpha"}, {"id": "b", "text": "Beta"}], "views": [], "max_calls": 4}
+from hubofhubs.intelligence.critical_thinking.decision_check.words import OUTCOMES, EXAMPLE_BINDING  # noqa: F401  (the words of the interface sit beside it: this module holds only the Protocol)
 
 
 @solution("check-a-decision-with-independent-views", kind="event", entry="check", example={"draft": "a", "binding": EXAMPLE_BINDING})

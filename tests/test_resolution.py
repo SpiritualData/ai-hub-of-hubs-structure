@@ -34,13 +34,15 @@ def test_the_hub_default_builds_without_a_consumer():
     assert type(system[SEAT]).__name__ == "TierSelector" and "layer: hubofhubs default" in system.reasons[0]
 
 
-def test_assemble_with_no_arguments_builds_the_selected_arms_and_reports_the_rest():
-    system = assemble(environ={})
+def test_assemble_with_no_arguments_builds_the_selected_arms_and_reports_the_rest(monkeypatch):
+    with monkeypatch.context() as no_claude:
+        no_claude.setenv("PATH", "")      # no Claude Code program on the path: the keyless default search arm waits for it
+        system = assemble(environ={})
     built = set(system.solutions())
     assert {"store-and-find-cards", "propose-cards-from-files", "choose-a-model-for-each-tier", "report-research-freshness", "plan-and-respond-to-a-request", "prepare-information-for-the-mind", "think-critically-about-a-request"} <= built
     assert built.isdisjoint(system.pending)
     assert all(line.startswith(seat + ":") or line.startswith(seat + " (") for seat, line in system.pending.items())
-    assert "GEMINI_API_KEY" in system.pending["search-the-web"] and "HUBOFHUBS_WRITE_ROOT" in system.pending["edit-files-as-asked"]
+    assert "install Claude Code" in system.pending["search-the-web"] and "HUBOFHUBS_WRITE_ROOT" in system.pending["edit-files-as-asked"]
     assert "call-a-vendors-model (multi_provider)" in system.pending["call-a-vendors-model"] and "send-model-calls-through-one-path" in system.pending      # the selected router waits for the consumer's providers
     assert "call-a-vendors-model" in assemble(arms={"call-a-vendors-model": "claude_cli"}, environ={}).solutions()      # the keyless arm runs claude -p on the subscription when a consumer picks it
 

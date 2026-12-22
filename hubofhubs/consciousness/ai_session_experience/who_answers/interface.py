@@ -4,8 +4,7 @@ from typing import Any, Mapping, Optional, runtime_checkable
 from esoi import solution
 from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
 
-HUMAN, REPRESENTATIVE = "human", "ai-representative"      # who answers
-ONLY_A_PERSON, CONFIRM_DEFAULT, NEVER_ASK, OFFER_BUTTONS = "only-a-person", "confirm-default", "never-ask", "offer-buttons"      # the four ways a pending input is settled
+from hubofhubs.consciousness.ai_session_experience.who_answers.answer_words import CONFIRM_DEFAULT, HUMAN, NEVER_ASK, OFFER_BUTTONS, ONLY_A_PERSON, REPRESENTATIVE  # noqa: F401  (re-exported)
 
 
 @solution("choose-who-answers-a-pending-input", kind="event", entry="choose",

@@ -36,5 +36,6 @@ def test_every_part_the_hub_records_states_a_role_with_no_contradiction():
     assert len(arm.solutions) > 40
     for part in arm.solutions:
         role = arm.state_role(part)
-        assert role["stated"] and role["purpose"], part
+        adopted = bool((arm.solutions[part].get("adopts") or "").strip())      # an adopted solution states its role in the library's words, shown on the page
+        assert role["stated"] and (role["purpose"] or adopted), part
         assert role["contradictions"] == [], (part, role["contradictions"])

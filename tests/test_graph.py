@@ -59,7 +59,7 @@ def test_uses_solution_ids_equals_the_constructor_parameters_and_the_graph_is_so
 def test_external_seats_are_consumer_provided_and_have_no_default():
     by = {s["solution_id"]: s for s in SOLUTIONS}
     # search-the-web and call-a-vendors-model are external systems, but a metric selected a default arm for each (it still needs a key or an option)
-    assert "external" in registry.split(by["search-the-web"]["tags"]) and by["search-the-web"]["selected"] == "gemini"
+    assert "external" in registry.split(by["search-the-web"]["tags"]) and by["search-the-web"]["selected"] == "claude_login"
     # send-model-calls-through-one-path: the hub ships an arm over call-a-vendors-model, which is the consumer-provided seat it needs
     assert by["send-model-calls-through-one-path"]["selected"] == "model_plumbing"
     assert "external" in registry.split(by["call-a-vendors-model"]["tags"]) and by["call-a-vendors-model"]["selected"] == "multi_provider"      # the metric selects the router; the consumer passes its providers
@@ -89,11 +89,12 @@ def test_a_consumer_provided_card_store_wins():
     assert mine.count() == 1
 
 
-def test_external_seats_fail_at_startup_unless_provided():
+def test_external_seats_fail_at_startup_unless_provided(monkeypatch):
     with pytest.raises(AssemblyError, match="call-a-vendors-model .multi_provider. needs option"):      # the selected router needs the consumer's providers
         assemble(AssemblyConfig(solutions=("call-a-vendors-model",)))
     assert type(assemble(AssemblyConfig(solutions=("call-a-vendors-model",), selections={"call-a-vendors-model": "claude_cli"}))["call-a-vendors-model"]).__name__ == "ClaudeCliProvider"   # a keyless arm needs only the claude executable, when a consumer picks it
-    with pytest.raises(AssemblyError, match="search-the-web .gemini. has an unmet requirement"):      # the start is refused before any part is built, the default arm included
+    monkeypatch.setenv("PATH", "")      # no Claude Code program: the requirement check looks for programs on the process PATH
+    with pytest.raises(AssemblyError, match="search-the-web .claude_login. has an unmet requirement"):      # the start is refused before any part is built, the default arm included
         assemble(AssemblyConfig(solutions=("search-the-web",)))
 
 
@@ -105,7 +106,7 @@ def test_sync_uses_check_passes_on_the_repository():
     assert (done.returncode, done.stdout) == (0, "")
 
 
-def test_know_the_world_is_a_seat_whose_arm_needs_a_search_backend():
+def test_know_the_world_is_a_seat_whose_arm_needs_a_search_backend(monkeypatch):
     from hubofhubs.world.tools.web_search.search_port import SearchHit, SearchResponse
 
     class Backend:
@@ -122,5 +123,6 @@ def test_know_the_world_is_a_seat_whose_arm_needs_a_search_backend():
     assert isinstance(arm, SEATS["bring-in-public-science"]) and arm.describe() == "web search via toy"
     observation = arm.search("a question")
     assert observation.kind != "error" and "https://example.com/a" in observation.text
-    with pytest.raises(AssemblyError, match="search-the-web .gemini. has an unmet requirement"):      # with none provided the need falls to the hub's selected search arm, refused at startup
+    monkeypatch.setenv("PATH", "")      # no Claude Code program on the path
+    with pytest.raises(AssemblyError, match="search-the-web .claude_login. has an unmet requirement"):      # with none provided the need falls to the hub's selected search arm, refused at startup
         assemble(config)

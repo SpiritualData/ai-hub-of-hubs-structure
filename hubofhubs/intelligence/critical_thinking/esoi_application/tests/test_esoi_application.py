@@ -1,5 +1,5 @@
 """ESOI Application edits exactly the field named and a refused change leaves the records as they were."""
-from esoi.understanding.the_standard.scaffold import init as scaffold_init
+from esoi.standards.the_standard.scaffold import init as scaffold_init
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit, TableRecords
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords

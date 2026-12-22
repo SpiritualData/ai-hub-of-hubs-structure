@@ -38,6 +38,6 @@ def test_the_marked_dependencies_are_the_derived_ones():
 
 
 def test_a_missing_library_is_detected():
-    text = (ROOT / "pyproject.toml").read_text().replace('    "google-genai>=2.8",\n', "", 1)
+    text = (ROOT / "pyproject.toml").read_text().replace('    "httpx>=0.28",\n', "", 1)
     ok, rewritten = base_dependencies.current(text)
-    assert not ok and "google-genai" in rewritten
+    assert not ok and "httpx" in rewritten

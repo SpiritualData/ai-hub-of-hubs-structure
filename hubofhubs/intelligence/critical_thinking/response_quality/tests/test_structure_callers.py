@@ -90,7 +90,7 @@ def spec_project(tmp_path):
     """The smallest real ESOI project (``esoi init``) with one metric added on the specification-quality scale, so
     ``rate_specification`` has a real config, a real scale and a real specification to rate."""
     from esoi.structure.intent_registry import config, tables
-    from esoi.understanding.the_standard import scaffold
+    from esoi.standards.the_standard import scaffold
     root = tmp_path / "demo"
     scaffold.init(root, "demo", say=lambda text: None)
     path = root / "esoi" / "metrics.csv"
