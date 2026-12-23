@@ -35,6 +35,6 @@ def test_a_folder_with_no_standards_gives_nothing(tmp_path):
 
 def test_every_session_type_reads_the_rules_in_the_one_frame_they_build(repo):
     from hubofhubs.world.tools.delegated_agent_sessions.hub_frame import build_frame
-    assert "Rate every sheet" in build_frame("add a settings sheet to the screen", "", str(repo)).text
-    assert "Rate every sheet" in build_frame("add a settings sheet to the screen", "", str(repo), stable=True).text
-    assert "Rate every sheet" not in build_frame("fix the invoice total", "", str(repo)).text
+    assert "Standards this task is likely to meet" in build_frame("add a settings sheet to the screen", "", str(repo)).text
+    assert "Standards this task is likely to meet" in build_frame("add a settings sheet to the screen", "", str(repo), stable=True).text
+    assert "Standards this task is likely to meet" not in build_frame("fix the invoice total", "", str(repo)).text
