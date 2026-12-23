@@ -2,14 +2,12 @@
 
 ## Unreleased
 
-- Structure fit: the places a change can go are stated (`[consider] places`), and `scripts/rate_structure.py` rates the unrated contenders of near ties (`--selected`: every selected implementation).
-- Drafted inputs of an application keep to the solution's own words; a draft that departs from them says so (`contradicts`).
+## 0.7.21 (2026-12-23)
 
-**Understand next focus, with judgement** (`understand-next-focus`, adopted from ESOI; `FocusJudging`). What could come next and its order are ESOI's. The hub weighs whether each is worth interrupting this person for, one at a time in that order, and asks a model only when ESOI's rules leave a tie and the caller gives one. Needs the next ESOI release.
-
-**Drafting every input of an application.** Beside `elicit`: `input_facts` (what a model states of each input, never reading the answer), `known_values` (which words given elsewhere say which value) and `join_values` (one value by precedence, the rest as options; an amount, sign-in or verdict only when the person stated it).
-
-`signal_of(item, quote)` is public: the check of what a model says it saw, with the item's own words, day and source. `in_turn` is public too: the first items taking one from each source in turn. No change in behaviour.
+- Understand next focus, with judgement: ESOI orders what could come next, and the hub weighs whether each is worth interrupting the person for.
+- Drafting every input of an application, from what is stated, known and joined by precedence; a draft that departs from the solution's own words says so.
+- A drafted sentence is read back against the material it may rest on.
+- Structure fit states the places a change can go, and unrated contenders of near ties can be rated.
 
 ## 0.7.20 (2026-12-22)
 
