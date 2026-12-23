@@ -425,6 +425,24 @@ def _flatten_block(block: Any) -> str:
         return ""
 
 
+def sees_pictures(content: Any) -> bool:
+    """Whether a message's content holds a picture whose bytes are in it: those are sent as they are, and any other picture is flattened to its text."""
+    return isinstance(content, list) and any(
+        isinstance(b, dict) and b.get("type") == "image" and (b.get("source") or {}).get("type") == "base64" for b in content)
+
+
+def result_event(out: str) -> str:
+    """The ``result`` line of the CLI's stream-json output, which is the envelope its json output prints alone (``out`` unchanged when there is none)."""
+    for line in reversed(out.splitlines()):
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get("type") == "result":
+            return line
+    return out
+
+
 def _flatten_messages(messages: List[Dict[str, Any]]) -> str:
     """Render a chat message list into a single headless prompt (role-prefixed).
 
@@ -690,7 +708,8 @@ class ClaudeCliProvider(ModelProviderBase):
     @retry_transient(max_retries=3, base_delay=1.0)
     def _invoke(self, prompt: str, *, model: Optional[str], system: Optional[str] = None,
                 thinking_tokens: Optional[int] = None, allow_tools: Optional[List[str]] = None,
-                max_turns: Optional[int] = None, timeout: Optional[float] = None) -> str:
+                max_turns: Optional[int] = None, timeout: Optional[float] = None,
+                content: Optional[List[Dict[str, Any]]] = None) -> str:
         """Run one headless ``claude -p`` completion and return the model's text.
 
         Uses ``--output-format json`` and returns the envelope's ``result`` field. Raises
@@ -703,6 +722,9 @@ class ClaudeCliProvider(ModelProviderBase):
         ``allow_tools`` names the only tools the call may use (the web search and page tools of ``web_search`` and ``fetch_url``): the
         CLI is then given just those (``--tools``, ``--allowed-tools``) and every other built-in tool is named in ``--disallowed-tools``,
         with ``max_turns`` and ``timeout`` capping the call. Left None, the call is a pure completion with no tool at all.
+
+        ``content`` is the message as content blocks, sent in place of ``prompt`` when it holds pictures (``sees_pictures``): the CLI
+        takes those only as one line of stream-json, and answers with event lines whose last ``result`` is the same envelope.
         """
         self.refuse_when_offline()
         # While the lane knows Claude Code is at its usage limit, do not spawn a CLI that can only
@@ -718,7 +740,8 @@ class ClaudeCliProvider(ModelProviderBase):
             raise AuthenticationError(login_bad)
         # Pass "-p" with no inline prompt, the CLI reads from stdin when no prompt arg follows.
         binary = self._resolve_binary()
-        cmd: List[str] = [binary, "-p", "--output-format", "json"]
+        cmd: List[str] = [binary, "-p", "--output-format", "json"] if not content else [
+            binary, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
         cli_m = cli_model(model, self.newest_family_id)
         if cli_m:
             cmd += ["--model", cli_m]
@@ -765,7 +788,7 @@ class ClaudeCliProvider(ModelProviderBase):
         try:
             proc = run_in_group(
                 self.inherit_prefix(thinking_tokens, value_of(self.inherited_environment)) + cmd,
-                input=prompt.encode("utf-8"),
+                input=(prompt if not content else json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n").encode("utf-8"),
                 env=self._build_env(thinking_tokens),
                 cwd=_neutral_cwd(),
                 timeout=timeout or self.timeout_seconds,
@@ -777,6 +800,8 @@ class ClaudeCliProvider(ModelProviderBase):
                 except OSError:
                     pass
         out = (proc.stdout or b"").decode("utf-8", errors="replace")
+        if content:
+            out = result_event(out)
         if proc.returncode != 0:
             err = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
             failure: Optional[Dict[str, Any]] = None
@@ -914,6 +939,8 @@ class ClaudeCliProvider(ModelProviderBase):
                layers: Optional[List[Dict[str, Any]]] = None) -> str:
         # ``layers`` accepted for interface parity but ignored; ``messages`` are flattened as before.
         prompt = _flatten_messages(messages)
+        if len(messages or []) == 1 and sees_pictures(messages[0].get("content")):
+            return self._invoke(prompt, model=model, system=system, content=messages[0]["content"])
         return self._invoke(prompt, model=model, system=system)
 
     # --- the CLI's own web tools ----------------------------------------------

@@ -45,6 +45,7 @@ from hubofhubs.world.tools.delegated_agent_sessions.run_ceilings import (   # th
 from hubofhubs.world.tools.delegated_agent_sessions.session import find_session_file, resolve_session_file
 from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import read_text, snapshot, track, walk
 from hubofhubs.world.tools.delegated_agent_sessions.code_check import NO_SOURCE, NOT_IN_FOLDER, unsupported
+from hubofhubs.world.tools.delegated_agent_sessions.repository_rules import owed_after, rules_before
 from hubofhubs.world.tools.delegated_agent_sessions.stream_runner import StreamJsonGoalRunner
 from hubofhubs.self.assembler import arm_needs as needs
 
@@ -231,7 +232,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
         self.local.tools, self.local.agents_file, self.local.settings_file = tuple(self.tools), None, None
         note = self.offer_helpers(scratch, {}, self.helper_calls)
         self.allow_read_only(scratch)
-        frame = build_frame(brief or goal, preamble or "", root, select=self.select, notes=self.notes, extras=(note,) if note else ())
+        frame = build_frame(brief or goal, preamble or "", root, select=self.select, notes=self.notes, extras=tuple(x for x in (note, rules_before(brief or goal, root)) if x))
         if scratch:
             path = os.path.join(scratch, "hub-frame.md")
             try:
@@ -467,7 +468,8 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             files: "OrderedDict[str, None]" = OrderedDict()
             track(root, before, files)
             everything = unsupported(root, list(files), goal=str(getattr(self.local, "goal_text", "") or ""))
-            found = worth_resuming(root, everything, self.resume_gate)
+            owed = owed_after(root, list(files))          # a changed screen with no passing rating is certain, so it is always worth a resumed turn
+            everything, found = everything + owed, worth_resuming(root, everything, self.resume_gate) + owed
             self.local.resumed = resumes > 0
             if last is not None:
                 changed_outcome = found != last
