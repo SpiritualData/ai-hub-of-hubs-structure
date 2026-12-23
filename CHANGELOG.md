@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.22 (2026-12-23)
+
+- Pins esoi 0.19.4, which holds `esoi.next_focus`.
+
 ## 0.7.21 (2026-12-23)
 
 - Understand next focus, with judgement: ESOI orders what could come next, and the hub weighs whether each is worth interrupting the person for.
