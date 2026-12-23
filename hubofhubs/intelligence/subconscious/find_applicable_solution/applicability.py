@@ -29,6 +29,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse
 
 LEVELS = (0.0, 0.25, 0.5, 0.75, 1.0)
 PASS_BAR = 0.75
+REASON_CHARS = 1000     # a bound on a runaway reply only: a reason shown to a person keeps what it says is uncovered, its last part
 MEANINGS = (
     (0.0, "No: the candidate serves a different job, and no parameter of it would change that."),
     (0.25, "Slightly: it shares a little with the job, but doing the job would mean writing most of it again."),
@@ -115,7 +116,7 @@ def read_reply(text: Any, candidates: Sequence[Mapping[str, Any]]) -> Dict[str, 
         pairs = [p.strip() for p in adapting.split(";") if p.strip()]
         if any(p.partition("=")[0].strip() not in names or "=" not in p for p in pairs):
             adapting = ""            # a parameter the candidate does not have is dropped, the likelihood stands
-        out[item["candidate"]] = {"likelihood": float(level), "reason": short(item.get("reason"), 300), "adapting_parameter": adapting}
+        out[item["candidate"]] = {"likelihood": float(level), "reason": short(item.get("reason"), REASON_CHARS), "adapting_parameter": adapting}
     return out
 
 
