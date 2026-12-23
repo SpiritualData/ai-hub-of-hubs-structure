@@ -24,7 +24,7 @@ class Model:
         self.tiers.append(tier)
         if "Mend only" in prompt:
             return json.dumps({"value": "Reads the one list of greetings."})
-        level = 0 if "second copy" in prompt else 1
+        level = 0 if "own second copy" in prompt else 1   # the planted words only: the question itself says "second copy"
         return json.dumps({area: {"reason": "the copied list", "level": level} for area in ("Belongs", "Builds")})
 
 
