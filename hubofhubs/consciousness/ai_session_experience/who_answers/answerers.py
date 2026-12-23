@@ -2,7 +2,7 @@
 
 A pending input is settled in one of four ways, taken in this order:
   never-ask        the answer is already known (on record, derivable, a standing answer of the person covers it, a declared default, no person can answer, or the input is
-                   a setting nobody asks an end user): an AI representative applies it and no one is asked
+                   a technical setting, or one nobody asks an end user): an AI representative applies it and no one is asked
   only-a-person    what only a person holds (money, a credential, a calibration verdict, an open reflection, a policy preference) and the solution names no alternatives: the person answers
   offer-buttons    the solution names two or more alternatives (or a person-held kind comes with alternatives): the person is offered one button each, the AI default preselected, and a pass
   confirm-default  the AI can state a default: it is confirmed (by the AI representative when it is reversible, free and touches nothing the person owns or sees, else by one tap of the person)
@@ -60,6 +60,8 @@ class ByWhatOnlyAPersonHolds:
             if many >= 2:
                 return answer(OFFER_BUTTONS, HUMAN, "buttons", f"a {kind} the person holds, with {many} named alternatives", pending, many + (1 if flag(pending, "default") else 0))
             return answer(ONLY_A_PERSON, HUMAN, "open-question", f"a {kind} only the person holds", pending)
+        if kind == "setting":
+            return answer(NEVER_ASK, REPRESENTATIVE, "apply-and-note", "a technical setting nobody has to think about", pending)
         if flag(pending, "declared_default") or pending.get("person_supplied") is False:
             return answer(NEVER_ASK, REPRESENTATIVE, "apply-and-note", "the solution declares a default or nobody asks an end user", pending)
         if many >= 2:

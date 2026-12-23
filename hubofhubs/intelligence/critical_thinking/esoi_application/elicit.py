@@ -167,7 +167,7 @@ def prompt_for(request: str, interface: Mapping[str, Any], asked: Sequence[Mappi
         '"asked_by": {"<name>": <number of the clause that asks for it>}, '
         '"certainty": "<one level name below>" or null, "unplaced": ["<something the person said that no value above takes>"]}\n'
         'Rules: list a value only when the person said it ("stated") or it follows plainly from what they said ("inferred"); leave out every value the words do not '
-        'give, never invent one. "sure" is ' + SURE_RULE + '. A value that only has a default is left out: defaults are applied by the caller, never listed as inferred. "unplaced" lists only a setting or demand the person made that no value above takes, never a description of their situation. "certainty" is how sure the person sounds about their choice overall, one of these levels, null when they do not say:\n' + levels_text() + '\n Write no em dashes.')
+        'give, never invent one. A value that is the person\'s request or instruction keeps every part of what they asked, in their words. "sure" is ' + SURE_RULE + '. A value that only has a default is left out: defaults are applied by the caller, never listed as inferred. "unplaced" lists only a setting or demand the person made that no value above takes, never a description of their situation. "certainty" is how sure the person sounds about their choice overall, one of these levels, null when they do not say:\n' + levels_text() + '\n Write no em dashes.')
 
 
 def levels_text() -> str:

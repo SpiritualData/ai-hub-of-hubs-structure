@@ -36,6 +36,7 @@ Return ONLY a valid JSON object (no markdown fences, no prose): {"inputs": [{"na
 Rules:
 - One row per listed input, in the order given. Never invent an input.
 - A suggested value and every option keep to the solution's own words (its name, purpose, application question and the input's description): how often, when, how long, how much and with whom as it says them. A weekly thing is never drafted as daily. Only words the person themselves gave may depart from it, and then "contradicts" says so.
+- Where the words and the records give two values for one thing, the newer dated one holds. Say a value is in the person's request only when their request says it; otherwise name the record it comes from. Records shown as a selection never show what is newest, latest, first or only: state the value with its date and claim no more.
 - Money, credentials and a person's own verdicts or reflections are never "derivable" from other words. Give no options and no suggested value for money, a credential or a verdict."""
 
 KNOWN_PROMPT = """A person is applying a solution. Below are numbered blocks of words they already gave elsewhere. Find which of the listed values those words give.
