@@ -381,10 +381,15 @@ def question_for(declared: Mapping[str, Any], request: str, missing: Sequence[st
     each = declared.get("questions") or {}
     if all(each.get(name) for name in missing):
         question = " ".join(str(each[name]) for name in missing)      # the operation's own question for each missing part, in its own words
-    if not question:
-        labels = [str(fields.get(name, {}).get("label") or records.humanize(name)).lower() for name in missing]
-        question = f"What is the {labels[0]}?" if len(labels) == 1 else f"Please give the {', the '.join(labels[:-1])} and the {labels[-1]}."
-    return question, found, calls
+    return question or label_question(declared, missing), found, calls
+
+
+def label_question(declared: Mapping[str, Any], missing: Sequence[str]) -> str:
+    """The question built from the field labels alone, for when nothing worded one."""
+    from hubofhubs.body.muscle_memory import operation_records as records
+    fields = {str(field["name"]): field for field in records.fields_of(declared)}
+    labels = [str(fields.get(name, {}).get("label") or records.humanize(name)).lower() for name in missing]
+    return f"What is the {labels[0]}?" if len(labels) == 1 else f"Please give the {', the '.join(labels[:-1])} and the {labels[-1]}."
 
 
 def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], str]],
@@ -541,6 +546,9 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                     calls_by_step = {str(r["call"]): [dict(r["arguments"])] for r in proposed if r["from"] == "request"}
                     inferred |= set(found)
                     break
+                if elicit is not None and context.strip() and question == label_question(declared, still):
+                    # Nothing could word the question although the conversation is known: the message likely changes something said earlier, which the normal path can read.
+                    return {"direct": False, "why": f"step {step.get('call', '')} is missing {missing}, with no question worth asking", "candidate": name}
                 return asking_result(declared, request, proposed, still, question, sorted(inferred), model_calls)
 
     if uncertain:       # sure enough to ask what is missing, not to run: nothing was missing
