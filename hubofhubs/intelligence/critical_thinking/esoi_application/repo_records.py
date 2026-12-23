@@ -49,7 +49,7 @@ class RepoRecords:
         next_priority = str(solution.get("milestones_sentence") or solution.get("milestones") or "").strip()
         kind = {"problems": "problem", "ideals": "ideal", "solutions": "solution", "implementations": "implementation", "metrics": "metric"}[table]
         return measure.Brief(f"The {field} of the {kind} {target} becomes: {value}", rate_implementation.places_of(config), scope, next_priority,
-                             rate_implementation.exists_of(config, value, sid))
+                             rate_implementation.exists_of(config, value, sid, target, target.split(":", 1)[-1]))
 
     def keep_fit(self, implementation_id: str, found: Any, brief: Any) -> None:
         structure_fit.keep(self.config(), implementation_id, found, brief)

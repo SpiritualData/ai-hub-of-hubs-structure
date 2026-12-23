@@ -1,7 +1,7 @@
 """Structure fit for what AI writes into specifications (ESOI's ``measure-structure-fit``), asked of the cheapest model tier.
 
 ``check_write`` rates one write before it lands; when the rating refuses it, the part the refusal names is mended once and rated again. ``rate_missing`` rates the
-implementations of a near tie that have no rating and keeps the ratings, after which ESOI's selection settles the tie by itself. A rating that cannot run (no brief,
+implementations that have no rating and keeps the ratings (``rate_ties``: those in a near tie, run by ``scripts/rate_structure.py``), after which ESOI's selection settles the tie by itself. A rating that cannot run (no brief,
 no model, an unreadable reply, an esoi without the measure) is reported and never stops the write."""
 import json
 from dataclasses import asdict, replace
@@ -70,3 +70,9 @@ def rate_missing(config: Any, implementation_ids: Sequence[str], ask: Callable[[
         except Exception as error:
             out[implementation_id] = str(error)
     return out
+
+
+def rate_ties(config: Any, ask: Callable[[str], str]) -> Dict[str, str]:
+    """Rate every contender of every metric's near tie that lacks a rating (``rate_missing``): the next selection then settles those ties by structure fit."""
+    from esoi.optimization.leaderboard import structure_tie
+    return rate_missing(config, structure_tie.unrated(config), ask)

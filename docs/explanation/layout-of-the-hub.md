@@ -58,3 +58,15 @@ the solution's folder is a sub-intent with an `intent.csv`.
 Specifications beside code (`esoi specs place --apply`) put each specification in the folder of the code its row names, so moving code moves its
 specification with it. The sub-intent mechanism of `esoi.toml` (`[records] beside_code`, `arm_folders`) lists the nested folders.
 A reader who opens a solution's folder finds what it is for, how it is measured and what runs it, in one place.
+
+## Places a change can go
+
+- **The Self** (`self/`): the parts working as one whole: assembly, the order of the flow and checking what the system says about itself.
+- **Body** (`body/`): the system's form and internal context: what it stores, what it is connected to and what comes in.
+- **Intelligence** (`intelligence/`): processing information: the mind (handling a request), higher mind (objectives, guidance, long-term memory), subconscious (retrieval and context), critical thinking (checking and judging the work), proactivity and the nervous system.
+- **World** (`world/`): outside systems and interaction with them: tools, calling models, research and learning from outside.
+- **Consciousness** (`consciousness/`): adapting to the people served: who is represented, judgment calls, request intake and what a person sees.
+- **Registry** (`registry/`): dated, sourced facts about other products and libraries.
+- **A solution's own folder**: its specifications, interface, arms and tests. A new behaviour is first a case, a metric stage, an arm or a flow step of an existing solution.
+- **The esoi library**: general selection, assembly, measuring and checking that any adopter could use.
+- **The consuming product**: its own data, prompts, settings, keys and the arms only it needs. The hub never imports a consumer.

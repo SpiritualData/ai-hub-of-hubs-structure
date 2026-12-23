@@ -30,6 +30,10 @@ beside_code = ["hubofhubs", "hubofhubs/*", "hubofhubs/*/*", "hubofhubs/*/*/*", "
 # a page `esoi readmes` writes. Folders: the five containers, a second-level solution, a third-level solution, and the helpers below them.
 arm_folders = ["hubofhubs/*", "hubofhubs/*/*", "hubofhubs/*/*/*", "hubofhubs/*/*/*/*", "hubofhubs/*/*/*/*/*"]
 
+# Where a change can go: what structure fit judges a change against.
+[consider]
+places = "docs/explanation/layout-of-the-hub.md#Places a change can go"
+
 # Public evidence: others' measurements, shown beside our own results and never counted as one. The registry
 # hubofhubs/registry/hub_evidence.csv is the one source of truth; esoi/evidence.csv is derived from it by
 # scripts/export_evidence.py (a test fails when they differ). The default file is esoi/evidence.csv, named here for clarity.

@@ -65,3 +65,13 @@ def test_a_write_still_refused_after_mending_is_not_made_and_a_person_is_not_rat
     edit = {"kind": "implementation_edit", "target": target, "field": "description", "value": MISTAKE, "replace_human": True}
     assert arm.apply({"edit": edit})["applied"] is False and source.read()["implementations"][target]["description"] == before
     assert arm.apply({"edit": dict(edit, by="person")})["applied"] is True
+
+
+def test_the_unrated_contenders_of_a_near_tie_are_rated_once(tmp_path, monkeypatch):
+    from esoi.optimization.leaderboard import structure_tie
+    from hubofhubs.intelligence.critical_thinking.esoi_application import structure_fit
+    source, target = project(tmp_path)
+    monkeypatch.setattr(structure_tie, "unrated", lambda config: [target])
+    model = Model()
+    assert structure_fit.rate_ties(source.config(), model.ask) == {target: "rated"}
+    assert structure_fit.rate_ties(source.config(), model.ask) == {target: "already rated"} and len(model.tiers) == 1
