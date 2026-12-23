@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `plan-and-respond-to-a-requ
 
 ## How the solutions fit together
 
-Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. Response Writer writes the plan, request or communication from the results, to the quality profile. Continue a path from kept outputs uses Limit confirmations along a path when work made of several steps stops for a person, and goes on with their answers without running again what did not change.
+Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. A piece that changes a project's code can be handed on through Change a Project's Code, which takes the done-standard from that project's own records, tells the worker before it writes and sends the work back while something is missing. Response Writer writes the plan, request or communication from the results, to the quality profile. Continue a path from kept outputs uses Limit confirmations along a path when work made of several steps stops for a person, and goes on with their answers without running again what did not change.
 
 ## Diagram
 
@@ -41,6 +41,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 context_view, sources, instructions_used, instruction_tokens = merge_context_into_one_view(request, prepared_context, world_context)
 piece_result = delegate_work_with_its_authority(piece, authority, done_standard, spend_limit=spend_limit)
 decision, refused, decided, taken = gate_a_piece_before_it_is_handed_on(piece, request, person, weights, handled, evidence)
+brief, verdict, sent_back = change_a_projects_code(goal, root, files, work, deciding=deciding, measures=measures, rounds=rounds)
 status, outputs, asks, later, stuck, check_again, ran, reused = continue_a_path_from_kept_outputs(path, steps, answers, person, store=store, limiter=limiter, lease=lease)
 pieces = plan_a_request_into_pieces(request, context, target, guidance)
 pieces = replan_the_pieces_that_did_not_deliver(request, results, short, reason, context, target, guidance)
@@ -58,6 +59,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **[The Mind judges risk in its own flow](SPECS.md#hprob-the-mind-judges-risk-in-its-own-flow):** Which step a piece is, how risky it is and whether to ask were worked out by code inside the Mind's flow, with a table of tools and their actions kept there, so the order that keeps a person's consent had no solution of its own and a new tool had to be added to the Mind.
 - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **[Handoff loses authority and done standard](delegation/SPECS.md#hprob-handoff-loses-authority-and-done-standard):** A worker given one piece of a request is often not told the authority it carries or what done means for that piece.
+- **[Coder not told the rules](delegation/SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
 - **[A reference is settled by shared words](reference_resolver/SPECS.md#hprob-reference-settled-by-shared-words):** A phrase that refers to a person, a goal or a post is matched to a candidate by the words they share, in several parts that each do it their own way, and none of them can say that no candidate is meant.
 - **[The route of a request is decided in many places](request_router/SPECS.md#hprob-request-route-decided-in-many-places):** What a request asks of the system (to be told something, something done, text written, or not yet understood) is decided by several parts that each read the request their own way: an analyser, the plan itself, a cue check, a draft flag and guards after the plan.
 
@@ -143,6 +145,29 @@ written_output = write_the_response(piece_results, reader, quality_profile)
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
+
+### [Change a project's code](delegation/README.md) ([`change-a-projects-code`](delegation/SPECS.md#change-a-projects-code))
+
+**Purpose:** Let any worker change a project's code as someone who knows the project would.
+
+**Approach:** Find from the files whose solution is being changed and what applies to it, tell the worker before it writes, judge the work by the same finding, and send it back with what is missing.
+
+**Application question:** Which project is changed, and who does the work?
+
+**Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
+
+- **Problems:**
+  - **[Coder not told the rules](delegation/SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
+- **Ideals:**
+  - **[Every handoff carries authority and a standard](delegation/SPECS.md#hideal-every-handoff-carries-authority-and-done-standard):** Each handoff names the authority it carries and the done-standard of its sub-goal.
+- **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
+- **Entry call:** `hubofhubs.run("change-a-projects-code", {'root': '.', 'goal': 'add a line to README.md'})`
+- **Selected implementation:** **[Rules, Then Rating](delegation/SPECS.md#change-a-projects-coderules_then_rating):** Selects from the files the goal names, or from the standards its words point to when it names none. After the work it selects again from what was written, makes the measures the project's tags call for, and asks the worker again with the reasons. Structure fit and the reading of each rule are advice on request.
+- **Metric:** **[Check promises with scripts](delegation/SPECS.md#metric-for-change-a-projects-code):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
+  - **Formula:** [(scripted-check, 1)]
+  - **Measured by:**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
 
 ### [Continue a path from kept outputs](kept_path/README.md) ([`continue-a-path-from-kept-outputs`](kept_path/SPECS.md#continue-a-path-from-kept-outputs))
@@ -302,6 +327,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Merge context into one view](context_intake/README.md)** (solution with implementations): Give the Planner one view of what is known for a request, whatever its source.
 - **[Delegate work with its authority](delegation/README.md)** (solution with implementations): Hand work on without losing the authority it was given or the standard that says it is done, enforce the authority, the goal record's budget and cancellation (down to a running agent session), and refuse a piece it may not run with the reason.
 - **[Gate a piece before it is handed on](delegation/README.md)** (solution with implementations): Hand a piece of work to a worker only when the person it is done for would want it done without asking.
+- **[Change a project's code](delegation/README.md)** (solution with implementations): Let any worker change a project's code as someone who knows the project would.
 - **[Continue a path from kept outputs](kept_path/README.md)** (solution with implementations): Let a person take their time, change their mind or lose the connection without the AI paying twice, or doing twice, what it already did.
 - **[Plan a request into pieces](planner/README.md)** (solution with implementations): Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 - **[Replan the pieces that did not deliver](planner/README.md)** (solution with implementations): Turn an attempt that fell short into a new plan for what is left, without redoing what worked.

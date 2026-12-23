@@ -129,6 +129,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Merge context into one view | Plan and respond to a request | 0 | 0 | 0 | none | `merge-context-into-one-view` |
 | Plan a request into pieces | Plan and respond to a request | 0 | 0 | 0 | none | `plan-a-request-into-pieces` |
 | Gate a piece before it is handed on | Plan and respond to a request | 0 | 0 | 0 | none | `gate-a-piece-before-it-is-handed-on` |
+| Change a project's code | Plan and respond to a request | 0 | 0 | 0 | none | `change-a-projects-code` |
 | Replan the pieces that did not deliver | Plan and respond to a request | 0 | 0 | 0 | none | `replan-the-pieces-that-did-not-deliver` |
 | Continue a path from kept outputs | Plan and respond to a request | 0 | 0 | 0 | none | `continue-a-path-from-kept-outputs` |
 | Delegate work with its authority | Plan and respond to a request | 1 | 0 | 11 | 2026-10-30 | `delegate-work-with-its-authority` |

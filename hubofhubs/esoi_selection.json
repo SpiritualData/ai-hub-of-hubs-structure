@@ -74,6 +74,8 @@
    "bring-in-the-outside-world": "hubofhubs",
    "call-a-vendors-model": "hubofhubs",
    "carry-an-ask-to-a-person-and-the-answer-back": "hubofhubs",
+   "carry-out-a-systems-operations": "hubofhubs",
+   "change-a-projects-code": "hubofhubs",
    "check-goal-completion": "hubofhubs",
    "choose-a-model-for-each-tier": "hubofhubs",
    "choose-approaches-by-likelihood": "hubofhubs",
@@ -282,6 +284,12 @@
   "modules": {
    "as_text": "hubofhubs.consciousness.asks_and_answers.as_text",
    "esoi_queue": "hubofhubs.consciousness.asks_and_answers.esoi_queue"
+  }
+ },
+ "change-a-projects-code": {
+  "default": "rules_then_rating",
+  "modules": {
+   "rules_then_rating": "hubofhubs.intelligence.mind.delegation.coding"
   }
  },
  "check-a-decision-with-independent-views": {

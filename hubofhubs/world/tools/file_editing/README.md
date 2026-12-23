@@ -33,7 +33,7 @@ Part of [The Tools](../README.md)
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 282 more
+- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 284 more
 
 ### Top implementations of Edit files as asked
 

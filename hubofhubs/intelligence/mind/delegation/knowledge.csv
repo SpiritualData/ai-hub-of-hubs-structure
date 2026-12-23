@@ -1,2 +1,3 @@
 knowledge_id,claim,kind,source,perspective,context,solution_ids,status,status_by,recorded,expiration,investigation_id
 k-delegation-1,"A run creates tasks for other AIs and chooses the relevant context for each, so a person never has to say again that a later run must know something.",lesson,"person:the author, 2026-12-03 (said once)",,,delegate-work-with-its-authority,active,,2026-12-17,,
+k-delegation-coding-1,"Structure fit cannot stop code changes on a brief made by code: it refused 10 of 11 real changes, and 13 of 24 had no recorded owner to judge them by.",evidence,"person:the author, 2026-12-22 (24 past changes of one consumer)",,,change-a-projects-code,active,,2026-12-22,,

@@ -210,6 +210,9 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | neural_pathways | matched_paths (selected) | 48 | 89.6% (77.8% to 95.5%), 43/48 | 2.23 model calls (no price) | 0.1 (median) | selected | none recorded |
 | neural_pathways | no_pathway | 48 | 41.7% (28.8% to 55.7%), 20/48 | $0 | 0 (median) | ahead of no_pathway (two-sided McNemar p=3.05e-05) | none recorded |
 | neural_pathways | strengthened_paths | 48 | 81.2% (68.1% to 89.8%), 39/48 | $0 | 0 (median) | ahead of strengthened_paths, not significant (two-sided McNemar p=0.344) | none recorded |
+| next_question | worth_less_the_interruption (selected) | 40 | 100.0% (91.2% to 100.0%), 40/40 | $0 | 0 (median) | selected | none recorded |
+| next_question | most_important_always | 40 | 22.5% (12.3% to 37.5%), 9/40 | $0 | 0 (median) | ahead of most_important_always (two-sided sign test p=9.31e-10) | none recorded |
+| next_question | oldest_first | 40 | 20.0% (10.5% to 34.8%), 8/40 | $0 | 0 (median) | ahead of oldest_first (two-sided sign test p=9.31e-10) | none recorded |
 | path_confirmations | batched_and_learned (selected) | 40 | 100.0% (91.2% to 100.0%), 40/40 | $0 | 0 (median) | selected | none recorded |
 | path_confirmations | never_ask | 40 | 57.5% (42.2% to 71.5%), 23/40 | $0 | 0 (median) | ahead of never_ask (two-sided sign test p=3.05e-05) | none recorded |
 | path_confirmations | one_by_one | 40 | 87.5% (73.9% to 94.5%), 35/40 | $0 | 0 (median) | ahead of one_by_one, not significant (two-sided sign test p=0.0625) | none recorded |
@@ -219,6 +222,8 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | prioritization | as_given | 34 | 2.9% (0.5% to 14.9%), 1/34 | $0 | 0 (median) | ahead of as_given (two-sided sign test p=2.33e-10) | none recorded |
 | proactivity | calendar_and_events (selected) | 43 | 100.0% (91.8% to 100.0%), 43/43 | $0 | 0 (median) | selected | none recorded |
 | proactivity | elapsed_hours | 43 | 51.2% (36.8% to 65.4%), 22/43 | $0 | 0 (median) | ahead of elapsed_hours (two-sided McNemar p=9.54e-07) | none recorded |
+| problem_context | signals_first (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |
+| problem_context | support_what_is_named | 20 | 80.0% (58.4% to 91.9%), 16/20 | $0 | 0 (median) | ahead of support_what_is_named, not significant (two-sided sign test p=0.125) | none recorded |
 | provider_failover | multi_provider (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | provider_failover | single_provider | 30 | 40.0% (24.6% to 57.7%), 12/30 | $0 | 0 (median) | ahead of single_provider (two-sided McNemar p=7.63e-06) | none recorded |
 | rate_a_prompt_solution | checks_then_tier_one (selected) | 20 | 100.0% (83.9% to 100.0%), 20/20 | $0 | 0 (median) | selected | none recorded |

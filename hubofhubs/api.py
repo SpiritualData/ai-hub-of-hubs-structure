@@ -636,7 +636,7 @@ NAMES = {
         "ContextTaking",
     ),
     "hubofhubs.intelligence.mind.delegation.interface": (
-        "Delegating", "PieceGating",
+        "Delegating", "PieceGating", "ProjectCoding",
     ),
     "hubofhubs.intelligence.mind.delegation.limits": (
         "AUTO_FOLLOWUP_ASK_MAX_CHARS", "AUTO_FOLLOWUP_DONE_MAX_CHARS", "AUTO_FOLLOWUP_MAX_RUNS", "AUTO_FOLLOWUP_REMAINING_MAX_CHARS",
@@ -676,6 +676,9 @@ NAMES = {
     "hubofhubs.intelligence.mind.planner.cascade": (
         "CONFIDENCE_LEVELS", "ESCALATABLE_ACTIONS", "apply_review", "escalation_spec", "should_escalate", "truncate_keep_both_ends",
         "user_goal_fallback",
+    ),
+    "hubofhubs.intelligence.mind.delegation.coding": (
+        "RulesThenRating",
     ),
     "hubofhubs.intelligence.mind.delegation.gate": (
         "RiskThenJudgment",

@@ -1,4 +1,4 @@
-"""The interfaces of Delegating and PieceGating (Protocols declared with ``@solution``; the second specializes Decide when to ask a person). Importing this module runs nothing."""
+"""The interfaces of Delegating, PieceGating and ProjectCoding (Protocols declared with ``@solution``; the second specializes Decide when to ask a person, the third Delegate work with its authority). Importing this module runs nothing."""
 import typing
 from typing import Any, Callable, Collection, Mapping, Optional, Sequence, runtime_checkable
 from esoi import solution
@@ -30,3 +30,17 @@ class PieceGating(JudgmentCalling, typing.Protocol):
 
     def gate(self, piece: Mapping[str, Any], request: str = "", person: str = "", weights: Optional[Mapping[str, Any]] = None, handled: Collection[str] = (),
              evidence: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]: ...
+
+
+@solution("change-a-projects-code", kind="event", entry="brief", example={"root": ".", "goal": "add a line to README.md"})
+@runtime_checkable
+class ProjectCoding(typing.Protocol):
+    """Changes what a solution of a project is made of. Its input is that solution, found from the files, and not the solution's own interface: using a project's solution goes through its interface, and
+    changing it goes through here. ``brief`` says what applies before anyone writes; ``rate`` reads the same answer over what was written and returns ``passed``, ``refused_by``, ``owed`` (a measure
+    called for and not made), ``advice`` and ``why``; ``change`` does both around the caller's ``work`` and sends it back with what is missing. The done-standard of the piece is what applies to it."""
+
+    def brief(self, root: str, files: Sequence[str] = (), goal: str = "") -> str: ...
+
+    def rate(self, root: str, files: Sequence[str] = (), advise: bool = False) -> Mapping[str, Any]: ...
+
+    def change(self, goal: str, root: str, work: Callable[[str], Any], files: Sequence[str] = (), rounds: int = 2) -> Mapping[str, Any]: ...

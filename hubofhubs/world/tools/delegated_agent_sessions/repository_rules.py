@@ -10,11 +10,10 @@ from typing import List, Sequence
 
 
 def rules_before(goal: str, root: str) -> str:
-    """The standards the task is likely to meet, one line each, or ``""``."""
+    """What applies to the task: the brief of Change a project's code (whose solution the files it names are, the rules and the measures), or the standards its words point to when it names no file."""
     try:
-        from esoi.understanding.spec_search import standards_nav
-        found = standards_nav.find_root(Path(root).resolve())
-        return standards_nav.for_task(found, goal) if found else ""
+        from hubofhubs.intelligence.mind.delegation.coding import RulesThenRating
+        return RulesThenRating().brief(root, goal=goal)
     except Exception:  # noqa: BLE001 -- a repository whose standards cannot be read runs as one without
         return ""
 

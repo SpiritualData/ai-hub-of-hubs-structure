@@ -33,11 +33,38 @@
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
 
+### hprob-coder-not-told-the-projects-rules
+
+<!-- esoi-base: name=3f3db911 description=74f5cbde who_has_it=400a62d8 significance=958a1df8 impediment=537cb33e workarounds=791e44e9 solution_ids=168e792a ideal_ids=b6c47b21 parent_problem_ids=044b17a0 -->
+
+**Name:** Coder not told the rules
+
+**Description:** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
+
+**Who has it:** People whose project is changed by many hands, AI and human.
+
+**Significance:** The same fault comes back from each new author, and the owner is the one who finds it.
+
+**Impediment:** The rules live in the project and the worker comes from outside it.
+
+**Workarounds:** Long instructions repeated in every prompt.
+
+**Solution ids:**
+- [change-a-projects-code](#change-a-projects-code) (Change a project's code)
+
+**Ideal ids:**
+- [hideal-every-handoff-carries-authority-and-done-standard](#hideal-every-handoff-carries-authority-and-done-standard) (Every handoff carries authority and a standard)
+
+**Parent problem ids:**
+- [hprob-handoff-loses-authority-and-done-standard](#hprob-handoff-loses-authority-and-done-standard) (Handoff loses authority and done standard)
+
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
+
 ## Ideals
 
 ### hideal-every-handoff-carries-authority-and-done-standard
 
-<!-- esoi-base: name=898b9178 principle=3fb2b35f state_description=609fb342 hints_of_measurement=7b69174a problem_ids=044b17a0 solution_ids=cbffd54f parent_ideal_ids=1293bc8f -->
+<!-- esoi-base: name=898b9178 principle=3fb2b35f state_description=609fb342 hints_of_measurement=7b69174a problem_ids=d37abb93 solution_ids=127e9f85 parent_ideal_ids=1293bc8f -->
 
 **Name:** Every handoff carries authority and a standard
 
@@ -49,9 +76,11 @@
 
 **Problem ids:**
 - [hprob-handoff-loses-authority-and-done-standard](#hprob-handoff-loses-authority-and-done-standard) (Handoff loses authority and done standard)
+- [hprob-coder-not-told-the-projects-rules](#hprob-coder-not-told-the-projects-rules) (Coder not told the rules)
 
 **Solution ids:**
 - [delegate-work-with-its-authority](#delegate-work-with-its-authority) (Delegate work with its authority)
+- [change-a-projects-code](#change-a-projects-code) (Change a project's code)
 
 **Parent ideal ids:**
 - [HI5](../../../SPECS.md#hi5) (Every part earns its place in the whole)
@@ -189,6 +218,76 @@
 
 > Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
 
+### change-a-projects-code
+
+<!-- esoi-base: name=1ebbb865 approach=7eb228dd purpose=2830c210 description=edf954a6 out_of_scope=827fc6c5 measures_of_success=80b9e667 milestones=10a6a57b parameters=bb1618b0 inputs=66e743ea outputs=2d0babe2 effects=ac7bf889 usage_notes=d32456d6 application_question=d2c5a6f8 problem_ids=874cf298 ideal_ids=b6c47b21 metric_ids=dbb3d182 implementations=056d760e interface_name=fde6a995 selected=056d760e authoritative_metric_id=dbb3d182 milestones_sentence=b0b4c964 specializes=cbffd54f -->
+
+> Chosen now: [Rules, Then Rating](#change-a-projects-coderules_then_rating) (it is the one selected).
+
+**Name:** Change a project's code
+
+**Approach:** Find from the files whose solution is being changed and what applies to it, tell the worker before it writes, judge the work by the same finding, and send it back with what is missing.
+
+**Purpose:** Let any worker change a project's code as someone who knows the project would.
+
+**Description:** The done-standard of a piece that changes code is what applies to it in that project: the solution its files belong to, the rules routed to the lines written, and the measures their tags call for. ESOI finds that with no model; this hands it over, makes the measures and repeats while something is missing, within a limit. A specialization of Delegate work with its authority: it supplies the done-standard and the check for one kind of piece. A project specializes it only through its own records, so a project that differs in nothing writes nothing.
+
+**Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
+
+**Measures of success:** Work reported as done holds what the project asks of it, and work its owner would accept is not sent back.
+
+**Milestones:**
+- brief-and-verdict-agree [metric=metric-change-a-projects-code@tier-2]
+  - **Sentence:** The brief before and the verdict after come from one finding, a measure not made is owed, and work is sent back with the reason.
+- ten-real-changes [metric=metric-change-a-projects-code@tier-4]
+  - **Sentence:** Ten real changes by a delegated session, in two projects: their owner agrees with at least nine verdicts.
+
+**Parameters:**
+- deciding (the rules whose breach, as a model judges it, stops the work)
+- measures (what makes each measure, when the caller has its own)
+- rounds (how often work is sent back, 2 by default)
+
+**Inputs:**
+- goal (what is asked for)
+- root (the project)
+- files (the files to change, when they are known)
+- work (whoever carries it out, for the whole of it)
+
+**Outputs:**
+- brief (whose solution it is, the rules and the measures, before anything is written)
+- verdict (passed, what refuses it, what is owed, advice, and why)
+- sent_back (how often it went back)
+
+**Effects:** sessions_resumed (the worker is asked again when something is missing)
+
+**Usage notes:** `hubofhubs.run("change-a-projects-code", {"root": ".", "goal": "..."})` returns the brief. `RulesThenRating().rate(root, files)` judges what is on disk and not committed, `rate(..., advise=True)` adds a model's reading of each rule and of the structure, and `change(goal, root, work)` does the whole.
+
+**Application question:** Which project is changed, and who does the work?
+
+**Problem ids:**
+- [hprob-coder-not-told-the-projects-rules](#hprob-coder-not-told-the-projects-rules) (Coder not told the rules)
+
+**Ideal ids:**
+- [hideal-every-handoff-carries-authority-and-done-standard](#hideal-every-handoff-carries-authority-and-done-standard) (Every handoff carries authority and a standard)
+
+**Metric ids:**
+- [metric-change-a-projects-code](#metric-for-change-a-projects-code)
+
+**Implementations:**
+- [rules_then_rating](#change-a-projects-coderules_then_rating) (Rules, Then Rating)
+
+**Interface name:** ProjectCoding
+
+**Selected:** [rules_then_rating](#change-a-projects-coderules_then_rating) (Rules, Then Rating)
+
+**Authoritative metric id:** [metric-change-a-projects-code](#metric-for-change-a-projects-code)
+
+**Specializes:** delegate-work-with-its-authority
+
+> Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+
 ## Implementations
 
 ### delegate-work-with-its-authority:to_tools
@@ -238,6 +337,28 @@
 **Uses solution ids:**
 - [decide-when-to-ask-a-person](../../../consciousness/judgment_calls/SPECS.md#decide-when-to-ask-a-person) (Decide when to ask a person)
 - [signal-risks-before-risky-steps](../../nervous_system/SPECS.md#signal-risks-before-risky-steps) (Signal risks before risky steps)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### change-a-projects-code:rules_then_rating
+
+<!-- esoi-base: name=7139b31d description=7bc28ff0 advantages=95504b06 disadvantages=48d11f87 artifacts=1f0d876d solution_id=168e792a uses_solution_ids=b6c95c58 -->
+
+**Name:** Rules, Then Rating
+
+**Description:** Selects from the files the goal names, or from the standards its words point to when it names none. After the work it selects again from what was written, makes the measures the project's tags call for, and asks the worker again with the reasons. Structure fit and the reading of each rule are advice on request.
+
+**Advantages:** A project needs no code of its own. The brief and the verdict cannot disagree, because both are the same function of the files.
+
+**Disadvantages:** A file no record names has no owner, so its brief has rules and no solution. When the goal names no file, the brief before is a guess from its words.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/delegation/coding.py](coding.py)
+
+**Solution id:** [change-a-projects-code](#change-a-projects-code) (Change a project's code)
+
+**Uses solution ids:**
+- [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
@@ -315,6 +436,46 @@
 - [hideal-the-mind-only-applies-solutions](../SPECS.md#hideal-the-mind-only-applies-solutions) (The Mind only applies solutions)
 
 **Command:** python3 -m pytest hubofhubs/intelligence/mind/delegation/tests/test_gating.py
+
+**Parent metric ids:**
+- [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Change a project's code
+
+<!-- esoi-base: purpose=ea294663 limitations=da5d80f7 cascading_conditionals=3c761a29 formula=83c74dba cascading_conditionals_when=aa511a99 solution_ids=168e792a measuring_solution_ids=f9af250c ideal_ids=b6c47b21 command=43eee5cb parent_metric_ids=1660c6b4 -->
+
+**Metric id:** metric-change-a-projects-code · **Measures:** [change-a-projects-code](#change-a-projects-code)
+
+**Formula:** [(scripted-check, 1)]
+
+> **Measured by:**
+>
+> - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
+
+**Purpose:** Written cases (hubofhubs/intelligence/mind/delegation/tests/test_coding.py) over a small project with records: the solution, rules and measures named before, a rule routed by the lines written, misplaced work sent back and never called done, a measure that cannot be made owed, and a model's word on a rule kept as advice. Then ten real changes, whose owner says whether each verdict is right.
+
+**Limitations:** The first tier shows that the parts agree, not that the verdicts are right.
+
+**Cascading conditionals:**
+- offline [sample=full | real=no | gate=all-pass | tier=2]
+  - **When:** hubofhubs/intelligence/mind/delegation/tests/test_coding.py passes
+- ten-changes [sample=sample:10 | real=yes | gate=competitive | min-pass-rate=0.9 | tier=4 | by=human]
+  - **When:** after the offline tier passes and a consumer hands its coding work here
+
+**Solution ids:**
+- [change-a-projects-code](#change-a-projects-code) (Change a project's code)
+
+**Measuring solution ids:**
+- [scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)
+
+**Ideal ids:**
+- [hideal-every-handoff-carries-authority-and-done-standard](#hideal-every-handoff-carries-authority-and-done-standard) (Every handoff carries authority and a standard)
+
+**Command:** python3 -m pytest hubofhubs/intelligence/mind/delegation/tests/test_coding.py
 
 **Parent metric ids:**
 - [metric-the-mind](../../SPECS.md#metric-for-plan-and-respond-to-a-request)

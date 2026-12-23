@@ -21,6 +21,9 @@ at the repository root.
 | Answer requests with practiced operations, Nearest Labeled Examples (`answer-requests-with-practiced-operations:labeled_examples`) | none | none | none | none | no |
 | Apply changes to ESOI specifications, Append to Description (`apply-changes-to-esoi-specifications:append_to_description`) | none | none | none | none | no |
 | Apply changes to ESOI specifications, Record Field Edit (`apply-changes-to-esoi-specifications:record_field_edit`) | none | none | none | none | no |
+| Ask the question that matters most, The Most Important, Always (`ask-the-question-that-matters-most:most_important_always`) | none | none | none | none | no |
+| Ask the question that matters most, First Come, First Asked (`ask-the-question-that-matters-most:oldest_first`) | none | none | none | none | no |
+| Ask the question that matters most, Worth Less the Interruption (`ask-the-question-that-matters-most:worth_less_the_interruption`) | none | none | none | none | no |
 | Assemble the whole hub, One-Call Assembly of the Whole Hub (`assemble-the-whole-hub:zero_config`) | none | none | none | none | no |
 | Brief a worker session, Recorded Lines (`brief-a-worker-session:recorded_lines`) | none | none | none | none | no |
 | Bring in public science, OpenAlex Keyword Search (`bring-in-public-science:openalex`) | none | OpenAlex (`OPENALEX_API_KEY`), keyless works | `httpx` via extra `science`<br>`filelock` via extra `locks` (optional) | none | no |
@@ -38,6 +41,7 @@ at the repository root.
 | Call a vendor's model, OpenAI Provider (`call-a-vendors-model:openai`) | `OPENAI_API_KEY` (secret)<br>`OPENAI_BASE_URL` | OpenAI | `openai` via extra `openai` | none | no |
 | Carry an ask to a person and the answer back, As Text (`carry-an-ask-to-a-person-and-the-answer-back:as_text`) | none | none | none | none | no |
 | Carry an ask to a person and the answer back, ESOI Queue (`carry-an-ask-to-a-person-and-the-answer-back:esoi_queue`) | none | none | none | none | no |
+| Change a project's code, Rules, Then Rating (`change-a-projects-code:rules_then_rating`) | none | none | none | none | no |
 | Check a decision with independent views, Independent Views, Adjudicated on Disagreement (`check-a-decision-with-independent-views:agreement_check`) | none | none | none | none | no |
 | Check a decision with independent views, Independent Views with Known Mistakes (`check-a-decision-with-independent-views:agreement_with_known_mistakes`) | none | none | none | none | no |
 | Check a decision with independent views, Draft as Given (`check-a-decision-with-independent-views:draft_as_given`) | none | none | none | none | no |
@@ -97,6 +101,8 @@ at the repository root.
 | Form a compact prompt from its solution, Compact Fields (`form-a-compact-prompt-from-its-solution:compact_fields`) | none | none | none | none | no |
 | Form a prompt from its solution, Records Render (`form-a-prompt-from-its-solution:records_render`) | none | none | none | none | no |
 | Gate a piece before it is handed on, Risk Report Then Judgment (`gate-a-piece-before-it-is-handed-on:risk_then_judgment`) | none | none | none | none | no |
+| Gather context for problems, Signals First (`gather-context-for-problems:signals_first`) | none | none | none | none | no |
+| Gather context for problems, Support For What Is Named (`gather-context-for-problems:support_what_is_named`) | none | none | none | none | no |
 | Get the data for named slots, Threaded Suppliers (`get-the-data-for-named-slots:threaded_suppliers`) | none | none | none | none | no |
 | Give the AI a system's internal context, Declared Sources, Cards Kept and Built from Files (`give-the-ai-a-systems-internal-context:composition`) | none | none | none | none | no |
 | Ground conversations in structure, No Structure (`ground-conversations-in-structure:none`) | none | none | none | none | no |
@@ -270,6 +276,7 @@ at the repository root.
 | Translate success into metrics, Goal Record with Default Budget (`translate-success-into-metrics:goal_record`) | none | none | none | none | no |
 | Translate success into metrics, Milestone Sentence to Metric and Tier (`translate-success-into-metrics:milestone_tier`) | none | none | none | none | no |
 | Turn a request into a response, Intelligence (`turn-a-request-into-a-response:intelligence`) | none | none | none | none | no |
+| Understand next focus, Rules Then Judgement (`understand-next-focus:rules_then_judgement`) | none | none | none | none | no |
 | Use the best tool of each category, The Tools (`use-the-best-tool-of-each-category:tools`) | none | none | none | none | no |
 | Verify system integrity, Audit of Vendor Wording, Staleness and Configuration (`verify-system-integrity:prompts_as_data`) | none | none | none | none | no |
 | Watch the structure, Best Tier Call (`watch-the-structure:best_tier_call`) | none | none | none | none | no |
