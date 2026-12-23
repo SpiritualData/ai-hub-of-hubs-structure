@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, List, Optional, Sequence
 
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+from hubofhubs.world.tools.delegated_agent_sessions.repository_rules import rules_before
 from hubofhubs.world.tools.delegated_agent_sessions.solution_loop import (
     SNAPSHOT_FILES, View, left_out_text, listing, marked, selected_folder_view)
 
@@ -43,6 +44,9 @@ def build_frame(goal: str, context: str, root: str, *, select: Optional[Callable
     folder = os.path.abspath(root)
     rules = STABLE_RULES if stable else RULES
     head = [rules] + ([notes.strip()] if notes.strip() else []) + [x.strip() for x in extras if x.strip()]
+    owned = rules_before(goal, folder)          # the repository's own standards for this task, given before anything is written (none in a folder without them)
+    known = "\n\n".join(x for x in (owned, known.strip()) if x) if stable else known
+    head += [owned] if owned and not stable else []
     try:
         chosen = (select or selected_folder_view())(goal, context, folder, view_chars, file_limit=SNAPSHOT_FILES)
     except Exception:  # noqa: BLE001 -- a failing selection leaves the run with the rules and an empty view
