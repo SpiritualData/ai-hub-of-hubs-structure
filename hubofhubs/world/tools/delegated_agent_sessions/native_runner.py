@@ -459,6 +459,17 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
                 pass
 
     def iterate(self, result: DeepResult, root: str, before: Any, common: Dict[str, Any], emit: Any, cancel_check: Any) -> DeepResult:
+        """``code_rounds``, then the report says which changed screens are unrated or failing. They are said and tracked, and never resume the run or make it not met."""
+        result = self.code_rounds(result, root, before, common, emit, cancel_check)
+        files: "OrderedDict[str, None]" = OrderedDict()
+        if result.met:
+            track(root, before, files)
+        owed = owed_after(root, list(files)) if files else []
+        if owed:
+            result.output = f"{result.output or ''}\n\nReminder, nothing is held back: screens with no current passing rating (the repository keeps the list):\n" + "\n".join(f"- {o}" for o in owed)
+        return result
+
+    def code_rounds(self, result: DeepResult, root: str, before: Any, common: Dict[str, Any], emit: Any, cancel_check: Any) -> DeepResult:
         """The hub's own iteration, the part the person did not ask for: after the session reports, the code check runs, and each resume it would start is
         first put to ``should_continue`` with plain facts. A refusal ends the run with its reason in ``end_reason``; nothing else decides."""
         if not (self.check and result.met and result.session_id) or plain(self):
@@ -468,8 +479,7 @@ class NativeToolLoopRunner(StreamJsonGoalRunner):
             files: "OrderedDict[str, None]" = OrderedDict()
             track(root, before, files)
             everything = unsupported(root, list(files), goal=str(getattr(self.local, "goal_text", "") or ""))
-            owed = owed_after(root, list(files))          # a changed screen with no passing rating is certain, so it is always worth a resumed turn
-            everything, found = everything + owed, worth_resuming(root, everything, self.resume_gate) + owed
+            found = worth_resuming(root, everything, self.resume_gate)
             self.local.resumed = resumes > 0
             if last is not None:
                 changed_outcome = found != last
