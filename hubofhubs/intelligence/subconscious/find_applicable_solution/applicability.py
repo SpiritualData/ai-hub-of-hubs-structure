@@ -52,7 +52,8 @@ Candidates:
 
 For every candidate give a likelihood that it does the job, as it is or with one of its own parameters set, chosen from exactly these levels:
 {levels}
-Give a one-sentence reason that names what is shared or what is missing. When a parameter of the candidate would adapt it to the job, give adapting_parameter as
+Give a one-sentence reason that names what the candidate shares with the job's purpose, using the purpose's own words for it, and then what of the purpose it
+leaves uncovered. When a parameter of the candidate would adapt it to the job, give adapting_parameter as
 "name=value" pairs separated by semicolons, using only the names listed for that candidate and the values that fit the job; otherwise give an empty string.
 Your judgement is this JSON object itself: put it, complete, as the value of "judgement" (an object, never a description of your conclusion in prose), with no markdown and no em dashes:
 {{"judgements": [{{"candidate": "<the candidate id exactly as given>", "likelihood": <one of the levels>, "reason": "<one sentence>", "adapting_parameter": "<name=value; ... or empty>"}}]}}"""
