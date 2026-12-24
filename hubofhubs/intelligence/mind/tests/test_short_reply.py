@@ -377,3 +377,11 @@ def test_an_order_to_change_something_is_not_answered_by_reading():
     plain = Provider('{"enough": true}\nHere it is.')
     answer_from_material(plain, message=message, material="log", rules="", model=None, today="2030-01-02")
     assert "to_change" not in plain.calls[0][0]
+
+
+def test_a_moment_of_their_day_nobody_told_of_is_written_again():
+    form = '{"enough": true, "limits": [], "follows": "%s", "change": "c", "one_change": "Ten minutes at that moment.", "care": "", "why": "w"}'
+    for follows, calls in (("evening coffee", 2), ("after dinner", 1), ("", 1)):
+        provider = Provider(form % follows)
+        answer_from_material(provider, message="what would you try?", material="I read after dinner", rules="", model=None, today="2030-01-02", asks="try")
+        assert len(provider.calls) == calls, follows

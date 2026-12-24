@@ -3,6 +3,7 @@
 ## Unreleased
 
 - A yes or no flag that only a neighbouring operation of the list declares is left out of a filled step, so the step is carried out instead of being refused.
+- A suggested practice follows something in the person's day only when they told of it; otherwise it has a clock time.
 
 ## 0.7.27 (2026-12-24)
 
