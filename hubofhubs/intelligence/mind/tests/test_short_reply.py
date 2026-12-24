@@ -365,3 +365,15 @@ def test_a_thing_that_only_starts_later_is_no_condition():
         return choose_reads(lambda prompt: json.dumps({"only_reads": False, "starts_later": later, "asks": "if_so", "reads": reads}), "set it up once the ban is over", "notes: the notes")
     assert chosen(True).asks == "" and not chosen(True).only_reads
     assert chosen(False).asks == "if_so" and chosen(False).only_reads
+
+
+def test_an_order_to_change_something_is_not_answered_by_reading():
+    message = "Check my log, then add a weekly goal that fits."
+    ordered = Provider('{"to_change": "add a weekly goal", "enough": false}')
+    answer = answer_from_material(ordered, message=message, material="log", rules="", model=None, today="2030-01-02", may_change=True)
+    assert not answer.enough and answer.to_change == "add a weekly goal" and len(ordered.calls) == 1
+    only_asks = answer_from_material(Provider('{"to_change": "", "enough": true}\nHere it is.'), message="What could I add?", material="log", rules="", model=None, today="2030-01-02", may_change=True)
+    assert only_asks.enough and only_asks.text == "Here it is."
+    plain = Provider('{"enough": true}\nHere it is.')
+    answer_from_material(plain, message=message, material="log", rules="", model=None, today="2030-01-02")
+    assert "to_change" not in plain.calls[0][0]

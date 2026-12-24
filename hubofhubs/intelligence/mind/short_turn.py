@@ -453,9 +453,13 @@ class ShortTurn:
             return answer_from_material(provider, message=turn.message, material=self.system.material(view, turn.gathered),
                                         rules="\n\n".join(p for p in (self.system.voice(), offered) if p), model=model, today=turn.today,
                                         conversation=turn.conversation, path=path, asks=asks, all_read=all_read, check=self.check,
-                                        opened=any(entry.get("lead") for entry in turn.gathered), open_word=str((self.path() or {}).get("open") or "") if path == ASK_FIRST else "")
+                                        opened=any(entry.get("lead") for entry in turn.gathered), open_word=str((self.path() or {}).get("open") or "") if path == ASK_FIRST else "",
+                                        may_change=chosen is not None and not chosen.only_told)
 
         answer = write()
+        if answer.to_change:
+            log.info("short turn: something is to be changed (%s); the full flow takes the turn with the reads kept", answer.to_change)
+            return ""
         if not answer.enough and unclear and not short:
             short, answer = True, write(path=ASK_FIRST)
         if not answer.enough and not short:
