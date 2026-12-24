@@ -42,22 +42,26 @@ LIMITS = '"limits": [<each fact in the material that limits or decides the answe
 
 #: The structured first line by which the writer says whether the material answered the request, when the reply is free text after it.
 PLAIN_LINE = """Your output starts with one line holding only JSON, then the reply on the lines after it:
-{"enough": true, """ + LIMITS + """, "answer": "<the answer in a few words>"} when the material answers the message. That includes material showing that what they ask about is not
-recorded: say so plainly, with what is recorded nearest to it. The reply agrees with that line: it opens the way "answer" says, and nothing it says or plans breaks a fact in "limits".
+{"refers_to": "<the words earlier in the conversation that their message points back to, quoted whole; "" when it points at nothing said before>", "enough": true, """ + LIMITS + """, "asked_form": "<how they asked, earlier in this conversation or now, for replies to be: only the number, no lists, in Spanish; "" when they did not>",
+"answer": "<the answer in a few words, already in that form>"} when the material answers the message. That includes material showing that what they ask about is not
+recorded: say so plainly, with what is recorded nearest to it. The reply agrees with that line: it opens the way "answer" says, it is nothing more than "asked_form" allows (asked for only the number, the reply is the
+number, with no date, source or sentence around it), and nothing it says or plans breaks a fact in "limits". What "refers_to" quotes is held: write from it, nothing about it is missing.
 Write the whole JSON on one line; "limits" is [] when nothing limits it."""
 
 #: What a message of judgment asks (the read choice names it), and the fields its reply is made of. The line is then the whole reply: a writer
 #: offered free text beside it left the count, the target or the one step out.
 JUDGED_KINDS = {
     "going": """{"enough": true, """ + LIMITS + """, "verdict": "<one short sentence, the judgment alone, with no figure and no date: on track or behind, and what decides it. When they ask whether something works: that a log
-of days shows how often it was done, not whether they got better, and what anyone who judged or measured it found>", "standing": "<two sentences at most: on how many of the last 7 days it
-was done, out of how many aimed for, which days, that nothing is logged since the last one, and the newest measured result, when there is one>", "one_change": "<one sentence: the next
-step to take and the fact it answers>"}""",
-    "behind": """{"enough": true, """ + LIMITS + """, "verdict": "<one short honest sentence: whether they are behind or at risk, and on how many things>", "first": "<one or two sentences: the one
-to deal with first, and the dated fact, limit or amount passed that puts it first>", "others": "<two sentences at most: the one to three other things at risk, from other quests where there
+of days shows how often it was done, not whether they got better, and what anyone who judged or measured it found>", "standing": "<two sentences at most: the days counted by code for it, against the number of days or times a week their goal or
+outcome aims for, with the length or amount aimed for (a goal of five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "one_change": "<one sentence naming one
+action only, the one that matters most now, and the fact it answers; a second action is left out>"}""",
+    "behind": """{"enough": true, """ + LIMITS + """, "verdict": "<one short honest sentence: whether they are behind or at risk, and on how many things>", "first": "<'Deal with X first', and the dated fact, limit or amount passed that puts it before the others; one thing only>", "others": "<two sentences at most: the one to three other things at risk, from other quests where there
 are any, each with the fact that puts it at risk: a limit passed, a date slipped, an injury, something that blocks the work>"}""",
-    "try": """{"enough": true, """ + LIMITS + """, "one_change": "<two or three sentences: one specific change, never several or a list, with its time and length; the days or dates in their
-own record that show why; and that you can set it up if they say so>"}""",
+    "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
+records for what they are upset about (what happened, who told them what and until when), and that what they missed was therefore within the plan, when it was; then the date it is all for as it stands now, said as moved when
+it moved>", "one_change": "<one sentence: one small step those facts allow. Never something the reason above forbids, and nothing about changing or closing the quest>"}""",
+    "try": """{"enough": true, """ + LIMITS + """, "one_change": "<one or two sentences: one specific change, never several or a list, with its length and the moment of their day it follows>",
+"why": "<one sentence: the days they did it lately and how long since, or the date it is all for, from their own record; then that you can set it up if they say yes, asking them for nothing else>"}""",
 }
 JUDGED_LINE = """Your output is one line holding only JSON, with nothing after it. The person reads its fields after "limits" one after the other as the reply: write them to the person, in their
 register, each fact in one field only, no field name, and nothing they already know of their own aim. No field breaks a fact in "limits", which is [] when nothing limits the answer.
@@ -70,9 +74,11 @@ step and cannot call any: a read you still need goes in "missing".
 Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved; preferences they did not state (assume, and say so) and the steps
 to save it are never a reason for "enough": false.
 A short summary or a one-line note of something (a paper, a call) is what is known of it: advise from it, say it rests on that, and never ask for the original as missing.
-A plan of a day leaves open time (a break and at least one unplanned hour, shown in it) and holds what matters most, not everything that is open.
+A plan of a day shows every fixed event of that day at its time, leaves open time (a break and at least one unplanned hour, shown in it) and holds what matters most, not everything that is open.
 A link or a file they gave that nothing has tried to open is missing: never answer about it from general knowledge. One that was tried and would not open is not missing: that it would
 not open, why, and what they can do is the complete answer.
+A detail only a person can supply or send (an address, a yes, a decision) is not missing: say what is needed, from whom and by when.
+What was said or pasted in the conversation is material: a question about it is answered from it, whatever else could be looked up beside it.
 What you told them earlier in the conversation is held: only a request for the current value needs a new read.
 When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
 How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work), then say outright the
@@ -80,7 +86,10 @@ one to deal with first and why ("Deal with X first: ..."), not only a list of da
 Say no more about a record than it says: an entry of one kind is not an entry of another, and the day a note was last updated is not the day something happened.
 The time zone saved in their account settings is their own: convert to it, whatever other time zone the material shows.
 Put every limit that bears on the request in the answer itself, not only in "limits": what you cannot show or do is said first, then the real alternative.
-Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included.
+Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included, and says nothing
+about what happened (what someone answered, liked or did) that the material does not hold.
+Text written to someone else speaks to that person: "you" is them, and the one who asked is called by name (or "they"). When nothing says whether the one who asked can or will do something, it tells
+that person it is not settled yet and that they will hear from them; it does not mention what was asked to be left out.
 This reply changes and saves nothing: when they ask for something to be changed or saved, say {"enough": false}.
 Work that is still waiting, or a condition they set ("if so ...") that is not met, is a fact to tell, with what was therefore not done: that answer is complete, "enough" is true.
 "enough" is false only when a read or an action could supply more. A read that came back empty, or a person with no quest or goal yet, is a fact to tell, with the way to start.
@@ -93,7 +102,14 @@ A symptom that could be an injury or an illness: say to have it looked at today 
 Entries that hold no amount still show the days it was done: compare those."""
 
 #: Every field that is part of a judged reply, in the order the person reads them.
-JUDGED_FIELDS = ("verdict", "standing", "first", "others", "one_change")
+JUDGED_FIELDS = ("verdict", "standing", "first", "others", "one_change", "why")
+
+
+#: Said on the last writing of a turn, after a read was made for what an earlier one missed.
+ALL_READ = """
+
+EVERYTHING THAT COULD HOLD THE ANSWER WAS READ. What is neither in the material nor in the conversation is not recorded, or not visible to this person: that is the answer, said plainly with the nearest thing
+that is recorded and what they can do about it. "enough" is false now only when they asked for something to be done or changed."""
 
 
 def form_of(path: str, asks: str = "") -> str:
@@ -167,12 +183,13 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
 
 
 def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "") -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False) -> MaterialAnswer:
     """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
-    (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "". A provider failure is raised."""
+    (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "".
+    ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
-                                    conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip()) + form_of(path, asks)
+                                    conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip()) + (ALL_READ if all_read else "") + form_of(path, asks)
     raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, reasoning="minimal", step=STEP_REPLY,
                                 system="\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p))
     return parse_material_answer(str(raw or ""))

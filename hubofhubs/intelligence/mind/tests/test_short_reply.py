@@ -88,10 +88,20 @@ def test_a_verdict_is_the_reply_with_how_it_stands_and_the_one_change():
 def test_a_message_of_judgment_gets_one_form_and_every_other_message_the_plain_line():
     from hubofhubs.intelligence.mind.response_writer.short_reply import JUDGED_KINDS, form_of
     from hubofhubs.intelligence.subconscious.focus_context.choose_reads import KINDS_ASKED
-    assert set(JUDGED_KINDS) == set(KINDS_ASKED) - {"next"}
+    assert set(JUDGED_KINDS) == set(KINDS_ASKED) - {"next", "text"}
     assert all('"answer"' not in form_of("account_read", kind) for kind in JUDGED_KINDS)
     assert '"answer"' in form_of("account_read") and '"answer"' in form_of("account_read", "next") and not form_of("ask_first")
 
 
 def test_a_question_back_is_the_question_alone():
     assert parse_material_answer('{"settled": false, "question": "Archive it or mark it complete?"}\nNote that more is open.').text == "Archive it or mark it complete?"
+
+
+def test_a_question_of_judgment_is_told_even_when_the_read_choice_doubts_it():
+    said = lambda asks: choose_reads(lambda prompt: json.dumps({"only_reads": False, "asks": asks, "reads": []}), "what would you try?", "")
+    assert said("try").only_reads and not said("next").only_reads and not said("other").only_reads
+
+
+def test_a_text_to_write_is_told_when_the_path_says_it_is_answered_in_the_reply():
+    doubted = ReadsChosen(False, [], "text")
+    assert doubted.tells("direct_reply") and not doubted.tells("quick_operation") and not ReadsChosen(False, []).tells("direct_reply")

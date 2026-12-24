@@ -15,7 +15,8 @@ CONVERSATION_CHARS = 1500
 CONTEXT_CHARS = 6000
 CATALOGUE_CHARS = 12000
 MOST_READS = 5
-KINDS_ASKED = ("going", "behind", "try", "next")
+TELLING_KINDS = ("going", "behind", "try", "upset")
+KINDS_ASKED = (*TELLING_KINDS, "next", "text")
 CHOOSE_PROMPT = """A person wrote to an assistant:
 
 {message}
@@ -29,9 +30,9 @@ Reads it can make. Each only reads; nothing is changed:
 1. Is the message answered by reading and telling alone? Whatever is given in the reply itself is telling: advice, options with their trade-offs, an explanation, an opinion, a line, a message, a summary, a plan. False when it asks for anything to be added, changed, completed, moved, removed, saved, sent, made or scheduled (a preference or rule to keep beyond this conversation is saved; how to answer within it is not), for a piece of work to be done for them (a document, a report, research over several outside sources), for the web when no read above reaches the web (opening a link they give or looking a fact up is reading when a read above does it), or for a computer or files the reads do not reach.
 2. Which reads get what the answer needs and is not already held? Take each that could hold a part of it, at most {most}; when it turns on how often or when something was done, read the entries themselves, not a summary of them. For a plan or a schedule, read more than the calendar: the open goals or tasks of the period and the records that could forbid or move something (newest notes and log entries, team rules, saved preferences). For a text to be written for them (a note, a message, a post), read their saved preferences and voice notes. For advice on a habit or goal of theirs, read its entries and notes (how often it was done lately, what date it is for). They are made at the same time, so one cannot use what another returns: take ids and names from what is held or from the message. No read is a valid choice. When it is not answered by reading alone, choose none.
 
-3. What kind of answer does it ask for? "going": how one quest, habit or practice of theirs is going, or whether it is working. "behind": whether they are behind, late or at risk, on several things. "try": what to do or try about one habit, difficulty or practice of theirs. "next": what to do next or first. "other": everything else (a fact, a list, a plan, a text, several options to choose from).
+3. What kind of answer does it ask for? "going": how one quest, habit or practice of theirs is going, or whether it is working. "behind": whether they are behind, late or at risk, on several things. "try": what to do or try about one habit, difficulty or practice of theirs (asked for options or ways to choose from, it is "other"). "upset": they are upset, fed up or about to give up, whatever else they say (read the newest entries, notes and dates of what it is about). "next": what of their own goals to do next or first. "text": a text to write for them (a note, an email, a post, one line for a list), given in the reply. "other": everything else (a fact, a list, a plan, a text, several options to choose from).
 
-Reply with JSON only: {{"only_reads": true or false, "asks": "going|behind|try|next|other", "reads": [{{"name": "<a read above>", "args": {{}}}}]}}"""
+Reply with JSON only: {{"only_reads": true or false, "asks": "going|behind|try|upset|next|text|other", "reads": [{{"name": "<a read above>", "args": {{}}}}]}}"""
 
 
 @dataclass
@@ -41,6 +42,10 @@ class ReadsChosen:
     only_reads: bool
     reads: List[Dict[str, Any]] = field(default_factory=list)
     asks: str = ""
+
+    def tells(self, path: str) -> bool:
+        """Reading and telling alone answers it: the choice says so, or the path judgment (made apart) says it is answered in the reply and the choice calls it a text to write."""
+        return self.only_reads or (path == "direct_reply" and self.asks == "text")
 
 
 def choose_reads(ask: Any, message: str, catalogue: str, *, context: str = "", conversation: str = "", most: int = MOST_READS) -> Optional[ReadsChosen]:
@@ -63,4 +68,5 @@ def choose_reads(ask: Any, message: str, catalogue: str, *, context: str = "", c
     chosen = [{"name": str(r["name"]).strip(), "args": dict(r.get("args") or {}) if isinstance(r.get("args") or {}, dict) else {}}
               for r in reads if isinstance(r, dict) and str(r.get("name") or "").strip()]
     asks = str(said.get("asks") or "").strip()
+    only_reads = only_reads or asks in TELLING_KINDS      # a judgment is told; a writer that finds more was asked for says so
     return ReadsChosen(only_reads, chosen[:most], asks if asks in KINDS_ASKED else "")
