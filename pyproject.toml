@@ -30,6 +30,7 @@ anthropic = ["anthropic>=0.84"]               # call-a-vendors-model arm: anthro
 openai = ["openai>=2.7"]                   # call-a-vendors-model arms: openai, deepseek (an OpenAI-compatible endpoint)
 mcp = ["mcp==2.0.0"]                # operate-connected-systems helper: the MCP protocol client (the arms over it live in the consumer)
 science = ["httpx>=0.28"]                 # bring-in-public-science arm: openalex (scholarly works search); the Crossref DOI helper
+guides = ["PyYAML>=6"]                       # find-the-guide-sections-that-answer-a-question: the front matter of a guide page
 pages = ["trafilatura>=2.0", "pypdf>=6.0"]     # page extraction and PDF text (both optional; the code degrades honestly without them)
 qdrant = ["qdrant-client>=1.16", "fastembed>=0.8"]   # prepare-information-for-the-mind: the Qdrant vector store (embedded or server) and its local default embedder
 voyage = ["voyageai>=0.3"]                # prepare-information-for-the-mind: the Voyage AI embedder factory

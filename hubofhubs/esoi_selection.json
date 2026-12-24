@@ -95,6 +95,7 @@
    "execute-actions-in-the-models-format": "hubofhubs",
    "find-applicable-solution": "hubofhubs",
    "find-relevant-solutions": "hubofhubs",
+   "find-the-guide-sections-that-answer-a-question": "hubofhubs",
    "find-what-records-say-about-a-need": "hubofhubs",
    "fit-the-hub-to-a-system": "hubofhubs",
    "form-a-compact-prompt-from-its-solution": "hubofhubs",
@@ -530,6 +531,18 @@
   "modules": {
    "records_index": "hubofhubs.intelligence.subconscious.relevant_solutions.records_index",
    "records_then_model": "hubofhubs.intelligence.subconscious.relevant_solutions.records_then_model"
+  }
+ },
+ "find-the-guide-sections-that-answer-a-question": {
+  "default": "",
+  "evidence": {
+   "detail": "beaten by shortlist_model_choice: shortlist_model_choice is better than words_alone (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 22 cases disagree)",
+   "p": 0.001953,
+   "verdict": "LOSS"
+  },
+  "modules": {
+   "shortlist_model_choice": "hubofhubs.intelligence.subconscious.guide_search.searching",
+   "words_alone": "hubofhubs.intelligence.subconscious.guide_search.searching"
   }
  },
  "find-what-records-say-about-a-need": {

@@ -9,7 +9,7 @@
 
 ### subconscious
 
-<!-- esoi-base: name=309e92c7 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=f86068a0 implements=430c9acd uses_solution_ids=425e28cb artifacts=76f970d0 description=3de8ecf5 advantages=92838da0 disadvantages=f8277849 -->
+<!-- esoi-base: name=309e92c7 vision_statement=8ce8d943 opportunities=730e9183 solution_coherence=03ffa7c8 implements=430c9acd uses_solution_ids=425e28cb artifacts=76f970d0 description=3de8ecf5 advantages=92838da0 disadvantages=f8277849 -->
 
 **Name:** The Subconscious
 
@@ -17,7 +17,7 @@
 
 **Opportunities:** How cards are built from files, how the right ones are picked for a request and what comes to mind unasked can each be improved on one measure without changing the Mind.
 
-**Solution coherence:** This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
+**Solution coherence:** This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Find the guide sections that answer a question reads a product's published guide for a person who asks how to use it, and leaves out links that do not open yet. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
 **Implements:** [prepare-information-for-the-mind](../SPECS.md#prepare-information-for-the-mind) (Prepare information for the Mind)
 
@@ -70,3 +70,51 @@
 - [HP2](../../SPECS.md#hp2) (Parts not compared on the job at hand)
 
 > Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints.
+
+### hprob-how-to-answered-without-the-guide
+
+<!-- esoi-base: name=31ff67c3 description=1c32a984 who_has_it=18bc167d significance=a147f321 impediment=2577166a solution_ids=fe4850bf ideal_ids=49fa07b9 parent_problem_ids=9987dfe9 -->
+
+**Name:** How-to questions are answered without the guide
+
+**Description:** A person asks how to do something in a product and is told it is not there, is given steps the product does not have, or is sent to a page that is not published.
+
+**Who has it:** Any product with a published user guide and an assistant that answers its people.
+
+**Significance:** The person gives up on something the product can do, or follows a link that leads nowhere.
+
+**Impediment:** The model that plans a reply can decide no reading is needed, people use other words than the guide, and the published guide can lag behind the copy the assistant reads.
+
+**Solution ids:**
+- [find-the-guide-sections-that-answer-a-question](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-question) (Find the guide sections that answer a question)
+
+**Ideal ids:**
+- [hideal-a-how-to-answer-rests-on-the-published-guide](#hideal-a-how-to-answer-rests-on-the-published-guide) (A how-to answer rests on the published guide)
+
+**Parent problem ids:**
+- [hprob-context-too-broad-or-missing](#hprob-context-too-broad-or-missing) (Context too broad or missing)
+
+> Not filled in (add a line such as `**Constraints:** text` to fill one): Constraints, Workarounds.
+
+## Ideals
+
+### hideal-a-how-to-answer-rests-on-the-published-guide
+
+<!-- esoi-base: name=4ab3a4c8 principle=98918fcd state_description=91d3e294 hints_of_measurement=9a1bfafc problem_ids=ab2c432b solution_ids=fe4850bf parent_ideal_ids=b53ec256 -->
+
+**Name:** A how-to answer rests on the published guide
+
+**Principle:** What a person is told about using a product comes from its guide, with links they can open.
+
+**State description:** Every how-to question is answered from the sections that cover it, in the person's words or not, and a question the guide does not cover reads nothing.
+
+**Hints of measurement:** The share of questions whose answering section is among those read, and of uncovered questions that read nothing.
+
+**Problem ids:**
+- [hprob-how-to-answered-without-the-guide](#hprob-how-to-answered-without-the-guide) (How-to questions are answered without the guide)
+
+**Solution ids:**
+- [find-the-guide-sections-that-answer-a-question](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-question) (Find the guide sections that answer a question)
+
+**Parent ideal ids:**
+- [hideal-context-needed-and-little-else](../SPECS.md#hideal-context-needed-and-little-else) (The context a task needs, and little else)

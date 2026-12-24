@@ -114,6 +114,10 @@
   "records_index",
   "records_then_model"
  ],
+ "find-the-guide-sections-that-answer-a-question": [
+  "shortlist_model_choice",
+  "words_alone"
+ ],
  "gather-context-for-problems": [
   "signals_first",
   "support_what_is_named"

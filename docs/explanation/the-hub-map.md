@@ -146,6 +146,7 @@ The table below is generated from the specifications. Names lead, each part says
 | Group overlapping topic cards | Provide local file context | 0 | 0 | 0 | none | `group-overlapping-topic-cards` |
 | Retrieve context within a token budget | Prepare information for the Mind | 0 | 0 | 0 | none | `retrieve-context-within-a-token-budget` |
 | Find relevant solutions | Prepare information for the Mind | 0 | 0 | 0 | none | `find-relevant-solutions` |
+| Find the guide sections that answer a question | Prepare information for the Mind | 0 | 0 | 0 | none | `find-the-guide-sections-that-answer-a-question` |
 | Provide local file context | Prepare information for the Mind | 0 | 0 | 0 | none | `provide-local-file-context` |
 | Choose folder files to show first | Provide local file context | 0 | 0 | 0 | none | `choose-folder-files-to-show-first` |
 | Start from the person's focus | Prepare information for the Mind | 0 | 0 | 0 | none | `start-from-the-persons-focus` |

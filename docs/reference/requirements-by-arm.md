@@ -96,6 +96,8 @@ at the repository root.
 | Find an applicable solution, Judged Top of the Fused Similarity (`find-applicable-solution:judged_top_fused`) | none | none | none | none | no |
 | Find relevant solutions, Records Index (`find-relevant-solutions:records_index`) | none | none | none | none | no |
 | Find relevant solutions, Records Index, Then a Cheap Model (`find-relevant-solutions:records_then_model`) | none | none | none | none | no |
+| Find the guide sections that answer a question, A Word Shortlist and a Model's Choice (`find-the-guide-sections-that-answer-a-question:shortlist_model_choice`) | none | none | `httpx` via extra `web`<br>`yaml` via extra `guides` | none | no |
+| Find the guide sections that answer a question, The Words Alone (`find-the-guide-sections-that-answer-a-question:words_alone`) | none | none | `httpx` via extra `web`<br>`yaml` via extra `guides` | none | no |
 | Find what records say about a need, Formed Prompt (`find-what-records-say-about-a-need:formed_prompt`) | none | none | none | none | no |
 | Fit the hub to a system, The Body (`fit-the-hub-to-a-system:body`) | none | none | none | none | no |
 | Form a compact prompt from its solution, Compact Fields (`form-a-compact-prompt-from-its-solution:compact_fields`) | none | none | none | none | no |

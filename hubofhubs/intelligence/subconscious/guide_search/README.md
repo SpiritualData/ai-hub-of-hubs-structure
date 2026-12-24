@@ -1,0 +1,60 @@
+# Find the guide sections that answer a question
+
+**Purpose:** Put in front of an assistant the sections of a product's published guide that answer a person's question, with only links the person can open.
+
+Breadcrumb: [Top](../../../../esoi/README.md) > [Intelligence](../../README.md) > [The Subconscious](../README.md) > Find the guide sections that answer a question
+
+Part of [The Subconscious](../README.md)
+
+## [Find the guide sections that answer a question](README.md) ([`find-the-guide-sections-that-answer-a-question`](SPECS.md#find-the-guide-sections-that-answer-a-question))
+
+**Approach:** Cut the guide at its headings, let code read it before the reply is planned, rank by the question's words and let a model choose from the shortlist by meaning, and give each section its public address only when the page opens.
+
+**Application question:** Which sections of the product's guide answer what the person asked?
+
+**Out of scope:** Writing the reply, publishing the guide and checking the links in a written reply (the link check of response quality does that). Picking from files, cards or memory (Retrieve context within a token budget does that).
+
+- **Problems:**
+  - **[How-to questions are answered without the guide](../SPECS.md#hprob-how-to-answered-without-the-guide):** A person asks how to do something in a product and is told it is not there, is given steps the product does not have, or is sent to a page that is not published.
+- **Ideals:**
+  - **[A how-to answer rests on the published guide](../SPECS.md#hideal-a-how-to-answer-rests-on-the-published-guide):** What a person is told about using a product comes from its guide, with links they can open.
+- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
+- **Selected implementation:** None selected
+- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 406 more
+
+### Top implementations of Find the guide sections that answer a question
+
+| # | Implementation | Result | Cost per pass | In use |
+|---|---|---|---|---|
+| 1 | A Word Shortlist and a Model's Choice (`shortlist_model_choice`) | 100% (22 of 22 cases) | 1.0 calls |  |
+| 2 | The Words Alone (`words_alone`) | score 0.67 (12 of 22 cases) | free |  |
+
+**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
+
+## Implementations
+
+| Implementation | Handle | Purpose | Code | Selected | Depends on |
+|---|---|---|---|---|---|
+| **[The Words Alone](SPECS.md#find-the-guide-sections-that-answer-a-questionwords_alone)** | `find-the-guide-sections-that-answer-a-question:words_alone` | BM25 over each heading section, heading weighted, with the product's synonyms and a typo's closest word. | [`searching.py`](searching.py) |  | none |
+| **[A Word Shortlist and a Model's Choice](SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice)** | `find-the-guide-sections-that-answer-a-question:shortlist_model_choice` | The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope. | [`searching.py`](searching.py) |  | none |
+
+## Metrics
+
+- **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `shortlist_model_choice`, 22 of 22 cases)
+
+## Where to go next
+
+- Up: [hubofhubs](../../../README.md)
+- Intent: [The Subconscious](../README.md)
+- Repository: [top README](../../../../README.md)
+- Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
+
+*Generated from the CSV files in this folder by `esoi readmes`. Edit the CSV files, not this page.*

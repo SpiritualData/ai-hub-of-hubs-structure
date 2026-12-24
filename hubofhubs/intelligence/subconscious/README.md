@@ -18,7 +18,7 @@ This sub-intent is an implementation of the solution `prepare-information-for-th
 
 ## How the solutions fit together
 
-This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
+This part finds and prepares information before it is asked for. Local File Context makes the files of a working folder usable as context. It builds the cards of the folder through Cards From Files. Group overlapping topic cards decides which of the topic cards it built describe one concept, by one prompt formed from its own record. It chooses which files of the folder a piece of work sees first and which folders are left out through Folder View. Context Retriever picks the cards and file units that bear on the request. Focus Context gathers the notes a person saved about their own named focus, ranks that focus first through the Context Retriever and writes the brief and the one line a session starts with. Find the guide sections that answer a question reads a product's published guide for a person who asks how to use it, and leaves out links that do not open yet. Intuition offers what occurs to the system unasked. Neural Pathways offers, for a request, the steps (context reads and tool calls) that similar earlier requests took when they met their goal, strengthened by repetition and faded by disuse, as a supporting step that cannot fail the answer, so the consumer can run the reads before planning; it runs nothing. Relevant Solutions names the consumer's ESOI solutions a request concerns, with the scopes above each and the solutions relying on each.
 
 ## Diagram
 
@@ -59,6 +59,7 @@ digest = find_what_records_say_about_a_need(need, background, group, records, mo
 find_applicable_solution()
 measure_solution_applicability()
 notes_to_show, brief_text, screen_line = start_from_the_persons_focus(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
+reads, screen, outside = find_the_guide_sections_that_answer_a_question(question, pages, address, settings, ask, scope, conversation)
 offered_items = surface_useful_information_unasked(request, limit, take_log, offer_limit=offer_limit)
 files_to_show, folder_cards = provide_local_file_context(goal, working_folder, character_budget=character_budget)
 steps = offer_steps_that_similar_requests_needed(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
@@ -73,6 +74,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Problems**
 
 - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
+- **[How-to questions are answered without the guide](SPECS.md#hprob-how-to-answered-without-the-guide):** A person asks how to do something in a product and is told it is not there, is given steps the product does not have, or is sent to a page that is not published.
 - **[Work starts without the person's own context](focus_context/SPECS.md#hprob-work-starts-without-the-persons-own-context):** A person asks a session about their own practice, hobby or project ("find something interesting about my practice") and the session searches the files for the request's words, so the answer is built from whatever files share the word (a lookalike folder, another business's material) while the notes the person already saved about that focus are never read.
 - **[Local files are not yet context](local_file_context/SPECS.md#hprob-local-files-are-not-yet-context):** A piece of work in a local folder has files but no cards for them and no view of which files matter, so it reads too much, reads what is risky, or misses what it needs.
 - **[Common steps are rediscovered for each request](neural_pathways/SPECS.md#hprob-common-steps-rediscovered-each-request):** A request the system has served many times, such as what is on tomorrow's schedule, makes the Mind plan the same context reads and tool calls again before anything is gathered, though earlier similar requests already showed which steps served the answer.
@@ -81,6 +83,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Ideals**
 
+- **[A how-to answer rests on the published guide](SPECS.md#hideal-a-how-to-answer-rests-on-the-published-guide):** What a person is told about using a product comes from its guide, with links they can open.
 - **[The person's own context first](focus_context/SPECS.md#hideal-the-persons-own-context-first):** A session about the person's own focus starts from what they already saved about it, and files are searched only for what that context does not say.
 - **[A working folder is ready as context](local_file_context/SPECS.md#hideal-a-working-folder-is-ready-as-context):** A folder of local files is ready to be used as context: its cards are proportionate and current and the work starts on the files it needs.
 - **[Proportionate, current cards](local_file_context/SPECS.md#hideal-cards-proportionate-and-current):** A folder's cards cover what is in it, about one card per thing people ask about, and change when the files change.
@@ -288,6 +291,30 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
 
+### [Find the guide sections that answer a question](guide_search/README.md) ([`find-the-guide-sections-that-answer-a-question`](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-question))
+
+**Purpose:** Put in front of an assistant the sections of a product's published guide that answer a person's question, with only links the person can open.
+
+**Approach:** Cut the guide at its headings, let code read it before the reply is planned, rank by the question's words and let a model choose from the shortlist by meaning, and give each section its public address only when the page opens.
+
+**Application question:** Which sections of the product's guide answer what the person asked?
+
+**Out of scope:** Writing the reply, publishing the guide and checking the links in a written reply (the link check of response quality does that). Picking from files, cards or memory (Retrieve context within a token budget does that).
+
+- **Problems:**
+  - **[How-to questions are answered without the guide](SPECS.md#hprob-how-to-answered-without-the-guide):** A person asks how to do something in a product and is told it is not there, is given steps the product does not have, or is sent to a page that is not published.
+- **Ideals:**
+  - **[A how-to answer rests on the published guide](SPECS.md#hideal-a-how-to-answer-rests-on-the-published-guide):** What a person is told about using a product comes from its guide, with links they can open.
+- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
+- **Selected implementation:** None selected
+- **Metric:** **[Measure implementations on real cases](guide_search/SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+  - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
+  - **Measured by:**
+    - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
+    - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
+    - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
+
 ### [Surface useful information unasked](intuition/README.md) ([`surface-useful-information-unasked`](intuition/SPECS.md#surface-useful-information-unasked))
 
 **Purpose:** Let useful information surface unasked.
@@ -480,6 +507,7 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Find an applicable solution](find_applicable_solution/README.md)** (solution with implementations)
 - **[Measure solution applicability](find_applicable_solution/README.md)** (solution with implementations)
 - **[Start from the person's focus](focus_context/README.md)** (solution with implementations): Start a session from what the person already knows about their own focus, so "my practice" is answered from it first and files are searched only for the rest.
+- **[Find the guide sections that answer a question](guide_search/README.md)** (solution with implementations): Put in front of an assistant the sections of a product's published guide that answer a person's question, with only links the person can open.
 - **[Surface useful information unasked](intuition/README.md)** (solution with implementations): Let useful information surface unasked.
 - **[Provide local file context](local_file_context/README.md)** (solution with implementations and parts below it): Make the files a piece of work sits in available as context, as cards and as the files to show first, without reading what is risky or useless.
 - **[Offer steps that similar requests needed](neural_pathways/README.md)** (solution with implementations): Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
@@ -492,9 +520,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 
 ## Specification files
 
-- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/find_applicable_solution](find_applicable_solution/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
+- Specifications beside the code: [hubofhubs/intelligence/subconscious/context_retriever](context_retriever/README.md), [hubofhubs/intelligence/subconscious/find_applicable_solution](find_applicable_solution/README.md), [hubofhubs/intelligence/subconscious/focus_context](focus_context/README.md), [hubofhubs/intelligence/subconscious/guide_search](guide_search/README.md), [hubofhubs/intelligence/subconscious/intuition](intuition/README.md), [hubofhubs/intelligence/subconscious/local_file_context](local_file_context/README.md), [hubofhubs/intelligence/subconscious/neural_pathways](neural_pathways/README.md), [hubofhubs/intelligence/subconscious/relevant_solutions](relevant_solutions/README.md), [hubofhubs/intelligence/subconscious/local_file_context/cards_from_files](local_file_context/cards_from_files/README.md), [hubofhubs/intelligence/subconscious/local_file_context/folder_view](local_file_context/folder_view/README.md)
 - Specifications as a document you can read, follow links through and edit: [SPECS.md](SPECS.md) (change a field there, then run `esoi specs apply`; find any specification by its id with `esoi specs where ID`)
-- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv)
+- Specifications: [intent.csv](intent.csv), [problems.csv](problems.csv), [ideals.csv](ideals.csv)
 - This intent's solutions, problems and ideals are kept in the folders beside the code listed above; `esoi specs where ID` names the file of any specification
 - Diagram page: [diagram.md](diagram.md)
 

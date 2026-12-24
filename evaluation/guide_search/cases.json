@@ -1,0 +1,420 @@
+[
+ {
+  "id": "same_words-1",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I create a list?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/lists.md#creating-a-list"
+  }
+ },
+ {
+  "id": "same_words-2",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I share a list?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/lists.md#sharing-a-list"
+  }
+ },
+ {
+  "id": "same_words-3",
+  "kind": "same_words",
+  "args": {
+   "question": "Where is archiving a list?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/lists.md#archiving-a-list"
+  }
+ },
+ {
+  "id": "same_words-4",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I add a book?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/books.md#adding-a-book"
+  }
+ },
+ {
+  "id": "same_words-5",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I remove a book?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/books.md#removing-a-book"
+  }
+ },
+ {
+  "id": "same_words-6",
+  "kind": "same_words",
+  "args": {
+   "question": "Can I export my notes?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/notes.md#exporting-your-notes"
+  }
+ },
+ {
+  "id": "same_words-7",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I set a reminder?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/reminders.md#setting-a-reminder"
+  }
+ },
+ {
+  "id": "same_words-8",
+  "kind": "same_words",
+  "args": {
+   "question": "How do I change my password?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "reference/account.md#changing-your-password"
+  }
+ },
+ {
+  "id": "same_words-9",
+  "kind": "same_words",
+  "args": {
+   "question": "What does each plan cost?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "reference/plans.md#what-each-plan-costs"
+  }
+ },
+ {
+  "id": "other_words-10",
+  "kind": "other_words",
+  "args": {
+   "question": "Can my husband see what I want to read?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/lists.md#sharing-a-list"
+  }
+ },
+ {
+  "id": "other_words-11",
+  "kind": "other_words",
+  "args": {
+   "question": "I'm done with this one, how do I say so?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/books.md#marking-a-book-as-finished"
+  }
+ },
+ {
+  "id": "other_words-12",
+  "kind": "other_words",
+  "args": {
+   "question": "The app keeps buzzing me every evening, make it stop.",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/reminders.md#turning-reminders-off"
+  }
+ },
+ {
+  "id": "other_words-13",
+  "kind": "other_words",
+  "args": {
+   "question": "I want to get through two dozen novels before December is over.",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/goals.md#setting-a-yearly-goal"
+  }
+ },
+ {
+  "id": "other_words-14",
+  "kind": "other_words",
+  "args": {
+   "question": "Am I on track?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/goals.md#seeing-your-progress"
+  }
+ },
+ {
+  "id": "other_words-15",
+  "kind": "other_words",
+  "args": {
+   "question": "How much money is this?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "reference/plans.md#what-each-plan-costs"
+  }
+ },
+ {
+  "id": "other_words-16",
+  "kind": "other_words",
+  "args": {
+   "question": "I want to leave and have everything about me gone.",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "reference/account.md#deleting-your-account"
+  }
+ },
+ {
+  "id": "other_words-17",
+  "kind": "other_words",
+  "args": {
+   "question": "Where do I jot down what I thought of chapter two?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/notes.md#writing-a-note"
+  }
+ },
+ {
+  "id": "other_words-18",
+  "kind": "other_words",
+  "args": {
+   "question": "Can I put a paperback in by pointing my camera at it?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": "guide/books.md#adding-a-book"
+  }
+ },
+ {
+  "id": "unrelated-19",
+  "kind": "unrelated",
+  "args": {
+   "question": "What will the weather be on Saturday?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": ""
+  }
+ },
+ {
+  "id": "unrelated-20",
+  "kind": "unrelated",
+  "args": {
+   "question": "Write me a poem about the sea.",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": ""
+  }
+ },
+ {
+  "id": "unrelated-21",
+  "kind": "unrelated",
+  "args": {
+   "question": "Who won the football last night?",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": ""
+  }
+ },
+ {
+  "id": "unrelated-22",
+  "kind": "unrelated",
+  "args": {
+   "question": "Translate good morning into French.",
+   "pages": {
+    "guide/lists.md": "# Lists\n\nA list holds the books you want to read.\n\n## Creating a list\nPress the plus button and give the list a name.\n\n## Sharing a list\nOpen the list, choose Share and type the person's email. They can read and add books.\n\n## Archiving a list\nChoose Archive to hide a finished list. It can be restored from the archive.\n",
+    "guide/books.md": "# Books\n\nEach book has a title, an author and a status.\n\n## Adding a book\nSearch by title or scan the barcode.\n\n## Marking a book as finished\nSet the status to Finished and, if you like, give it stars.\n\n## Removing a book\nSwipe the book to the left and confirm.\n",
+    "guide/notes.md": "# Notes\n\nNotes keep your thoughts beside a book.\n\n## Writing a note\nOpen a book and press Note.\n\n## Exporting your notes\nIn Settings choose Export to download every note as a text file.\n",
+    "guide/reminders.md": "# Reminders\n\nA reminder nudges you to read.\n\n## Setting a reminder\nChoose a time of day and the days it repeats.\n\n## Turning reminders off\nOpen Settings, then Notifications, and switch reminders off.\n",
+    "guide/goals.md": "# Reading goals\n\nA goal is a number of books for a year.\n\n## Setting a yearly goal\nOn the Goals screen enter how many books.\n\n## Seeing your progress\nThe bar on the Goals screen shows books finished against your goal.\n",
+    "reference/plans.md": "# Plans and pricing\n\nAcme is free to start.\n\n## What each plan costs\nFree keeps three lists. Plus costs 4 dollars a month and keeps any number.\n",
+    "reference/account.md": "# Your account\n\nYour account holds your sign-in.\n\n## Changing your password\nIn Settings choose Security and enter a new password.\n\n## Deleting your account\nIn Settings choose Security, then Delete account. This cannot be undone.\n"
+   }
+  },
+  "expect": {
+   "section": ""
+  }
+ }
+]

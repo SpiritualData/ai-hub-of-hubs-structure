@@ -472,6 +472,21 @@ NAMES = {
     ),
     "hubofhubs.intelligence.critical_thinking.goal_completion.said_done": ("said_done",),
     "hubofhubs.intelligence.critical_thinking.goal_completion.sections_that_answer": ("SectionsChosen", "sections_that_answer"),
+    "hubofhubs.intelligence.subconscious.guide_search.interface": (
+        "GuideSearching",
+    ),
+    "hubofhubs.intelligence.subconscious.guide_search.pages": (
+        "GuideSection", "absolute_guide_links", "guide_pages", "guide_sections", "heading_anchor", "split_guide_page",
+    ),
+    "hubofhubs.intelligence.subconscious.guide_search.published": (
+        "PUBLISHED_PAGES", "PublishedPages",
+    ),
+    "hubofhubs.intelligence.subconscious.guide_search.ranking": (
+        "GuideSettings", "best_guide_sections", "relevant_excerpt",
+    ),
+    "hubofhubs.intelligence.subconscious.guide_search.searching": (
+        "GuideByModelChoice", "GuideByWords", "GuideFound",
+    ),
     "hubofhubs.intelligence.critical_thinking.goal_completion.requested_figures": (
         "figures_prompt", "figures_verdict", "parse_figures_judgment", "sum_figure_rows",
     ),

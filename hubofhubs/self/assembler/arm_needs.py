@@ -35,6 +35,7 @@ PYDANTIC = requirements.python("pydantic", "hubofhubs", extra="adopted_ui")
 FASTEMBED_LOCAL = requirements.python("fastembed", "hubofhubs", extra="retrieval")
 NUMPY = requirements.python("numpy", "hubofhubs", extra="retrieval")
 SKLEARN = requirements.python("sklearn", "hubofhubs", extra="retrieval")
+YAML = requirements.python("yaml", "hubofhubs", extra="guides")
 
 # --- model vendors ----------------------------------------------------------------------------------------------------------
 

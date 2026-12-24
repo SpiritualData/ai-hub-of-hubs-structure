@@ -595,6 +595,12 @@ weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
 seconds_per_case = 1
 
+# find-the-guide-sections-that-answer-a-question: one turn's reading, worth at most a tenth of a cent and two seconds (a small call that runs before a reply). The weights are the library's defaults and the budgets were fixed before any arm was recorded.
+[balance.guide_search]
+weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
+cost_per_case_usd = 0.001
+seconds_per_case = 2
+
 [balance.kept_path]
 weights = { accuracy = 0.70, cost = 0.15, time = 0.15 }
 cost_per_case_usd = 0.001
