@@ -277,7 +277,9 @@ def compose_reply(operation: Mapping[str, Any], request: str, done: Sequence[Map
         calls += 1
     elif reply_mode != "template":
         lead = str(operation.get("lead", ""))
-        last_text = done[-1]["text"] if done else ""
+        last_text = ""
+        if done:        # a step that repeated says what every one of its runs returned, not only the last
+            last_text = " ".join(e["text"] for e in done if e["call"] == last_call) if operation.get("repeat") else done[-1]["text"]
         reply = f"{lead} {last_text}".strip() if lead else last_text
     if unfit is not None and reply and unfit(reply):
         try:
@@ -400,14 +402,16 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
               unfit: Optional[Callable[[str], bool]] = None, approve: str = "never", last_operation: Optional[Mapping[str, Any]] = None,
               pending: Optional[Mapping[str, Any]] = None, choices: Optional[Callable[..., Sequence[Mapping[str, Any]]]] = None,
               elicit: Optional[Callable[..., Mapping[str, Any]]] = None, capture: Optional[Callable[..., Mapping[str, Any]]] = None,
-              defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None) -> Dict[str, Any]:
+              defaults: Optional[Callable[[str, Mapping[str, Any]], Any]] = None, conversation: str = "") -> Dict[str, Any]:
     """Carry a request out directly when it names exactly one practiced operation, filling and running every step
     through ``run_step`` (the consumer's own governed tool path: its consent gates, guards and receipts apply).
     Returns ``{"direct": True, "operation", "steps", "reply", "model_calls", "state", "record"}`` on success, or ``{"direct": False,
     "why", ...}`` to fall back to the normal path; a step that already ran before a later one fails is reported
     in ``"done"`` so the caller never claims work that did not happen. ``now`` is passed through to ``ask`` only
     via the prompts above if a caller composes it into ``context``; this function makes no time-of-day decision
-    of its own. Never runs a step when confirmation is unavailable or the request is not carried out.
+    of its own. Never runs a step when confirmation is unavailable or the request is not carried out. ``conversation`` is what was said before this message, when
+    there was anything: a missing value that nothing can word a question for then leaves the turn to the normal path, which can read it. ``context`` alone (the date,
+    what was read) is no conversation.
 
     The reply is part of the operation: ``reply`` ``template`` fills the operation's ``template`` sentence from the arguments and the structured ``data`` of
     its last step (no model call; ``show(name, value)`` turns a raw value into what a person reads, such as an id into a name, and a ``[part]`` of the
@@ -531,7 +535,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
             missing = _missing_argument(step, arguments)
             if missing:
                 lacking = missing_names(declared, {"call": step.get("call"), "arguments": arguments})
-                if operation.get("repeat") or not lacking or not askable or (required_fields and not set(lacking) & required_fields and not operation.get("question")):
+                if (operation.get("repeat") and len(fills) > 1) or not lacking or not askable or (required_fields and not set(lacking) & required_fields and not operation.get("question")):
                     return {"direct": False, "why": f"step {step.get('call', '')} is missing {missing}", "candidate": name}
                 proposed = [{"call": s.get("call"), "from": s.get("from", "request"),
                              "arguments": dict(calls_by_step.get(str(s.get("call", "")), [{}])[0]) if str(s.get("from", "request")) == "request" else {}}
@@ -548,7 +552,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                     calls_by_step = {str(r["call"]): [dict(r["arguments"])] for r in proposed if r["from"] == "request"}
                     inferred |= set(found)
                     break
-                if elicit is not None and context.strip() and question == label_question(declared, still):
+                if elicit is not None and conversation.strip() and question == label_question(declared, still):
                     # Nothing could word the question although the conversation is known: the message likely changes something said earlier, which the normal path can read.
                     return {"direct": False, "why": f"step {step.get('call', '')} is missing {missing}, with no question worth asking", "candidate": name}
                 return asking_result(declared, request, proposed, still, question, sorted(inferred), model_calls)
