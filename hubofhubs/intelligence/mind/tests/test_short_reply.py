@@ -392,3 +392,11 @@ def test_what_is_offered_instead_rests_on_words_of_the_records():
         provider = Provider('{"enough": true, "offer_rests_on": "%s", "offer": "o"}\nI will not. Nothing was changed.' % fact)
         answer = answer_from_material(provider, message="mark it all done", material="Note: the shipment moved to 20 Jan.", rules="", model=None, today="2030-01-02", path="decline")
         assert len(provider.calls) == calls and answer.text == "I will not. Nothing was changed."
+
+
+def test_a_range_of_days_is_told_whole():
+    material = "Book the plumber (due 27 December). The plumber can only come 26-28 Dec. Logged 2030-12-22."
+    risk = lambda say: {"at_risk": [{"from": "Book the plumber (due 27 December); The plumber can only come 26-28 Dec", "say": say}]}
+    assert "26-28 Dec" in unheld_risks(risk("Book the plumber before 27 December, the only window they can come."), material)[0]
+    assert unheld_risks(risk("Book the plumber by 27 December: they can only come 26 to 28 December."), material) == []
+    assert unheld_risks({"at_risk": [{"from": "Logged 2030-12-22", "say": "Your last entry was 22 December."}]}, material) == []

@@ -6,6 +6,7 @@
 - A suggested practice follows something in the person's day only when they told of it; otherwise it has a clock time.
 - The second reading no longer takes a shortened name for a fault, which cost a whole rewrite.
 - A refusal offers something that rests on a recorded fact, never the same untrue picture made another way.
+- What is behind gives a range of days whole, never one day of it as the window.
 
 ## 0.7.27 (2026-12-24)
 

@@ -279,6 +279,16 @@ def bare_figures(text: Any) -> set:
     return {figure.lstrip("0") for figure in re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d{3})", "", str(text or "")))}
 
 
+#: A range of days as records write it: "26-28 Dec", "26 to 28" is words and is left to the reader. Never part of a date such as 2030-01-02.
+DAY_RANGE = re.compile(r"(?<![\d\-/.])(\d{1,2})\s?[-\u2013]\s?(\d{1,2})(?![\d\-/.])\s+[^\W\d]+")
+
+
+def cut_ranges(risk: Dict[str, Any]) -> List[str]:
+    """Each range of days in the words a matter is taken from that its sentence gives only a part of: one day of it is then told as the whole window."""
+    told = bare_figures(risk.get("say"))
+    return [found.group(0) for found in DAY_RANGE.finditer(str(risk.get("from") or "")) if len({figure.lstrip("0") for figure in found.groups()} & told) < 2]
+
+
 def unheld_risks(head: Any, material: str) -> List[str]:
     """What of the listed matters the material does not hold: the words said to be copied, or a figure. Whether a figure belongs to its matter is the second reading's to judge."""
     held, found = bare_figures(material), []
@@ -288,6 +298,8 @@ def unheld_risks(head: Any, material: str) -> List[str]:
             found.append(f'"{risk.get("say")}" gives {", ".join(sorted(added))}, which the material does not hold: leave it out')
         elif not copied(risk.get("from"), material):
             found.append(f'the material does not hold "{risk.get("from")}": copy its words, or leave the matter out')
+        else:
+            found += [f'"{risk.get("say")}" does not give the days "{days}" that its words hold: give both ends of them, apart from any day something is due' for days in cut_ranges(risk)]
     return found
 
 
