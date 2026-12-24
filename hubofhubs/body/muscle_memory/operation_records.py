@@ -29,6 +29,8 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 #: A record never keeps more of a step's text than this, nor a structured result's value longer than ``DATA_VALUE``.
 TEXT_KEPT = 400
 DATA_VALUE = 200
+#: A value a later run writes (an argument, a step waiting for a yes) is kept whole up to this: shortening it would write a cut text.
+ARGUMENT_KEPT = 20000
 OPTIONS_LIMIT = 25
 CONFIDENCE = 0.8
 PLACEHOLDER = re.compile(r"\{([\w.]+)\}")
@@ -77,18 +79,18 @@ def humanize(name: str) -> str:
     return str(name).replace("_", " ").strip().capitalize()
 
 
-def json_safe(value: Any, depth: int = 0) -> Any:
+def json_safe(value: Any, depth: int = 0, kept: int = TEXT_KEPT) -> Any:
     """A value reduced to what JSON and a document store keep: scalars, short strings, small lists and mappings."""
     if value is None or isinstance(value, (bool, int, float)):
         return value
     if isinstance(value, str):
-        return value if len(value) <= TEXT_KEPT else value[:TEXT_KEPT]
+        return value if len(value) <= kept else value[:kept]
     if depth > 3:
         return None
     if isinstance(value, Mapping):
-        return {str(k): json_safe(v, depth + 1) for k, v in list(value.items())[:40]}
+        return {str(k): json_safe(v, depth + 1, kept) for k, v in list(value.items())[:40]}
     if isinstance(value, (list, tuple)):
-        return [json_safe(v, depth + 1) for v in list(value)[:20]]
+        return [json_safe(v, depth + 1, kept) for v in list(value)[:20]]
     return str(value)[:DATA_VALUE]
 
 
@@ -253,8 +255,8 @@ def operation_record(result: Mapping[str, Any], capture: Optional[Callable[[str,
     return {
         "operation": str(declared.get("name", result.get("operation", ""))), "title": str(declared.get("title") or humanize(str(declared.get("name", "")))),
         "kind": "read" if declared.get("read_only") else "write", "state": str(result.get("state") or "done"), "request": str(result.get("request", ""))[:600],
-        "arguments": json_safe({k: dict(v) for k, v in (result.get("arguments") or {}).items()}), "steps": done,
-        "proposed_steps": json_safe([dict(step) for step in (result.get("proposed_steps") or ())]), "missing": list(result.get("missing") or ()),
+        "arguments": json_safe({k: dict(v) for k, v in (result.get("arguments") or {}).items()}, kept=ARGUMENT_KEPT), "steps": done,
+        "proposed_steps": json_safe([dict(step) for step in (result.get("proposed_steps") or ())], kept=ARGUMENT_KEPT), "missing": list(result.get("missing") or ()),
         "question": str(result.get("question") or ""), "before": before, "items": max(items, 1 if done or result.get("proposed_steps") else 0),
         "reply_mode": str(result.get("reply_mode") or declared.get("reply") or "result"), "declared": declared,
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A practiced operation's record keeps the values it will write whole, so approving or correcting a long text no longer writes a shortened one.
+
 ## 0.7.25 (2026-12-24)
 
 - Short turns ask for minimal reasoning: the limits, the standing against the target and the one suggested change are written down first, then the reply.

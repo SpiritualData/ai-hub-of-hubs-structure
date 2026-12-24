@@ -291,3 +291,10 @@ def test_a_request_marked_as_asking_for_more_is_looked_at_once_more_and_runs_onl
     run_step, log = runner()
     out = carry_out("what is on tomorrow and email it to my coach", Candidates([SHOW]), ask, run_step)
     assert out["direct"] is False and log == []
+
+
+def test_a_long_value_waiting_for_a_yes_is_kept_whole():
+    long = "word " * 300
+    record = operation_record({"declared": {"name": "n"}, "state": "awaiting_approval", "arguments": {"value": {"value": long, "source": "stated"}},
+                               "proposed_steps": [{"call": "write", "arguments": {"value": long}}]})
+    assert record["arguments"]["value"]["value"] == long and record["proposed_steps"][0]["arguments"]["value"] == long
