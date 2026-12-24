@@ -68,8 +68,24 @@ def without_supported_clock_times(piece: str, evidence_minutes: set) -> str:
     return "".join(out) + piece[last:]
 
 
+#: Public emergency and crisis lines: general knowledge like the name of a country, never a figure about the person's records.
+PUBLIC_LINES = r"(?:988|911|112|999|000|111|116[ -]?123|13[ -]?11[ -]?14|741[ -]?741|(?:1[ -])?800[ -]273[ -](?:8255|TALK))"
+#: Such a line where the text tells the reader to reach it ("call or text 988", "988 or 911", "text HOME to 741741", "the 988 Lifeline"), and "24/7". A count that
+#: happens to be 999 ("999 subscribers") is not one: it follows no such word.
+REACHING = re.compile(rf"(?:\b(?:call|text|dial|phone|ring|contact)\b[^.!?\d]{{0,40}}|\b(?:or|and|to)\s+)[*_\[]*\b{PUBLIC_LINES}\b"
+                      rf"|\b{PUBLIC_LINES}\b[*_\]]*(?=[^.!?\d]{{0,30}}\b(?:lifeline|crisis|emergency|helpline|hotline|samaritans)\b)", re.I)
+TELLS_TO_REACH = re.compile(r"\b(?:call|text|dial|phone|ring|contact|lifeline|crisis|emergency|helpline|hotline)\b", re.I)
+ALL_HOURS = re.compile(r"\b24/7\b")
+
+
+def without_public_lines(text: str) -> str:
+    """``text`` without the public emergency lines it tells the reader to reach, so that no safety sentence is judged as a figure the evidence lacks."""
+    text = ALL_HOURS.sub("", text or "")
+    return REACHING.sub("", text) if TELLS_TO_REACH.search(text) else text
+
+
 def figures_of(text: str) -> List[str]:
-    return FIGURE.findall(LIST_NUMBER.sub("", text or ""))
+    return FIGURE.findall(LIST_NUMBER.sub("", without_public_lines(text)))
 
 
 def figure_value(figure: str) -> str:
