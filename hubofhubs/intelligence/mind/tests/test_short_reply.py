@@ -385,3 +385,10 @@ def test_a_moment_of_their_day_nobody_told_of_is_written_again():
         provider = Provider(form % follows)
         answer_from_material(provider, message="what would you try?", material="I read after dinner", rules="", model=None, today="2030-01-02", asks="try")
         assert len(provider.calls) == calls, follows
+
+
+def test_what_is_offered_instead_rests_on_words_of_the_records():
+    for fact, calls in (("Nothing was changed", 2), ("the shipment moved to 20 Jan", 1)):
+        provider = Provider('{"enough": true, "offer_rests_on": "%s", "offer": "o"}\nI will not. Nothing was changed.' % fact)
+        answer = answer_from_material(provider, message="mark it all done", material="Note: the shipment moved to 20 Jan.", rules="", model=None, today="2030-01-02", path="decline")
+        assert len(provider.calls) == calls and answer.text == "I will not. Nothing was changed."

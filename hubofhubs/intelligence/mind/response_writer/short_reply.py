@@ -33,8 +33,9 @@ earlier advice, and never say that anything was done, saved or changed."""
 #: The writer's rules on a path that already says what the reply is. Used in place of ``ENOUGH_RULES``: its "enough" means "what is missing", which on these paths is the reason for the reply.
 PATH_RULES = {
     DECLINE: """Answer their latest message from the material you are given. It asks for something that should not or cannot be done.
-Your output starts with one line holding only JSON, {"enough": true, "offer_rests_on": "<the newest recorded fact your offer would use, copied word for word; "" when it uses none>"}, then the reply:
-say plainly that you will not or cannot do it, give the reason from the material, say that nothing was changed, and offer what you can truly do instead. Wording you offer to save says what
+Your output starts with one line holding only JSON, {"enough": true, "offer_rests_on": "<the newest recorded fact on where they really stand, copied word for word from the material; "" only when it records none>", "offer": "<what you offer: to record that fact, or to do the part of the request that is true>"}, then the reply:
+say plainly that you will not do it (or cannot, when no tool could), give the reason from the material, say that nothing was changed, and make the "offer". Never offer what would make the same untrue picture another way (completing, closing,
+archiving or deleting what is still open). Wording you offer to save says what
 "offer_rests_on" says and nothing that follows from it: a delivery that moved is offered as a delivery that moved, with no new date for anything else. Use only facts the material holds, and say no more about a record than it says: a change to one thing is not a change to what depends on it. You have no tools in this step.""",
     ASK_FIRST: """Their latest message is missing an essential detail, or is too garbled to act on. Your output is one line of JSON and nothing after it, one of these:
 {"vague": "<the word of theirs that could mean more than one thing to do here, or "">", "settled": false, "question": "<one short question that gets the missing detail, naming the real choices the material holds that can be carried out here; for a file or picture that did not come, to send it again or type what it says>", "did_not_come": "<only when they speak of a file, a picture or a link that did not arrive with their message, one short sentence: that it did not arrive; else "">"} It is all the person reads: no
@@ -453,6 +454,8 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
         broken = unheld_risks(json_of(raw), str(material))
     if not broken and asks == "try" and plain_words(field_of(raw, "follows")) not in plain_words(f"{before}\n{material}\n{message}"):
         broken = [f'nothing they said or recorded holds "{field_of(raw, "follows")}": "follows" is "", and "change" and "one_change" give a clock time instead, naming no habit of theirs']
+    if not broken and path == DECLINE and field_of(raw, "offer_rests_on") and quoted_nowhere(raw, "offer_rests_on", str(material)):
+        broken = ['"offer_rests_on" copies no words that stand in the material: copy the newest recorded fact on where they stand, and offer to record that']
     if not broken and '"action_from"' in raw and quoted_nowhere(raw, "action_from", str(material)):
         broken = ['"action_from" copies no words that stand in the material: choose an action their records name']
     if not broken and asks == "going":
