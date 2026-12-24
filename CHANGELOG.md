@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.25 (2026-12-24)
+
+- Short turns ask for minimal reasoning: the limits, the standing against the target and the one suggested change are written down first, then the reply.
+- Guide search: the model choice is the selected arm, on its measured result. PyYAML joins the base dependencies with it.
+
 ## 0.7.24 (2026-12-24)
 
 - A new solution finds the sections of a published guide that answer a question, before the reply is written.
