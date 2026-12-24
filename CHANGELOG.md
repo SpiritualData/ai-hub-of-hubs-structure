@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.26 (2026-12-24)
+
+- The short turns are one flow of the hub (`ShortTurn`): a system plugs in its reads, permissions, data, voice and hand-over. A text to write in the person's name also searches how they write, and when nothing more can be read the writer answers from what there is.
+- A message from someone upset has its own form, what a message points back to is quoted before it is answered, and a text to write is told in the reply.
+- Days logged are counted by code (`logged_days_line`).
 - A practiced operation's record keeps the values it will write whole, so approving or correcting a long text no longer writes a shortened one.
 
 ## 0.7.25 (2026-12-24)

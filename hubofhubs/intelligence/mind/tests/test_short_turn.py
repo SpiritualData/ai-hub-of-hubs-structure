@@ -1,4 +1,5 @@
 """The short turns as one flow, against a made-up system: which turns take no plan, what is read, what is handed over, and what goes to the full flow."""
+import contextvars
 import json
 from concurrent.futures import Future
 from types import SimpleNamespace
@@ -70,7 +71,7 @@ class System:
         return None
 
     def search(self):
-        return None
+        return self.over.get("search")
 
     def web(self):
         return self.over.get("web")
@@ -123,6 +124,12 @@ class System:
 
     def say_queued(self, receipt):
         return f"On its way. {receipt}", None
+
+
+def guidance_future(system, result=None, error=None):
+    future = Future()
+    future.set_exception(error) if error else future.set_result(result)
+    return future
 
 
 def choice(only_reads=True, reads=("diary",), asks=""):
@@ -229,3 +236,55 @@ def test_a_link_that_reading_serves_is_read_before_it_is_called_out_of_reach():
 def test_operations_are_not_asked_about_when_two_judgments_agree_the_turn_only_tells(path, chosen, alone):
     short = run(path, Provider([chosen, chosen], ['{"enough": true}\nYes.'] * 2))[3]
     assert short.only_telling_asked() is alone and short.only_telling_asked(awaiting_value={"op": 1}) is False
+
+
+def test_a_text_in_their_name_also_searches_how_they_write():
+    searched = []
+    provider = Provider([choice(reads=(), asks="text")], ['{"enough": true}\nBest, Ana.'])
+    reply, system, _, _ = run("account_read", provider, "write the note", search=lambda text: searched.append(text) or {"text": "Sign off with Best."})
+    assert reply.text == "Best, Ana." and searched == ["brand voice notes, writing preferences, words to avoid and sign-off for messages"]
+
+
+def test_when_nothing_more_can_be_read_the_writer_answers_from_what_there_is():
+    provider = Provider([choice(), choice()], ['{"enough": false, "missing": "hours"}', '{"enough": true}\nThe hours are not recorded.'])
+    reply, system, _, _ = run("account_read", provider)
+    assert reply.text == "The hours are not recorded." and system.read == ["diary"] and "EVERYTHING THAT COULD HOLD THE ANSWER WAS READ" in provider.written[1]
+
+
+def test_a_text_to_write_is_read_and_written_though_the_path_took_it_for_a_change():
+    reply, *_ = run("direct_reply", Provider([choice(only_reads=False, reads=(), asks="text")], ['{"enough": true}\nEggs, milk.']), "put that as one line")
+    assert reply.text == "Eggs, milk."
+    assert run("quick_operation", Provider([choice(reads=(), asks="text")], ['{"enough": true}\nEggs.']))[3].only_telling_asked() is True
+
+
+def test_the_reads_are_told_what_kind_of_judgment_is_asked():
+    _, _, turn, _ = run("account_read", Provider([choice(asks="next")], ['{"enough": true, "one_change": "Call Ana."}']))
+    assert turn.asks == "next"
+
+
+def test_queued_work_is_reported_even_when_nothing_was_written_about_it():
+    system_reply = lambda receipt: ("", None)
+    system = System(Provider([ELSEWHERE]), reach=COVERED)
+    system.say_queued = system_reply
+    turn = Turn(message="fix the page", own="fix the page", before="", conversation="", context_view="", today="2030-01-01")
+    short = ShortTurn(system, turn)
+    short.start(lambda own, context: {"path": "external_environment"})
+    assert short.take().text == "Queued as item 7."
+
+
+def test_a_read_runs_with_the_turns_context_variables():
+    audience = contextvars.ContextVar("audience", default="private")
+    _, _, _, short = run("no_action", Provider([choice()], ["Yes."]))
+    audience.set("shared")
+    short.runners["who"] = lambda args: {"text": audience.get()}
+    assert short.make_reads([{"name": "who", "args": {}}], [])[0] == [{"text": "shared"}]
+
+
+def test_guidance_searched_ahead_is_used_and_searched_again_only_when_that_failed():
+    _, system, _, short = run("no_action", Provider([choice()], ["Yes."]))
+    searched = []
+    system.guidance = lambda: searched.append(1) or "searched now"
+    short.guidance_ahead = guidance_future(system, "searched ahead")
+    assert short.guidance() == "searched ahead" and not searched
+    short.guidance_ahead = guidance_future(system, error=RuntimeError("search down"))
+    assert short.guidance() == "searched now"

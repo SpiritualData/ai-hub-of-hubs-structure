@@ -32,6 +32,8 @@ CONTEXT_TAIL_CHARS = 250
 #: Characters of the conversation that go with handed-over work.
 WORK_CONVERSATION_CHARS = 1500
 CHOICE_SYSTEM = "Answer exactly what is asked and nothing else. Never use em dashes."
+#: A text in the person's name follows how they said they write, wherever they said it: searched for beside the chosen reads.
+VOICE_SEARCH = "brand voice notes, writing preferences, words to avoid and sign-off for messages"
 MISSING_PROMPT = "{message}\n\nWhat was read so far did not hold this, which the answer needs: {missing}"
 #: Why it is out of reach and what works now; the system adds how such a computer is connected.
 OUT_OF_REACH_FACTS = """WHY IT IS OUT OF REACH: this chat cannot open or change anything on a computer or service that is not connected to their account, and no connected computer covers this.
@@ -70,7 +72,7 @@ class HandOver:
 @dataclass
 class Turn:
     """One request. ``message``: as it arrived; ``own``: the person's words in it; ``before``: what came before them. ``gathered`` is added to, so the full flow keeps
-    every read made here; ``private`` receives what the reply's sentences must not repeat."""
+    every read made here; ``private`` receives what the reply's sentences must not repeat; ``asks`` is the kind of judgment the read choice names, set before any read is made."""
     message: str
     own: str
     before: str
@@ -80,6 +82,7 @@ class Turn:
     shared: bool = False
     gathered: List[Entry] = field(default_factory=list)
     private: Any = None
+    asks: str = ""
 
 
 @dataclass
@@ -241,15 +244,18 @@ class ShortTurn:
 
     def only_telling_asked(self, awaiting_value: Any = None) -> bool:
         """Two judgments made apart agree that the turn only tells: the path is ``direct_reply`` with nothing to read, or ``account_read`` with its reads chosen, and the
-        read choice found nothing to change. Operations are then not asked about: a listing operation answers a question of judgment with its list, and costs a call more.
-        An operation that waits for a value is always asked about."""
+        read choice found nothing to change; or the read choice names a text written in the reply ("put that as one shopping line"), which a path judged from the message
+        alone takes for a change. Operations are then not asked about: a listing operation answers a question of judgment with its list, and costs a call more. An
+        operation that waits for a value is always asked about."""
         if not self.enabled or awaiting_value or self.reads_ahead is None:
             return False
         path = (self.path() or {}).get("path")
-        if path not in ("direct_reply", ACCOUNT_READ):
-            return False
         chosen = self.reads_chosen()
-        return chosen is not None and chosen.only_reads is True and bool(chosen.reads) == (path == ACCOUNT_READ)
+        if chosen is None:
+            return False
+        if path not in ("direct_reply", ACCOUNT_READ):
+            return path == "quick_operation" and chosen.only_reads is True and chosen.asks == "text"
+        return chosen.tells(path) and bool(chosen.reads) == (path == ACCOUNT_READ)
 
     def reading_serves(self) -> bool:
         """The read choice named reads that answer the message."""
@@ -358,11 +364,13 @@ class ShortTurn:
             return None
         log.info("environment turn: queued in %.1fs", time.monotonic() - started)
         text, model = self.system.say_queued(done.receipt)
-        return ShortReply(text, HANDED_OVER, "Queued for a connected environment.", "act", model) if text else None
+        # The work is queued: the full flow must not take the turn and queue it again, so the queue's own receipt is said when nothing else was written.
+        return ShortReply(text or done.receipt, HANDED_OVER, "Queued for a connected environment.", "act", model)
 
     def take_short_path(self, judged: str) -> Optional[ShortReply]:
         chosen = self.reads_chosen() if judged != NO_ACTION else None      # a decline or a question reads what was chosen for it, if anything
-        path = short_path_of(judged, chosen.only_reads if chosen is not None else None, len(chosen.reads) if chosen is not None else 0)
+        self.turn.asks = chosen.asks if chosen is not None else ""
+        path = short_path_of(judged, chosen.tells(judged) if chosen is not None else None, len(chosen.reads) if chosen is not None else 0)
         if judged == "web_search" and self.system.web() is None:
             path = ""
         # A link or a stored document can be judged as work on a machine; when the read choice named reads that are all it takes, it is a read.
@@ -395,8 +403,10 @@ class ShortTurn:
     def answer_from_reads(self, provider: Any, model: Optional[str], path: str, chosen: Any) -> str:
         """The reads, then one writing call. What the writer says is missing is read once more before the full flow is given the turn."""
         turn, short = self.turn, path in (DECLINE, ASK_FIRST)      # a decline or a question makes the reads chosen for it, but no guidance is searched for it
-        reads = chosen.reads if chosen is not None else []
-        asks = chosen.asks if chosen is not None else ""
+        reads = list(chosen.reads) if chosen is not None else []
+        asks = turn.asks
+        if asks == "text" and SEARCH_READ in self.runners:
+            reads.append({"name": SEARCH_READ, "args": {"text": VOICE_SEARCH}})
         names = {read["name"].split("(")[0].strip() for read in reads}
         self.system.status("Searching the web…" if WEB_SEARCH_READ in names else "Reading a web page…" if WEB_PAGE_READ in names
                            else "Reading your records…" if reads else "Answering")
@@ -418,32 +428,33 @@ class ShortTurn:
         offered = self.system.changes_offered() if short else ""      # a question or a refusal offers only what can be done here
         self.system.status("Answering")
 
-        def write() -> Any:
+        def write(all_read: bool = False) -> Any:
             return answer_from_material(provider, message=turn.message, material=self.system.material(view, turn.gathered),
                                         rules="\n\n".join(p for p in (self.system.voice(), offered) if p), model=model, today=turn.today,
-                                        conversation=turn.conversation, path=path, asks=asks)
+                                        conversation=turn.conversation, path=path, asks=asks, all_read=all_read)
 
         answer = write()
         if not answer.enough and not short:
             more = self.missing_reads(answer.missing, made=reads)
-            if more:
+            if more is not None:
                 found, _ = self.make_reads(more, [])
                 log.info("short turn: read %s for what was missing (%s)", [read["name"] for read in more], answer.missing)
                 gathered += found
                 turn.gathered.extend(found)
-                answer = write()
+                answer = write(all_read=True)
         if not answer.enough:
             log.info("short turn: the material did not answer (%s); the full flow takes the turn with the reads kept", answer.missing)
             return ""
         leads = [str(entry.get("lead") or "").strip() for entry in gathered]      # a read's lead sentence: the writer was told it is already said
         return "\n\n".join(p for p in [*leads, answer.text] if p) if answer.text else ""
 
-    def missing_reads(self, missing: str, made: List[Entry]) -> List[Entry]:
-        """The reads that could hold what is missing, never one already made. A change the person asked for is no read, so it goes on to the full flow."""
+    def missing_reads(self, missing: str, made: List[Entry]) -> Optional[List[Entry]]:
+        """The reads that could hold what is missing, once a turn and never one already made. [] says that nothing more can be read, so the writer answers from what there
+        is; None leaves the turn to the full flow (a change the person asked for is no read)."""
         if self.choose is None or not missing:
-            return []
+            return None
         chosen = self.choose(missing)
-        return [read for read in chosen.reads if read not in made] if chosen is not None and chosen.only_reads else []
+        return [read for read in chosen.reads if read not in made] if chosen is not None and chosen.only_reads else None
 
     def guidance(self) -> str:
         """The guidance searched for ahead, or searched for now when that was not started or failed."""
