@@ -42,7 +42,9 @@ The reply agrees with that line: it opens the way "answer" says, and nothing it 
 {"enough": false, "missing": "<what is missing>"} only when a fact the answer cannot do without is absent and something not read yet, or a step not done yet, could supply it; detail that would
 only improve the answer is not missing, and neither is a read or tool the material tells an assistant to use when the facts are already there. Write nothing after that line. You have no tools in this
 step and cannot call any: a read you still need goes in "missing".
-Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved.
+Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved; preferences they did not state (assume, and say so) and the steps
+to save it are never a reason for "enough": false.
+A link or a file they gave whose content the material does not hold is missing: never answer about it from general knowledge.
 What you told them earlier in the conversation is held: only a request for the current value needs a new read.
 When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
 How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work), then say outright the
