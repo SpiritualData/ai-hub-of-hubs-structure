@@ -27,9 +27,9 @@ earlier advice, and never say that anything was done, saved or changed."""
 
 #: What a path that already says what the reply is adds to the writer's rules.
 PATH_RULES = {
-    DECLINE: """THEIR MESSAGE asks for something that should not or cannot be done. Say plainly that you will not or cannot do it, give the reason from the material, say that nothing was
+    DECLINE: """THIS OVERRIDES what is said above about "enough" and about changes. THEIR MESSAGE asks for something that should not or cannot be done. Say plainly that you will not or cannot do it, give the reason from the material, say that nothing was
 changed, and offer what you can truly do instead. This is the whole reply: "enough" is true.""",
-    ASK_FIRST: """THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, naming the real choices the material holds, and
+    ASK_FIRST: """THIS OVERRIDES what is said above about "enough" and about changes: asking is not changing. THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, naming the real choices the material holds, and
 nothing else. Not knowing what they meant is the reason to ask, not a missing fact: "enough" is true. Say {"enough": false} only when the material or the conversation already
 settles what they meant."""}
 
@@ -56,7 +56,8 @@ Text you write for them (a note, a message, a post) follows their saved preferen
 Asked what you would do or try, recommend one change and say why from their own record, not a list of general tips.
 This reply changes and saves nothing: when they ask for something to be changed or saved, say {"enough": false}.
 Work that is still waiting, or a condition they set ("if so ...") that is not met, is a fact to tell, with what was therefore not done: that answer is complete, "enough" is true.
-"enough" is false only when a read or an action could supply more.
+"enough" is false only when a read or an action could supply more. A read that came back empty, or a person with no quest or goal yet, is a fact to tell, with the way to start.
+Keep to what they asked earlier in the conversation about how to answer (only the number, no lists, for the rest of the chat).
 Where a fact comes from a web page, keep that page's address in the reply as a link and give the date of a figure that changes; say so plainly when a page could not be opened.
 When asked how something is going, compare what the records show with the target it is meant to meet, over the recent days up to today, and say when the last time was."""
 
