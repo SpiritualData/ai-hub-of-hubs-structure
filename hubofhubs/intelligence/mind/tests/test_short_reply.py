@@ -70,7 +70,7 @@ def test_a_decline_and_a_question_say_what_the_reply_is():
 
 def test_an_account_read_with_reads_chosen_is_taken_when_the_read_choice_doubts_it():
     assert short_path_of("account_read", False, 2) == "account_read"
-    assert short_path_of("account_read", False, 0) == short_path_of("direct_reply", False, 2) == ""
+    assert short_path_of("account_read", False, 0) == short_path_of("direct_reply", False, 0) == "" and short_path_of("direct_reply", False, 2) == "account_read"
 
 
 def test_a_question_path_gives_way_only_when_the_material_settles_it_and_a_one_line_reply_is_kept():
@@ -121,3 +121,59 @@ def test_not_enough_that_names_nothing_missing_is_the_reply_written_after_it():
     assert kept.enough and kept.text == "That link could not be opened. Paste the text here."
     assert not parse_material_answer('{"enough": false, "missing": "the due day"}\nIt is due soon.').enough
     assert not parse_material_answer('{"enough": false}').enough
+
+
+def test_a_judged_reply_that_breaks_its_form_is_named_and_written_once_more():
+    from hubofhubs.intelligence.mind.response_writer import short_reply
+    good = '{"enough": true, "verdict": "You are behind on the sub-50 10K because running is paused.", "standing": "Three days logged. The last time was 54:10.", "one_change": "Swim until 1 January."}'
+    bad = good.replace("because running is paused", "at 54:10").replace("The last time", "None since. The last time")
+    assert short_reply.broken_form(good, "going") == [] and short_reply.broken_form(good, "") == []
+    assert len(short_reply.broken_form(bad, "going")) == 2
+    given = []
+
+    class Writer:
+        def answer(self, messages, **kwargs):
+            given.append(messages[0]["content"])
+            return bad if len(given) == 1 else good
+
+    said = short_reply.answer_from_material(Writer(), message="how is it going?", material="records", rules="", model="m", today="2026-12-24", asks="going")
+    assert len(given) == 2 and "holds a figure or a date" in given[1] and "Swim until 1 January." in said.text and "None since" not in said.text
+
+
+def test_a_fault_found_on_the_second_reading_is_put_right_once_and_a_failed_reading_changes_nothing():
+    from hubofhubs.intelligence.mind.response_writer import short_reply
+    given = []
+
+    class Writer:
+        def answer(self, messages, **kwargs):
+            given.append(messages[0]["content"])
+            return '{"enough": true}\n' + ("The launch moved to 20 January." if len(given) == 1 else "The delivery moved to 20 January.")
+
+    def written(check):
+        given.clear()
+        return short_reply.answer_from_material(Writer(), message="what next?", material="The delivery moved to 20 January.", rules="", model="m", today="2026-12-24", check=check).text
+
+    def fault(prompt):
+        return '{"asks": [{"part": "what next", "answered": true}], "wrong": [{"reply_says": "The launch moved", "material_says": "The delivery moved"}]}'
+
+    def broken(prompt):
+        raise RuntimeError("no model")
+
+    assert written(fault) == "The delivery moved to 20 January." and len(given) == 2
+    assert written(lambda prompt: '{"asks": [], "wrong": []}') == "The launch moved to 20 January." and len(given) == 1
+    assert written(broken) == written(lambda prompt: "no json") == written(None) == "The launch moved to 20 January."
+    invented = '{"asks": [], "wrong": [{"reply_says": "The launch moved", "material_says": "No record mentions a launch"}]}'
+    assert written(lambda prompt: invented) == "The launch moved to 20 January." and len(given) == 1        # words that stand nowhere in the material show nothing
+
+
+def test_the_second_reader_is_shown_all_the_writer_was_shown():
+    from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in
+    shown = []
+    faults_in(lambda prompt: shown.append(prompt) or "{}", message="m", reply="r", material="a line of records\n" * 3000 + "The physio said no running.", today="t")
+    assert "The physio said no running." in shown[0]
+
+
+def test_a_figure_of_the_aim_may_stand_in_the_verdict():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form
+    assert broken_form('{"enough": true, "aim": "Speak on 5 days a week", "verdict": "Not yet: below the 5 days a week."}', "going") == []
+    assert broken_form('{"enough": true, "aim": "Speak on 5 days a week", "verdict": "Not yet: 2 of 5 days."}', "going")

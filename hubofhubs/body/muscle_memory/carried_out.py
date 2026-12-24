@@ -73,7 +73,7 @@ Request: {request}
 Operation "{name}": {when}
 Steps it takes: {steps}
 
-Reply with JSON only, no markdown, and use no em dashes: {{"beyond": "<in a few words, what the request asks for that the operation does not do (another action, or a question to be answered), or an empty string when there is nothing>"}}"""
+Reply with JSON only, no markdown, and use no em dashes: {{"what": "<in a few words, what the request asks for that the operation does not do (another action, or a question to be answered), or an empty string when there is nothing>", "beyond": <true when there is such a thing, false when there is none>}}"""
 
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
 Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
@@ -155,7 +155,7 @@ def _asks_beyond(request: str, operation: Mapping[str, Any], ask: Callable[[str]
     steps = "; ".join(str(step.get("call", "")) for step in (operation.get("steps") or ()))
     try:
         data = _extract_json(ask(BEYOND_PROMPT.format(request=request, name=operation.get("name", ""), when=operation.get("when", ""), steps=steps)))
-        return bool(str(data.get("beyond") or "").strip())
+        return data.get("beyond") is None or bool(data.get("beyond"))      # a yes or no: a sentence saying "nothing beyond it" was read as something beyond it
     except Exception:  # noqa: BLE001
         return True
 

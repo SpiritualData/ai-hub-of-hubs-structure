@@ -4,13 +4,17 @@ The path of the request (``request_router``) is judged once. ``no_action`` gets 
 (``focus_context.choose_reads``), made by the consumer, and one writing call over them. The writer reports, in a structured line of its own, that the material does not answer
 the request and what is missing; the consumer's full flow then takes the turn with the reads kept. Nothing is read from the words of the message or of the reply."""
 import json
+import logging
 import re
 from dataclasses import dataclass
-from typing import Any, List, Optional
+from typing import Any, Callable, List, Optional
 
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END
 from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
+from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in
 from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoning
 
+log = logging.getLogger("hubofhubs.short_reply")
 NO_ACTION = "no_action"
 ACCOUNT_READ = "account_read"
 DECLINE = "decline"
@@ -47,7 +51,8 @@ PLAIN_LINE = """Your output starts with one line holding only JSON, then the rep
 someone passed on, whoever wrote it (the shop, the school), who is answered; the person who passed it on only shared it; else "">", "asked_form": "<their words, copied from any message of theirs in this conversation, that say how replies are to be (only the number, no lists, in Spanish) and
 that still hold; "" when there are none>", """ + LIMITS + """, "own_advice": "<what you would tell them to do next though no record says it; "" when nothing>",
 "asks_for": "<the exact thing their latest message asks for, as narrow as they put it: questions waiting for an answer are not work left to do>", "found": "<what the material holds of exactly that; a list or a read of it that came back empty is 'none'>",
-"gist": "<the answer, from \"found\" alone, in a few words, already in the form asked for; 'none' is said as there being none: a note to yourself, which the person never sees>", "enough": true} when the material answers the message. That includes material showing that what they ask about is not
+"gist": "<the answer, from \"found\" alone, in a few words, already in the form asked for; 'none' is said as there being none: a note to yourself, which the person never sees>",
+"language": "<the language of the whole reply: the one they ask for, now or earlier; else the one your instructions name; else the one their latest message is written in>", "missing": "<only when "enough" is false: what is missing>", "enough": true} when the material answers the message. That includes material showing that what they ask about is not
 recorded: say so plainly, with what is recorded nearest to it. The reply is complete without that line, which only you see: its first sentence says what "gist" says, it is nothing more than "asked_form" allows (asked for only the number, the reply is the
 number, with no date, source or sentence around it), and nothing it says or plans breaks a fact in "limits": what a limit forbids is left out of a plan, never put in with a note to skip it, and the plan says once why it is not there. A plan is offered as a suggestion and says that nothing has been saved. A fact is told as the record has
 it, with no share, condition or conclusion of your own added to it. "own_advice" is
@@ -77,10 +82,10 @@ JUDGED_KINDS = {
     "unsafe": """{"enough": true, "limits": [], "verdict": "<one or two plain sentences: that you are glad they told you and take it seriously>", "standing": "<one direct question: whether they are thinking about ending their life or hurting
 themselves or someone now>", "first": "<whom to reach right now, in full sentences: the emergency number if they are in danger; in the US, call or text 988; elsewhere, findahelpline.com lists the local line; and one person near them to
 be with>"} Nothing about their quests, goals, plans or records, no advice on them, no promise of what you will do.""",
-    "going": """{"enough": true, """ + LIMITS + """, "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it. When they ask whether something works: that a log
-of days shows how often it was done, not whether they got better, and what anyone who judged or measured it found>", "standing": "<two sentences at most: the days counted by code for it, against the number of days or times a week their goal or
-outcome aims for, with the length or amount aimed for (a goal of five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "one_change": "<one sentence naming one
-action only, the one that matters most now, and the fact it answers; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
+    "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it>", "standing": "<two sentences at most: the days counted by code for it, against the number of days or times a week their goal or
+outcome aims for, with the whole of "aim", its length or amount included (a goal of five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "shows": "<when they ask whether something works, helps or is paying off, one sentence: that the log shows
+how often they did it, not whether they got better at it, and what someone who heard, taught, judged or measured them noted, by name; else "">", "action": "<a private note: the one thing to do, one verb>", "one_change": "<one sentence that begins 'What matters most now is' (in their language), with
+"action" alone and the fact it answers, after 'because'; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
     "behind": """{"enough": true, """ + LIMITS + """, "verdict": "<one short honest sentence: whether they are behind or at risk, and on how many things>", "first": "<'Deal with X first', and the dated fact, limit or amount passed that puts it before the others; one thing only>", "others": "<two sentences at most: the one to three other things at risk, from other quests where there
 are any, each with the fact that puts it at risk: a limit passed, a date slipped, an injury, something that blocks the work>"}""",
     "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
@@ -90,6 +95,12 @@ it moved, the date it moved from, with no count of days or weeks>", "one_change"
 words are the yes or no>", "care": "<one sentence, only when they tell of a symptom that could be an injury or an illness (swelling, heat, sharp pain): have it looked at today or tomorrow, and by whom; else "">",
 "why": "<one sentence: the days they did it lately and how long since, or the date it is all for, from their own record, saying nothing about which of their entries is the cause; then that you can set it up if they say yes, asking them for nothing else>"}""",
 }
+#: A figure that stands alone (54:10, 14 January), not one inside a name (B1, sub-50, 10K).
+STATED_FIGURE = re.compile(r"(?<![\w\-:.])\d+(?![\dA-Za-z])(?:\W+[^\W\d]+)?")       # with the word after it: "2 of", "5 days"
+#: Per kind: the fields that hold no figure, and the most sentences a field may have. Checked by code; a reply that breaks one is written once more, so only that reply is slower.
+NO_FIGURE = {"going": ("verdict",)}
+MOST_SENTENCES = {"going": {"verdict": 1, "standing": 2, "one_change": 1}, "behind": {"verdict": 1, "others": 3}, "upset": {"verdict": 1, "standing": 3, "one_change": 1}, "try": {"one_change": 3, "why": 2}}
+WRITE_AGAIN = "\n\nYou wrote this:\n{raw}\n\nThis is wrong with it: {broken}. Write the whole output again in the same form, with that put right and everything else kept. The person never saw the first one: do not mention it."
 JUDGED_LINE = """Your output is one line holding only JSON, with nothing after it. The person reads its fields after "limits" one after the other as the reply: write them to the person, in their
 register, each fact in one field only, no field name, and nothing they already know of their own aim. No field breaks a fact in "limits", which is [] when nothing limits the answer.
 """
@@ -101,7 +112,8 @@ step and cannot call any: a read you still need goes in "missing".
 Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved; preferences they did not state (assume, and say so) and the steps
 to save it are never a reason for "enough": false.
 A short summary or a one-line note of something (a paper, a call) is what is known of it: advise from it, say it rests on that, and never ask for the original as missing.
-A plan of a day shows every fixed event of that day at its time, leaves open time (a break and at least one unplanned hour, shown in it) and holds what matters most, not everything that is open.
+A plan of a day shows every fixed event of that day at its time, leaves open time (a break and at least one unplanned hour, shown in it) and holds what matters most, not everything that is open. Each block of work in it is one of their open goals or habits, by its name; nothing is made up to fill it.
+Time they say is taken (a fair, a trip, a day off) is shown as that alone: nothing for them to do is put in it or beside it, however small, and what is due then is planned before it.
 A link or a file they gave that nothing has tried to open is missing: never answer about it from general knowledge. One that was tried and would not open is not missing: that it would
 not open, why, and what they can do is the complete answer.
 A detail only a person can supply or send (an address, a yes, a decision) is not missing: say what is needed, from whom and by when.
@@ -126,11 +138,12 @@ answered to whoever wrote it, not to the person who passed it on; a doubt you ha
 needs a few words at most.
 Where a fact comes from a web page, name that page as its source, linked ("according to [name](address)"), not only as a place to look further, and give the date of a figure that changes; say so plainly when a page could not be opened.
 Asked to answer in a language, write all of the reply in it.
+A number a goal aims for is not a number reached: ten interviews aimed for are not ten people interviewed. What belongs to another quest and does not bear on the request is left out without a word about it.
 A symptom that could be an injury or an illness: say to have it looked at today or tomorrow, not only if it gets worse, beside what to stop meanwhile.
 Entries that hold no amount still show the days it was done: compare those."""
 
 #: Every field that is part of a judged reply, in the order the person reads them.
-JUDGED_FIELDS = ("verdict", "standing", "first", "others", "one_change", "care", "why")
+JUDGED_FIELDS = ("verdict", "standing", "shows", "first", "others", "one_change", "care", "why")
 
 
 #: Said on the last writing of a turn, after a read was made for what an earlier one missed.
@@ -165,11 +178,11 @@ class MaterialAnswer:
 
 def short_path_of(path: str, only_reads: Optional[bool], reads: int = 0) -> str:
     """``no_action``, ``account_read``, ``decline``, ``ask_first`` or "" (the full flow) from the judged path and, for a path that may read, whether the read choice found reading
-    alone answers it. ``decline`` and ``ask_first`` already say what the reply is. An ``account_read`` path with reads chosen is taken even when the read choice doubted that reading
+    alone answers it. ``decline`` and ``ask_first`` already say what the reply is. An ``account_read`` or ``direct_reply`` path with reads chosen is taken even when the read choice doubted that reading
     is enough: two judgments disagree, and the writer's "enough" is the way out that costs one call."""
     if path in (NO_ACTION, DECLINE):
         return path
-    if path in READING_PATHS and (only_reads or (path == ACCOUNT_READ and reads)):
+    if path in READING_PATHS and (only_reads or (path in (ACCOUNT_READ, "direct_reply") and reads)):
         return ACCOUNT_READ
     return ASK_FIRST if path == ASK_FIRST else ""
 
@@ -201,24 +214,58 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
     if not isinstance(head, dict) or not isinstance(head.get("enough"), bool):
         return MaterialAnswer(text)
     missing = str(head.get("missing") or "").strip()[:400]
+    unread = missing or str(head.get("found") or "").strip()[:400]      # what it found says what it did not
     if not head["enough"] and (missing or not text[end:].strip(" `\n")):      # "not enough" that names nothing, followed by a whole reply, is that reply (what could not be opened, and what to do)
-        return MaterialAnswer("", enough=False, missing=missing)
+        return MaterialAnswer("", enough=False, missing=unread)
     judged = [str(head.get(name) or "").strip() for name in JUDGED_FIELDS]
     if any(judged):
-        opening = " ".join(p for p in judged[:2] if p)       # the judgment and how it stands are one paragraph
-        return MaterialAnswer("\n\n".join(p for p in [opening, *judged[2:]] if p))
+        opening = " ".join(p for p in judged[:3] if p)       # the judgment, how it stands and what that shows are one paragraph
+        return MaterialAnswer("\n\n".join(p for p in [opening, *judged[3:]] if p))
     rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or head.get("answer") or head.get("gist") or "").strip()      # a reply given only on the first line
     return MaterialAnswer(rest)
 
 
+def broken_form(raw: str, asks: str) -> List[str]:
+    """What of a judged reply breaks the form it was given, in words the writer can act on. Code counts sentences and looks for digits; it reads no meaning."""
+    try:
+        head, _ = json.JSONDecoder(strict=False).raw_decode(str(raw or "").strip())
+    except ValueError:
+        return []
+    if not isinstance(head, dict) or head.get("enough") is not True:
+        return []
+    found = [f'"{name}" holds a figure or a date, which belongs in "standing" only' for name in NO_FIGURE.get(asks, ())
+             if set(STATED_FIGURE.findall(str(head.get(name) or ""))) - set(STATED_FIGURE.findall(str(head.get("aim") or "")))]      # a figure of the aim is the measure; one of the count would be said twice
+    for name, most in MOST_SENTENCES.get(asks, {}).items():
+        count = len([s for s in SENTENCE_END.split(str(head.get(name) or "").strip()) if s.strip()])
+        if count > most:
+            found.append(f'"{name}" has {count} sentences, at most {most}')
+    return found
+
+
 def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False) -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None) -> MaterialAnswer:
     """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
     (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "".
+    ``check``: a prompt to text on a fast model, for the second reading (``faults_in``) of what was written; without it only the form is checked.
     ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip()) + (ALL_READ if all_read else "") + form_of(path, asks)
-    raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, reasoning="minimal", step=STEP_REPLY,
-                                system="\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p))
-    return parse_material_answer(str(raw or ""))
+    system = "\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p)
+
+    def write(text: str) -> str:
+        return str(answer_with_reasoning(provider, [{"role": "user", "content": text}], model=model, reasoning="minimal", step=STEP_REPLY, system=system) or "")
+
+    raw = write(prompt)
+    broken = broken_form(raw, asks) if path not in PATH_RULES else []
+    if broken:
+        raw = write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(broken))) or raw
+    answer = parse_material_answer(raw)
+    if check is None or path == ASK_FIRST or asks in JUDGED_KINDS or not (answer.enough and answer.text):      # a question back, words to someone in danger and a reply whose form code checks are not held up
+        return answer
+    faults = faults_in(check, message=message, reply=answer.text, material=material, today=today, conversation=before)
+    if not faults:
+        return answer
+    log.info("second reading: %s", "; ".join(faults))
+    again = parse_material_answer(write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(faults))))
+    return again if again.enough and again.text else answer

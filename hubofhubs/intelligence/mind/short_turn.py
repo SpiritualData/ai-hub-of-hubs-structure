@@ -162,6 +162,7 @@ class ShortTurn:
         self.system, self.turn, self.enabled = system, turn, enabled
         self.path_ahead = self.reads_ahead = self.guidance_ahead = None
         self.choose: Optional[Callable[..., Any]] = None
+        self.check: Optional[Callable[[str], str]] = None
         self.runners: Dict[str, Runner] = {}
 
     # --- started ----------------------------------------------------------------
@@ -186,7 +187,7 @@ class ShortTurn:
 
         self.guidance_ahead = self.system.start_ahead(self.system.guidance)
         self.reads_ahead = self.system.start_ahead(choose)
-        self.choose = choose
+        self.choose, self.check = choose, ask
 
     def held_context(self) -> str:
         facts = "\n".join([f"Today: {self.turn.today}", *self.system.held_facts()])
@@ -435,7 +436,7 @@ class ShortTurn:
         def write(all_read: bool = False) -> Any:
             return answer_from_material(provider, message=turn.message, material=self.system.material(view, turn.gathered),
                                         rules="\n\n".join(p for p in (self.system.voice(), offered) if p), model=model, today=turn.today,
-                                        conversation=turn.conversation, path=path, asks=asks, all_read=all_read)
+                                        conversation=turn.conversation, path=path, asks=asks, all_read=all_read, check=self.check)
 
         answer = write()
         if not answer.enough and not short:
@@ -449,8 +450,8 @@ class ShortTurn:
         if not answer.enough:
             log.info("short turn: the material did not answer (%s); the full flow takes the turn with the reads kept", answer.missing)
             return ""
-        # Counts of open goals are no opening to someone who is upset.
-        leads = [] if asks in ("upset", "unsafe") else [str(entry.get("lead") or "").strip() for entry in gathered]      # a read's lead sentence: the writer was told it is already said
+        # Counts of open goals are no opening to someone who is upset, nor to a refusal or a question back.
+        leads = [] if short or asks in ("upset", "unsafe") else [str(entry.get("lead") or "").strip() for entry in gathered]      # a read's lead sentence: the writer was told it is already said
         return "\n\n".join(p for p in [*leads, answer.text] if p) if answer.text else ""
 
     def missing_reads(self, missing: str, made: List[Entry]) -> Optional[List[Entry]]:

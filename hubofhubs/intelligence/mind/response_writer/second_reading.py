@@ -1,0 +1,71 @@
+"""One narrow call that reads a drafted reply as the person would, beside what it was written from: is every part of the message answered, and is each claim what the material says?
+
+A writer holding thirty rules drops one now and then, a different one each time, and no rule added to it changes that. A reader with two questions finds the dropped part, and the
+writer is told only that (``short_reply``). It names faults and never writes the reply. A claim is wrong only by words that stand in what the reply was written from: code looks the quoted
+words up, so "nothing in the records says so" is no fault. A reading that fails or cannot be read finds nothing: the draft stands."""
+import logging
+import re
+from typing import Any, Callable, List, Optional
+
+from hubofhubs.intelligence.critical_thinking.goal_completion.critical_data import parsed
+
+log = logging.getLogger("hubofhubs.second_reading")
+MATERIAL_CHARS = 120000        # what the writer was given, whole: a reader shown part of it takes the rest for made up
+CONVERSATION_CHARS = 2500
+MOST_FAULTS = 4
+LEAST_QUOTED = 8
+
+READ_PROMPT = """You check a reply before a person reads it. You do not write it. Most replies are right: report only a fault you can show with words from below.
+
+What the reply was written from:
+
+{material}
+
+{conversation}Today: {today}
+
+The person's message:
+{message}
+
+The reply:
+{reply}
+
+1. "asks": each separate thing the message asks for. "answered" is false only when the reply leaves it out and does not say why. Asked for help to choose, the reply says which one it would take and why. Asked to answer,
+tell or write to someone, the reply is the words to that person. A form asked for (a language, only a number, one line) is kept by the whole reply. Something the reply says is not recorded, or cannot be done here, is answered.
+2. "wrong": each claim in the reply that what it was written from contradicts, or says of something else: a date that moved for one thing told as the date of another (a delivery that moved is not a launch that moved), a number aimed for told
+as a number reached, a count of days or weeks that the two dates do not give (count them), something reported as done, saved or answered that nothing shows. Copy the
+words of both sides exactly as they stand. A claim you only cannot find is not a fault. General knowledge
+and advice offered as advice are not claims about the records. A shorter wording, a rounded figure or a date written another way is not a fault.
+
+Reply with JSON only: {{"asks": [{{"part": "<it, in a few words>", "answered": true or false}}], "wrong": [{{"reply_says": "<its words>", "material_says": "<the words that show it is wrong, copied word for word>"}}]}}"""
+
+
+def plain_words(text: Any) -> str:
+    return " ".join(re.findall(r"\w+", str(text or "").lower()))
+
+
+def stands_in(quoted: Any, source: str) -> bool:
+    """Whether every part of a quotation (parts are joined by "...") stands in ``source``, whatever its punctuation and case."""
+    parts = [plain_words(p) for p in re.split(r"\.{3}|\u2026", str(quoted or ""))]
+    parts = [p for p in parts if p]
+    return sum(map(len, parts)) >= LEAST_QUOTED and all(p in source for p in parts)
+
+
+def faults_in(ask: Optional[Callable[[str], str]], *, message: str, reply: str, material: str, today: str, conversation: str = "") -> List[str]:
+    """The faults of ``reply``, each in words its writer can act on; [] when there is none, no ``ask`` (a prompt to text), or no readable answer."""
+    if ask is None or not str(reply or "").strip():
+        return []
+    before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
+    try:
+        said: Any = parsed(ask(READ_PROMPT.format(material=str(material or "").strip()[:MATERIAL_CHARS] or "(nothing but the conversation)", message=str(message or "").strip(), reply=str(reply).strip(), today=today,
+                                                  conversation=f"The conversation before it:\n{before}\n\n" if before else "")))
+    except Exception as error:  # noqa: BLE001 -- a check that fails never costs the person their reply
+        log.info("second reading skipped: %s: %s", type(error).__name__, error)
+        return []
+    if not isinstance(said, dict):
+        return []
+    asks, wrong = said.get("asks"), said.get("wrong")
+    source = plain_words(f"{material} {before} {message} {today}")
+    found = [f"it does not answer this part of the message: {row['part']}" for row in (asks if isinstance(asks, list) else []) if isinstance(row, dict) and row.get("answered") is False and row.get("part")]
+    found += [f"it says \"{row['reply_says']}\", but the material says \"{row['material_says']}\"" for row in (wrong if isinstance(wrong, list) else [])
+              if isinstance(row, dict) and row.get("reply_says") and stands_in(row.get("material_says"), source)]
+    return found[:MOST_FAULTS]
