@@ -21,6 +21,7 @@ log = logging.getLogger("hubofhubs.short_turn")
 ENVIRONMENT_PATH = "external_environment"
 OUT_OF_REACH = "out_of_reach"
 HANDED_OVER = "handed_over"
+LACKS = "lacks"      # the read choice: nothing can be done until the person gives something
 WEB_SEARCH_READ = "web"
 WEB_PAGE_READ = "web_page"
 SEARCH_READ = "search"
@@ -264,7 +265,8 @@ class ShortTurn:
 
     def waiting_on(self, path: str) -> str:
         waiting = self.system.waiting()
-        return ", ".join(said for name, said in WAITING_NAMES.items() if waiting.get(name) and (name != "matched_operation" or path == NO_ACTION))
+        return ", ".join(said for name, said in WAITING_NAMES.items() if waiting.get(name) and (name != "matched_operation" or path == NO_ACTION)
+                         and (name != "caller_read" or path != ASK_FIRST))      # a question back needs none of what the caller read
 
     # --- reads --------------------------------------------------------------------
 
@@ -371,6 +373,8 @@ class ShortTurn:
         chosen = self.reads_chosen() if judged != NO_ACTION else None      # a decline or a question reads what was chosen for it, if anything
         self.turn.asks = chosen.asks if chosen is not None else ""
         path = short_path_of(judged, chosen.tells(judged) if chosen is not None else None, len(chosen.reads) if chosen is not None else 0)
+        if chosen is not None and chosen.asks == LACKS and judged != ENVIRONMENT_PATH:      # no operation took it either: a question back, not a plan
+            path = ASK_FIRST
         if judged == "web_search" and self.system.web() is None:
             path = ""
         # A link or a stored document can be judged as work on a machine; when the read choice named reads that are all it takes, it is a read.
@@ -445,7 +449,8 @@ class ShortTurn:
         if not answer.enough:
             log.info("short turn: the material did not answer (%s); the full flow takes the turn with the reads kept", answer.missing)
             return ""
-        leads = [str(entry.get("lead") or "").strip() for entry in gathered]      # a read's lead sentence: the writer was told it is already said
+        # Counts of open goals are no opening to someone who is upset.
+        leads = [] if asks in ("upset", "unsafe") else [str(entry.get("lead") or "").strip() for entry in gathered]      # a read's lead sentence: the writer was told it is already said
         return "\n\n".join(p for p in [*leads, answer.text] if p) if answer.text else ""
 
     def missing_reads(self, missing: str, made: List[Entry]) -> Optional[List[Entry]]:

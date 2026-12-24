@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 from esoi import implementation
 
 from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import AFTER_END
+from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import RECORD_ID
 
 FIGURE = re.compile(r"\d+(?:[.,]\d+)?")
 SENTENCE_END = re.compile(AFTER_END + r"\s+(?=[A-Z0-9*\"'(\[])")
@@ -128,7 +129,7 @@ def without_public_lines(text: str) -> str:
 
 
 def figures_of(text: str) -> List[str]:
-    return FIGURE.findall(LIST_NUMBER.sub("", without_public_lines(text)))
+    return FIGURE.findall(LIST_NUMBER.sub("", without_public_lines(RECORD_ID.sub("", text or ""))))      # the digits of a record id state no amount
 
 
 def figure_value(figure: str) -> str:

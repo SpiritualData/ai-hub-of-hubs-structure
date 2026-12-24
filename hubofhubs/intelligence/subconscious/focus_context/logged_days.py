@@ -30,4 +30,4 @@ def logged_days_line(days: Iterable[str], today: date, window: int = WINDOW_DAYS
     named = f"on {len(recent)} of them ({', '.join(said(day) for day in recent)})" if recent else "on none of them"
     ago = (today - seen[-1]).days
     last = "today" if ago == 0 else "yesterday, nothing yet today" if ago == 1 else f"{ago} days ago, nothing logged since"
-    return f"Counted by code: the last {window} days are {said(first)} to {said(today)}; logged {named}. The last one is {said(seen[-1])}, {last}."
+    return f"How often lately, counted by code (no total): the last {window} days are {said(first)} to {said(today)}; logged {named}. The last one is {said(seen[-1])}, {last}."

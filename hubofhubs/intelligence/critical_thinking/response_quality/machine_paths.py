@@ -7,7 +7,19 @@ em dash pass replaces a known character. A file the worker wrote stays identifia
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Iterable, List
+
+
+#: An internal record id ("task_421ca5bb4690"): a short word, an underscore and a run of hexadecimal. It is no word, no figure, and nothing a reader can use.
+RECORD_ID = re.compile(r"\b[a-z]{2,12}_[0-9a-f]{8,}\b")
+#: Such ids in brackets after the name they belong to.
+ID_ASIDE = re.compile(r"[ \t]+\(\s*(?:[a-z]{2,12}_[0-9a-f]{8,}[,;\s]*)+\)")
+
+
+def without_id_asides(text: Any) -> Any:
+    """``text`` without the internal ids given in brackets after a name. An id that is itself what is said (somebody asked for it) stays."""
+    return ID_ASIDE.sub("", text) if isinstance(text, str) else text
 
 
 def clean_roots(roots: Iterable[Any]) -> List[str]:

@@ -258,3 +258,11 @@ def test_a_request_naming_more_items_than_a_one_item_operation_carries_is_left_t
     out = carry_out("add two items: the plumbing visit and tiling the walls", Candidates([ADD_ITEM]), ask, run_step)
     assert out["direct"] is False and len(out["calls"]) == 2
     assert done == []
+
+
+def test_a_message_that_is_only_the_value_asked_for_is_used_as_that_value():
+    """The person answers "what is it for?" with the aim itself: the argument equals the whole message and is still an argument."""
+    from hubofhubs.body.muscle_memory.carried_out import _confirm_and_fill
+    said = '{"operation": "start", "confidence": 0.9, "whole_request": true, "orders": %s, "calls": []}'
+    assert _confirm_and_fill("walk 10k steps every day", [], lambda prompt: said % "false", "")["orders"] is False
+    assert _confirm_and_fill("add a goal to my list", [], lambda prompt: '{"operation": ""}', "")["orders"] is True

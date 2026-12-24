@@ -36,14 +36,16 @@ Reply with JSON only, no markdown, and use no em dashes:
 {{"operation": "<the name of the one operation the request asks for, or an empty string>", "confidence": <0 to 1>,
 "whole_request": <true if the operation covers everything the request asks for, false if the request asks for
 anything beyond it>, "narrow": <true if the request asks only for a part, a filter or a judgment of what the operation
-returns (for example one time of day, or what is overdue), false if it asks for all of it>, "inferred": ["<name of an argument whose value the person did
+returns (for example one time of day, or what is overdue), false if it asks for all of it>, "orders": <true if the request itself says to do something (add, make, change, log), false if its words only give a value, such as what a new thing is for, a name or a date>,
+"inferred": ["<name of an argument whose value the person did
 not state but you chose>", ...], "calls": [{{"call": "<the step's call>", "arguments": {{...}}}}, ...]}}
 
 "calls" fills, in order, the step or steps whose arguments come from the request alone. Never invent, paraphrase or write a placeholder for an argument the
 request does not give: leave it out of "arguments" (it is then asked of the person). "confidence" is how sure you are WHICH operation the request asks for, never
 how complete its arguments are: when the operation is clear and an argument is missing, still answer with high confidence, and "whole_request" is true when the operation covers
 everything the request asks for, whether or not the request gave every argument (a request to add a goal that gives no title still asks for exactly the operation
-that adds a goal). Whatever an operation's own description says it does (reading what it needs first, choosing a time that overlaps nothing) is part of it, never something beyond it. A step that repeats (one
+that adds a goal). A message that gives what the assistant just asked for (what a new thing is for, which one, by when) asks for the operation that question
+belonged to, as surely as if both were one message. Whatever an operation's own description says it does (reading what it needs first, choosing a time that overlaps nothing) is part of it, never something beyond it. A step that repeats (one
 call per item the request names, such as several goals) may appear more than once in "calls". Leave "calls" empty
 if "operation" is empty."""
 
@@ -78,7 +80,7 @@ Answer exactly what was asked and nothing more, briefly. Name things by their na
 out any code or identifier. Say only what the steps below found: never say that something is absent, empty, none or not
 recorded unless a step below read that very thing and showed it so, and when the request asks for something no step read,
 say that it was not read.
-Open with the answer itself. When they ask when, which or how many, that is the exact value that fits what they need, named in full (for an hour, a start and an end).
+Open with the answer itself. When you name the things one by one, name each once with how it stands, and give no count of them in front. When they ask when, which or how many, that is the exact value that fits what they need, named in full (for an hour, a start and an end).
 A rule or preference of theirs shown below decides what fits: what breaks it is not available, so never call it free, open or an option, and mention the rule only in a few words.
 
 {before}Request: {request}
@@ -86,6 +88,7 @@ A rule or preference of theirs shown below decides what fits: what breaks it is 
 What was done:
 {done}
 
+If the conversation above says how replies are to be (only the number, no lists), the reply is that and nothing else.
 Reply with the words only, no JSON, no markdown."""
 
 #: Characters of the earlier conversation the wording call sees (its end): an instruction given there about how to answer.
@@ -141,6 +144,7 @@ def _confirm_and_fill(request: str, candidates: Sequence[Mapping[str, Any]], ask
         "confidence": float(data.get("confidence") or 0),
         "whole_request": bool(data.get("whole_request", False)),
         "narrow": bool(data.get("narrow", False)),
+        "orders": data.get("orders") is not False,
         "calls": [dict(call) for call in (data.get("calls") or ()) if isinstance(call, Mapping)],
         "inferred": [str(name) for name in (data.get("inferred") or ()) if isinstance(name, str)],
     }
@@ -505,7 +509,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     declared = records.declared_of(operation)
     request_steps = _request_steps(operation)
     inferred = set(decision["inferred"])
-    for call in decision["calls"]:       # an argument that only repeats the request is no argument: it is asked for
+    for call in decision["calls"] if decision["orders"] else ():       # an argument that only repeats the order is no argument, so it is asked for; a message that gives a value is one
         arguments = call.get("arguments")
         if isinstance(arguments, dict):
             call["arguments"] = {key: value for key, value in arguments.items() if not (isinstance(value, str) and echoes_request(value, request))}

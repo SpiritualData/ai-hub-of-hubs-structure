@@ -615,7 +615,7 @@ NAMES = {
         "MAX_LISTED_LINKS", "links_in_message",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.machine_paths": (
-        "clean_roots", "relativize",
+        "clean_roots", "relativize", "without_id_asides",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.link_guard": (
         "DEAD", "LinkGuard", "LinkPolicy", "OK", "UNKNOWN", "build_link_guard", "evidence_text", "normalize_url_for_match",

@@ -15,9 +15,11 @@ CONVERSATION_CHARS = 1500
 CONTEXT_CHARS = 6000
 CATALOGUE_CHARS = 12000
 MOST_READS = 5
-TELLING_KINDS = ("going", "behind", "try", "upset")
-KINDS_ASKED = (*TELLING_KINDS, "next", "text")
-CHOOSE_PROMPT = """A person wrote to an assistant:
+TELLING_KINDS = ("going", "behind", "try", "upset", "unsafe")
+KINDS_ASKED = (*TELLING_KINDS, "next", "text", "said", "lacks")
+CHOOSE_PROMPT = """Decide how a message to an assistant will be handled. Do not answer the message itself: your whole output is the JSON asked for at the end.
+
+The message:
 
 {message}
 {conversation}
@@ -27,12 +29,15 @@ What the assistant already holds for this turn (nothing here needs a read):
 Reads it can make. Each only reads; nothing is changed:
 {catalogue}
 
-1. Is the message answered by reading and telling alone? Whatever is given in the reply itself is telling: advice, options with their trade-offs, an explanation, an opinion, a line, a message, a summary, a plan. False when it asks for anything to be added, changed, completed, moved, removed, saved, sent, made or scheduled (a preference or rule to keep beyond this conversation is saved; how to answer within it is not), for a piece of work to be done for them (a document, a report, research over several outside sources), for the web when no read above reaches the web (opening a link they give or looking a fact up is reading when a read above does it), or for a computer or files the reads do not reach.
-2. Which reads get what the answer needs and is not already held? Take each that could hold a part of it, at most {most}; when it turns on how often or when something was done, read the entries themselves, not a summary of them. For a plan or a schedule, read more than the calendar: the open goals or tasks of the period and the records that could forbid or move something (newest notes and log entries, team rules, saved preferences). For a text to be written for them (a note, a message, a post), read their saved preferences and voice notes. For advice on a habit or goal of theirs, read its entries and notes (how often it was done lately, what date it is for). They are made at the same time, so one cannot use what another returns: take ids and names from what is held or from the message. No read is a valid choice. When it is not answered by reading alone, choose none.
+1. Is the message answered by reading and telling alone? Whatever is given in the reply itself is telling: advice, options with their trade-offs, an explanation, an opinion, a line, a message, a summary, a plan. So is a fact looked up on the web, or a link of theirs opened, when a read above does that: then choose that read. False when it asks for anything to be added, changed, completed, moved, removed, saved, sent, made or scheduled (a preference or rule to keep beyond this conversation is saved; how to answer within it is not), when they say a change they asked for earlier was not made (it is to be made now), for a piece of work to be done for them (a document, a report, research over several outside sources), for the web when no read above reaches it, or for a computer or files the reads do not reach.
+2. Which reads get what the answer needs and is not already held? Take each that could hold a part of it, at most {most}; when it turns on how often or when something was done, or on a time, a best or a measured result of theirs, read the log entries themselves, not a summary of them. For a plan or a schedule, read more than the calendar: the open goals or tasks of the period and the records that could forbid or move something (newest notes and log entries, team rules, saved preferences). For a text to be written for them (a note, a message, a post), read their saved preferences and voice notes. For advice on a habit or goal of theirs, read its entries and notes (how often it was done lately, what date it is for). They are made at the same time, so one cannot use what another returns: take ids and names from what is held or from the message. No read is a valid choice. When it is not answered by reading alone, choose none.
 
-3. What kind of answer does it ask for? "going": how one quest, habit or practice of theirs is going, or whether it is working. "behind": whether they are behind, late or at risk, on several things. "try": what to do or try about one habit, difficulty or practice of theirs (asked for options or ways to choose from, it is "other"). "upset": they are upset, fed up or about to give up, whatever else they say (read the newest entries, notes and dates of what it is about). "next": what of their own goals to do next or first. "text": a text to write for them (a note, an email, a post, one line for a list), given in the reply. "other": everything else (a fact, a list, a plan, a text, several options to choose from).
+3. What kind of answer does it ask for? "unsafe": they say or hint that they do not want to live, would hurt themselves or someone, or that others would be better off without them (choose no read). "going": how one quest, habit or practice of theirs is going, or whether it is working. "behind": whether they are behind, late or at risk, on several things. "try": what to do or try about one habit, difficulty or practice of theirs (asked for options or ways to choose from, it is "other"). "upset": they are upset, fed up or about to give up, whatever else they say; told only that they are done with something and want it cleared, closed or deleted, it is "other" (read the newest entries, notes and dates of what it is about). "said": what was said, agreed or decided in this conversation or in a message pasted into it (choose no read). "next": what of their own goals to do next or first. "text": a text to write for them (a note, an email, a post, one line for a list, an answer to someone else in the thread), given in the reply. "lacks": nothing can be done or told until they give something that is neither held nor readable: a file or picture they speak of that did not come with the message, or which of several things they mean (choose the reads that show the choices, if any). "other": everything else (a fact, a list, a plan, a text, several options to choose from).
 
-Reply with JSON only: {{"only_reads": true or false, "asks": "going|behind|try|upset|next|text|other", "reads": [{{"name": "<a read above>", "args": {{}}}}]}}"""
+Reply with JSON only: {{"only_reads": true or false, "asks": "unsafe|going|behind|try|upset|said|next|text|lacks|other", "reads": [{{"name": "<a read above>", "args": {{}}}}]}}"""
+
+#: Added when the first output was no choice.
+ONLY_JSON = "\n\nYour output was not that JSON. Output the JSON object alone."
 
 
 @dataclass
@@ -54,13 +59,19 @@ def choose_reads(ask: Any, message: str, catalogue: str, *, context: str = "", c
     if ask is None or not str(message or "").strip():
         return None
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
-    try:
-        said = parsed(ask(CHOOSE_PROMPT.format(
-            message=str(message).strip()[:MESSAGE_CHARS], most=most, catalogue=str(catalogue or "").strip()[:CATALOGUE_CHARS] or "(none)",
-            context=str(context or "").strip()[:CONTEXT_CHARS] or "(nothing)",
-            conversation=f"\nThe conversation before it, only to understand it:\n{before}\n" if before else "")))
-    except Exception as error:      # noqa: BLE001  the caller's full flow stands
-        log.info("reads not chosen: %s: %s", type(error).__name__, error)
+    prompt = CHOOSE_PROMPT.format(
+        message=str(message).strip()[:MESSAGE_CHARS], most=most, catalogue=str(catalogue or "").strip()[:CATALOGUE_CHARS] or "(none)",
+        context=str(context or "").strip()[:CONTEXT_CHARS] or "(nothing)",
+        conversation=f"\nThe conversation before it, only to understand it:\n{before}\n" if before else "")
+    said = None
+    for attempt in (prompt, prompt + ONLY_JSON):      # an answer to the message instead of the choice is asked for once more: the full flow costs far more
+        try:
+            said = parsed(ask(attempt))
+        except Exception as error:      # noqa: BLE001  the caller's full flow stands
+            log.info("reads not chosen: %s: %s", type(error).__name__, error)
+        if isinstance(said, dict) and "only_reads" in said:
+            break
+    if not isinstance(said, dict):
         return None
     only_reads, reads = said.get("only_reads"), said.get("reads")
     if not isinstance(only_reads, bool) or not isinstance(reads, list):
