@@ -34,7 +34,8 @@ offer what you can truly do instead. Use only facts the material holds. You have
 holds that can be carried out here, and nothing else; not being able to tell which they mean is exactly why you ask. When what someone pasted already says what needs doing, say
 that instead of asking.
 Your output starts with the line {"settled": false}, then the question on the next line. Write only the line {"settled": true, "meant": "<the request>"} when the material or the
-conversation already says which thing they mean and what to do with it. Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
+conversation already says which thing they mean and what to do with it. When the material shows there is nothing to act on yet (work still waiting, a condition they set not met),
+do not ask and do not say it is settled: the line is {"settled": false}, and the reply tells that and what was therefore not done. Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
 
 #: The structured first line by which the writer says whether the material answered the request.
 ENOUGH_RULES = """Answer their latest message from the material you are given.
