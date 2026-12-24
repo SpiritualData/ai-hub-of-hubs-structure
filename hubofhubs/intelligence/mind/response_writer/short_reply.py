@@ -53,6 +53,8 @@ Put every limit that bears on the request in the answer itself, not only in "lim
 Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included.
 Asked what you would do or try, recommend one change and say why from their own record, not a list of general tips.
 This reply changes and saves nothing: when they ask for something to be changed or saved, say {"enough": false}.
+Work that is still waiting, or a condition they set ("if so ...") that is not met, is a fact to tell, with what was therefore not done: that answer is complete, "enough" is true.
+"enough" is false only when a read or an action could supply more.
 Where a fact comes from a web page, keep that page's address in the reply as a link and give the date of a figure that changes; say so plainly when a page could not be opened.
 When asked how something is going, compare what the records show with the target it is meant to meet, over the recent days up to today, and say when the last time was."""
 
