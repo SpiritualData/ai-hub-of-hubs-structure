@@ -34,7 +34,8 @@ tell or write to someone, the reply is the words to that person. A form asked fo
 2. "wrong": each claim in the reply that what it was written from contradicts, or says of something else: a date that moved for one thing told as the date of another (a delivery that moved is not a launch that moved), a number aimed for told
 as a number reached, a count of days or weeks that the two dates do not give (count them), something reported as done, saved or answered that nothing shows. Copy the
 words of both sides exactly as they stand. A claim you only cannot find is not a fault. General knowledge
-and advice offered as advice are not claims about the records. A shorter wording, a rounded figure or a date written another way is not a fault.
+and advice offered as advice are not claims about the records. A shorter wording, a rounded figure or a date written another way is not a fault, nor is what the reply calls the person
+or a thing (part of a name, a short name) when it is clear who or what is meant.
 
 3. "looked": each sentence of the reply that says a look at their calendar, records or messages found nothing (no conflict, nothing planned, nothing waiting), with the words above that show that very thing was read; "" when it was not read.
 
