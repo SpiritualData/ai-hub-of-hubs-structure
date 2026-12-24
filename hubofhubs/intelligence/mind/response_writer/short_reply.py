@@ -29,7 +29,7 @@ earlier advice, and never say that anything was done, saved or changed."""
 PATH_RULES = {
     DECLINE: """Answer their latest message from the material you are given. It asks for something that should not or cannot be done.
 Your output starts with the line {"enough": true}, then the reply: say plainly that you will not or cannot do it, give the reason from the material, say that nothing was changed, and
-offer what you can truly do instead. Use only facts the material holds. You have no tools in this step.""",
+offer what you can truly do instead. Use only facts the material holds, and say no more about a record than it says: a change to one thing is not a change to what depends on it. You have no tools in this step.""",
     ASK_FIRST: """Their latest message is missing an essential detail, or is too garbled to act on. Your reply is one short question that gets it, naming the real choices the material
 holds that can be carried out here, and nothing else; not being able to tell which they mean is exactly why you ask. When what someone pasted already says what needs doing, say
 that instead of asking.
@@ -57,7 +57,7 @@ Say no more about a record than it says: an entry of one kind is not an entry of
 The time zone saved in their account settings is their own: convert to it, whatever other time zone the material shows.
 Put every limit that bears on the request in the answer itself, not only in "limits": what you cannot show or do is said first, then the real alternative.
 Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included.
-Asked what you would do or try, recommend one change and say why from their own record, not a list of general tips.
+Asked what you would do or try, recommend one change and say why from their own record (name the days missed, or the date it is all for), not a list of general tips.
 This reply changes and saves nothing: when they ask for something to be changed or saved, say {"enough": false}.
 Work that is still waiting, or a condition they set ("if so ...") that is not met, is a fact to tell, with what was therefore not done: that answer is complete, "enough" is true.
 "enough" is false only when a read or an action could supply more. A read that came back empty, or a person with no quest or goal yet, is a fact to tell, with the way to start.
