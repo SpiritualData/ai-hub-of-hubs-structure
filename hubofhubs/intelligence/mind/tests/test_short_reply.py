@@ -2,6 +2,7 @@
 import json
 
 from hubofhubs.api import ReadsChosen, acknowledge, answer_from_material, choose_reads, short_path_of
+from hubofhubs.intelligence.mind.response_writer.short_reply import parse_material_answer
 
 
 class Provider:
@@ -77,3 +78,20 @@ def test_a_question_path_gives_way_only_when_the_material_settles_it_and_a_one_l
     assert ask('{"settled": false}\nWhich one?').text == "Which one?"
     assert not ask('{"settled": true, "meant": "archive it"}').enough
     assert ask('{"enough": true, "answer": "Archive or delete?"}').text == "Archive or delete?"
+
+
+def test_a_verdict_is_the_reply_with_how_it_stands_and_the_one_change():
+    raw = '{"enough": true, "limits": [], "verdict": "Behind.", "standing": "3 of 5 days.", "one_change": "Do one today."}\nMore words.'
+    assert parse_material_answer(raw).text == "Behind. 3 of 5 days.\n\nDo one today."
+
+
+def test_a_message_of_judgment_gets_one_form_and_every_other_message_the_plain_line():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import JUDGED_KINDS, form_of
+    from hubofhubs.intelligence.subconscious.focus_context.choose_reads import KINDS_ASKED
+    assert set(JUDGED_KINDS) == set(KINDS_ASKED) - {"next"}
+    assert all('"answer"' not in form_of("account_read", kind) for kind in JUDGED_KINDS)
+    assert '"answer"' in form_of("account_read") and '"answer"' in form_of("account_read", "next") and not form_of("ask_first")
+
+
+def test_a_question_back_is_the_question_alone():
+    assert parse_material_answer('{"settled": false, "question": "Archive it or mark it complete?"}\nNote that more is open.').text == "Archive it or mark it complete?"
