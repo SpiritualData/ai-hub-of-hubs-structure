@@ -2,6 +2,7 @@
 
 ## 0.7.27 (2026-12-24)
 
+- A message that also orders something saved or changed is not answered by reading alone: the writer names the order and the full flow carries it out with the reads kept.
 - A reply on what is behind is built from matters, each beside the words of the records it is taken from; figures the records do not hold are written again and a matter found wrong is left out.
 - A reply on how a habit is going states the whole target in a sentence of its own, and a count over the last seven days is never called "this week".
 - A read choice that contradicts the judged path is made a second time; something to set up now that starts later is no condition.

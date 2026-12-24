@@ -177,6 +177,7 @@ class MaterialAnswer:
     text: str
     enough: bool = True
     missing: str = ""
+    to_change: str = ""      # what the message orders to be saved or changed: no reply made of reads carries that out
 
 
 def short_path_of(path: str, only_reads: Optional[bool], reads: int = 0) -> str:
@@ -234,6 +235,11 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
 OPENED = """
 
 A sentence with the counts of the goals is already said before your reply. So "standing" is one sentence, only the first of what it may hold, unless "asks_if_it_works" holds words."""
+
+MAY_CHANGE = """
+
+Another reading of the message found that something is to be saved or changed. So the line of JSON begins with one field more: "to_change": "<the words of their latest message that tell you to add, change, move, delete or save something of theirs, copied, whatever is to be read or found out first; "" when it
+only asks, or wants ideas, a draft or a plan to look at>". When it holds words, "enough" is false and nothing is written after the line."""
 
 OPEN_WORD = """
 
@@ -405,11 +411,12 @@ def clock_note(message: str, today: str) -> str:
 
 
 def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False) -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False) -> MaterialAnswer:
     """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
     (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "".
     ``check``: a prompt to text on a fast model, for the second reading (``faults_in``) of what was written; without it only the form is checked.
     ``opened``: see ``broken_form``. ``open_word``: their word that fits several things to do (the router's ``open``): only a question that names those is a reply, unless something said settles it.
+    ``may_change``: a judgment made apart says the message is not answered by reading alone; the writer then names what is to be changed, and such an answer is not enough.
     ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     material = "\n\n".join(p for p in (str(material or "").strip(), clock_note(message, today)) if p)
@@ -417,6 +424,9 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip()) + (ALL_READ if all_read else "") + form_of(path, asks)
     if opened and asks == "going":
         prompt += OPENED
+    may_change = may_change and asks in ("", "going", "behind", "try", "next") and path == ACCOUNT_READ
+    if may_change:
+        prompt += MAY_CHANGE
     if open_word:
         prompt += OPEN_WORD.format(word=open_word)
     system = "\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p)
@@ -425,6 +435,9 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
         return str(answer_with_reasoning(provider, [{"role": "user", "content": text}], model=model, reasoning="minimal", step=STEP_REPLY, system=system) or "")
 
     raw = write(prompt)
+    ordered = field_of(raw, "to_change").strip() if may_change else ""
+    if ordered and stands_in(ordered, plain_words(message)):
+        return MaterialAnswer("", enough=False, missing=ordered, to_change=ordered)
     broken = broken_form(raw, asks, opened) if path not in PATH_RULES or path == ASK_FIRST else []
     if path == ASK_FIRST and '"settled"' not in raw:
         broken = ['it is not the one line of JSON asked for: what it asks of them (to answer, to send, to type) goes in "question", in one sentence; "told" is only for a reply that asks nothing']
