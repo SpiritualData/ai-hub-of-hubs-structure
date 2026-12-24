@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.24 (2026-12-24)
+
+- A new solution finds the sections of a published guide that answer a question, before the reply is written.
+- Short turns: declines and questions follow their own rules, and a reply never calls free what the person's own rule excludes.
+- An emergency or crisis line is never removed from a reply as an unsupported figure.
+
 ## 0.7.23 (2026-12-24)
 
 - Short turns: a request judged to need no planner is answered by one writing call, or by chosen reads and one call; waiting work, empty reads and limits are said as facts.
