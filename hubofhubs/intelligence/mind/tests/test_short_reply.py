@@ -57,3 +57,11 @@ def test_a_reply_that_is_a_tool_call_is_not_a_reply():
     call = 'I will look.\n<invoke name="get_team_rundown">\n</invoke>'
     assert not answer_from_material(Provider(call), message="x", material="", rules="", model=None, today="2030-01-02").enough
     assert acknowledge(Provider(call), message="ok", rules="", model=None) == ""
+
+
+def test_a_decline_and_a_question_say_what_the_reply_is():
+    assert short_path_of("decline", False) == short_path_of("decline", None) == "decline"
+    assert short_path_of("ask_first", False) == "ask_first" and short_path_of("ask_first", True) == "account_read"
+    provider = Provider('{"enough": true}\nNo.')
+    answer_from_material(provider, message="x", material="", rules="", model=None, today="2030-01-02", path="decline")
+    assert "should not or cannot be done" in provider.calls[0][1]

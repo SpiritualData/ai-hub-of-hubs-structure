@@ -13,9 +13,11 @@ from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoni
 
 NO_ACTION = "no_action"
 ACCOUNT_READ = "account_read"
+DECLINE = "decline"
+ASK_FIRST = "ask_first"
 #: Paths that reading and telling alone can serve. The read choice knows what the turn holds, so its ``only_reads`` decides for all of them
 #: (``quick_operation`` covers one plain read as well as one change; a path judged from the message alone may ask back for what is already held).
-READING_PATHS = (ACCOUNT_READ, "quick_operation", "direct_reply", "ask_first", "web_search")      # web_search: only where the consumer offers web reads
+READING_PATHS = (ACCOUNT_READ, "quick_operation", "direct_reply", ASK_FIRST, "web_search")      # web_search: only where the consumer offers web reads
 NO_TOOLS_RULE = "You have no tools in this step and cannot call any: write only words the person reads."
 #: A reply that opens a line with tool-call markup is a call, not a reply.
 TOOL_CALL = re.compile(r"(?m)^\s*<(?:[A-Za-z_]+:)?(?:invoke|function_calls|tool_call|tool_use)[\s>]")
@@ -23,15 +25,26 @@ TOOL_CALL = re.compile(r"(?m)^\s*<(?:[A-Za-z_]+:)?(?:invoke|function_calls|tool_
 NO_ACTION_RULES = """THEIR LATEST MESSAGE asks for nothing: it thanks, agrees, or tells you something. Answer it the way you would in passing, in their own register. Start no work, repeat no
 earlier advice, and never say that anything was done, saved or changed."""
 
+#: What a path that already says what the reply is adds to the writer's rules.
+PATH_RULES = {
+    DECLINE: """THEIR MESSAGE asks for something that should not or cannot be done. Say plainly that you will not or cannot do it, give the reason from the material, say that nothing was
+changed, and offer what you can truly do instead. This is the whole reply: "enough" is true.""",
+    ASK_FIRST: """THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, and nothing else: "enough" is true. Say
+{"enough": false} only when the material or the conversation already settles what they meant."""}
+
 #: The structured first line by which the writer says whether the material answered the request.
 ENOUGH_RULES = """Answer their latest message from the material you are given.
 Your output starts with one line holding only JSON, then the reply on the lines after it:
 {"enough": true, "limits": [<each fact in the material that limits or decides the answer: a ban, a moved date, a team rule, a saved preference, a fixed event, a choice already made>],
 "answer": "<the answer in a few words>"} when the material answers the message. That includes material showing that what they ask about is not recorded: say so plainly, with what is recorded nearest to it.
 The reply agrees with that line: it opens the way "answer" says, and nothing it says or plans breaks a fact in "limits". Write the whole JSON on one line; "limits" is [] when nothing limits it.
-{"enough": false, "missing": "<what is missing>"} only when something not read yet, or a step not done yet, could supply what is needed; write nothing after that line. You have no tools in this
+{"enough": false, "missing": "<what is missing>"} only when a fact the answer cannot do without is absent and something not read yet, or a step not done yet, could supply it; detail that would
+only improve the answer is not missing, and neither is a read or tool the material tells an assistant to use when the facts are already there. Write nothing after that line. You have no tools in this
 step and cannot call any: a read you still need goes in "missing".
-Use only figures, dates and names the material holds or that follow from them and today's date.
+Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved.
+What you told them earlier in the conversation is held: only a request for the current value needs a new read.
+When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
+How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work) and which matters most and why, not only a list of dates.
 Where a fact comes from a web page, keep that page's address in the reply as a link and give the date of a figure that changes; say so plainly when a page could not be opened.
 When asked how something is going, compare what the records show with the target it is meant to meet, over the recent days up to today, and say when the last time was."""
 
@@ -52,12 +65,13 @@ class MaterialAnswer:
 
 
 def short_path_of(path: str, only_reads: Optional[bool]) -> str:
-    """``no_action``, ``account_read`` or "" (the full flow) from the judged path and, for a path that may read, whether the read choice found reading alone answers it."""
-    if path == NO_ACTION:
-        return NO_ACTION
+    """``no_action``, ``account_read``, ``decline``, ``ask_first`` or "" (the full flow) from the judged path and, for a path that may read, whether the read choice found reading
+    alone answers it. ``decline`` and ``ask_first`` already say what the reply is."""
+    if path in (NO_ACTION, DECLINE):
+        return path
     if path in READING_PATHS and only_reads:
         return ACCOUNT_READ
-    return ""
+    return ASK_FIRST if path == ASK_FIRST else ""
 
 
 def acknowledge(provider: Any, *, message: str, rules: str, model: Optional[str], conversation: str = "") -> str:
@@ -87,11 +101,13 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
     return MaterialAnswer(rest)
 
 
-def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "") -> MaterialAnswer:
-    """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. A provider failure is raised."""
+def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
+                         path: str = ACCOUNT_READ) -> MaterialAnswer:
+    """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
+    (``short_path_of``). A provider failure is raised."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip())
     raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=STEP_REPLY,
-                                system="\n\n".join(p for p in (rules, ENOUGH_RULES) if p))
+                                system="\n\n".join(p for p in (rules, ENOUGH_RULES, PATH_RULES.get(path, "")) if p))
     return parse_material_answer(str(raw or ""))
