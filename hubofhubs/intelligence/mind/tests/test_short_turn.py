@@ -307,3 +307,11 @@ def test_a_yes_to_advice_is_carried_out_not_advised_on_again():
     yes = dict(choice(only_reads=False, reads=()), asks="try")
     assert run("quick_operation", Provider([yes], []))[0] is None
     assert run("direct_reply", Provider([yes], ['{"enough": true}\nTen minutes after dinner.']))[0] is not None
+
+
+@pytest.mark.parametrize("second, asks", [("text", "text"), ("lacks", "lacks")])
+def test_a_choice_that_overrides_the_judged_path_holds_only_when_made_twice(second, asks):
+    provider = Provider(choices=[choice(False, (), "lacks"), choice(True, (), second)])
+    turn = ShortTurn(System(provider), Turn(message="answer Mia", own="answer Mia", before="", conversation="", context_view="", today="2030-01-02"))
+    turn.start(lambda message, context: {"path": "direct_reply"})
+    assert turn.reads_chosen().asks == asks and turn.reads_chosen().asks == asks and len(provider.asked) == 2

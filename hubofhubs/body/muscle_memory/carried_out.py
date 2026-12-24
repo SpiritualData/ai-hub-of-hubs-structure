@@ -110,6 +110,8 @@ PLACEHOLDER = re.compile(r"\{(\w+)\}")
 UNSURE_OF_NONE = ("An earlier reading was not sure that none of these serves the request. Take the closest one first: when the request orders what it does, it is that one, whatever detail is "
                   "still missing; when the request orders something else, it is none.")
 
+LEFT_OUT = "An earlier reading left out {names} of {operation}. Fill each of them that the request gives, in whatever words; one it does not give stays left out."
+
 OPTIONAL_PART = re.compile(r"\[([^\[\]]*)\]")
 
 
@@ -166,6 +168,18 @@ def _confirm_and_fill(request: str, candidates: Sequence[Mapping[str, Any]], ask
         "calls": [dict(call) for call in (data.get("calls") or ()) if isinstance(call, Mapping)],
         "inferred": [str(name) for name in (data.get("inferred") or ()) if isinstance(name, str)],
     }
+
+
+def _left_out(request: str, operation: Mapping[str, Any], step: Mapping[str, Any], arguments: Mapping[str, Any], ask: Callable[[str], str], context: str) -> Dict[str, Any]:
+    """The arguments of ``step`` a second reading finds stated in the request where the first left them out. {} when it cannot be read, names another operation or only chose them itself."""
+    lacking = [name for name in (step.get("arguments") or {}) if arguments.get(name) in (None, "")]
+    note = LEFT_OUT.format(names=", ".join(lacking), operation=operation.get("name", ""))
+    try:
+        again = _confirm_and_fill(request, [operation], ask, f"{context}\n{note}".strip())
+    except Exception:  # noqa: BLE001 -- what is still missing is then asked for
+        return {}
+    given = next((call.get("arguments") for call in again["calls"] if isinstance(call.get("arguments"), Mapping)), {}) if again["operation"] == operation.get("name") else {}
+    return {name: given[name] for name in lacking if given.get(name) not in (None, "") and name not in again["inferred"] and not echoes_request(given[name], request)}
 
 
 def _asks_beyond(request: str, operation: Mapping[str, Any], ask: Callable[[str], str]) -> bool:
@@ -569,6 +583,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     defaulted: set = set()
     model_calls = 1 + extra_calls
     seen: Dict[str, int] = {}
+    refilled = False
     for step in request_steps:
         # An operation may use one call twice (two days read): its n-th step takes the n-th filled call, the last one when the model gave fewer.
         occurrence = seen[str(step.get("call", ""))] = seen.get(str(step.get("call", "")), -1) + 1
@@ -583,6 +598,12 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
         for arguments in fills:
             defaulted |= set(records.apply_defaults(declared, step, arguments, defaults))
             missing = _missing_argument(step, arguments)
+            if missing and decision["orders"] and arguments and not operation.get("repeat") and not refilled:      # some of it was filled: the rest is read for once more before it is asked for
+                refilled = True
+                model_calls += 1
+                arguments.update(_left_out(request, operation, step, arguments, ask, context))
+                defaulted |= set(records.apply_defaults(declared, step, arguments, defaults))
+                missing = _missing_argument(step, arguments)
             if missing:
                 lacking = missing_names(declared, {"call": step.get("call"), "arguments": arguments})
                 if (operation.get("repeat") and len(fills) > 1) or not lacking or not askable or (required_fields and not set(lacking) & required_fields and not operation.get("question")):

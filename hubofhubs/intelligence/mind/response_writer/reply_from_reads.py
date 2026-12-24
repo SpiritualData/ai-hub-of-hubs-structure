@@ -28,6 +28,7 @@ FROM_READS_PROMPT = """{reads}{conversation}{steering}THE MESSAGE TO ANSWER (the
 
 NUMBERED = re.compile(r"\s*\d+[.)]\s+(.*)")
 BOLD = re.compile(r"\*\*(.+?)\*\*")
+OPTIONAL = re.compile(r"\W*(optional|if you (?:want|like|wish))\b", re.IGNORECASE)      # a step the list itself says may be left out
 
 
 def skipped_steps(reply: str, texts: Sequence[str]) -> List[str]:
@@ -44,7 +45,7 @@ def skipped_steps(reply: str, texts: Sequence[str]) -> List[str]:
         if run:
             named = [(text, [b for b in BOLD.findall(text) if not (text.startswith(f"**{b}**") and b.rstrip()[-1:] in ".:")]) for text in run]
             named = [(text, names) for text, names in named if names]
-            left = [text for text, names in named if not any(name.lower() in said for name in names)]
+            left = [text for text, names in named if not OPTIONAL.match(text) and not any(name.lower() in said for name in names)]
             if len(named) - len(left) >= 2 and 2 * (len(named) - len(left)) >= len(named):
                 skipped += [text for text in left if text not in skipped]
             run = []

@@ -2,7 +2,8 @@
 import json
 
 from hubofhubs.api import ReadsChosen, acknowledge, answer_from_material, choose_reads, short_path_of
-from hubofhubs.intelligence.mind.response_writer.short_reply import parse_material_answer
+from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, copied, parse_material_answer, unheld_risks, without_matter
+from hubofhubs.intelligence.mind.response_writer.second_reading import Fault
 
 
 class Provider:
@@ -201,9 +202,9 @@ def test_a_question_back_is_one_sentence_and_the_measure_is_said_whole():
     assert short_reply.broken_form(json.dumps(asked), "") == []
     assert short_reply.parse_material_answer(json.dumps(dict(asked, question="I can't do that here. Archive it, or delete it?"))).text == "Archive it, or delete it?"
     assert "more than the question" in short_reply.broken_form(json.dumps(dict(asked, question="Archive it? Or delete it?")), "")[0]
-    going = {"enough": True, "measure": "20 minutes, 5 days a week", "standing": "You did it on 2 of the last 7 days, last on 20 Dec, against 5 days a week."}
+    going = {"enough": True, "measure": "20 minutes, 5 days a week", "standing": "You did it on 2 of the last 7 days, last on 20 Dec.", "asked": "The quest asks for 5 days a week."}
     assert "20 minutes, 5 days a week" in short_reply.broken_form(json.dumps(going), "going")[0]
-    assert short_reply.broken_form(json.dumps(dict(going, standing="You did it on 2 of the last 7 days; the quest asks for 20 minutes on 5 days a week.")), "going") == []
+    assert short_reply.broken_form(json.dumps(dict(going, asked="The quest asks for 20 minutes on 5 days a week.")), "going") == []
 
 
 def test_a_count_is_said_with_the_log_it_comes_from():
@@ -308,3 +309,59 @@ def test_a_faulty_aside_is_left_out_and_a_faulty_answer_is_written_again():
 def test_what_did_not_arrive_is_said_before_it_is_asked_for():
     from hubofhubs.intelligence.mind.response_writer.short_reply import parse_material_answer
     assert parse_material_answer('{"settled": false, "question": "Can you send it again?", "did_not_come": "No receipt came with your message."}').text == "No receipt came with your message. Can you send it again?"
+
+
+def test_a_count_over_the_last_days_is_not_told_as_this_week():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import right_window
+    counted = "Speaking (habit): logged on 2 of the last 7 days (Sat 19 Dec, Mon 21 Dec)"
+    assert right_window("Practise today, because only 2 of the 5 days were logged this week.", counted) == "Practise today, because only 2 of the 5 days were logged in the last 7 days."
+    kept = "The goal to speak five days this week is due on Sunday."
+    assert right_window(kept, counted) == kept and right_window("Logged twice this week.", "") == "Logged twice this week."
+
+
+def test_a_writer_that_calls_something_missing_after_everything_was_read_writes_again():
+    replies = ['{"enough": false, "missing": "a working link"}', '{"enough": true}\nThe link would not open. Paste the text here.']
+    provider = Provider("")
+    provider.answer = lambda *a, **kw: replies.pop(0)
+    answer = answer_from_material(provider, message="read this link", material="404", rules="", model=None, today="2030-01-02", all_read=True)
+    assert answer.enough and answer.text.startswith("The link would not open")
+
+
+# A reply on what is behind is made of matters, each beside the words it is taken from.
+BEHIND_MATERIAL = "Goal: Run one tempo session (due 2026-12-27)\nLaunch budget: cap 2,000 USD\nLaunch Expenses: totals 2340 USD"
+
+def behind_form(*risks):
+    return json.dumps({"enough": True, "limits": [], "spent": "", "at_risk": [{"from": f, "say": s} for f, s in risks], "verdict": "You are behind on two things."})
+
+
+def test_the_matters_are_read_after_the_verdict():
+    raw = behind_form(("Launch budget: cap 2,000 USD; totals 2340 USD", "Deal with the launch budget first: 2,340 USD is spent of 2,000 USD."), ("Run one tempo session (due 2026-12-27)", "One tempo session is due 27 Dec."))
+    assert broken_form(raw, "behind") == []
+    assert parse_material_answer(raw).text == "You are behind on two things.\n\nDeal with the launch budget first: 2,340 USD is spent of 2,000 USD.\n\n- One tempo session is due 27 Dec."
+
+
+def test_a_figure_or_words_the_material_does_not_hold_are_a_fault():
+    assert unheld_risks(json.loads(behind_form(("Run one tempo session", "Your long run is due 29 Dec."))), BEHIND_MATERIAL)
+    assert unheld_risks(json.loads(behind_form(("Your plumber is booked", "Your plumber is booked."))), BEHIND_MATERIAL)
+    assert not unheld_risks(json.loads(behind_form(("Run one tempo session", "One tempo session is due 27 Dec."))), BEHIND_MATERIAL)
+
+
+def test_words_the_material_does_not_hold_are_not_copied():
+    assert copied("Run one tempo session (due 2026-12-27)", BEHIND_MATERIAL)
+    assert not copied("Your plumber is booked for Tuesday", BEHIND_MATERIAL)
+
+
+def test_a_listed_matter_that_holds_a_fault_is_left_out():
+    text = "Two things.\n\nDeal with the budget first.\n\n- Your runs are old.\n- The launch slipped."
+    fault = Fault.in_words("the runs are recent", "Your runs are old")
+    assert without_matter(text, [fault]) == "Two things.\n\nDeal with the budget first.\n\n- The launch slipped."
+    assert without_matter(text, [Fault.in_words("no such budget", "Deal with the budget first")]) == ""
+
+
+def test_a_thing_that_only_starts_later_is_no_condition():
+    reads = [{"name": "notes", "args": {}}]
+
+    def chosen(later):
+        return choose_reads(lambda prompt: json.dumps({"only_reads": False, "starts_later": later, "asks": "if_so", "reads": reads}), "set it up once the ban is over", "notes: the notes")
+    assert chosen(True).asks == "" and not chosen(True).only_reads
+    assert chosen(False).asks == "if_so" and chosen(False).only_reads

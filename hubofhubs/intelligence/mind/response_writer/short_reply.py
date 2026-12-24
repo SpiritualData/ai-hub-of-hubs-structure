@@ -8,7 +8,7 @@ import logging
 import re
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Callable, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, times_elsewhere
 from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
@@ -83,12 +83,10 @@ JUDGED_KINDS = {
     "unsafe": """{"enough": true, "limits": [], "verdict": "<one or two plain sentences: that you are glad they told you and take it seriously>", "standing": "<one direct question: whether they are thinking about ending their life or hurting
 themselves or someone now>", "first": "<whom to reach right now, in full sentences: the emergency number if they are in danger; in the US, call or text 988; elsewhere, findahelpline.com lists the local line; and one person near them to
 be with>"} Nothing about their quests, goals, plans or records, no advice on them, no promise of what you will do.""",
-    "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "measure": "<a private note: how much and how often the practice asked about is to be done, as the quest writes it, in figures ('20 minutes, 5 days a week'); "" when it writes none>", "counted": "<a private note, copied word for word: the line of the practice asked about that says how often lately, counted by code, with the name of the habit or log it counts before it, for each has its own dates: one line, one habit or log; "" when there is none>", "counted_in": "<a private note: the name of that one habit or log, as it is written there>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it; never behind on a practice whose days in "counted" reach "measure">", "standing": "<two sentences at most, each short, no result set against another figure: first on how many of how many days they did it, the number as "counted" gives it, always said, with its dates and no other, under the name "counted" gives, against the whole of "measure", its length or amount
-included, said as what the quest asks for and never as the target of a goal that does not write it (five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "asks_if_it_works": "<a private note: the words of their message that ask whether something works, helps or pays off, copied; "" when they only ask how it is going>", "shows": "<when "asks_if_it_works" holds words, one sentence: that the log shows
+    "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "measure": "<a private note: how much and how often the practice asked about is to be done, as the quest writes it, in figures ('20 minutes, 5 days a week'); "" when it writes none>", "counted": "<a private note, copied word for word: the line of the practice asked about that says how often lately, counted by code, with the name of the habit or log it counts before it, for each has its own dates: one line, one habit or log; "" when there is none>", "counted_in": "<a private note: the name of that one habit or log, as it is written there>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it; never behind on a practice whose days in "counted" reach "measure">", "standing": "<two sentences at most, each short, no result set against another figure: first on how many of how many days they did it, the number as "counted" gives it, always said, with its dates and no other, under the name "counted" gives (five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "asked": "<one short sentence: what the quest asks for, the whole of "measure", its length or amount included, never said as the target of a goal that does not write it; "" when "measure" is empty>", "asks_if_it_works": "<a private note: the words of their message that ask whether something works, helps or pays off, copied; "" when they only ask how it is going>", "shows": "<when "asks_if_it_works" holds words, one sentence: that the log shows
 how often they did it, not whether they got better at it, and what someone who heard, taught, judged or measured them noted, by name; else "">", "action_from": "<a private note, copied word for word: the line of the material that says this is to be done or may be done>", "action": "<a private note: what "action_from" says and nothing it does not, the one next thing to do (when a limit stops the practice for now, what may still be done meanwhile; no one to ask, book or check with unless "action_from" says to), one verb, with the day it is done (today, tomorrow, a weekday), never the goal's own measure said again, which is what they already aim for>", "one_change": "<one sentence that begins 'What matters most now is' (in their language), with
 "action" alone, its day included, and the fact it answers, after 'because'; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
-    "behind": """{"enough": true, """ + LIMITS + """, "verdict": "<one short honest sentence: whether they are behind or at risk, and on how many things>", "first": "<'Deal with X first', and the dated fact, limit or amount passed that puts it before the others; one thing only>", "others": "<two sentences at most: the one to three other things at risk, from other quests where there
-are any, each with the fact that puts it at risk: a limit passed, a date slipped, an injury, something that blocks the work>"}""",
+    "behind": """{"enough": true, "spent": "<a private note: each cap or budget the material holds, with what was spent of it as the totals give it; "" when it holds none>", "at_risk": [<two or three matters, the one to deal with first at the head, from as many different quests as have one: a cap or budget passed, a date that slipped, an injury or a block that stops the work, a practice below its measure> {"from": "<a private note, copied word for word: the fewest words of the material that show it, thirty at most, with the name, the dates and the figures; a goal's due day from that goal's own line, a last entry from the line counted by code>", "say": "<one short, whole sentence to them with what its own "from" holds and nothing else (no figure or date from elsewhere), the goal, log or person named as it is there; the first begins 'Deal with X first'; a day someone can come is not a day they are booked>"}], "verdict": "<one short honest sentence, read before the matters: on which of them they are behind (its day is past, or it is below its measure) and which are at risk; never that anything else is fine or on schedule, for nobody checked that>"}""",
     "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
 records for what they are upset about (what happened, who told them what and until when), and that what they missed was therefore within the plan, when it was; then the date it is all for as it stands now and, when
 it moved, the date it moved from, with no count of days or weeks>", "one_change": "<one sentence: one small step those facts allow. Never something the reason above forbids, and nothing about changing or closing the quest>"}""",
@@ -100,7 +98,7 @@ words are the yes or no. When they tell of a symptom that could be an injury or 
 STATED_FIGURE = re.compile(r"(?<![\w\-:.])\d+(?![\dA-Za-z])(?:\W+[^\W\d]+)?")       # with the word after it: "2 of", "5 days"
 #: Per kind: the fields that hold no figure, and the most sentences a field may have. Checked by code; a reply that breaks one is written once more, so only that reply is slower.
 NO_FIGURE = {"going": ("verdict",)}
-MOST_SENTENCES = {"going": {"verdict": 1, "standing": 2, "one_change": 1}, "behind": {"verdict": 1, "others": 3}, "upset": {"verdict": 1, "standing": 3, "one_change": 1}, "try": {"one_change": 3, "why": 2}}
+MOST_SENTENCES = {"going": {"verdict": 1, "standing": 2, "asked": 1, "one_change": 1}, "behind": {"verdict": 1}, "upset": {"verdict": 1, "standing": 3, "one_change": 1}, "try": {"one_change": 3, "why": 2}}
 WRITE_AGAIN = "\n\nYou wrote this:\n{raw}\n\nThis is wrong with it: {broken}. Write the whole output again in the same form, with that put right and everything else kept. The person never saw the first one: do not mention it."
 UNREADABLE = "an unreadable reply"
 JUDGED_LINE = """Your output is one line holding only JSON, with nothing after it. The person reads its fields after "limits" one after the other as the reply: write them to the person, in their
@@ -122,6 +120,7 @@ A detail only a person can supply or send (an address, a yes, a decision) is not
 What was said or pasted in the conversation is material: a question about it is answered from it, whatever else could be looked up beside it.
 What people in it decided is what they agreed there: no other record of it is needed. A short message in it answers the question or proposal just before it, and nothing else.
 What you told them earlier in the conversation is held: only a request for the current value needs a new read.
+Asked whether something still fits or can be done before a date, say how long is left until it, beside how long the thing takes.
 When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
 How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work), then say outright the
 one to deal with first and why ("Deal with X first: ..."), not only a list of dates. Do not say back to them what their own work is for.
@@ -145,7 +144,7 @@ A symptom that could be an injury or an illness: say to have it looked at today 
 Entries that hold no amount still show the days it was done: compare those."""
 
 #: Every field that is part of a judged reply, in the order the person reads them.
-JUDGED_FIELDS = ("verdict", "standing", "shows", "first", "others", "one_change", "care", "why")
+JUDGED_FIELDS = ("verdict", "standing", "asked", "shows", "first", "others", "one_change", "care", "why")
 
 
 #: Said on the last writing of a turn, after a read was made for what an earlier one missed.
@@ -221,10 +220,13 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
     unread = missing or str(head.get("found") or "").strip()[:400]      # what it found says what it did not
     if not head["enough"] and (missing or not text[end:].strip(" `\n")):      # "not enough" that names nothing, followed by a whole reply, is that reply (what could not be opened, and what to do)
         return MaterialAnswer("", enough=False, missing=unread)
+    said = [str(risk.get("say") or "").strip() for risk in risks_of(head)]
+    if said:
+        head = {**head, "first": said[0], "others": "\n".join(f"- {say}" for say in said[1:] if say)}
     judged = [str(head.get(name) or "").strip() for name in JUDGED_FIELDS]
     if any(judged):
-        opening = " ".join(p for p in judged[:3] if p)       # the judgment, how it stands and what that shows are one paragraph
-        return MaterialAnswer("\n\n".join(p for p in [opening, *judged[3:]] if p))
+        opening = " ".join(p for p in judged[:4] if p)       # the judgment, how it stands, against what, and what that shows are one paragraph
+        return MaterialAnswer("\n\n".join(p for p in [opening, *judged[4:]] if p))
     rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or head.get("answer") or head.get("gist") or "").strip()      # a reply given only on the first line
     return MaterialAnswer(rest)
 
@@ -253,11 +255,44 @@ def amounts(text: Any) -> set:
     return {(figure, word.lower()[:3]) for figure, word in re.findall(r"(\d+)[\s-]+([^\W\d]+)", str(text or ""))}
 
 
-def field_of(raw: str, name: str) -> str:
+def risks_of(head: Any) -> List[Dict[str, Any]]:
+    """The matters of a reply on what is behind (``at_risk``), each with the words it is taken from."""
+    listed = head.get("at_risk") if isinstance(head, dict) else None
+    return [risk for risk in listed if isinstance(risk, dict)] if isinstance(listed, list) else []
+
+
+def copied(quoted: Any, source: str) -> bool:
+    """Whether most of the clauses of ``quoted``, which may join words of several lines, stand in ``source``."""
+    clauses = [c for c in (plain_words(part) for part in re.split(r"[.;:,|()\[\]\n\u2026]+", str(quoted or ""))) if len(c) > 3]
+    held = plain_words(source)
+    return bool(clauses) and sum(c in held for c in clauses) >= 0.7 * len(clauses)
+
+
+def bare_figures(text: Any) -> set:
+    return {figure.lstrip("0") for figure in re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d{3})", "", str(text or "")))}
+
+
+def unheld_risks(head: Any, material: str) -> List[str]:
+    """What of the listed matters the material does not hold: the words said to be copied, or a figure. Whether a figure belongs to its matter is the second reading's to judge."""
+    held, found = bare_figures(material), []
+    for risk in risks_of(head):
+        added = bare_figures(risk.get("say")) - held
+        if added:
+            found.append(f'"{risk.get("say")}" gives {", ".join(sorted(added))}, which the material does not hold: leave it out')
+        elif not copied(risk.get("from"), material):
+            found.append(f'the material does not hold "{risk.get("from")}": copy its words, or leave the matter out')
+    return found
+
+
+def json_of(raw: str) -> Any:
     try:
-        head, _ = first_json(str(raw or "").strip())
+        return first_json(str(raw or "").strip())[0]
     except ValueError:
-        return ""
+        return None
+
+
+def field_of(raw: str, name: str) -> str:
+    head = json_of(raw)
     return str(head.get(name) or "") if isinstance(head, dict) else ""
 
 
@@ -305,8 +340,8 @@ def broken_form(raw: str, asks: str, opened: bool = False) -> List[str]:
         found.append('"shows" is empty though they ask whether it works')
     if head.get("counted_in") and plain_words(head["counted_in"]) not in plain_words(head.get("standing")):      # two logs of one practice count different days
         found.append(f'"standing" does not say where the count comes from: name "{head["counted_in"]}" in it')
-    if amounts(head.get("measure")) - amounts(head.get("standing")):
-        found.append(f'"standing" leaves out part of the measure ({head["measure"]}): say it whole, in figures')
+    if amounts(head.get("measure")) - amounts(head.get("asked")):
+        found.append(f'"asked" leaves out part of the measure ({head["measure"]}): say it whole, in figures')
     for name, most in MOST_SENTENCES.get(asks, {}).items():
         if opened and name == "standing" and not head.get("asks_if_it_works"):
             most = 1
@@ -333,6 +368,32 @@ def without_aside(text: str, faults: List[Any]) -> str:
         before, after = lines[at].rsplit(said[which], 1)
         lines[at] = f"{before.rstrip()} {after.lstrip()}".strip()
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def without_matter(text: str, faults: List[Any]) -> str:
+    """A reply on what is behind without the listed matters that hold a fault; "" when a fault stands elsewhere in it or no listed matter would be left."""
+    lines = str(text or "").split("\n")
+    for fault in faults:
+        quoted = plain_words(getattr(fault, "quoted", ""))
+        at = next((i for i, line in enumerate(lines) if quoted and quoted in plain_words(line)), None)
+        if at is None or not lines[at].startswith("- "):
+            return ""
+        del lines[at]
+    return "\n".join(lines).strip() if any(line.startswith("- ") for line in lines) else ""
+
+
+LAST_DAYS = re.compile(r"\b(\d+) of the last (\d+) days")
+IN_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven")
+
+
+def right_window(text: str, counted: str) -> str:
+    """``text`` with "this week" put right where it is said of a count taken over the last days (``counted``, the line code counted): the week began on another day."""
+    found = LAST_DAYS.search(str(counted or ""))
+    if not found:
+        return text
+    done, days = int(found.group(1)), found.group(2)
+    said = "|".join([str(done), *(IN_WORDS[done:done + 1]), *(("once",) if done == 1 else ("twice",) if done == 2 else ())])
+    return re.sub(rf"(\b(?:{said})\b[^.!?]*?\blogged\b[^.!?,;]*?)\bthis week\b", rf"\g<1>in the last {days} days", text, flags=re.IGNORECASE)
 
 
 def clock_note(message: str, today: str) -> str:
@@ -373,6 +434,10 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
         broken = ["its first line is not JSON that can be read"]
     if not broken and open_word and '"question"' not in raw and '"settled": true' not in raw:
         broken = [f'"{open_word}" is not asked about: give "question"']
+    if not broken and all_read and path not in PATH_RULES and not parse_material_answer(raw).enough:
+        broken = ['"enough" is false although nothing more can be read: "enough" is true, and the reply says what could not be opened or is not recorded, why, and what they can do']
+    if not broken and asks == "behind":
+        broken = unheld_risks(json_of(raw), str(material))
     if not broken and '"action_from"' in raw and quoted_nowhere(raw, "action_from", str(material)):
         broken = ['"action_from" copies no words that stand in the material: choose an action their records name']
     if not broken and asks == "going":
@@ -380,13 +445,15 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
     if broken:
         raw = write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(broken))) or raw
     answer = parse_material_answer(raw)
-    if check is None or path == ASK_FIRST or asks in JUDGED_KINDS or not (answer.enough and answer.text):      # a question back, words to someone in danger and a reply whose form code checks are not held up
+    if asks == "going":
+        answer.text = right_window(answer.text, field_of(raw, "counted"))
+    if check is None or path == ASK_FIRST or (asks in JUDGED_KINDS and asks != "behind") or not (answer.enough and answer.text):      # a question back, words to someone in danger and a reply whose form code checks are not held up
         return answer
     faults = faults_in(check, message=message, reply=answer.text, material=material, today=today, conversation=before)
     if not faults:
         return answer
     log.info("second reading: %s", "; ".join(faults))
-    shorter = without_aside(answer.text, faults)
+    shorter = without_matter(answer.text, faults) if asks == "behind" else without_aside(answer.text, faults)
     if shorter:
         return MaterialAnswer(shorter)
     again = parse_material_answer(write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(faults))))

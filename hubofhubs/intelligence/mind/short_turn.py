@@ -22,6 +22,8 @@ ENVIRONMENT_PATH = "external_environment"
 OUT_OF_REACH = "out_of_reach"
 HANDED_OVER = "handed_over"
 LACKS = "lacks"      # the read choice: nothing can be done until the person gives something
+#: A kind of answer the read choice names -> the judged paths it contradicts.
+OVERRIDDEN = {LACKS: ("direct_reply", ACCOUNT_READ), IF_SO: ("quick_operation",)}
 WEB_SEARCH_READ = "web"
 WEB_PAGE_READ = "web_page"
 SEARCH_READ = "search"
@@ -162,6 +164,8 @@ class ShortTurn:
         self.system, self.turn, self.enabled = system, turn, enabled
         self.path_ahead = self.reads_ahead = self.guidance_ahead = None
         self.choose: Optional[Callable[..., Any]] = None
+        self.chosen: Any = None
+        self.weighed = False      # ``chosen`` is settled for this turn
         self.check: Optional[Callable[[str], str]] = None
         self.runners: Dict[str, Runner] = {}
 
@@ -232,13 +236,20 @@ class ShortTurn:
             return None
 
     def reads_chosen(self) -> Any:
-        if self.reads_ahead is None:
-            return None
+        """The read choice. One that overrides the path judged apart from it (a question back where that found a reply to write, a condition where it found an order) is made
+        a second time, and holds only when it is made again."""
+        if self.reads_ahead is None or self.weighed:
+            return self.chosen
+        self.weighed = True
         try:
-            return self.system.collect(self.reads_ahead)
+            self.chosen = self.system.collect(self.reads_ahead)
+            if self.chosen is not None and self.choose is not None and (self.path() or {}).get("path") in OVERRIDDEN.get(self.chosen.asks, ()):
+                again = self.choose()
+                log.info("short turn: read choice %s made again: %s", self.chosen.asks, again.asks if again is not None else None)
+                self.chosen = again or self.chosen
         except Exception:  # noqa: BLE001 -- no choice of reads leaves the turn to the full flow
             log.warning("reads not chosen", exc_info=True)
-            return None
+        return self.chosen
 
     def path_says_reply(self) -> bool:
         """The judged path already says the reply is a refusal or a question."""

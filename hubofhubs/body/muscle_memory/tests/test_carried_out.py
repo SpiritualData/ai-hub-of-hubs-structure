@@ -318,3 +318,15 @@ def test_a_value_that_answers_the_assistants_question_carries_the_ordered_operat
         run_step, done = scripted_run_step()
         out = carry_out("friday", Candidates([READ_DAY]), ask, run_step, conversation=talk)
         assert out["direct"] is direct and bool(done) is direct
+
+
+def test_a_value_the_first_reading_left_out_is_read_for_once_more_before_it_is_asked_for():
+    setting = {"name": "change_setting", "when": "change a setting", "question": "Which setting, and to what?", "fields": [{"name": "setting", "label": "Setting", "required": True}, {"name": "value", "label": "Value", "required": True}],
+               "steps": [{"call": "set_it", "arguments": {"setting": "which one", "value": "the new value"}, "from": "request"}]}
+    first = '{"operation": "change_setting", "confidence": 0.9, "whole_request": true, "orders": true, "calls": [{"call": "set_it", "arguments": {"setting": "time zone"}}]}'
+    second = '{"operation": "change_setting", "confidence": 0.9, "whole_request": true, "orders": true, "inferred": [%s], "calls": [{"call": "set_it", "arguments": {"setting": "time zone", "value": "Asia/Tokyo"}}]}'
+    for chosen_by_itself, runs in (("", True), ('"value"', False)):
+        ask, _ = scripted_ask([first, second % chosen_by_itself])
+        run_step, ran = scripted_run_step()
+        carry_out("i moved to tokyo, switch my time zone", Candidates([setting]), ask, run_step)
+        assert bool(ran) is runs

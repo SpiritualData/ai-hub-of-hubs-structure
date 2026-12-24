@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- A reply on what is behind is built from matters, each beside the words of the records it is taken from; figures the records do not hold are written again and a matter found wrong is left out.
+- A reply on how a habit is going states the whole target in a sentence of its own, and a count over the last seven days is never called "this week".
+- A read choice that contradicts the judged path is made a second time; something to set up now that starts later is no condition.
+- An operation whose first reading left some values out is read once more before the person is asked.
+- Steps a guide calls optional are not counted as skipped.
+
 ## 0.7.26 (2026-12-24)
 
 - The short turns are one flow of the hub (`ShortTurn`): a system plugs in its reads, permissions, data, voice and hand-over. A text to write in the person's name also searches how they write, and when nothing more can be read the writer answers from what there is.
