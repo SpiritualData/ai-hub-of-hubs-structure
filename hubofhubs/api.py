@@ -718,7 +718,7 @@ NAMES = {
         "AnswerKit", "AnsweringMixin",
     ),
     "hubofhubs.intelligence.mind.response_writer.reply_from_reads": ("reply_from_reads",),
-    "hubofhubs.intelligence.mind.response_writer.short_reply": ("ACCOUNT_READ", "MaterialAnswer", "acknowledge", "answer_from_material", "short_path_of"),
+    "hubofhubs.intelligence.mind.response_writer.short_reply": ("ACCOUNT_READ", "ASK_FIRST", "DECLINE", "MaterialAnswer", "acknowledge", "answer_from_material", "short_path_of"),
     "hubofhubs.intelligence.subconscious.focus_context.choose_reads": ("ReadsChosen", "choose_reads"),
     "hubofhubs.intelligence.mind.response_writer.interface": (
         "ResponseWriting",

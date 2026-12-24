@@ -1,7 +1,7 @@
 """The short turns: what is judged short, the writer's structured report that the material is not enough, and the read choice."""
 import json
 
-from hubofhubs.api import acknowledge, answer_from_material, choose_reads, short_path_of
+from hubofhubs.api import ReadsChosen, acknowledge, answer_from_material, choose_reads, short_path_of
 
 
 class Provider:
@@ -37,12 +37,12 @@ def test_the_writer_reports_what_is_missing_by_a_field():
     assert not answer.enough and answer.text == "" and answer.missing == "her hours"
 
 
-def test_the_read_choice_keeps_reads_only_for_a_message_answered_by_reading():
+def test_the_read_choice_names_its_reads_and_says_whether_reading_is_enough():
     catalogue = "- search(text): search"
     reads = [{"name": "search", "args": {"text": "Ana"}}]
     chosen = choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": reads}), "when can Ana?", catalogue)
     assert chosen.only_reads and chosen.reads == reads
-    assert choose_reads(lambda prompt: json.dumps({"only_reads": False, "reads": reads}), "add Ana", catalogue).reads == []
+    assert choose_reads(lambda prompt: json.dumps({"only_reads": False, "reads": reads}), "add Ana", catalogue) == ReadsChosen(False, reads)
     assert choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": []}), "how many?", catalogue).reads == []
     assert choose_reads(lambda prompt: "not json", "x", catalogue) is None
 
@@ -65,3 +65,8 @@ def test_a_decline_and_a_question_say_what_the_reply_is():
     provider = Provider('{"enough": true}\nNo.')
     answer_from_material(provider, message="x", material="", rules="", model=None, today="2030-01-02", path="decline")
     assert "should not or cannot be done" in provider.calls[0][1]
+
+
+def test_an_account_read_with_reads_chosen_is_taken_when_the_read_choice_doubts_it():
+    assert short_path_of("account_read", False, 2) == "account_read"
+    assert short_path_of("account_read", False, 0) == short_path_of("direct_reply", False, 2) == ""

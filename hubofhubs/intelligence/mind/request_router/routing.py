@@ -116,7 +116,7 @@ account_read: the answer needs the person's own data combined or analysed across
 product_docs: a question about how the product works or how to do something in it.
 web_search: needs current or public information from the web.
 external_environment: truly needs a machine: files or code, long multi-step work, a document built from many sources, browsing with a signed-in session, sending from a server.
-ask_first: an essential detail is missing and guessing would be worse than one short question.
+ask_first: an essential detail is missing and guessing would be worse than one short question, as when something is to be deleted, closed or completed and which one, or what is meant by it, is open ("get rid of that old one").
 decline: something the assistant should not or cannot do; it says so plainly and offers what it can.
 Two paths that both fully serve a request are both fine; pick the likelier."""
 

@@ -29,8 +29,9 @@ earlier advice, and never say that anything was done, saved or changed."""
 PATH_RULES = {
     DECLINE: """THEIR MESSAGE asks for something that should not or cannot be done. Say plainly that you will not or cannot do it, give the reason from the material, say that nothing was
 changed, and offer what you can truly do instead. This is the whole reply: "enough" is true.""",
-    ASK_FIRST: """THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, and nothing else: "enough" is true. Say
-{"enough": false} only when the material or the conversation already settles what they meant."""}
+    ASK_FIRST: """THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, naming the real choices the material holds, and
+nothing else. Not knowing what they meant is the reason to ask, not a missing fact: "enough" is true. Say {"enough": false} only when the material or the conversation already
+settles what they meant."""}
 
 #: The structured first line by which the writer says whether the material answered the request.
 ENOUGH_RULES = """Answer their latest message from the material you are given.
@@ -44,7 +45,14 @@ step and cannot call any: a read you still need goes in "missing".
 Use only figures, dates and names the material holds or that follow from them and today's date. A plan or a draft you write is a proposal: say that nothing has been saved.
 What you told them earlier in the conversation is held: only a request for the current value needs a new read.
 When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
-How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work) and which matters most and why, not only a list of dates.
+How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work), then say outright the
+one to deal with first and why ("Deal with X first: ..."), not only a list of dates. Do not say back to them what their own work is for.
+Say no more about a record than it says: an entry of one kind is not an entry of another.
+The time zone saved in their account settings is their own: convert to it, whatever other time zone the material shows.
+Put every limit that bears on the request in the answer itself, not only in "limits": what you cannot show or do is said first, then the real alternative.
+Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included.
+Asked what you would do or try, recommend one change and say why from their own record, not a list of general tips.
+This reply changes and saves nothing: when they ask for something to be changed or saved, say {"enough": false}.
 Where a fact comes from a web page, keep that page's address in the reply as a link and give the date of a figure that changes; say so plainly when a page could not be opened.
 When asked how something is going, compare what the records show with the target it is meant to meet, over the recent days up to today, and say when the last time was."""
 
@@ -64,12 +72,13 @@ class MaterialAnswer:
     missing: str = ""
 
 
-def short_path_of(path: str, only_reads: Optional[bool]) -> str:
+def short_path_of(path: str, only_reads: Optional[bool], reads: int = 0) -> str:
     """``no_action``, ``account_read``, ``decline``, ``ask_first`` or "" (the full flow) from the judged path and, for a path that may read, whether the read choice found reading
-    alone answers it. ``decline`` and ``ask_first`` already say what the reply is."""
+    alone answers it. ``decline`` and ``ask_first`` already say what the reply is. An ``account_read`` path with reads chosen is taken even when the read choice doubted that reading
+    is enough: two judgments disagree, and the writer's "enough" is the way out that costs one call."""
     if path in (NO_ACTION, DECLINE):
         return path
-    if path in READING_PATHS and only_reads:
+    if path in READING_PATHS and (only_reads or (path == ACCOUNT_READ and reads)):
         return ACCOUNT_READ
     return ASK_FIRST if path == ASK_FIRST else ""
 
