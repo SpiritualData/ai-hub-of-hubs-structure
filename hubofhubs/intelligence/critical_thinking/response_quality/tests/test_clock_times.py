@@ -27,3 +27,11 @@ def test_a_time_the_evidence_does_not_hold_is_still_cut():
     reply = "You have two items:\n- 3:00 to 4:00 PM: Class\n- 9:00 to 9:45 PM: Dinner"
     kept, dropped = strip_unsupported(reply, EVIDENCE)
     assert "Dinner" not in kept and "Class" in kept and dropped
+
+
+def test_a_time_converted_between_two_named_zones_is_supported_and_any_other_time_is_not():
+    asked = "a supplier in dubai wants to call at 6pm their time on wednesday. what time is that for me?\ntime zone: Asia/Kolkata"
+    right = "That is 7:30 PM for you on Wednesday. India is 1.5 hours ahead of Dubai (UTC+5:30 and UTC+4)."
+    assert strip_unsupported(right, asked) == (right, [])
+    assert strip_unsupported("I can help with that.\nThat is 8:15 PM for you.", asked)[0] == "I can help with that."
+    assert strip_unsupported("I can help with that.\nThat is 7:30 PM for you.", "a call at 6pm on wednesday")[0] == "I can help with that."      # no zones named, nothing to convert

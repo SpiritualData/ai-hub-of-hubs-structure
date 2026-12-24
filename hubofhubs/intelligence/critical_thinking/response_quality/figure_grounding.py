@@ -8,7 +8,10 @@ whole (nothing is better than a blank), and a drafted deliverable (copy the pers
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
+from functools import lru_cache
 from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 
 from esoi import implementation
 
@@ -55,6 +58,46 @@ def clock_times(text: str) -> List[Tuple[int, int, int, bool]]:
         hour24 = hour if not half else (hour % 12) + (12 if half == "p" else 0)
         out.append((start, end, hour24 * 60 + minute, bool(half)))
     return out
+
+
+#: The parts of the world a time zone id starts with ("Asia/Dubai"); ids like "Etc/GMT+4" name no place.
+ZONE_AREAS = ("Africa", "America", "Antarctica", "Asia", "Atlantic", "Australia", "Europe", "Indian", "Pacific")
+#: Time zone abbreviations people write, each as one zone that uses it.
+ZONE_LETTERS = {"UTC": "UTC", "GMT": "Etc/GMT", "ET": "America/New_York", "EST": "America/New_York", "EDT": "America/New_York", "CT": "America/Chicago", "PT": "America/Los_Angeles",
+                "PST": "America/Los_Angeles", "PDT": "America/Los_Angeles", "MT": "America/Denver", "CET": "Europe/Paris", "CEST": "Europe/Paris", "IST": "Asia/Kolkata"}
+
+
+@lru_cache(maxsize=1)
+def zone_places() -> Tuple[Mapping[str, str], "re.Pattern[str]"]:
+    """``({lowercased place: zone id}, the pattern that finds a place)``: the city each time zone is named after, from the system's own time zone data."""
+    places = {name.rsplit("/", 1)[-1].replace("_", " ").lower(): name for name in sorted(available_timezones()) if name.split("/")[0] in ZONE_AREAS}
+    return places, re.compile(r"\b(?:" + "|".join(re.escape(place) for place in sorted(places, key=len, reverse=True)) + r")\b", re.I)
+
+
+def zone_offsets(text: str) -> set:
+    """The minutes from UTC, today, of every time zone ``text`` names: by its id, by the city the zone is named after, or by its abbreviation."""
+    places, pattern = zone_places()
+    names = {places[match.group(0).lower()] for match in pattern.finditer(str(text or "").replace("_", " "))}
+    names |= {ZONE_LETTERS[word] for word in re.findall(r"\b[A-Z]{2,4}\b", str(text or "")) if word in ZONE_LETTERS}
+    now, out = datetime.now(timezone.utc), set()
+    for name in names:
+        try:
+            out.add(int(now.astimezone(ZoneInfo(name)).utcoffset().total_seconds() // 60))
+        except (ZoneInfoNotFoundError, ValueError, AttributeError):
+            continue
+    return out
+
+
+def converted_times(evidence: str, moments: set) -> Tuple[set, set]:
+    """``(the clock times that are an evidence time read in another time zone the evidence names, the figures that state such a difference or offset in hours)``. A person
+    who asks what 6 pm in Dubai is for them is told a time no record holds; it is arithmetic on two zones and a time that are held, so it is checked by doing it."""
+    offsets = zone_offsets(evidence) if moments else set()
+    shifts = {a - b for a in offsets for b in offsets if a != b}
+    if not shifts:
+        return set(), set()
+    hours = {abs(minutes) / 60 for minutes in shifts | offsets}
+    stated = {f"{h:g}" for h in hours} | {str(int(h)) for h in hours} | {str(round(h % 1 * 60)) for h in hours if h % 1}
+    return {(moment + shift) % 1440 for moment in moments for shift in shifts}, stated
 
 
 def without_supported_clock_times(piece: str, evidence_minutes: set) -> str:
@@ -153,6 +196,8 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     is supported when the same number occurs in the evidence as a whole number."""
     held = {figure_value(f) for f in FIGURE.findall(evidence or "")} | {figure_value(f) for f in re.findall(r"\d+", evidence or "")}
     moments = {minutes for _, _, minutes, _ in clock_times(evidence or "")}
+    converted, differences = converted_times(evidence or "", moments)      # an evidence time read in another named time zone, and the hours between the two
+    moments, held = moments | converted, held | differences
     held = held | worked_out(str(text or ""), held, listed_totals(evidence))      # a total or a remainder worked out from supported figures
     kept: List[str] = []
     removed: List[str] = []
