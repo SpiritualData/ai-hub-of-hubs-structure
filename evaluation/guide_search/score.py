@@ -34,8 +34,12 @@ def adapt(implementation, meter):
                 meter.model, ask = "simulated", lambda prompt: '{"sections": [], "outside": true}'
             else:
                 from hubofhubs.intelligence.subconscious.focus_context.judge import fast_ask
-                used = []
-                real = fast_ask("fast", used)
+
+                def spent(cost_usd, tokens_in, tokens_out):
+                    meter.cost_usd = (meter.cost_usd or 0.0) + cost_usd
+                    meter.tokens_in += tokens_in
+                    meter.tokens_out += tokens_out
+                real = fast_ask("fast", spent)
                 meter.model = getattr(real, "model", None)
 
                 def ask(prompt):
