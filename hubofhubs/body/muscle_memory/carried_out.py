@@ -57,6 +57,8 @@ Earlier results:
 
 Step: {call}, arguments needed: {needed}
 {repeat_note}
+A value the person stated is used as they stated it, even when an earlier result clashes with it: they are told of the clash, so it takes nothing from "confidence", which is how
+sure you are that these arguments do what the request asks.
 Reply with JSON only, no markdown, and use no em dashes:
 {{"confidence": <0 to 1>, "inferred": ["<name of an argument whose value the person did not state but you chose>", ...], "calls": [{{"arguments": {{...}}}}, ...]}}"""
 
