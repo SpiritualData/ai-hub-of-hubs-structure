@@ -20,7 +20,7 @@ Part of [The Subconscious](../README.md)
   - **[A how-to answer rests on the published guide](../SPECS.md#hideal-a-how-to-answer-rests-on-the-published-guide):** What a person is told about using a product comes from its guide, with links they can open.
 - **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[A Word Shortlist and a Model's Choice](SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice):** The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -33,8 +33,8 @@ Part of [The Subconscious](../README.md)
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | A Word Shortlist and a Model's Choice (`shortlist_model_choice`) | 100% (22 of 22 cases) | 1.0 calls |  |
-| 2 | The Words Alone (`words_alone`) | score 0.67 (12 of 22 cases) | free |  |
+| 1 | A Word Shortlist and a Model's Choice (`shortlist_model_choice`) | score 0.83 (22 of 22 cases) | $0.0001 | selected |
+| 2 | The Words Alone (`words_alone`) | score 0.68 (12 of 22 cases) | free |  |
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -44,7 +44,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
 | **[The Words Alone](SPECS.md#find-the-guide-sections-that-answer-a-questionwords_alone)** | `find-the-guide-sections-that-answer-a-question:words_alone` | BM25 over each heading section, heading weighted, with the product's synonyms and a typo's closest word. | [`searching.py`](searching.py) |  | none |
-| **[A Word Shortlist and a Model's Choice](SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice)** | `find-the-guide-sections-that-answer-a-question:shortlist_model_choice` | The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope. | [`searching.py`](searching.py) |  | none |
+| **[A Word Shortlist and a Model's Choice](SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice)** | `find-the-guide-sections-that-answer-a-question:shortlist_model_choice` | The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope. | [`searching.py`](searching.py) | selected | none |
 
 ## Metrics
 

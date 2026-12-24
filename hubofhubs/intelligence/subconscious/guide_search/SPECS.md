@@ -8,9 +8,9 @@
 
 ### find-the-guide-sections-that-answer-a-question
 
-<!-- esoi-base: name=9a083d96 approach=80371406 purpose=9ad7c1ff description=0de95b64 out_of_scope=d1c3883b measures_of_success=a4f3fcdb milestones=d3dc42d3 parameters=d97b4e92 inputs=e97824a2 outputs=4b20f624 effects=9ac639b7 usage_notes=66728c20 application_question=d044d27c problem_ids=ab2c432b ideal_ids=49fa07b9 metric_ids=01b8a0c2 implementations=2ea64469 interface_name=667383cc authoritative_metric_id=01b8a0c2 milestones_sentence=f4972aec -->
+<!-- esoi-base: name=9a083d96 approach=80371406 purpose=9ad7c1ff description=0de95b64 out_of_scope=d1c3883b measures_of_success=a4f3fcdb milestones=d3dc42d3 parameters=d97b4e92 inputs=e97824a2 outputs=4b20f624 effects=9ac639b7 usage_notes=66728c20 application_question=d044d27c problem_ids=ab2c432b ideal_ids=49fa07b9 metric_ids=01b8a0c2 implementations=2ea64469 interface_name=667383cc selected=03a54842 authoritative_metric_id=01b8a0c2 milestones_sentence=f4972aec -->
 
-> Chosen now: [The Words Alone](#find-the-guide-sections-that-answer-a-questionwords_alone) (the metric determines it best, 12 of 22 cases).
+> Chosen now: [A Word Shortlist and a Model's Choice](#find-the-guide-sections-that-answer-a-questionshortlist_model_choice) (it is the one selected). [The Words Alone](#find-the-guide-sections-that-answer-a-questionwords_alone) is a challenger at written.
 
 **Name:** Find the guide sections that answer a question
 
@@ -67,11 +67,13 @@
 
 **Interface name:** GuideSearching
 
+**Selected:** [shortlist_model_choice](#find-the-guide-sections-that-answer-a-questionshortlist_model_choice) (A Word Shortlist and a Model's Choice)
+
 **Authoritative metric id:** [metric-guide-search](#metric-for-find-the-guide-sections-that-answer-a-question)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Selected, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
 
 ## Implementations
 

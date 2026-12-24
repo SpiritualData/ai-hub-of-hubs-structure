@@ -534,11 +534,11 @@
   }
  },
  "find-the-guide-sections-that-answer-a-question": {
-  "default": "",
+  "default": "shortlist_model_choice",
   "evidence": {
-   "detail": "beaten by shortlist_model_choice: shortlist_model_choice is better than words_alone (two-sided exact McNemar test, Holm-adjusted p=0.00195, 10 of 22 cases disagree)",
-   "p": 0.001953,
-   "verdict": "LOSS"
+   "detail": "shortlist_model_choice leads words_alone (words_alone 0.675 against shortlist_model_choice 0.833; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.832, 22 of 22 cases disagree)",
+   "p": 0.831812,
+   "verdict": "WIN"
   },
   "modules": {
    "shortlist_model_choice": "hubofhubs.intelligence.subconscious.guide_search.searching",

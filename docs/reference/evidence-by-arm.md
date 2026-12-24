@@ -166,8 +166,8 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | guidance | rule_gate (selected) | 24 | 100.0% (86.2% to 100.0%), 24/24 | $0 | 0 (median) | selected | none recorded |
 | guidance | always_nudge | 24 | 25.0% (12.0% to 44.9%), 6/24 | $0 | 0 (median) | ahead of always_nudge (two-sided sign test p=1.53e-05) | none recorded |
 | guidance | overlap_only | 24 | 41.7% (24.5% to 61.2%), 10/24 | $0 | 0 (median) | ahead of overlap_only (two-sided sign test p=0.000122) | none recorded |
-| guide_search | words_alone (selected) | 22 | 54.5% (34.7% to 73.1%), 12/22 | $0 | 0 (median) | selected | none recorded |
-| guide_search | shortlist_model_choice | 22 | 100.0% (85.1% to 100.0%), 22/22 | 1 model calls (no price) | 1.75 (median) | shortlist_model_choice beats it (two-sided McNemar p=0.00195; 22/22, 1 model calls (no price) per pass) | none recorded |
+| guide_search | shortlist_model_choice (selected) | 22 | 100.0% (85.1% to 100.0%), 22/22 | $0.0001318 | 1.55 (median) | selected | none recorded |
+| guide_search | words_alone | 22 | 54.5% (34.7% to 73.1%), 12/22 | $0 | 0 (median) | ahead of words_alone, not significant (two-sided sign test p=0.832) | none recorded |
 | hands | declared_and_used (selected) | 8 | 100.0% (67.6% to 100.0%), 8/8 | $0 | 0 (median) | selected | none recorded |
 | hands | declaration_only | 8 | 50.0% (21.5% to 78.5%), 4/8 | $0 | 0 (median) | ahead of declaration_only, not significant (two-sided McNemar p=0.125) | none recorded |
 | integrated_efficiency | whole_hub (selected) | 6 | 0.0% (0.0% to 39.0%), 0/6 | no passing case | 0.1 (median) | selected | none recorded |

@@ -59,7 +59,7 @@ digest = find_what_records_say_about_a_need(need, background, group, records, mo
 find_applicable_solution()
 measure_solution_applicability()
 notes_to_show, brief_text, screen_line = start_from_the_persons_focus(request, notes, focus, scope_tags, note_limit=note_limit, brief_token_budget=brief_token_budget)
-reads, screen, outside = find_the_guide_sections_that_answer_a_question(question, pages, address, settings, ask, scope, conversation)
+reads, screen, outside = find_the_guide_sections_that_answer_a_question(question, pages, address, settings, ask, scope, conversation, ...)
 offered_items = surface_useful_information_unasked(request, limit, take_log, offer_limit=offer_limit)
 files_to_show, folder_cards = provide_local_file_context(goal, working_folder, character_budget=character_budget)
 steps = offer_steps_that_similar_requests_needed(request, request_log, scope_tags, declared_reads, meaning_search, offer_limit=offer_limit, ahead_limit=ahead_limit)
@@ -307,7 +307,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
   - **[A how-to answer rests on the published guide](SPECS.md#hideal-a-how-to-answer-rests-on-the-published-guide):** What a person is told about using a product comes from its guide, with links they can open.
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
-- **Selected implementation:** None selected
+- **Selected implementation:** **[A Word Shortlist and a Model's Choice](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice):** The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope.
 - **Metric:** **[Measure implementations on real cases](guide_search/SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
