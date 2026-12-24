@@ -45,9 +45,9 @@ LIMITS = '"limits": [<each fact in the material that limits or decides the answe
 PLAIN_LINE = """Your output starts with one line holding only JSON, then the reply on the lines after it:
 {"refers_to": "<the words said BEFORE their latest message that it points back to, quoted whole, with who said them; "" when it points at nothing said before>", "written_by": "<when that is a text
 someone passed on, whoever wrote it (the shop, the school), who is answered; the person who passed it on only shared it; else "">", "asked_form": "<their words, copied from any message of theirs in this conversation, that say how replies are to be (only the number, no lists, in Spanish) and
-that still hold; "" when there are none>", "enough": true, """ + LIMITS + """, "own_advice": "<what you would tell them to do next though no record says it; "" when nothing>",
+that still hold; "" when there are none>", """ + LIMITS + """, "own_advice": "<what you would tell them to do next though no record says it; "" when nothing>",
 "asks_for": "<the exact thing their latest message asks for, as narrow as they put it: questions waiting for an answer are not work left to do>", "found": "<what the material holds of exactly that; a list or a read of it that came back empty is 'none'>",
-"gist": "<the answer, from \"found\" alone, in a few words, already in the form asked for; 'none' is said as there being none: a note to yourself, which the person never sees>"} when the material answers the message. That includes material showing that what they ask about is not
+"gist": "<the answer, from \"found\" alone, in a few words, already in the form asked for; 'none' is said as there being none: a note to yourself, which the person never sees>", "enough": true} when the material answers the message. That includes material showing that what they ask about is not
 recorded: say so plainly, with what is recorded nearest to it. The reply is complete without that line, which only you see: its first sentence says what "gist" says, it is nothing more than "asked_form" allows (asked for only the number, the reply is the
 number, with no date, source or sentence around it), and nothing it says or plans breaks a fact in "limits": what a limit forbids is left out of a plan, never put in with a note to skip it, and the plan says once why it is not there. A plan is offered as a suggestion and says that nothing has been saved. A fact is told as the record has
 it, with no share, condition or conclusion of your own added to it. "own_advice" is
@@ -200,8 +200,9 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
         head = {"enough": not head["settled"], "missing": head.get("meant")}
     if not isinstance(head, dict) or not isinstance(head.get("enough"), bool):
         return MaterialAnswer(text)
-    if not head["enough"]:
-        return MaterialAnswer("", enough=False, missing=str(head.get("missing") or "").strip()[:400])
+    missing = str(head.get("missing") or "").strip()[:400]
+    if not head["enough"] and (missing or not text[end:].strip(" `\n")):      # "not enough" that names nothing, followed by a whole reply, is that reply (what could not be opened, and what to do)
+        return MaterialAnswer("", enough=False, missing=missing)
     judged = [str(head.get(name) or "").strip() for name in JUDGED_FIELDS]
     if any(judged):
         opening = " ".join(p for p in judged[:2] if p)       # the judgment and how it stands are one paragraph

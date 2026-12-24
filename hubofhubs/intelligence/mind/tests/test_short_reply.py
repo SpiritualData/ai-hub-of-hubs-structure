@@ -113,3 +113,11 @@ def test_a_choice_that_answered_the_message_is_asked_for_once_more():
     chosen = choose_reads(lambda prompt: next(said), "what did we decide?", "- open_goals(): goals")
     assert chosen is not None and chosen.only_reads
     assert choose_reads(lambda prompt: "Saturday.", "what did we decide?", "- open_goals(): goals") is None
+
+
+def test_not_enough_that_names_nothing_missing_is_the_reply_written_after_it():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import parse_material_answer
+    kept = parse_material_answer('{"enough": false, "found": "the link is not found"}\nThat link could not be opened. Paste the text here.')
+    assert kept.enough and kept.text == "That link could not be opened. Paste the text here."
+    assert not parse_material_answer('{"enough": false, "missing": "the due day"}\nIt is due soon.').enough
+    assert not parse_material_answer('{"enough": false}').enough
