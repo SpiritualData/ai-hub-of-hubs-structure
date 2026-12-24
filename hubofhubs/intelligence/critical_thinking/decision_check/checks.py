@@ -15,6 +15,8 @@ from pathlib import Path
 
 from esoi import implementation
 
+from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import SENTENCE_BREAK
+
 ABSTAIN = "ABSTAIN"
 PICK, REPLY = "pick", "reply"
 
@@ -355,7 +357,7 @@ Reply with JSON only: {{"action": "rewrite" or "remove", "text": "<the replaceme
 
 def sentence_of(draft: str, span: str) -> str:
     """The sentence of ``draft`` that holds ``span``."""
-    for part in re.split(r"(?<=[.!?])\s+|\n+", draft):
+    for part in SENTENCE_BREAK.split(draft):
         if span in part:
             return part
     return span

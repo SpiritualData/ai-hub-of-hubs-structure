@@ -9,12 +9,14 @@ removed sentences. It reads grammar words only (pronouns and demonstratives, a c
 (no figure, date or name the remaining reply and the question do not hold, and the rewrite does not itself dangle) and removes the sentence when a rewrite fails the check or no
 call can be made. ``shorten`` brings a reply to a sentence limit by removing the sentences it needs least (judged by structure: the opening answer, a sentence the question's words
 point to and a sentence that carries a kept item are kept; a sentence that repeats an earlier one or shares no word with the question goes first), and never by position alone.
-Standard library only."""
+Standard library and the hub's own sentence pattern only."""
 import json
 import re
 from typing import Callable, Iterable, List, Optional, Sequence, Set, Tuple
 
-SENTENCE_SPLIT = re.compile(r"(?<=[.!?])[ \t]+(?=[\"'(\[*A-Z0-9])")
+from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import AFTER_END
+
+SENTENCE_SPLIT = re.compile(AFTER_END + r"[ \t]+(?=[\"'(\[*A-Z0-9])")
 WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
 FIGURE = re.compile(r"\d+(?:[.,]\d+)*")
 CAPITALISED = re.compile(r"\b[A-Z][a-zA-Z'-]{2,}")

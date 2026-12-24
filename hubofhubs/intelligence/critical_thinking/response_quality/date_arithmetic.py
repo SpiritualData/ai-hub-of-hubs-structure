@@ -16,7 +16,9 @@ from typing import Any, List, Optional, Sequence, Tuple
 
 from esoi import implementation
 
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"\u201c(*\[])|\n+")
+from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import AFTER_END
+
+SENTENCE_END = re.compile(AFTER_END + r"\s+(?=[A-Z0-9\"\u201c(*\[])|\n+")
 
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec"
 MONTH_NUMBER = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}

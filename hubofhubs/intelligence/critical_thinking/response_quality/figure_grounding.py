@@ -12,8 +12,10 @@ from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from esoi import implementation
 
+from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import AFTER_END
+
 FIGURE = re.compile(r"\d+(?:[.,]\d+)?")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*\"'(\[])")
+SENTENCE_END = re.compile(AFTER_END + r"\s+(?=[A-Z0-9*\"'(\[])")
 LIST_NUMBER = re.compile(r"^\s*(?:[-*•]\s*)?\d+[.)]\s+")
 READ_ITEM_CHARS = 2500
 CONTEXT_CHARS = 5000

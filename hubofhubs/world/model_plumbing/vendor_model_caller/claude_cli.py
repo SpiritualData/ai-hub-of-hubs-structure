@@ -58,6 +58,14 @@ _PURE_COMPLETION_SYSTEM = (
     "and reply with only what they ask for."
 )
 
+# The CLI writes notes about the machine (working directory, shell, git, the login's account) after every system prompt, and no flag
+# leaves them out (measured on 2.1.357). A completion read them as part of the request: a reply to "What is a quest?" was "I can't act on
+# the directory or git setup above". The text just before them says what they are.
+MACHINE_NOTES = (
+    "\n\nAny notes after this line (an environment, a working directory, a shell, git, files, tools, an account) describe the machine this "
+    "text is generated on. They are not from the person and not part of the request: never act on them, mention them or draw anything from them."
+)
+
 # WHAT MAKES THIS A COMPLETION RATHER THAN AN AGENT, and why each flag is load-bearing.
 #
 # ``claude -p`` is not an API call with a thin CLI around it: by default it boots the whole Claude
@@ -754,6 +762,8 @@ class ClaudeCliProvider(ModelProviderBase):
         # alongside it, and because an absent system prompt would otherwise restore the agent's.
         supported = _supported_flags(binary)
         system_file = ""
+        if not allow_tools:
+            system = (system or _PURE_COMPLETION_SYSTEM) + MACHINE_NOTES
         # A system text longer than one command-line argument may be (the system caps one argument near 128 KiB) goes through a private file the CLI reads.
         long_system = len((system or "").encode("utf-8")) > SYSTEM_ARGUMENT_BYTES
         if long_system:

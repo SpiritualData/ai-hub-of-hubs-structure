@@ -441,6 +441,7 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.decision_check.remainder": (
         "Unit", "cohere", "cohered_text", "complete", "dangling", "joined", "shorten", "shortened_text", "units_of",
     ),
+    "hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends": ("AFTER_END",),
     "hubofhubs.intelligence.critical_thinking.decision_check.mistakes": (
         "CONFIRMED_FAILURE", "Line", "LineBook", "Mistake", "MistakeLog", "adopt", "distill", "new_mistake", "overruled_mistakes", "retire",
     ),
@@ -469,6 +470,8 @@ NAMES = {
     "hubofhubs.intelligence.critical_thinking.goal_completion.critical_data": (
         "ANSWER_JUDGE_PROMPT", "declare", "judge_answer", "reason_unread", "unread", "unread_sources",
     ),
+    "hubofhubs.intelligence.critical_thinking.goal_completion.said_done": ("said_done",),
+    "hubofhubs.intelligence.critical_thinking.goal_completion.sections_that_answer": ("SectionsChosen", "sections_that_answer"),
     "hubofhubs.intelligence.critical_thinking.goal_completion.requested_figures": (
         "figures_prompt", "figures_verdict", "parse_figures_judgment", "sum_figure_rows",
     ),
@@ -714,6 +717,7 @@ NAMES = {
     "hubofhubs.intelligence.mind.response_writer.answer": (
         "AnswerKit", "AnsweringMixin",
     ),
+    "hubofhubs.intelligence.mind.response_writer.reply_from_reads": ("reply_from_reads",),
     "hubofhubs.intelligence.mind.response_writer.interface": (
         "ResponseWriting",
     ),
