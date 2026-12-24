@@ -133,6 +133,10 @@ def best_guide_sections(question: str, sections: Sequence[GuideSection], setting
     return picked
 
 
+#: A numbered step.
+STEP_LINE = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
+
+
 def relevant_excerpt(body: str, question: str, settings: GuideSettings = GuideSettings(), cap: int = SECTION_CHAR_CAP) -> str:
     """The body when it fits; else the paragraphs that share the most words with the question (the
     first one always), kept in their original order and cut to ``cap``. A plain cut at ``cap`` dropped
@@ -152,8 +156,10 @@ def relevant_excerpt(body: str, question: str, settings: GuideSettings = GuideSe
     overlap = [len(asked & set(tokens(p, skip))) for p in paragraphs]
     order = sorted(range(1, len(paragraphs)), key=lambda i: (-overlap[i], i))
     chosen, used = {0}, min(len(paragraphs[0]), cap)
-    for i in order:
-        if overlap[i] and used + len(paragraphs[i]) + 2 <= cap:
+    # Steps come before what shares more words with the question: "tap Choose data" shares none with "how does it work", and a reply without it leaves the step out.
+    steps = [i for i in range(1, len(paragraphs)) if STEP_LINE.search(paragraphs[i])]
+    for i in steps + [i for i in order if i not in steps]:
+        if (overlap[i] or i in steps) and used + len(paragraphs[i]) + 2 <= cap:
             chosen.add(i)
             used += len(paragraphs[i]) + 2
     text = "\n\n".join(paragraphs[i] for i in sorted(chosen))

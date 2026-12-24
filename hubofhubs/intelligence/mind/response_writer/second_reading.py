@@ -50,6 +50,31 @@ def stands_in(quoted: Any, source: str) -> bool:
     return sum(map(len, parts)) >= LEAST_QUOTED and all(p in source for p in parts)
 
 
+STEP_PROMPT = """What the assistant knows of the person:
+
+{material}
+
+It is about to tell them: "{step}"
+
+Does what it knows name the thing it tells them to do (as a goal, a practice, a booking or meeting that exists or is regularly made, or something someone told them to do or that they may do)? A thing that only follows from it, such as seeing someone who once
+gave advice, is not named.
+Reply with JSON only: {{"tells": "<what it tells them to do, in a few words>", "words": "<the words above that name that thing, copied, or empty>", "named": true or false}}"""
+
+
+def step_not_theirs(ask: Optional[Callable[[str], str]], *, step: str, material: str) -> List[str]:
+    """[] when the records name the step a reply tells the person to take (or there is no ``ask``, or no readable answer); else the fault, in words its writer can act on."""
+    if ask is None or not str(step or "").strip():
+        return []
+    try:
+        said: Any = parsed(ask(STEP_PROMPT.format(material=str(material or "").strip()[:MATERIAL_CHARS], step=str(step).strip())))
+    except Exception as error:  # noqa: BLE001 -- a check that fails never costs the person their reply
+        log.info("step reading skipped: %s: %s", type(error).__name__, error)
+        return []
+    if not isinstance(said, dict) or said.get("named") is not False:
+        return []
+    return [f"nothing in their records says to do this: {said.get('tells') or step}. Tell them to do something the records name as a goal, a practice or what they may still do"]
+
+
 def faults_in(ask: Optional[Callable[[str], str]], *, message: str, reply: str, material: str, today: str, conversation: str = "") -> List[str]:
     """The faults of ``reply``, each in words its writer can act on; [] when there is none, no ``ask`` (a prompt to text), or no readable answer."""
     if ask is None or not str(reply or "").strip():

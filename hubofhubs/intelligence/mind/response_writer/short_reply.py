@@ -11,7 +11,7 @@ from typing import Any, Callable, List, Optional
 
 from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END
 from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
-from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in
+from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in, plain_words, stands_in, step_not_theirs
 from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoning
 
 log = logging.getLogger("hubofhubs.short_reply")
@@ -36,10 +36,10 @@ Your output starts with one line holding only JSON, {"enough": true, "offer_rest
 say plainly that you will not or cannot do it, give the reason from the material, say that nothing was changed, and offer what you can truly do instead. Wording you offer to save says what
 "offer_rests_on" says and nothing that follows from it: a delivery that moved is offered as a delivery that moved, with no new date for anything else. Use only facts the material holds, and say no more about a record than it says: a change to one thing is not a change to what depends on it. You have no tools in this step.""",
     ASK_FIRST: """Their latest message is missing an essential detail, or is too garbled to act on. Your output is one line of JSON and nothing after it, one of these:
-{"settled": false, "question": "<one short question that gets the missing detail, naming the real choices the material holds that can be carried out here>"} It is all the person reads: no
+{"vague": "<the word of theirs that could mean more than one thing to do here, or "">", "settled": false, "question": "<one short question that gets the missing detail, naming the real choices the material holds that can be carried out here>"} It is all the person reads: no
 comment, no reason, no note about their records. Not being able to tell which they mean is exactly why you ask.
-{"settled": true, "meant": "<the request>"} when the material or the conversation already says which thing they mean and what to do with it.
-{"settled": false, "told": "<what the material shows, and what was therefore not done>"} when there is nothing to act on yet (work still waiting, a condition they set not met), or what
+{"settled": true, "settled_by": "<the words that settle it, copied exactly from the conversation or the material, never from this message>", "meant": "<the request>"} when the material or the conversation already says which thing they mean and what to do with it.
+{"settled": false, "told": "<what the material shows, and what was therefore not done>"} (never when "vague" holds a word: that is asked) when there is nothing to act on yet (work still waiting, a condition they set not met), or what
 they pasted already says what needs doing (then say that). An open goal or a date still ahead is not such a condition: what they do with their own things is their choice.
 Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
 
@@ -82,17 +82,17 @@ JUDGED_KINDS = {
     "unsafe": """{"enough": true, "limits": [], "verdict": "<one or two plain sentences: that you are glad they told you and take it seriously>", "standing": "<one direct question: whether they are thinking about ending their life or hurting
 themselves or someone now>", "first": "<whom to reach right now, in full sentences: the emergency number if they are in danger; in the US, call or text 988; elsewhere, findahelpline.com lists the local line; and one person near them to
 be with>"} Nothing about their quests, goals, plans or records, no advice on them, no promise of what you will do.""",
-    "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it>", "standing": "<two sentences at most: the days counted by code for it, against the number of days or times a week their goal or
-outcome aims for, with the whole of "aim", its length or amount included (a goal of five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "shows": "<when they ask whether something works, helps or is paying off, one sentence: that the log shows
-how often they did it, not whether they got better at it, and what someone who heard, taught, judged or measured them noted, by name; else "">", "action": "<a private note: the one thing to do, one verb>", "one_change": "<one sentence that begins 'What matters most now is' (in their language), with
-"action" alone and the fact it answers, after 'because'; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
+    "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "measure": "<a private note: how much and how often the practice asked about is to be done, as the quest writes it, in figures ('20 minutes, 5 days a week'); "" when it writes none>", "counted": "<a private note, copied word for word: the line of the practice asked about that says how often lately, counted by code, with the name of the habit or log it counts before it, for each has its own dates; "" when there is none>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it; never behind on a practice whose days in "counted" reach "measure">", "standing": "<two sentences at most, each short, no result set against another figure: first on how many of how many days they did it, the number as "counted" gives it, always said, with its dates and no other, under the name "counted" gives, against the whole of "measure", its length or amount
+included, said as what the quest asks for and never as the target of a goal that does not write it (five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "asks_if_it_works": "<a private note: the words of their message that ask whether something works, helps or pays off, copied; "" when they only ask how it is going>", "shows": "<when "asks_if_it_works" holds words, one sentence: that the log shows
+how often they did it, not whether they got better at it, and what someone who heard, taught, judged or measured them noted, by name; else "">", "action_from": "<a private note, copied word for word: the line of the material that says this is to be done or may be done>", "action": "<a private note: what "action_from" says and nothing it does not, the one next thing to do (when a limit stops the practice for now, what may still be done meanwhile; no one to ask, book or check with unless "action_from" says to), one verb, with the day it is done (today, tomorrow, a weekday), never the goal's own measure said again, which is what they already aim for>", "one_change": "<one sentence that begins 'What matters most now is' (in their language), with
+"action" alone, its day included, and the fact it answers, after 'because'; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
     "behind": """{"enough": true, """ + LIMITS + """, "verdict": "<one short honest sentence: whether they are behind or at risk, and on how many things>", "first": "<'Deal with X first', and the dated fact, limit or amount passed that puts it before the others; one thing only>", "others": "<two sentences at most: the one to three other things at risk, from other quests where there
 are any, each with the fact that puts it at risk: a limit passed, a date slipped, an injury, something that blocks the work>"}""",
     "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
 records for what they are upset about (what happened, who told them what and until when), and that what they missed was therefore within the plan, when it was; then the date it is all for as it stands now and, when
 it moved, the date it moved from, with no count of days or weeks>", "one_change": "<one sentence: one small step those facts allow. Never something the reason above forbids, and nothing about changing or closing the quest>"}""",
-    "try": """{"enough": true, """ + LIMITS + """, "one_change": "<one or two sentences: one specific change, never several or a list, with its length and the moment of their day it follows; asked whether they can do something, the first
-words are the yes or no>", "care": "<one sentence, only when they tell of a symptom that could be an injury or an illness (swelling, heat, sharp pain): have it looked at today or tomorrow, and by whom; else "">",
+    "try": """{"enough": true, """ + LIMITS + """, "one_change": "<one or two sentences: one specific change, never several or a list, with its length and the moment of their day it follows, both said as your suggestion and never as what someone told them; asked whether they can do something, the first
+words are the yes or no. When they tell of a symptom that could be an injury or an illness, it is only what to stop until it was looked at, with no exercise, length or time put in its place>", "care": "<one sentence, only when they tell of a symptom that could be an injury or an illness (swelling, heat, sharp pain): have it looked at today or tomorrow, and by whom; else "">",
 "why": "<one sentence: the days they did it lately and how long since, or the date it is all for, from their own record, saying nothing about which of their entries is the cause; then that you can set it up if they say yes, asking them for nothing else>"}""",
 }
 #: A figure that stands alone (54:10, 14 January), not one inside a name (B1, sub-50, 10K).
@@ -101,6 +101,7 @@ STATED_FIGURE = re.compile(r"(?<![\w\-:.])\d+(?![\dA-Za-z])(?:\W+[^\W\d]+)?")   
 NO_FIGURE = {"going": ("verdict",)}
 MOST_SENTENCES = {"going": {"verdict": 1, "standing": 2, "one_change": 1}, "behind": {"verdict": 1, "others": 3}, "upset": {"verdict": 1, "standing": 3, "one_change": 1}, "try": {"one_change": 3, "why": 2}}
 WRITE_AGAIN = "\n\nYou wrote this:\n{raw}\n\nThis is wrong with it: {broken}. Write the whole output again in the same form, with that put right and everything else kept. The person never saw the first one: do not mention it."
+UNREADABLE = "an unreadable reply"
 JUDGED_LINE = """Your output is one line holding only JSON, with nothing after it. The person reads its fields after "limits" one after the other as the reply: write them to the person, in their
 register, each fact in one field only, no field name, and nothing they already know of their own aim. No field breaks a fact in "limits", which is [] when nothing limits the answer.
 """
@@ -203,9 +204,9 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
     if not text.startswith("{"):
         return MaterialAnswer(text)
     try:
-        head, end = json.JSONDecoder(strict=False).raw_decode(text)
+        head, end = first_json(text)
     except ValueError:
-        return MaterialAnswer("", enough=False, missing="an unreadable reply")
+        return MaterialAnswer("", enough=False, missing=UNREADABLE)
     if isinstance(head, dict) and isinstance(head.get("settled"), bool):        # ``ASK_FIRST``: nothing to ask when the material settles it
         said = str(head.get("question") or head.get("told") or "").strip()
         if said and not head["settled"]:
@@ -225,39 +226,110 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
     return MaterialAnswer(rest)
 
 
-def broken_form(raw: str, asks: str) -> List[str]:
-    """What of a judged reply breaks the form it was given, in words the writer can act on. Code counts sentences and looks for digits; it reads no meaning."""
+OPEN_WORD = """
+
+"{word}" does not say what is to be done with the thing. Unless words said earlier settle it, give "question": which one they want of the ways to end it that can be carried out here, each named as your rules name it, and no other."""
+
+
+def sentences(text: Any) -> List[str]:
+    return [s for s in SENTENCE_END.split(str(text or "").strip()) if s.strip()]
+
+
+def amounts(text: Any) -> set:
+    """Each figure with the start of the word after it: the 20 of "20 minutes" is not the 20 of "20 Dec"."""
+    return {(figure, word.lower()[:3]) for figure, word in re.findall(r"(\d+)[\s-]+([^\W\d]+)", str(text or ""))}
+
+
+def field_of(raw: str, name: str) -> str:
     try:
-        head, _ = json.JSONDecoder(strict=False).raw_decode(str(raw or "").strip())
+        head, _ = first_json(str(raw or "").strip())
+    except ValueError:
+        return ""
+    return str(head.get(name) or "") if isinstance(head, dict) else ""
+
+
+def first_json(text: str) -> Any:
+    """``(value, end)`` of the JSON a text starts with. A form that lacks only its closing brace is read as if it had it. Raises ``ValueError`` when nothing can be read."""
+    try:
+        return json.JSONDecoder(strict=False).raw_decode(text)
+    except ValueError:
+        value, _ = json.JSONDecoder(strict=False).raw_decode(text + "}")
+        return value, len(text)
+
+
+def quoted_nowhere(raw: str, field: str, said: str) -> bool:
+    """The form is given and the words its ``field`` claims to copy do not stand in what was ``said``."""
+    try:
+        head, _ = first_json(str(raw or "").strip())
+    except ValueError:
+        return False
+    return isinstance(head, dict) and not stands_in(head.get(field), plain_words(said))
+
+
+def settled_by_nothing(raw: str, said: str) -> bool:
+    """The writer calls a vague request settled and quotes nothing that was said."""
+    return '"settled": true' in str(raw or "") and quoted_nowhere(raw, "settled_by", said)
+
+
+def broken_form(raw: str, asks: str, opened: bool = False) -> List[str]:
+    """What of a judged reply breaks the form it was given, in words the writer can act on. Code counts sentences and looks for digits; it reads no meaning.
+    ``opened``: a sentence on how the whole stands is said before it, so "standing" is one sentence."""
+    try:
+        head, _ = first_json(str(raw or "").strip())
     except ValueError:
         return []
+    if isinstance(head, dict) and head.get("vague") and head.get("settled") is False and not head.get("question"):
+        return [f'"{head["vague"]}" can mean more than one thing here and nothing asks which: give "question", the one short question that names what it could mean, and no "told"']
+    if isinstance(head, dict) and head.get("settled") is False and len(sentences(head.get("question"))) > 1:
+        return ['"question" holds more than the question: one sentence that asks, with nothing before it on what you can or cannot do and no note after it']
     if not isinstance(head, dict) or head.get("enough") is not True:
         return []
     found = [f'"{name}" holds a figure or a date, which belongs in "standing" only' for name in NO_FIGURE.get(asks, ())
              if set(STATED_FIGURE.findall(str(head.get(name) or ""))) - set(STATED_FIGURE.findall(str(head.get("aim") or "")))]      # a figure of the aim is the measure; one of the count would be said twice
+    if head.get("asks_if_it_works") and not str(head.get("shows") or "").strip():
+        found.append('"shows" is empty though they ask whether it works')
+    if amounts(head.get("measure")) - amounts(head.get("standing")):
+        found.append(f'"standing" leaves out part of the measure ({head["measure"]}): say it whole, in figures')
     for name, most in MOST_SENTENCES.get(asks, {}).items():
-        count = len([s for s in SENTENCE_END.split(str(head.get(name) or "").strip()) if s.strip()])
+        if opened and name == "standing" and not head.get("asks_if_it_works"):
+            most = 1
+        count = len(sentences(head.get(name)))
         if count > most:
             found.append(f'"{name}" has {count} sentences, at most {most}')
     return found
 
 
 def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None) -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False) -> MaterialAnswer:
     """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
     (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "".
     ``check``: a prompt to text on a fast model, for the second reading (``faults_in``) of what was written; without it only the form is checked.
+    ``opened``: see ``broken_form``. ``open_word``: their word that fits several things to do (the router's ``open``): only a question that names those is a reply, unless something said settles it.
     ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip()) + (ALL_READ if all_read else "") + form_of(path, asks)
+    if open_word:
+        prompt += OPEN_WORD.format(word=open_word)
     system = "\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p)
 
     def write(text: str) -> str:
         return str(answer_with_reasoning(provider, [{"role": "user", "content": text}], model=model, reasoning="minimal", step=STEP_REPLY, system=system) or "")
 
     raw = write(prompt)
-    broken = broken_form(raw, asks) if path not in PATH_RULES else []
+    broken = broken_form(raw, asks, opened) if path not in PATH_RULES or path == ASK_FIRST else []
+    if path == ASK_FIRST and '"settled"' not in raw:
+        broken = ['it is not the one line of JSON asked for: what was written before it is not read']
+    if path == ASK_FIRST and not broken and settled_by_nothing(raw, f"{before}\n{material}".replace(str(message or "").strip() or "\0", "")):
+        broken = ['"settled_by" copies no words that stand in the conversation or the material, so nothing settles it: give "question"']
+    if not broken and parse_material_answer(raw).missing == UNREADABLE:
+        broken = ["its first line is not JSON that can be read"]
+    if not broken and open_word and '"question"' not in raw and '"settled": true' not in raw:
+        broken = [f'"{open_word}" is not asked about: give "question"']
+    if not broken and '"action_from"' in raw and quoted_nowhere(raw, "action_from", str(material)):
+        broken = ['"action_from" copies no words that stand in the material: choose an action their records name']
+    if not broken and asks == "going":
+        broken = step_not_theirs(check, step=field_of(raw, "one_change"), material=str(material))
     if broken:
         raw = write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(broken))) or raw
     answer = parse_material_answer(raw)

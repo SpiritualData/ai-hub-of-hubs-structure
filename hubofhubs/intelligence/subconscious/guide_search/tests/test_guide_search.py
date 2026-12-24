@@ -99,3 +99,22 @@ def test_a_folder_of_markdown_is_the_guide(tmp_path):
     (tmp_path / "notes.txt").write_text("no")
     assert list(guide_pages(str(tmp_path))) == ["guide/a.md", "guide/b.md"]
     assert guide_pages(str(tmp_path / "absent")) == {} and guide_pages("") == {}
+
+
+def test_the_steps_of_the_page_most_of_the_choice_came_from_are_read_too():
+    from hubofhubs.intelligence.subconscious.guide_search.pages import GuideSection
+    from hubofhubs.intelligence.subconscious.guide_search.searching import with_the_steps
+    page = [GuideSection("trials.md", "Trials", name, "About it.") for name in ("What", "Why", "Questions")]
+    steps, other = GuideSection("trials.md", "Trials", "How to", "1. Start.\n2. Read."), GuideSection("goals.md", "Goals", "Goals", "1. Add.\n2. Do.")
+    everything = [*page, steps, other]
+    assert with_the_steps(page, everything) == [steps, *page]
+    assert with_the_steps([*page, steps], everything) == [*page, steps]
+    assert with_the_steps([page[0], other], everything) == [page[0], other]
+
+
+def test_a_long_section_keeps_its_numbered_steps():
+    from hubofhubs.intelligence.subconscious.guide_search.ranking import relevant_excerpt
+    steps = "1. Tap **Add**.\n2. Tap **Choose data**."
+    body = "\n\n".join(["Opening."] + [f"The trial works like this in part {n}, and the trial works well." for n in range(20)] + [steps])
+    text = relevant_excerpt(body, "how does the trial work?", cap=300)
+    assert steps in text and len(text) <= 310

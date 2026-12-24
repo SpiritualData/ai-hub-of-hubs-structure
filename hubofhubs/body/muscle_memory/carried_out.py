@@ -41,7 +41,8 @@ returns (for example one time of day, or what is overdue), false if it asks for 
 not state but you chose>", ...], "calls": [{{"call": "<the step's call>", "arguments": {{...}}}}, ...]}}
 
 "calls" fills, in order, the step or steps whose arguments come from the request alone. Never invent, paraphrase or write a placeholder for an argument the
-request does not give: leave it out of "arguments" (it is then asked of the person). "confidence" is how sure you are WHICH operation the request asks for, never
+request does not give: leave it out of "arguments" (it is then asked of the person). A value the request gives in other words is given ("half an hour" is 30 minutes; someone who moved to a city means the time zone of that city): write it in
+the form the argument asks for. "call" is always the name of a step as it stands in the operation, never the operation's own name. "confidence" is how sure you are WHICH operation the request asks for, never
 how complete its arguments are: when the operation is clear and an argument is missing, still answer with high confidence, and "whole_request" is true when the operation covers
 everything the request asks for, whether or not the request gave every argument (a request to add a goal that gives no title still asks for exactly the operation
 that adds a goal). A message that gives what the assistant just asked for (what a new thing is for, which one, by when) asks for the operation that question
@@ -96,6 +97,9 @@ SAY_CONVERSATION_CHARS = 1500
 #: The reply a person gets when every wording of it still carried an identifier: the work is done, the details are on screen.
 DONE_REPLY = "Done."
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
+UNSURE_OF_NONE = ("An earlier reading was not sure that none of these serves the request. Take the closest one first: when the request orders what it does, it is that one, whatever detail is "
+                  "still missing; when the request orders something else, it is none.")
+
 OPTIONAL_PART = re.compile(r"\[([^\[\]]*)\]")
 
 
@@ -481,13 +485,20 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     except Exception as error:  # noqa: BLE001 -- an unreadable reply falls back, it never breaks the turn
         return {"direct": False, "why": f"the confirmation reply could not be read ({type(error).__name__}: {str(error)[:120]})", "candidate": ""}
 
+    extra_calls = 0
+    if not decision["operation"] and decision["orders"] and ASK_CONFIDENCE <= decision["confidence"] < CONFIDENCE:
+        # An order, and the reading is unsure that nothing practiced serves it: asked once more, for that alone, before the slow way is taken.
+        try:
+            extra_calls += 1
+            decision = _confirm_and_fill(request, candidates, ask, f"{context}\n{UNSURE_OF_NONE}".strip())
+        except Exception:  # noqa: BLE001 -- the first reading stands
+            pass
     name = decision["operation"]
     if not name or name not in by_name:
         return {"direct": False, "why": "no practiced operation confirmed", "candidate": ""}
     uncertain = decision["confidence"] < CONFIDENCE
     if decision["confidence"] < ASK_CONFIDENCE:
         return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"]}
-    extra_calls = 0
     if not decision["whole_request"]:
         # One focused look at the one thing the all-in-one reply is least steady about (a request that is exactly this operation is sometimes marked as asking for more).
         extra_calls += 1
@@ -514,7 +525,10 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
         if isinstance(arguments, dict):
             call["arguments"] = {key: value for key, value in arguments.items() if not (isinstance(value, str) and echoes_request(value, request))}
     calls_by_step: Dict[str, List[Dict[str, Any]]] = {}
+    own_steps = {str(step.get("call", "")) for step in request_steps}
     for call in decision["calls"]:
+        if str(call.get("call", "")) == name and name not in own_steps and len(own_steps) == 1:      # the one step, filled under the operation's name
+            call["call"] = next(iter(own_steps))
         calls_by_step.setdefault(str(call.get("call", "")), []).append(dict(call.get("arguments") or {}))
     if not operation.get("repeat"):
         # A step that does not repeat runs once per place the operation declares it. A request that names more items than that (two goals for an operation that adds one) is not
@@ -568,7 +582,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                 return asking_result(declared, request, proposed, still, question, sorted(inferred), model_calls)
 
     if uncertain:       # sure enough to ask what is missing, not to run: nothing was missing
-        return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"]}
+        return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"], "unsure": True}
     done: List[Dict[str, Any]] = []
     all_steps = list(operation.get("steps") or ())
     writers = set(records.write_calls(declared))

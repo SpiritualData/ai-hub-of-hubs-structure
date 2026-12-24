@@ -2,6 +2,7 @@
 
 A word search finds a section only when the person used the guide's words ("can I share it with my wife" misses "Sharing a list"), and the model
 planning a reply can decide a question needs no reading at all, so the reading is done in code, before the reply is planned."""
+import logging
 from typing import Any, Callable, Dict, List, Mapping, NamedTuple, Optional, Sequence
 
 from esoi import implementation
@@ -12,6 +13,7 @@ from hubofhubs.intelligence.subconscious.guide_search.pages import (
 )
 from hubofhubs.intelligence.subconscious.guide_search.published import PUBLISHED_PAGES, PublishedPages
 from hubofhubs.intelligence.subconscious.guide_search.ranking import (
+    STEP_LINE,
     GuideSettings, best_guide_sections, read_from_opening, relevant_excerpt, screen_elsewhere, screen_to_offer, section_line, shortlist,
 )
 from hubofhubs.self.assembler.arm_needs import HTTPX, YAML
@@ -67,6 +69,21 @@ class GuideByWords(GuideReading):
         return self.by_words(question, guide_sections(pages), address or page_path, settings or GuideSettings())
 
 
+log = logging.getLogger("hubofhubs.guide_search")
+SAME_PAGE = 3      # this many chosen sections of one page say the message is about what that page is about
+
+
+def with_the_steps(chosen: List[GuideSection], sections: List[GuideSection]) -> List[GuideSection]:
+    """``chosen``, and the first section with numbered steps of the page most of them come from when none of them has steps: a choice made by headings can take everything a page says about
+    a thing and miss how it is done."""
+    pages = [section.rel_path for section in chosen]
+    page = max(pages, key=pages.count, default="")
+    if pages.count(page) < SAME_PAGE or any(len(STEP_LINE.findall(section.body)) >= 2 for section in chosen if section.rel_path == page):
+        return chosen
+    steps = next((section for section in sections if section.rel_path == page and len(STEP_LINE.findall(section.body)) >= 2), None)
+    return [steps, *chosen] if steps is not None else chosen
+
+
 @implementation(SOLUTION, "shortlist_model_choice")
 class GuideByModelChoice(GuideReading):
     """The words shortlist (with the opening of every how-to page) and one model call chooses by meaning, also saying whether the message asks for
@@ -83,5 +100,6 @@ class GuideByModelChoice(GuideReading):
         chosen = sections_that_answer(question, [section_line(section) for section in offered], ask, scope=scope, conversation=conversation)
         if chosen is None:
             return self.by_words(question, sections, address, settings)
-        picked = [read_from_opening(offered[position], sections) for position in chosen.sections]
+        picked = [read_from_opening(section, sections) for section in with_the_steps([offered[position] for position in chosen.sections], sections)]
+        log.info("guide sections: %s", [f"{section.rel_path}#{heading_anchor(section.heading)}" for section in picked])
         return GuideFound(self.reads_of(picked, question, address, settings), screen_elsewhere(picked[0] if picked else None, settings.here), chosen.outside)

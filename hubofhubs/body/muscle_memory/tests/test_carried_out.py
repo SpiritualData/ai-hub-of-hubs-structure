@@ -266,3 +266,32 @@ def test_a_message_that_is_only_the_value_asked_for_is_used_as_that_value():
     said = '{"operation": "start", "confidence": 0.9, "whole_request": true, "orders": %s, "calls": []}'
     assert _confirm_and_fill("walk 10k steps every day", [], lambda prompt: said % "false", "")["orders"] is False
     assert _confirm_and_fill("add a goal to my list", [], lambda prompt: '{"operation": ""}', "")["orders"] is True
+
+
+def test_the_one_step_filled_under_the_operations_name_is_run():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.95, "whole_request": true, "calls": [{"call": "read_day", "arguments": {"day": "2026-01-02"}}]}'])
+    run_step, ran = scripted_run_step()
+    assert carry_out("what is on tomorrow", Candidates([READ_DAY]), ask, run_step)["direct"] is True
+    assert ran == [("get_day", {"day": "2026-01-02"})]
+
+
+def test_a_filled_operation_that_is_not_surely_the_one_meant_is_handed_back_as_unsure():
+    ask, _ = scripted_ask(['{"operation": "read_day", "confidence": 0.6, "whole_request": true, "calls": [{"call": "get_day", "arguments": {"day": "2026-01-02"}}]}'])
+    run_step, ran = scripted_run_step()
+    out = carry_out("what is on tomorrow", Candidates([READ_DAY]), ask, run_step)
+    assert out["direct"] is False and out["unsure"] is True and ran == []
+
+
+def test_an_order_whose_first_reading_is_unsure_of_none_is_read_once_more():
+    from hubofhubs.body.muscle_memory import carried_out
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return '{"operation": "", "confidence": 0.6, "whole_request": false, "orders": true, "calls": []}'
+
+    class Finder:
+        def candidates(self, request, limit):
+            return [{"name": "add_habit", "when": "add a habit", "steps": []}]
+    out = carried_out.carry_out("i want a daily habit", Finder(), ask, lambda *a, **k: None)
+    assert out["direct"] is False and len(prompts) == 2 and carried_out.UNSURE_OF_NONE in prompts[1]

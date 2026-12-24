@@ -1,4 +1,5 @@
 """Route a Request, offline with a scripted model and a scripted planner: the closed list of routes, the structure of the plan-derived route, and that an unusable reply raises."""
+import json
 import sys
 from pathlib import Path
 
@@ -105,8 +106,8 @@ def test_the_examples_classifier_asks_once_with_the_nearest_labelled_requests_th
     arm = ExamplesClassifier(plumbing, LabelledPaths(EXAMPLES, embed), k=2)
     answer = arm.route("beta beta three", {"facts": "a shared team chat", "before": "an earlier line"})
     assert answer == {"path": "web_search", "route": "information", "reason": "needs the web"}
-    prompt, tier = plumbing.asked[0]
-    assert len(plumbing.asked) == 1 and "Path: web_search" in prompt and "Place: a shared team chat" in prompt and "Earlier message: an earlier line" in prompt
+    prompt, tier = next(a for a in plumbing.asked if '"thing"' not in a[0])
+    assert "Path: web_search" in prompt and "Place: a shared team chat" in prompt and "Earlier message: an earlier line" in prompt
     assert "no_action:" in prompt and "em dashes" in prompt and tier == "cheap"
 
 
@@ -114,3 +115,19 @@ def test_the_examples_classifier_asks_once_with_the_nearest_labelled_requests_th
 def test_a_reply_that_names_no_path_raises(reply):
     with pytest.raises(RouteError):
         parse_path(reply)
+
+
+@pytest.mark.parametrize("path, ending, expected", [
+    ("quick_operation", {"thing": "the old goal", "kind": "whole", "verb": "clear out", "names": "none"}, "ask_first"),
+    ("quick_operation", {"thing": "the old goal", "kind": "whole", "verb": "archive", "names": "archive"}, "quick_operation"),
+    ("quick_operation", {"thing": "tomorrow afternoon", "kind": "part", "verb": "clear", "names": "none"}, "quick_operation"),
+    ("quick_operation", {"thing": "", "kind": "whole", "verb": "", "names": "none"}, "quick_operation"),
+    ("quick_operation", None, "quick_operation"),
+    ("decline", {"thing": "the old goal", "kind": "whole", "verb": "clear out", "names": "none"}, "decline")])
+def test_an_order_that_something_goes_without_saying_how_is_asked_about(path, ending, expected):
+    class Two:
+        def ask(self, prompt, tier="cheap"):
+            if '"thing"' in prompt:
+                return json.dumps(ending) if ending else "not readable"
+            return json.dumps({"path": path, "reason": "r"})
+    assert ExamplesClassifier(Two(), LabelledPaths(EXAMPLES, embed), k=2).route("beta beta three")["path"] == expected

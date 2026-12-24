@@ -177,3 +177,97 @@ def test_a_figure_of_the_aim_may_stand_in_the_verdict():
     from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form
     assert broken_form('{"enough": true, "aim": "Speak on 5 days a week", "verdict": "Not yet: below the 5 days a week."}', "going") == []
     assert broken_form('{"enough": true, "aim": "Speak on 5 days a week", "verdict": "Not yet: 2 of 5 days."}', "going")
+
+
+def test_a_word_that_could_mean_two_things_is_asked_about_and_a_question_of_use_is_answered():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form
+    assert broken_form('{"vague": "clear it out", "settled": false, "told": "It is still open."}', "")
+    assert broken_form('{"vague": "clear it out", "settled": false, "question": "Close it or archive it?"}', "") == []
+    assert broken_form('{"vague": "", "settled": false, "told": "It is still waiting."}', "") == []
+    assert broken_form('{"enough": true, "asks_if_it_works": "actually working", "shows": ""}', "going")
+    assert broken_form('{"enough": true, "asks_if_it_works": "", "shows": ""}', "going") == []
+
+
+def test_a_question_back_is_one_sentence_and_the_measure_is_said_whole():
+    from hubofhubs.intelligence.mind.response_writer import short_reply
+    asked = {"vague": "clear", "settled": False, "question": "Archive it, or delete it?"}
+    assert short_reply.broken_form(json.dumps(asked), "") == []
+    assert "more than the question" in short_reply.broken_form(json.dumps(dict(asked, question="I can't do that here. Archive it, or delete it?")), "")[0]
+    going = {"enough": True, "measure": "20 minutes, 5 days a week", "standing": "You did it on 2 of the last 7 days, last on 20 Dec, against 5 days a week."}
+    assert "20 minutes, 5 days a week" in short_reply.broken_form(json.dumps(going), "going")[0]
+    assert short_reply.broken_form(json.dumps(dict(going, standing="You did it on 2 of the last 7 days; the quest asks for 20 minutes on 5 days a week.")), "going") == []
+
+
+def test_a_vague_request_is_settled_only_by_words_that_were_said():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import settled_by_nothing
+    said = "Assistant: Shall I archive the quest or delete it?\nPerson: archive it when I say I am done"
+    assert settled_by_nothing('{"settled": true, "settled_by": "", "meant": "clear it out"}', said)
+    assert settled_by_nothing('{"settled": true, "settled_by": "delete it when I say I am done", "meant": "delete it"}', said)
+    assert not settled_by_nothing('{"settled": true, "settled_by": "archive it when I say I am done", "meant": "archive it"}', said)
+    assert not settled_by_nothing('{"settled": false, "question": "Which one?"}', said)
+
+
+def test_a_statement_is_written_again_as_a_question_when_their_word_is_open():
+    from hubofhubs.intelligence.mind.response_writer import short_reply
+    replies = ['{"vague": "", "settled": false, "told": "Nothing was changed."}', '{"vague": "clear", "settled": false, "question": "Archive it, or delete it?"}']
+    prompts = []
+
+    class Provider:
+        def answer(self, messages, **_):
+            prompts.append(messages[0]["content"])
+            return replies[len(prompts) - 1]
+    answer = short_reply.answer_from_material(Provider(), message="clear it out", material="A goal.", rules="", model=None, today="1 May", path=short_reply.ASK_FIRST, open_word="clear out")
+    assert answer.text == "Archive it, or delete it?" and len(prompts) == 2 and "clear out" in prompts[0]
+
+
+def test_a_step_of_the_list_a_reply_follows_is_never_left_out():
+    from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads, skipped_steps
+    page = "How to\n1. **Start.** Tap **Add trial**.\n2. **Link it:** tap **Choose data**.\n3. **Live it:** do it.\n4. **Read:** tap **Show result**.\n\nMore."
+    short = "1. Tap **Add trial**.\n2. Do it.\n3. Tap **Show result**."
+    assert skipped_steps(short, [page]) == ["**Link it:** tap **Choose data**."]
+    assert skipped_steps(short + "\n4. Tap **Choose data**.", [page]) == [] and skipped_steps("Tap **Add trial**, later **Show result**.", [page]) == []
+    assert skipped_steps("1. Tap **Other**.\n2. Tap **Add trial**.", [page]) == []
+    prompts = []
+
+    class Provider:
+        def answer(self, messages, **_):
+            prompts.append(messages[0]["content"])
+            return short if len(prompts) == 1 else "whole"
+    assert reply_from_reads(Provider(), message="how?", reads=[{"text": page}], rules="", model=None) == "whole" and "Choose data" in prompts[1]
+
+
+def test_how_it_stands_is_one_sentence_when_the_whole_was_already_said():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form
+    head = '{"enough": true, "standing": "Two of seven days. Nothing since Monday.", "asks_if_it_works": ""}'
+    assert broken_form(head, "going") == [] and "at most 1" in broken_form(head, "going", opened=True)[0]
+
+
+def test_a_step_the_records_do_not_name_is_written_again():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import answer_from_material
+    form = '{"enough": true, "verdict": "You are behind.", "action_from": "cycling and swimming only", "one_change": "%s"}'
+    replies = [form % "What matters most now is booking a check.", form % "What matters most now is cycling today."]
+    prompts, asked = [], []
+
+    class Provider:
+        def answer(self, messages, **_):
+            prompts.append(messages[0]["content"])
+            return replies[len(prompts) - 1]
+
+    def check(prompt):
+        asked.append(prompt)
+        return '{"tells": "book a check", "words": "", "named": false}'
+    answer = answer_from_material(Provider(), message="how is it going?", material="No running, cycling and swimming only.", rules="", model=None, today="1 May", asks="going", check=check)
+    assert "cycling today" in answer.text and len(asked) == 1 and "book a check" in prompts[1]
+
+
+def test_a_form_without_its_closing_brace_is_read_and_one_that_cannot_be_read_is_written_again():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import answer_from_material, parse_material_answer
+    assert parse_material_answer('{"enough": true, "verdict": "On track."').text == "On track."
+    replies = ['{"enough": true, "gist": "x")\n\nHere it is.', '{"enough": true, "gist": "x"}\n\nHere it is.']
+    prompts = []
+
+    class Provider:
+        def answer(self, messages, **_):
+            prompts.append(messages[0]["content"])
+            return replies[len(prompts) - 1]
+    assert answer_from_material(Provider(), message="m", material="", rules="", model=None, today="1 May").text == "Here it is." and len(prompts) == 2

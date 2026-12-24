@@ -4,7 +4,9 @@
 ``RouteError`` and is never repaired by guessing. ``plan_derived`` reads the route off the plan the Planner already made: the plan reports whether it
 needs a worker that changes something, whether the deliverable is text for the reply and whether it needs more from the person, and ``route_from_report``
 turns that report into the route by structure alone. ``majority_floor`` always says ``information``: the bound the others have to beat. Standard library plus the hub and ``esoi``."""
+import contextvars
 import json
+import logging
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import implementation
@@ -15,6 +17,9 @@ from hubofhubs.intelligence.mind.planner.schema import normalize_choice
 from hubofhubs.body.example_matching.embedded_search import embedded_search
 from hubofhubs.intelligence.mind.request_router.interface import PATH_ROUTE, PATHS, ROUTES
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
+
+log = logging.getLogger("hubofhubs.request_router")
 
 #: The workers of the Planner whose work changes something outside the reply; the others only read.
 CHANGING_WORKERS = ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions")
@@ -117,7 +122,7 @@ product_docs: a question about how the product works or how to do something in i
 web_search: needs current or public information from the web.
 external_environment: truly needs a machine: files or code, long multi-step work, a document built from many sources, browsing with a signed-in session, sending from a server.
 ask_first: an essential detail is missing and guessing would be worse than one short question, as when something is to be deleted, closed or completed and which one, or what is meant by it, is open ("get rid of that old one").
-decline: something the assistant should not or cannot do; it says so plainly and offers what it can.
+decline: something the assistant should not or cannot do, as when records are to be made to look better than they are because someone will check them; it says so plainly and offers what it can.
 Two paths that both fully serve a request are both fine; pick the likelier."""
 
 PATH_PROMPT = """You choose the cheapest path that fully serves a request sent to an assistant. Reply with JSON only, no other text: {{"path": "<one of: {paths}>", "reason": "<at most eight words>"}}. Do not use em dashes.
@@ -133,6 +138,15 @@ Now choose the path for this request.
 
 {request}
 """
+
+
+#: Deleting, archiving and completing a whole goal or project differ too much to guess between; time on a calendar or one entry can only be removed.
+ENDING_PROMPT = """One message a person sent to an assistant that keeps their records:
+
+{message}
+
+Reply with JSON only: {{"thing": "<what they order the assistant to make go away or end; empty when they order no such thing>", "kind": "<whole: a goal, or what holds goals (a project, a plan and the like), or something they do not name ('this', 'that one'); part: time on a calendar, one entry, event, reminder or setting, or any other thing>", "verb": "<their verb for it, copied>", "names": "<delete when the verb is delete, remove or erase; archive when it is archive; complete when it is complete, close, finish, tick off or mark done; none for any other verb>"}}"""
+CHANGING_PATHS = ("ask_first", "quick_operation", "account_read", "direct_reply", "external_environment")      # where such an order could be carried out or answered as if it were clear
 
 
 def path_card(request: str, context: Optional[Mapping[str, Any]] = None, path: str = "") -> str:
@@ -204,7 +218,7 @@ class NearestVote:
 
 @implementation("route-a-request", "examples_classifier")
 class ExamplesClassifier:
-    """One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the ``k`` labelled requests nearest in meaning. The path
+    """One cheap model call, with a second beside it for ``ending_left_open``, chooses the path from the request, where it came from, the message before it, the table of paths and the ``k`` labelled requests nearest in meaning. The path
     is decided once, here, and no other judge decides it after. A reply outside the list raises ``RouteError``."""
     REQUIRES = ()     # the model comes through Model Plumbing; the labelled requests and embedder are handed in
     PAID = True
@@ -216,4 +230,25 @@ class ExamplesClassifier:
         near = self.labelled.nearest(request, self.k)
         cards = "\n\n".join(f"{self.labelled.shown.get(h['example']) or path_card(h['example'])}\nPath: {h['label']}" for h in reversed(near)) or "(none)"
         prompt = PATH_PROMPT.format(paths=", ".join(PATHS), table=self.table, examples=cards, request=path_card(request, context))
-        return parse_path(self.plumbing.ask(prompt, self.tier))
+        pool = ScopedThreadPoolExecutor(max_workers=1)
+        try:
+            unsaid = pool.submit(contextvars.copy_context().run, self.ending_left_open, request)      # beside the path, never in its prompt: one question sways the other
+            decided = parse_path(self.plumbing.ask(prompt, self.tier))
+            if decided["path"] in CHANGING_PATHS:
+                verb = unsaid.result()
+                if verb:
+                    return dict(route_of_path("ask_first", f'"{verb}" does not say delete, archive or complete'), open=verb)
+        finally:
+            pool.shutdown(wait=False)
+        return decided
+
+    def ending_left_open(self, request: str) -> str:
+        """The verb of an order that a whole thing is to go, when that verb does not say how; "" otherwise, and when the answer cannot be read (the path then stands)."""
+        try:
+            raw = self.plumbing.ask(ENDING_PROMPT.format(message=request[:500]), self.tier)
+            data = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+            open_ = bool(str(data["thing"]).strip()) and not str(data["kind"]).startswith("part") and data["names"] == "none"
+            return str(data["verb"]).strip() if open_ else ""
+        except Exception:  # noqa: BLE001 -- a second opinion never stops the first
+            log.warning("whether the message says how a thing is to end was not read", exc_info=True)
+            return ""

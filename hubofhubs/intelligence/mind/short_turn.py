@@ -376,6 +376,8 @@ class ShortTurn:
         path = short_path_of(judged, chosen.tells(judged) if chosen is not None else None, len(chosen.reads) if chosen is not None else 0)
         if chosen is not None and chosen.asks == LACKS and judged != ENVIRONMENT_PATH:      # no operation took it either: a question back, not a plan
             path = ASK_FIRST
+        if not path and judged == "quick_operation" and self.system.waiting().get("operation_unsure"):      # filled, but not surely the one they mean: asked, not planned
+            path = ASK_FIRST
         if judged == "web_search" and self.system.web() is None:
             path = ""
         # A link or a stored document can be judged as work on a machine; when the read choice named reads that are all it takes, it is a read.
@@ -394,7 +396,7 @@ class ShortTurn:
                 self.system.status("Answering")
                 text = acknowledge(provider, message=self.turn.message, rules=self.system.voice(), model=model, conversation=self.turn.conversation)
             else:
-                text = self.answer_from_reads(provider, model, path, chosen)
+                text = self.answer_from_reads(provider, model, path, chosen, unclear=judged == ASK_FIRST)
         except Exception:  # noqa: BLE001 -- the full flow answers when the short one cannot
             log.warning("short turn failed, planning normally", exc_info=True)
             return None
@@ -405,8 +407,9 @@ class ShortTurn:
         return ShortReply(text, path, "A message that asks for nothing." if nothing else "Answered by reading what it needs.", "inform" if nothing else "ask", model,
                           from_reads=True)
 
-    def answer_from_reads(self, provider: Any, model: Optional[str], path: str, chosen: Any) -> str:
-        """The reads, then one writing call. What the writer says is missing is read once more before the full flow is given the turn."""
+    def answer_from_reads(self, provider: Any, model: Optional[str], path: str, chosen: Any, unclear: bool = False) -> str:
+        """The reads, then one writing call. What the writer says is missing is read once more before the full flow is given the turn; ``unclear`` (the path judgment found
+        the message to lack something only the person can say): it is asked for instead."""
         turn, short = self.turn, path in (DECLINE, ASK_FIRST)      # a decline or a question makes the reads chosen for it, but no guidance is searched for it
         reads = list(chosen.reads) if chosen is not None else []
         asks = turn.asks
@@ -433,12 +436,15 @@ class ShortTurn:
         offered = self.system.changes_offered() if short else ""      # a question or a refusal offers only what can be done here
         self.system.status("Answering")
 
-        def write(all_read: bool = False) -> Any:
+        def write(all_read: bool = False, path: str = path) -> Any:
             return answer_from_material(provider, message=turn.message, material=self.system.material(view, turn.gathered),
                                         rules="\n\n".join(p for p in (self.system.voice(), offered) if p), model=model, today=turn.today,
-                                        conversation=turn.conversation, path=path, asks=asks, all_read=all_read, check=self.check)
+                                        conversation=turn.conversation, path=path, asks=asks, all_read=all_read, check=self.check,
+                                        opened=any(entry.get("lead") for entry in turn.gathered), open_word=str((self.path() or {}).get("open") or "") if path == ASK_FIRST else "")
 
         answer = write()
+        if not answer.enough and unclear and not short:
+            short, answer = True, write(path=ASK_FIRST)
         if not answer.enough and not short:
             more = self.missing_reads(answer.missing, made=reads)
             if more is not None:
