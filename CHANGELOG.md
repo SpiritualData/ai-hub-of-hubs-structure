@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A yes or no flag that only a neighbouring operation of the list declares is left out of a filled step, so the step is carried out instead of being refused.
+
 ## 0.7.27 (2026-12-24)
 
 - A message that also orders something saved or changed is not answered by reading alone: the writer names the order and the full flow carries it out with the reads kept.

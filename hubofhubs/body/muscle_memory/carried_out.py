@@ -223,6 +223,15 @@ def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping
             for call in (data.get("calls") or ()) if isinstance(call, Mapping)]
 
 
+def without_neighbours_flags(arguments: Mapping[str, Any], declared: Mapping[str, Any], others: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """``arguments`` without a yes or no flag that only another operation of the same list declares: the operations are read side by side, so one's flag is sometimes written on its
+    neighbour, whose step then refuses the whole call. Only a flag is left out, since it holds nothing the person said; a value under a neighbour's name stays, and stops the direct path."""
+    from hubofhubs.body.muscle_memory import operation_records as records
+    own = {name for step in declared.get("steps") or () for name in (step.get("arguments") or {})} | {str(field["name"]) for field in records.fields_of(declared)}
+    neighbours = {name for other in others for step in (other.get("steps") or ()) for name in (step.get("arguments") or {})}
+    return {name: value for name, value in arguments.items() if name in own or name not in neighbours or not isinstance(value, bool)}
+
+
 def _missing_argument(step: Mapping[str, Any], arguments: Mapping[str, Any]) -> Optional[str]:
     for name in (step.get("arguments") or {}):
         value = arguments.get(name)
@@ -564,6 +573,9 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
         arguments = call.get("arguments")
         if isinstance(arguments, dict):
             call["arguments"] = {key: value for key, value in arguments.items() if not (isinstance(value, str) and echoes_request(value, request))}
+    for call in decision["calls"]:
+        if isinstance(call.get("arguments"), dict):
+            call["arguments"] = without_neighbours_flags(call["arguments"], declared, [other for other in candidates if str(other.get("name", "")) != name])
     calls_by_step: Dict[str, List[Dict[str, Any]]] = {}
     own_steps = {str(step.get("call", "")) for step in request_steps}
     for call in decision["calls"]:

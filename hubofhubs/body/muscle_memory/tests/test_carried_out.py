@@ -330,3 +330,12 @@ def test_a_value_the_first_reading_left_out_is_read_for_once_more_before_it_is_a
         run_step, ran = scripted_run_step()
         carry_out("i moved to tokyo, switch my time zone", Candidates([setting]), ask, run_step)
         assert bool(ran) is runs
+
+
+def test_a_flag_of_another_operation_in_the_list_is_left_out_and_a_value_under_its_name_is_not():
+    goal = {"name": "add_goal", "when": "add a goal", "steps": [{"call": "create_goal", "arguments": {"title": "the title", "due": "the day", "was_asked": "true"}, "from": "request"}]}
+    for extra, sent in (({"was_asked": True}, {"title": "milk"}), ({"due": "friday"}, {"title": "milk", "due": "friday"}), ({"unheard_of": True}, {"title": "milk", "unheard_of": True})):
+        ask, _ = scripted_ask([confirmation("add_item", [{"call": "create_item", "arguments": {"title": "milk", **extra}}])])
+        run_step, calls = scripted_run_step()
+        carry_out("add an item for the shop", Candidates([ADD_ITEM, goal]), ask, run_step)
+        assert calls[-1] == ("create_item", sent)
