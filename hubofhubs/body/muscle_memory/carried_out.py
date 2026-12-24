@@ -79,13 +79,15 @@ out any code or identifier. Say only what the steps below found: never say that 
 recorded unless a step below read that very thing and showed it so, and when the request asks for something no step read,
 say that it was not read.
 
-Request: {request}
+{before}Request: {request}
 
 What was done:
 {done}
 
 Reply with the words only, no JSON, no markdown."""
 
+#: Characters of the earlier conversation the wording call sees (its end): an instruction given there about how to answer.
+SAY_CONVERSATION_CHARS = 1500
 #: The reply a person gets when every wording of it still carried an identifier: the work is done, the details are on screen.
 DONE_REPLY = "Done."
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
@@ -203,7 +205,7 @@ def _plain(text: str, plain: Optional[Callable[[str], str]]) -> str:
 
 
 def _say(request: str, done: Sequence[Mapping[str, Any]], ask: Callable[[str], str],
-         plain: Optional[Callable[[str], str]] = None, show: Optional[Callable[[str, Any], Optional[str]]] = None) -> str:
+         plain: Optional[Callable[[str], str]] = None, show: Optional[Callable[[str, Any], Optional[str]]] = None, conversation: str = "") -> str:
     """One model call words the answer from what the steps found. ``plain`` takes identifiers out of each result's text first, and a step run for one
     named thing (an ``item_id`` argument, shown through ``show``) is headed with that thing's name."""
     parts = []
@@ -217,7 +219,9 @@ def _say(request: str, done: Sequence[Mapping[str, Any]], ask: Callable[[str], s
                     break
         parts.append(f"- {entry['call']}{head}: {_plain(str(entry['text']), plain)}")
     rendered = "\n".join(parts) or "(nothing)"
-    return str(ask(SAY_PROMPT.format(request=request, done=rendered)) or "").strip()
+    said = str(conversation or "").strip()[-SAY_CONVERSATION_CHARS:]
+    before = f"The conversation before the request (follow what they asked earlier about how to answer):\n{said}\n\n" if said else ""
+    return str(ask(SAY_PROMPT.format(before=before, request=request, done=rendered)) or "").strip()
 
 
 def _fields_of(entry: Mapping[str, Any]) -> Dict[str, Any]:
@@ -255,7 +259,7 @@ def reply_mode_of(operation: Mapping[str, Any], narrow: bool) -> str:
 
 def compose_reply(operation: Mapping[str, Any], request: str, done: Sequence[Mapping[str, Any]], ask: Optional[Callable[[str], str]],
                   show: Optional[Callable[[str, Any], Optional[str]]], plain: Optional[Callable[[str], str]], unfit: Optional[Callable[[str], bool]],
-                  narrow: bool) -> "tuple[str, int]":
+                  narrow: bool, conversation: str = "") -> "tuple[str, int]":
     """The reply of a finished operation and the model calls it cost: its template (no call), the last step's text, or one worded call (see ``carry_out``)."""
     from hubofhubs.body.muscle_memory import operation_records as records
     show = records.shown_by(operation, show)
@@ -271,7 +275,7 @@ def compose_reply(operation: Mapping[str, Any], request: str, done: Sequence[Map
         try:
             if ask is None:
                 raise ValueError("no model to word the reply")
-            reply = _say(request, done, ask, plain, show)
+            reply = _say(request, done, ask, plain, show, conversation)
         except Exception:  # noqa: BLE001
             reply = _plain(done[-1]["text"], plain) if done else ""
         calls += 1
@@ -285,7 +289,7 @@ def compose_reply(operation: Mapping[str, Any], request: str, done: Sequence[Map
         try:
             if ask is None:
                 raise ValueError("no model")
-            reply = _say(request, done, ask, plain, show)
+            reply = _say(request, done, ask, plain, show, conversation)
             calls += 1
         except Exception:  # noqa: BLE001
             reply = DONE_REPLY
@@ -612,7 +616,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
             if not ok:
                 return {"direct": False, "why": f"step {call_name} did not succeed", "done": done}
 
-    reply, extra = compose_reply(operation, request, done, ask, show, plain, unfit, decision["narrow"])
+    reply, extra = compose_reply(operation, request, done, ask, show, plain, unfit, decision["narrow"], conversation)
     model_calls += extra
     arguments = _sources(declared, done, sorted(inferred), defaulted=sorted(defaulted))
     out = {"direct": True, "state": "done", "operation": name, "steps": done, "reply": reply, "model_calls": model_calls, "declared": declared, "request": request,
