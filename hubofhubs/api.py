@@ -733,6 +733,7 @@ NAMES = {
         "AnswerKit", "AnsweringMixin",
     ),
     "hubofhubs.intelligence.mind.response_writer.out_of_reach": ("say_out_of_reach",),
+    "hubofhubs.intelligence.mind.short_turn": ("HandOver", "OwnRead", "ShortReply", "ShortTurn", "Turn", "TurnSystem"),
     "hubofhubs.intelligence.mind.response_writer.reply_from_reads": ("reply_from_reads",),
     "hubofhubs.intelligence.mind.response_writer.short_reply": ("ACCOUNT_READ", "ASK_FIRST", "DECLINE", "MaterialAnswer", "acknowledge", "answer_from_material", "short_path_of"),
     "hubofhubs.intelligence.subconscious.focus_context.choose_reads": ("ReadsChosen", "choose_reads"),
