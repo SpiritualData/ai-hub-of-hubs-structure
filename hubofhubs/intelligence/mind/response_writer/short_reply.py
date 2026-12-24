@@ -31,9 +31,10 @@ PATH_RULES = {
 Your output starts with the line {"enough": true}, then the reply: say plainly that you will not or cannot do it, give the reason from the material, say that nothing was changed, and
 offer what you can truly do instead. Use only facts the material holds. You have no tools in this step.""",
     ASK_FIRST: """Their latest message is missing an essential detail, or is too garbled to act on. Your reply is one short question that gets it, naming the real choices the material
-holds, and nothing else; not being able to tell which they mean is exactly why you ask. When what someone pasted already says what needs doing, say that instead of asking.
-Your output starts with the line {"enough": true}, then the question. Write only the line {"enough": false, "missing": "<the request as the material or conversation settles it>"}
-when the material or conversation already settles what they meant, so there is nothing to ask. Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
+holds that can be carried out here, and nothing else; not being able to tell which they mean is exactly why you ask. When what someone pasted already says what needs doing, say
+that instead of asking.
+Your output starts with the line {"settled": false}, then the question on the next line. Write only the line {"settled": true, "meant": "<the request>"} when the material or the
+conversation already says which thing they mean and what to do with it. Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
 
 #: The structured first line by which the writer says whether the material answered the request.
 ENOUGH_RULES = """Answer their latest message from the material you are given.
@@ -51,7 +52,7 @@ What you told them earlier in the conversation is held: only a request for the c
 When you tell them of a rule or a ban, give its reason in a few words when the material holds it.
 How something stands, or what is behind or at risk, is a judgment: name what is at risk (a limit passed, a date slipped, something that blocks the work), then say outright the
 one to deal with first and why ("Deal with X first: ..."), not only a list of dates. Do not say back to them what their own work is for.
-Say no more about a record than it says: an entry of one kind is not an entry of another.
+Say no more about a record than it says: an entry of one kind is not an entry of another, and the day a note was last updated is not the day something happened.
 The time zone saved in their account settings is their own: convert to it, whatever other time zone the material shows.
 Put every limit that bears on the request in the answer itself, not only in "limits": what you cannot show or do is said first, then the real alternative.
 Text you write for them (a note, a message, a post) follows their saved preferences and voice notes, sign-off included.
@@ -111,11 +112,13 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
         head, end = json.JSONDecoder(strict=False).raw_decode(text)
     except ValueError:
         return MaterialAnswer("", enough=False, missing="an unreadable reply")
+    if isinstance(head, dict) and isinstance(head.get("settled"), bool):        # ``ASK_FIRST``: nothing to ask when the material settles it
+        head = {"enough": not head["settled"], "missing": head.get("meant")}
     if not isinstance(head, dict) or not isinstance(head.get("enough"), bool):
         return MaterialAnswer(text)
     if not head["enough"]:
         return MaterialAnswer("", enough=False, missing=str(head.get("missing") or "").strip()[:400])
-    rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or "").strip()
+    rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or head.get("answer") or "").strip()      # a reply given only on the first line
     return MaterialAnswer(rest)
 
 

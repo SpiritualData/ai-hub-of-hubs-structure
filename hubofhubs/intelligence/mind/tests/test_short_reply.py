@@ -70,3 +70,10 @@ def test_a_decline_and_a_question_say_what_the_reply_is():
 def test_an_account_read_with_reads_chosen_is_taken_when_the_read_choice_doubts_it():
     assert short_path_of("account_read", False, 2) == "account_read"
     assert short_path_of("account_read", False, 0) == short_path_of("direct_reply", False, 2) == ""
+
+
+def test_a_question_path_gives_way_only_when_the_material_settles_it_and_a_one_line_reply_is_kept():
+    ask = lambda reply: answer_from_material(Provider(reply), message="x", material="", rules="", model=None, today="2030-01-02", path="ask_first")
+    assert ask('{"settled": false}\nWhich one?').text == "Which one?"
+    assert not ask('{"settled": true, "meant": "archive it"}').enough
+    assert ask('{"enough": true, "answer": "Archive or delete?"}').text == "Archive or delete?"
