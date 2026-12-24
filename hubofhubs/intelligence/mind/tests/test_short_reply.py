@@ -43,7 +43,7 @@ def test_the_read_choice_names_its_reads_and_says_whether_reading_is_enough():
     reads = [{"name": "search", "args": {"text": "Ana"}}]
     chosen = choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": reads}), "when can Ana?", catalogue)
     assert chosen.only_reads and chosen.reads == reads
-    assert choose_reads(lambda prompt: json.dumps({"only_reads": False, "reads": reads}), "add Ana", catalogue) == ReadsChosen(False, reads)
+    assert choose_reads(lambda prompt: json.dumps({"only_reads": False, "reads": reads}), "add Ana", catalogue) == ReadsChosen(False, reads, only_told=False)
     assert choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": []}), "how many?", catalogue).reads == []
     assert choose_reads(lambda prompt: "not json", "x", catalogue) is None
 
@@ -88,9 +88,9 @@ def test_a_verdict_is_the_reply_with_how_it_stands_and_the_one_change():
 def test_a_message_of_judgment_gets_one_form_and_every_other_message_the_plain_line():
     from hubofhubs.intelligence.mind.response_writer.short_reply import JUDGED_KINDS, form_of
     from hubofhubs.intelligence.subconscious.focus_context.choose_reads import KINDS_ASKED
-    assert set(JUDGED_KINDS) == set(KINDS_ASKED) - {"next", "text", "said", "lacks"}
+    assert set(JUDGED_KINDS) == set(KINDS_ASKED) - {"next", "text", "said", "lacks", "if_so"}
     assert all('"gist"' not in form_of("account_read", kind) for kind in JUDGED_KINDS)
-    assert '"gist"' in form_of("account_read") and '"written_to"' in form_of("account_read", "text") and '"written_to"' not in form_of("account_read", "next") and not form_of("ask_first")
+    assert '"gist"' in form_of("account_read") and '"written_to"' in form_of("account_read", "text") and '"written_to"' not in form_of("account_read", "next") and "one line of JSON" in form_of("ask_first")
 
 
 def test_a_question_back_is_the_question_alone():
@@ -188,14 +188,29 @@ def test_a_word_that_could_mean_two_things_is_asked_about_and_a_question_of_use_
     assert broken_form('{"enough": true, "asks_if_it_works": "", "shows": ""}', "going") == []
 
 
+def test_what_only_they_can_give_is_asked_for_and_a_time_elsewhere_is_worked_out():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, clock_note
+    assert "the receipt" in broken_form('{"only_they": "the receipt", "settled": false, "told": "Nothing was added."}', "")[0]
+    assert broken_form('{"only_they": "", "settled": false, "told": "It is still waiting."}', "") == []
+    assert "19:30" in clock_note("dubai calls at 6pm", "2026-12-25T00:01:59+05:30") and clock_note("dubai calls at 6pm", "1 May") == ""
+
+
 def test_a_question_back_is_one_sentence_and_the_measure_is_said_whole():
     from hubofhubs.intelligence.mind.response_writer import short_reply
     asked = {"vague": "clear", "settled": False, "question": "Archive it, or delete it?"}
     assert short_reply.broken_form(json.dumps(asked), "") == []
-    assert "more than the question" in short_reply.broken_form(json.dumps(dict(asked, question="I can't do that here. Archive it, or delete it?")), "")[0]
+    assert short_reply.parse_material_answer(json.dumps(dict(asked, question="I can't do that here. Archive it, or delete it?"))).text == "Archive it, or delete it?"
+    assert "more than the question" in short_reply.broken_form(json.dumps(dict(asked, question="Archive it? Or delete it?")), "")[0]
     going = {"enough": True, "measure": "20 minutes, 5 days a week", "standing": "You did it on 2 of the last 7 days, last on 20 Dec, against 5 days a week."}
     assert "20 minutes, 5 days a week" in short_reply.broken_form(json.dumps(going), "going")[0]
     assert short_reply.broken_form(json.dumps(dict(going, standing="You did it on 2 of the last 7 days; the quest asks for 20 minutes on 5 days a week.")), "going") == []
+
+
+def test_a_count_is_said_with_the_log_it_comes_from():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form
+    form = {"enough": True, "counted_in": "Run Log", "standing": "You logged running on 3 of the last 7 days."}
+    assert "Run Log" in broken_form(json.dumps(form), "going")[0]
+    assert broken_form(json.dumps(dict(form, standing="Your Run Log holds 3 of the last 7 days.")), "going") == []
 
 
 def test_a_vague_request_is_settled_only_by_words_that_were_said():
@@ -271,3 +286,25 @@ def test_a_form_without_its_closing_brace_is_read_and_one_that_cannot_be_read_is
             prompts.append(messages[0]["content"])
             return replies[len(prompts) - 1]
     assert answer_from_material(Provider(), message="m", material="", rules="", model=None, today="1 May").text == "Here it is." and len(prompts) == 2
+
+
+def test_a_faulty_aside_is_left_out_and_a_faulty_answer_is_written_again():
+    from hubofhubs.intelligence.mind.response_writer.second_reading import Fault, faults_in
+    from hubofhubs.intelligence.mind.response_writer.short_reply import without_aside
+    reply = "About 3 weeks (21 days) are left. It moved from 31 December, so you have three extra weeks.\n\nRest until 1 January."
+    aside = Fault.in_words("wrong", "so you have three extra weeks")
+    assert without_aside(reply, [aside]) == "About 3 weeks (21 days) are left.\n\nRest until 1 January."
+    assert without_aside(reply, [Fault.in_words("wrong", "About 3 weeks (21 days) are left")]) == ""
+    assert without_aside(reply, [aside, Fault("it does not answer this part of the message: which race")]) == ""
+    looked = "I can't mark them complete. No orders have come in yet. Nothing was changed."
+    assert without_aside(looked, [Fault.in_words("unread", "No orders have come in yet.", unread=True)]) == "I can't mark them complete. Nothing was changed."
+    assert without_aside(looked, [Fault.in_words("wrong", "No orders have come in yet.")]) == ""
+    assert without_aside("Plan:\n- Run on Monday.", [Fault.in_words("wrong", "Run on Monday")]) == ""
+    said = json.dumps({"asks": [], "wrong": [], "looked": [{"reply_says": "Nothing on your calendar conflicts.", "read_shows": ""}, {"reply_says": "Nothing is waiting for you.", "read_shows": "No open asks"}]})
+    found = faults_in(lambda prompt: said, message="when is that", reply="It is at 7:30 pm. Nothing on your calendar conflicts. Nothing is waiting for you.", material="No open asks", today="1 May")
+    assert len(found) == 1 and found[0].quoted == "Nothing on your calendar conflicts."
+
+
+def test_what_did_not_arrive_is_said_before_it_is_asked_for():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import parse_material_answer
+    assert parse_material_answer('{"settled": false, "question": "Can you send it again?", "did_not_come": "No receipt came with your message."}').text == "No receipt came with your message. Can you send it again?"

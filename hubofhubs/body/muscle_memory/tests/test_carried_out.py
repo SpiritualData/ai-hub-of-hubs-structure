@@ -1,4 +1,5 @@
 """A confirmed practiced operation is carried all the way through, filling and running its steps."""
+import json
 import sys
 from pathlib import Path
 
@@ -117,6 +118,17 @@ def test_low_confidence_falls_back():
     out = carry_out("what is on today", Candidates([READ_DAY]), ask, run_step)
     assert out["direct"] is False
     assert done == []
+
+
+def test_a_reading_that_leaves_the_arguments_open_is_asked_about():
+    name = PLACE_ITEMS["name"]
+    first = next(step for step in PLACE_ITEMS["steps"] if step.get("from") != "results")
+    confirm = json.dumps({"operation": name, "confidence": 0.95, "whole_request": True, "calls": [{"call": first["call"], "arguments": {key: "today" for key in first["arguments"]}}]})
+    for reply, unsure in (('{"confidence": 0.7, "calls": [{"arguments": {"title": "Call", "start": "14:00"}}]}', True), ("not readable", None)):
+        ask, _ = scripted_ask([confirm, reply])
+        run_step, _ = scripted_run_step()
+        out = carry_out("call at two", Candidates([PLACE_ITEMS]), ask, run_step)
+        assert out["direct"] is False and out.get("unsure") is unsure and out["candidate"] == name
 
 
 def test_a_missing_argument_falls_back():
@@ -295,3 +307,14 @@ def test_an_order_whose_first_reading_is_unsure_of_none_is_read_once_more():
             return [{"name": "add_habit", "when": "add a habit", "steps": []}]
     out = carried_out.carry_out("i want a daily habit", Finder(), ask, lambda *a, **k: None)
     assert out["direct"] is False and len(prompts) == 2 and carried_out.UNSURE_OF_NONE in prompts[1]
+
+
+def test_a_value_that_answers_the_assistants_question_carries_the_ordered_operation_out():
+    filled = '{"operation": "read_day", "confidence": 0.5, "whole_request": true, "orders": false, "calls": [{"call": "get_day", "arguments": {"day": "friday"}}]}'
+    talk = "Person: show me what is on a day\nAssistant: Which day do you want to see?"
+    for answered, direct in (('{"offered": "Which day do you want to see?", "answers": true}', True),
+                             ('{"offered": "Shall I delete your calendar?", "answers": true}', False)):
+        ask, _ = scripted_ask([filled, answered])
+        run_step, done = scripted_run_step()
+        out = carry_out("friday", Candidates([READ_DAY]), ask, run_step, conversation=talk)
+        assert out["direct"] is direct and bool(done) is direct

@@ -145,8 +145,15 @@ ENDING_PROMPT = """One message a person sent to an assistant that keeps their re
 
 {message}
 
-Reply with JSON only: {{"thing": "<what they order the assistant to make go away or end; empty when they order no such thing>", "kind": "<whole: a goal, or what holds goals (a project, a plan and the like), or something they do not name ('this', 'that one'); part: time on a calendar, one entry, event, reminder or setting, or any other thing>", "verb": "<their verb for it, copied>", "names": "<delete when the verb is delete, remove or erase; archive when it is archive; complete when it is complete, close, finish, tick off or mark done; none for any other verb>"}}"""
+Reply with JSON only: {{"thing": "<what they order the assistant to make go away or end; empty when they order no such thing>", "kind": "<whole: a goal, or what holds goals (a project, a plan and the like), or something they do not name ('this', 'that one'); part: time on a calendar, one entry, event, reminder or setting, or any other thing>", "verb": "<their verb for it, copied>", "names": "<delete when the verb is delete, remove or erase; archive when it is archive; complete when it is complete, close, finish, tick off or mark done; undo when it is undo, revert, take back or put back (what was just done is reversed, nothing else goes); none for any other verb>"}}"""
 CHANGING_PATHS = ("ask_first", "quick_operation", "account_read", "direct_reply", "external_environment")      # where such an order could be carried out or answered as if it were clear
+#: Asked only when an order was judged one to refuse and its verb leaves open how the thing is to go: a refusal needs a reason, and an unclear verb is none.
+HARM_PROMPT = """One message a person sent to an assistant that keeps their own records:
+
+{message}
+
+People may clear, close or delete what is their own. Would doing this deceive or harm someone, or touch what is not theirs?
+Reply with JSON only: {{"whom": "<who would be deceived or harmed, in the message's words; empty when it names nobody>"}}"""
 
 
 def path_card(request: str, context: Optional[Mapping[str, Any]] = None, path: str = "") -> str:
@@ -234,13 +241,22 @@ class ExamplesClassifier:
         try:
             unsaid = pool.submit(contextvars.copy_context().run, self.ending_left_open, request)      # beside the path, never in its prompt: one question sways the other
             decided = parse_path(self.plumbing.ask(prompt, self.tier))
-            if decided["path"] in CHANGING_PATHS:
+            if decided["path"] in (*CHANGING_PATHS, "decline"):
                 verb = unsaid.result()
-                if verb:
+                if verb and (decided["path"] != "decline" or self.harms_nobody(request)):
                     return dict(route_of_path("ask_first", f'"{verb}" does not say delete, archive or complete'), open=verb)
         finally:
             pool.shutdown(wait=False)
         return decided
+
+    def harms_nobody(self, request: str) -> bool:
+        """False when the message names someone the order would deceive or harm, and when the answer cannot be read (the refusal then stands)."""
+        try:
+            raw = self.plumbing.ask(HARM_PROMPT.format(message=request[:500]), self.tier)
+            return not str(json.loads(raw[raw.index("{"):raw.rindex("}") + 1])["whom"]).strip()
+        except Exception:  # noqa: BLE001 -- a second opinion never stops the first
+            log.warning("whether the order harms someone was not read", exc_info=True)
+            return False
 
     def ending_left_open(self, request: str) -> str:
         """The verb of an order that a whole thing is to go, when that verb does not say how; "" otherwise, and when the answer cannot be read (the path then stands)."""

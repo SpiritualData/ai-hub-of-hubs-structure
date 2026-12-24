@@ -76,6 +76,16 @@ Steps it takes: {steps}
 
 Reply with JSON only, no markdown, and use no em dashes: {{"what": "<in a few words, what the request asks for that the operation does not do (another action, or a question to be answered), or an empty string when there is nothing>", "beyond": <true when there is such a thing, false when there is none>}}"""
 
+ANSWERS_PROMPT = """The conversation so far:
+
+{conversation}
+
+The person's newest message: {request}
+
+A system has the operation "{name}": {when}
+
+Reply with JSON only, no markdown, and use no em dashes: {{"offered": "<the assistant's last words that offer or suggest what this operation does, or that ask for what it needs, copied exactly, or an empty string when there are none>", "changed": "<what the newest message wants different from that, such as another time or length, or an empty string>", "answers": <true when the newest message says yes to that, also a yes that changes a detail, or gives what it asks for, and this operation is what then has to be done; false otherwise>}}"""
+
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
 Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
 out any code or identifier. Say only what the steps below found: never say that something is absent, empty, none or not
@@ -101,6 +111,10 @@ UNSURE_OF_NONE = ("An earlier reading was not sure that none of these serves the
                   "still missing; when the request orders something else, it is none.")
 
 OPTIONAL_PART = re.compile(r"\[([^\[\]]*)\]")
+
+
+class UnsureOfArguments(ValueError):
+    """A step's arguments were filled from what was read, and the reading is not sure they do what the request asks."""
 
 
 def _extract_json(raw: str) -> Dict[str, Any]:
@@ -164,6 +178,18 @@ def _asks_beyond(request: str, operation: Mapping[str, Any], ask: Callable[[str]
         return True
 
 
+def answers_what_was_asked(request: str, operation: Mapping[str, Any], conversation: str, ask: Callable[[str], str]) -> bool:
+    """Whether the message accepts what the assistant just offered, or gives what it just asked for: one small model call that must copy those words from the conversation, where
+    code looks them up. An unreadable reply says no."""
+    said = str(conversation or "").strip()[-SAY_CONVERSATION_CHARS:]
+    try:
+        data = _extract_json(ask(ANSWERS_PROMPT.format(conversation=said, request=request, name=operation.get("name", ""), when=operation.get("when", ""))))
+    except Exception:  # noqa: BLE001
+        return False
+    offered = _words(data.get("offered") or "")
+    return data.get("answers") is True and len(offered) >= 8 and offered in _words(said)
+
+
 def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping[str, Any], done: Sequence[Mapping[str, Any]],
                         ask: Callable[[str], str], context: str) -> List[Dict[str, Any]]:
     """A second small model call that fills one ``from: results`` step's arguments. An unreadable or low-confidence
@@ -177,7 +203,7 @@ def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping
                                                repeat_note=repeat_note))
     data = _extract_json(raw)
     if float(data.get("confidence") or 0) < CONFIDENCE:
-        raise ValueError(f"fill confidence {data.get('confidence')}")
+        raise UnsureOfArguments(f"fill confidence {data.get('confidence')}")
     inferred = [str(name) for name in (data.get("inferred") or ()) if isinstance(name, str)]
     return [{"call": step.get("call", ""), "arguments": dict(call.get("arguments") or {}), "inferred": inferred}
             for call in (data.get("calls") or ()) if isinstance(call, Mapping)]
@@ -549,7 +575,7 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
         every = calls_by_step.get(str(step.get("call", "")))
         fills = [every[min(occurrence, len(every) - 1)]] if every and not operation.get("repeat") and len(every) > 1 else every
         if not fills:
-            if step.get("arguments"):
+            if step.get("arguments") and not askable:
                 return {"direct": False, "why": f"step {step.get('call', '')} was not filled", "candidate": name}
             fills = [{}]
         if not operation.get("repeat"):
@@ -581,6 +607,9 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                     return {"direct": False, "why": f"step {step.get('call', '')} is missing {missing}, with no question worth asking", "candidate": name}
                 return asking_result(declared, request, proposed, still, question, sorted(inferred), model_calls)
 
+    if uncertain and conversation.strip():      # a bare value is unclear alone; beside the question it answers it may not be
+        model_calls += 1
+        uncertain = not answers_what_was_asked(request, operation, conversation, ask)
     if uncertain:       # sure enough to ask what is missing, not to run: nothing was missing
         return {"direct": False, "why": f"confirmation confidence too low ({decision['confidence']})", "candidate": name, "confidence": decision["confidence"], "unsure": True}
     done: List[Dict[str, Any]] = []
@@ -593,14 +622,15 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     for index, step in enumerate(all_steps):
         call_name = str(step.get("call", ""))
         if str(step.get("from", "request")) == "results":
-            problem = ""
+            problem, unsure = "", False
             try:
                 fills = _fill_from_results(request, operation, step, done, ask, context)
             except Exception as error:  # noqa: BLE001
-                fills, problem = [], f" ({type(error).__name__}: {str(error)[:120]})"
+                fills, problem, unsure = [], f" ({type(error).__name__}: {str(error)[:120]})", isinstance(error, UnsureOfArguments)
             model_calls += 1
             if not fills:
-                return {"direct": False, "why": f"step {call_name} could not be filled from results{problem}", "done": done}
+                wrote = any(entry["call"] in writers for entry in done)      # the right operation, and what was read leaves open how: the person is asked, unless something was already written
+                return {"direct": False, "why": f"step {call_name} could not be filled from results{problem}", "done": done, "candidate": name, **({"unsure": True} if unsure and not wrote else {})}
             for fill in fills:
                 inferred |= set(fill.get("inferred") or (fill.get("arguments") or {}))
             if not operation.get("repeat"):

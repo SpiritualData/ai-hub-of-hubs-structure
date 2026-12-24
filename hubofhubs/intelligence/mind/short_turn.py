@@ -12,7 +12,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Protocol, Tuple
 
 from hubofhubs.intelligence.mind.response_writer.out_of_reach import say_out_of_reach
 from hubofhubs.intelligence.mind.response_writer.short_reply import ACCOUNT_READ, ASK_FIRST, DECLINE, NO_ACTION, acknowledge, answer_from_material, short_path_of
-from hubofhubs.intelligence.subconscious.focus_context.choose_reads import choose_reads
+from hubofhubs.intelligence.subconscious.focus_context.choose_reads import IF_SO, choose_reads
 from hubofhubs.world.model_plumbing.model import STEP_SELECT, answer_with_reasoning
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
@@ -245,7 +245,7 @@ class ShortTurn:
         return self.enabled and (self.path() or {}).get("path") in (DECLINE, ASK_FIRST)
 
     def only_telling_asked(self, awaiting_value: Any = None) -> bool:
-        """Two judgments made apart agree that the turn only tells: the path is ``direct_reply`` with nothing to read, or ``account_read`` with its reads chosen, and the
+        """Two judgments made apart agree that the turn only tells: the path is ``direct_reply``, or ``account_read`` with its reads chosen, and the
         read choice found nothing to change; or the read choice names a text written in the reply ("put that as one shopping line"), which a path judged from the message
         alone takes for a change. Operations are then not asked about: a listing operation answers a question of judgment with its list, and costs a call more. An
         operation that waits for a value is always asked about."""
@@ -255,9 +255,11 @@ class ShortTurn:
         chosen = self.reads_chosen()
         if chosen is None:
             return False
+        if chosen.asks == IF_SO and chosen.reads:
+            return True
         if path not in ("direct_reply", ACCOUNT_READ):
             return path == "quick_operation" and chosen.only_reads is True and chosen.asks == "text"
-        return chosen.tells(path) and bool(chosen.reads) == (path == ACCOUNT_READ)
+        return chosen.tells(path) and (path == "direct_reply" or bool(chosen.reads))
 
     def reading_serves(self) -> bool:
         """The read choice named reads that answer the message."""
@@ -374,7 +376,7 @@ class ShortTurn:
         chosen = self.reads_chosen() if judged != NO_ACTION else None      # a decline or a question reads what was chosen for it, if anything
         self.turn.asks = chosen.asks if chosen is not None else ""
         path = short_path_of(judged, chosen.tells(judged) if chosen is not None else None, len(chosen.reads) if chosen is not None else 0)
-        if chosen is not None and chosen.asks == LACKS and judged != ENVIRONMENT_PATH:      # no operation took it either: a question back, not a plan
+        if chosen is not None and chosen.asks == LACKS and judged != ENVIRONMENT_PATH and not self.reading_serves():      # no operation took it either and no read supplies it: a question back, not a plan
             path = ASK_FIRST
         if not path and judged == "quick_operation" and self.system.waiting().get("operation_unsure"):      # filled, but not surely the one they mean: asked, not planned
             path = ASK_FIRST
@@ -466,7 +468,12 @@ class ShortTurn:
         if self.choose is None or not missing:
             return None
         chosen = self.choose(missing)
-        return [read for read in chosen.reads if read not in made] if chosen is not None and chosen.only_reads else None
+        if chosen is None or not chosen.only_reads:
+            return None
+        more = [read for read in chosen.reads if read not in made]
+        if not more and SEARCH_READ in self.runners and all(read["name"] != SEARCH_READ for read in made):      # nothing of theirs is told as not recorded before their records were searched for it
+            more = [{"name": SEARCH_READ, "args": {"text": self.turn.own}}]
+        return more
 
     def guidance(self) -> str:
         """The guidance searched for ahead, or searched for now when that was not started or failed."""

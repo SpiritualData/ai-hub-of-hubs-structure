@@ -103,6 +103,70 @@ def day_count_errors(draft: str, evidence: str) -> List[str]:
     return errors
 
 
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+YEAR_AFTER = re.compile(r"(?P<between>,?\s+)(?P<year>20\d{2})\b")
+WEEKDAY_BEFORE = re.compile(r"\b(?P<name>" + "|".join(WEEKDAYS) + r")(?P<between>,?\s+(?:the\s+)?)$")
+
+
+def day_meant(day: int, month: int, today: Any, year: Optional[int] = None) -> Any:
+    """The calendar day a text means: in the year it states, else the one nearest to today. None for a day that does not exist."""
+    from datetime import date
+    found = []
+    for candidate in ([year] if year else [today.year - 1, today.year, today.year + 1]):
+        try:
+            found.append(date(candidate, month, day))
+        except ValueError:
+            continue
+    return min(found, key=lambda one: abs((one - today).days)) if found else None
+
+
+def stated_days(text: str, today: Any) -> List[Tuple[int, int, Any]]:
+    """``(start, end, day)`` of each single day the text writes with a month name, its year included where one is stated."""
+    out, taken = [], []
+    for pattern in (DAY_THEN_MONTH, MONTH_THEN_DAY):
+        for match in pattern.finditer(text or ""):
+            month = month_of(match.group("mon"))
+            if month is None or match.group("d2") or any(a < match.end() and match.start() < b for a, b in taken):
+                continue
+            year = YEAR_AFTER.match(text, match.end())
+            day = day_meant(int(match.group("d1")), month, today, int(year.group("year")) if year else None)
+            if day is not None:
+                end = year.end() if year else match.end()
+                taken.append((match.start(), end))
+                out.append((match.start(), end, day))
+    return sorted(out, key=lambda one: one[0])
+
+
+def without_implied_years(text: str, today: Any) -> str:
+    """``text`` without the year of a date whose year today alone gives (the nearest such day): "14 January 2027", for a record that says "14 Jan", states nothing the record does not."""
+    out, last = [], 0
+    for start, end, day in stated_days(text, today):
+        written = text[start:end]
+        if written.endswith(str(day.year)) and day_meant(day.day, day.month, today) == day:
+            out.append(text[last:end - 4])
+            last = end
+    return "".join(out) + (text or "")[last:]
+
+
+def time_between(text: str, today: Any) -> set:
+    """The days, and the weeks, between today and each date the text states, and between those dates: how long is left is arithmetic on dates, and no record holds it."""
+    days = {day for _, _, day in stated_days(text, today)}
+    spans = {abs((a - b).days) for a in days | {today} for b in days | {today}} - {0}
+    return {str(n) for span in spans for n in (span, span // 7, -(-span // 7), round(span / 7)) if n}
+
+
+def right_weekdays(text: str, today: Any, said: str = "") -> str:
+    """``text`` with the weekday beside a date put right by the calendar ("Wednesday 14 January 2027" is a Thursday). A pair that stands so in ``said`` (their own words, a record) is left as it is."""
+    out, last = [], 0
+    for start, end, day in stated_days(text or "", today):
+        named = WEEKDAY_BEFORE.search(text, last, start)
+        if named is None or named.group("name") == WEEKDAYS[day.weekday()] or text[named.start():end].rstrip(".") in said:
+            continue
+        out += [text[last:named.start()], WEEKDAYS[day.weekday()]]
+        last = named.end("name")
+    return "".join(out) + (text or "")[last:]
+
+
 RELATIVE_TO_EVENT = re.compile(
     r"(?<!\d)(?P<n>\d{1,3})\s+days?\s+(?P<dir>before|after)\s+(?P<event>[A-Za-z][A-Za-z' ]{2,30}?)\s*\((?P<when>[^()]{3,25})\)",
     re.IGNORECASE)

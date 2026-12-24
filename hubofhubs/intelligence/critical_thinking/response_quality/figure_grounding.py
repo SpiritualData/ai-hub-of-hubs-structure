@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 from esoi import implementation
 
 from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import AFTER_END
+from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import time_between, today_of, without_implied_years
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import RECORD_ID
 
 FIGURE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -112,6 +113,31 @@ def without_supported_clock_times(piece: str, evidence_minutes: set) -> str:
     return "".join(out) + piece[last:]
 
 
+def times_elsewhere(message: str, now: Any) -> str:
+    """Each clock time a message names, read in the place it names and in the person's own zone (``now``: their present time, with its offset), worked out here because a model gets the
+    direction of a shift wrong. "" when the message names no time or no single place with another time."""
+    offset = getattr(now, "utcoffset", lambda: None)()
+    moments = [minutes for _, _, minutes, _ in clock_times(message or "")]
+    if offset is None or not moments:
+        return ""
+    own = int(offset.total_seconds() // 60)
+    places, pattern = zone_places()
+    named = list(dict.fromkeys(match.group(0).lower() for match in pattern.finditer(message or "")))
+    if len(named) != 1:
+        return ""
+    there = int(now.astimezone(ZoneInfo(places[named[0]])).utcoffset().total_seconds() // 60)
+    if there == own:
+        return ""
+
+    def read(minutes: int) -> str:
+        day = {-1: " the day before", 0: " the same day", 1: " the day after"}[minutes // 1440]
+        return f"{minutes % 1440 // 60:02d}:{minutes % 60:02d}{day}"
+
+    place, shift = named[0].title(), own - there
+    lines = [f"{m // 60:02d}:{m % 60:02d} in {place} is {read(m + shift)} where they are; {m // 60:02d}:{m % 60:02d} where they are is {read(m - shift)} in {place}." for m in dict.fromkeys(moments)]
+    return (f"WORKED OUT BY CODE, with the clocks as they stand today: where they are it is {abs(shift) / 60:g} hours {'later' if shift > 0 else 'earlier'} than in {place}. " + " ".join(lines))
+
+
 #: Public emergency and crisis lines: general knowledge like the name of a country, never a figure about the person's records.
 PUBLIC_LINES = r"(?:988|911|112|999|000|111|116[ -]?123|13[ -]?11[ -]?14|741[ -]?741|(?:1[ -])?800[ -]273[ -](?:8255|TALK))"
 #: Such a line where the text tells the reader to reach it ("call or text 988", "988 or 911", "text HOME to 741741", "the 988 Lifeline"), and "24/7". A count that
@@ -199,6 +225,8 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
     moments = {minutes for _, _, minutes, _ in clock_times(evidence or "")}
     converted, differences = converted_times(evidence or "", moments)      # an evidence time read in another named time zone, and the hours between the two
     moments, held = moments | converted, held | differences
+    today, _ = today_of(evidence or "")
+    held = held | time_between(str(text or ""), today)
     held = held | worked_out(str(text or ""), held, listed_totals(evidence))      # a total or a remainder worked out from supported figures
     kept: List[str] = []
     removed: List[str] = []
@@ -208,7 +236,7 @@ def cut_unsupported(text: str, evidence: str) -> Tuple[str, List[str]]:
         pieces = SENTENCE_END.split(line) if line.strip() else [line]
         survivors = []
         for piece in pieces:
-            bad = [f for f in figures_of(without_supported_clock_times(piece, moments)) if figure_value(f) not in held]
+            bad = [f for f in figures_of(without_implied_years(without_supported_clock_times(piece, moments), today)) if figure_value(f) not in held]
             if bad:
                 removed.extend(bad)
             else:

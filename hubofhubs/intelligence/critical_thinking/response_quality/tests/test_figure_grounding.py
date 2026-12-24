@@ -32,3 +32,33 @@ def test_a_record_id_is_no_figure_and_its_aside_is_removed():
     assert without_id_asides(said) == "The supplier search is still waiting to start. No goal was added."
     assert without_id_asides("Its id is quest_4db10535ac97.") == "Its id is quest_4db10535ac97."
     assert without_id_asides("[Open](/quest/quest_4db10535ac97)") == "[Open](/quest/quest_4db10535ac97)"
+
+
+def test_a_year_today_gives_and_the_time_left_are_no_unsupported_figures():
+    from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import strip_unsupported
+    evidence = "Today: 2026-12-24\nThe race moved from 31 Dec to 14 Jan."
+    said = "About 3 weeks left: from today to the race on Thursday 14 January 2027 is 21 days."
+    assert strip_unsupported(said, evidence) == (said, [])
+    assert strip_unsupported("The race is on 14 January 2029. Rest first.", evidence)[1] == ["2029"]
+    assert strip_unsupported("The race is on 14 January. You ran 47 km.", evidence)[1] == ["47"]
+
+
+def test_a_weekday_beside_a_date_is_put_right_by_the_calendar():
+    from datetime import date
+
+    from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import right_weekdays
+    today = date(2026, 12, 24)
+    assert right_weekdays("On Wednesday 14 January 2027, and Friday, January 1.", today) == "On Thursday 14 January 2027, and Friday, January 1."
+    assert right_weekdays("They wrote Wednesday 14 January.", today, said="come Wednesday 14 January") == "They wrote Wednesday 14 January."
+    assert right_weekdays("Nothing dated here, on Monday.", today) == "Nothing dated here, on Monday."
+
+
+def test_a_time_in_a_place_the_message_names_is_worked_out_by_code():
+    from datetime import datetime
+
+    from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import times_elsewhere
+    now = datetime.fromisoformat("2026-12-25T00:01:59+05:30")
+    worked = times_elsewhere("a supplier in dubai wants to call at 6pm their time on wednesday", now)
+    assert "1.5 hours later than in Dubai" in worked and "18:00 in Dubai is 19:30 the same day where they are" in worked and "18:00 where they are is 16:30 the same day in Dubai" in worked
+    assert "00:30 the day after" in times_elsewhere("dubai at 11 pm", now)
+    assert times_elsewhere("call at 6pm", now) == "" and times_elsewhere("a supplier in dubai", now) == ""

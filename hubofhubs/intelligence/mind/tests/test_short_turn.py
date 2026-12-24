@@ -232,7 +232,7 @@ def test_a_link_that_reading_serves_is_read_before_it_is_called_out_of_reach():
 
 
 @pytest.mark.parametrize("path, chosen, alone", [("direct_reply", choice(reads=()), True), ("direct_reply", choice(only_reads=False, reads=()), False),
-                                                 ("direct_reply", choice(), False), ("account_read", choice(), True), ("quick_operation", choice(reads=()), False)])
+                                                 ("direct_reply", choice(), True), ("account_read", choice(), True), ("account_read", choice(reads=()), False), ("quick_operation", choice(reads=()), False)])
 def test_operations_are_not_asked_about_when_two_judgments_agree_the_turn_only_tells(path, chosen, alone):
     short = run(path, Provider([chosen, chosen], ['{"enough": true}\nYes.'] * 2))[3]
     assert short.only_telling_asked() is alone and short.only_telling_asked(awaiting_value={"op": 1}) is False
@@ -288,3 +288,22 @@ def test_guidance_searched_ahead_is_used_and_searched_again_only_when_that_faile
     assert short.guidance() == "searched ahead" and not searched
     short.guidance_ahead = guidance_future(system, error=RuntimeError("search down"))
     assert short.guidance() == "searched now"
+
+
+def test_a_change_that_waits_on_a_read_is_answered_by_the_read_when_it_does_not_hold():
+    waiting = dict(choice(only_reads=False), asks="if_so")
+    reply, system, _, short = run("external_environment", Provider([waiting], ['{"enough": true}\nNot yet, so nothing was added.']))
+    assert short.only_telling_asked() and system.read == ["diary"] and reply.text == "Not yet, so nothing was added."
+
+
+def test_their_records_are_searched_before_something_is_said_not_to_be_recorded():
+    searched = []
+    provider = Provider([choice(reads=()), choice(reads=())], ['{"enough": false, "missing": "the paper"}', '{"enough": true}\nTwo ways.'])
+    reply = run("direct_reply", provider, search=lambda text: searched.append(text) or {"text": "The paper."})[0]
+    assert len(searched) == 1 and reply.text == "Two ways."
+
+
+def test_a_yes_to_advice_is_carried_out_not_advised_on_again():
+    yes = dict(choice(only_reads=False, reads=()), asks="try")
+    assert run("quick_operation", Provider([yes], []))[0] is None
+    assert run("direct_reply", Provider([yes], ['{"enough": true}\nTen minutes after dinner.']))[0] is not None

@@ -123,11 +123,12 @@ def test_a_reply_that_names_no_path_raises(reply):
     ("quick_operation", {"thing": "tomorrow afternoon", "kind": "part", "verb": "clear", "names": "none"}, "quick_operation"),
     ("quick_operation", {"thing": "", "kind": "whole", "verb": "", "names": "none"}, "quick_operation"),
     ("quick_operation", None, "quick_operation"),
-    ("decline", {"thing": "the old goal", "kind": "whole", "verb": "clear out", "names": "none"}, "decline")])
+    ("decline", {"thing": "the old goal", "kind": "whole", "verb": "clear out", "names": "none", "whom": "the coach"}, "decline"),
+    ("decline", {"thing": "the old goal", "kind": "whole", "verb": "clear out", "names": "none", "whom": ""}, "ask_first")])
 def test_an_order_that_something_goes_without_saying_how_is_asked_about(path, ending, expected):
     class Two:
         def ask(self, prompt, tier="cheap"):
-            if '"thing"' in prompt:
+            if '"thing"' in prompt or '"whom"' in prompt:
                 return json.dumps(ending) if ending else "not readable"
             return json.dumps({"path": path, "reason": "r"})
     assert ExamplesClassifier(Two(), LabelledPaths(EXAMPLES, embed), k=2).route("beta beta three")["path"] == expected

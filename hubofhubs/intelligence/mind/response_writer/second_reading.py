@@ -36,7 +36,22 @@ as a number reached, a count of days or weeks that the two dates do not give (co
 words of both sides exactly as they stand. A claim you only cannot find is not a fault. General knowledge
 and advice offered as advice are not claims about the records. A shorter wording, a rounded figure or a date written another way is not a fault.
 
-Reply with JSON only: {{"asks": [{{"part": "<it, in a few words>", "answered": true or false}}], "wrong": [{{"reply_says": "<its words>", "material_says": "<the words that show it is wrong, copied word for word>"}}]}}"""
+3. "looked": each sentence of the reply that says a look at their calendar, records or messages found nothing (no conflict, nothing planned, nothing waiting), with the words above that show that very thing was read; "" when it was not read.
+
+Reply with JSON only: {{"asks": [{{"part": "<it, in a few words>", "answered": true or false}}], "looked": [{{"reply_says": "<the sentence>", "read_shows": "<words copied from above, or empty>"}}], "wrong": [{{"reply_says": "<its words>", "material_says": "<the words that show it is wrong, copied word for word>"}}]}}"""
+
+
+class Fault(str):
+    """One fault, in words the writer can act on. ``quoted``: the words of the reply it lies in, "" when it lies in what the reply leaves out.
+    ``unread``: the words tell of a look nobody made, so the reply is right without them."""
+    quoted = ""
+    unread = False
+
+    @classmethod
+    def in_words(cls, said: str, quoted: str, unread: bool = False) -> "Fault":
+        fault = cls(said)
+        fault.quoted, fault.unread = quoted, unread
+        return fault
 
 
 def plain_words(text: Any) -> str:
@@ -88,9 +103,11 @@ def faults_in(ask: Optional[Callable[[str], str]], *, message: str, reply: str, 
         return []
     if not isinstance(said, dict):
         return []
-    asks, wrong = said.get("asks"), said.get("wrong")
+    asks, wrong, looked = said.get("asks"), said.get("wrong"), said.get("looked")
     source = plain_words(f"{material} {before} {message} {today}")
     found = [f"it does not answer this part of the message: {row['part']}" for row in (asks if isinstance(asks, list) else []) if isinstance(row, dict) and row.get("answered") is False and row.get("part")]
-    found += [f"it says \"{row['reply_says']}\", but the material says \"{row['material_says']}\"" for row in (wrong if isinstance(wrong, list) else [])
+    found += [Fault.in_words(f"it says \"{row['reply_says']}\", and nothing it was written from looked there: leave that out", str(row["reply_says"]), unread=True) for row in (looked if isinstance(looked, list) else [])
+              if isinstance(row, dict) and row.get("reply_says") and row.get("read_shows") == "" and stands_in(row["reply_says"], plain_words(reply))]
+    found += [Fault.in_words(f"it says \"{row['reply_says']}\", but the material says \"{row['material_says']}\"", str(row["reply_says"])) for row in (wrong if isinstance(wrong, list) else [])
               if isinstance(row, dict) and row.get("reply_says") and stands_in(row.get("material_says"), source)]
     return found[:MOST_FAULTS]

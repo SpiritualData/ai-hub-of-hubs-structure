@@ -600,7 +600,7 @@ NAMES = {
         "dois_in", "strip_unlisted_dois",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic": (
-        "DAY_THEN_MONTH", "MONTHS", "MONTH_NUMBER", "MONTH_THEN_DAY", "dates_in", "day_count_errors", "event_offset_errors", "month_of", "today_of",
+        "DAY_THEN_MONTH", "MONTHS", "MONTH_NUMBER", "MONTH_THEN_DAY", "dates_in", "day_count_errors", "event_offset_errors", "month_of", "right_weekdays", "today_of",
     ),
     "hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free": (
         "clean_value", "remove_em_dashes",
