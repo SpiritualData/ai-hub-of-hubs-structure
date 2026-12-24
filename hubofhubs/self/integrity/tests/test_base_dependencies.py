@@ -13,7 +13,7 @@ from esoi import AssemblyConfig  # noqa: E402
 from hubofhubs import assembler  # noqa: E402
 from hubofhubs.self.integrity import base_dependencies  # noqa: E402
 
-DISTRIBUTION_OF = {"google.genai": "google-genai", "qdrant_client": "qdrant-client", "Stemmer": "PyStemmer", "acp": "agent-client-protocol", "graphify": "graphifyy", "sklearn": "scikit-learn"}
+DISTRIBUTION_OF = {"google.genai": "google-genai", "qdrant_client": "qdrant-client", "Stemmer": "PyStemmer", "acp": "agent-client-protocol", "graphify": "graphifyy", "sklearn": "scikit-learn", "yaml": "pyyaml"}
 
 
 def base():
