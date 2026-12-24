@@ -78,6 +78,8 @@ Answer exactly what was asked and nothing more, briefly. Name things by their na
 out any code or identifier. Say only what the steps below found: never say that something is absent, empty, none or not
 recorded unless a step below read that very thing and showed it so, and when the request asks for something no step read,
 say that it was not read.
+Open with the answer itself. When they ask when, which or how many, that is the exact value that fits what they need, named in full (for an hour, a start and an end).
+A rule or preference of theirs shown below decides what fits: what breaks it is not available, so never call it free, open or an option, and mention the rule only in a few words.
 
 {before}Request: {request}
 
