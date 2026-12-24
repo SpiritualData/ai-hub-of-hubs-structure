@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.27 (2026-12-24)
 
 - A reply on what is behind is built from matters, each beside the words of the records it is taken from; figures the records do not hold are written again and a matter found wrong is left out.
 - A reply on how a habit is going states the whole target in a sentence of its own, and a count over the last seven days is never called "this week".
