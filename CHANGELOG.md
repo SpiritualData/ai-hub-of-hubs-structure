@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The two short turns: `short_path_of`, `acknowledge`, `choose_reads` and `answer_from_material`, for a request whose path is already judged to need no planner.
+
 ## 0.7.22 (2026-12-23)
 
 - Pins esoi 0.19.4, which holds `esoi.next_focus`.

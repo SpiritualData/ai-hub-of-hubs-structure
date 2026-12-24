@@ -1,0 +1,97 @@
+"""The two short turns: a message that asks for nothing, and one answered by reading the person's own data.
+
+The path of the request (``request_router``) is judged once. ``no_action`` gets one writing call. A turn that only reads gets the reads chosen beside the path call
+(``focus_context.choose_reads``), made by the consumer, and one writing call over them. The writer reports, in a structured line of its own, that the material does not answer
+the request and what is missing; the consumer's full flow then takes the turn with the reads kept. Nothing is read from the words of the message or of the reply."""
+import json
+import re
+from dataclasses import dataclass
+from typing import Any, List, Optional
+
+from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
+from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoning
+
+NO_ACTION = "no_action"
+ACCOUNT_READ = "account_read"
+#: Paths that reading and telling alone can serve. The read choice knows what the turn holds, so its ``only_reads`` decides for all of them
+#: (``quick_operation`` covers one plain read as well as one change; a path judged from the message alone may ask back for what is already held).
+READING_PATHS = (ACCOUNT_READ, "quick_operation", "direct_reply", "ask_first", "web_search")      # web_search: only where the consumer offers web reads
+NO_TOOLS_RULE = "You have no tools in this step and cannot call any: write only words the person reads."
+#: A reply that opens a line with tool-call markup is a call, not a reply.
+TOOL_CALL = re.compile(r"(?m)^\s*<(?:[A-Za-z_]+:)?(?:invoke|function_calls|tool_call|tool_use)[\s>]")
+
+NO_ACTION_RULES = """THEIR LATEST MESSAGE asks for nothing: it thanks, agrees, or tells you something. Answer it the way you would in passing, in their own register. Start no work, repeat no
+earlier advice, and never say that anything was done, saved or changed."""
+
+#: The structured first line by which the writer says whether the material answered the request.
+ENOUGH_RULES = """Answer their latest message from the material you are given.
+Your output starts with one line holding only JSON, then the reply on the lines after it:
+{"enough": true, "limits": [<each fact in the material that limits or decides the answer: a ban, a moved date, a team rule, a saved preference, a fixed event, a choice already made>],
+"answer": "<the answer in a few words>"} when the material answers the message. That includes material showing that what they ask about is not recorded: say so plainly, with what is recorded nearest to it.
+The reply agrees with that line: it opens the way "answer" says, and nothing it says or plans breaks a fact in "limits". Write the whole JSON on one line; "limits" is [] when nothing limits it.
+{"enough": false, "missing": "<what is missing>"} only when something not read yet, or a step not done yet, could supply what is needed; write nothing after that line. You have no tools in this
+step and cannot call any: a read you still need goes in "missing".
+Use only figures, dates and names the material holds or that follow from them and today's date.
+Where a fact comes from a web page, keep that page's address in the reply as a link and give the date of a figure that changes; say so plainly when a page could not be opened.
+When asked how something is going, compare what the records show with the target it is meant to meet, over the recent days up to today, and say when the last time was."""
+
+MATERIAL_PROMPT = """{material}{conversation}TODAY: {today}
+
+THE MESSAGE TO ANSWER (their latest; answer this one, and use what came before only to understand it):
+
+{message}"""
+CONVERSATION_CHARS = 4000
+
+
+@dataclass
+class MaterialAnswer:
+    """``text``: the reply, empty when the material was not enough. ``missing``: what the writer named as missing."""
+    text: str
+    enough: bool = True
+    missing: str = ""
+
+
+def short_path_of(path: str, only_reads: Optional[bool]) -> str:
+    """``no_action``, ``account_read`` or "" (the full flow) from the judged path and, for a path that may read, whether the read choice found reading alone answers it."""
+    if path == NO_ACTION:
+        return NO_ACTION
+    if path in READING_PATHS and only_reads:
+        return ACCOUNT_READ
+    return ""
+
+
+def acknowledge(provider: Any, *, message: str, rules: str, model: Optional[str], conversation: str = "") -> str:
+    """The one reply to a message that asks for nothing, or "" when what was written is a tool call. ``rules``: the consumer's own voice and standards."""
+    text = reply_from_reads(provider, message=message, reads=[], rules="\n\n".join(p for p in (rules, NO_ACTION_RULES, NO_TOOLS_RULE) if p), model=model, conversation=conversation)
+    return "" if TOOL_CALL.search(str(text or "")) else text
+
+
+def parse_material_answer(raw: str) -> MaterialAnswer:
+    """The writer's output: the JSON line and the reply after it. Output with no such line is the reply itself."""
+    text = str(raw or "").strip()
+    if TOOL_CALL.search(text):
+        return MaterialAnswer("", enough=False, missing="a read the writer tried to call")
+    if text.startswith("```"):
+        text = text.split("\n", 1)[-1].strip()
+    if not text.startswith("{"):
+        return MaterialAnswer(text)
+    try:
+        head, end = json.JSONDecoder(strict=False).raw_decode(text)
+    except ValueError:
+        return MaterialAnswer("", enough=False, missing="an unreadable reply")
+    if not isinstance(head, dict) or not isinstance(head.get("enough"), bool):
+        return MaterialAnswer(text)
+    if not head["enough"]:
+        return MaterialAnswer("", enough=False, missing=str(head.get("missing") or "").strip()[:400])
+    rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or "").strip()
+    return MaterialAnswer(rest)
+
+
+def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "") -> MaterialAnswer:
+    """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. A provider failure is raised."""
+    before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
+    prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
+                                    conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip())
+    raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=STEP_REPLY,
+                                system="\n\n".join(p for p in (rules, ENOUGH_RULES) if p))
+    return parse_material_answer(str(raw or ""))

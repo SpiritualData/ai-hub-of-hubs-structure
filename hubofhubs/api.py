@@ -718,6 +718,8 @@ NAMES = {
         "AnswerKit", "AnsweringMixin",
     ),
     "hubofhubs.intelligence.mind.response_writer.reply_from_reads": ("reply_from_reads",),
+    "hubofhubs.intelligence.mind.response_writer.short_reply": ("MaterialAnswer", "acknowledge", "answer_from_material", "short_path_of"),
+    "hubofhubs.intelligence.subconscious.focus_context.choose_reads": ("ReadsChosen", "choose_reads"),
     "hubofhubs.intelligence.mind.response_writer.interface": (
         "ResponseWriting",
     ),

@@ -1,0 +1,59 @@
+"""The short turns: what is judged short, the writer's structured report that the material is not enough, and the read choice."""
+import json
+
+from hubofhubs.api import acknowledge, answer_from_material, choose_reads, short_path_of
+
+
+class Provider:
+    def __init__(self, reply):
+        self.reply, self.calls = reply, []
+
+    def answer(self, messages, model=None, system=None, **kw):
+        self.calls.append((messages[-1]["content"], system))
+        return self.reply
+
+
+def test_only_a_path_that_reads_and_a_choice_that_only_reads_make_an_account_read():
+    assert short_path_of("no_action", None) == "no_action"
+    assert short_path_of("account_read", True) == short_path_of("quick_operation", True) == short_path_of("ask_first", True) == short_path_of("direct_reply", True) == short_path_of("web_search", True) == "account_read"
+    assert short_path_of("quick_operation", False) == short_path_of("account_read", None) == short_path_of("external_environment", True) == ""
+
+
+def test_a_message_that_asks_for_nothing_is_one_call_under_the_callers_rules():
+    provider = Provider("Glad to.")
+    assert acknowledge(provider, message="ok thx", rules="VOICE", model=None) == "Glad to."
+    assert len(provider.calls) == 1 and provider.calls[0][1].startswith("VOICE")
+
+
+def test_the_writer_answers_from_the_material():
+    provider = Provider('{"enough": true}\nFridays.')
+    answer = answer_from_material(provider, message="when?", material="Ana: Fridays", rules="VOICE", model=None, today="2030-01-02")
+    assert answer.enough and answer.text == "Fridays."
+    assert "Ana: Fridays" in provider.calls[0][0] and "2030-01-02" in provider.calls[0][0]
+
+
+def test_the_writer_reports_what_is_missing_by_a_field():
+    answer = answer_from_material(Provider('{"enough": false, "missing": "her hours"}'), message="hours?", material="x", rules="", model=None, today="2030-01-02")
+    assert not answer.enough and answer.text == "" and answer.missing == "her hours"
+
+
+def test_the_read_choice_keeps_reads_only_for_a_message_answered_by_reading():
+    catalogue = "- search(text): search"
+    reads = [{"name": "search", "args": {"text": "Ana"}}]
+    chosen = choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": reads}), "when can Ana?", catalogue)
+    assert chosen.only_reads and chosen.reads == reads
+    assert choose_reads(lambda prompt: json.dumps({"only_reads": False, "reads": reads}), "add Ana", catalogue).reads == []
+    assert choose_reads(lambda prompt: json.dumps({"only_reads": True, "reads": []}), "how many?", catalogue).reads == []
+    assert choose_reads(lambda prompt: "not json", "x", catalogue) is None
+
+
+def test_the_read_choice_prompt_is_bounded():
+    seen = []
+    choose_reads(lambda prompt: seen.append(prompt) or "{}", "m" * 100000, "c" * 100000, context="h" * 100000, conversation="t" * 100000)
+    assert len(seen[0]) < 25000
+
+
+def test_a_reply_that_is_a_tool_call_is_not_a_reply():
+    call = 'I will look.\n<invoke name="get_team_rundown">\n</invoke>'
+    assert not answer_from_material(Provider(call), message="x", material="", rules="", model=None, today="2030-01-02").enough
+    assert acknowledge(Provider(call), message="ok", rules="", model=None) == ""
