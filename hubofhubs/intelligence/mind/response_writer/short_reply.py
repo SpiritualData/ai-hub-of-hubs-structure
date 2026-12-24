@@ -130,6 +130,6 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip())
-    raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=STEP_REPLY,
+    raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, reasoning="minimal", step=STEP_REPLY,
                                 system="\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p))
     return parse_material_answer(str(raw or ""))

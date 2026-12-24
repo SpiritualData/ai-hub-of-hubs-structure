@@ -23,4 +23,4 @@ def reply_from_reads(provider: Any, *, message: str, reads: Sequence[Mapping[str
         conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "",
         steering=f"WHAT TO CHANGE FROM THE LAST DRAFT:\n\n{steering.strip()}\n\n" if (steering or "").strip() else "",
         message=str(message or "").strip())
-    return str(answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=STEP_REPLY, system=rules) or "").strip()
+    return str(answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, reasoning="minimal", step=STEP_REPLY, system=rules) or "").strip()
