@@ -25,13 +25,15 @@ TOOL_CALL = re.compile(r"(?m)^\s*<(?:[A-Za-z_]+:)?(?:invoke|function_calls|tool_
 NO_ACTION_RULES = """THEIR LATEST MESSAGE asks for nothing: it thanks, agrees, or tells you something. Answer it the way you would in passing, in their own register. Start no work, repeat no
 earlier advice, and never say that anything was done, saved or changed."""
 
-#: What a path that already says what the reply is adds to the writer's rules.
+#: The writer's rules on a path that already says what the reply is. Used in place of ``ENOUGH_RULES``: its "enough" means "what is missing", which on these paths is the reason for the reply.
 PATH_RULES = {
-    DECLINE: """THIS OVERRIDES what is said above about "enough" and about changes. THEIR MESSAGE asks for something that should not or cannot be done. Say plainly that you will not or cannot do it, give the reason from the material, say that nothing was
-changed, and offer what you can truly do instead. This is the whole reply: "enough" is true.""",
-    ASK_FIRST: """THIS OVERRIDES what is said above about "enough" and about changes: asking is not changing. THEIR MESSAGE is missing an essential detail, or is too garbled to act on. Ask one short question that gets it, naming the real choices the material holds, and
-nothing else. Not being able to tell which they mean is the reason to ask, never a reason for false: your question is the reply, "enough" is true. Say {"enough": false} only when the material
-or the conversation already settles what they meant. When what they pasted already says what needs doing, say that instead of asking."""}
+    DECLINE: """Answer their latest message from the material you are given. It asks for something that should not or cannot be done.
+Your output starts with the line {"enough": true}, then the reply: say plainly that you will not or cannot do it, give the reason from the material, say that nothing was changed, and
+offer what you can truly do instead. Use only facts the material holds. You have no tools in this step.""",
+    ASK_FIRST: """Their latest message is missing an essential detail, or is too garbled to act on. Your reply is one short question that gets it, naming the real choices the material
+holds, and nothing else; not being able to tell which they mean is exactly why you ask. When what someone pasted already says what needs doing, say that instead of asking.
+Your output starts with the line {"enough": true}, then the question. Write only the line {"enough": false, "missing": "<the request as the material or conversation settles it>"}
+when the material or conversation already settles what they meant, so there is nothing to ask. Use only facts the material holds. Nothing has been changed. You have no tools in this step."""}
 
 #: The structured first line by which the writer says whether the material answered the request.
 ENOUGH_RULES = """Answer their latest message from the material you are given.
@@ -125,5 +127,5 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,
                                     conversation=f"THE CONVERSATION SO FAR (already answered):\n\n{before}\n\n" if before else "", message=str(message or "").strip())
     raw = answer_with_reasoning(provider, [{"role": "user", "content": prompt}], model=model, step=STEP_REPLY,
-                                system="\n\n".join(p for p in (rules, ENOUGH_RULES, PATH_RULES.get(path, "")) if p))
+                                system="\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p))
     return parse_material_answer(str(raw or ""))
