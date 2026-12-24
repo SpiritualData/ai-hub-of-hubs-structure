@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.7.23 (2026-12-24)
 
+- Short turns: a request judged to need no planner is answered by one writing call, or by chosen reads and one call; waiting work, empty reads and limits are said as facts.
 - `say_out_of_reach`: the one reply to a request whose work lives somewhere the assistant cannot reach and nothing connected covers.
-- The two short turns: `short_path_of`, `acknowledge`, `choose_reads` and `answer_from_material`, for a request whose path is already judged to need no planner.
+- `sections_that_answer`: the sections of a guide that answer a question are chosen by meaning.
+- Sentence checks read sentences whole; a stated value is no longer doubted because an earlier result differs.
 
 ## 0.7.22 (2026-12-23)
 
