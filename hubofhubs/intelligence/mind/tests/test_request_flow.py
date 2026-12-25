@@ -5,6 +5,7 @@ from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_P
 OPERATIONS = (
     Operation("read_plan", "The plan is read."),
     Operation("read_notes", "The notes are read."),
+    Operation("find_list", "A list is found by its name.", finds=True),
     Operation("add_item", "The item is on the list.", inputs={"required": ["title"]}, effect="adds"),
     Operation("remove_item", "The item is off the list.", effect="removes"),
     Operation("send_mail", "The mail is sent.", effect="sends", open=False, closed_because="no mail account is connected"),
@@ -47,6 +48,13 @@ ADD = Step("add_item", {"title": "Oil"}, "add oil")
 def test_a_settled_change_is_told_by_its_receipt_and_costs_no_writing():
     response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)])
     assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})] and wrote == []
+
+
+def test_a_change_made_after_something_was_read_is_answered_and_not_only_reported():
+    response, _, wrote = run("Add up the notes and add oil", [Decision((Step("read_notes"),)), Decision((ADD,), settled=True)])
+    assert response.text == "the reply" and len(wrote) == 1
+    response, _, wrote = run("Please add oil to the shop list", [Decision((Step("find_list"),)), Decision((ADD,), settled=True)])
+    assert response.text == "Oil is on your list." and wrote == []
 
 
 def test_a_change_nobody_asked_for_is_not_made_and_the_writer_knows():

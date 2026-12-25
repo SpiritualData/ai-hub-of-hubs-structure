@@ -111,7 +111,7 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         return Response("", record, stopped)
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
-    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision))
+    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision, operations))
     return Response(record.reply().text, record, stopped)
 
 
@@ -137,10 +137,13 @@ def all_succeeded(record: RequestRecord, count: int) -> bool:
     return all(r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in record.receipts[-count:])
 
 
-def what_receipts_say(record: RequestRecord, decision: Decision) -> str:
-    """The reply made of the receipts alone, when the changes settle the request and all of them went as asked: what each change says is now so. Empty otherwise, and when a
-    read was part of the last step, since what it gave needs an answer and not a report. Reads made before the changes only found what to change."""
+def what_receipts_say(record: RequestRecord, decision: Decision, operations: Sequence[Operation]) -> str:
+    """The reply made of the receipts alone, when the changes settle the request and all of them went as asked: what each change says is now so. Empty otherwise, and when
+    anything was read that does more than find which record is meant, since what it gave (a total, a state, a day) may be part of what they asked."""
+    finding = {operation.name for operation in operations if operation.finds}
     changes = [r for r in record.receipts if r.effect != READS]
+    if any(r.effect == READS and r.operation not in finding for r in record.receipts):
+        return ""
     if not (decision.settled and changes) or not all_succeeded(record, len(decision.steps)) or any(r.state not in (DONE, ALREADY_SO, WAITING, HANDED_ON) or r.partial for r in changes):
         return ""
     return " ".join(r.said or r.why for r in changes)

@@ -12,6 +12,7 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import Mode
 OPERATIONS = (
     Operation("read_notes", "The notes that match are read."),
     Operation("add_item", "The item is on the list.", inputs={"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"]}, effect="adds"),
+    Operation("find_list", "A list is found by its name.", finds=True),
     Operation("search_web", "The web is searched."),
     Operation("send_mail", "The mail is sent.", effect="sends", open=False, closed_because="no mail account is connected"),
 )
@@ -84,8 +85,8 @@ def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_
     assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
 
 
-def test_a_change_after_an_earlier_read_is_its_own_reply_and_is_not_judged():
-    model = Model(calls(("read_notes", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
+def test_a_change_after_a_read_that_only_found_its_place_is_its_own_reply_and_is_not_judged():
+    model = Model(calls(("find_list", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
     response, _ = run("Please add oil", model)
     assert response.text == "Oil is on your list." and model.judged == []
 

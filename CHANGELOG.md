@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A change made after something was read (a total, a state, a day) is answered in a written reply. Its receipt alone is the reply only when the reads before it were declared to find which record is meant (`Operation(finds=True)`): "add up my costs, and if I am over, add a goal" was answered with the goal and not the sum.
+- When two records differ on what a person asks, the one worker gives both, says that they differ and which one it would go by.
 - Signal risks before risky steps runs `ranked_report@detector=fast`: the fast tier's model reads each step the rules cannot settle (not a plain read, or a read whose words name a risk), and the rules answer when there is no model. The report says which read the step (`read_by`) and how long it took (`seconds`).
 - Template 17, and choosing first is ESOI's: Asks and Answers carries `gather-options`, `compare-options`, `choose-option`, `apply-option` and `still_right`, does what is AI's (`EsoiQueue.work`), and reads a reply to the options in words. Understand next focus is now only the judgement on those acts (`focus(act, ask, about)`); its own record of options and choices, `choose`, `look_back`, `drop_way` and `show` are gone, since ESOI holds all of it.
 - A request can say that the person's changes wait for their yes (`Asked(changes_wait=True)`): the flow then asks the system to keep each change (`hold`) instead of carrying it out, after it has judged that the person asked for it.
