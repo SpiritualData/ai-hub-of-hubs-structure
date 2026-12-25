@@ -2,7 +2,9 @@
 
 ESOI says whose turn it is and keeps everything; here a model is asked and its result goes back through ``esoi answer``. A choice outside the limits it was handed over with is the
 owner's again. A line that AI carries out is run at once only when the result was asked for now or its time is now."""
+import contextlib
 import datetime
+import hashlib
 import json
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -14,6 +16,7 @@ from hubofhubs.consciousness.asks_and_answers.open_words import Unusable, json_o
 Ask = Callable[[str], str]
 ROUNDS = 4       # gather or compare, choose, apply: never more in a row
 KEPT = 20        # items of what is held that the comparing is told
+JUDGED = 600     # replies of the comparing that are kept, the oldest given up first
 
 DOES_IT_PROMPT = """Somebody chose to do this: {idea}
 
@@ -53,6 +56,30 @@ def about_of(data: Mapping[str, Any]) -> str:
     said = [f'They said: "{s}"' for s in (data.get("said") or [])[-3:]]
     held = [f"{i.get('label')}: {i.get('value')}" for i in data.get("understood") or [] if isinstance(i, Mapping) and i.get("value") and "seen" in i]
     return "\n".join([*said, *held[:KEPT]])
+
+
+@contextlib.contextmanager
+def judged_before(queue: Any, ask: Ask):
+    """``ask`` that does not ask a question again: a comparing question holds the option's words and everything it is judged by, so the same question has been judged already. Kept
+    in the caller's answers store under a digest of the question."""
+    book = queue.answers.read()
+    kept = dict(book.get("judged") or {})
+    fresh: Dict[str, str] = {}
+
+    def remembered(prompt: str) -> str:
+        key = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:20]
+        if key in kept:
+            return kept[key]
+        reply = ask(prompt) or ""
+        if "{" in reply:      # a reply that can be read; a failed call is asked again
+            fresh[key] = reply
+        return reply
+
+    try:
+        yield remembered
+    finally:
+        if fresh:
+            queue.answers.write({**queue.answers.read(), "judged": dict(list({**kept, **fresh}.items())[-JUDGED:])})
 
 
 def next_act_of(queue: Any, person: str, intent: str) -> Mapping[str, Any]:
@@ -130,7 +157,8 @@ def work(queue: Any, person: str, ask: Ask, intent: str = "") -> Worked:
             file = applies_file(act, ask)
         else:
             data = queue.json(["answer", intent, "--json", "--person", person], as_ai=True)
-            file = judging_of(queue).focus(act, ask, about_of(data))
+            with judged_before(queue, ask) as judging_ask:
+                file = judging_of(queue).focus(act, judging_ask, about_of(data))
         if kind == "choose-option" and not file:
             owners = owners_of_intent(queue, intent)
             return Worked(tuple(done), outside_limits(queue, person, act) if not owners or person in owners else None)

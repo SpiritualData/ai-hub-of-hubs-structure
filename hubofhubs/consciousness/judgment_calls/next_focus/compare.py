@@ -5,6 +5,7 @@ the options arrived in nor the model's liking for a place decides."""
 import dataclasses
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from threading import BoundedSemaphore
 from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Sequence, Tuple
 
 from hubofhubs.consciousness.judgment_calls.next_focus.types import Option
@@ -12,7 +13,7 @@ from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse
 
 MapAsk = Callable[[Sequence[str]], List[str]]
 Results = Mapping[FrozenSet[str], str]      # each comparison made, with the id of the winner or ""
-WIDTH = 6
+WIDTH = 24        # calls in flight at once: the questions are small and independent; a host whose model path allows fewer sets its own or queues them
 TOP = 4      # how many of the strongest are all compared with each other
 GROUPS = ("do it", "remove the need", "get help", "try small or learn first", "change the surroundings", "wait or stop", "put the plan in order")
 
@@ -67,12 +68,18 @@ class Ranking:
 
 
 def parallel(ask: Callable[[str], str], width: int = WIDTH) -> MapAsk:
-    """A model call over many prompts at once, replies in the order of the prompts."""
+    """A model call over many prompts at once, replies in the order of the prompts. ``width`` bounds the calls in flight, also when two steps ask at the same time."""
+    places = BoundedSemaphore(max(1, width))
+
+    def one(prompt: str) -> str:
+        with places:
+            return ask(prompt) or ""
+
     def map_ask(prompts: Sequence[str]) -> List[str]:
         if width <= 1 or len(prompts) <= 1:
-            return [ask(p) or "" for p in prompts]
+            return [one(p) for p in prompts]
         with ThreadPoolExecutor(max_workers=width) as pool:
-            return [r or "" for r in pool.map(ask, prompts)]
+            return list(pool.map(one, prompts))
     return map_ask
 
 

@@ -1,6 +1,8 @@
 """Understand next focus, step by step: what is there and what else there is, repeats out, compared, and why the first comes first.
 
 Every model call is small and separate, and none is given a whole collection. Code orders, counts and fills the form; ESOI keeps the result, shows it and takes the choice."""
+import dataclasses
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi import implementation
@@ -52,9 +54,17 @@ def in_question(act: Mapping[str, Any], found: Sequence[Option]) -> Tuple[Option
     return tuple(o for o in found if o.new or o.id in asked) if standing(act) and asked else tuple(found)
 
 
+def judged_alone(context: str, among: Sequence[Option], map_ask: compare.MapAsk) -> Tuple[Option, ...]:
+    """Each option judged by itself and asked what it takes for granted: two questions that need nothing of each other, so both are asked at once."""
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        appraised = pool.submit(compare.appraised, context, among, map_ask)
+        doubted = pool.submit(compare.assumptions, context, among, map_ask)
+        return tuple(dataclasses.replace(one, assumes=other.assumes) for one, other in zip(appraised.result(), doubted.result()))
+
+
 def best(context: str, among: Sequence[Option], chosen: Sequence[str], map_ask: compare.MapAsk) -> Tuple[Option, ...]:
     """Step 3: each option judged by itself, then against the strongest others; the best few, and what was chosen wherever it stands."""
-    judged = compare.assumptions(context, compare.appraised(context, among, map_ask), map_ask)
+    judged = judged_alone(context, among, map_ask)
     order = compare.ranked(context, judged, map_ask).options
     top = order[:SHOWN]
     return (*top, *(o for o in order[SHOWN:] if o.id in chosen))
