@@ -203,13 +203,12 @@ def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[s
 
 
 def standards_of(step: Step, record: RequestRecord, system: SystemOperating) -> Sequence[Mapping[str, Any]]:
-    """The standards a system sets for the texts this change writes (``standards`` of ``SystemOperating``) that are still to be judged. Words the person said themselves are
-    theirs to choose, unless the standard is about more than wording (``keeps_their_words`` False), and a text is held to a standard once: after that the writer has read it."""
+    """The standards a system sets for the texts this change writes (``standards`` of ``SystemOperating``) that are still to be judged: a text is held to a standard once,
+    after that the writer has read it."""
     say = getattr(system, "standards", None)
     held = [r.why for r in record.receipts if r.operation == step.operation and r.state == REFUSED]
     return [standard for standard in (say(step.operation, step.inputs) if say else ())
-            if not (standard.get("keeps_their_words", True) and record.said_by_person(str(standard["text"])))
-            and not any(f"{BELOW_STANDARD}{standard['input']}." in why for why in held)]
+            if not any(f"{BELOW_STANDARD}{standard['input']}." in why for why in held)]
 
 
 def open_to_readers(receipt: Receipt, asked: Asked) -> Receipt:

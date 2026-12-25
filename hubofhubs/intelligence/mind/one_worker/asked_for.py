@@ -18,7 +18,8 @@ def not_asked_for(said: str, changes: Sequence[Change], judge: ClaimJudging, ask
     since its standard is about how well it is written and not about what may be done."""
     claims = [f"The person asks for this, or agrees to it: {operation.does} With: {json.dumps(dict(step.inputs), ensure_ascii=False, default=str)}" for operation, step in changes]
     held = [(index, standard) for index, per_change in enumerate(standards) for standard in per_change]
-    claims += [f"{brief_text('one_worker_standard_claim')} It is text {number}." for number, _ in enumerate(held, 1)]
+    claims += [f"{brief_text('one_worker_standard_claim' if standard.get('keeps_their_words', True) else 'one_worker_fit_claim')} It is text {number}."
+               for number, (_, standard) in enumerate(held, 1)]
     shown = [f"TEXT {number}\n{json.dumps(standard['text'], ensure_ascii=False, default=str)}\nTHE STANDARD OF TEXT {number}\n{standard['standard']}"
              for number, (_, standard) in enumerate(held, 1)]
     task = "\n\n".join([brief_text("one_worker_asked_for")] + ([brief_text("one_worker_standard_task")] if held else []))

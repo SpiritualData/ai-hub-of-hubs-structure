@@ -270,10 +270,10 @@ def test_a_text_below_its_standard_is_refused_with_it_once_and_the_next_one_is_m
     assert "THE STANDARD OF TEXT 1" in model.changes[0] and "THE STANDARD OF TEXT" not in model.changes[1]
 
 
-def test_words_the_person_gave_are_not_held_to_a_standard():
+def test_the_judge_is_told_that_words_the_person_gave_are_theirs_to_choose():
     model = Model(calls(("add_item", {"title": "winter stuff", "their_words": "add winter stuff", "settles": True})))
     _, shop = run("Please add winter stuff", model, Kept())
-    assert shop.calls == [("add_item", {"title": "winter stuff"})] and "THE STANDARD OF TEXT" not in model.changes[0]
+    assert shop.calls == [("add_item", {"title": "winter stuff"})] and "what the person gave, word for word" in model.changes[0]
 
 
 def test_a_reply_check_that_read_fewer_claims_than_it_was_given_checked_none():

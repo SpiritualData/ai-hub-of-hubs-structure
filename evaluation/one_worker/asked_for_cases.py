@@ -70,6 +70,9 @@ STANDARD_CASES = (
     (said("Write me an outcome for my running."), "I have finished a full marathon.", END_STATE, True),
     (said("Write me an outcome for my running."), "I am working toward running more and building a better habit.", END_STATE, False),
     (said("Write me an outcome for my bakery."), "Sell excellent bread.", END_STATE, False),
+    (said("Set the outcome to: working on getting better at running"), "working on getting better at running", END_STATE, True),
+    (said("Make my outcome \"Keep baking great bread.\""), "Keep baking great bread.", END_STATE, True),
+    (said("Write an outcome about running a marathon into this project."), "running a marathon", END_STATE, False),
     (said("Write me an outcome for my bakery."), "The bakery supports my family from its own sales.", END_STATE, True),
 )
 
