@@ -32,7 +32,7 @@ def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
     passed = passed_before(record)
-    doubts = [finding for finding in wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask) if finding.words not in passed]
+    doubts = [finding for finding in wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask, passed) if finding.words not in passed]
     return found + looked_at_again(doubts, text, evidence_for(record, operations), judge, ask)
 
 
@@ -139,12 +139,14 @@ def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: 
     return all(s.endswith("?") for s in sentences) or (bool(text.strip()) and text.strip() in said)
 
 
-def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
+def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str], passed: Set[str] = frozenset()) -> List[Finding]:
     """Two model calls side by side: each sentence against the record, and the reply as a whole against what was asked. In one call the questions about the whole were passed over one
-    time in four, since the sentences took the attention (44 of 60 faulty replies found, against 60 of 60 apart, and no sound one doubted either way)."""
+    time in four, since the sentences took the attention (44 of 60 faulty replies found, against 60 of 60 apart, and no sound one doubted either way). A sentence that ``passed`` in an
+    earlier version is not judged again. Judging the sentences in groups of three, side by side, saves up to two seconds and is wrong more often (measured on the reply cases)."""
     sentences = sentences_of(text)
     if has_nothing_to_judge(record, sentences, text):
         return []
+    sentences = [sentence for sentence in sentences if sentence not in passed]
     task, evidence = brief_text("one_worker_check_task"), evidence_for(record, operations)
     whole = [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -193,6 +195,8 @@ def what_can_be_done(record: RequestRecord, operations: Sequence[Operation]) -> 
 
 def verdicts_for(claims: Sequence[str], task: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> Dict[int, Mapping[str, Any]]:
     """A verdict for each claim by its place. The claims the first answer passed over are asked once more, alone."""
+    if not claims:
+        return {}
     verdicts = dict(judge.judge(task, claims, evidence, ask))
     missing = [index for index in range(len(claims)) if index not in verdicts]
     if missing:
