@@ -1,9 +1,12 @@
 """Find the model call sites that do not go through the one prompt path, or that name no prompt solution.
 
 A call site is a call whose callee is one of the declared model entry points (``MODEL_CALLS``: ``ask`` of Model Plumbing, ``answer`` and ``plan`` of a Model
-Provider, the vendor SDK forms, a ``claude`` command started as a subprocess). It is routed when the function that holds it also calls ``run_prompt`` or ``render``
-of this folder with a string literal solution id as its second argument (and, when records are given, that id is a prompt solution of them). The reading is by
-syntax tree, never by words in text. Files of this folder, tests and caches are skipped.
+Provider, the vendor SDK forms, a ``claude`` command started as a subprocess). A bare name that is a function of the package is that helper and no seat.
+A site is routed when the function that holds it also calls ``run_prompt`` or ``render`` of this folder with a string literal solution id as its second argument (and,
+when records are given, that id is a prompt solution of them), or when the text it sends holds no words written in code and is formed from recorded parts
+(``brief_text`` with a literal part name) or is a prompt the function was given (``prompt_sources``). A function that sends a prompt it was given is judged at its
+callers: a call of it that names it is a model call site too. A site the baseline records is counted until its own prompt comes from records:
+passing a given prompt on never takes a recorded site away (only a helper that makes no model call does), and what is sent through it is counted there. The reading is by syntax tree. Files of this folder, tests and caches are skipped.
 
 ``scan`` returns the findings; ``ratchet`` compares them with a recorded baseline (``call_site_baseline.csv``: the unmigrated sites of the day it was written) and
 says which sites are new and which baseline rows have been migrated, so the count can only fall. Run by hand with
@@ -17,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from hubofhubs.world.model_plumbing.solution_prompts import prompt_sources
 from hubofhubs.world.model_plumbing.solution_prompts.records import is_prompt_solution
 
 MODEL_CALLS = ("ask", "answer", "plan", "complete", "generate_content")      # entry points of the model seats, by the name the call uses
@@ -78,56 +82,121 @@ def path_call_id(call: ast.Call) -> Optional[str]:
 
 
 class Visitor(ast.NodeVisitor):
-    def __init__(self) -> None:
-        self.stack: List[str] = ["<module>"]
-        self.calls: Dict[str, List[ast.Call]] = {}
+    """Every call of a module, under the name of the function that holds it, with the scope its names are read in."""
+
+    def __init__(self, module: prompt_sources.Module) -> None:
+        self.module = module
+        self.stack: List[str] = []
+        self.functions: List[ast.AST] = []
+        self.owner: Optional[ast.ClassDef] = None
+        self.calls: Dict[str, List[Tuple[ast.Call, prompt_sources.Scope]]] = {}
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
         self.stack.append(node.name)
-        self.generic_visit(node)
+        self.visit_Lambda(node)
         self.stack.pop()
 
     visit_AsyncFunctionDef = visit_FunctionDef
 
+    def visit_Lambda(self, node: ast.AST) -> None:
+        self.functions.append(node)
+        self.generic_visit(node)
+        self.functions.pop()
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:
+        outer, self.owner = self.owner, node
+        self.generic_visit(node)
+        self.owner = outer
+
     def visit_Call(self, node: ast.Call) -> None:
-        self.calls.setdefault(".".join(self.stack[1:]) or "<module>", []).append(node)
+        scope = prompt_sources.Scope(self.module, tuple(self.functions), self.owner)
+        self.calls.setdefault(".".join(self.stack) or "<module>", []).append((node, scope))
         self.generic_visit(node)
 
 
-def scan_file(path: Path, relative: str, records: Any = None) -> List[Finding]:
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-    except (SyntaxError, UnicodeDecodeError):
+def sent(call: ast.Call, scope: prompt_sources.Scope) -> Tuple[str, List[ast.expr]]:
+    """``(the form of a model call or "", the expressions it sends as text)``. A call of a function that forwards a prompt it was given counts as one."""
+    form = is_model_call(call)
+    helper = prompt_sources.function_named(call.func, scope)
+    if helper is not None:
+        function, inside = helper
+        names = prompt_sources.forwarded(function, inside, lambda c, s: sent(c, s)[1])
+        given = [a for n in sorted(names) for a in [prompt_sources.argument(call, function, n)] if a is not None]
+        return (".".join(callee_chain(call.func)[-2:]) if given else ""), given
+    if not form or form.startswith("subprocess:") or tuple(form.split(".")) in SDK_CHAINS:
+        return form, []
+    return form, texts_of(call)
+
+
+def recorded_or_given(texts: Sequence[ast.expr], scope: prompt_sources.Scope) -> bool:
+    """Whether everything sent is formed from records, or was given to the function."""
+    found = [prompt_sources.sources(t, scope) for t in texts]
+    return bool(found) and all(f.from_record_or_caller() for f in found)
+
+
+def formed_from_records(texts: Sequence[ast.expr], scope: prompt_sources.Scope) -> bool:
+    """Whether everything sent holds a recorded part and no words of code."""
+    found = [prompt_sources.sources(t, scope) for t in texts]
+    return bool(found) and all(f.recorded and not f.written for f in found)
+
+
+def texts_of(call: ast.Call) -> List[ast.expr]:
+    """What a call of a model seat sends as text: its first argument (or ``prompt``) and ``system``."""
+    first = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "prompt"), None)
+    return [] if first is None else [first, *[k.value for k in call.keywords if k.arg == "system"]]
+
+
+def written_in_code(texts: Sequence[ast.expr], scope: prompt_sources.Scope) -> bool:
+    return any(prompt_sources.sources(t, scope).written for t in texts)
+
+
+def plain_helper(call: ast.Call, scope: prompt_sources.Scope) -> bool:
+    """Whether the callee is a function of the package that makes no model call: a helper that only shares a seat's name."""
+    helper = prompt_sources.function_named(call.func, scope)
+    return helper is not None and not any(isinstance(node, ast.Call) and is_model_call(node) for node in ast.walk(helper[0]))
+
+
+def scan_file(path: Path, relative: str, records: Any = None, package: Optional[prompt_sources.Package] = None) -> List[Finding]:
+    module = (package or prompt_sources.Package(path.parent)).of(path)
+    if module is None:      # not readable as Python
         return []
-    visitor = Visitor()
-    visitor.visit(tree)
+    visitor = Visitor(module)
+    visitor.visit(module.tree)
     found: List[Finding] = []
     for function, calls in visitor.calls.items():
-        used = [path_call_id(c) for c in calls if path_call_id(c) is not None]
-        for call in calls:
-            form = is_model_call(call)
+        used = [path_call_id(c) for c, _ in calls if path_call_id(c) is not None]
+        for call, scope in calls:
+            form, texts = sent(call, scope)
+            named = is_model_call(call)
+            debt = (relative, function, named) in module.package.debt and not plain_helper(call, scope)      # recorded debt is counted until its text comes from records
+            if debt:
+                form, texts = named, texts_of(call)
             if not form:
                 continue
-            if not used:
-                found.append(Finding(relative, function, call.lineno, form, "not_through_path", "no run_prompt or render call with a solution id in this function"))
-            elif "" in used and not any(used):
-                found.append(Finding(relative, function, call.lineno, form, "unknown_prompt_solution", "the solution id is not a string literal"))
-            elif records is not None:
-                bad = [u for u in used if u and not is_prompt_solution(records, u)]
+            if any(used):
+                bad = [u for u in used if u and records is not None and not is_prompt_solution(records, u)]
                 if bad:
                     found.append(Finding(relative, function, call.lineno, form, "not_a_prompt_solution", f"not a prompt solution of the records: {bad}"))
+            elif formed_from_records(texts, scope) if debt else (recorded_or_given(texts, scope) or prompt_sources.function_named(call.func, scope) is not None and not written_in_code(texts, scope)):
+                continue
+            elif used:
+                found.append(Finding(relative, function, call.lineno, form, "unknown_prompt_solution", "the solution id is not a string literal"))
+            else:
+                found.append(Finding(relative, function, call.lineno, form, "not_through_path", "no run_prompt or render call with a solution id, and the text sent is not formed from records"))
     return found
 
 
-def scan(root: Any, records: Any = None, skip: Sequence[str] = SKIP_PARTS) -> List[Finding]:
-    """Every model call site under ``root`` (a folder, usually the package) that is not routed, as findings in file and line order."""
+def scan(root: Any, records: Any = None, skip: Sequence[str] = SKIP_PARTS, debt: Optional[Iterable[Tuple[str, str, str]]] = None) -> List[Finding]:
+    """Every model call site under ``root`` (a folder, usually the package) that is not routed, as findings in file and line order. ``debt``: the sites recorded as
+    not yet migrated (the baseline's by default)."""
     base = Path(root)
     found: List[Finding] = []
+    package = prompt_sources.Package(base, read_baseline() if debt is None else debt)
     for path in sorted(base.rglob("*.py")):
         relative = path.relative_to(base).as_posix()
         if any(part in skip for part in path.relative_to(base).parts):
             continue
-        found += scan_file(path, relative, records)
+        found += scan_file(path, relative, records, package)
     return found
 
 
