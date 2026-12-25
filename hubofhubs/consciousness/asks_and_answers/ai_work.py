@@ -144,6 +144,16 @@ def outside_limits(queue: Any, person: str, act: Mapping[str, Any]) -> Mapping[s
     return {**ask, "text": f"This is outside what you handed over ({limit}), so the choice is yours.\n\n{ask['text']}" if limit else ask["text"]}
 
 
+def think_of_options(queue: Any, person: str, ask: Ask, intent: str) -> None:
+    """For a wish that came with no idea of how: what could be done is thought of and compared, and kept as options to choose from. They are AI's ideas, so they are written as nobody's."""
+    from hubofhubs.consciousness.asks_and_answers.take_reply import apply
+    data = queue.json(["answer", intent, "--json", "--person", person], as_ai=True)
+    with judged_before(queue, ask) as judging_ask:
+        file = judging_of(queue).focus({"kind": "gather-options", "intent": intent, "options": []}, judging_ask, about_of(data))
+    if file:
+        apply(queue, "", file, intent, False)      # refused or empty: they are asked about what they said, as before
+
+
 def work(queue: Any, person: str, ask: Ask, intent: str = "") -> Worked:
     """Gather, compare, choose within limits and apply, for as long as it is AI's turn."""
     from hubofhubs.consciousness.asks_and_answers.take_reply import apply

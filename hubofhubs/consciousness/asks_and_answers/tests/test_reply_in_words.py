@@ -450,3 +450,22 @@ def test_another_way_said_in_a_reply_becomes_an_option_and_one_not_said_is_dropp
     turn = reply_checks.Turn(state_of({}), "Another option is a swim at the pool.", lambda prompt: "", (), frozenset(), "", False, {})
     kept, lost = reply_checks.brought([{"answer": "Swim at the pool", "words": "a swim at the pool"}, {"answer": "Lift weights"}], turn)
     assert kept == [{"answer": "Swim at the pool", "origin": "stated", "words": "a swim at the pool"}] and len(lost) == 1
+
+
+def test_a_wish_with_no_idea_of_how_is_answered_with_options_to_choose_from(queue):
+    class Thinking(Model):
+        def judging(self, prompt):
+            if "Name ONE" in prompt:
+                lens = prompt.split("works by ")[1].split(".")[0] if "works by " in prompt else "way"
+                return json.dumps({"option": "Try " + lens})
+            return super().judging(prompt)
+
+    model = Thinking(found={"wishes": ["sleep better"], "actions": []}, form={"name": "Better sleep", "vision": "I sleep well", "lines": []})
+    done = queue.reply_in_words("pat", "I want to sleep better.", model)
+    assert done["ok"] and [a["kind"] for a in done["asks"]] == ["choose-option"] and len(done["asks"][0]["options"]) >= 2, done
+
+
+def test_several_ways_in_one_sentence_are_several_things():
+    words = "Tonight I might swim or run."
+    found = open_words.found_in({"actions": [{"action": "swim or run", "options": ["swim", "run"], "sure": "might", "sure_words": "might"}]}, words)
+    assert [(a.line, a.certainty) for a in found.actions] == [("Swim", "Between a few"), ("Run", "Between a few")]

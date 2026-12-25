@@ -235,6 +235,9 @@ def take_reply(queue: Any, person: str, words: str, ask: Callable[[str], str], i
         if written.get("error"):
             problem, status = plain(written["error"]), "refused"
             continue
-        return result_of(queue, person, words, str(written.get("intent") or state.intent), written, checked, asked_key, ask)
+        ident = str(written.get("intent") or state.intent)
+        if not state.held and not any(a.get("about") == "solution" for a in file.get("answers") or []):
+            ai_work.think_of_options(queue, person, ask, ident)
+        return result_of(queue, person, words, ident, written, checked, asked_key, ask)
     message = NOT_UNDERSTOOD if status == "not_understood" else f"Nothing was changed, because it could not be written down as understood: {problem}"
     return refusal(status, message, state.intent, reason=quoting.unbraced(problem))

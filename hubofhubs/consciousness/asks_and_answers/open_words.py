@@ -138,8 +138,8 @@ def sureness_of(item: Mapping[str, Any], quote: str, words: str, options: int, o
     return ("Guessing" if level == "Between a few" else level, shown) if level and shown else ("", "")
 
 
-def action_of(item: Mapping[str, Any], words: str, others: Sequence[str] = ()) -> Action:
-    """One thing to do, stated when its words are theirs."""
+def actions_of(item: Mapping[str, Any], words: str, others: Sequence[str] = ()) -> List[Action]:
+    """The things to do that one entry holds, each stated when its words are theirs: several ways they have not decided between are several things, each an option of its own."""
     line = str(item.get("action") or "").strip()
     options = [o for o in texts(item.get("options")) if quoted(o, [words])]
     quote = line if quoted(line, [words]) else ""
@@ -149,14 +149,15 @@ def action_of(item: Mapping[str, Any], words: str, others: Sequence[str] = ()) -
     stated = quoting.in_their_words(line, words)
     level, shown = sureness_of(item, quote or held, words, len(options), others)
     missing = [o for o in options if words_of(o) not in words_of(line)]
-    if len(options) > 1 and any(overlap(line, o) for o in options):
-        line = " or ".join(options)      # the line is one of them, so it is all of them
+    lines = [line]
+    if len(options) > 1:      # the line is one of them, so each of them is a line; a line that names what they are ways of stands before each
+        lines = options if any(overlap(line, o) for o in options) else [f"{line}: {o}" for o in options]
     elif missing:
-        line = f"{line}: {' or '.join(missing)}"
+        lines = [f"{line}: {missing[0]}"]
     by = str(item.get("by") or "").strip()
-    return Action(capital(line), "stated" if stated else "implied", quote or (held if quoted(held, [words]) else words), level if stated else "", shown if stated else "",
-                  by if quoted(by, [words]) and words_of(by) not in ("i", "me", "we", "us", "yo", "nosotros") else "", reason,
-                  by_ai=item.get("by_ai") is True)
+    by = by if quoted(by, [words]) and words_of(by) not in ("i", "me", "we", "us", "yo", "nosotros") else ""
+    return [Action(capital(each), "stated" if stated else "implied", quote or (held if quoted(held, [words]) else words), level if stated else "", shown if stated else "", by, reason,
+                   by_ai=item.get("by_ai") is True) for each in lines]
 
 
 def conflicts(value: Any, words: str) -> Tuple[Tuple[str, str], ...]:
@@ -187,7 +188,7 @@ def found_in(reply: Mapping[str, Any], words: str) -> Found:
     given = [a for a in reply.get("actions") or [] if isinstance(a, Mapping) and str(a.get("action") or "").strip()]
     actions: List[Action] = []
     named = [str(a["action"]).strip() for a in given]
-    for action in (action_of(a, words, [o for o in named if not overlap(o, str(a["action"]))]) for a in given):
+    for action in (one for a in given for one in actions_of(a, words, [o for o in named if not overlap(o, str(a["action"]))])):
         if not (quoting.only_asked(action.words, words) or any(overlap(action.line, side) for pair in pairs for side in pair) or any(overlap(action.line, a.line) for a in actions)):
             actions.append(action)
     actions = [a for a in actions if a.certainty != "Open"] + [either(p) for p in pairs]
