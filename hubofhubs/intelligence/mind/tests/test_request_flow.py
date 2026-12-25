@@ -66,6 +66,21 @@ def test_words_that_are_theirs_and_do_not_ask_for_it_change_nothing():
     assert judged == [("THE PERSON'S WORDS\nDo not add oil", ["add_item"])]      # only what was said, and only the change that words of theirs were given for
 
 
+def test_a_text_in_their_own_words_is_not_held_to_a_standard_where_the_system_lets_it_stand():
+    seen = []
+
+    def judge(said, changes, standards):
+        seen.append(standards)
+        return [""] * len(changes)
+    Shop.standards = lambda self, name, inputs: [{"input": "title", "text": inputs["title"], "standard": "short", "their_words_stand": True}]
+    try:
+        run("Please add oil!", [Decision((ADD,))], not_asked_for=judge)
+        run("Please add oil!", [Decision((Step("add_item", {"title": "Lamp oil"}, "add oil"),))], not_asked_for=judge)
+    finally:
+        del Shop.standards
+    assert seen[0] == [[]] and len(seen[1][0]) == 1
+
+
 def test_what_somebody_else_said_does_not_ask_for_a_change():
     said = ({"by": "p2", "text": "add oil"},)
     assert run("What do you think?", [Decision((ADD,))], conversation=said)[1].calls == []
