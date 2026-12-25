@@ -180,6 +180,11 @@ def test_one_model_check_reads_the_reply_against_the_record():
     assert response.record.versions[0].findings[0].about == "truth"
 
 
+def test_a_sentence_that_passed_before_cannot_send_the_mended_reply_back():
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam is booked."), says("The launch is on 3 May. Sam can come."), fails=[(2,), (1,), (1,)])
+    assert run("when is the launch?", model)[0].text == "The launch is on 3 May. Sam can come."
+
+
 def test_a_doubted_sentence_is_read_once_more_alone_and_stands_when_it_follows_from_the_record():
     model = Model(calls(("read_notes", {})), says("The launch is on 3 May. That leaves 17 days."), fails=[(2,), ()])
     response, _ = run("when is the launch?", model)

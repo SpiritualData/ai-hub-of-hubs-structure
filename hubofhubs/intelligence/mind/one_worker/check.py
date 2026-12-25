@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set
 
 from hubofhubs.body.hands.system_operations.words import DONE, READS, Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
@@ -29,8 +29,16 @@ def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
-    doubts = wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask)
+    passed = passed_before(record)
+    doubts = [finding for finding in wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask) if finding.words not in passed]
     return found + looked_at_again(doubts, text, evidence_for(record, operations), judge, ask)
+
+
+def passed_before(record: RequestRecord) -> Set[str]:
+    """The sentences that stood in an earlier version and were not doubted there. The record is the same, so a doubt about one now counts against both versions alike,
+    and must not send the first one back with the fault that the rewrite has mended."""
+    checked = [version for version in record.versions if version.checked]
+    return {sentence for version in checked for sentence in sentences_of(version.text) if all(sentence != finding.words for finding in version.findings)}
 
 
 def unseen_sources(text: str, evidence: str) -> List[Finding]:
