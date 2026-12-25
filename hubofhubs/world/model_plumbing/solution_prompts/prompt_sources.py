@@ -5,7 +5,6 @@ alone never makes a prompt recorded. Standard library only."""
 import ast
 import re
 from dataclasses import dataclass, field
-from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -49,7 +48,17 @@ def defaults_of(function: ast.AST) -> Dict[str, ast.expr]:
     return out
 
 
-@lru_cache(maxsize=8192)
+def kept_on_node(read):
+    """What ``read`` gives for a function, worked out once and kept on its node, so it lives as long as the tree it was read from."""
+    def once(function: ast.AST):
+        kept = function.__dict__.get(read.__name__)
+        if kept is None:
+            kept = function.__dict__[read.__name__] = read(function)
+        return kept
+    return once
+
+
+@kept_on_node
 def own_nodes(function: ast.AST) -> Tuple[ast.AST, ...]:
     """The nodes of a function without those of the functions and classes inside it."""
     found: List[ast.AST] = []
@@ -129,27 +138,41 @@ class Package:
         return self.read[key]
 
 
-@lru_cache(maxsize=65536)
-def local_values(function: ast.AST, name: str) -> List[Tuple[ast.expr, bool]]:
-    """``(expression, whether it is the text itself)`` for everything a function puts into ``name``."""
-    found: List[Tuple[ast.expr, bool]] = []
-    if isinstance(function, ast.Lambda):
-        return found
+@kept_on_node
+def inner_functions(function: ast.AST) -> Dict[str, ast.AST]:
+    """The functions a function defines in its own body, by name; of two with one name, the first read."""
+    found: Dict[str, ast.AST] = {}
+    for node in own_nodes(function):
+        if isinstance(node, FUNCTIONS[:2]):
+            found.setdefault(node.name, node)
+    return found
 
-    def holds(target: ast.AST) -> bool:
-        return any(isinstance(n, ast.Name) and n.id == name and isinstance(n.ctx, ast.Store) for n in ast.walk(target))
+
+@kept_on_node
+def values_by_name(function: ast.AST) -> Dict[str, List[Tuple[ast.expr, bool]]]:
+    """For each name a function puts something into: ``(expression, whether it is the text itself)`` for everything it puts there."""
+    found: Dict[str, List[Tuple[ast.expr, bool]]] = {}
+
+    def put(target: ast.AST, value: ast.expr, itself: bool) -> None:
+        for name in {n.id for n in ast.walk(target) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}:
+            found.setdefault(name, []).append((value, itself))
 
     for node in own_nodes(function):
         if isinstance(node, ast.Assign):
-            found += [(node.value, isinstance(t, ast.Name)) for t in node.targets if holds(t)]
-        elif isinstance(node, (ast.AugAssign, ast.AnnAssign, ast.NamedExpr)) and node.value is not None and holds(node.target):
-            found.append((node.value, True))
-        elif isinstance(node, (ast.For, ast.AsyncFor)) and holds(node.target):
-            found.append((node.iter, False))
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("append", "extend", "insert") \
-                and isinstance(node.func.value, ast.Name) and node.func.value.id == name:
-            found += [(a, False) for a in node.args]
+            for t in node.targets:
+                put(t, node.value, isinstance(t, ast.Name))
+        elif isinstance(node, (ast.AugAssign, ast.AnnAssign, ast.NamedExpr)) and node.value is not None:
+            put(node.target, node.value, True)
+        elif isinstance(node, (ast.For, ast.AsyncFor)):
+            put(node.target, node.iter, False)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("append", "extend", "insert") and isinstance(node.func.value, ast.Name):
+            found.setdefault(node.func.value.id, []).extend((a, False) for a in node.args)
     return found
+
+
+def local_values(function: ast.AST, name: str) -> List[Tuple[ast.expr, bool]]:
+    """``(expression, whether it is the text itself)`` for everything a function puts into ``name``."""
+    return [] if isinstance(function, ast.Lambda) else values_by_name(function).get(name, [])
 
 
 def is_local(scope: Scope, name: str) -> bool:
@@ -162,7 +185,7 @@ def function_named(callee: ast.expr, scope: Scope) -> Optional[Tuple[ast.AST, Sc
     if isinstance(callee, ast.Name):
         name = callee.id
         for at in range(len(scope.functions) - 1, -1, -1):
-            inner = next((n for n in own_nodes(scope.functions[at]) if isinstance(n, FUNCTIONS[:2]) and n.name == name), None)
+            inner = inner_functions(scope.functions[at]).get(name)
             if inner is not None:
                 return inner, Scope(module, scope.functions[:at + 1], scope.owner)
         if is_local(scope, name):
