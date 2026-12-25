@@ -13,6 +13,7 @@ from hubofhubs.consciousness.asks_and_answers.held import INTENT_FIELDS, Key, St
 from hubofhubs.consciousness.asks_and_answers.open_words import Unusable, json_object
 from hubofhubs.consciousness.asks_and_answers.quoting import quoted, words_of
 from hubofhubs.intelligence.critical_thinking.esoi_application.certainty import certainty_from_words
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 ADDS = ("problem", "ideal")
 OF_A_LINE = ("measure", "way", "outcome", "knowledge")
@@ -393,11 +394,7 @@ def changed_now(turn: Turn) -> List[Difference]:
     if not settled or not words_of(turn.words):
         return []
     listed = [{"n": n, "question": item.get("label"), "answer": item.get("value"), "of": turn.state.lines.get(key[0], "")} for n, (key, item) in enumerate(settled.items(), 1)]
-    reply = turn.ask("\n".join((
-        "A person had settled these answers about what they want and will do.", "SETTLED ANSWERS:", json.dumps(listed, ensure_ascii=False), "", f"They now say: \"{turn.words}\"", "",
-        "Which of these answers do their words now say differently, as what they want, can or will do FROM NOW ON? Not a change: agreeing, how one attempt went, what happened once, advice, "
-        "something worth knowing, another way of doing the same, or a new thing to do.",
-        "Reply with one JSON object only: {\"changed\": [{\"n\": number, \"now\": the new answer, \"words\": their exact words that say it}]}. Usually the list is empty.")))
+    reply = turn.ask(brief_text("reply_checks_changed", {"settled": json.dumps(listed, ensure_ascii=False), "words": turn.words}))
     found = json_object(reply).get("changed")
     if not isinstance(found, list):
         raise Unusable("the reading of what changed was not {\"changed\": [...]}")
@@ -428,8 +425,7 @@ def agrees(turn: Turn, quote: str) -> bool:
     """Whether the quoted words say yes: a word of yes in them, else one small question of its own."""
     if quoting.says_yes(quote):
         return True
-    reply = turn.ask(f"A person was shown a list to agree to and replied: \"{turn.words}\"\nDo they say that they agree to all of it, or want it kept? Saying that something helps, or talking "
-                     "about it, is not agreeing.\nReply with one JSON object only: {\"agrees\": true or false}")
+    reply = turn.ask(brief_text("reply_checks_agrees", {"words": turn.words}))
     return json_object(reply).get("agrees") is True
 
 

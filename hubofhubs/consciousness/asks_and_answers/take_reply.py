@@ -15,6 +15,7 @@ from hubofhubs.consciousness.asks_and_answers.acts import plain, words_ask
 from hubofhubs.consciousness.asks_and_answers.held import State, state_of
 from hubofhubs.consciousness.asks_and_answers.open_words import Unusable
 from hubofhubs.consciousness.asks_and_answers.reply_checks import Checked, Reason, Turn
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 NOT_UNDERSTOOD = "I could not understand that reply well enough to write it down, so nothing was changed. Please say it again in other words."
 ONLY_A_QUESTION = "That reads as a question, so nothing was written down."
@@ -68,7 +69,7 @@ def shown_to(queue: Any, person: str, state: State, new: bool, reply_to: str) ->
 def first_reading(queue: Any, words: str, state: State, ask: Callable[[str], str]) -> Reader:
     """Open words about what is not yet held: copy out what is there, then give each line its form."""
     def read(problem: str) -> Checked:
-        found = open_words.found_in(open_words.asked(ask, open_words.FIND % words, "actions", problem), words)
+        found = open_words.found_in(open_words.asked(ask, brief_text("open_find", {"words": words}), "actions", problem), words)
         dropped = tuple(reply_checks.dropping(d, "these words are not in what was said") for d in found.dropped)
         if found.empty:
             return Checked({}, dropped)
@@ -84,12 +85,12 @@ def held_reading(queue: Any, words: str, state: State, shown: Shown, asked: Any,
     """A reply about what is held, read in one question and checked."""
     base = screen_reply.prompt(state, words, shown.text, screen_reply.solutions_for(queue, words, state), shown.kind, shown.handed)
     if asked:
-        base += "\n\nThey were just shown two different sayings of theirs about these and asked what holds now: " + json.dumps(asked.get("shown"), ensure_ascii=False)
+        base += "\n\n" + brief_text("take_reply_two_sayings", {"shown": json.dumps(asked.get("shown"), ensure_ascii=False)})
     turn = Turn(state, words, ask, (words, *(s for s in state.data.get("said") or [] if isinstance(s, str))), frozenset(tuple(k) for k in (asked or {}).get("keys") or []),
                 shown.handed, shown.kind == "look-back", {})
 
     def read(problem: str) -> Checked:
-        again = f"\n\nYour last reply could not be used: {problem}\nGive the whole object again, put right." if problem else ""
+        again = "\n\n" + brief_text("take_reply_retry", {"problem": problem}) if problem else ""
         return reply_checks.checked(reply_checks.parsed(ask(base + again)), turn)
     return read
 

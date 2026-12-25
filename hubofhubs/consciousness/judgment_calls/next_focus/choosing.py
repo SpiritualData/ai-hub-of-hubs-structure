@@ -10,29 +10,15 @@ from esoi import implementation
 from hubofhubs.consciousness.judgment_calls.next_focus import compare, options as sources
 from hubofhubs.consciousness.judgment_calls.next_focus.types import Option
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 Ask = Callable[[str], str]
 SHOWN = 4      # the best and the strongest others that are given in order
 
-REASON_PROMPT = """{context}
-
-Recommended to do next: {first}
-Another option: {other}
-
-Using only what is written above, say in one short plain sentence each, to the person as "you": why the recommended one is better to do now than the other, and what, if it were true, would make the other come first. Invent nothing.
-Reply with JSON only: {{"why": "...", "first_if": "<a short clause>"}}"""
-
-LIMIT_PROMPT = """Doing this: {text}
-
-A limit the person set: {limit}
-
-Does doing it stay within that limit? Say yes only when it clearly does.
-Reply with JSON only: {{"within": "yes", "no" or "unsure"}}"""
-
 
 def context_of(about: str) -> str:
     """What every question is told."""
-    return about.strip() or "Nothing is known about the person or the situation beyond the options themselves."
+    return about.strip() or brief_text("next_focus_no_context")
 
 
 def gathered(act: Mapping[str, Any], context: str, map_ask: compare.MapAsk) -> Tuple[Option, ...]:
@@ -74,7 +60,7 @@ def reasons(context: str, order: Sequence[Option], map_ask: compare.MapAsk) -> L
     """Step 4's draft of the reason: why the first comes first, and what would make each other one come first. One left without its reason is not given."""
     name = lambda o: o.text if o.new else o.id      # noqa: E731 -- ESOI knows a held one by its id and a new one by its words
     first, others = order[0], order[1:]
-    replies = map_ask([REASON_PROMPT.format(context=context, first=first.text, other=o.text) for o in others])
+    replies = map_ask([brief_text("next_focus_reason", {"context": context, "first": first.text, "other": o.text}) for o in others])
     said = [(o, parse_json(r)) for o, r in zip(others, replies)]
     said = [(o, str(s.get("why") or "").strip(), str(s.get("first_if") or "").strip()) for o, s in said]
     why = next((w for _, w, _ in said if w), "")
@@ -94,7 +80,7 @@ def compared(act: Mapping[str, Any], context: str, map_ask: compare.MapAsk) -> M
 
 def within(text: str, limit: str, ask: Ask) -> bool:
     """Whether doing this clearly stays within the limit the owner stated."""
-    return parse_json(ask(LIMIT_PROMPT.format(text=text, limit=limit))).get("within") == "yes"
+    return parse_json(ask(brief_text("next_focus_limit", {"text": text, "limit": limit}))).get("within") == "yes"
 
 
 def chosen_within(act: Mapping[str, Any], ask: Ask) -> Mapping[str, Any]:

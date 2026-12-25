@@ -1,23 +1,16 @@
 """Which open items a person's own message says are finished ("I just finished ordering the wax. What next?").
 
 The record of an item can lag behind the person: a next step chosen from records alone tells them to do again what they just did. One narrow cheap call answers it by number, code
-reads the numbers, and nothing here changes a record. Standard library only."""
+reads the numbers, and nothing here changes a record. Standard library plus the hub's recorded prompts."""
 import logging
 import re
 from typing import Any, List, Sequence
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+
 log = logging.getLogger("hubofhubs.said_done")
 ITEMS_ASKED = 100
 MESSAGE_CHARS = 600
-SAID_DONE_PROMPT = """A person wrote:
-
-{message}
-
-These items are open in their records:
-
-{items}
-
-Which of these items does the message itself say the person has already finished? An item counts only when the message says that very thing is done, not when it is about the same subject, is planned, or is partly done. Answer with the numbers on the last line, separated by commas, or NONE. Write no em dashes."""
 
 
 def said_done(message: str, items: Sequence[str], ask: Any) -> List[int]:
@@ -27,7 +20,7 @@ def said_done(message: str, items: Sequence[str], ask: Any) -> List[int]:
         return []
     listing = "\n".join(f"{n}. {name}" for n, name in enumerate(shown, 1))
     try:
-        lines = [line.strip() for line in str(ask(SAID_DONE_PROMPT.format(message=str(message).strip()[:MESSAGE_CHARS], items=listing)) or "").splitlines() if line.strip()]
+        lines = [line.strip() for line in str(ask(brief_text("said_done_read", {"message": str(message).strip()[:MESSAGE_CHARS], "items": listing})) or "").splitlines() if line.strip()]
     except Exception as error:      # noqa: BLE001  the records stand
         log.info("said-done check not made: %s: %s", type(error).__name__, error)
         return []

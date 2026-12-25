@@ -6,20 +6,9 @@ from hubofhubs.consciousness.asks_and_answers.held import State
 from hubofhubs.consciousness.asks_and_answers.open_words import Unusable, json_object
 from hubofhubs.consciousness.asks_and_answers.quoting import words_of
 from hubofhubs.intelligence.subconscious.relevant_solutions.records_index import RecordsIndex
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 SHOWN_SOLUTIONS = 12      # above this many, the finder picks the ones the model is shown
-RULES = (
-    "Rules that are checked by the program, and what breaks them is thrown away:",
-    "- Every \"words\" and \"certainty_words\" is copied exactly, letter for letter, from what the person said. Never quote the screen or your own wording.",
-    "- Do not write \"said\": the program adds their words.",
-    "- \"about\" is one of: intent, problem, ideal, solution, measure, way, outcome, knowledge, or the number, letter or id of something that is listed below. Answer nothing else.",
-    "- Add \"keep\" only when their words say yes to what was shown, and then add \"keep_words\": the words that say yes. Add \"cut\" only when their words say to drop something, and then add \"cut_words\": the words that say so. An answer is not a yes. What they do not mention is left alone.",
-    "- \"change\": true only when their words say they changed their mind about an earlier answer or name its number, and then add \"change_words\": the words that say so. Two different sayings without that are both given as they are.",
-    "- Something they say that differs from what is held (another time, place, amount or name) is the new value: give it about that line or id, with the parameter or field, never only as an outcome or as knowledge.",
-    "- When their words say why they chose an answer (\"by 11, because I get up at 7\"), the answer is what they chose (\"by 11\") and add \"reason\": the words that say why, copied. Without such words leave \"reason\" out.",
-    "- Add \"choice\": {\"was\": \"wrong\", \"reached\" or \"again\", \"why\": their words} only when their words say that what was chosen was the wrong thing, is reached, or is to be chosen again.",
-    "- Another thing that could be done, beside what is held, goes in \"options\": [{\"answer\": the thing, \"words\": their words that name it}]. It changes no line that is held.",
-    "Reply with one JSON object only: {\"answers\": [...], \"options\": [...], \"keep\": ..., \"keep_words\": ..., \"cut\": [...], \"cut_words\": ...}. Leave out what does not apply.")
 
 
 def solutions_for(queue: Any, words: str, state: State) -> Dict[str, Any]:
@@ -47,11 +36,7 @@ def reused(queue: Any, file: Mapping[str, Any], state: State, ask: Callable[[str
         shown.update(solutions_for(queue, f"{line.get('answer')} {line['new'].get('purpose', '')}", state))
         values = {k: v.get("answer") if isinstance(v, Mapping) else v for k, v in (line.get("values") or {}).items()}
         listed.append({"n": n, "line": line.get("answer"), "would be for": line["new"].get("purpose"), "values": values})
-    reply = ask("\n".join((
-        "Each line below was about to be written as a new solution. A solution that is already here is used again when it does the same job, with other values for its parameters.",
-        "LINES:", json.dumps(listed, ensure_ascii=False), "SOLUTIONS HERE:", json.dumps(shown, ensure_ascii=False), "",
-        "For each line that one of these solutions can do, give the line's n, the solution's key, and the line's values under that solution's parameter names. Leave out a line none of them can do.",
-        "Reply with one JSON object only: {\"same\": [{\"n\": 1, \"solution\": key, \"values\": {parameter: value}}]}")))
+    reply = ask(brief_text("screen_reply_reused", {"lines": json.dumps(listed, ensure_ascii=False), "solutions": json.dumps(shown, ensure_ascii=False)}))
     try:
         found = json_object(reply).get("same") or []
     except Unusable:
@@ -87,32 +72,28 @@ def task_of(state: State, screen: str, kind: str, handed: str) -> str:
     """What this reply is asked to be read as."""
     line = next((letter for letter, ident in state.letters.items() if ident == handed), "")
     if kind == "answer-application-question":
-        return ("A person was asked the numbered questions on the screen below and says something. Every question their words answer is one answer {\"about\": its number, \"answer\": the value, "
-                "\"origin\": \"stated\", \"words\": their words}, also when they said the same about another line before. Answers about what else is open are taken too.")
+        return brief_text("screen_reply_task_answer")
     if line and kind == "carry-out":
-        return (f"A person was handed line {line} on the screen below to do, and says something. Only when they say they did it or tried it, how it went is one answer {{\"about\": \"outcome\", \"for\": \"{line}\", "
-                "\"answer\": \"pass\" or \"fail\", \"origin\": \"stated\", \"words\": their words}. Answers about what is open are taken too.")
+        return brief_text("screen_reply_task_carry", {"line": line})
     if line and kind == "look-back":
-        return (f"What line {line} says did not work, and the person says what should change. Another way of doing the same thing (\"next time ...\") is {{\"about\": \"way\", \"for\": \"{line}\"}}; something worth "
-                f"knowing is {{\"about\": \"knowledge\", \"for\": \"{line}\"}}; another value is {{\"about\": \"{line}\", \"field\": the parameter}}. Add a new solution line only for a different thing to do.")
+        return brief_text("screen_reply_task_look", {"line": line})
     if screen:
-        return "A person replies to the screen below. Take their reply apart into answers, keep and cut."
-    return ("A person says something more about what they want. Give back everything their words state or imply about everything that is open or held. For each new thing to do, give its line "
-            "and its values.")
+        return brief_text("screen_reply_task_screen")
+    return brief_text("screen_reply_task_open")
 
 
 def prompt(state: State, words: str, screen: str, solutions: Mapping[str, Any], kind: str = "", handed: str = "") -> str:
     """The prompt of one reading, from the instructions and the form ``esoi answer`` gives."""
     data = state.data
-    parts = [task_of(state, screen, kind, handed), "\n".join(data.get("how") or []), "\n".join(RULES)]
-    parts += [f"THE SCREEN THEY ARE ANSWERING:\n{screen}"] if screen else []
+    parts = [task_of(state, screen, kind, handed), "\n".join(data.get("how") or []), brief_text("screen_reply_rules")]
+    parts += [brief_text("screen_reply_screen", {"screen": screen})] if screen else []
     if data.get("understood"):
-        parts.append("HELD SO FAR:\n" + json.dumps([compact(i) for i in state.understood if "seen" in i], ensure_ascii=False))
-    parts.append("OPEN:\n" + json.dumps([compact(i) for i in state.open], ensure_ascii=False))
+        parts.append(brief_text("screen_reply_held", {"held": json.dumps([compact(i) for i in state.understood if "seen" in i], ensure_ascii=False)}))
+    parts.append(brief_text("screen_reply_open", {"open": json.dumps([compact(i) for i in state.open], ensure_ascii=False)}))
     if solutions:
-        parts.append("SOLUTIONS THAT ARE HERE ALREADY. When one of them does a line's job, give \"solution\": its key, with \"values\" for its parameters, and no \"new\":\n" + json.dumps(solutions, ensure_ascii=False))
-    parts.append("THE FORM of one answer of each sort:\n" + json.dumps(data.get("answer_with") or {}, ensure_ascii=False))
+        parts.append(brief_text("screen_reply_solutions", {"solutions": json.dumps(solutions, ensure_ascii=False)}))
+    parts.append(brief_text("screen_reply_form", {"form": json.dumps(data.get("answer_with") or {}, ensure_ascii=False)}))
     if data.get("said"):
-        parts.append("WHAT THEY SAID BEFORE:\n" + "\n".join(f"\"{s}\"" for s in data["said"][-5:]))
-    parts.append(f"WHAT THEY SAY NOW:\n\"{words}\"")
+        parts.append(brief_text("screen_reply_said", {"said": "\n".join(f"\"{s}\"" for s in data["said"][-5:])}))
+    parts.append(brief_text("screen_reply_now", {"words": words}))
     return "\n\n".join(parts)

@@ -16,6 +16,7 @@ import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import clock_times
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 #: A confirmation (or an argument fill) below this stated confidence counts as none.
 CONFIDENCE = 0.8
@@ -52,25 +53,6 @@ belonged to, as surely as if both were one message. Whatever an operation's own 
 call per item the request names, such as several goals) may appear more than once in "calls". Leave "calls" empty
 if "operation" is empty."""
 
-FILL_FROM_RESULTS_PROMPT = """A person made a request, already confirmed as the operation "{operation}". The step
-below still needs its arguments, filled from the request and from what earlier steps found.
-
-Request: {request}
-{context}
-Earlier results:
-{results}
-
-Step: {call}, arguments needed: {needed}
-{repeat_note}
-A value the person stated is used as they stated it, even when an earlier result clashes with it: they are told of the clash, so it takes nothing from "confidence", which is how
-sure you are that these arguments do what the request asks. What the request leaves open (any free slot, some time in the afternoon) is yours to choose: any value that fits does what it asks, and
-several that fit take nothing from "confidence" either.
-Reply with JSON only, no markdown, and use no em dashes:
-{{"stated": [<one for each argument whose value the request gives> {{"argument": "<its name>", "words": "<the words of the request that give it, copied, and no others>"}}, ...], "confidence": <0 to 1>, "inferred": ["<name of an argument whose value the person did not state but you chose>", ...], "calls": [{{"arguments": {{...}}}}, ...]}}"""
-
-#: What an earlier filling did against the person's own words, put before the request when the step is filled once more.
-NOT_AS_STATED = "An earlier filling of this step did not keep what the person stated: {what}. Use each as they stated it, whatever the earlier results show at that time."
-
 BEYOND_PROMPT = """A person made a request, and a system has an operation that may be exactly what it asks for. Say whether the request asks for anything that the
 operation does not do. The operation does everything its description says, including reading what it needs first and choosing a time or a value itself; a detail
 the request leaves out is not a further ask.
@@ -81,16 +63,6 @@ Operation "{name}": {when}
 Steps it takes: {steps}
 
 Reply with JSON only, no markdown, and use no em dashes: {{"what": "<in a few words, what the request asks for that the operation does not do (another action, or a question to be answered), or an empty string when there is nothing>", "beyond": <true when there is such a thing, false when there is none>}}"""
-
-ANSWERS_PROMPT = """The conversation so far:
-
-{conversation}
-
-The person's newest message: {request}
-
-A system has the operation "{name}": {when}
-
-Reply with JSON only, no markdown, and use no em dashes: {{"offered": "<the assistant's last words that offer or suggest what this operation does, or that ask for what it needs, copied exactly, or an empty string when there are none>", "changed": "<what the newest message wants different from that, such as another time or length, or an empty string>", "answers": <true when the newest message says yes to that, also a yes that changes a detail, or gives what it asks for, and this operation is what then has to be done; false otherwise>}}"""
 
 SAY_PROMPT = """Word a short reply to the person's request from what was done, in plain language, no em dashes.
 Answer exactly what was asked and nothing more, briefly. Name things by their names, never by an id, and leave
@@ -203,7 +175,7 @@ def answers_what_was_asked(request: str, operation: Mapping[str, Any], conversat
     code looks them up. An unreadable reply says no."""
     said = str(conversation or "").strip()[-SAY_CONVERSATION_CHARS:]
     try:
-        data = _extract_json(ask(ANSWERS_PROMPT.format(conversation=said, request=request, name=operation.get("name", ""), when=operation.get("when", ""))))
+        data = _extract_json(ask(brief_text("muscle_answers", {"conversation": said, "request": request, "name": operation.get("name", ""), "when": operation.get("when", "")})))
     except Exception:  # noqa: BLE001
         return False
     offered = _words(data.get("offered") or "")
@@ -231,18 +203,18 @@ def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping
     """A second small model call that fills one ``from: results`` step's arguments. An unreadable or low-confidence
     reply fills nothing, which the caller treats as a missing argument (fail closed). One that puts its own choice in the place of a value the person stated is asked once more;
     a second such answer is not sure of its arguments."""
-    results_text = "\n".join(f"- {entry['call']}: {entry['text']}" for entry in done) or "(none yet)"
+    results_text = "\n".join(f"- {entry['call']}: {entry['text']}" for entry in done) or brief_text("muscle_no_results")
     needed = ", ".join(f"{name} ({description})" for name, description in (step.get("arguments") or {}).items())
-    ctx = f"\nWhat is already known: {context}\n" if context else ""
-    repeat_note = "This step may repeat: return one entry in \"calls\" per item the request names." if operation.get("repeat") else ""
+    ctx = "\n" + brief_text("muscle_fill_known", {"context": context}) + "\n" if context else ""
+    repeat_note = brief_text("muscle_fill_repeat") if operation.get("repeat") else ""
 
     def filled(note: str) -> Dict[str, Any]:
-        return _extract_json(ask(FILL_FROM_RESULTS_PROMPT.format(operation=operation.get("name", ""), request=request, context=ctx, results=results_text, call=step.get("call", ""), needed=needed,
-                                                                 repeat_note="\n".join(part for part in (repeat_note, note) if part))))
+        return _extract_json(ask(brief_text("muscle_fill", {"operation": operation.get("name", ""), "request": request, "context": ctx, "results": results_text, "call": step.get("call", ""), "needed": needed,
+                                                           "repeat_note": "\n".join(part for part in (repeat_note, note) if part)})))
     data = filled("")
     changed = not_as_stated(data, request)
     if changed:
-        data = filled(NOT_AS_STATED.format(what="; ".join(changed)))
+        data = filled(brief_text("muscle_fill_not_as_stated", {"what": "; ".join(changed)}))
         if not_as_stated(data, request):
             raise UnsureOfArguments("a value the person stated was replaced")
     if float(data.get("confidence") or 0) < CONFIDENCE:

@@ -6,24 +6,13 @@ from typing import Any, Callable, Mapping, Sequence, Tuple
 
 from hubofhubs.consciousness.asks_and_answers import quoting
 from hubofhubs.consciousness.asks_and_answers.open_words import Unusable, json_object
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 NUMBERS = re.compile(r"^\W*(?:(?:option|number|no)\b\.?\s*)?(\d+(?:\s*(?:,|and|&|\+)\s*\d+)*)\W*$", re.I)
 SHOW_ALL = re.compile(r"^\W*(?:please\s+)?(?:(?:show|list)(?:\s+me)?\s+(?:all|everything|the\s+(?:rest|others?)|(?:the\s+)?other\s+\d+)(?:\s+(?:of\s+them|the\s+options|options))?|all\s+(?:the\s+)?options)(?:\s+please)?\W*$", re.I)
 ORDINALS = ("first", "second", "third", "fourth", "fifth")
 COUNTS = ("one", "two", "three", "four", "five")
 LITTLE = {"the", "a", "an", "to", "and", "or", "of", "in", "on", "at", "by", "for", "with", "my", "i", "it", "that", "this", "do", "will"}
-
-PROMPT = """A person was shown these options, numbered, and asked what they will do.
-{listed}
-
-They reply: "{words}"
-
-Reply with JSON only:
-{{"choose": [<the numbers of the options they say they will do>],
-"own": "<when they will do something that is not listed: their words for it, copied exactly; else empty>",
-"rest": "<whatever else they say beyond which one, such as a time, an amount or a change to it, copied exactly; else empty>",
-"reason": "<their words that say why they choose it, copied exactly; empty when they give no reason>"}}
-A question, or no decision, leaves "choose" and "own" empty."""
 
 
 @dataclass(frozen=True)
@@ -67,7 +56,7 @@ def read(words: str, options: Sequence[Mapping[str, Any]], ask: Callable[[str], 
         return Picked(bare)
     listed = "\n".join(f"{o.get('number')}. {o.get('text')}" for o in sorted(options, key=lambda o: o.get("number") or 0))
     try:
-        said = json_object(ask(PROMPT.format(listed=listed, words=words)))
+        said = json_object(ask(brief_text("choice_reply_read", {"listed": listed, "words": words})))
     except Unusable:
         return Picked()
     texts = {o.get("number"): str(o.get("text")) for o in options}

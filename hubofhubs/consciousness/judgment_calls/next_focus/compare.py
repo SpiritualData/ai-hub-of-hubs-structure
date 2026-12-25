@@ -10,54 +10,13 @@ from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Sequence, Tupl
 
 from hubofhubs.consciousness.judgment_calls.next_focus.types import Option
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 MapAsk = Callable[[Sequence[str]], List[str]]
 Results = Mapping[FrozenSet[str], str]      # each comparison made, with the id of the winner or ""
 WIDTH = 24        # calls in flight at once: the questions are small and independent; a host whose model path allows fewer sets its own or queues them
 TOP = 4      # how many of the strongest are all compared with each other
 GROUPS = ("do it", "remove the need", "get help", "try small or learn first", "change the surroundings", "wait or stop", "put the plan in order")
-
-SAME_PROMPT = """These are things a person could do next:
-{lines}
-
-Which of them are the same action, so that doing one is doing the other? A different way of reaching the same result is NOT the same action.
-Reply with JSON only: {{"same": [[<number>, <number>], ...]}} with an empty list when none are."""
-
-PAIR_SAME_PROMPT = """First: {a}
-Second: {b}
-
-Would a person who did the first have done the second too (the same action in other words)? A different way of reaching the same result is not the same.
-Reply with JSON only: {{"same": true or false}}"""
-
-APPRAISE_PROMPT = """{context}
-
-One thing they could do next: {text}
-
-Reply with JSON only:
-{{"can_do_now": <false only when something written above makes it impossible or ruled out for them now>,
-"helps": <0 to 4: how much doing this now would move them toward what they want, given what gets in their way; 0 not at all, 2 somewhat, 4 it deals with the main thing>,
-"group": "<one of: {groups}>"}}"""
-
-ASSUMES_PROMPT = """{context}
-
-A suggestion: {text}
-
-Does it only work if something that is NOT written above is true about where they live or what they have access to (a particular service, online account, shop, device, rule or willing person that may well not exist for them)? Ordinary things anyone has do not count.
-Reply with JSON only: {{"needs": "<that thing in a few words, or empty when it needs nothing of the kind>"}}"""
-
-DUEL_PROMPT = """{context}
-
-They will do one thing next. Compare these two, for this person in this situation.
-1. {one}
-2. {two}
-
-How to weigh them:
-- What closes comes first: a step with a long wait, a booking that needs a slot, or a date or person that will soon be gone, before one that can be done any time later.
-- Doing the real thing now beats a token version, a test or a preparation of it, when the real thing can be done now.
-- A sure step that deals with what gets in their way beats a clever shortcut that may not work or may not be possible.
-- Finding something out comes before changing things that affect other people on a guess.
-
-Reply with JSON only, in this order: {{"because": "<one short sentence: what is lost by doing the other one first>", "better": <1 or 2, or 0 when neither is better>}}"""
 
 
 @dataclass(frozen=True)
@@ -86,7 +45,7 @@ def parallel(ask: Callable[[str], str], width: int = WIDTH) -> MapAsk:
 def proposed_repeats(options: Sequence[Option], map_ask: MapAsk) -> List[Tuple[str, str]]:
     """Pairs of ids one question over the numbered lines takes for the same, the one to keep first."""
     shown = sorted(options, key=lambda o: o.id)
-    said = parse_json(map_ask([SAME_PROMPT.format(lines="\n".join(f"{n}. {o.text}" for n, o in enumerate(shown, 1)))])[0]).get("same")
+    said = parse_json(map_ask([brief_text("next_focus_same", {"lines": "\n".join(f"{n}. {o.text}" for n, o in enumerate(shown, 1))})])[0]).get("same")
     rank = {o.id: n for n, o in enumerate(options)}
     pairs = set()
     for row in said if isinstance(said, list) else []:
@@ -103,7 +62,7 @@ def deduplicated(options: Sequence[Option], map_ask: MapAsk) -> Tuple[Option, ..
     text = {o.id: o.text for o in options}
     fresh = {o.id for o in options if o.new}
     pairs = [p for p in pairs if p[1] in fresh]
-    replies = map_ask([PAIR_SAME_PROMPT.format(a=text[min(p)], b=text[max(p)]) for p in pairs])
+    replies = map_ask([brief_text("next_focus_pair_same", {"a": text[min(p)], "b": text[max(p)]}) for p in pairs])
     repeats = {drop for (_, drop), reply in zip(pairs, replies) if parse_json(reply).get("same") is True}
     return tuple(o for o in options if o.id not in repeats)
 
@@ -118,14 +77,14 @@ def judged(option: Option, reply: str) -> Option:
 
 def appraised(context: str, options: Sequence[Option], map_ask: MapAsk) -> Tuple[Option, ...]:
     """Each option judged by itself."""
-    replies = map_ask([APPRAISE_PROMPT.format(context=context, text=o.text, groups=", ".join(GROUPS)) for o in options])
+    replies = map_ask([brief_text("next_focus_appraise", {"context": context, "text": o.text, "groups": ", ".join(GROUPS)}) for o in options])
     return tuple(judged(o, reply) for o, reply in zip(options, replies))
 
 
 def assumptions(context: str, options: Sequence[Option], map_ask: MapAsk) -> Tuple[Option, ...]:
     """What each option AI thought of or found takes for granted, asked one at a time; what the person or their plan holds is theirs and is not questioned."""
     doubted = [o for o in options if o.new]
-    replies = map_ask([ASSUMES_PROMPT.format(context=context, text=o.text) for o in doubted])
+    replies = map_ask([brief_text("next_focus_assumes", {"context": context, "text": o.text}) for o in doubted])
     needs = {o.id: str(parse_json(reply).get("needs") or "").strip() for o, reply in zip(doubted, replies)}
     return tuple(dataclasses.replace(o, assumes="" if needs.get(o.id, "").casefold() in ("none", "nothing", "empty") else needs.get(o.id, "")) for o in options)
 
@@ -133,7 +92,7 @@ def assumptions(context: str, options: Sequence[Option], map_ask: MapAsk) -> Tup
 def duels(context: str, pairs: Sequence[Tuple[Option, Option]], map_ask: MapAsk) -> List[str]:
     """The id of the better of each pair, or "" when the two orders do not name the same one."""
     pairs = [tuple(sorted(p, key=lambda o: o.id)) for p in pairs]
-    replies = map_ask([DUEL_PROMPT.format(context=context, one=x.text, two=y.text) for a, b in pairs for x, y in ((a, b), (b, a))])
+    replies = map_ask([brief_text("next_focus_duel", {"context": context, "one": x.text, "two": y.text}) for a, b in pairs for x, y in ((a, b), (b, a))])
     out = []
     for n, (a, b) in enumerate(pairs):
         forward, back = parse_json(replies[2 * n]).get("better"), parse_json(replies[2 * n + 1]).get("better")

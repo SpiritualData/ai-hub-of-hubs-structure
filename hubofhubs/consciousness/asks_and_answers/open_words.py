@@ -9,43 +9,10 @@ from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
 
 from hubofhubs.consciousness.asks_and_answers import quoting
 from hubofhubs.consciousness.asks_and_answers.quoting import capital, quoted, words_of
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 #: What the model may answer for how sure they are, as levels of ESOI's scale; used only where their words hold no marker.
 KINDS = {"decided": "Decided", "would like to": "Leaning", "might": "Guessing", "one of several": "Between a few", "no idea": "Open"}
-
-FIND = """Somebody (one person or a group) says something. Copy out of their words what is there. Every text is copied exactly, letter for letter, with its spelling mistakes, in its own language. Never reword, correct, translate or add. Leave a list empty when they did not say such a thing. A question they ask is none of these.
-
-Every part of what they say that tells what they want, have trouble with or would do goes into one of these.
-- "problems": words for what gets in the way now.
-- "wishes": words for the goal or result they are after ("I want to save for a holiday", "I want to feel calm"), with no time or way of doing it.
-- "signs": words for how they would know that it is going well.
-- "actions": one for each different thing they would do, also when it is only an idea, and also when a list or a story holds it in passing. A time or amount they want to keep to is one too ("I'd love to be home by 6"), and so is something to do less or more of. When they correct themselves, only what holds at the end. What they say they don't know is no action.
-    "action": only the words for what is done, with its time and amount, without the words before it such as "I want to" or "maybe I could".
-    "sure": how sure they are of it: "decided", "would like to", "might", "one of several", "no idea", or "" when their words don't show it.
-    "sure_words": the words that show how sure, or "".
-    "options": when they have not decided between several ways, each of them, copied.
-    "by": the words naming somebody else who does it, or "".
-    "by_ai": true when what "by" names is an AI or a program, else false.
-    "reason": the words that say why they chose this, or this time or way, such as what follows "because". "" when they give no reason: never make one up.
-- "conflicting": two things they say that cannot both hold, where they do not say which holds.
-
-Reply with one JSON object only: {"problems": [], "wishes": [], "signs": [], "actions": [{"action": "", "sure": "", "sure_words": "", "options": [], "by": "", "by_ai": false, "reason": ""}], "conflicting": [{"first": "", "second": ""}]}
-
-WHAT THEY SAY:
-"%s\""""
-
-FORM = """Somebody said the words below. The things they would do are numbered. Write in the language of their words, and keep how they speak of themselves ("we" stays "we"). Say nothing they did not say, but for the short texts asked here.
-
-- "name": two to five words for what they want.
-- "vision": one sentence of what it is all for, as something already true.
-- "lines": for each number, how it is used again:
-    "use": the key of a solution listed below that does the same job, else "".
-    "name": when "use" is "", a name for this kind of thing that others could use too, without the times, amounts, places or names of this case.
-    "purpose": one sentence of what that kind of thing is for.
-    "values": each time, amount or place in the line that somebody else would choose differently: {"name": "a_short_key", "question": "asked to the person, ending in a question mark", "value": "copied from the line"}. With "use", the name is one of its parameters.
-
-Reply with one JSON object only: {"name": "", "vision": "", "lines": [{"n": 1, "use": "", "name": "", "purpose": "", "values": [{"name": "", "question": "", "value": ""}]}]}
-"""
 
 
 @dataclass(frozen=True)
@@ -97,7 +64,7 @@ def json_object(reply: Any) -> Dict[str, Any]:
 def asked(ask: Callable[[str], str], prompt: str, has: str, problem: str = "") -> Dict[str, Any]:
     """The model's object, which holds a list under ``has``; ``problem`` says what was wrong with its last one."""
     try:
-        found = json_object(ask(prompt + (f"\n\nYour last reply could not be used: {problem}. Give the whole object again." if problem else "")))
+        found = json_object(ask(prompt + ("\n\n" + brief_text("open_retry", {"problem": problem}) if problem else "")))
     except Unusable:
         raise
     except Exception as error:  # noqa: BLE001 -- a model call that fails is a reply that cannot be used
@@ -202,9 +169,9 @@ def found_in(reply: Mapping[str, Any], words: str) -> Found:
 
 def form_prompt(found: Found, words: str, solutions: Mapping[str, Any]) -> str:
     """The second question: names, and the form of each line."""
-    lines = "\n".join(f"{n}. {a.line}" for n, a in enumerate(found.actions, 1)) or "none"
-    here = f"SOLUTIONS THAT ARE HERE ALREADY:\n{json.dumps(solutions, ensure_ascii=False)}\n\n" if solutions else ""
-    return f"{FORM}\n{here}THE NUMBERED THINGS THEY WOULD DO:\n{lines}\n\nTHEIR WORDS:\n\"{words}\""
+    lines = "\n".join(f"{n}. {a.line}" for n, a in enumerate(found.actions, 1)) or brief_text("open_form_no_lines")
+    here = brief_text("open_form_solutions", {"solutions": json.dumps(solutions, ensure_ascii=False)}) + "\n\n" if solutions else ""
+    return brief_text("open_form") + "\n\n" + here + brief_text("open_form_lines", {"lines": lines, "words": words})
 
 
 def drafted(text: Any, words: str, fallback: str = "") -> str:

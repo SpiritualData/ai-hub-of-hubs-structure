@@ -2,31 +2,17 @@
 
 A word search finds a section only when the person used the guide's words: "can I share it with my wife" misses "Sharing a quest", and "What is a quest?" is all common words. So the
 words only shortlist, and one cheap call chooses from the shortlist by meaning. The same call says whether the message asks for something outside the consumer's stated ``scope`` (such as
-a plan that only answers questions), so the reply and any offer beside it follow one judgment. Code reads the reply; the message's own words are never matched. Standard library only."""
+a plan that only answers questions), so the reply and any offer beside it follow one judgment. Code reads the reply; the message's own words are never matched. Standard library plus the hub's recorded prompts."""
 import logging
 from dataclasses import dataclass
 from typing import Any, List, Optional, Sequence
 
 from hubofhubs.intelligence.critical_thinking.goal_completion.critical_data import parsed
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 log = logging.getLogger("hubofhubs.sections_that_answer")
 MESSAGE_CHARS = 1500
 CONVERSATION_CHARS = 1500
-SECTIONS_PROMPT = """A person wrote to an assistant:
-
-{message}
-{conversation}
-What the assistant can do here:
-{scope}
-
-These sections of its guide are available, by number:
-
-{sections}
-
-1. Which sections would a careful guide open to answer the message? Judge by meaning: the person may use other words than the guide. Take every section that could hold the answer or a part of it, the likeliest first, at most {most}. When it asks the assistant to do something in the product, take the sections that tell the person how to do it themselves. When the message is not something a guide answers, choose none.
-2. Does the message ask for something OUTSIDE what the assistant can do here? A question about the product itself (what it is, whether it has a feature, how to do something in it, what it costs) is inside. Asking the assistant to do the thing, or asking about the person's own records, is outside when the description above leaves it out.
-
-Reply with JSON only: {{"sections": [<numbers, possibly none>], "outside": true or false}}"""
 
 
 @dataclass
@@ -43,8 +29,8 @@ def sections_that_answer(message: str, sections: Sequence[str], ask: Any, *, sco
     listing = "\n".join(f"{n}. {' '.join(str(line or '').split())}" for n, line in enumerate(sections, 1))
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     try:
-        said = parsed(ask(SECTIONS_PROMPT.format(message=str(message).strip()[:MESSAGE_CHARS], sections=listing, scope=scope.strip(), most=most,
-                                                 conversation=f"\nThe conversation before it, only to understand it:\n{before}\n" if before else "")))
+        said = parsed(ask(brief_text("sections_choose", {"message": str(message).strip()[:MESSAGE_CHARS], "sections": listing, "scope": scope.strip(), "most": most,
+                                                        "conversation": "\n" + brief_text("sections_before", {"before": before}) + "\n" if before else ""})))
     except Exception as error:      # noqa: BLE001  the caller's own order stands
         log.info("sections not chosen: %s: %s", type(error).__name__, error)
         return None

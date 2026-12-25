@@ -8,6 +8,8 @@ import re
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Sequence
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+
 #: What only a person holds, and what no person has to hold.
 INPUT_KINDS = ("money", "credential", "verdict", "reflection", "policy", "choice", "approval", "fact", "setting")
 ONLY_STATED_KINDS = ("money", "credential", "verdict")      # filled only when the person states it: never inferred, and no option made up
@@ -17,33 +19,6 @@ ATTEMPTS = 2      # a failed or partial reply is asked for once more, only for t
 #: The order in which found values win: the person's own, what the application already holds, the answer, an earlier use, what is known, the solution's default, the model's suggestion.
 PRECEDENCE = ("person", "stored", "answer", "earlier", "known", "default", "suggestion")
 FENCE = re.compile(r"^```(?:json)?\s*|\s*```$")
-
-FACTS_PROMPT = """A person is applying a solution to their work. For each listed input, state what is known of it. You do NOT decide who answers: a rule does that from what you state.
-
-For every listed input return:
-- "kind": one of "money" (an amount or budget), "credential" (a sign-in, key or access only the person holds), "verdict" (a judgment or rating only the person can give), "reflection" (what only the person knows or feels, in their own words), "policy" (a lasting preference about how things should be done), "choice" (a pick among a few alternatives), "approval" (a yes to a change), "fact" (a plain fact), "setting" (a technical or default value nobody should have to think about).
-- "derivable": true when you can read the answer from the words about the work, the person's preferences or the solution itself.
-- "reversible": true when the person can undo or change it later at no cost. "free": true when it costs no money. "internal": true when it touches nothing the person owns or others see.
-- "options": at most 4 alternatives, best first, when the input has real alternatives; an empty list otherwise. Each is {"id": "short_id", "label": "plain words for a button", "value": "what the field holds when it is chosen, empty when it is the label", "why": "one short sentence"}. For "application_answer" the alternatives are other draft answers in the person's own first-person words, at most 3.
-- "list": when the input is a choice among things the person has, the name of the list under WHAT THE PERSON HAS that applies; each option is then {"id": "<the id on that list>", "why": "..."} in the order you suggest. Otherwise "".
-- "pick": "one", "several" or "order" when the value is chosen from the options or put in order; "none" when they are only suggestions.
-- "default_option_id": the option you would pick, or "".
-- "suggested_value": your default answer in the person's own first-person words when the words about the work or the solution allow one, otherwise "". Invent no facts about the person.
-- "why": one short plain sentence a person can read about why you chose that default, or "".
-- "contradicts": when the suggested value goes against the solution's own words, one short sentence to the person naming the words it goes against, in their language; otherwise "".
-
-Return ONLY a valid JSON object (no markdown fences, no prose): {"inputs": [{"name": "<the input name exactly as given>", "kind": "...", "derivable": false, "reversible": true, "free": true, "internal": true, "options": [], "list": "", "pick": "none", "default_option_id": "", "suggested_value": "", "why": "", "contradicts": ""}]}
-Rules:
-- One row per listed input, in the order given. Never invent an input.
-- A suggested value and every option keep to the solution's own words (its name, purpose, application question and the input's description): how often, when, how long, how much and with whom as it says them. A weekly thing is never drafted as daily. Only words the person themselves gave may depart from it, and then "contradicts" says so.
-- Where the words and the records give two values for one thing, the newer dated one holds. Say a value is in the person's request only when their request says it; otherwise name the record it comes from. Records shown as a selection never show what is newest, latest, first or only: state the value with its date and claim no more.
-- Money, credentials and a person's own verdicts or reflections are never "derivable" from other words. Give no options and no suggested value for money, a credential or a verdict."""
-
-KNOWN_PROMPT = """A person is applying a solution. Below are numbered blocks of words they already gave elsewhere. Find which of the listed values those words give.
-
-Return ONLY a valid JSON object: {"values": [{"name": "<a name exactly as listed>", "value": "<the value, short, in their terms>", "block": "<the id of the one block it comes from>", "stated": true when the block says it outright and false when you inferred it}]}
-Rules:
-- Only values a block holds. An empty list is a good answer. Invent nothing."""
 
 
 def reply_of(text: Any) -> Dict[str, Any]:
@@ -55,11 +30,11 @@ def reply_of(text: Any) -> Dict[str, Any]:
 
 
 def facts_prompt(solution: Mapping[str, Any], words: str, preferences: str, inputs: Sequence[Mapping[str, Any]], lists: Mapping[str, Sequence[Mapping[str, str]]], rules: str = "") -> str:
-    listed = "\n".join(f"- {i['name']}: {i.get('what') or '(no description)'}" for i in inputs)
+    listed = "\n".join(f"- {i['name']}: {i.get('what') or brief_text('application_no_description')}" for i in inputs)
     held = "\n".join(f"{name}:\n" + "\n".join(f"  {row['id']}: {row['label']}" for row in rows) for name, rows in (lists or {}).items() if rows)
-    return (f"{FACTS_PROMPT}\n{rules}\n\nSOLUTION: {solution.get('name', '')}. Purpose: {solution.get('purpose', '')}. Application question: {solution.get('application_question') or '(none)'}\n\n"
-            f"THE PERSON'S WORDS ABOUT THEIR WORK:\n{words.strip() or '(none yet)'}\n\nPREFERENCES:\n{preferences.strip() or '(none stated)'}\n\n"
-            f"WHAT THE PERSON HAS:\n{held or '(no lists)'}\n\nOPEN INPUTS\n{listed}\n")
+    return brief_text("application_facts", {"rules": rules, "name": solution.get("name", ""), "purpose": solution.get("purpose", ""),
+                                            "question": solution.get("application_question") or brief_text("application_no_question"), "words": words.strip() or brief_text("application_no_words"),
+                                            "preferences": preferences.strip() or brief_text("application_no_preferences"), "held": held or brief_text("application_no_lists"), "listed": listed}) + "\n"
 
 
 def input_facts(solution: Mapping[str, Any], words: str, preferences: str, inputs: Sequence[Mapping[str, Any]], lists: Mapping[str, Sequence[Mapping[str, str]]],
@@ -83,9 +58,9 @@ def input_facts(solution: Mapping[str, Any], words: str, preferences: str, input
 
 def known_values(inputs: Sequence[Mapping[str, Any]], blocks: Sequence[Mapping[str, str]], ask: Callable[[str], str], rules: str = "") -> Dict[str, Dict[str, Any]]:
     """One reading of every block for every input: ``{name: {value, block, stated}}``. A block id or a name that was not given is dropped. Raises when the reply is unreadable."""
-    wanted = "\n".join(f"- {i['name']}: {i.get('what') or '(no description)'}" for i in inputs)
+    wanted = "\n".join(f"- {i['name']}: {i.get('what') or brief_text('application_no_description')}" for i in inputs)
     given = "\n".join(f"[{b['id']}] {b['label']}: {b['text']}" for b in blocks)
-    raw = reply_of(ask(f"{KNOWN_PROMPT}\n{rules}\n\nVALUES TO FIND\n{wanted}\n\nKNOWN BLOCKS\n{given}\n"))
+    raw = reply_of(ask(brief_text("application_known", {"rules": rules, "wanted": wanted, "given": given}) + "\n"))
     if "values" not in raw:
         raise ValueError("the reply could not be read")
     names, ids = {i["name"] for i in inputs}, {b["id"] for b in blocks}

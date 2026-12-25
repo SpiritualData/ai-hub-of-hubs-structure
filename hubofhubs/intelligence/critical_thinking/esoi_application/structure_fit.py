@@ -7,9 +7,9 @@ import json
 from dataclasses import asdict, replace
 from typing import Any, Callable, Dict, Sequence, Tuple
 
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+
 CHEAPEST_TIER = "cheap"
-MEND = ("A change to a structure was refused.\nWHY\n{why}\n\n{brief}\n\nThe change sets one text to the value below. Mend only the part the refusal names, using what already "
-        "exists instead of writing it again. Do not claim anything the text did not and do not use em dashes.\nVALUE\n{value}\n\nReply with JSON only: {{\"value\": \"the mended text\"}}")
 
 
 def mended_value(reply: str) -> str:
@@ -37,7 +37,7 @@ def check_write(brief: Any, value: str, ask: Callable[[str], str]) -> Tuple[str,
         return value, found, brief, {"rated": True, "passed": True, "why": "", "mended": False}
     refusal = "; ".join(f"{a.area} ({a.meaning}): {a.reason}" for a in found.answers)
     try:
-        mended = mended_value(ask(MEND.format(why=refusal, brief=measure.stated(brief), value=value)))
+        mended = mended_value(ask(brief_text("structure_mend", {"why": refusal, "brief": measure.stated(brief), "value": value})))
         again_brief = replace(brief, change=brief.change.replace(value, mended))
         again = measure.rate(again_brief, ask) if mended else None
     except Exception:

@@ -5,34 +5,12 @@ from typing import Any, Callable, List, Mapping, Sequence, Tuple
 
 from hubofhubs.consciousness.judgment_calls.next_focus.types import Option
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 SOURCES = ("planned", "drafted", "library", "another_way", "new")
 ANOTHER_WAYS = 2      # for how many of the leading options another way is asked
 LIBRARY = 5           # how many of the solutions ESOI finds are compared
-
-#: One lens for each kind of answer a plan tends to leave out.
-LENSES = (
-    "making the problem or the need go away, so that less has to be done at all",
-    "getting another person, a service or a tool to do it or part of it",
-    "a very small version that can be done today and shows whether the rest is worth doing",
-    "changing the surroundings, the time or the order of the day, so that it happens with less effort",
-    "dealing first with what is most likely getting in the way",
-)
-
-IDEA_PROMPT = """{context}
-
-Already listed (do not repeat any of these in other words):
-{listed}
-
-Name ONE thing this person could do now that works by {lens}. It must be concrete, something they can start in their situation, and said in one short sentence that begins with a verb.
-Reply with JSON only: {{"option": "<the sentence, or empty when nothing of this kind makes sense here>"}}"""
-
-WAY_PROMPT = """{context}
-
-One thing already considered: {text}
-
-Name ONE other way of getting what that is for, which works differently and not only in a detail such as the time or the amount. One short sentence that begins with a verb.
-Reply with JSON only: {{"option": "<the sentence, or empty when there is no other way here>"}}"""
+LENS_COUNT = 5            # one lens for each kind of answer a plan tends to leave out (the recorded parts next_focus_lens_1 and on)
 
 
 def words(text: Any) -> str:
@@ -68,10 +46,10 @@ def one_said(reply: str, source: str) -> Tuple[Option, ...]:
 
 def invented(context: str, known: Sequence[Option], map_ask: Callable[[Sequence[str]], List[str]]) -> Tuple[Option, ...]:
     """Other ways of the leading options and new ideas, one small question each."""
-    listed = "\n".join(f"- {o.text}" for o in known[:12]) or "- nothing yet"
+    listed = "\n".join(f"- {o.text}" for o in known[:12]) or brief_text("next_focus_nothing_listed")
     lead = [o for o in known if o.source in ("planned", "drafted")][:ANOTHER_WAYS]
-    prompts = [("another_way", WAY_PROMPT.format(context=context, text=o.text)) for o in lead]
-    prompts += [("new", IDEA_PROMPT.format(context=context, listed=listed, lens=lens)) for lens in LENSES]
+    prompts = [("another_way", brief_text("next_focus_way", {"context": context, "text": o.text})) for o in lead]
+    prompts += [("new", brief_text("next_focus_idea", {"context": context, "listed": listed, "lens": brief_text(f"next_focus_lens_{n}")})) for n in range(1, LENS_COUNT + 1)]
     replies = map_ask([p for _, p in prompts])
     return tuple(o for (source, _), reply in zip(prompts, replies) for o in one_said(reply, source))
 

@@ -12,28 +12,12 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from hubofhubs.consciousness.asks_and_answers import quoting
 from hubofhubs.consciousness.asks_and_answers.acts import ai_does, words_ask
 from hubofhubs.consciousness.asks_and_answers.open_words import Unusable, json_object
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 Ask = Callable[[str], str]
 ROUNDS = 4       # gather or compare, choose, apply: never more in a row
 KEPT = 20        # items of what is held that the comparing is told
 JUDGED = 600     # replies of the comparing that are kept, the oldest given up first
-
-DOES_IT_PROMPT = """Somebody chose to do this: {idea}
-
-Solutions that may do it already:
-{listed}
-
-Reply with JSON only: {{"number": <the solution that does this same job, or 0 when none does>, "name": "<when 0: a short name of a solution others could use too, without their own times or amounts>", "purpose": "<when 0: what it is for, in one sentence, for anyone>"}}"""
-
-NOW_PROMPT = """Today is {weekday}, {today}. A person said:
-"{words}"
-
-These lines could now be carried out for them:
-{listed}
-
-For which of them do they want the result now, or has the time the line itself names come? Wishing for something, or saying what should happen regularly or later, is not asking for it now.
-And for which of the others do they, or the line itself, name a day or time to start?
-Reply with JSON only: {{"now": [{{"n": <number>, "words": "<their exact words, or the line's, that show it>"}}], "later": [{{"n": <number>, "date": "<YYYY-MM-DD, the next such day>", "time": "<HH:MM, or empty when none is named>", "words": "<their exact words, or the line's, that name it>"}}]}} with an empty list when none."""
 
 
 @dataclass(frozen=True)
@@ -116,8 +100,8 @@ def applies_file(act: Mapping[str, Any], ask: Ask) -> Mapping[str, Any]:
     """The solution a chosen idea applies: one that does it already, or one described for anyone."""
     item = (act.get("items") or [{}])[0]
     idea, candidates = str(item.get("value") or ""), [c for c in act.get("candidates") or [] if isinstance(c, Mapping) and c.get("solution")]
-    listed = "\n".join(f"{n}. {c.get('name')}: {c.get('purpose', '')}" for n, c in enumerate(candidates, 1)) or "none"
-    found = json_object(ask(DOES_IT_PROMPT.format(idea=idea, listed=listed)))
+    listed = "\n".join(f"{n}. {c.get('name')}: {c.get('purpose', '')}" for n, c in enumerate(candidates, 1)) or brief_text("ai_work_none_listed")
+    found = json_object(ask(brief_text("ai_work_does_it", {"idea": idea, "listed": listed})))
     number, name = found.get("number"), str(found.get("name") or "").strip()
     if isinstance(number, int) and 0 < number <= len(candidates):
         which: Dict[str, Any] = {"solution": candidates[number - 1]["solution"]}
@@ -203,7 +187,7 @@ def asked_for_now(handed: Sequence[Mapping[str, Any]], words: str, ask: Ask) -> 
     texts = [next((str(e["answer"]) for e in a.get("screen") or [] if e.get("answer")), a.get("text", "")) for a in lines]
     today = datetime.date.today()
     try:
-        said = json_object(ask(NOW_PROMPT.format(weekday=today.strftime("%A"), today=today.isoformat(), words=words, listed="\n".join(f"{n}. {t}" for n, t in enumerate(texts, 1)))))
+        said = json_object(ask(brief_text("ai_work_asked_now", {"weekday": today.strftime("%A"), "today": today.isoformat(), "words": words, "listed": "\n".join(f"{n}. {t}" for n, t in enumerate(texts, 1))})))
     except Unusable:
         said = {}
 
