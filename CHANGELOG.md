@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The request flow makes a change only when what the person said asks for it. It used to check only that the quoted words were theirs, so "move the dentist", cut from "do not move the dentist", passed. A separate call that sees what was said and nothing that was read now judges each change, and a change nobody could judge is not made. After a change that got no answer, no other change of that kind is made in the same request. A reply is told when the work ran out of time.
 - An answer that never came is its own outcome (`unknown`) for an operation of a connected system, and a practiced operation that changed something, or may have, ends there and says so instead of being handed on and made again.
 - The status page counts the implementations that are significantly ahead of every rival (19 of 45). It printed the number of those a rival beats (0) in their place. A solution with a recorded run is no longer listed as unmeasured.
 - A person's open words are read by two small questions and code: what they said is held as theirs and needs no checking, how sure they are comes from their own words, a reason is kept only when their words give one, a question alone writes nothing (`nothing_said`), and a plain yes costs no model call. Every ready line of a carry-out is its own ask, `reply_in_words` takes `reply_to`, screen entries carry `applied_id`, and `lines_an_ai_can_do` says which unnamed lines an AI can do.

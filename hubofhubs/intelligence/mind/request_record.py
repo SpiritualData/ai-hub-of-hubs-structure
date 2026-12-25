@@ -101,8 +101,12 @@ class RequestRecord:
         return bool(wanted) and any(f" {wanted} " in f" {plain_words(text)} " for text in own)
 
     def settled_change(self, operation: str, inputs: Mapping[str, Any]) -> bool:
-        """Whether this change was already sent, also when nobody knows whether it happened."""
+        """Whether this change was already sent."""
         return any(r.operation == operation and r.effect != READS and dict(r.inputs) == dict(inputs) and r.state not in (REFUSED, FAILED) for r in self.receipts)
+
+    def unanswered(self, operation: str) -> bool:
+        """Whether a change of this kind was sent and nobody knows whether it happened."""
+        return any(r.operation == operation and r.state == UNKNOWN for r in self.receipts)
 
     def changed(self) -> List[Receipt]:
         """What the reply has to account for: every change made, already true, waiting for a yes or handed on."""
@@ -131,15 +135,23 @@ class RequestRecord:
         by = str(turn.get("by") or "unknown")
         return "the person" if self.asked.person and by == self.asked.person else by
 
-    def view(self) -> str:
-        """The record as text, whole. It is not cut here: a caller that has to stay within a size reads less, or asks for less, and says so in a receipt."""
+    def said(self) -> str:
+        """What was said, by whom and on what day, and nothing that was read: what decides whether a change was asked for."""
+        return "\n\n".join(self.said_parts() + (["NOW\n" + self.asked.now] if self.asked.now else []))
+
+    def said_parts(self) -> List[str]:
         parts = ["THE PERSON'S WORDS\n" + self.asked.words]
         if self.asked.added:
             parts.append("SAID SINCE\n" + "\n".join(str(turn.get("text") or "") for turn in self.asked.added))
-        if self.meaning:
-            parts.append("WHAT IT SEEMS TO MEAN (a reading of the words above, which decide)\n" + self.meaning)
         if self.asked.conversation:
             parts.append("SAID BEFORE\n" + "\n".join(f"{self.speaker(turn)}: {turn.get('text') or ''}" for turn in self.asked.conversation))
+        return parts
+
+    def view(self) -> str:
+        """The record as text, whole. It is not cut here: a caller that has to stay within a size reads less, or asks for less, and says so in a receipt."""
+        parts = self.said_parts()
+        if self.meaning:
+            parts.append("WHAT IT SEEMS TO MEAN (a reading of the person's words, which decide)\n" + self.meaning)
         if self.asked.subject:
             parts.append("WHERE THEY ARE (context, which may not be what they mean)\n" + self.asked.subject)
         parts.append("ATTACHED\n" + ("\n".join(str(a.get("name") or a) for a in self.asked.attachments) if self.asked.attachments else "Nothing arrived with this message."))

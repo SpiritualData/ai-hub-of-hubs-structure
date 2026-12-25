@@ -27,7 +27,7 @@ class Shop:
         return answer or (Receipt(name, "done", "adds", said=f"{inputs.get('title')} is on your list.") if name == "add_item" else Receipt(name, "done", passages=(Passage(f"from {name}"),)))
 
 
-def run(words, decisions, shop=None, written=("the reply",), findings=(), host=None, limits=Limits(), **asked):
+def run(words, decisions, shop=None, written=("the reply",), findings=(), host=None, limits=Limits(), not_asked_for=None, **asked):
     """Answer ``words`` with scripted parts. Returns the response, the system and how often the writer was called."""
     shop, decisions, written, wrote = shop or Shop(), list(decisions), list(written), []
     found = list(findings)
@@ -35,7 +35,8 @@ def run(words, decisions, shop=None, written=("the reply",), findings=(), host=N
     def write(record):
         wrote.append(record.view())
         return written[min(len(wrote), len(written)) - 1]
-    parts = Parts(lambda record, operations: decisions.pop(0) if decisions else Decision(), write, lambda record, text: found.pop(0) if found else ())
+    parts = Parts(lambda record, operations: decisions.pop(0) if decisions else Decision(), write, lambda record, text: found.pop(0) if found else (),
+                  not_asked_for or (lambda said, changes: [""] * len(changes)))
     return respond_to_request(Asked(words, person="p1", **asked), shop, parts, limits, host or QuietHost()), shop, wrote
 
 
@@ -49,7 +50,19 @@ def test_a_settled_change_is_told_by_its_receipt_and_costs_no_writing():
 
 def test_a_change_nobody_asked_for_is_not_made_and_the_writer_knows():
     response, shop, wrote = run("What is on my list?", [Decision((ADD,), settled=True)])
-    assert shop.calls == [] and "none of their words ask for this change" in wrote[0]
+    assert shop.calls == [] and "the words given for this change are not theirs" in wrote[0]
+
+
+def test_words_that_are_theirs_and_do_not_ask_for_it_change_nothing():
+    judged = []
+
+    def forbids(said, changes):
+        judged.append((said, [step.operation for _, step in changes]))
+        return ["they said not to"]
+    decisions = [Decision((Step("read_notes"),)), Decision((ADD, Step("add_item", {"title": "Wax"}, "please add wax")))]
+    response, shop, wrote = run("Do not add oil", decisions, not_asked_for=forbids)
+    assert [name for name, _ in shop.calls] == ["read_notes"] and "they said not to" in wrote[0]
+    assert judged == [("THE PERSON'S WORDS\nDo not add oil", ["add_item"])]      # only what was said, and only the change that words of theirs were given for
 
 
 def test_what_somebody_else_said_does_not_ask_for_a_change():
@@ -64,7 +77,17 @@ def test_nothing_changes_while_they_only_want_to_talk():
 
 def test_a_change_is_sent_once_also_when_nobody_knows_whether_it_happened():
     response, shop, wrote = run("add oil", [Decision((ADD,)), Decision((ADD,))], Shop(add_item=TimeoutError()))
-    assert len(shop.calls) == 1 and "nobody knows whether it happened" in wrote[0] and "already sent" in wrote[0]
+    assert len(shop.calls) == 1 and "nobody knows whether it happened" in wrote[0] and "they decide whether to send another" in wrote[0]
+
+
+def test_after_a_lost_answer_the_same_change_in_other_words_is_not_sent_either():
+    again = Step("add_item", {"title": "oil, 1 bottle"}, "add oil")
+    assert len(run("add oil", [Decision((ADD,)), Decision((Step("read_plan"),)), Decision((again,))], Shop(add_item=TimeoutError()))[1].calls) == 2
+
+
+def test_the_reply_is_told_that_the_work_ran_out_of_time():
+    response, shop, wrote = run("read the plan", [Decision((Step("read_plan"),))], limits=Limits(seconds=0))
+    assert response.stopped == "out of time" and "what is not in this record was not done" in wrote[0]
 
 
 def test_what_is_closed_or_lacks_something_is_said_and_not_called():
@@ -80,7 +103,7 @@ def test_every_step_is_answered_also_those_beyond_what_is_taken_at_once():
 
 def test_what_was_read_reaches_the_next_decision_and_the_writer_whole():
     seen = []
-    parts = Parts(lambda record, operations: seen.append(record) or (Decision((Step("read_notes"),)) if len(seen) == 1 else Decision()), lambda record: record.view(), lambda record, text: ())
+    parts = Parts(lambda record, operations: seen.append(record) or (Decision((Step("read_notes"),)) if len(seen) == 1 else Decision()), lambda record: record.view(), lambda record, text: (), lambda said, changes: ())
     long = "x" * 50_000
     response = respond_to_request(Asked("what do my notes say?"), Shop(read_notes=Receipt("read_notes", "done", passages=(Passage(long),))), parts)
     assert long in seen[1].view() and long in response.text

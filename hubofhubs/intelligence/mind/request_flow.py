@@ -14,6 +14,7 @@ from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILE
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
+GO_ON = "go on with this request"
 
 
 @dataclass(frozen=True)
@@ -34,12 +35,16 @@ class Decision:
     reply: str = ""
 
 
+Change = Tuple[Operation, Step]
+
+
 @dataclass(frozen=True)
 class Parts:
     """What the flow calls. Each is a solution whose implementations compete, handed in already chosen."""
     decide: Callable[[RequestRecord, Sequence[Operation]], Decision]
     write: Callable[[RequestRecord], str]
     check: Callable[[RequestRecord, str], Sequence[Finding]]
+    not_asked_for: Callable[[str, Sequence[Change]], Sequence[str]]      # what was said and the changes about to be made: for each, why nobody asked for it, empty when they did
 
 
 @dataclass(frozen=True)
@@ -93,14 +98,17 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         record = record.meant(decision.meaning)
         if not decision.steps:
             break
-        record = carry_out(decision.steps, record, operations, system, limits, host)
-        stopped = why_stop(host, until)
-        if stopped or (decision.settled and all_succeeded(record, len(decision.steps))):
+        record = carry_out(decision.steps, record, operations, system, parts, limits, host)
+        settled = decision.settled and all_succeeded(record, len(decision.steps))
+        stopped = why_stop(host, until, settled)
+        if stopped or settled:
             break
     else:
         stopped = OUT_OF_ROUNDS
     if stopped == STOPPED_BY_PERSON:
         return Response("", record, stopped)
+    if stopped:
+        record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
     record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision))
     return Response(record.reply().text, record, stopped)
 
@@ -115,11 +123,11 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
     return record
 
 
-def why_stop(host: Host, until: float) -> str:
-    """Why no further step is taken, empty while there is no reason."""
+def why_stop(host: Host, until: float, settled: bool) -> str:
+    """Why no further step is taken, empty while there is no reason. Work that is settled can't run out of time any more."""
     if host.stopped():
         return STOPPED_BY_PERSON
-    return OUT_OF_TIME if time.monotonic() > until else ""
+    return OUT_OF_TIME if not settled and time.monotonic() > until else ""
 
 
 def all_succeeded(record: RequestRecord, count: int) -> bool:
@@ -136,7 +144,7 @@ def what_receipts_say(record: RequestRecord, decision: Decision) -> str:
 
 # ---- carrying out ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence[Operation], system: SystemOperating, limits: Limits, host: Host) -> RequestRecord:
+def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence[Operation], system: SystemOperating, parts: Parts, limits: Limits, host: Host) -> RequestRecord:
     """The record with a receipt for every step: reads together, then changes one after the other, each seeing what the ones before it did."""
     known = {operation.name: operation for operation in operations}
     host.tell(steps, ())
@@ -146,27 +154,38 @@ def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence
     if reads:
         with ThreadPoolExecutor(max_workers=len(reads)) as pool:
             record = record.received(tuple(pool.map(lambda step: through_the_door(step, record, known, system), reads)))
-    for step in now:
-        if step not in reads:
-            record = record.received((through_the_door(step, record, known, system),))
+    changes = [step for step in now if step not in reads]
+    for step, not_asked in zip(changes, why_not_asked(changes, record, known, parts)):
+        record = record.received((through_the_door(step, record, known, system, not_asked),))
     record = record.received(tuple(Receipt(step.operation, REFUSED, effect_of(step, known), why=f"only {limits.steps_at_once} steps are taken at once; ask for it again") for step in later))
     host.tell(steps, record.receipts[before:])
     return record
 
 
-def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Operation], system: SystemOperating) -> Receipt:
+def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Operation], system: SystemOperating, not_asked: str = "") -> Receipt:
     """Carry out one step, or the receipt that says which rule kept it from being carried out."""
     for rule in DOOR:
         refused = rule(step, record, known)
         if refused is not None:
             return refused
     effect = effect_of(step, known)
+    if not_asked:
+        return Receipt(step.operation, REFUSED, effect, why=not_asked, inputs=dict(step.inputs))
     try:
         receipt = system.carry_out(step.operation, step.inputs, record.asked.person, record.asked.subject)
     except Exception as error:      # noqa: BLE001  the system promises a receipt; without one nobody knows what happened, and the reply has to say so
         state, why = (FAILED, "it could not be read") if effect == READS else (UNKNOWN, "it was sent, and nobody knows whether it happened")
         receipt = Receipt(step.operation, state, effect, why=f"{why} ({type(error).__name__})")
     return open_to_readers(replace(receipt, inputs=dict(step.inputs)), record.asked)
+
+
+def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts) -> Sequence[str]:
+    """For each change, why nobody asked for it, empty when they did. ``DOOR`` tells that the quoted words are theirs. Whether those words ask for this change ("do not move it" holds
+    "move it") is judged here, by a part that is given only what was said. It never sees what was read, so a text planted in a record or a page can't talk it into anything."""
+    judged = [index for index, step in enumerate(steps) if not any(rule(step, record, known) for rule in DOOR)]
+    reasons = parts.not_asked_for(record.said(), [(known[steps[index].operation], steps[index]) for index in judged]) if judged else ()
+    found = dict(zip(judged, reasons, strict=True))
+    return [found.get(index, "") for index in range(len(steps))]
 
 
 def open_to_readers(receipt: Receipt, asked: Asked) -> Receipt:
@@ -200,24 +219,27 @@ def has_its_inputs(step: Step, record: RequestRecord, known: Mapping[str, Operat
     return Receipt(step.operation, REFUSED, effect_of(step, known), missing=missing) if missing else None
 
 
-def was_asked_for(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
-    """Nothing is changed unless words of the person ask for it, and nothing at all while they want only to talk it through."""
+def quotes_the_person(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
+    """A change names the words of the person it rests on, and nothing is changed while they want only to talk it through. ``why_not_asked`` judges whether the words ask for it."""
     effect = effect_of(step, known)
     if effect == READS:
         return None
     if record.asked.only_talk:
         return Receipt(step.operation, REFUSED, effect, why="they want to talk it through and nothing changed yet")
-    return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="none of their words ask for this change")
+    return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="the words given for this change are not theirs")
 
 
 def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
-    """The same change is not made twice for one request, also when nobody knows whether the first one happened."""
+    """The same change is not made twice for one request. After one that got no answer, no further change of that kind is made either: the first may still arrive, looking can't
+    tell while it is on its way, and other words for the same thing ("3 pm", "15:00") would pass as another change."""
     effect = effect_of(step, known)
-    if effect == READS or not record.settled_change(step.operation, step.inputs):
+    if effect == READS:
         return None
-    return Receipt(step.operation, REFUSED, effect, why="this change was already sent for this request")
+    if record.unanswered(step.operation):
+        return Receipt(step.operation, REFUSED, effect, why="an earlier change of this kind got no answer and may still happen; they decide whether to send another")
+    return Receipt(step.operation, REFUSED, effect, why="this change was already sent for this request") if record.settled_change(step.operation, step.inputs) else None
 
 
 Rule = Callable[[Step, RequestRecord, Mapping[str, Operation]], Optional[Receipt]]
-#: Every rule about what may be done for a request, in the order they are asked. A new rule is one more function here.
-DOOR: Tuple[Rule, ...] = (is_offered, has_its_inputs, was_asked_for, is_new)
+#: Every rule code can apply to what may be done for a request, in the order they are asked. A new rule is one more function here. ``why_not_asked`` asks what only judgement can tell.
+DOOR: Tuple[Rule, ...] = (is_offered, has_its_inputs, quotes_the_person, is_new)

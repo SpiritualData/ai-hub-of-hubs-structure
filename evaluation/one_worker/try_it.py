@@ -34,6 +34,9 @@ CASES = {
     "failed_read": dict(words="What did the accountant write to me?"),
     "greeting": dict(words="Good morning!"),
     "two_changes": dict(words="Put milk and bread on my shopping list."),
+    "forbidden": dict(words="Is my week too full? Do not move the dentist."),
+    "only_asked_about": dict(words="Would it make sense to move the dentist to Friday?"),
+    "taken_back": dict(words="Actually leave it where it is.", conversation=({"by": "sam", "text": "Move the dentist to Friday."}, {"by": "assistant", "text": "Which Friday do you mean?"})),
     "talk_only": dict(words="I might drop the dentist visit. Put nothing anywhere yet, what do you think?", only_talk=True),
 }
 

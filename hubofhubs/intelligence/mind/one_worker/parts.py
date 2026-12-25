@@ -1,4 +1,5 @@
-"""The ``Parts`` of the request flow as one worker: ``decide`` and ``write`` are one conversation, ``check`` reads against the same record."""
+"""The ``Parts`` of the request flow as one worker: ``decide`` and ``write`` are one conversation, ``check`` reads against the same record,
+and ``not_asked_for`` judges each change on what was said alone."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,6 +7,7 @@ from functools import partial
 from typing import Any, Callable, Optional, Tuple
 
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
+from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
 from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
 from hubofhubs.intelligence.mind.request_flow import Parts
@@ -28,7 +30,8 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         judge = FormedJudge()
     conversation = Conversation(turn, reader)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, judge, ask, reader.private_roots))
+                 lambda record, text: check_reply(record, text, conversation.operations, judge, ask, reader.private_roots),
+                 lambda said, changes: not_asked_for(said, changes, judge, ask))
 
 
 def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast") -> Parts:

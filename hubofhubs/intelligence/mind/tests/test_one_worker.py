@@ -45,8 +45,9 @@ def says(text):
 class Model:
     """A scripted model that keeps what it was given."""
 
-    def __init__(self, *turns, fails=()):
+    def __init__(self, *turns, fails=(), forbidden=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
+        self.changes, self.forbidden = [], forbidden
 
     def turn(self, transcript, system, tools):
         self.given.append([dict(m) for m in transcript])
@@ -55,9 +56,13 @@ class Model:
         return self.turns.pop(0)
 
     def ask(self, prompt):
-        """The judge: fails the claims whose number is listed for this call."""
-        self.judged.append(prompt)
-        failing = self.fails.pop(0) if self.fails else ()
+        """The judge: fails the claims whose number is listed for this call. Whether a change was asked for is kept apart."""
+        if "The person asks for this, or agrees to it" in prompt:
+            self.changes.append(prompt)
+            failing = self.forbidden
+        else:
+            self.judged.append(prompt)
+            failing = self.fails.pop(0) if self.fails else ()
         return json.dumps({"verdicts": [{"n": n, "fails": n in failing, "quote": ""} for n in range(1, 41)]})
 
 
@@ -72,17 +77,30 @@ def shown(model, turn=-1):
     return json.dumps(model.given[turn], ensure_ascii=False, default=str)
 
 
-def test_a_plain_change_costs_one_model_call_and_its_receipt_is_the_reply():
+def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_reply():
     model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
     response, shop = run("Please add oil", model)
     assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})]
-    assert len(model.given) == 1 and model.judged == []
+    assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
+
+
+def test_a_change_their_words_forbid_is_not_made_and_what_was_read_is_not_shown_to_the_judge():
+    model = Model(calls(("read_notes", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil"})), says("Nothing was added."), forbidden=(1,))
+    response, shop = run("Read my notes. Do not add oil.", model)
+    assert [name for name, _ in shop.calls] == ["read_notes"] and "their words do not ask for this change" in shown(model)
+    assert "Do not add oil" in model.changes[0] and "3 May" not in model.changes[0]
+
+
+def test_a_change_nobody_could_judge_is_not_made():
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil"})), says("Nothing was added."))
+    model.ask = lambda prompt: "no verdicts here"
+    assert run("add oil", model)[1].calls == []
 
 
 def test_a_change_needs_the_persons_own_words():
     model = Model(calls(("add_item", {"title": "Oil", "their_words": "please buy oil", "settles": True})), says("Nothing was added."))
     response, shop = run("What is on my list?", model)
-    assert shop.calls == [] and "none of their words ask for this change" in shown(model)
+    assert shop.calls == [] and "the words given for this change are not theirs" in shown(model)
 
 
 def test_the_offered_operations_are_the_tools_and_a_closed_one_is_named_with_why():
