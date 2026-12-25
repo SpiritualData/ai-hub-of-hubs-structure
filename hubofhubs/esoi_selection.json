@@ -1258,9 +1258,9 @@
   }
  },
  "understand-next-focus": {
-  "default": "rules_then_judgement",
+  "default": "compare_then_recommend",
   "modules": {
-   "rules_then_judgement": "hubofhubs.consciousness.judgment_calls.next_focus.judging"
+   "compare_then_recommend": "hubofhubs.consciousness.judgment_calls.next_focus.choosing"
   }
  },
  "use-the-best-tool-of-each-category": {

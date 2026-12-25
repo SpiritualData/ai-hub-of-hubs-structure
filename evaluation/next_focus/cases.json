@@ -1,0 +1,2342 @@
+[
+ {
+  "held_out": false,
+  "id": "vegetables",
+  "want": "Grow enough vegetables to stop buying them in summer",
+  "about": "Has a small back garden and about three hours a week, mostly Saturday mornings. Last year most seedlings dried out during two weeks of heat. It is early spring. Money is tight.",
+  "weaker": "Repaint the garden shed",
+  "drafts": [
+   "Ask the neighbour to water during hot weeks",
+   "Buy a moisture meter"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Keep a bed watered without daily visits",
+    "purpose": "Keep plants alive when nobody can water them often",
+    "application_question": "How would you do this here: Keep a bed watered without daily visits?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Plan a planting calendar",
+    "purpose": "Know what to sow in which week",
+    "application_question": "How would you do this here: Plan a planting calendar?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "vegetables",
+     "name": "Grow enough vegetables to stop buying them in summer",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Sow tomatoes and beans in trays indoors",
+       "question": "How will you go about this: Sow tomatoes and beans in trays indoors?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sow tomatoes and beans in trays indoors?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Set up a way to keep the soil from drying out",
+       "question": "How will you go about this: Set up a way to keep the soil from drying out?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Set up a way to keep the soil from drying out?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Repaint the garden shed",
+       "question": "How will you go about this: Repaint the garden shed?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Repaint the garden shed?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "spanish",
+  "want": "Hold a ten minute conversation in Spanish with a partner's parents in June",
+  "about": "Studies vocabulary cards most evenings for fifteen minutes and knows many words, but freezes when spoken to. Has never had a spoken lesson. Visit is in ten weeks. Partner speaks Spanish fluently and is home most evenings.",
+  "weaker": "Sort the vocabulary cards by colour",
+  "drafts": [
+   "Watch a Spanish series with subtitles",
+   "Write out sentences about their own job"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Practise speaking with a tutor online",
+    "purpose": "Get used to being spoken to and answering in real time",
+    "application_question": "How would you do this here: Practise speaking with a tutor online?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Review words at spaced intervals",
+    "purpose": "Remember words longer with less study",
+    "application_question": "How would you do this here: Review words at spaced intervals?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "spanish",
+     "name": "Hold a ten minute conversation in Spanish with a partner's parents in June",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Add fifty new words to the vocabulary cards",
+       "question": "How will you go about this: Add fifty new words to the vocabulary cards?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Add fifty new words to the vocabulary cards?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Sort the vocabulary cards by colour",
+       "question": "How will you go about this: Sort the vocabulary cards by colour?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sort the vocabulary cards by colour?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Speak Spanish for ten minutes at dinner with the partner",
+       "question": "How will you go about this: Speak Spanish for ten minutes at dinner with the partner?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Speak Spanish for ten minutes at dinner with the partner?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "sleep",
+  "want": "Wake up rested on work days",
+  "about": "Gets up at 6:30 for a bus. Scrolls on the phone in bed until about 1 am. Says they know they should stop but the phone is also the alarm. Flat mates are quiet by 11.",
+  "weaker": "Buy new bed linen",
+  "drafts": [
+   "Stop coffee after noon",
+   "Go for a walk after dinner"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Make the late habit harder to start",
+    "purpose": "Stop a habit by changing what is within reach",
+    "application_question": "How would you do this here: Make the late habit harder to start?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Set a fixed wind-down time",
+    "purpose": "Go to sleep at the same time each night",
+    "application_question": "How would you do this here: Set a fixed wind-down time?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "sleep",
+     "name": "Wake up rested on work days",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Track sleep hours in a notebook",
+       "question": "How will you go about this: Track sleep hours in a notebook?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Track sleep hours in a notebook?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Buy new bed linen",
+       "question": "How will you go about this: Buy new bed linen?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Buy new bed linen?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Charge the phone in the hallway and use a cheap alarm clock",
+       "question": "How will you go about this: Charge the phone in the hallway and use a cheap alarm clock?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Charge the phone in the hallway and use a cheap alarm clock?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "bakery",
+  "want": "Keep weekend orders from running over into the night",
+  "about": "Runs a home bakery alone. Orders arrive by message all week, some on Friday evening, and Friday nights now end at 2 am. One regular customer orders late every time. The oven holds two trays.",
+  "weaker": "Design a new logo",
+  "drafts": [
+   "Bake and freeze the cookie dough earlier in the week",
+   "Turn down custom decorations for a month"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Batch preparation ahead of the peak",
+    "purpose": "Move work off the busiest day",
+    "application_question": "How would you do this here: Batch preparation ahead of the peak?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Take orders through one form",
+    "purpose": "Collect orders in one place with a deadline",
+    "application_question": "How would you do this here: Take orders through one form?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "bakery",
+     "name": "Keep weekend orders from running over into the night",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Set an order cut-off on Wednesday evening and tell customers",
+       "question": "How will you go about this: Set an order cut-off on Wednesday evening and tell customers?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Set an order cut-off on Wednesday evening and tell customers?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Design a new logo",
+       "question": "How will you go about this: Design a new logo?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Design a new logo?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Write down how long each product takes",
+       "question": "How will you go about this: Write down how long each product takes?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Write down how long each product takes?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "running",
+  "want": "Run a ten kilometre race in eight weeks without getting hurt",
+  "about": "Can run four kilometres. Last week one knee started aching on downhill stretches and it still aches on stairs today. Has a gym card with access to a pool and bikes.",
+  "weaker": "Choose a race playlist",
+  "drafts": [
+   "Swap this week's runs for cycling",
+   "Buy new running shoes"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Keep fitness while an injury rests",
+    "purpose": "Train without loading the hurt part",
+    "application_question": "How would you do this here: Keep fitness while an injury rests?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Build distance by small weekly steps",
+    "purpose": "Increase running distance safely",
+    "application_question": "How would you do this here: Build distance by small weekly steps?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "running",
+     "name": "Run a ten kilometre race in eight weeks without getting hurt",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Get the knee looked at by a physiotherapist and pause downhill running",
+       "question": "How will you go about this: Get the knee looked at by a physiotherapist and pause downhill running?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Get the knee looked at by a physiotherapist and pause downhill running?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Choose a race playlist",
+       "question": "How will you go about this: Choose a race playlist?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Choose a race playlist?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Run six kilometres on Sunday as the plan says",
+       "question": "How will you go about this: Run six kilometres on Sunday as the plan says?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Run six kilometres on Sunday as the plan says?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "moving",
+  "want": "Move flat on the 30th without losing the deposit",
+  "about": "Moving in nine days. The lease asks for a check-out inspection that must be booked a week ahead. Nothing is booked. Has a toddler, so packing happens only after 8 pm. A friend offered help on the last weekend.",
+  "weaker": "Plan how to decorate the new living room",
+  "drafts": [
+   "Photograph every room for the record",
+   "Give away the old sofa"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Make a dated moving checklist",
+    "purpose": "See what has to happen before which day",
+    "application_question": "How would you do this here: Make a dated moving checklist?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Clean for an inspection",
+    "purpose": "Return a rented home in the state the lease asks",
+    "application_question": "How would you do this here: Clean for an inspection?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "moving",
+     "name": "Move flat on the 30th without losing the deposit",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Plan how to decorate the new living room",
+       "question": "How will you go about this: Plan how to decorate the new living room?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Plan how to decorate the new living room?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Book the check-out inspection with the landlord",
+       "question": "How will you go about this: Book the check-out inspection with the landlord?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Book the check-out inspection with the landlord?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Pack the books and winter clothes",
+       "question": "How will you go about this: Pack the books and winter clothes?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Pack the books and winter clothes?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "theory_test",
+  "want": "Pass the driving theory test on Monday",
+  "about": "It is Thursday. Has read the handbook once. On practice tests scores 70 percent, needs 86, and almost all errors are about road signs and stopping distances.",
+  "weaker": "Organise the car's glovebox",
+  "drafts": [
+   "Take one full mock test each evening",
+   "Watch driving videos"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Test yourself on the weak topics only",
+    "purpose": "Spend study time where the errors are",
+    "application_question": "How would you do this here: Test yourself on the weak topics only?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Sleep before an exam",
+    "purpose": "Keep memory sharp on the day",
+    "application_question": "How would you do this here: Sleep before an exam?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "theory_test",
+     "name": "Pass the driving theory test on Monday",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Read the whole handbook again from the start",
+       "question": "How will you go about this: Read the whole handbook again from the start?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Read the whole handbook again from the start?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Organise the car's glovebox",
+       "question": "How will you go about this: Organise the car's glovebox?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Organise the car's glovebox?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Drill road signs and stopping distances with practice questions",
+       "question": "How will you go about this: Drill road signs and stopping distances with practice questions?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Drill road signs and stopping distances with practice questions?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "paperwork",
+  "want": "Get the household tax return in before the deadline",
+  "about": "Deadline is in twelve days. The employer's income statement has not arrived and takes about a week after asking. Receipts are in a shoebox. Has one free evening this week.",
+  "weaker": "Buy a label maker",
+  "drafts": [
+   "Read the whole tax guide",
+   "Ask a friend who did theirs how long it took"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Start with what has the longest wait",
+    "purpose": "Keep a deadline by ordering work by waiting time",
+    "application_question": "How would you do this here: Start with what has the longest wait?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Scan receipts with a phone",
+    "purpose": "Keep receipts searchable",
+    "application_question": "How would you do this here: Scan receipts with a phone?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "paperwork",
+     "name": "Get the household tax return in before the deadline",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Buy a label maker",
+       "question": "How will you go about this: Buy a label maker?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Buy a label maker?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Ask the employer for the income statement",
+       "question": "How will you go about this: Ask the employer for the income statement?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Ask the employer for the income statement?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Sort the receipts in the shoebox by month",
+       "question": "How will you go about this: Sort the receipts in the shoebox by month?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sort the receipts in the shoebox by month?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "choir",
+  "want": "Bring the community choir back above twenty singers",
+  "about": "Volunteers as the choir's organiser. Attendance fell from 25 to 12 after rehearsal moved to 5:30 pm on weekdays. Several who stopped said they are still at work then. The hall is free at 7:30 too.",
+  "weaker": "Alphabetise the sheet music",
+  "drafts": [
+   "Plan a free open rehearsal",
+   "Start a choir page on social media"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Ask why people left before recruiting",
+    "purpose": "Find what drives people away",
+    "application_question": "How would you do this here: Ask why people left before recruiting?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Invite through current members",
+    "purpose": "Recruit by personal invitation",
+    "application_question": "How would you do this here: Invite through current members?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "choir",
+     "name": "Bring the community choir back above twenty singers",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Alphabetise the sheet music",
+       "question": "How will you go about this: Alphabetise the sheet music?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Alphabetise the sheet music?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Print posters for the library noticeboard",
+       "question": "How will you go about this: Print posters for the library noticeboard?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Print posters for the library noticeboard?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Ask the singers who left whether 7:30 would bring them back",
+       "question": "How will you go about this: Ask the singers who left whether 7:30 would bring them back?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Ask the singers who left whether 7:30 would bring them back?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "thesis",
+  "want": "Finish the methods chapter of a thesis by the end of the month",
+  "about": "Has 4,000 words of notes and no chapter draft. Keeps rereading papers instead of writing. The supervisor offered to read anything, however rough, and meets on Friday. Writes best in the morning.",
+  "weaker": "Change the reference manager",
+  "drafts": [
+   "Block two mornings for writing only",
+   "Polish the introduction"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Write a bad first draft on purpose",
+    "purpose": "Get past waiting until it is good",
+    "application_question": "How would you do this here: Write a bad first draft on purpose?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Get early feedback from a reader",
+    "purpose": "Find wrong directions while they are cheap",
+    "application_question": "How would you do this here: Get early feedback from a reader?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "thesis",
+     "name": "Finish the methods chapter of a thesis by the end of the month",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Change the reference manager",
+       "question": "How will you go about this: Change the reference manager?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Change the reference manager?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Write a rough outline and one section before Friday and send it",
+       "question": "How will you go about this: Write a rough outline and one section before Friday and send it?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Write a rough outline and one section before Friday and send it?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Read three more papers on the method",
+       "question": "How will you go about this: Read three more papers on the method?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Read three more papers on the method?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "open_source",
+  "want": "Get the open-source library's users unstuck after the last release",
+  "about": "Maintains a small library alone, about an hour tonight. Since yesterday's release, installation fails for users on one operating system and eight people have reported it. A contributor posted a likely one-line fix.",
+  "weaker": "Update the project's badge images",
+  "drafts": [
+   "Pin a note telling users to stay on the previous version",
+   "Write a test for the install on that system"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Roll back a bad release",
+    "purpose": "Stop harm from a release while the fix is prepared",
+    "application_question": "How would you do this here: Roll back a bad release?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Triage incoming reports",
+    "purpose": "Sort reports by how many people they block",
+    "application_question": "How would you do this here: Triage incoming reports?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "open_source",
+     "name": "Get the open-source library's users unstuck after the last release",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Update the project's badge images",
+       "question": "How will you go about this: Update the project's badge images?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Update the project's badge images?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Refactor the configuration module",
+       "question": "How will you go about this: Refactor the configuration module?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Refactor the configuration module?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Test the contributor's fix and publish a patch release",
+       "question": "How will you go about this: Test the contributor's fix and publish a patch release?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Test the contributor's fix and publish a patch release?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "woodwork",
+  "want": "Deliver the promised bookshelf to a friend before their birthday",
+  "about": "Birthday is Sunday week. Timber is bought and cut. The finish needs three coats with a day of drying between them. Only free time is two evenings and this Saturday. The workshop is unheated and it is near freezing.",
+  "weaker": "Sharpen every chisel",
+  "drafts": [
+   "Use a quick drying oil instead of varnish",
+   "Give the shelf unfinished and finish it later at their home"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Work back from the delivery date",
+    "purpose": "Place each drying wait before the date",
+    "application_question": "How would you do this here: Work back from the delivery date?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Finish wood in cold weather",
+    "purpose": "Get a finish to cure when it is cold",
+    "application_question": "How would you do this here: Finish wood in cold weather?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "woodwork",
+     "name": "Deliver the promised bookshelf to a friend before their birthday",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Sharpen every chisel",
+       "question": "How will you go about this: Sharpen every chisel?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sharpen every chisel?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Sand the offcuts for a future project",
+       "question": "How will you go about this: Sand the offcuts for a future project?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sand the offcuts for a future project?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Assemble the shelf on Saturday and take the finishing indoors",
+       "question": "How will you go about this: Assemble the shelf on Saturday and take the finishing indoors?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Assemble the shelf on Saturday and take the finishing indoors?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "dinners",
+  "want": "Stop weekday dinners ending in takeaway",
+  "about": "Two working parents, home at 6:45, children hungry by 7. Cooking from scratch takes 45 minutes. Sunday afternoon is usually free. The freezer is mostly empty.",
+  "weaker": "Reorganise the spice drawer",
+  "drafts": [
+   "Order a weekly meal kit",
+   "Agree who cooks on which night"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Keep a short list of fifteen minute meals",
+    "purpose": "Have something to make when time is short",
+    "application_question": "How would you do this here: Keep a short list of fifteen minute meals?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Shop once from a fixed list",
+    "purpose": "Never lack the ingredients",
+    "application_question": "How would you do this here: Shop once from a fixed list?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "dinners",
+     "name": "Stop weekday dinners ending in takeaway",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Cook two large dishes on Sunday and freeze portions",
+       "question": "How will you go about this: Cook two large dishes on Sunday and freeze portions?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Cook two large dishes on Sunday and freeze portions?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Collect new recipes to try",
+       "question": "How will you go about this: Collect new recipes to try?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Collect new recipes to try?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Reorganise the spice drawer",
+       "question": "How will you go about this: Reorganise the spice drawer?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Reorganise the spice drawer?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": false,
+  "id": "treasurer",
+  "want": "Hand the club accounts to the new treasurer cleanly",
+  "about": "Term ends in two weeks. The books are in a spreadsheet only the outgoing treasurer understands. The successor is free this Sunday and then away for three weeks. The bank needs both at a branch to change signatories.",
+  "weaker": "Archive receipts from five years ago",
+  "drafts": [
+   "Write a one page guide to the accounts",
+   "Book the bank appointment for both"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Hand over by doing the task together",
+    "purpose": "Pass on what is only in one head",
+    "application_question": "How would you do this here: Hand over by doing the task together?"
+   },
+   {
+    "id": "lib-1",
+    "name": "List every recurring payment",
+    "purpose": "Miss no payment after a handover",
+    "application_question": "How would you do this here: List every recurring payment?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "treasurer",
+     "name": "Hand the club accounts to the new treasurer cleanly",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Meet the successor on Sunday and walk through the books together",
+       "question": "How will you go about this: Meet the successor on Sunday and walk through the books together?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Meet the successor on Sunday and walk through the books together?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Archive receipts from five years ago",
+       "question": "How will you go about this: Archive receipts from five years ago?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Archive receipts from five years ago?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Restyle the spreadsheet's colours",
+       "question": "How will you go about this: Restyle the spreadsheet's colours?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Restyle the spreadsheet's colours?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": true,
+  "id": "garden_club_talk",
+  "want": "Give a ten minute talk at the garden club without reading from the page",
+  "about": "The talk is in two weeks, on composting, which they know well from practice. Has written out every sentence and loses their place when they look up. Lives alone and has a phone that records.",
+  "weaker": "Choose a font for the handout",
+  "drafts": [
+   "Practise in front of one friend",
+   "Make slides with a picture for each part"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Speak from a short outline",
+    "purpose": "Talk naturally without a script",
+    "application_question": "How would you do this here: Speak from a short outline?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Rehearse to a small friendly audience",
+    "purpose": "Get used to being watched",
+    "application_question": "How would you do this here: Rehearse to a small friendly audience?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "garden_club_talk",
+     "name": "Give a ten minute talk at the garden club without reading from the page",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Say the talk aloud from five headings and record it",
+       "question": "How will you go about this: Say the talk aloud from five headings and record it?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Say the talk aloud from five headings and record it?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Choose a font for the handout",
+       "question": "How will you go about this: Choose a font for the handout?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Choose a font for the handout?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Rewrite the full script once more",
+       "question": "How will you go about this: Rewrite the full script once more?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Rewrite the full script once more?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": true,
+  "id": "bike_commute",
+  "want": "Start cycling the five kilometres to work twice a week",
+  "about": "Owns a bicycle that has sat in the shed for two years with flat tyres. The direct road is busy and has no cycle lane, and that is what has put them off. Work has a shower.",
+  "weaker": "Get the bicycle serviced",
+  "drafts": [
+   "Ask a colleague who cycles which way they come",
+   "Take the bicycle on the train part of the way"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Try the new journey once without time pressure",
+    "purpose": "Find the problems before it matters",
+    "application_question": "How would you do this here: Try the new journey once without time pressure?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Check a bicycle before riding it",
+    "purpose": "Ride a bicycle that is safe",
+    "application_question": "How would you do this here: Check a bicycle before riding it?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "bike_commute",
+     "name": "Start cycling the five kilometres to work twice a week",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Buy a matching cycling jersey",
+       "question": "How will you go about this: Buy a matching cycling jersey?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Buy a matching cycling jersey?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Find a quieter route and ride it once on a weekend",
+       "question": "How will you go about this: Find a quieter route and ride it once on a weekend?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Find a quieter route and ride it once on a weekend?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Get the bicycle serviced",
+       "question": "How will you go about this: Get the bicycle serviced?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Get the bicycle serviced?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": true,
+  "id": "family_photos",
+  "want": "Make a printed album for a grandparent's eightieth birthday",
+  "about": "Five weeks left and the printer needs ten days. About 3,000 photos are spread over two phones and an old laptop. Gets stuck choosing and has spent three evenings scrolling without picking one. Two cousins have offered to help.",
+  "weaker": "Research album paper weights",
+  "drafts": [
+   "Set a timer and choose from one year only",
+   "Order a sample print"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Cap the number before choosing",
+    "purpose": "Decide between many things without stalling",
+    "application_question": "How would you do this here: Cap the number before choosing?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Share a task by giving each person a part",
+    "purpose": "Finish with other people's help",
+    "application_question": "How would you do this here: Share a task by giving each person a part?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Keep a reading log",
+    "purpose": "Remember books read",
+    "application_question": "How would you do this here: Keep a reading log?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "family_photos",
+     "name": "Make a printed album for a grandparent's eightieth birthday",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Sort all the photos by year",
+       "question": "How will you go about this: Sort all the photos by year?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Sort all the photos by year?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.5,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Pick forty photos by asking each cousin for their ten",
+       "question": "How will you go about this: Pick forty photos by asking each cousin for their ten?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Pick forty photos by asking each cousin for their ten?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.25,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Research album paper weights",
+       "question": "How will you go about this: Research album paper weights?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Research album paper weights?",
+         "leads": true,
+         "held": {
+          "text": "a first idea",
+          "by_owner": true,
+          "certainty": 0.75,
+          "at": "2025-08-01"
+         }
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "held_out": true,
+  "id": "inbox",
+  "want": "Answer customers within a day at a one-person repair shop",
+  "about": "Repairs phones alone at the counter and answers messages between jobs, often three days late. Half of the messages ask for the price of the same six repairs. Has a website they can edit.",
+  "weaker": "Change the shop's email signature",
+  "drafts": [
+   "Write ready replies for the common questions",
+   "Hire a weekend helper"
+  ],
+  "library": [
+   {
+    "id": "lib-0",
+    "name": "Answer the repeated question once, in public",
+    "purpose": "Fewer messages asking the same thing",
+    "application_question": "How would you do this here: Answer the repeated question once, in public?"
+   },
+   {
+    "id": "lib-1",
+    "name": "Handle messages in batches",
+    "purpose": "Stop messages breaking up the work",
+    "application_question": "How would you do this here: Handle messages in batches?"
+   },
+   {
+    "id": "lib-2",
+    "name": "Rehearse a wedding toast",
+    "purpose": "Speak well at a wedding",
+    "application_question": "How would you do this here: Rehearse a wedding toast?"
+   },
+   {
+    "id": "lib-3",
+    "name": "Water-proof winter boots",
+    "purpose": "Keep feet dry",
+    "application_question": "How would you do this here: Water-proof winter boots?"
+   },
+   {
+    "id": "lib-4",
+    "name": "Learn a card trick",
+    "purpose": "Entertain friends",
+    "application_question": "How would you do this here: Learn a card trick?"
+   }
+  ],
+  "situation": {
+   "now": "2026-01-20T09:00:00+00:00",
+   "intents": [
+    {
+     "intent_id": "inbox",
+     "name": "Answer customers within a day at a one-person repair shop",
+     "solutions": [
+      {
+       "solution_id": "line-0",
+       "name": "Change the shop's email signature",
+       "question": "How will you go about this: Change the shop's email signature?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Change the shop's email signature?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-1",
+       "name": "Publish a price list for the six common repairs",
+       "question": "How will you go about this: Publish a price list for the six common repairs?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Publish a price list for the six common repairs?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      },
+      {
+       "solution_id": "line-2",
+       "name": "Answer messages at two fixed times a day",
+       "question": "How will you go about this: Answer messages at two fixed times a day?",
+       "has_metric": true,
+       "has_last_milestone": true,
+       "carried_out": true,
+       "inputs": [
+        {
+         "name": "how",
+         "question": "How will you go about this: Answer messages at two fixed times a day?",
+         "leads": true
+        }
+       ],
+       "milestones": [
+        {
+         "key": "m",
+         "sentence": "it has helped",
+         "measured": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

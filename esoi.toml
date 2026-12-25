@@ -14,7 +14,7 @@ evaluation_dir = "evaluation"
 results = "esoi/results.csv"
 # The coverage of the whole assembly is recorded by `esoi run assemble_the_whole --impl zero_config --record`; the solution has no arm to select, so it is a shared
 # evaluation folder and not the command of a metric.
-shared_eval_dirs = ["__pycache__", "assemble_the_whole", "find_applicable_solution", "context_sufficiency"]   # find_applicable_solution: run by its own runner (run.py), because a finder is scored by a graded, rank-weighted likelihood from model judges and `esoi run` records pass or fail per case; every run is in its runs.csv
+shared_eval_dirs = ["__pycache__", "assemble_the_whole", "find_applicable_solution", "context_sufficiency", "next_focus"]   # find_applicable_solution: run by its own runner (run.py), because a finder is scored by a graded, rank-weighted likelihood from model judges and `esoi run` records pass or fail per case; every run is in its runs.csv
 # The records beside the code (see [records] beside_code) are not measured code either.
 code_paths = ["hubofhubs", "evaluation", ":(exclude,glob)**/*.md", ":(exclude,glob)hubofhubs/**/problems.csv",
               ":(exclude,glob)hubofhubs/**/ideals.csv", ":(exclude,glob)hubofhubs/**/solutions.csv", ":(exclude,glob)hubofhubs/**/implementations.csv",

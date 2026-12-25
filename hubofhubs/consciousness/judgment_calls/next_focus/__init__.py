@@ -1,1 +1,1 @@
-"""Understand next focus, with judgement: which of what could come next is worth this person's attention now, and which comes first where the rules leave a tie."""
+"""Understand next focus: gather what a person could do next, compare it, recommend one and leave the choice to them."""
