@@ -198,3 +198,25 @@ def test_where_changes_wait_for_a_yes_the_system_is_asked_to_keep_the_change_and
 def test_a_system_that_cannot_keep_a_change_does_not_make_it_where_changes_wait():
     response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)], changes_wait=True)
     assert shop.calls == [] and "can't keep one" in wrote[0]
+
+
+def test_only_what_ends_only_talk_passes_while_they_talk_it_through_and_what_follows_it_is_made():
+    release = Operation("back_to_doing", "Changes can be made again.", effect="changes", ends_only_talk=True)
+
+    class Talking(Shop):
+        def offered(self, request="", person="", subject=""):
+            return (*OPERATIONS, release)
+
+        def carry_out(self, name, inputs, person="", subject=""):
+            if name != "back_to_doing":
+                return super().carry_out(name, inputs, person, subject)
+            return Receipt(name, "done", "changes", said="Changes can be made again.")
+
+    steps = (ADD, Step("back_to_doing", {}, "add oil"))
+    response, shop, _ = run("Please add oil!", [Decision(steps, settled=True)], shop=Talking(), only_talk=True)
+    assert shop.calls == [("add_item", {"title": "Oil"})] and response.text == "Changes can be made again. Oil is on your list."
+
+
+def test_what_was_done_before_a_request_stopped_is_not_done_again():
+    response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)], already_done=(("add_item", {"title": "Oil"}),))
+    assert shop.calls == [] and "done before the request stopped" in wrote[0]

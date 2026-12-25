@@ -155,8 +155,12 @@ def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence
         with ThreadPoolExecutor(max_workers=len(reads)) as pool:
             record = record.received(tuple(pool.map(lambda step: through_the_door(step, record, known, system), reads)))
     changes = [step for step in now if step not in reads]
-    for step, not_asked in zip(changes, why_not_asked(changes, record, known, parts)):
-        record = record.received((through_the_door(step, record, known, system, not_asked),))
+    releases = [step for step in changes if step.operation in known and known[step.operation].ends_only_talk]
+    for group in (releases, [step for step in changes if step not in releases]):      # a release is judged and made first: what follows it is judged with it made
+        for step, not_asked in zip(group, why_not_asked(group, record, known, parts)):
+            record = record.received((through_the_door(step, record, known, system, not_asked),))
+            if step in releases and record.receipts[-1].state == DONE:
+                record = replace(record, asked=replace(record.asked, only_talk=False))
     record = record.received(tuple(Receipt(step.operation, REFUSED, effect_of(step, known), why=f"only {limits.steps_at_once} steps are taken at once; ask for it again") for step in later))
     host.tell(steps, record.receipts[before:])
     return record
@@ -238,7 +242,7 @@ def quotes_the_person(step: Step, record: RequestRecord, known: Mapping[str, Ope
     effect = effect_of(step, known)
     if effect == READS:
         return None
-    if record.asked.only_talk:
+    if record.asked.only_talk and not known[step.operation].ends_only_talk:
         return Receipt(step.operation, REFUSED, effect, why="they want to talk it through and nothing changed yet")
     return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="the words given for this change are not theirs")
 
@@ -249,6 +253,8 @@ def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) ->
     effect = effect_of(step, known)
     if effect == READS:
         return None
+    if any(step.operation == operation and dict(step.inputs) == dict(inputs) for operation, inputs in record.asked.already_done):
+        return Receipt(step.operation, REFUSED, effect, why="it was done before the request stopped, so it is not done again")
     if record.unanswered():
         return Receipt(step.operation, REFUSED, effect, why="an earlier change got no answer and may still happen; they decide what to send next")
     return Receipt(step.operation, REFUSED, effect, why="this change was already sent for this request") if record.settled_change(step.operation, step.inputs) else None

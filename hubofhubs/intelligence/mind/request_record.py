@@ -28,7 +28,8 @@ FINDINGS = (TRUTH, REQUEST, FORM)
 class Asked:
     """A request as it came in. ``conversation`` is what was said before it, oldest first, each with ``by`` and ``text``. ``attachments`` are only the ones that arrived.
     ``shared``: others read this conversation too. ``only_talk``: the person asked that nothing is changed for now.
-    ``changes_wait``: the person's standing permission is that a change waits for their yes; otherwise it may be made at once."""
+    ``changes_wait``: the person's standing permission is that a change waits for their yes; otherwise it may be made at once.
+    ``already_done``: (operation, inputs) of the changes an earlier, unfinished request made, which going on with it does not make again."""
     words: str
     person: str = ""
     subject: str = ""                                        # what it is about in the system's own terms, when that is known
@@ -39,6 +40,7 @@ class Asked:
     shared: bool = False
     only_talk: bool = False
     changes_wait: bool = False
+    already_done: Tuple[Tuple[str, Mapping[str, Any]], ...] = ()
 
 
 @dataclass(frozen=True)

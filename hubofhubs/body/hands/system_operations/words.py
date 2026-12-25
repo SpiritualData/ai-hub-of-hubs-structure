@@ -28,6 +28,7 @@ class Operation:
     effect: str = READS
     open: bool = True
     closed_because: str = ""
+    ends_only_talk: bool = False                # it returns the conversation to doing, so it alone may be carried out while they want only to talk
 
     def __post_init__(self) -> None:
         if self.effect not in EFFECTS:
