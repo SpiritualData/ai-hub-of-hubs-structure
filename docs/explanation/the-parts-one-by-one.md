@@ -137,9 +137,9 @@ This group understands a request, finds what bears on it, decides, acts through 
 
 ### Signal risks before risky steps
 - **Does:** recognizes which known risks a step carries and reports the most important ones. It decides nothing. What may be done is decided by [the rules every change passes](what-the-ai-may-do.md#before-anything-is-changed).
-- **Should apply:** *Find the risk tags* (**applied**) and *Apply the risk tags* (**applied** by the ranked report, which isn't the implementation in use).
+- **Should apply:** *Find the risk tags* and *Apply the risk tags* (both **applied**).
 - **Closest work:** finding the risks of language model agents by letting them act in an emulated world (Ruan et al., 2023). Theirs is a test beforehand, and this is a report during the work. In medical records, the more often a reminder was repeated the less often it was accepted (Ancker et al., 2017), so repeats should be few.
-- **Result: not useful yet.** It warns about most ordinary steps too (22 of 30), so its warnings say little, though it missed none of the 30 risky ones. That makes 38 of 60 cases right, no better than having no such part. The implementation in use goes by words. Letting a fast model read the step instead got 57 of the same 60 right, with 3 false warnings and no risky step missed. It isn't in use yet.
+- **Result:** 60 of 60 cases. A fast model reads the steps that word rules can't settle, which takes 1 to 2 seconds. The word rules alone, in use until 24 December, got 38 of 60 and warned about most ordinary steps. One sentence of the instructions was written after seeing three false warnings in these same cases, so 60 is a best case. Without a model the word rules answer, and the report says so.
 
 ### Start standing work when due
 - **Does:** says which repeating work is due and as what request. The normal flow then does it.
