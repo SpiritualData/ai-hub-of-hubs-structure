@@ -253,7 +253,8 @@ def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) ->
     effect = effect_of(step, known)
     if effect == READS:
         return None
-    if any(step.operation == operation and dict(step.inputs) == dict(inputs) for operation, inputs in record.asked.already_done):
+    given = {key: value for key, value in step.inputs.items() if key != "quest"}      # the quest may be named where the done call holds its id
+    if given and any(step.operation == operation and all(inputs.get(key) == value for key, value in given.items()) for operation, inputs in record.asked.already_done):
         return Receipt(step.operation, REFUSED, effect, why="it was done before the request stopped, so it is not done again")
     if record.unanswered():
         return Receipt(step.operation, REFUSED, effect, why="an earlier change got no answer and may still happen; they decide what to send next")
