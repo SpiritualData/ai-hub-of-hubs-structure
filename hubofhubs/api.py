@@ -1338,6 +1338,7 @@ RENAMED = {
     "structure_watch_due": "hubofhubs.intelligence.proactivity.standing:due",
     "TRIGGER_KINDS": "hubofhubs.intelligence.proactivity.triggers:KINDS",
     "request_flow_Step": "hubofhubs.intelligence.mind.request_flow:Step",     # session_events has a Step too
+    "request_flow_STOPPED_BY_PERSON": "hubofhubs.intelligence.mind.request_flow:STOPPED_BY_PERSON",
     "WINDOW_DAYS": "hubofhubs.intelligence.proactivity.window:DAYS",
     "acp_protocol_log": "hubofhubs.world.tools.delegated_agent_sessions.acp_protocol:log",
     "bm25_store_BOOTSTRAP_MAX_BYTES": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store:BOOTSTRAP_MAX_BYTES",
