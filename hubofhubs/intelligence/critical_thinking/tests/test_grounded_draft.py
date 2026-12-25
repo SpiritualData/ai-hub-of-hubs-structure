@@ -1,3 +1,4 @@
+"""A grounded draft takes back only the changed descriptions of known items; an unreadable reply changes nothing."""
 import json
 
 from hubofhubs.intelligence.critical_thinking.grounded_draft import keep_to_material

@@ -1,3 +1,4 @@
+"""A title's full stop does not end a sentence; ordinary ends and line breaks do."""
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import sentence_of
 from hubofhubs.intelligence.critical_thinking.decision_check.remainder import units_of
 from hubofhubs.intelligence.critical_thinking.decision_check.sentence_ends import sentences

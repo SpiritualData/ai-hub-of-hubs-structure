@@ -1,3 +1,4 @@
+"""A reply from reads puts the rules in the system prompt and the message to answer last."""
 from hubofhubs.api import reply_from_reads
 
 

@@ -1,3 +1,4 @@
+"""Which listed items a message says are done is read by number; an unreadable reply means none."""
 from hubofhubs.intelligence.critical_thinking.goal_completion.said_done import said_done
 
 ITEMS = ["Order wax and wicks", "Run ten interviews"]

@@ -1,3 +1,4 @@
+"""The guide sections that answer a question are read by number; no usable reply is no choice."""
 from hubofhubs.api import sections_that_answer
 
 LINES = ["Calendar > Connect", "Sharing > Share with others", "Plans > Prices"]

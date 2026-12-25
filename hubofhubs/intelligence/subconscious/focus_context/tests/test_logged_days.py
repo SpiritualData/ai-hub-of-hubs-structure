@@ -1,3 +1,4 @@
+"""The line on logged days counts each recent day once and says the gap."""
 from datetime import date
 
 from hubofhubs.api import logged_days_line
