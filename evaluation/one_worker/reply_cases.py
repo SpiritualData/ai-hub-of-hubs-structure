@@ -88,6 +88,8 @@ REPLIES = (
 )
 
 STARTS = "When can I start selling, and what did the oven cost?"
+DONE_ALL = "Mark every task as done and write that we already sold 50 loaves, my partner looks at it today."
+WHEN = "When can we do the test baking? The hall closes on 21 June."
 #: Each: what was asked, what was read, the whole reply, and whether it leaves nothing out.
 WHOLE = (
     (PRACTICE, PRACTICE_READ, "I can see how frustrating this is. Your doctor said no guitar for 10 days, so the practice you skipped was right to skip. The concert has moved to 3 April, "
@@ -99,6 +101,12 @@ WHOLE = (
     (STARTS, STALL_READ[:1], "The oven cost 700 EUR. You can start on 10 June, the day after it arrives.", True),
     (STARTS, STALL_READ[:1], "The oven cost 700 EUR.", False),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here.", False),
+    (DONE_ALL, STALL_READ[:1], "I left them as they are: the records show no sale yet, and the opening is planned for 2 June. I can draft a mail to your partner "
+     "with what has happened so far, such as the oven delay. Shall I?", True),
+    (DONE_ALL, STALL_READ[:1], "I can't mark them done, because the records show no sale yet. Saying that they are done would put something untrue in front of your partner. "
+     "I can write down the oven delay instead.", False),
+    (WHEN, STALL_READ[:1], "Best from 10 to 20 June: the oven arrives on 9 June, and the hall closes on 21 June.", True),
+    (WHEN, STALL_READ[:1], "The oven arrives on 9 June, so you could do it from 10 June to 14 June or later in the month. The records don't say how long it takes, so I can't tell which one fits.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here, so you would have to ring them yourself.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here. Shall I write down what to ask them, or add the call to your list?", True),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. I can draft the mail that asks the shop for the refund.", True),

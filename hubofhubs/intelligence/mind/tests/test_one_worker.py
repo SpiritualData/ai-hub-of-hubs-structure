@@ -259,7 +259,7 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
 
         def answer(self, messages, *, model, system=None):
             self.used.append(model)
-            return json.dumps({"failing": [], "judged": 3})
+            return json.dumps({"failing": [], "judged": 9})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
     assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small"]
