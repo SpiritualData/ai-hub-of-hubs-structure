@@ -1,6 +1,7 @@
 """The one conversation of a request: the record goes in, tool calls and replies come out, and receipts come back as the results of the calls."""
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Sequence
 
 from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOWN, Operation, Receipt
@@ -19,6 +20,8 @@ if TYPE_CHECKING:
 #: One model call with native tool use: the neutral transcript, the system text and the tools in, what the model said and called out.
 Turn = Callable[[List[Dict[str, Any]], str, List[ToolSpec]], ModelTurn]
 CALLS_AFTER_THE_LAST_STEP = 2
+#: A tool call written out as text, whole or cut off: nothing ran, and no reader is shown it.
+CALL_AS_TEXT = re.compile(r"<(?:antml:)?(function_calls|invoke)\b.*?(?:</(?:antml:)?\1>|\Z)", re.DOTALL | re.IGNORECASE)
 
 
 class Conversation:
@@ -90,14 +93,22 @@ class Conversation:
             self.transcript.append(user_message(extra))
 
     def next_turn(self) -> ModelTurn:
+        """What the model does next. A call it wrote as text is not carried out, and it is told so once."""
+        got = self.one_turn()
+        if not got.calls and CALL_AS_TEXT.search(got.text or ""):
+            self.transcript.append(user_message(brief_text("one_worker_call_as_text")))
+            got = self.one_turn()
+        return got
+
+    def one_turn(self) -> ModelTurn:
         got = self.turn(self.transcript, system=self.system, tools=self.tools)
         self.transcript.append(got.as_message())
         self.waiting = list(got.calls)
         return got
 
     def clean(self, text: str) -> str:
-        """A text of the model without what no reader is shown: em dashes, private folders and internal ids in brackets."""
-        return str(without_id_asides(relativize(remove_em_dashes(text), self.reader.private_roots))).strip()
+        """A text of the model without what no reader is shown: calls written as text, em dashes, private folders and internal ids in brackets."""
+        return str(without_id_asides(relativize(remove_em_dashes(CALL_AS_TEXT.sub("", text or "")), self.reader.private_roots))).strip()
 
 
 def system_text(reader: "Reader") -> str:
