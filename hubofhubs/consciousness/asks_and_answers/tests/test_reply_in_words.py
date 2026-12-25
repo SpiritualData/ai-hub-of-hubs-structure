@@ -239,7 +239,7 @@ def test_a_reason_is_kept_only_when_their_words_give_one(queue, words, reason, k
 ])
 def test_how_sure_they_are_is_read_from_their_own_words(words, line, level):
     others = ["dinner at 6", "read"]
-    assert open_words.action_of({"action": line}, words, [o for o in others if o in words]).certainty == level
+    assert open_words.actions_of({"action": line}, words, [o for o in others if o in words])[0].certainty == level
 
 
 def test_keep_and_cut_need_their_own_words_and_what_is_not_mentioned_stays_a_draft(queue):
@@ -469,3 +469,13 @@ def test_several_ways_in_one_sentence_are_several_things():
     words = "Tonight I might swim or run."
     found = open_words.found_in({"actions": [{"action": "swim or run", "options": ["swim", "run"], "sure": "might", "sure_words": "might"}]}, words)
     assert [(a.line, a.certainty) for a in found.actions] == [("Swim", "Between a few"), ("Run", "Between a few")]
+
+
+def test_a_line_kept_for_a_named_day_carries_it():
+    import datetime
+    from hubofhubs.consciousness.asks_and_answers.ai_work import asked_for_now
+    day = (datetime.date.today() + datetime.timedelta(days=3)).isoformat()
+    lines = [{"kind": "carry-out", "applied_id": "a", "text": "Water the plants"}, {"kind": "carry-out", "applied_id": "b", "text": "Walk the dog"}]
+    reply = json.dumps({"now": [], "later": [{"n": 1, "date": day, "time": "", "words": "on Saturday"}, {"n": 2, "date": "2000-01-01", "words": "not now"}]})
+    now, later = asked_for_now(lines, "Not now, on Saturday.", lambda prompt: reply)
+    assert not now and later[0]["when"] == {"date": day, "time": ""} and "when" not in later[1]

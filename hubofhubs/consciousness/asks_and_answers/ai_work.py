@@ -25,14 +25,15 @@ Solutions that may do it already:
 
 Reply with JSON only: {{"number": <the solution that does this same job, or 0 when none does>, "name": "<when 0: a short name of a solution others could use too, without their own times or amounts>", "purpose": "<when 0: what it is for, in one sentence, for anyone>"}}"""
 
-NOW_PROMPT = """Today is {today}. A person said:
+NOW_PROMPT = """Today is {weekday}, {today}. A person said:
 "{words}"
 
 These lines could now be carried out for them:
 {listed}
 
 For which of them do they want the result now, or has the time the line itself names come? Wishing for something, or saying what should happen regularly or later, is not asking for it now.
-Reply with JSON only: {{"now": [{{"n": <number>, "words": "<their exact words, or the line's, that show it>"}}]}} with an empty list when none."""
+And for which of the others do they, or the line itself, name a day or time to start?
+Reply with JSON only: {{"now": [{{"n": <number>, "words": "<their exact words, or the line's, that show it>"}}], "later": [{{"n": <number>, "date": "<YYYY-MM-DD, the next such day>", "time": "<HH:MM, or empty when none is named>", "words": "<their exact words, or the line's, that name it>"}}]}} with an empty list when none."""
 
 
 @dataclass(frozen=True)
@@ -193,16 +194,33 @@ def offered_after(queue: Any, person: str, worked: Worked, intent: str) -> Dict[
 
 
 def asked_for_now(handed: Sequence[Mapping[str, Any]], words: str, ask: Ask) -> Tuple[List[Mapping[str, Any]], List[Mapping[str, Any]]]:
-    """``(now, later)`` of the lines handed to a machine: run at once only what they asked for now or whose time is now."""
+    """``(now, later)`` of the lines handed to a machine: run at once only what they asked for now or whose time is now. A kept line whose day they or the line name carries it as
+    ``when`` (``{"date", "time"}``), so that the caller can let its own due mechanism start it then."""
     lines = [a for a in handed if a.get("kind") == "carry-out"]
     rest = [a for a in handed if a.get("kind") != "carry-out"]
     if not lines:
         return rest, []
     texts = [next((str(e["answer"]) for e in a.get("screen") or [] if e.get("answer")), a.get("text", "")) for a in lines]
+    today = datetime.date.today()
     try:
-        found = json_object(ask(NOW_PROMPT.format(today=datetime.date.today().isoformat(), words=words, listed="\n".join(f"{n}. {t}" for n, t in enumerate(texts, 1))))).get("now")
+        said = json_object(ask(NOW_PROMPT.format(weekday=today.strftime("%A"), today=today.isoformat(), words=words, listed="\n".join(f"{n}. {t}" for n, t in enumerate(texts, 1)))))
     except Unusable:
-        found = []
-    due = {f["n"] for f in found or [] if isinstance(f, Mapping) and isinstance(f.get("n"), int) and 0 < f["n"] <= len(lines)
-           and quoting.quoted(f.get("words"), [words, texts[f["n"] - 1]])}
-    return [*rest, *(a for n, a in enumerate(lines, 1) if n in due)], [a for n, a in enumerate(lines, 1) if n not in due]
+        said = {}
+
+    def shown(f: Any) -> bool:
+        return isinstance(f, Mapping) and isinstance(f.get("n"), int) and 0 < f["n"] <= len(lines) and quoting.quoted(f.get("words"), [words, texts[f["n"] - 1]])
+
+    due = {f["n"] for f in said.get("now") or [] if shown(f)}
+    on = {f["n"]: when for f in said.get("later") or [] if shown(f) and (when := when_of(f, today))}
+    return [*rest, *(a for n, a in enumerate(lines, 1) if n in due)], [{**a, "when": on[n]} if n in on else a for n, a in enumerate(lines, 1) if n not in due]
+
+
+def when_of(found: Mapping[str, Any], today: datetime.date) -> Dict[str, str]:
+    """``{"date", "time"}`` of a day that is not past, or nothing."""
+    try:
+        day = datetime.date.fromisoformat(str(found.get("date") or ""))
+        time = str(found.get("time") or "")
+        time = datetime.time.fromisoformat(time).strftime("%H:%M") if time else ""
+    except ValueError:
+        return {}
+    return {"date": day.isoformat(), "time": time} if day >= today else {}
