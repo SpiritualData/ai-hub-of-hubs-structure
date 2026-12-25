@@ -97,7 +97,7 @@ how often they did it, not whether they got better at it, and what someone who h
     "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
 records for what they are upset about (what happened, who told them what and until when), and that what they missed was therefore within the plan, when it was; then the date it is all for as it stands now and, when
 it moved, the date it moved from, with no count of days or weeks>", "one_change": "<one sentence: one small step those facts allow. Never something the reason above forbids, and nothing about changing or closing the quest>"}""",
-    "try": """{"enough": true, """ + LIMITS + """, "follows": "<a private note, copied word for word: their own words, in the conversation or the material, that name something they already do each day, for the new moment to come after; "" when they name none>", "change": "<a private note: the one thing to do differently, with one length and one moment of the day, the same every time it is done; no second version for other days. The moment is what "follows" names; when that is "", it is a clock time, and no meal, drink or other habit of theirs is named, since you do not know it>", "one_change": "<one or two sentences: "change" alone, never several or a list, with its length and its moment, both said as your suggestion and never as what someone told them; asked whether they can do something, the first
+    "try": """{"enough": true, """ + LIMITS + """, "follows": "<a private note, copied word for word: their own words, in the conversation or the material, that name something they already do each day, for the new moment to come after; "" when they name none>", "how_often": "<a private note, copied word for word: how often this practice is to be done, as the material writes it for the practice itself (daily, five days a week), never the days on which someone teaches or meets them; "" when it writes none>", "change": "<a private note: the one thing to do differently, with one length and one moment of the day, the same every time it is done, as often as "how_often" says and never on fewer days; no second version for other days. The moment is what "follows" names; when that is "", it is a clock time, and no meal, drink or other habit of theirs is named, since you do not know it>", "one_change": "<one or two sentences: "change" alone, never several or a list, with its length and its moment, both said as your suggestion and never as what someone told them; asked whether they can do something, the first
 words are the yes or no. When they tell of a symptom that could be an injury or an illness, it is only what to stop until it was looked at, with no exercise, length or time put in its place>", "care": "<one sentence, only when they tell of a symptom that could be an injury or an illness (swelling, heat, sharp pain): have it looked at today or tomorrow, and by whom; else "">",
 "why": "<one sentence: the days they did it lately and how long since, or the date it is all for, from their own record, saying nothing about which of their entries is the cause; then that you can set it up if they say yes, asking them for nothing else>"}""",
 }
@@ -510,6 +510,18 @@ def with_day(text: str, blocks: Any) -> str:
     return "\n\n".join(part for part in (opening, listed, rest.strip()) if part)
 
 
+WEEKDAY = re.compile(r"\b(mon|tues|wednes|thurs|fri|satur|sun)days?\b", re.IGNORECASE)
+
+
+def days_not_theirs(raw: str) -> List[str]:
+    """A practice they keep skipping, moved to weekdays that its own measure does not name: the days a teacher comes were advised for a daily practice, which was then cut to them."""
+    said, held = ({day.lower() for day in WEEKDAY.findall(field_of(raw, name))} for name in ("one_change", "how_often"))
+    if not said - held:
+        return []
+    often = field_of(raw, "how_often")
+    return ['"one_change" puts the practice on certain weekdays, which nothing says of the practice itself: name no weekday, ' + (f'keep it as often as it is to be done ("{often}")' if often else "say when in the day it is done")]
+
+
 def without_aside(text: str, faults: List[Any]) -> str:
     """``text`` without its faulty sentences, when each is an aside: the last of its paragraph (anywhere in it for a look nobody made), no list item and not the sentence the reply opens with. "" when one is not, so the
     writer puts it right; a rewrite of an aside repeated the same error in other words."""
@@ -612,6 +624,8 @@ def written_from_material(provider: Any, *, message: str, material: str, rules: 
         broken = unheld_risks(json_of(raw), str(material))
     if not broken and asks == "try" and plain_words(field_of(raw, "follows")) not in plain_words(f"{before}\n{material}\n{message}"):
         broken = [f'nothing they said or recorded holds "{field_of(raw, "follows")}": "follows" is "", and "change" and "one_change" give a clock time instead, naming no habit of theirs']
+    if not broken and asks == "try" and field_of(raw, "one_change"):
+        broken = days_not_theirs(raw)
     if not broken and path == DECLINE and field_of(raw, "offer_rests_on") and quoted_nowhere(raw, "offer_rests_on", str(material)):
         broken = ['"offer_rests_on" copies no words that stand in the material: copy the newest recorded fact on where they stand, and offer to record that']
     if not broken and '"action_from"' in raw and quoted_nowhere(raw, "action_from", str(material)):

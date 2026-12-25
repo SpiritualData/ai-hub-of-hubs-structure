@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Advice on a practice someone keeps skipping keeps it as often as it is to be done, and names no weekday its own measure does not.
 - A day someone asks to have planned is laid out by code from the writer's blocks: in order, with an hour or more of open time between two of its things, and without what a limit forbids.
 - A value read from a request that the reader itself doubts counts as a draft, so the person is asked for it instead of a made-up one being used.
 - The writer's private line is never shown when it lacks its last field.

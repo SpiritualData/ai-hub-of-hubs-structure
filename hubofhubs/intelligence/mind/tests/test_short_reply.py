@@ -455,3 +455,11 @@ def test_a_private_line_without_its_last_field_is_not_shown():
     answer = parse_material_answer('{"limits": ["x"], "found": "y"}\nTwo things.')
     assert answer.enough and answer.text == "Two things."
     assert not parse_material_answer('{"limits": ["x"], "found": "y"}').enough
+
+
+def test_advice_on_a_skipped_practice_keeps_it_as_often_as_it_is_to_be_done():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import days_not_theirs
+    assert days_not_theirs(json.dumps({"how_often": "daily", "one_change": "Practise on Tuesday evening, when Ana teaches."}))
+    assert days_not_theirs(json.dumps({"how_often": "", "one_change": "Practise on Tuesdays."}))
+    assert not days_not_theirs(json.dumps({"how_often": "every Tuesday and Friday", "one_change": "Practise on Tuesdays at 19:00."}))
+    assert not days_not_theirs(json.dumps({"how_often": "daily", "one_change": "Practise at 19:00 every day."}))
