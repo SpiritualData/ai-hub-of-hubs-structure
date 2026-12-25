@@ -1,4 +1,4 @@
-"""The interface of AnswerConfirming: a Protocol declared with ``@solution``, a specialization of Decide when to ask a person. Importing this module runs nothing."""
+"""The interface of AnswerConfirming: a Protocol declared with ``@solution``. Importing this module runs nothing."""
 import typing
 from typing import Any, Mapping, Sequence, runtime_checkable
 from esoi import solution

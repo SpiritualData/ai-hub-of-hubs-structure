@@ -66,14 +66,6 @@ def test_no_check_and_no_decision_are_never_a_yes():
     assert RiskThenJudgment(Watch(), Silent()).gate({"piece": "x"})["refused"] == "no decision could be made"
 
 
-def test_it_is_a_specialization_of_judgment_calls_and_decide_passes_through():
-    judge = Judgment({"decision": "decline"})
-    assert RiskThenJudgment(Watch(), judge).decide({"severity": "high"}, "p") == {"decision": "decline"}
-    from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
-    from hubofhubs.intelligence.mind.delegation.interface import PieceGating
-    assert issubclass(PieceGating, JudgmentCalling)
-
-
 def test_the_mind_holds_no_table_of_its_own_and_hands_on_only_what_the_gate_allowed():
     class Planner:
         def plan(self, request, context=None, target=None, guidance=None, unmet=None):

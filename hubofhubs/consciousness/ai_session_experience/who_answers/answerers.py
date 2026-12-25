@@ -72,11 +72,6 @@ class ByWhatOnlyAPersonHolds:
                           "an AI default can be stated" + (", reversible, free and internal" if quiet else ", and it touches money or something the person owns or sees"), pending, 2)
         return answer(ONLY_A_PERSON, HUMAN, "open-question", "nothing is known to offer", pending)
 
-    def decide(self, signal: Any, person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
-        """The same decision in the shape of Decide when to ask a person: ``ask`` of a person or ``proceed`` by the representative."""
-        chosen = self.choose(signal if isinstance(signal, Mapping) else {}, person, context)
-        return {"decision": "ask" if chosen["ask"] else "proceed", "to": chosen["answerer"] if chosen["ask"] else "", "reason": chosen["reason"], "way": chosen["way"]}
-
 
 @implementation("choose-who-answers-a-pending-input", "ask_every_person")
 class AskEveryPerson:
@@ -85,6 +80,3 @@ class AskEveryPerson:
 
     def choose(self, pending: Mapping[str, Any], person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
         return answer(ONLY_A_PERSON, HUMAN, "open-question", "every pending input is put to the person", pending)
-
-    def decide(self, signal: Any, person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
-        return {"decision": "ask", "to": HUMAN, "reason": "every pending input is put to the person", "way": ONLY_A_PERSON}

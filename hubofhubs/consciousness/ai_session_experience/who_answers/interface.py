@@ -1,8 +1,7 @@
-"""The interface of AnswererChoosing: a Protocol declared with ``@solution``, a specialization of Decide when to ask a person. Importing this module runs nothing."""
+"""The interface of AnswererChoosing: a Protocol declared with ``@solution``. Importing this module runs nothing."""
 import typing
 from typing import Any, Mapping, Optional, runtime_checkable
 from esoi import solution
-from hubofhubs.consciousness.judgment_calls.interface import JudgmentCalling
 
 from hubofhubs.consciousness.ai_session_experience.who_answers.answer_words import CONFIRM_DEFAULT, HUMAN, NEVER_ASK, OFFER_BUTTONS, ONLY_A_PERSON, REPRESENTATIVE  # noqa: F401  (re-exported)
 
@@ -10,7 +9,7 @@ from hubofhubs.consciousness.ai_session_experience.who_answers.answer_words impo
 @solution("choose-who-answers-a-pending-input", kind="event", entry="choose",
           example={"pending": {"name": "dollar cap per call", "kind": "money"}})
 @runtime_checkable
-class AnswererChoosing(JudgmentCalling, typing.Protocol):
+class AnswererChoosing(typing.Protocol):
     """Decides, for one pending input of a solution (a parameter or an input nobody has given yet), whether a person or an AI representative answers it and in what form.
     The ``pending`` mapping states what the caller knows of the input: ``name``; ``kind`` (``money``, ``credential``, ``verdict``, ``reflection`` and ``policy`` are what only
     a person holds; ``choice``, ``approval``, ``fact`` and ``setting`` are not); ``default`` (the AI can state a default), ``declared_default`` (the solution declares one),
@@ -19,6 +18,6 @@ class AnswererChoosing(JudgmentCalling, typing.Protocol):
     can answer), ``candidates`` (how many alternatives the solution names), ``reversible``, ``free`` and ``internal`` (it touches nothing the person owns or sees).
     ``context`` may carry ``standing`` (the input names the person's Representative holds standing answers for; Consciousness reads them from its preferences). Returns ``answerer`` (``human`` or ``ai-representative``), ``way`` (``only-a-person``,
     ``confirm-default``, ``never-ask`` or ``offer-buttons``), ``ask`` (whether anyone is put a question), ``mode`` (how it is shown), ``buttons`` (how many choices, with a
-    pass that lets the AI default stand where there is a default) and ``reason``. ``decide`` is the same decision in the shape of Decide when to ask a person. Never raises."""
+    pass that lets the AI default stand where there is a default) and ``reason``. Never raises."""
 
     def choose(self, pending: Mapping[str, Any], person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]: ...

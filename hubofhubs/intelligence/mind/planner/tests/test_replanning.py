@@ -20,10 +20,3 @@ def test_the_planner_is_told_the_failed_pieces_and_the_short_ones_with_why_and_p
     planner = Planner()
     got = PlanAgainWhatFailed(planner).replan("do both", results=[{"piece": "a", "met": False}, {"piece": "b", "met": True}], short=[{"piece": "b2"}], reason="a failed")
     assert planner.calls == [{"failed_pieces": ["a", "b2"], "reason": "a failed"}] and [p["piece"] for p in got] == ["a", "b2"]
-
-
-def test_it_is_a_specialization_of_the_planner_and_plan_passes_through():
-    from hubofhubs.intelligence.mind.planner.interface import Planning
-    from hubofhubs.intelligence.mind.planner.interface import Replanning
-    planner = Planner()
-    assert issubclass(Replanning, Planning) and PlanAgainWhatFailed(planner).plan("x", unmet={"failed_pieces": ["q"]})[0]["piece"] == "q"

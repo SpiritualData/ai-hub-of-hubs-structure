@@ -24,7 +24,3 @@ class PlanAgainWhatFailed:
                target: Optional[Mapping[str, Any]] = None, guidance: Optional[Mapping[str, Any]] = None) -> Sequence[Mapping[str, Any]]:
         unmet = {"failed_pieces": [str(r.get("piece", "")) for r in failed_pieces(results)] + [str(p.get("piece", "")) for p in short], "reason": reason}
         return self.planner.plan(request, context=context, target=target, guidance=guidance, unmet=unmet)
-
-    def plan(self, request: str, context: Optional[Mapping[str, Any]] = None, target: Optional[Mapping[str, Any]] = None, guidance: Optional[Mapping[str, Any]] = None,
-             unmet: Optional[Mapping[str, Any]] = None) -> Sequence[Mapping[str, Any]]:
-        return self.planner.plan(request, context=context, target=target, guidance=guidance, unmet=unmet)

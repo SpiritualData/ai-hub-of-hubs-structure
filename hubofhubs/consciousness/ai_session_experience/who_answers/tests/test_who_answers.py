@@ -58,12 +58,6 @@ def test_a_standing_answer_the_representative_holds_settles_the_input_without_as
     assert (held["answerer"], held["way"], held["ask"]) == ("ai-representative", "never-ask", False)
 
 
-def test_it_decides_in_the_shape_of_deciding_when_to_ask_a_person():
-    arm = ByWhatOnlyAPersonHolds()
-    assert arm.decide(BY["who-r10"]["args"]["pending"]) == {"decision": "ask", "to": "human", "reason": "a credential only the person holds", "way": "only-a-person"}
-    assert arm.decide(BY["who-r21"]["args"]["pending"])["decision"] == "proceed"
-
-
 def test_consciousness_asks_the_representative_for_the_standing_answers_before_choosing():
     from hubofhubs.consciousness.flow import ConsciousnessComposition
 

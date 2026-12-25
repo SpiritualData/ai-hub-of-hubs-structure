@@ -38,6 +38,3 @@ class RiskThenJudgment:
         if (decided or {}).get("decision") == "proceed":
             return {"decision": "proceed", "refused": "", "decided": decided, "taken": steps}
         return {"decision": str((decided or {}).get("decision") or ""), "refused": "asked", "decided": decided, "taken": steps}
-
-    def decide(self, signal: Any, person: str = "", context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
-        return self.judgment.decide(signal, person, context)
