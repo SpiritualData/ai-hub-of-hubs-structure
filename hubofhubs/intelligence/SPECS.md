@@ -477,7 +477,7 @@
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=dc0d2082 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=8780dda9 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
 
 > Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 
@@ -542,7 +542,7 @@
 - [mind](mind/SPECS.md#mind) (The Mind)
 - [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker)
 
-**Interface name:** Reasoning;TurnSystem
+**Interface name:** Reasoning;TurnSystem;Host
 
 **Selected:** [mind](mind/SPECS.md#mind) (The Mind)
 
@@ -708,7 +708,7 @@
 
 ### Metric for Plan and respond to a request
 
-<!-- esoi-base: purpose=5b95d526 limitations=13fd8892 cascading_conditionals=7b435ca3 formula=0099c5fa cascading_conditionals_when=131027c0 solution_ids=1796ac8f measuring_solution_ids=554efb0d ideal_ids=38294d4e parent_metric_ids=991da9df -->
+<!-- esoi-base: purpose=bae29026 limitations=13fd8892 cascading_conditionals=7b435ca3 formula=0099c5fa cascading_conditionals_when=131027c0 solution_ids=1796ac8f measuring_solution_ids=554efb0d ideal_ids=38294d4e command=9e17ca57 parent_metric_ids=991da9df -->
 
 **Metric id:** metric-the-mind · **Measures:** [plan-and-respond-to-a-request](#plan-and-respond-to-a-request)
 
@@ -718,7 +718,7 @@
 >
 > - **measurement-harness** ([measurement-harness](../self/integrity/measuring_methods/SPECS.md#measurement-harness))
 
-**Purpose:** Answer quality per dollar and per second. Draft: no cases or runs exist yet. Cannot see: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
+**Purpose:** Answer quality per dollar and per second. Its cases are invented requests, replies and changes whose right verdict is known (evaluation/one_worker): whether a reply that the records contradict is sent back, one that they support is left alone, and a change nobody asked for is not made. A product measures whole requests on its own cases. Cannot see: Answer quality per dollar and per second can reward short, cheap answers when quality is judged loosely, and it does not see an answer that is right for the wrong reason.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
@@ -741,12 +741,14 @@
 **Ideal ids:**
 - [HI1](../SPECS.md#hi1) (The best option for each case is in use)
 
+**Command:** PYTHONPATH=. python evaluation/one_worker/try_it.py; PYTHONPATH=. python evaluation/one_worker/reply_cases.py 3; PYTHONPATH=. python evaluation/one_worker/asked_for_cases.py 5; PYTHONPATH=. python evaluation/one_worker/grounded_cases.py 5
+
 **Parent metric ids:**
 - [metric-the-intelligence](../SPECS.md#metric-for-turn-a-request-into-a-response)
 
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
-> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters, Command.
+> Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
 
 ### Metric for Prepare information for the Mind
 

@@ -8,7 +8,7 @@
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 implementations=dbd7acbd interface_name=c59127f1 selected=dbd7acbd adopts=fa06dc63 -->
+<!-- esoi-base: name=ac3abcb3 knowledge=dbd15477 implementations=dbd7acbd interface_name=c59127f1 selected=dbd7acbd adopts=fa06dc63 -->
 
 > Chosen now: [Compare Then Recommend](#understand-next-focuscompare_then_recommend) (it is the one selected).
 
@@ -24,6 +24,8 @@
 
 **Milestones:**
 
+**Knowledge:** Asking a fast model to read the whole list and put it in order, instead of comparing options two at a time, recommended worse (2026-12-24: 3 to 5 of 18 cases over three wordings, against 10 of 18 under the same judge). It favoured new ideas over what the person held, and once asked what must come first it put invented checks before real work. Make comparing faster by asking more of the small questions at the same time, not by asking fewer.
+
 **Implementations:**
 - [compare_then_recommend](#understand-next-focuscompare_then_recommend) (Compare Then Recommend)
 
@@ -35,7 +37,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Knowledge, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Metric ids, Authoritative metric id, Specializes.
+> Not filled in (add a line such as `**Out of scope:** text` to fill one): Out of scope, Tags, Parameters, Inputs, Outputs, Effects, Usage notes, Application question, Problem ids, Ideal ids, Metric ids, Authoritative metric id, Specializes.
 
 ## Implementations
 

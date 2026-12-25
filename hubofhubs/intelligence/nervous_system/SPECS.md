@@ -113,7 +113,7 @@
 
 ### signal-risks-before-risky-steps:ranked_report
 
-<!-- esoi-base: name=47080257 description=dc3a77fc advantages=31bdf9b3 disadvantages=ff88a7db artifacts=9791520c solution_id=e001f01b uses_solution_ids=a69048a0 -->
+<!-- esoi-base: name=47080257 description=dc3a77fc advantages=31bdf9b3 disadvantages=ee710ad7 artifacts=9791520c solution_id=e001f01b uses_solution_ids=a69048a0 -->
 
 **Name:** Ranked Risk Report
 
@@ -121,7 +121,7 @@
 
 **Advantages:** Shows the risk that matters most first, learns a person's priorities, and costs nothing extra when the reflex finds nothing.
 
-**Disadvantages:** Without a model it behaves as the consent gate does: an action the rules do not know is reported though nothing shows a risk, and a risk in no word is invisible. With a model it costs a call for each such step. On the 60 step digests of metric-nervous-system it passes 57 with a fast-tier model and 38 without (one run each, 24 December 2026); the cases served to build it. Not the selected arm: the earlier tiers of the metric have not passed.
+**Disadvantages:** Without a model it behaves as the consent gate does: an action the rules do not know is reported though nothing shows a risk, and a risk in no word is invisible. With a model (the variant ranked_report@detector=fast, the selected one) it costs one call for each step the rules cannot settle: a step that is not a plain read, or a read whose words name a risk; a plain read and a consent action cost none. On the 60 step digests of metric-nervous-system the variant passes 60 and the rules 38 (one run each, 24 December 2026). The sentences of the prompt about what is not a risk were written after reading false alarms on these cases, so 60 is an upper estimate until cases nobody has read are added.
 
 **Artifacts:**
 - [hubofhubs/intelligence/nervous_system/ranked_report.py](ranked_report.py)

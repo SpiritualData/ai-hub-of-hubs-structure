@@ -79,7 +79,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 ## Running experiments
 
-1. `exp-watch-model-releases` Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-08)
+1. `exp-watch-model-releases` Weekly watch of models on the public evaluations: Which models were newly released or newly ranked in the last 7 days on the public evaluations the tier metrics read, and does any change a tier's public stage? (reevaluate 2026-12-08; overdue after that day)
 
 ## Problems and ideals
 

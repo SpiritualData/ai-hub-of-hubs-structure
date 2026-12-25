@@ -38,7 +38,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 ## Running experiments
 
-1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08)
+1. `exp-watch-agent-harnesses` Weekly watch of agent hubs and harnesses: Which agent hubs, harnesses and orchestration frameworks were newly released or materially changed in the last 7 days, and is any worth comparing as an arm of delegated agent sessions? (reevaluate 2026-12-08; overdue after that day)
 
 ## Problems and ideals
 

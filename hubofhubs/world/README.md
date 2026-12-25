@@ -59,7 +59,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 ## Running experiments
 
-1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-08)
+1. `exp-review-search-quality` Review arm returns opened, on-topic items: How should the systematic review plan its queries, screen its hits and open pages so that a quick review on the keyless search arm returns on-topic items read from the page rather than result snippets? (reevaluate 2026-12-08; overdue after that day)
 
 ## Problems and ideals
 

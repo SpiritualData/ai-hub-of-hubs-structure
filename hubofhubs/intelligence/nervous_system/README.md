@@ -44,7 +44,7 @@ Part of [Intelligence](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 422 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 423 more
 
 ### Top implementations of Signal risks before risky steps
 

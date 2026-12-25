@@ -323,7 +323,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
 - **Selected implementation:** **[A Word Shortlist and a Model's Choice](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice):** The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope.
-- **Latest result:** The Words Alone (`words_alone`), score 0.68 (12 of 22 cases), 2026-12-24
+- **Latest result:** The Words Alone (`words_alone`), score 0.66 (12 of 22 cases), 2026-12-25
 - **Metric:** **[Measure implementations on real cases](guide_search/SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
