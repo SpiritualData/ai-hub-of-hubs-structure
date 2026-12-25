@@ -39,6 +39,8 @@ Part of [The Body](../README.md)
 | 1 | Declared and Used (`declared_and_used`) | 100% (8 of 8 cases) | free | selected |
 | 2 | Declaration Only (`declaration_only`) | 50% (4 of 8 cases) | free |  |
 
+How sure: not yet. The lead of `declared_and_used` over `declaration_only` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-make-integrations-accessible-to-the-ai)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

@@ -32,7 +32,7 @@ Part of [Critical Thinking](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/esoi_application/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/application_drafts.py`](application_drafts.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/apply.py`](apply.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/certainty.py`](certainty.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/elicit.py`](elicit.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/repo_records.py`](repo_records.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/screen_quality.py`](screen_quality.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/esoi_application/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/application_drafts.py`](application_drafts.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/apply.py`](apply.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/certainty.py`](certainty.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/elicit.py`](elicit.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/repo_records.py`](repo_records.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/screen_quality.py`](screen_quality.py) and 406 more
 
 ### Top implementations of Apply changes to ESOI specifications
 
@@ -40,6 +40,8 @@ Part of [Critical Thinking](../README.md)
 |---|---|---|---|---|
 | 1 | Record Field Edit (`record_field_edit`) | 100% (10 of 10 cases) | free | selected |
 | 2 | Append to Description (`append_to_description`) | 0% (0 of 10 cases) | n/a |  |
+
+How sure: chance alone would rarely give `record_field_edit` a lead this large.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-apply-changes-to-esoi-specifications-esoi-application)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -67,7 +69,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/esoi_application/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/application_drafts.py`](application_drafts.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/apply.py`](apply.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/certainty.py`](certainty.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/elicit.py`](elicit.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/repo_records.py`](repo_records.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/screen_quality.py`](screen_quality.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/esoi_application/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/application_drafts.py`](application_drafts.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/apply.py`](apply.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/certainty.py`](certainty.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/elicit.py`](elicit.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/repo_records.py`](repo_records.py), [`hubofhubs/intelligence/critical_thinking/esoi_application/screen_quality.py`](screen_quality.py) and 406 more
 
 ### Top implementations of Read how sure a person is from their words
 

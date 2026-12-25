@@ -48,6 +48,8 @@ Part of [AI Session Experience](../README.md)
 | 2 | Textual Session (full-screen terminal) (`textual_session`) | score 0.98 (58 of 58 cases) | free |  |
 | 3 | Polished Session (full-screen terminal with the settled screen rules) (`polished_session`) | score 0.96 (58 of 58 cases) | free |  |
 
+How sure: `live_session` and `polished_session`, `textual_session` are level.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 2 more compared; the full list is in the results log.

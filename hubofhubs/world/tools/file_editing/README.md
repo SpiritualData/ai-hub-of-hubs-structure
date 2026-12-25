@@ -41,6 +41,8 @@ Part of [The Tools](../README.md)
 | 2 | Exact String Replacement (Claude Edit Tool Format) (`str_replace`) | score 0.99 (30 of 30 cases) | $0.0003 | selected |
 | 3 | Unified Diff (Aider Format) (`udiff`) | score 0.99 (30 of 30 cases) | $0.0004 |  |
 
+How sure: not yet. The lead of `fast_edit` over `none`, `str_replace`, `udiff` could be chance, and more cases would settle it.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 2 more compared; the full list is in the results log.

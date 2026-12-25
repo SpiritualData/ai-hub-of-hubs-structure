@@ -37,6 +37,8 @@ Part of [Consciousness](../README.md)
 | 1 | Scoped Record Edit (`scoped_record_edit`) | 100% (19 of 19 cases) | free | selected |
 | 2 | Kept Note (`kept_note`) | 0% (0 of 19 cases) | n/a |  |
 
+How sure: chance alone would rarely give `scoped_record_edit` a lead this large.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-learn-from-feedback)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

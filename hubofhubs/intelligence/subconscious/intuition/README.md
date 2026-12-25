@@ -30,7 +30,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/intuition/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/intuition/anticipation_learner.py`](anticipation_learner.py), [`hubofhubs/intelligence/subconscious/intuition/co_taken.py`](co_taken.py), [`hubofhubs/intelligence/subconscious/intuition/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/intuition/nearest_cards.py`](nearest_cards.py), [`hubofhubs/intelligence/subconscious/intuition/similarity.py`](similarity.py), [`hubofhubs/intelligence/subconscious/intuition/tests/test_intuition.py`](tests/test_intuition.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/intuition/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/intuition/anticipation_learner.py`](anticipation_learner.py), [`hubofhubs/intelligence/subconscious/intuition/co_taken.py`](co_taken.py), [`hubofhubs/intelligence/subconscious/intuition/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/intuition/nearest_cards.py`](nearest_cards.py), [`hubofhubs/intelligence/subconscious/intuition/similarity.py`](similarity.py), [`hubofhubs/intelligence/subconscious/intuition/tests/test_intuition.py`](tests/test_intuition.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py) and 406 more
 
 ### Top implementations of Surface useful information unasked
 
@@ -38,6 +38,8 @@ Part of [The Subconscious](../README.md)
 |---|---|---|---|---|
 | 1 | What Was Taken for Similar Requests (`co_taken`) | 100% (20 of 20 cases) | free | selected |
 | 2 | Nearest Items by Wording (`nearest_cards`) | 50% (10 of 20 cases) | free |  |
+
+How sure: chance alone would rarely give `co_taken` a lead this large.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-surface-useful-information-unasked)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

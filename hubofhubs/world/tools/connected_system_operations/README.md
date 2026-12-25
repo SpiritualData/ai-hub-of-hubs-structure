@@ -73,6 +73,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | 2 | `drive_files` | score 0.92 (19 of 21 cases) | free |  |
 | 3 | MCP Server Reader (`mcp_server`) | score 0.92 (19 of 21 cases) | free |  |
 
+How sure: not yet. The lead of `chat_threads` over `drive_files`, `mcp_server`, `notion_pages` could be chance, and more cases would settle it.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 2 more compared; the full list is in the results log.

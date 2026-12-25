@@ -25,7 +25,7 @@ Part of [The Higher Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/guidance/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/guidance/guidance_provider.py`](guidance_provider.py), [`hubofhubs/intelligence/higher_mind/guidance/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/guidance/nudging.py`](nudging.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance.py`](tests/test_guidance.py), [`hubofhubs/intelligence/higher_mind/guidance/tests/test_guidance_ranking.py`](tests/test_guidance_ranking.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 406 more
 
 ### Top implementations of Guide toward longer-term outcomes
 
@@ -34,6 +34,8 @@ Part of [The Higher Mind](../README.md)
 | 1 | Rule Gate (`rule_gate`) | score 1.00 (24 of 24 cases) | free | selected |
 | 2 | Overlap Only (`overlap_only`) | score 0.59 (10 of 24 cases) | free |  |
 | 3 | Always Nudge (`always_nudge`) | score 0.47 (6 of 24 cases) | free |  |
+
+How sure: chance alone would rarely give `rule_gate` a lead this large.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-guide-toward-longer-term-outcomes)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

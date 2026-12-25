@@ -28,7 +28,7 @@ Part of [Signal risks before risky steps](../README.md)
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/structure_watch/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/structure_watch/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/structure_watch/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/structure_watch/session.py`](session.py), [`hubofhubs/intelligence/nervous_system/structure_watch/tests/test_structure_watch.py`](tests/test_structure_watch.py), [`hubofhubs/intelligence/nervous_system/structure_watch/watch.py`](watch.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/structure_watch/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/structure_watch/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/structure_watch/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/structure_watch/session.py`](session.py), [`hubofhubs/intelligence/nervous_system/structure_watch/tests/test_structure_watch.py`](tests/test_structure_watch.py), [`hubofhubs/intelligence/nervous_system/structure_watch/watch.py`](watch.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py) and 406 more
 
 ### Top implementations of Watch the structure
 
@@ -36,6 +36,8 @@ Part of [Signal risks before risky steps](../README.md)
 |---|---|---|---|---|
 | 1 | Best Tier Call (`best_tier_call`) | score 1.00 (18 of 18 cases) | free | selected |
 | 2 | Findings Only (`findings_only`) | score 0.81 (13 of 18 cases) | free |  |
+
+How sure: not yet. The lead of `best_tier_call` over `findings_only` could be chance, and more cases would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-watch-the-structure)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

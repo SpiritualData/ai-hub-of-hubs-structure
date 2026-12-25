@@ -15,7 +15,7 @@ Part of [Critical Thinking](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[second-reading](../../../self/integrity/measuring_methods/SPECS.md#second-reading)**
     - **[Measure likelihood calibration](../../../self/integrity/measuring_methods/SPECS.md#measure-likelihood-calibration)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](tests/test_forecast_choice.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](tests/test_forecast_choice.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 406 more
 
 ### Top implementations of Choose approaches by likelihood
 
@@ -23,6 +23,8 @@ Part of [Critical Thinking](../README.md)
 |---|---|---|---|---|
 | 1 | Forecast Choice (`forecast_choice`) | score 1.00 (11 of 11 cases) | free | selected |
 | 2 | First Named (`first_named`) | score 0.30 (0 of 11 cases) | n/a |  |
+
+How sure: chance alone would rarely give `forecast_choice` a lead this large.
 
 **How it is scored:** **[Check answers against labels](SPECS.md#metric-for-choose-approaches-by-likelihood)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

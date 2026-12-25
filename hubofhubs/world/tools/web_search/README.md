@@ -41,6 +41,8 @@ Part of [The Tools](../README.md)
 | 2 | SearXNG Metasearch (`searxng`) | 85% (34 of 40 cases) | 1.2 calls |  |
 | 3 | Gemini Grounding (`gemini`) | 80% (32 of 40 cases) | $0.0001 |  |
 
+How sure: not yet. The lead of `claude_login` over `gemini`, `searxng` could be chance, and more cases would settle it.
+
 1 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-search-the-web)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

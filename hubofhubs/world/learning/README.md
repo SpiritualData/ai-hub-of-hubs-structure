@@ -60,6 +60,8 @@ Part of [The World](../README.md)
 | 1 | Systematic Review (`systematic_review`) | 100% (30 of 30 cases) | free | selected |
 | 2 | Stale Areas and One Search (`registry_research`) | 3% (1 of 30 cases) | free |  |
 
+How sure: chance alone would rarely give `systematic_review` a lead this large.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-recommendations-current-learning)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

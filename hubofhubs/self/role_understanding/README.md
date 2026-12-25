@@ -34,6 +34,8 @@ Part of [The Self](../README.md)
 | 1 | Role Checked against the Part's Calls (`checked_role`) | score 1.00 (13 of 13 cases) | free | selected |
 | 2 | Role as the Record States It (`recorded_role`) | score 0.78 (9 of 13 cases) | free |  |
 
+How sure: not yet. The lead of `checked_role` over `recorded_role` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-define-each-parts-role)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

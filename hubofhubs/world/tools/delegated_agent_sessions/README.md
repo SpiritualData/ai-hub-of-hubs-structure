@@ -78,6 +78,8 @@ Part of [The Tools](../README.md)
 | 2 | Hub's Frame on the Model's Own Tool Loop, with Sub-Agents Scoped to Solutions (`solution_agents_native_runner@provider=anthropic,tier=fast`) | score 0.89 (8 of 9 cases) | $0.0067 |  |
 | 3 | Hub's Frame on the Model's Own Tool Loop (`native_tool_loop_runner@provider=anthropic,tier=fast`) | score 0.89 (8 of 9 cases) | $0.0045 | selected |
 
+How sure: not yet. The lead of `stream_json_goal_runner@provider=anthropic,tier=fast` over `native_tool_loop_runner@provider=anthropic,tier=fast`, `solution_agents_native_runner@provider=anthropic,tier=fast` could be chance, and more cases would settle it.
+
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 
 1 more compared; the full list is in the results log.

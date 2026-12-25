@@ -24,7 +24,7 @@ Part of [Critical Thinking](../README.md)
   - **Measured by:**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[outcome-observation](../../../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/problem_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/problem_context/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/problem_context/signals_first.py`](signals_first.py), [`hubofhubs/intelligence/critical_thinking/problem_context/tests/test_signals_first.py`](tests/test_signals_first.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/problem_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/problem_context/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/problem_context/signals_first.py`](signals_first.py), [`hubofhubs/intelligence/critical_thinking/problem_context/tests/test_signals_first.py`](tests/test_signals_first.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv) and 406 more
 
 ### Top implementations of Gather context for problems
 
@@ -32,6 +32,8 @@ Part of [Critical Thinking](../README.md)
 |---|---|---|---|---|
 | 1 | Signals First (`signals_first`) | score 1.00 (20 of 20 cases) | free | selected |
 | 2 | Support For What Is Named (`support_what_is_named`) | score 0.86 (16 of 20 cases) | free |  |
+
+How sure: not yet. The lead of `signals_first` over `support_what_is_named` could be chance, and more cases would settle it.
 
 **How it is scored:** **[Check answers against labels](SPECS.md#metric-for-gather-context-for-problems)**. Show the people who rely on an implementation's answers how well it does on cases it has not seen.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -32,7 +32,7 @@ Part of [Critical Thinking](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/response_quality/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/response_quality/citations.py`](citations.py), [`hubofhubs/intelligence/critical_thinking/response_quality/date_arithmetic.py`](date_arithmetic.py), [`hubofhubs/intelligence/critical_thinking/response_quality/em_dash_free.py`](em_dash_free.py), [`hubofhubs/intelligence/critical_thinking/response_quality/evidence_check.py`](evidence_check.py), [`hubofhubs/intelligence/critical_thinking/response_quality/figure_grounding.py`](figure_grounding.py), [`hubofhubs/intelligence/critical_thinking/response_quality/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py`](levelled_rating.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/response_quality/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/response_quality/citations.py`](citations.py), [`hubofhubs/intelligence/critical_thinking/response_quality/date_arithmetic.py`](date_arithmetic.py), [`hubofhubs/intelligence/critical_thinking/response_quality/em_dash_free.py`](em_dash_free.py), [`hubofhubs/intelligence/critical_thinking/response_quality/evidence_check.py`](evidence_check.py), [`hubofhubs/intelligence/critical_thinking/response_quality/figure_grounding.py`](figure_grounding.py), [`hubofhubs/intelligence/critical_thinking/response_quality/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/response_quality/levelled_rating.py`](levelled_rating.py) and 406 more
 
 ### Top implementations of Judge response quality
 
@@ -41,6 +41,8 @@ Part of [Critical Thinking](../README.md)
 | 1 | Day Counts That Match the Calendar (`date_arithmetic`) | score 1.00 (15 of 15 cases) | free |  |
 | 2 | No Em Dash (`em_dash_free`) | score 1.00 (15 of 15 cases) | free |  |
 | 3 | Links Held to Their Evidence (`evidence_check`) | score 1.00 (15 of 15 cases) | free | selected |
+
+How sure: `date_arithmetic` and `em_dash_free`, `evidence_check`, `grounded_figures` are level.
 
 The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
 

@@ -26,7 +26,7 @@ Part of [The Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/mind/kept_path/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/kept_path/continuing.py`](continuing.py), [`hubofhubs/intelligence/mind/kept_path/interface.py`](interface.py), [`hubofhubs/intelligence/mind/kept_path/stores.py`](stores.py), [`hubofhubs/intelligence/mind/kept_path/tests/test_kept_path.py`](tests/test_kept_path.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/mind/kept_path/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/kept_path/continuing.py`](continuing.py), [`hubofhubs/intelligence/mind/kept_path/interface.py`](interface.py), [`hubofhubs/intelligence/mind/kept_path/stores.py`](stores.py), [`hubofhubs/intelligence/mind/kept_path/tests/test_kept_path.py`](tests/test_kept_path.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 406 more
 
 ### Top implementations of Continue a path from kept outputs
 
@@ -34,6 +34,8 @@ Part of [The Mind](../README.md)
 |---|---|---|---|---|
 | 1 | Outputs Kept by What Fed Them (`kept_by_digest`) | score 1.00 (30 of 30 cases) | free | selected |
 | 2 | Start Over with the Answers (`start_over`) | score 0.30 (0 of 30 cases) | n/a |  |
+
+How sure: chance alone would rarely give `kept_by_digest` a lead this large.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-continue-a-path-from-kept-outputs)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

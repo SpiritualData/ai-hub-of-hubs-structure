@@ -28,7 +28,7 @@ Part of [Critical Thinking](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/critical_thinking/goal_completion/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/critical_data.py`](critical_data.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/done_evidence.py`](done_evidence.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/goal_completion.py`](goal_completion.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/requested_figures.py`](requested_figures.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/said_done.py`](said_done.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/sections_that_answer.py`](sections_that_answer.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/goal_completion/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/critical_data.py`](critical_data.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/done_evidence.py`](done_evidence.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/goal_completion.py`](goal_completion.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/requested_figures.py`](requested_figures.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/said_done.py`](said_done.py), [`hubofhubs/intelligence/critical_thinking/goal_completion/sections_that_answer.py`](sections_that_answer.py) and 406 more
 
 ### Top implementations of Check goal completion
 
@@ -37,6 +37,8 @@ Part of [Critical Thinking](../README.md)
 | 1 | Independent Review, Then the Stop Rule (`independent_review`) | score 1.00 (92 of 92 cases) | free | selected |
 | 2 | Pragmatic Stop Rule (`pragmatic_stop`) | score 0.98 (90 of 92 cases) | free |  |
 | 3 | Evidence Standard (`evidence_standard`) | score 0.71 (54 of 92 cases) | free |  |
+
+How sure: not yet. The lead of `independent_review` over `pragmatic_stop` could be chance, and more cases would settle it.
 
 1 more compared; the full list is in the results log.
 

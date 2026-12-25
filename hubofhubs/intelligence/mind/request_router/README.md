@@ -8,7 +8,7 @@ Part of [The Mind](../README.md)
 
 ## [Route a request](README.md) ([`route-a-request`](SPECS.md#route-a-request))
 
-**Approach:** Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
+**Approach:** Decide the route once, from the request and what the Mind can see; never let several judges decide it in turn, and never guess when no arm can decide.
 
 **Out of scope:** Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 
@@ -27,7 +27,7 @@ Part of [The Mind](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[parent-confirmation](../../../self/integrity/measuring_methods/SPECS.md#parent-confirmation)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/mind/request_router/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/request_router/interface.py`](interface.py), [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py), [`hubofhubs/intelligence/mind/request_router/tests/test_request_router.py`](tests/test_request_router.py), [`hubofhubs/intelligence/mind/request_router/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/mind/request_router/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/request_router/interface.py`](interface.py), [`hubofhubs/intelligence/mind/request_router/routing.py`](routing.py), [`hubofhubs/intelligence/mind/request_router/tests/test_request_router.py`](tests/test_request_router.py), [`hubofhubs/intelligence/mind/request_router/words.py`](words.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 406 more
 
 ### Top implementations of Route a request
 
@@ -36,6 +36,8 @@ Part of [The Mind](../README.md)
 | 1 | One Cheap Classifier Call (`single_classifier`) | 100% (57 of 57 cases) | $0.0000 | selected |
 | 2 | Always Information (`majority_floor`) | 28% (16 of 57 cases) | free |  |
 | 3 | Route Read Off the Plan (`plan_derived`) | 28% (16 of 57 cases) | free |  |
+
+How sure: chance alone would rarely give `single_classifier` a lead this large.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-route-a-request)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
@@ -47,8 +49,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 | **[One Cheap Classifier Call](SPECS.md#route-a-requestsingle_classifier)** | `route-a-request:single_classifier` | One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises. | [`routing.py`](routing.py) | selected | [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path) |
 | **[Route Read Off the Plan](SPECS.md#route-a-requestplan_derived)** | `route-a-request:plan_derived` | The route is read off the plan the Planner already made: a plan that needs more from the person is clarify, a text deliverable is draft, a plan with a worker that changes something is act, any other plan is information. | [`routing.py`](routing.py) |  | [Plan a request into pieces](../planner/README.md) |
 | **[Always Information](SPECS.md#route-a-requestmajority_floor)** | `route-a-request:majority_floor` | Says information for every request. | [`routing.py`](routing.py) |  | none |
-| **[One call with the nearest labelled requests](SPECS.md#route-a-requestexamples_classifier)** | `route-a-request:examples_classifier` | One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the labelled requests nearest in meaning (recalled by embedding through Example Matching's embedded search); the path is decided once and no other judge decides it after. | [`routing.py`](routing.py) |  | none |
-| **[Vote of the nearest labelled requests](SPECS.md#route-a-requestnearest_vote)** | `route-a-request:nearest_vote` | No model call: the paths of the labelled requests nearest in meaning vote, each by its closeness. | [`routing.py`](routing.py) |  | none |
+| **[One call with the nearest labelled requests](SPECS.md#route-a-requestexamples_classifier)** | `route-a-request:examples_classifier` | One cheap model call chooses the path from the request, where it came from, the message before it, the table of paths and the labelled requests nearest in meaning (recalled by embedding through Example Matching's embedded search); the path is decided once and no other judge decides it after. | no code yet |  | none |
+| **[Vote of the nearest labelled requests](SPECS.md#route-a-requestnearest_vote)** | `route-a-request:nearest_vote` | No model call: the paths of the labelled requests nearest in meaning vote, each by its closeness. | no code yet |  | none |
 
 ## Metrics
 

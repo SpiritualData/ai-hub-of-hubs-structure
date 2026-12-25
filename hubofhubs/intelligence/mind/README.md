@@ -16,6 +16,16 @@ This sub-intent is an implementation of the solution `plan-and-respond-to-a-requ
 
 **Artifacts:** [hubofhubs/intelligence/mind/flow.py](flow.py)
 
+## Already decided
+
+These hold until whoever decided changes them (`esoi override`). Don't start on what was ruled out: ask them first.
+
+- **[Plan a request into pieces](planner/README.md):** In use: Split and Route by Cues, chosen by its results
+  - Ruled out: Plan by a Model, because: Its code went with the older request path: nothing selected it or imported it. Last commit that holds it: c8d16086
+- **[Route a request](request_router/README.md):** In use: One Cheap Classifier Call, chosen by its results
+  - Ruled out: One call with the nearest labelled requests, because: Its code went with the older request path, the only caller; the hub selects single_classifier and the request flow routes no request. Last commit that holds it: c8d16086
+  - Ruled out: Vote of the nearest labelled requests, because: The free floor of examples_classifier, whose code went with the older request path. Last commit that holds it: c8d16086
+
 ## How the solutions fit together
 
 Context Intake takes in what was prepared for a request and what the workers brought back, as one view. Resolve a Reference ties each phrase the prepared context lists (a person's name, a goal's title) to the one candidate it names, and abstains when it does not clearly name exactly one, so nothing acts on a guess. Planner breaks the request into pieces, each with the sub-goal it must meet. Route a Request reads what the plan asks of the system (to tell something, to change something, to write a text, or not yet understood), and a request that needs clarifying passes nothing on. For each piece, Gate a Piece before it is handed on applies the Nervous System's risk signal for the kind of step the piece's own solution declares, and then Judgment Calls' decision for the person whether to proceed or ask; a piece it does not let through is not passed on. After an attempt that fell short, Replan the Pieces that Did Not Deliver reads from the last results which pieces failed and gives the Planner those, so Plan a Request into Pieces plans only them again. Delegation passes each allowed piece to the worker its category names, only when a worker is needed, with the Representative's authority and the done-standard of the sub-goal. A piece that changes a project's code can be handed on through Change a Project's Code, which takes the done-standard from that project's own records, tells the worker before it writes and sends the work back while something is missing. Response Writer writes the plan, request or communication from the results, to the quality profile. Continue a path from kept outputs uses Limit confirmations along a path when work made of several steps stops for a person, and goes on with their answers without running again what did not change.
@@ -205,7 +215,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 
-**Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
+**Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request, not in what they return.
 
 **Out of scope:** Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
 
@@ -277,7 +287,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Purpose:** Understand what a request asks for before the system answers, acts or writes, in one place.
 
-**Approach:** Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
+**Approach:** Decide the route once, from the request and what the Mind can see; never let several judges decide it in turn, and never guess when no arm can decide.
 
 **Out of scope:** Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 

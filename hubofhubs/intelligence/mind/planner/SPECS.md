@@ -8,17 +8,18 @@
 
 ### plan-a-request-into-pieces
 
-<!-- esoi-base: name=e9bde20f approach=e358c8bf purpose=fcaebb2b description=74e28510 out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 knowledge=e2086c7d parameters=903ea500 inputs=0687626c outputs=db38500b effects=a05c2e34 usage_notes=43b3db72 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 milestones_sentence=55ba183b -->
+<!-- esoi-base: name=e9bde20f approach=a77f3bb9 purpose=fcaebb2b description=0b0310e3 out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 knowledge=e2086c7d parameters=903ea500 inputs=0687626c outputs=db38500b effects=a05c2e34 usage_notes=43b3db72 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 milestones_sentence=55ba183b -->
 
 > Chosen now: [Split and Route by Cues](#plan-a-request-into-piecescue_router) (it is the one selected and it leads the metric, 67 of 105 cases).
+> - Ruled out: Plan by a Model, because: Its code went with the older request path: nothing selected it or imported it. Last commit that holds it: c8d16086
 
 **Name:** Plan a request into pieces
 
-**Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
+**Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request, not in what they return.
 
 **Purpose:** Turn a request into pieces that can be done and checked, each with the worker category that fits it, and replan from what failed.
 
-**Description:** Breaks a request into pieces, each with the sub-goal it must meet and the worker category that fits it; on a replan it plans again only what failed. The arms are a rule router that reads the words of the request, a single-piece baseline and a model planner.
+**Description:** Breaks a request into pieces, each with the sub-goal it must meet and the worker category that fits it; on a replan it plans again only what failed. The arms are a rule router that reads the words of the request and a single-piece baseline.
 
 **Out of scope:** Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
 
@@ -149,7 +150,7 @@
 
 **Solution id:** [plan-a-request-into-pieces](#plan-a-request-into-pieces) (Plan a request into pieces)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Archived.
 
 ### plan-a-request-into-pieces:one_piece
 
@@ -168,11 +169,11 @@
 
 **Solution id:** [plan-a-request-into-pieces](#plan-a-request-into-pieces) (Plan a request into pieces)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Archived.
 
 ### plan-a-request-into-pieces:model_planner
 
-<!-- esoi-base: name=e7ee959d description=9f128e82 advantages=44db6161 disadvantages=304db99f artifacts=9e18dd44 solution_id=52ff1c49 uses_solution_ids=b6c95c58 -->
+<!-- esoi-base: name=e7ee959d description=9f128e82 advantages=44db6161 disadvantages=304db99f solution_id=52ff1c49 uses_solution_ids=b6c95c58 archived=0bb454b5 -->
 
 **Name:** Plan by a Model
 
@@ -182,15 +183,14 @@
 
 **Disadvantages:** Costs a model call and some seconds per request, and its plan can only be as good as the model; it has no recorded run on the planner cases yet.
 
-**Artifacts:**
-- [hubofhubs/intelligence/mind/planner/model_planner.py](model_planner.py)
-
 **Solution id:** [plan-a-request-into-pieces](#plan-a-request-into-pieces) (Plan a request into pieces)
 
 **Uses solution ids:**
 - [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+**Archived:** 2026-12-25: retired; Its code went with the older request path: nothing selected it or imported it. Last commit that holds it: c8d16086.
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
 
 ### replan-the-pieces-that-did-not-deliver:plan_again_what_failed
 
@@ -212,7 +212,7 @@
 **Uses solution ids:**
 - [plan-a-request-into-pieces](#plan-a-request-into-pieces) (Plan a request into pieces)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Archived.
 
 ## Metrics
 

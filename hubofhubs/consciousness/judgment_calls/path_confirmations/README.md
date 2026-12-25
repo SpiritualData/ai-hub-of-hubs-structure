@@ -39,6 +39,8 @@ Part of [Decide when to ask a person](../README.md)
 | 2 | One Question at a Time (`one_by_one`) | score 0.50 (35 of 40 cases) | free |  |
 | 3 | Never Ask (`never_ask`) | score 0.37 (23 of 40 cases) | free |  |
 
+How sure: not yet. The lead of `batched_and_learned` over `one_by_one` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-limit-confirmations-along-a-path)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

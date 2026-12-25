@@ -39,6 +39,8 @@ Part of [The Tools](../README.md)
 | 1 | Bubblewrap Wrapper (`bubblewrap_wrapper`) | 100% (11 of 11 cases) | free | selected |
 | 2 | Refusal Floor Alone (`refusal_floor`) | 82% (9 of 11 cases) | free |  |
 
+How sure: not yet. The lead of `bubblewrap_wrapper` over `refusal_floor` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-commands-safely)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

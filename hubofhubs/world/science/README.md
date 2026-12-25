@@ -12,6 +12,8 @@ Part of [The World](../README.md)
 | 2 | Semantic and Web Paper Search (`openalex_semantic_and_web`) | score 0.51 (49 of 150 cases) | $0.0003 |  |
 | 3 | Web Research (`web_research`) | score 0.37 (18 of 150 cases) | $0.0007 |  |
 
+How sure: not yet. The lead of `openalex_semantic` over `openalex`, `openalex_keywords`, `openalex_keywords_model` could be chance, and more cases would settle it.
+
 3 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](../SPECS.md#metric-for-bring-in-public-science)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

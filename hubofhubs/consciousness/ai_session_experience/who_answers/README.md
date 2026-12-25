@@ -35,6 +35,8 @@ Part of [AI Session Experience](../README.md)
 | 1 | By What Only a Person Holds (`by_what_only_a_person_holds`) | score 0.99 (40 of 40 cases) | free | selected |
 | 2 | Ask Every Person (`ask_every_person`) | score 0.42 (7 of 40 cases) | free |  |
 
+How sure: chance alone would rarely give `by_what_only_a_person_holds` a lead this large.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-who-answers-a-pending-input)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

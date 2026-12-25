@@ -60,17 +60,19 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=b6ce87c2 approach=e81c99f1 purpose=9e28e3e1 description=4e01832e out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
+<!-- esoi-base: name=b6ce87c2 approach=8e7af490 purpose=9e28e3e1 description=37bea989 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
 
 > Chosen now: [One Cheap Classifier Call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
+> - Ruled out: One call with the nearest labelled requests, because: Its code went with the older request path, the only caller; the hub selects single_classifier and the request flow routes no request. Last commit that holds it: c8d16086
+> - Ruled out: Vote of the nearest labelled requests, because: The free floor of examples_classifier, whose code went with the older request path. Last commit that holds it: c8d16086
 
 **Name:** Route a request
 
-**Approach:** Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
+**Approach:** Decide the route once, from the request and what the Mind can see; never let several judges decide it in turn, and never guess when no arm can decide.
 
 **Purpose:** Understand what a request asks for before the system answers, acts or writes, in one place.
 
-**Description:** Decides once which way a request is served: the cheapest path that fully serves it (no action, a direct reply, one practiced operation, a read of the person's own data, the product's documentation, a web search, an external environment, one question first, or a decline), and from it the coarse route (information, act, draft or clarify). The arms are one cheap classifier call, the route read off the plan the Planner made, labelled requests of the same kind recalled by Example Matching, and an always-information floor.
+**Description:** Decides once what a request asks of the system: to be told something, something done or changed, text written and handed back in the reply, or not yet understood (information, act, draft or clarify). The arms are one cheap classifier call, the route read off the plan the Planner made, and an always-information floor.
 
 **Out of scope:** Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 
@@ -147,7 +149,7 @@
 **Uses solution ids:**
 - [send-model-calls-through-one-path](../../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Archived.
 
 ### route-a-request:plan_derived
 
@@ -169,7 +171,7 @@
 **Uses solution ids:**
 - [plan-a-request-into-pieces](../planner/SPECS.md#plan-a-request-into-pieces) (Plan a request into pieces)
 
-> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Archived.
 
 ### route-a-request:majority_floor
 
@@ -188,11 +190,11 @@
 
 **Solution id:** [route-a-request](#route-a-request) (Route a request)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Archived.
 
 ### route-a-request:examples_classifier
 
-<!-- esoi-base: name=f4c11251 description=561647a9 advantages=1c7e7b94 disadvantages=24c0d501 artifacts=11448619 solution_id=961e9dfe -->
+<!-- esoi-base: name=f4c11251 description=561647a9 advantages=1c7e7b94 disadvantages=24c0d501 solution_id=961e9dfe archived=bd980efd -->
 
 **Name [human]:** One call with the nearest labelled requests
 
@@ -202,16 +204,15 @@
 
 **Disadvantages [human]:** Needs a labelled request set the consumer supplies and an embedder; the labels are one reader's judgment.
 
-**Artifacts:**
-- [hubofhubs/intelligence/mind/request_router/routing.py](routing.py)
-
 **Solution id:** [route-a-request](#route-a-request) (Route a request)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Archived:** 2026-12-25: retired; Its code went with the older request path, the only caller; the hub selects single_classifier and the request flow routes no request. Last commit that holds it: c8d16086.
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
 
 ### route-a-request:nearest_vote
 
-<!-- esoi-base: name=a8bfed66 description=6ea83b3b advantages=99319b28 disadvantages=edc270cf artifacts=11448619 solution_id=961e9dfe -->
+<!-- esoi-base: name=a8bfed66 description=6ea83b3b advantages=99319b28 disadvantages=edc270cf solution_id=961e9dfe archived=0d167146 -->
 
 **Name [human]:** Vote of the nearest labelled requests
 
@@ -221,12 +222,11 @@
 
 **Disadvantages [human]:** Cannot tell two requests apart that are close in meaning but differ in what they ask; weaker where a path has few examples.
 
-**Artifacts:**
-- [hubofhubs/intelligence/mind/request_router/routing.py](routing.py)
-
 **Solution id:** [route-a-request](#route-a-request) (Route a request)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Archived:** 2026-12-25: retired; The free floor of examples_classifier, whose code went with the older request path. Last commit that holds it: c8d16086.
+
+> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Uses solution ids, Sub intent.
 
 ## Metrics
 

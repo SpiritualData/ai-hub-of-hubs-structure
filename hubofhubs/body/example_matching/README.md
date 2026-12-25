@@ -36,6 +36,8 @@ Part of [The Body](../README.md)
 | 2 | Plain and Masked Rankings Fused (`fused_masked_examples`) | 96% (92 of 96 cases) | 2.2 calls |  |
 | 3 | Nearest Example over Masked Requests (`masked_examples`) | 96% (92 of 96 cases) | 1.1 calls |  |
 
+How sure: not yet. The lead of `voted_examples` over `fused_masked_examples`, `masked_examples`, `nearest_example` could be chance, and more cases would settle it.
+
 2 more compared; the full list is in the results log.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-match-requests-to-labeled-examples)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

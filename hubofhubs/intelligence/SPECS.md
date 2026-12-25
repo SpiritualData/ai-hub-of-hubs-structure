@@ -477,7 +477,7 @@
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=8780dda9 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=49c951e5 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
 
 > Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 
@@ -542,7 +542,7 @@
 - [mind](mind/SPECS.md#mind) (The Mind)
 - [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker)
 
-**Interface name:** Reasoning;TurnSystem;Host
+**Interface name:** Reasoning;Host
 
 **Selected:** [mind](mind/SPECS.md#mind) (The Mind)
 

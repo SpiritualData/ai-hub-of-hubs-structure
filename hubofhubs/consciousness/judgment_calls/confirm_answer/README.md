@@ -37,6 +37,8 @@ Part of [Decide when to ask a person](../README.md)
 | 2 | Ask About Every Answer (`ask_every_answer`) | score 0.99 (480 of 480 cases) | free |  |
 | 3 | One Certainty Line (`certainty_line`) | score 0.98 (472 of 480 cases) | free |  |
 
+How sure: not yet. The lead of `expected_loss` over `ask_every_answer` could be chance, and more cases would settle it.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-confirm-or-proceed-on-an-ai-answer)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

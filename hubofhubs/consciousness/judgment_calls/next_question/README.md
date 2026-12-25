@@ -38,6 +38,8 @@ Part of [Decide when to ask a person](../README.md)
 | 2 | The Most Important, Always (`most_important_always`) | score 0.52 (9 of 40 cases) | free |  |
 | 3 | First Come, First Asked (`oldest_first`) | score 0.47 (8 of 40 cases) | free |  |
 
+How sure: chance alone would rarely give `worth_less_the_interruption` a lead this large.
+
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 

@@ -26,7 +26,7 @@ Part of [Provide local file context](../README.md)
     - **[reference-set-check](../../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/choice.py`](choice.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/evidence_ranked.py`](evidence_ranked.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/judgment.py`](judgment.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/markers.py`](markers.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/model_pick.py`](model_pick.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/named_folders.py`](named_folders.py) and 423 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/choice.py`](choice.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/evidence_ranked.py`](evidence_ranked.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/judgment.py`](judgment.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/markers.py`](markers.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/model_pick.py`](model_pick.py), [`hubofhubs/intelligence/subconscious/local_file_context/folder_view/named_folders.py`](named_folders.py) and 406 more
 
 ### Top implementations of Choose folder files to show first
 
@@ -35,6 +35,8 @@ Part of [Provide local file context](../README.md)
 | 1 | Folders Judged by Evidence, Files Ranked by What the Work Points at (`evidence_ranked`) | score 0.98 (39 of 41 cases) | free | selected |
 | 2 | Evidence Candidates, Then One Cheap Model Call (`model_pick`) | 97% (32 of 33 cases) | 0.5 calls |  |
 | 3 | Names, Whole Folder, Shared Words (the harness as it was) (`ported_baseline`) | score 0.70 (7 of 41 cases) | free |  |
+
+How sure: not yet. The lead of `evidence_ranked` over `model_pick` could be chance, and more cases would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-choose-folder-files-to-show-first)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -28,7 +28,7 @@ Part of [The Higher Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/higher_mind/long_term_memory/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/recall.py`](recall.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/tests/test_recall.py`](tests/test_recall.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv) and 423 more
+- Implemented by: [`hubofhubs/intelligence/higher_mind/long_term_memory/__init__.py`](__init__.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/interface.py`](interface.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/recall.py`](recall.py), [`hubofhubs/intelligence/higher_mind/long_term_memory/tests/test_recall.py`](tests/test_recall.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv) and 406 more
 
 ### Top implementations of Remember across requests
 
@@ -37,6 +37,8 @@ Part of [The Higher Mind](../README.md)
 | 1 | File Recall (`file_recall`) | score 0.97 (24 of 25 cases) | free | selected |
 | 2 | Card Store Recall (`card_store_recall`) | score 0.94 (23 of 25 cases) | free |  |
 | 3 | Recent Window (`recent_window`) | score 0.78 (17 of 25 cases) | free |  |
+
+How sure: not yet. The lead of `file_recall` over `card_store_recall`, `recent_window` could be chance, and more cases would settle it.
 
 **How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-remember-across-requests)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.

@@ -147,7 +147,6 @@ at the repository root.
 | Operate connected systems, One-Call MCP Write (`operate-connected-systems:mcp_operations`) | none | none | `mcp` via extra `mcp` | none | no |
 | Pass requests through every relevant solution, Network Passes (`pass-requests-through-every-relevant-solution:network_passes`) | none | none | none | none | no |
 | Plan a request into pieces, Split and Route by Cues (`plan-a-request-into-pieces:cue_router`) | none | none | none | none | no |
-| Plan a request into pieces, Plan by a Model (`plan-a-request-into-pieces:model_planner`) | none | none | none | none | no |
 | Plan a request into pieces, One Piece, No Worker (`plan-a-request-into-pieces:one_piece`) | none | none | none | none | no |
 | Plan and respond to a request, The Mind (`plan-and-respond-to-a-request:mind`) | none | none | none | none | no |
 | Prepare information for the Mind, The Subconscious (`prepare-information-for-the-mind:subconscious`) | none | none | none | none | no |
@@ -229,9 +228,7 @@ at the repository root.
 | Retrieve context within a token budget, Model Reranker (`retrieve-context-within-a-token-budget:llm_rerank`) | none | none | `fastembed` via extra `retrieval`<br>`numpy` via extra `retrieval`<br>`sklearn` via extra `retrieval` | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional) | no |
 | Retrieve context within a token budget, Latent Semantic Index (`retrieve-context-within-a-token-budget:lsi`) | none | none | `sklearn` via extra `retrieval` | none | no |
 | Retrieve context within a token budget, Semantic Card Retrieval (`retrieve-context-within-a-token-budget:vector`) | none | Voyage AI (`VOYAGE_API_KEY`) (optional) | `qdrant_client` via extra `qdrant` (optional)<br>`fastembed` via extra `qdrant` (optional)<br>`voyageai` via extra `voyage` (optional) | download BAAI/bge-small-en-v1.5 (fastembed, ONNX), 67 MB (optional)<br>service Qdrant (`QDRANT_URL`, default http://localhost:6333) (optional) | no |
-| Route a request, One call with the nearest labelled requests (`route-a-request:examples_classifier`) | none | none | none | none | no |
 | Route a request, Always Information (`route-a-request:majority_floor`) | none | none | none | none | no |
-| Route a request, Vote of the nearest labelled requests (`route-a-request:nearest_vote`) | none | none | none | none | no |
 | Route a request, Route Read Off the Plan (`route-a-request:plan_derived`) | none | none | none | none | no |
 | Route a request, One Cheap Classifier Call (`route-a-request:single_classifier`) | none | none | none | none | no |
 | Run an AI session in a terminal, ACP Client Session (an existing agent terminal draws the hub) (`run-an-ai-session-in-a-terminal:acp_client_session`) | none | none | `acp` via extra `acp` | program `toad` | no |
