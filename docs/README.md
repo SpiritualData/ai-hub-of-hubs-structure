@@ -45,6 +45,7 @@ The pages are in four folders by what they are for. Start with the tutorial.
 - [Working with the AI while it works](explanation/working-with-the-ai-while-it-works.md)
 - [The format a model is trained on](explanation/the-format-a-model-is-trained-on.md)
 - [Where each part of the hub lives](explanation/layout-of-the-hub.md)
+- [How each part of the hub relates to ESOI](explanation/how-each-part-relates-to-esoi.md) (the target)
 - [Muscle Memory and its analogy](explanation/muscle-memory-and-its-analogy.md)
 - [Neural Pathways and its analogy](explanation/neural-pathways-and-its-analogy.md)
 
