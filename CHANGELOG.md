@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A question that names no other place is answered from where the person is; what only another place's records hold is not told, and the person is asked which place they mean. When something can't be done, the offer made instead is an operation in the record where such things are kept.
 - A change made after something was read (a total, a state, a day) is answered in a written reply. Its receipt alone is the reply only when the reads before it were declared to find which record is meant (`Operation(finds=True)`): "add up my costs, and if I am over, add a goal" was answered with the goal and not the sum.
 - When two records differ on what a person asks, the one worker gives both, says that they differ and which one it would go by.
 - Signal risks before risky steps runs `ranked_report@detector=fast`: the fast tier's model reads each step the rules cannot settle (not a plain read, or a read whose words name a risk), and the rules answer when there is no model. The report says which read the step (`read_by`) and how long it took (`seconds`).
