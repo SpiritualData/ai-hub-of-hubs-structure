@@ -255,6 +255,32 @@ OPEN_WORD = """
 "{word}" does not say what is to be done with the thing. Unless words said earlier settle it, give "question": which one they want of the ways to end it that can be carried out here, each named as your rules name it, and no other."""
 
 
+#: Asked beside the reads of a turn that has a conversation before it: a writer busy with the answer passed over an instruction given two messages earlier.
+FORM_PROMPT = """What was said so far between a person and their assistant, oldest first:
+
+{conversation}
+
+The person's newest message: {message}
+
+Did the person say how the assistant's replies are to be, or not to be (only the number, no lists, shorter, in Spanish, no advice)? An instruction or a dislike they told counts for every reply after it, until they take it back. What they asked of one answer or one text only ("just the number: how many ...?", "make the email shorter") does not count, nor does one the newest message sets aside.
+Reply with JSON only: {{"words": "<their words that ask for it, copied exactly from what was said so far; empty when there are none>", "taken_back": "<their later words, there or in the newest message, that take it back or set it aside, copied; empty when there are none>"}}"""
+FORM_CHARS = 8000
+HELD_FORM = """
+
+EARLIER IN THIS CONVERSATION THEY SAID HOW REPLIES ARE TO BE: "{words}". It holds for this one: after your line of JSON the reply is of that form and holds nothing it leaves out (asked for only the number, it is the number and no other word)."""
+
+
+def form_asked_for(ask: Callable[[str], str], *, message: str, conversation: str) -> str:
+    """The person's words from the conversation that say how every reply is to be, copied (code checks that they stand there), or ""."""
+    before = str(conversation or "").strip()[-FORM_CHARS:]
+    if not before:
+        return ""
+    raw = str(ask(FORM_PROMPT.format(conversation=before, message=str(message or "").strip())) or "")
+    head = json_of(raw[raw.find("{"):]) if "{" in raw else None
+    words = str(head.get("words") or "").strip() if isinstance(head, dict) and not str(head.get("taken_back") or "").strip() else ""
+    return words if stands_in(words, plain_words(before)) else ""
+
+
 def sentences(text: Any) -> List[str]:
     return [s for s in SENTENCE_END.split(str(text or "").strip()) if s.strip()]
 
@@ -472,15 +498,16 @@ def clock_note(message: str, today: str) -> str:
 
 
 def answer_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False) -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False, asked_form: str = "") -> MaterialAnswer:
     """One writing call over ``material`` (what was already held and what was just read). ``rules``: the consumer's voice and standards. ``path``: the short path taken
     (``short_path_of``). ``asks``: the kind of judgment asked for, from the read choice (``JUDGED_KINDS``), or "".
     ``check``: a prompt to text on a fast model, for the second reading (``faults_in``) of what was written; without it only the form is checked.
     ``opened``: see ``broken_form``. ``open_word``: their word that fits several things to do (the router's ``open``): only a question that names those is a reply, unless something said settles it.
     ``may_change``: a judgment made apart says the message is not answered by reading alone; the writer then names what is to be changed, and such an answer is not enough.
+    ``asked_form``: their words that say how every reply of this conversation is to be (``form_asked_for``).
     ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
     asked = dict(message=message, material=material, rules=rules, model=model, today=today, conversation=conversation, path=path, asks=asks, all_read=all_read, check=check,
-                 open_word=open_word, opened=opened, may_change=may_change)
+                 open_word=open_word, opened=opened, may_change=may_change, asked_form=asked_form)
     if asks != "behind" or check is None:
         return written_from_material(provider, **asked)
     with ScopedThreadPoolExecutor(max_workers=1) as pool:
@@ -492,7 +519,7 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
 
 
 def written_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
-                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False) -> MaterialAnswer:
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False, asked_form: str = "") -> MaterialAnswer:
     """The writing itself (``answer_from_material``)."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     material = "\n\n".join(p for p in (str(material or "").strip(), clock_note(message, today)) if p)
@@ -503,6 +530,8 @@ def written_from_material(provider: Any, *, message: str, material: str, rules: 
     may_change = may_change and asks in ("", "going", "behind", "try", "next") and path == ACCOUNT_READ
     if may_change:
         prompt += MAY_CHANGE
+    if asked_form:
+        prompt += HELD_FORM.format(words=asked_form)
     if open_word:
         prompt += OPEN_WORD.format(word=open_word)
     system = "\n\n".join(p for p in (rules, PATH_RULES.get(path, ENOUGH_RULES)) if p)

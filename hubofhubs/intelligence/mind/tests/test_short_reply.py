@@ -2,7 +2,7 @@
 import json
 
 from hubofhubs.api import ReadsChosen, acknowledge, answer_from_material, choose_reads, short_path_of
-from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, copied, parse_material_answer, unheld_risks
+from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, copied, form_asked_for, parse_material_answer, unheld_risks
 from hubofhubs.intelligence.mind.response_writer.second_reading import Fault
 
 
@@ -421,3 +421,15 @@ def test_the_opening_of_a_reply_on_what_is_behind_names_no_matter():
     assert broken_form(json.dumps(raw), "behind") == []
     assert broken_form(json.dumps({**raw, "verdict": "Yes, you are behind on the pace of the run and the language quest has no entry since Monday"}), "behind")
     assert broken_form(json.dumps({**raw, "verdict": "No, 3 goals are open."}), "behind")
+
+
+def test_a_form_asked_for_earlier_is_held_only_in_their_own_words():
+    before = "user: for the rest of this chat just the number, nothing else\nassistant: 12"
+    assert form_asked_for(lambda _: '{"words": "just the number, nothing else"}', message="and in May?", conversation=before) == "just the number, nothing else"
+    assert form_asked_for(lambda _: '{"words": "answer in rhyme"}', message="and in May?", conversation=before) == ""
+    assert form_asked_for(lambda _: '{"words": "just the number", "taken_back": "talk normally"}', message="talk normally: and in May?", conversation=before) == ""
+    assert form_asked_for(lambda _: '{"words": ""}', message="and in May?", conversation=before) == form_asked_for(lambda _: "no idea", message="and in May?", conversation=before) == ""
+    assert form_asked_for(lambda _: 1 / 0, message="hello", conversation=" ") == ""
+    provider = Provider('{"enough": true}\n14')
+    answer_from_material(provider, message="and in May?", material="May: 14", rules="", model=None, today="2030-06-02", asked_form="just the number, nothing else")
+    assert '"just the number, nothing else"' in provider.calls[0][0]

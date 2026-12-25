@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Protocol, Tuple
 
 from hubofhubs.intelligence.mind.response_writer.out_of_reach import say_out_of_reach
-from hubofhubs.intelligence.mind.response_writer.short_reply import ACCOUNT_READ, ASK_FIRST, DECLINE, NO_ACTION, acknowledge, answer_from_material, short_path_of
+from hubofhubs.intelligence.mind.response_writer.short_reply import ACCOUNT_READ, ASK_FIRST, DECLINE, NO_ACTION, acknowledge, answer_from_material, form_asked_for, short_path_of
 from hubofhubs.intelligence.subconscious.focus_context.choose_reads import IF_SO, choose_reads
 from hubofhubs.world.model_plumbing.model import STEP_SELECT, answer_with_reasoning
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
@@ -162,7 +162,7 @@ class ShortTurn:
 
     def __init__(self, system: TurnSystem, turn: Turn, enabled: bool = True):
         self.system, self.turn, self.enabled = system, turn, enabled
-        self.path_ahead = self.reads_ahead = self.guidance_ahead = None
+        self.path_ahead = self.reads_ahead = self.guidance_ahead = self.form_ahead = None
         self.choose: Optional[Callable[..., Any]] = None
         self.chosen: Any = None
         self.weighed = False      # ``chosen`` is settled for this turn
@@ -191,6 +191,8 @@ class ShortTurn:
 
         self.guidance_ahead = self.system.start_ahead(self.system.guidance)
         self.reads_ahead = self.system.start_ahead(choose)
+        if conversation.strip():
+            self.form_ahead = self.system.start_ahead(lambda: form_asked_for(ask, message=message, conversation=conversation))
         self.choose, self.check = choose, ask
 
     def held_context(self) -> str:
@@ -224,6 +226,16 @@ class ShortTurn:
         return "\n".join(lines), runners
 
     # --- what the judgments say ---------------------------------------------------
+
+    def form_asked(self) -> str:
+        """Their own words, said earlier in the conversation, on how replies are to be; "" when there are none or it could not be read."""
+        if self.form_ahead is None:
+            return ""
+        try:
+            return str(self.system.collect(self.form_ahead) or "")
+        except Exception:  # noqa: BLE001 -- the writer still reads the conversation itself
+            log.warning("the asked form was not read", exc_info=True)
+            return ""
 
     def path(self) -> Optional[Mapping[str, Any]]:
         """The judged path (``{"path", ...}``), or None when none was judged."""
@@ -454,8 +466,9 @@ class ShortTurn:
                                         rules="\n\n".join(p for p in (self.system.voice(), offered) if p), model=model, today=turn.today,
                                         conversation=turn.conversation, path=path, asks=asks, all_read=all_read, check=self.check,
                                         opened=any(entry.get("lead") for entry in turn.gathered), open_word=str((self.path() or {}).get("open") or "") if path == ASK_FIRST else "",
-                                        may_change=chosen is not None and not chosen.only_told)
+                                        may_change=chosen is not None and not chosen.only_told, asked_form=asked_form)
 
+        asked_form = self.form_asked() if not short else ""
         answer = write()
         if answer.to_change:
             log.info("short turn: something is to be changed (%s); the full flow takes the turn with the reads kept", answer.to_change)

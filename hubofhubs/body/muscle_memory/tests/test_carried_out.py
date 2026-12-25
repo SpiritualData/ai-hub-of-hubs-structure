@@ -339,3 +339,25 @@ def test_a_flag_of_another_operation_in_the_list_is_left_out_and_a_value_under_i
         run_step, calls = scripted_run_step()
         carry_out("add an item for the shop", Candidates([ADD_ITEM, goal]), ask, run_step)
         assert calls[-1] == ("create_item", sent)
+
+
+def test_a_time_the_person_stated_is_not_replaced_by_another():
+    name = PLACE_ITEMS["name"]
+    first = next(step for step in PLACE_ITEMS["steps"] if step.get("from") != "results")
+    confirm = json.dumps({"operation": name, "confidence": 0.95, "whole_request": True, "calls": [{"call": first["call"], "arguments": {key: "today" for key in first["arguments"]}}]})
+
+    def filling(start, words="2pm"):
+        return json.dumps({"stated": [{"argument": "start", "words": words}], "confidence": 0.95, "calls": [{"arguments": {"title": "Call", "start": start}}]})
+
+    for request, fillings, start in (("call today at 2pm", [filling("15:00"), filling("14:00")], "14:00"), ("call today at 2pm", [filling("14:00")], "14:00"),
+                                     ("call today at 2pm", [filling("15:00"), filling("15:00")], None),
+                                     ("call today after my 1 to 2pm class", [filling("14:30", "after my 1 to 2pm class")], "14:30")):
+        ask, prompts = scripted_ask([confirm, *fillings, "Added."])
+        run_step, done = scripted_run_step()
+        out = carry_out(request, Candidates([PLACE_ITEMS]), ask, run_step)
+        assert len([prompt for prompt in prompts if '"stated"' in prompt]) == len(fillings)
+        assert out["direct"] is (start is not None)
+        if start:
+            assert done[-1][1]["start"] == start
+        else:
+            assert out["unsure"] is True and all(call != "create_item_at" for call, _ in done)

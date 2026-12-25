@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A time the person stated is kept when a step is filled, even when the calendar shows something then; a filling that replaced it is made once more, then asked about.
+- A form of reply asked for earlier in a conversation (only the number, no lists) is read beside the turn's other judgments and held in the replies after it.
 - A reply that lays out options ends with the one it would take, the fact that makes it better, and one question asking which they want.
 - The path `product_docs` is a short turn: one reply from the documentation the system read. A reply on what is behind is no longer read a second time, since code checks each of its matters.
 - A yes or no flag that only a neighbouring operation of the list declares is left out of a filled step, so the step is carried out instead of being refused.

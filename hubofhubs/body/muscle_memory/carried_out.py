@@ -15,6 +15,8 @@ import json
 import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import clock_times
+
 #: A confirmation (or an argument fill) below this stated confidence counts as none.
 CONFIDENCE = 0.8
 #: A confirmation between this and ``CONFIDENCE`` is enough to ASK what is missing (nothing runs, and the person can say no), never to run the operation.
@@ -61,9 +63,13 @@ Earlier results:
 Step: {call}, arguments needed: {needed}
 {repeat_note}
 A value the person stated is used as they stated it, even when an earlier result clashes with it: they are told of the clash, so it takes nothing from "confidence", which is how
-sure you are that these arguments do what the request asks.
+sure you are that these arguments do what the request asks. What the request leaves open (any free slot, some time in the afternoon) is yours to choose: any value that fits does what it asks, and
+several that fit take nothing from "confidence" either.
 Reply with JSON only, no markdown, and use no em dashes:
-{{"confidence": <0 to 1>, "inferred": ["<name of an argument whose value the person did not state but you chose>", ...], "calls": [{{"arguments": {{...}}}}, ...]}}"""
+{{"stated": [<one for each argument whose value the request gives> {{"argument": "<its name>", "words": "<the words of the request that give it, copied, and no others>"}}, ...], "confidence": <0 to 1>, "inferred": ["<name of an argument whose value the person did not state but you chose>", ...], "calls": [{{"arguments": {{...}}}}, ...]}}"""
+
+#: What an earlier filling did against the person's own words, put before the request when the step is filled once more.
+NOT_AS_STATED = "An earlier filling of this step did not keep what the person stated: {what}. Use each as they stated it, whatever the earlier results show at that time."
 
 BEYOND_PROMPT = """A person made a request, and a system has an operation that may be exactly what it asks for. Say whether the request asks for anything that the
 operation does not do. The operation does everything its description says, including reading what it needs first and choosing a time or a value itself; a detail
@@ -204,18 +210,41 @@ def answers_what_was_asked(request: str, operation: Mapping[str, Any], conversat
     return data.get("answers") is True and len(offered) >= 8 and offered in _words(said)
 
 
+def not_as_stated(filled: Mapping[str, Any], request: str) -> List[str]:
+    """The times a filling says the person stated, in words of the request that hold one clock time and nothing more, and then replaced by another time."""
+    found: List[str] = []
+    rows = [call.get("arguments") for call in filled.get("calls") or () if isinstance(call, Mapping) and isinstance(call.get("arguments"), Mapping)]
+    for stated in filled.get("stated") or ():
+        name, words = (str(stated.get("argument") or ""), str(stated.get("words") or "").strip()) if isinstance(stated, Mapping) else ("", "")
+        if not words or words.lower() not in request.lower():
+            continue
+        clocks = clock_times(words)
+        alone = len(clocks) == 1 and not re.sub(r"[^\w]|\b(at|around|by|for)\b", "", words[:clocks[0][0]] + words[clocks[0][1]:], flags=re.I)
+        values = [clock_times(str(row.get(name) or "")) for row in rows]
+        if alone and len(rows) == 1 and values[0] and (values[0][0][2] - clocks[0][2]) % (24 * 60 if clocks[0][3] else 12 * 60):
+            found.append(f'{name} is "{words}"')
+    return found
+
+
 def _fill_from_results(request: str, operation: Mapping[str, Any], step: Mapping[str, Any], done: Sequence[Mapping[str, Any]],
                         ask: Callable[[str], str], context: str) -> List[Dict[str, Any]]:
     """A second small model call that fills one ``from: results`` step's arguments. An unreadable or low-confidence
-    reply fills nothing, which the caller treats as a missing argument (fail closed)."""
+    reply fills nothing, which the caller treats as a missing argument (fail closed). One that puts its own choice in the place of a value the person stated is asked once more;
+    a second such answer is not sure of its arguments."""
     results_text = "\n".join(f"- {entry['call']}: {entry['text']}" for entry in done) or "(none yet)"
     needed = ", ".join(f"{name} ({description})" for name, description in (step.get("arguments") or {}).items())
     ctx = f"\nWhat is already known: {context}\n" if context else ""
     repeat_note = "This step may repeat: return one entry in \"calls\" per item the request names." if operation.get("repeat") else ""
-    raw = ask(FILL_FROM_RESULTS_PROMPT.format(operation=operation.get("name", ""), request=request, context=ctx,
-                                               results=results_text, call=step.get("call", ""), needed=needed,
-                                               repeat_note=repeat_note))
-    data = _extract_json(raw)
+
+    def filled(note: str) -> Dict[str, Any]:
+        return _extract_json(ask(FILL_FROM_RESULTS_PROMPT.format(operation=operation.get("name", ""), request=request, context=ctx, results=results_text, call=step.get("call", ""), needed=needed,
+                                                                 repeat_note="\n".join(part for part in (repeat_note, note) if part))))
+    data = filled("")
+    changed = not_as_stated(data, request)
+    if changed:
+        data = filled(NOT_AS_STATED.format(what="; ".join(changed)))
+        if not_as_stated(data, request):
+            raise UnsureOfArguments("a value the person stated was replaced")
     if float(data.get("confidence") or 0) < CONFIDENCE:
         raise UnsureOfArguments(f"fill confidence {data.get('confidence')}")
     inferred = [str(name) for name in (data.get("inferred") or ()) if isinstance(name, str)]
