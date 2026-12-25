@@ -2,7 +2,7 @@
 
 A knowledge item (a row of ``knowledge.csv``) names the solutions it informs in ``solution_ids`` and, optionally, one slot in its ``context`` as ``slot:<name>``
 (a library field, read as where the item holds); an item with no slot informs the whole solution. Items of every solution a prompt solution specializes
-count, so a lesson recorded once on the core reaches each prompt solution.
+count, as do those of the core that forms its prompt, so a lesson recorded once on the core reaches each prompt solution.
 
 At or below ``threshold`` items for one place the items go in directly, in the records' own order: no retrieval step runs, no retriever is built or called, and
 the cost does not depend on how large the catalogue could grow. Above it the items are ranked for the request by the hub's own machinery: the selected
@@ -54,7 +54,7 @@ def slot_of(item: Mapping[str, Any]) -> str:
 
 
 def items_for(records: Any, solution_id: str, kinds: Optional[Sequence[str]] = None, also: Sequence[str] = ()) -> Dict[str, List[Item]]:
-    """The active knowledge items of ``solution_id``, of each solution it specializes and of the solutions in ``also`` (for example ESOI's solution for writing
+    """The active knowledge items of ``solution_id``, of each solution on its chain (``chain_of``) and of the solutions in ``also`` (for example ESOI's solution for writing
     specifications), grouped by slot (``WHOLE`` for the whole solution). ``kinds`` keeps only items of those kinds (all kinds that are knowledge when None)."""
     wanted = set(chain_of(records, solution_id)) | set(also)
     grouped: Dict[str, List[Item]] = {}

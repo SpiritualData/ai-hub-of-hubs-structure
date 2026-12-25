@@ -110,17 +110,6 @@
   }
  },
  {
-  "id": "registered-brief-a-worker-session",
-  "kind": "registered",
-  "args": {
-   "solution": "brief-a-worker-session"
-  },
-  "expect": {
-   "gate": true,
-   "failed": []
-  }
- },
- {
   "id": "registered-form-a-compact-prompt-from-its-solution",
   "kind": "registered",
   "args": {

@@ -26,8 +26,9 @@ from esoi import implementation
 
 from hubofhubs.intelligence.mind.context_intake.doctrine import estimate_tokens
 from hubofhubs.world.model_plumbing.solution_prompts import knowledge as knowledge_module
+from hubofhubs.world.model_plumbing.solution_prompts.brief import inputs_of, line_problems, lines_in
 from hubofhubs.world.model_plumbing.solution_prompts.rating import deterministic_checks
-from hubofhubs.world.model_plumbing.solution_prompts.records import MIGRATE_SOLUTION, chain_of, prompt_solution, table_of
+from hubofhubs.world.model_plumbing.solution_prompts.records import MIGRATE_SOLUTION, VALUES_CONTEXT, chain_of, prompt_solution, read_spec, table_of
 from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
 
 HOMES = ("spec_field", "knowledge", "response_format", "drop")
@@ -47,9 +48,34 @@ def segment(text: str) -> List[str]:
     return units
 
 
+def brief_lines(records: Any, solution_id: str) -> List[Any]:
+    """The recorded brief lines of ``solution_id``; a solution with any forms briefs, not a prompt, and is accounted and guarded as one."""
+    return lines_in(table_of(records, "knowledge").values(), solution_id)
+
+
+def spec_of(records: Any, solution_id: str) -> Any:
+    """The spec of a prompt solution, or of a solution that forms briefs; refused with the reason for any other."""
+    return read_spec(records, solution_id) if brief_lines(records, solution_id) else prompt_solution(records, solution_id)
+
+
+def brief_failures(records: Any, solution_id: str) -> List[str]:
+    """The deterministic checks of a solution that forms briefs: its recorded lines and the inputs its row declares agree."""
+    parts: Dict[str, List[Any]] = {}
+    for line in brief_lines(records, solution_id):
+        parts.setdefault(line.part, []).append(line)
+    return line_problems(parts, inputs_of(table_of(records, "solutions").get(solution_id, {})))
+
+
+def knowledge_of(records: Any, solution_id: str) -> Dict[str, Mapping[str, Any]]:
+    """The knowledge rows of the solution and of its chain that can hold an instruction: all but the mark that says the core forms a prompt."""
+    chain = set(chain_of(records, solution_id))
+    return {k: row for k, row in table_of(records, "knowledge").items()
+            if chain & set(str(row.get("solution_ids") or "").split(";")) and str(row.get("context") or "") != VALUES_CONTEXT}
+
+
 def spec_places(records: Any, solution_id: str) -> Dict[str, bool]:
     """Where an instruction may live in the spec: ``{place: present}`` for each text field, slot (``inputs.<name>`` and so on) of the solution."""
-    spec = prompt_solution(records, solution_id)
+    spec = spec_of(records, solution_id)
     places = {f: bool(spec.field(f)) for f in TEXT_FIELDS}
     for kind, group in (("parameters", spec.parameters), ("inputs", spec.inputs), ("outputs", spec.outputs)):
         for slot in group:
@@ -59,14 +85,13 @@ def spec_places(records: Any, solution_id: str) -> Dict[str, bool]:
 
 def verify_accounting(records: Any, solution_id: str, old_text: str, rows: Sequence[Mapping[str, Any]]) -> List[str]:
     """What is wrong with an accounting: each unit of ``old_text`` must have exactly one row naming its home (``spec_field`` with a present field or slot,
-    ``knowledge`` with the id of an active item of the solution or what it specializes, ``response_format`` with a rule of the standard reply, or ``drop`` with a reason).
+    ``knowledge`` with the id of an active item of the solution or of its chain, ``response_format`` with a rule of the standard reply, or ``drop`` with a reason).
     Empty means every instruction is accounted for."""
     units = segment(old_text)
     problems: List[str] = []
     seen: Dict[int, int] = {}
     places = spec_places(records, solution_id)
-    chain = set(chain_of(records, solution_id))
-    items = {k for k, row in table_of(records, "knowledge").items() if chain & set(str(row.get("solution_ids") or "").split(";")) and str(row.get("status") or "active") == "active"}
+    items = {k for k, row in knowledge_of(records, solution_id).items() if str(row.get("status") or "active") == "active"}
     for row in rows:
         index = row.get("unit")
         if not isinstance(index, int) or not 0 <= index < len(units):
@@ -96,7 +121,7 @@ def propose_homes(records: Any, old_text: str, solution_id: str, ask: Callable[[
     only a proposal, ``verify_accounting`` is what decides."""
     units = segment(old_text)
     places = [p for p, present in spec_places(records, solution_id).items() if present]
-    held = [k for k, row in table_of(records, "knowledge").items() if set(chain_of(records, solution_id)) & set(str(row.get("solution_ids") or "").split(";"))]
+    held = list(knowledge_of(records, solution_id))
     given = {"old_prompt_units": [f"{i}: {u}" for i, u in enumerate(units)], "new_spec_places": places + [f"knowledge item {k}" for k in held] + [f"reply rule {r}" for r in FORMAT_RULES]}
     read = run_prompt(records, MIGRATE_SOLUTION, given, ask)
     return {"rows": read.values.get("homes") or [], "ok": read.ok, "problems": read.problems}
@@ -139,7 +164,7 @@ def compare_rendered(cases: Sequence[Mapping[str, Any]], new_text: Callable[[Map
 
 def spec_digest(records: Any, solution_id: str) -> str:
     """A short hash of the spec row and of the knowledge rows behind a prompt: it changes when a field or an item does."""
-    spec = prompt_solution(records, solution_id)
+    spec = spec_of(records, solution_id)
     chain = set(chain_of(records, solution_id))
     held = sorted((k, json.dumps(row, sort_keys=True, default=str)) for k, row in table_of(records, "knowledge").items() if chain & set(str(row.get("solution_ids") or "").split(";")))
     body = json.dumps([sorted((str(k), str(v)) for k, v in spec.row.items()), held], sort_keys=True)
@@ -153,12 +178,16 @@ def load_accounting(solution_id: str, folder: Path = FOLDER) -> Dict[str, Any]:
 
 def guard(records: Any, solution_id: str, folder: Path = FOLDER) -> Dict[str, Any]:
     """The regression guard for one prompt: ``changed`` when the digest of its spec and knowledge differs from the stored accounting's, and ``ok`` when the
-    deterministic checks of the rating solution pass on the accounting's cases. A changed prompt that fails its checks must not be relied on."""
+    deterministic checks of the rating solution pass on the accounting's cases (a solution that forms briefs: its recorded lines are sound). A changed prompt that
+    fails its checks must not be relied on."""
     stored = load_accounting(solution_id, folder)
     now = spec_digest(records, solution_id)
-    rating = deterministic_checks(records, solution_id, stored.get("cases", []))
-    return {"solution_id": solution_id, "changed": bool(stored) and stored.get("digest") != now, "digest": now, "recorded": bool(stored), "ok": rating.gate,
-            "failed": [c.name for c in rating.checks if not c.ok]}
+    if brief_lines(records, solution_id):
+        failed = brief_failures(records, solution_id)
+    else:
+        failed = [c.name for c in deterministic_checks(records, solution_id, stored.get("cases", [])).checks if not c.ok]
+    return {"solution_id": solution_id, "changed": bool(stored) and stored.get("digest") != now, "digest": now, "recorded": bool(stored), "ok": not failed,
+            "failed": failed}
 
 
 def migration_check(records: Any, solution_id: str, folder: Path = FOLDER) -> Dict[str, Any]:

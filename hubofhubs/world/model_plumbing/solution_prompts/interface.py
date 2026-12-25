@@ -21,7 +21,7 @@ class PromptForming(typing.Protocol):
 @solution("select-knowledge-for-a-slot", kind="event", entry="select", example={"solution_id": "read-how-sure-a-person-is-from-their-words"})
 @runtime_checkable
 class KnowledgeSelecting(typing.Protocol):
-    """Selects the knowledge items of a solution (and of the solutions it specializes) for each parameter or input: all of a place's items when it holds a
+    """Selects the knowledge items of a solution (and of the solutions on its chain) for each parameter or input: all of a place's items when it holds a
     threshold number or fewer, else the best few for the request through the hub's ranked retrieval. Returns ``{slot: Selection}``."""
 
     def select(self, records: Any, solution_id: str, request: str = "", slots: Sequence[str] = (), kinds: Optional[Sequence[str]] = None,
@@ -45,7 +45,8 @@ class PromptRating(typing.Protocol):
 @runtime_checkable
 class SpecWriting(typing.Protocol):
     """Drafts, or revises from feedback, the spec row of a prompt solution from a request in words, through the core path: the model fills the new spec's
-    parameters, inputs and outputs, each with its explanatory phrase and a certainty. Returns the row, the certainty per field and what is missing."""
+    parameters, inputs and outputs, each with its explanatory phrase and a certainty. Returns the row, the core it ``uses`` and the ``mark`` row that records that,
+    the certainty per field and what is missing."""
 
     def draft(self, request: str, ask: Callable[[str], str], existing: Optional[Mapping[str, Any]] = None, feedback: str = "") -> Mapping[str, Any]: ...
 

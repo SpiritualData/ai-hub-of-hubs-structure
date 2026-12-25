@@ -1,6 +1,7 @@
 """The prompt solutions of a set of records: which solutions are prompt solutions, and each one's spec read as slots.
 
-A prompt solution is an ordinary ESOI solution row whose ``specializes`` chain ends at the one core solution (``CORE``). Its Parameters, Inputs and Outputs cells
+A prompt solution is an ordinary ESOI solution row that the one core solution (``CORE``) forms the prompt of. It either uses the core, which its rows mark with
+a knowledge row (context ``parameter:values``, the claim naming the slots it hands the core), or it is a kind of the core (its ``specializes`` chain ends there). Its Parameters, Inputs and Outputs cells
 list its slots, each as ``name (the explanatory phrase)``; the cells are read by ``esoi_application.elicit`` (``interface_of``, ``items_of``, ``named``), so no
 second reader of those cells exists. Records come from any location that answers ``read()`` with ``{table: {id: row}}`` (the ``RecordsSource`` of ESOI
 Application: ``TableRecords`` in memory, ``RepoRecords`` over an ESOI folder), or from ``csv_records`` over folders of ``solutions.csv`` and ``knowledge.csv``.
@@ -14,7 +15,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import TableRecords
 from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import interface_of, items_of, named
 
-CORE = "form-a-prompt-from-its-solution"      # the one solution every prompt solution specializes
+CORE = "form-a-prompt-from-its-solution"      # the one solution that forms every prompt
+VALUES_CONTEXT = "parameter:values"      # the mark of a solution that uses the core without being a kind of it: a knowledge row naming the slots it hands the core
 KNOWLEDGE_SOLUTION = "select-knowledge-for-a-slot"
 RATING_SOLUTION = "rate-a-prompt-solution"
 SPEC_WRITER = "write-a-prompt-solution-spec"
@@ -52,7 +54,7 @@ class PromptSolution:
     inputs: Tuple[Slot, ...]
     outputs: Tuple[Slot, ...]
     row: Mapping[str, Any]
-    chain: Tuple[str, ...]      # this solution first, then each solution it specializes, ending at the core
+    chain: Tuple[str, ...]      # this solution first, then each solution it specializes, ending at the core that forms its prompt
 
     def slots(self, kind: str) -> Tuple[Slot, ...]:
         return {PARAMETER: self.parameters, INPUT: self.inputs, OUTPUT: self.outputs}[kind]
@@ -81,7 +83,7 @@ CORE_FOLDER = Path(__file__).resolve().parent
 
 
 def own_records(folder: Any) -> TableRecords:
-    """The records of the folder of a prompt solution together with the core's (the chain of ``specializes`` ends in the core's folder)."""
+    """The records of the folder of a prompt solution together with the core's (the chain of a prompt solution ends in the core's folder)."""
     return csv_records(folder, CORE_FOLDER, CORE_FOLDER.parent)
 
 
@@ -115,8 +117,15 @@ def table_of(records: Any, name: str) -> Mapping[str, Mapping[str, Any]]:
     return tables.get(name, {}) or {}
 
 
+def forms_with_core(records: Any, solution_id: str) -> bool:
+    """Whether the rows mark ``solution_id`` as using the core to form its prompt: an active knowledge row of it with the context ``VALUES_CONTEXT``."""
+    return any(str(row.get("context") or "") == VALUES_CONTEXT and str(row.get("status") or "active") == "active"
+               and solution_id in str(row.get("solution_ids") or "").split(";") for row in table_of(records, "knowledge").values())
+
+
 def chain_of(records: Any, solution_id: str) -> Tuple[str, ...]:
-    """``solution_id`` and each solution it specializes, in order; a loop or an unknown id ends the chain where it is found."""
+    """``solution_id`` and each solution it specializes, in order, then the core when the last of them is marked as using it; a loop or an unknown id ends the chain
+    where it is found. What the core holds (knowledge, settings, section overrides) reaches every solution on the chain."""
     solutions = table_of(records, "solutions")
     out: List[str] = []
     current = solution_id
@@ -125,18 +134,20 @@ def chain_of(records: Any, solution_id: str) -> Tuple[str, ...]:
         current = str(solutions[current].get("specializes") or "").strip()
     if current and current not in out:
         out.append(current)       # a link to an id no record holds: kept, so the caller can say what is missing
+    if out and out[-1] != CORE and forms_with_core(records, out[-1]):
+        out.append(CORE)
     return tuple(out)
 
 
 def is_prompt_solution(records: Any, solution_id: str) -> bool:
-    """Whether ``solution_id`` is the core or its specialization chain reaches the core through records that exist."""
+    """Whether ``solution_id`` is the core, or is marked as using it, or its specialization chain reaches one that is, through records that exist."""
     solutions = table_of(records, "solutions")
     chain = chain_of(records, solution_id)
     return bool(chain) and chain[-1] == CORE and all(s in solutions for s in chain)
 
 
 def prompt_solutions(records: Any) -> List[str]:
-    """Every solution of ``records`` that specializes the core (not the core itself), in record order."""
+    """Every solution of ``records`` whose prompt the core forms (not the core itself), in record order."""
     return [sid for sid in table_of(records, "solutions") if sid != CORE and is_prompt_solution(records, sid)]
 
 
@@ -154,9 +165,18 @@ def prompt_solution(records: Any, solution_id: str) -> PromptSolution:
     solutions = table_of(records, "solutions")
     if solution_id not in solutions:
         raise PromptSolutionError(f"no solution {solution_id!r} in the records")
-    chain = chain_of(records, solution_id)
     if not is_prompt_solution(records, solution_id):
-        raise PromptSolutionError(f"{solution_id!r} is not a prompt solution: its specializes chain {list(chain)} does not end at {CORE!r}")
+        raise PromptSolutionError(f"{solution_id!r} is not a prompt solution: no knowledge row marks it as using {CORE!r} (context {VALUES_CONTEXT!r}) "
+                                  f"and its specializes chain {list(chain_of(records, solution_id))} does not end there")
+    return read_spec(records, solution_id)
+
+
+def read_spec(records: Any, solution_id: str) -> PromptSolution:
+    """The row of ``solution_id`` read as slots, whether or not the core forms a prompt for it (a brief's inputs are accounted for the same way)."""
+    solutions = table_of(records, "solutions")
+    if solution_id not in solutions:
+        raise PromptSolutionError(f"no solution {solution_id!r} in the records")
+    chain = chain_of(records, solution_id)
     row = solutions[solution_id]
     face = interface_of({**row, "solution_id": solution_id})
     return PromptSolution(

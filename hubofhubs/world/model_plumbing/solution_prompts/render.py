@@ -225,7 +225,7 @@ def recorded_form(records: Any, solution_id: str) -> str:
 
 
 def overrides_of(records: Any, solution_id: str) -> Dict[str, Tuple[str, str]]:
-    """``{section: (replacement text, override row id)}`` from the active ``override`` knowledge rows of the solution and of what it specializes (the nearest wins)."""
+    """``{section: (replacement text, override row id)}`` from the active ``override`` knowledge rows of the solution and of its chain (``chain_of``; the nearest wins)."""
     chain = chain_of(records, solution_id)
     found: Dict[str, Tuple[int, str, str]] = {}
     for key, row in table_of(records, "knowledge").items():

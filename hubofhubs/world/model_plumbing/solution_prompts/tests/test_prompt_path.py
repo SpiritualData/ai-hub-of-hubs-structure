@@ -1,22 +1,42 @@
 """The one prompt path: forming from a solution's record, the standard reply, the knowledge threshold and the rating checks. No model is called."""
 import json
+from pathlib import Path
 
 import pytest
 
 from hubofhubs.world.model_plumbing.solution_prompts import knowledge as kn
 from hubofhubs.world.model_plumbing.solution_prompts.rating import deterministic_checks
-from hubofhubs.world.model_plumbing.solution_prompts.records import CORE, PromptSolutionError, is_prompt_solution, prompt_solutions
+from hubofhubs.world.model_plumbing.solution_prompts.records import (CORE, VALUES_CONTEXT, PromptSolutionError, is_prompt_solution, prompt_solution,
+                                                                      prompt_solutions, repo_records)
 from hubofhubs.world.model_plumbing.solution_prompts.render import EXISTING, FULL_FIELDS, INTEGRATING, LEAN_FIELDS, parse, render, run_prompt
 from hubofhubs.world.model_plumbing.solution_prompts.tests.support import item, records, reply
 
 SID = "pick-a-trip-length"
 
 
-def test_only_a_solution_that_specializes_the_core_is_a_prompt_solution():
+def test_only_a_solution_whose_prompt_the_core_forms_is_a_prompt_solution():
     r = records()
     assert is_prompt_solution(r, SID) and SID in prompt_solutions(r) and not is_prompt_solution(r, "count-things") and not is_prompt_solution(r, "nothing")
     with pytest.raises(PromptSolutionError):
         render(r, "count-things")
+
+
+def test_a_solution_marked_as_using_the_core_is_a_prompt_solution_and_keeps_what_the_core_holds():
+    mark = {"knowledge_id": "k-values-t", "claim": "items", "kind": "override", "context": VALUES_CONTEXT, "solution_ids": "count-things", "status": "active"}
+    r = records([mark])
+    assert is_prompt_solution(r, "count-things") and "count-things" in prompt_solutions(r) and prompt_solution(r, "count-things").chain == ("count-things", CORE)
+    assert render(r, "count-things").text.startswith("Question: What do you count?") and "k-values-t" not in str(render(r, "count-things").knowledge)
+
+
+def test_every_marked_solution_uses_the_core_and_names_slots_it_declares():
+    hub = repo_records(Path(__file__).resolve().parents[4])
+    marked = {row["solution_ids"]: row["claim"] for row in hub.tables["knowledge"].values() if row.get("context") == VALUES_CONTEXT}
+    assert marked
+    for sid, claim in marked.items():
+        spec = prompt_solution(hub, sid)
+        assert {name.strip() for name in claim.split(",")} <= {s.name for s in (*spec.parameters, *spec.inputs)}, sid
+        chosen = hub.tables["implementations"][f"{sid}:{spec.row['selected']}"]
+        assert CORE in chosen["uses_solution_ids"].split(";"), sid
 
 
 def test_the_application_question_is_first_and_every_slot_carries_its_phrase():
@@ -189,14 +209,15 @@ def test_a_verifier_checks_a_slot_after_the_reply():
     assert not done.ok and done.problems == ["days: not a day count"]
 
 
-def test_the_spec_writer_drafts_a_row_that_specializes_the_core_and_checks_each_field():
+def test_the_spec_writer_drafts_a_row_that_uses_the_core_and_checks_each_field():
     from hubofhubs.world.model_plumbing.solution_prompts.spec_writer import SpecDraft, verifiers
     asked = []
     row = {"spec_name": "Classify an urgency", "spec_purpose": "Say whether a request is urgent.", "spec_approach": "Read the deadline.", "spec_application_question": "How urgent is it?",
            "spec_parameters": [], "spec_inputs": [{"name": "request", "what": "the request in words"}], "spec_outputs": [{"name": "urgent", "what": "yes or no"}]}
     writer = SpecDraft()
     done = writer.draft("Classify a request as urgent or not.", lambda p: asked.append(p) or reply(**row))
-    assert done["ok"] and done["row"]["specializes"] == CORE and done["row"]["inputs"] == "request (the request in words)" and done["row"]["parameters"] == "None."
+    assert done["ok"] and "specializes" not in done["row"] and done["uses"] == CORE and done["mark"]["context"] == VALUES_CONTEXT and done["mark"]["claim"] == "request"
+    assert done["row"]["inputs"] == "request (the request in words)" and done["row"]["parameters"] == "None."
     assert "a prompt joined by ', and' or asking two things is two fields" in asked[0]      # a claim of ESOI's specification writing, word for word
     bad = writer.draft("x", lambda p: reply(**dict(row, spec_application_question="Say it.", spec_inputs=[{"name": "request", "what": ""}])))
     assert not bad["ok"] and any("question" in p for p in bad["problems"]) and any("no explanatory phrase" in p for p in bad["problems"])
@@ -243,4 +264,4 @@ def test_a_prompt_speaks_of_its_task_and_never_of_why_prompts_are_records():
     assert not told.gate and any("speaks_of_the_task" in c.name and not c.ok for c in told.checks)
     hub = repo_records(Path(__file__).resolve().parents[4])
     failed = {sid: deterministic_checks(hub, sid).as_dict()["failed"] for sid in prompt_solutions(hub)}
-    assert len(failed) >= 12 and not any(failed.values()), failed
+    assert len(failed) >= 11 and not any(failed.values()), failed

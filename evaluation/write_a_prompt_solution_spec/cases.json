@@ -1,11 +1,11 @@
 [
  {
-  "id": "a-draft-specializes-the-core",
+  "id": "a-draft-uses-the-core",
   "kind": "draft",
   "args": {},
   "expect": {
    "ok": true,
-   "specializes": "form-a-prompt-from-its-solution",
+   "uses": "form-a-prompt-from-its-solution",
    "inputs": "request (the request in words)",
    "parameters": "None.",
    "problems": 0,
@@ -27,7 +27,7 @@
   },
   "expect": {
    "ok": false,
-   "specializes": "form-a-prompt-from-its-solution",
+   "uses": "form-a-prompt-from-its-solution",
    "inputs": "request ()",
    "parameters": "None.",
    "problems": 1,
@@ -44,7 +44,7 @@
   },
   "expect": {
    "ok": false,
-   "specializes": "form-a-prompt-from-its-solution",
+   "uses": "form-a-prompt-from-its-solution",
    "inputs": "request (the request in words)",
    "parameters": "None.",
    "problems": 1,
@@ -69,7 +69,7 @@
   },
   "expect": {
    "ok": true,
-   "specializes": "form-a-prompt-from-its-solution",
+   "uses": "form-a-prompt-from-its-solution",
    "inputs": "request (words)",
    "parameters": "None.",
    "problems": 0,

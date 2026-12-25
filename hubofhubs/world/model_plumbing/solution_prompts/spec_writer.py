@@ -1,4 +1,4 @@
-"""Write a prompt solution spec: a prompt solution that specializes the core and whose inputs are the parameters, inputs and outputs of a new spec structure.
+"""Write a prompt solution spec: a prompt solution that uses the core and whose inputs are the parameters, inputs and outputs of a new spec structure.
 
 The model fills the inputs of this solution (the new spec's name, purpose, approach, application question, parameters, inputs and outputs, each slot with its
 explanatory phrase) through the one path, so a new prompt solution is created and an existing one revised by the same code that forms every other prompt. The
@@ -7,7 +7,8 @@ selected for each field by Select knowledge for a slot, and, when an ESOI config
 nearest correction for that field come from ESOI's own ``specification_writing.learning.guide`` as lessons for the slot. After the reply, the structural checks
 of ``verifiers`` run on each field without a model, and ``esoi_check`` closes the loop by running ESOI's own ``esoi specs check`` on the repository the row was
 written to. A revision passes the existing row's fields as given values and the feedback; only the fields still missing or named by the feedback are asked again.
-The row it returns is ready for ``solutions.csv`` with ``specializes`` set to the core. Standard library plus the hub."""
+The row it returns is ready for ``solutions.csv``; with it come ``uses`` (the core, for the implementation's ``uses_solution_ids``) and ``mark`` (the knowledge
+row that records that the core forms this solution's prompt, naming the slots it hands the core). Standard library plus the hub."""
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ from esoi import implementation
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.elicit import interface_of
 from hubofhubs.world.model_plumbing.solution_prompts import records as records_module
-from hubofhubs.world.model_plumbing.solution_prompts.records import CORE, SPEC_WRITER, SPEC_WRITING, csv_records
+from hubofhubs.world.model_plumbing.solution_prompts.records import CORE, SPEC_WRITER, SPEC_WRITING, VALUES_CONTEXT, csv_records
 from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
 
 LIST_FIELDS = ("parameters", "inputs", "outputs")
@@ -33,6 +34,13 @@ def cell_of(value: Any) -> str:
         elif str(item or "").strip():
             items.append(str(item).strip())
     return "\n".join(items) if items else "None."
+
+
+def core_use(row: Mapping[str, Any]) -> Dict[str, Any]:
+    """What makes ``row`` a prompt solution beside the row itself: the core it uses and the knowledge row that marks it (the caller adds its id and solution id)."""
+    face = interface_of(row)
+    names = [slot["name"] for slot in (*face["parameters"], *face["inputs"])]
+    return {"uses": CORE, "mark": {"kind": "override", "context": VALUES_CONTEXT, "claim": ", ".join(names)}}
 
 
 def esoi_writing_folder() -> Optional[Path]:
@@ -96,12 +104,12 @@ class SpecDraft:
         for field, value in keep.items():
             given[f"spec_{field}"] = value
         if all(f"spec_{f}" in given for f in (*TEXT_FIELDS, *LIST_FIELDS)):      # a complete spec with no feedback has nothing left to ask
-            return {"row": {**(existing or {}), "specializes": CORE}, "certainty": {}, "missing": [], "problems": [], "ok": True}
+            row = dict(existing or {})
+            return {"row": row, **core_use(row), "certainty": {}, "missing": [], "problems": [], "ok": True}
         read = run_prompt(self.records, SPEC_WRITER, given, ask, request=request, also=(SPEC_WRITING,), lessons=self.lessons(), verify=verifiers())
         row: Dict[str, Any] = dict(existing or {})
         for field in (*TEXT_FIELDS, *LIST_FIELDS):
             value = read.values.get(f"spec_{field}", given.get(f"spec_{field}"))
             if value or (field in LIST_FIELDS and value is not None):
                 row[field] = cell_of(value) if field in LIST_FIELDS else str(value)
-        row["specializes"] = CORE
-        return {"row": row, "certainty": dict(read.certainty), "missing": list(read.missing), "problems": list(read.problems), "ok": read.ok}
+        return {"row": row, **core_use(row), "certainty": dict(read.certainty), "missing": list(read.missing), "problems": list(read.problems), "ok": read.ok}

@@ -92,17 +92,23 @@ def inputs_of(row: Mapping[str, Any]) -> Tuple[str, ...]:
     return tuple(m.group(1) for m in found if m)
 
 
-@lru_cache(maxsize=None)
-def folder_records(folder: str, solution_id: str) -> Tuple[Tuple[Line, ...], Tuple[str, ...]]:
-    """The recorded lines of ``solution_id`` in one folder (rows of ``knowledge.csv``) and the inputs its row in ``solutions.csv`` there declares."""
+def lines_in(rows: Any, solution_id: str) -> List[Line]:
+    """The recorded lines of ``solution_id`` among knowledge ``rows``: the active override rows whose context starts with ``part:``. A solution that has one forms briefs."""
     lines: List[Line] = []
-    for row in read_rows(Path(folder) / "knowledge.csv"):
+    for row in rows:
         ids = [i for i in str(row.get("solution_ids") or "").split(";") if i]
         parsed = parse_context(row.get("context", "")) if row.get("kind") == OVERRIDE else None
         if parsed is None or solution_id not in ids or str(row.get("status") or "active").strip() != "active":
             continue
         part, needs, barred, gap = parsed
         lines.append(Line(str(row["knowledge_id"]), part, str(row.get("claim") or ""), needs, barred, gap))
+    return lines
+
+
+@lru_cache(maxsize=None)
+def folder_records(folder: str, solution_id: str) -> Tuple[Tuple[Line, ...], Tuple[str, ...]]:
+    """The recorded lines of ``solution_id`` in one folder (rows of ``knowledge.csv``) and the inputs its row in ``solutions.csv`` there declares."""
+    lines = lines_in(read_rows(Path(folder) / "knowledge.csv"), solution_id)
     declared: Tuple[str, ...] = ()
     for row in read_rows(Path(folder) / "solutions.csv"):
         if row.get("solution_id") == solution_id:
@@ -166,7 +172,11 @@ def brief_text(part: str, values: Optional[Mapping[str, Any]] = None, options: S
 def check_records(records: Any = None, solution_id: str = BRIEF_SOLUTION) -> List[str]:
     """What is wrong with the recorded lines of a brief solution, without a model: a placeholder that is not a declared input, a declared input no line uses, a
     part with no line free of options, and two rows with one id. Empty means the records are sound."""
-    parts, declared = lines_of(records, solution_id)
+    return line_problems(*lines_of(records, solution_id))
+
+
+def line_problems(parts: Mapping[str, Sequence[Line]], declared: Sequence[str]) -> List[str]:
+    """What is wrong with lines already read (``check_records`` says what is looked for)."""
     problems: List[str] = []
     seen: Dict[str, int] = {}
     for part, lines in parts.items():

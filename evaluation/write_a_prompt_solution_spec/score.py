@@ -1,4 +1,4 @@
-"""Scores an arm of Write a prompt solution spec on written cases with a scripted reply (no model call): a drafted row specializes the core and carries each field,
+"""Scores an arm of Write a prompt solution spec on written cases with a scripted reply (no model call): a drafted row uses the core and carries each field,
 a list field is written as ``name (phrase)`` lines, a field with no explanatory phrase or an application question that is not one question is reported as a problem
 (not ok), the existing row is kept and only the missing fields are asked on a revision, and the prompt the model gets carries the knowledge of ESOI's solution
 for writing specifications by its id. One number: the share of cases whose result equals what is expected."""
@@ -24,7 +24,7 @@ def adapt(implementation, meter):
         reply = standard_reply(**{k: v for k, v in dict(FIELDS, **args.get("change", {})).items() if k in args.get("fields", FIELDS)})
         done = implementation().draft("Classify a request as urgent or not.", lambda p: sent.append(p) or json.dumps(reply), args.get("existing"), args.get("feedback", ""))
         row = done["row"]
-        return {"ok": done["ok"], "specializes": row.get("specializes"), "inputs": row.get("inputs"), "parameters": row.get("parameters"),
+        return {"ok": done["ok"], "uses": done["uses"], "inputs": row.get("inputs"), "parameters": row.get("parameters"),
                 "problems": len(done["problems"]), "asks_spec_standards": any(claim in sent[0] for claim in standards)}
     return run
 
