@@ -135,9 +135,9 @@ def test_deployment_settings_are_parameters_and_never_the_environment(tmp_path):
     runner = lambda argv, env, timeout: (seen.append((argv, env, timeout)), RunResult(0, json.dumps({"kind": "intent"})))[1]
     EsoiQueue(command=("mypython", "-m", "esoi"), pythonpath="/opt/esoi", folder="/proj", timeout=7, runner=runner).offer("alice")
     argv, env, timeout = seen[-1]
-    assert argv[:3] == ["env", "PYTHONPATH=/opt/esoi", "mypython"] and argv[argv.index("--config") + 1] == "/proj" and env is None and timeout == 7
+    assert argv[:4] == ["env", "PYTHONPATH=/opt/esoi", "AI_AGENT=asks-and-answers", "mypython"] and argv[argv.index("--config") + 1] == "/proj" and env is None and timeout == 7
     EsoiQueue(pythonpath="/opt/esoi", base_env={"PATH": "/bin", "PYTHONPATH": "/x"}, runner=runner).offer("alice")
-    assert seen[-1][1] == {"PATH": "/bin", "PYTHONPATH": "/opt/esoi" + os.pathsep + "/x"} and seen[-1][0][0] == "python3"
+    assert seen[-1][1] == {"PATH": "/bin", "PYTHONPATH": "/opt/esoi" + os.pathsep + "/x", "AI_AGENT": "asks-and-answers"} and seen[-1][0][0] == "python3"
 
 
 def test_the_answers_store_is_pluggable(tmp_path):

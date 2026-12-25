@@ -3,21 +3,24 @@
 ESOI says what a person should decide next as data (an act with an id, a kind and choices). This arm fetches the open acts of one person (``esoi next --json --person KEY``, after checking
 the pinned contract), gives each as a neutral ask, and applies a button: the open act is read again with ``esoi pending --json``, the choice is found by id, the command is rebuilt from that
 record (only ``esoi`` and an allowlisted subcommand, ``--apply`` once, ``--person`` and ``--by`` the caller's key), and it runs once; a second answer to the same ask returns the first
-result and runs nothing. Everything a deployment varies is a constructor parameter: the command, the import path, the folder, the time limit, the runner, the base environment, the answers
-store and the classifier. Nothing is read from the process environment. No model call. Standard library plus the hub."""
+result and runs nothing. An act that is answered in words (``acts.WORD_KINDS``) has no such button: ``reply_in_words`` takes the reply apart (``take_reply``) with the model call the caller
+gives. Everything a deployment varies is a constructor parameter: the command, the import path, the folder, the time limit, the runner, the base environment, the answers
+store, the classifier, the finder of solutions that exist, and ``may_decide`` (the caller's access rule lets this person decide, whoever the intent's owner is). Nothing is read from the process environment. No model call of its own. Standard library plus the hub."""
 import json
 import os
 import threading
-from typing import Any, Dict, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, Mapping, Optional, Sequence
 
 from esoi import implementation
 
 from hubofhubs.consciousness.asks_and_answers.acts import (
-    CONTRACT_VERSION, DIFFERENT_TOPIC, check_next, check_pending, choices_of, plain, rebuild, route_reply, to_ask, valid_person)
+    CONTRACT_VERSION, DIFFERENT_TOPIC, WORD_KINDS, check_next, check_pending, choices_of, for_a_machine, plain, rebuild, route_reply, to_ask, valid_person)
 from hubofhubs.consciousness.asks_and_answers.answers import FileAnswers, MemoryAnswers
 from hubofhubs.consciousness.asks_and_answers.interface import AnswersStore, Classifier, Runner
+from hubofhubs.consciousness.asks_and_answers.take_reply import take_reply
 
 LOCK = threading.Lock()
+AS_AI = ("AI_AGENT", "asks-and-answers")      # ESOI reads who writes from this: what a program writes is marked as AI, and its screens say to reply in words
 
 
 class RunResult:
@@ -51,24 +54,31 @@ class EsoiQueue:
     REQUIRES = ()     # standard library; ESOI is a program the command starts
 
     def __init__(self, command: Sequence[str] = ("python3", "-m", "esoi"), pythonpath: str = "", folder: str = "", timeout: int = 60, runner: Optional[Runner] = None,
-                 base_env: Optional[Mapping[str, str]] = None, answers: Optional[AnswersStore] = None, answers_path: str = "", classifier: Optional[Classifier] = None) -> None:
+                 base_env: Optional[Mapping[str, str]] = None, answers: Optional[AnswersStore] = None, answers_path: str = "", classifier: Optional[Classifier] = None,
+                 finder: Any = None, may_decide: bool = False) -> None:
         self.command, self.pythonpath, self.folder, self.timeout = tuple(command), pythonpath, folder, int(timeout)
-        self.runner, self.base_env, self.classifier = runner or subprocess_runner, base_env, classifier
+        self.runner, self.base_env, self.classifier, self.finder = runner or subprocess_runner, base_env, classifier, finder
+        self.may_decide = bool(may_decide)      # the caller's own access rule says who may decide; an intent's owner only says whose perspective it is
         self.answers: AnswersStore = answers or (FileAnswers(answers_path) if answers_path else MemoryAnswers())
 
-    def run(self, args: Sequence[str]) -> Any:
+    def run(self, args: Sequence[str], as_ai: bool = False) -> Any:
+        """One ESOI call. ``as_ai``: a call made by the program itself, not the carrying out of a button a person pressed. The mark goes into the environment of the program that is started; a
+        caller's own runner that is given neither ``base_env`` nor ``pythonpath`` gets the call as it is, and marks what it starts itself."""
         argv = list(self.command) + (["--config", self.folder] if self.folder else []) + list(args)
         env = self.base_env
-        if self.pythonpath:
-            if env is not None:
-                env = dict(env, PYTHONPATH=self.pythonpath + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""))
-            else:
-                argv = ["env", f"PYTHONPATH={self.pythonpath}"] + argv
+        added = [("PYTHONPATH", self.pythonpath)] if self.pythonpath else []
+        added += [AS_AI] if as_ai and (added or env is not None or self.runner is subprocess_runner) else []
+        if added and env is not None:
+            env = dict(env)
+            for name, value in added:
+                env[name] = value + (os.pathsep + env[name] if name == "PYTHONPATH" and env.get(name) else "")
+        elif added:
+            argv = ["env", *(f"{name}={value}" for name, value in added)] + argv
         return self.runner(argv, env, self.timeout)
 
-    def json(self, args: Sequence[str]) -> Any:
+    def json(self, args: Sequence[str], as_ai: bool = False) -> Any:
         """Parsed JSON of a call, or an ``{"error": text}`` object."""
-        done = self.run(args)
+        done = self.run(args, as_ai)
         if done.returncode != 0:
             return {"error": plain(done.stderr or done.stdout) or f"esoi stopped with status {done.returncode}"}
         try:
@@ -77,14 +87,17 @@ class EsoiQueue:
             return {"error": "esoi did not return JSON"}
 
     def offer(self, person: str, focus: str = "") -> Dict[str, Any]:
-        """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. Never raises."""
+        """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. A line handed over that is AI's or an automation's is not among the asks:
+        it is under ``handed``, for the caller to have done. Never raises."""
         if not valid_person(person):
             return {"ok": False, "error": "No person key was supplied, so nothing was asked of ESOI.", "asks": []}
-        payload = self.json(["next", "--json", "--person", person] + (["--focus", focus] if focus else []))
+        payload = self.json(["next", "--json", "--person", person] + (["--focus", focus] if focus else []), as_ai=True)
         problem = check_next(payload)
         if problem:
             return {"ok": False, "error": plain(problem), "asks": []}
-        ask = to_ask(payload["act"]) if payload.get("act") else None
+        ask = to_ask(payload["act"], self.may_decide) if payload.get("act") else None
+        if ask and for_a_machine(ask):
+            return {"ok": True, "asks": [], "handed": [ask], "contract": CONTRACT_VERSION}
         return {"ok": True, "asks": [ask] if ask else [], "contract": CONTRACT_VERSION}
 
     def answer(self, person: str, ask_id: str, choice_id: str) -> Dict[str, Any]:
@@ -109,13 +122,15 @@ class EsoiQueue:
             if entry is None:
                 return refuse("That question is no longer open, so the answer was not applied. Ask again to see what is open now.", ask_id=ask_id)
             act = entry["act"]
+            if act.get("kind") in WORD_KINDS:
+                return refuse("This one is answered in your own words, not with a button, so nothing was applied.", ask_id=ask_id)
             picked = next((c for c in choices_of(act) if c["id"] == choice_id), None)
             if picked is None:
                 return refuse("That is not one of the choices of this question.", ask_id=ask_id)
             if act.get("kind") == "choose-intent":
                 return {"ok": True, "status": "focus", "focus": choice_id, "ask_id": ask_id, "message": "Focus chosen. Ask for the next question with this focus."}
             owners = [str(o) for o in act.get("owners") or []]
-            if picked["owner_only"] and person not in owners:
+            if picked["owner_only"] and person not in owners and not self.may_decide:
                 return refuse("That choice is the owner's to make" + (f": {', '.join(owners)}." if owners else "."), ask_id=ask_id)
             plan = ["reply", "--person", person, "--act", ask_id, "--choice", choice_id, "--apply"]
             close = None
@@ -139,6 +154,19 @@ class EsoiQueue:
             book[ask_id] = result
             self.answers.write(book)
             return result
+
+    def reply_in_words(self, person: str, words: str, ask: Callable[[str], str], intent: str = "", new: bool = False) -> Dict[str, Any]:
+        """Take what a person said, in any words, as answers: everything open of an intent, or the screen they were shown. ``ask`` is the caller's model call (prompt to text), ``intent`` the
+        one meant (the ask's ``intent``; empty for the only one, or a first one) and ``new`` says that these words begin another. See ``take_reply``. Never raises."""
+        if not valid_person(person):
+            return refuse("No person key was supplied, so nothing was applied.")
+        if not str(words or "").strip():
+            return refuse("There are no words to read, so nothing was applied.")
+        with LOCK:
+            try:
+                return take_reply(self, person, str(words).strip(), ask, intent, new)
+            except Exception as error:  # noqa: BLE001 -- the promise of this call is a plain result, never a traceback
+                return refuse(f"The reply could not be taken in, so nothing more was applied ({type(error).__name__}: {error}).")
 
     def route(self, text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
               focus_candidates: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:

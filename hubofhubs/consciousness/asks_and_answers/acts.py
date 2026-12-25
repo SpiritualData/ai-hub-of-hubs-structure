@@ -1,10 +1,11 @@
 """The shared, pure part of Asks and Answers: the pinned contract of ESOI's JSON, the neutral ask built from an act, the command rebuilt from ESOI's own record, and reply routing.
-Standard library only; no environment read, no model call."""
+No environment read, no model call. Standard library, but for an act answered in words, whose screen ``screens`` lays out with ``esoi``."""
 import re
 import shlex
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from hubofhubs.consciousness.asks_and_answers.interface import Classifier
+from hubofhubs.consciousness.asks_and_answers.screens import entries, screen_text
 
 CONTRACT_VERSION = 1
 """The pinned shape of ESOI's JSON, checked by ``check_next`` and ``check_pending``. Version 1 is ESOI 0.18 (2026-12-20):
@@ -18,6 +19,11 @@ A change to any of this raises ``CONTRACT_VERSION`` here and in the tests, never
 ALLOWED_COMMANDS = ("place", "specs", "intent", "reply", "defer", "accept", "override", "run-flow", "retire", "away")
 NO_APPLY_COMMANDS = ("defer",)     # these write when run and have no --apply flag
 SUPPORTED_KINDS = ("place-intent", "choose-intent", "owners-disagree", "waiting-for-person", "recover")
+#: The acts that show a screen and are answered in words: no button keeps, cuts or says how it went.
+WORD_KINDS = ("keep-applied", "answer-application-question", "carry-out", "look-back")
+MACHINES = ("ai", "automation")      # holders that are never put to a person
+OWNER_HOLDS = "the intent's owner"      # ESOI's holder of what is the owner's to decide
+MAY_DECIDE_HOLDS = "whoever may decide"
 DIFFERENT_TOPIC = "different-topic"
 ANSWER_OPEN_QUESTION = "answer-open-question"
 PERSON_KEY = re.compile(r"^[A-Za-z0-9_.@:-]{1,128}$")
@@ -81,10 +87,15 @@ def choices_of(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
     return found
 
 
-def to_ask(act: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+def to_ask(act: Mapping[str, Any], may_decide: bool = False) -> Optional[Dict[str, Any]]:
     """The neutral ask of an act, or None for a kind this arm does not carry: ``{"id", "kind", "text", "buttons": [{"choice_id", "label"[, "later": True]}]}``, with one "different topic" button last.
-    A button carries only the choice id and the words shown on it, never a command; ``answer`` finds the choice by the ask id and the choice id and rebuilds the command from the source's own record."""
-    if not act_shape_ok(act) or act.get("kind") not in SUPPORTED_KINDS:
+    A button carries only the choice id and the words shown on it, never a command; ``answer`` finds the choice by the ask id and the choice id and rebuilds the command from the source's own record.
+    An act of ``WORD_KINDS`` is answered in words (``words_ask``). ``may_decide``: the caller's own access rule says that this person may decide, so nothing is named as the owner's."""
+    if not act_shape_ok(act):
+        return None
+    if act.get("kind") in WORD_KINDS:
+        return words_ask(act, may_decide)
+    if act.get("kind") not in SUPPORTED_KINDS:
         return None
     buttons: List[Dict[str, Any]] = []
     for c in choices_of(act):
@@ -95,6 +106,24 @@ def to_ask(act: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     buttons.append({"choice_id": DIFFERENT_TOPIC, "label": OTHER_LABEL})
     text = plain(act.get("question") or str(act.get("text") or "").split("\n")[0])[:700] or "A decision is needed from you."
     return {"id": str(act["act_id"]), "kind": str(act["kind"]), "text": text, "buttons": buttons}
+
+
+def words_ask(act: Mapping[str, Any], may_decide: bool = False) -> Dict[str, Any]:
+    """The ask of an act that is answered in words. Beside the keys of every ask: ``takes`` ("words"), ``screen`` (``screens.entries``), ``holder`` (``{"type", "name"}``, an empty type meaning
+    anyone), ``how`` (of a line handed over: ``wait``, ``run`` or ``anyone``; else empty), ``intent`` and ``applied_id``. ``text`` is the whole screen, never cut; its one button is "different topic"."""
+    holder = act.get("holder") if isinstance(act.get("holder"), Mapping) else {}
+    if may_decide and holder.get("name") == OWNER_HOLDS:
+        holder = {"type": holder.get("type"), "name": MAY_DECIDE_HOLDS}
+    uses = act.get("uses") or []
+    text = screen_text(act["screen"]) if act.get("screen") else str(act.get("question") or "")
+    return {"id": str(act["act_id"]), "kind": str(act["kind"]), "text": text or "A reply is needed from you.", "buttons": [{"choice_id": DIFFERENT_TOPIC, "label": OTHER_LABEL}],
+            "takes": "words", "screen": entries(act), "holder": {"type": str(holder.get("type") or ""), "name": str(holder.get("name") or "")},
+            "how": str(((uses[0] if uses else {}).get("operator") or {}).get("how") or ""), "intent": str(act.get("intent") or ""), "applied_id": str(act.get("applied_id") or "")}
+
+
+def for_a_machine(ask: Mapping[str, Any]) -> bool:
+    """Whether a line handed over is AI's or an automation's to do: it is never put to a person."""
+    return ask.get("kind") == "carry-out" and (ask.get("how") == "run" or str((ask.get("holder") or {}).get("type") or "").lower() in MACHINES)
 
 
 def rebuild(command: str, person: str) -> Dict[str, Any]:
@@ -148,13 +177,17 @@ def classify_free_text(text: str, candidates: Sequence[Mapping[str, str]], class
 
 def route_reply(text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
                 focus_candidates: Sequence[Mapping[str, str]] = (), classifier: Optional[Classifier] = None) -> Dict[str, Any]:
-    """What a reply is about, in order: an explicit button (``ask_id`` and ``choice_id``), an explicit ``focus``, a classification of the free text among the open asks' buttons and the focus
-    candidates, else one question with two buttons. ``different_topic`` is in every result. ``open_asks`` are neutral asks (``to_ask``)."""
+    """What a reply is about, in order: an explicit button (``ask_id`` and ``choice_id``), an explicit ``focus``, the named ask when it is answered in words, a classification of the free text among the
+    open asks' buttons and the focus candidates, an open ask that is answered in words, else one question with two buttons. ``different_topic`` is in every result. ``open_asks`` are neutral asks (``to_ask``)."""
     other = {"label": OTHER_LABEL, "ask_id": ask_id, "choice_id": DIFFERENT_TOPIC}
     if choice_id:
         return {"route": "button", "ask_id": ask_id, "choice_id": choice_id, "different_topic": other}
     if focus:
         return {"route": "focus", "focus": focus, "different_topic": other}
+    in_words = [a for a in open_asks if a.get("takes") == "words"]
+    named = next((a for a in in_words if ask_id and a.get("id") == ask_id), None)
+    if named:
+        return {"route": "words", "ask_id": ask_id, "intent": named.get("intent", ""), "different_topic": other}
     candidates: List[Dict[str, str]] = []
     for ask in open_asks:
         for button in ask.get("buttons") or []:
@@ -168,6 +201,8 @@ def route_reply(text: str = "", *, choice_id: str = "", ask_id: str = "", focus:
     if picked:
         picked_ask, _, picked_choice = picked.partition(":")
         return {"route": "classified-choice", "ask_id": picked_ask, "choice_id": picked_choice, "different_topic": other}
+    if in_words and str(text or "").strip():
+        return {"route": "words", "ask_id": str(in_words[0].get("id") or ""), "intent": in_words[0].get("intent", ""), "different_topic": other}
     first = open_asks[0] if open_asks else {}
     return {"route": "ask", "question": "Is this an answer to the open question, or something else?",
             "buttons": [{"label": "Answer the open question", "ask_id": str(first.get("id") or ask_id), "choice_id": ANSWER_OPEN_QUESTION}, other],

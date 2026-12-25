@@ -60,7 +60,7 @@
 
 ### carry-an-ask-to-a-person-and-the-answer-back
 
-<!-- esoi-base: name=0b4ea270 approach=52209d2e purpose=4211da98 description=103ae4c6 out_of_scope=1be76574 measures_of_success=70de2ae5 milestones=763af2a3 knowledge=69a17941 parameters=bc24611b inputs=74837d2e outputs=213b0fc7 effects=3b46178d usage_notes=cc946c6d application_question=2b4c48f1 problem_ids=698256ce ideal_ids=b223ef3b metric_ids=2206bf5e implementations=e1c6a127 interface_name=b868386f selected=8fded08c authoritative_metric_id=2206bf5e milestones_sentence=2d51f0d9 -->
+<!-- esoi-base: name=0b4ea270 approach=52209d2e purpose=4211da98 description=a64cf7b9 out_of_scope=1be76574 measures_of_success=70de2ae5 milestones=763af2a3 knowledge=69a17941 parameters=bc24611b inputs=a8a35c8e outputs=44c43e47 effects=5bc72245 usage_notes=23742bee application_question=2b4c48f1 problem_ids=698256ce ideal_ids=b223ef3b metric_ids=2206bf5e implementations=e1c6a127 interface_name=b868386f selected=8fded08c authoritative_metric_id=2206bf5e milestones_sentence=2d51f0d9 -->
 
 > Chosen now: [ESOI Queue](#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -70,7 +70,7 @@
 
 **Purpose:** Put the next decision a person owes in front of them as an ask and carry their answer back to the source of the decision, once.
 
-**Description:** Takes the open decisions of one person from a source (ESOI's queue of acts, through its command), gives each as a neutral ask (an id, a kind, the words and one button per choice, with a later button where the source has one and always a different-topic button), and applies the pressed button: the open decision is read again from the source, the choice is found by id, the command is rebuilt from the source's record under an allowlist, run once for the authenticated person, and remembered in an answers store so a repeat runs nothing. It also says what a reply is about: an explicit button, then an explicit focus, then a classification of free text by the caller's model call, else one question with two buttons. Where it runs, the command, the folder, the time limit, the runner, the store and the classifier are parameters; it reads no environment and makes no model call.
+**Description:** Takes the open decisions of one person from a source (ESOI's queue of acts, through its command), gives each as a neutral ask (an id, a kind, the words and one button per choice, with a later button where the source has one and always a different-topic button), and applies the pressed button: the open decision is read again from the source, the choice is found by id, the command is rebuilt from the source's record under an allowlist, run once for the authenticated person, and remembered in an answers store so a repeat runs nothing. A decision that is answered in words (a screen of what was understood, a question still open, a line handed over, what follows from a failure) is given as plain text in one fixed layout and as data with the exact field of each thing shown, has no button that applies anything, and is never put to a person when an AI or an automation holds it; the person's reply, in any words, is read by the caller's model into answers, keeps and cuts, which code holds to their words before the source checks and writes them: a quote has to stand in what they said, what is only worked out has no certainty, an answer to nothing open is dropped, keep and cut need their words, two sayings that differ are returned with both and nothing is written, and an unusable model reply is asked for once more. It also says what a reply is about: an explicit button, then an explicit focus, then a classification of free text by the caller's model call, else one question with two buttons. Where it runs, the command, the folder, the time limit, the runner, the store and the classifier are parameters; it reads no environment and makes no model call.
 
 **Out of scope:** Ordering the asks (Prioritization does that), deciding whether anyone is asked at all (Judgment Calls does that), taking in what a person asks of the system (Request Intake does that), drawing the ask in a terminal or a frontend (AI Session Experience does that), changing the system's own specifications from feedback (ESOI Application does that) and mapping an ask to a consumer's own request or notification type (the consumer does that).
 
@@ -96,15 +96,19 @@
 - focus (optionally, the intent the person wants to work on)
 - ask_id and choice_id (the button pressed)
 - text (a free-text reply)
+- words (what the person said, in any length)
+- ask (the caller's model call, prompt to text)
+- intent and new (which intent the words are about, or that they begin another)
 
 **Outputs:**
 - asks (each with id, kind, text and buttons of choice_id and label)
 - answer result (ok, status applied, refused, focus or different-topic, a plain message, and repeat when it was already answered)
+- reply result (ok, status written, contradiction, not_understood or refused, what was written and dropped, the next asks, and lines handed to an AI or an automation)
 - route (button, focus, classified-choice, classified-focus, or one question with two buttons)
 
-**Effects:** runs the allowlisted esoi command once with --apply for an answer, and writes the answers store
+**Effects:** runs the allowlisted esoi command once with --apply for an answer, and writes the answers store For a reply in words, writes the answers through `esoi answer --apply`, all of them or none.
 
-**Usage notes:** `hubofhubs.run(AskCarrying)` returns the arm; construct `EsoiQueue(command=..., pythonpath=..., folder=..., answers_path=..., classifier=...)` from `hubofhubs.api` when a deployment sets them, call `offer(person)` for the asks, `answer(person, ask_id, choice_id)` for a button and `route(text, ...)` for a reply. The consumer maps an ask to its own request type and passes its authenticated person key. Justification against siblings: Prioritization orders asks and holds the rest back, Judgment Calls decides whether to ask, Request Intake takes in what people ask the system, Frontend Interface and Terminal Experience draw a live session, and ESOI Application writes a proposed change to specifications; none takes the next decision from the source, shows it as buttons and applies the pressed one once.
+**Usage notes:** `hubofhubs.run(AskCarrying)` returns the arm; construct `EsoiQueue(command=..., pythonpath=..., folder=..., answers_path=..., classifier=...)` from `hubofhubs.api` when a deployment sets them, call `offer(person)` for the asks, `answer(person, ask_id, choice_id)` for a button and `route(text, ...)` for a reply; for an ask that takes words, `reply_in_words(person, words, model_call, intent=ask['intent'])`, with `new=True` when the words begin another intent. Where the host product has its own access rule, construct with `may_decide=True` for a person it lets decide. The consumer maps an ask to its own request type and passes its authenticated person key. Justification against siblings: Prioritization orders asks and holds the rest back, Judgment Calls decides whether to ask, Request Intake takes in what people ask the system, Frontend Interface and Terminal Experience draw a live session, and ESOI Application writes a proposed change to specifications; none takes the next decision from the source, shows it as buttons and applies the pressed one once.
 
 **Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
 
@@ -135,24 +139,30 @@
 
 ### carry-an-ask-to-a-person-and-the-answer-back:esoi_queue
 
-<!-- esoi-base: name=a4e8b541 description=ace739af advantages=f2035792 disadvantages=e41cf1c9 artifacts=87157709 solution_id=0d591a2e -->
+<!-- esoi-base: name=a4e8b541 description=08b88150 advantages=f2035792 disadvantages=6feed5c8 artifacts=097b2b48 solution_id=0d591a2e uses_solution_ids=81101c0a -->
 
 **Name:** ESOI Queue
 
-**Description:** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+**Description:** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. An act answered in words is laid out in the approved columns and given as data, and its reply is taken apart by the caller's model, with a second reading that looks only for a settled answer now said differently, how sure the person is read by the hub's reading of it, and the solutions that exist found by its finder of relevant ones; then `esoi answer INTENT --from FILE --by ai --apply` writes it. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
 
 **Advantages:** A button carries no command, so nothing a message says is run; the same ask works in every surface; a repeat is harmless; no environment read and no model call of its own.
 
-**Disadvantages:** Tied to ESOI's act contract (a change to it raises the pinned version), and the free-text match is only as good as the classifier the caller gives.
+**Disadvantages:** Tied to ESOI's act contract (a change to it raises the pinned version), and the free-text match is only as good as the classifier the caller gives. A reply in words costs the caller several model calls, and what a small model reads wrongly shows as a draft the person has to correct.
 
 **Artifacts:**
 - [hubofhubs/consciousness/asks_and_answers/esoi_queue.py](esoi_queue.py)
 - [hubofhubs/consciousness/asks_and_answers/acts.py](acts.py)
 - [hubofhubs/consciousness/asks_and_answers/answers.py](answers.py)
+- [hubofhubs/consciousness/asks_and_answers/screens.py](screens.py)
+- [hubofhubs/consciousness/asks_and_answers/take_reply.py](take_reply.py)
 
 **Solution id:** [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent, Baseline.
+**Uses solution ids:**
+- [read-how-sure-a-person-is-from-their-words](../../intelligence/critical_thinking/esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words) (Read how sure a person is from their words)
+- [find-relevant-solutions](../../intelligence/subconscious/relevant_solutions/SPECS.md#find-relevant-solutions) (Find relevant solutions)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
 
 ## Baselines
 

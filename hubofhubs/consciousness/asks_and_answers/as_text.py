@@ -1,6 +1,6 @@
 """As Text: the comparison arm of Carry an ask to a person and the answer back. It shows the open question as plain text with no buttons, applies nothing, and reads a reply only as text.
 It is the bound the button-and-record arm has to beat, not an alternative to ship. Standard library plus the hub."""
-from typing import Any, Dict, Mapping, Sequence
+from typing import Any, Callable, Dict, Mapping, Sequence
 
 from esoi import implementation
 
@@ -25,6 +25,9 @@ class AsText(EsoiQueue):
         if choice_id == DIFFERENT_TOPIC:
             return {"ok": True, "status": DIFFERENT_TOPIC, "message": "Understood, that is a different topic. Nothing was changed."}
         return {"ok": False, "status": "refused", "message": plain("This arm applies nothing: reply in words and a person carries it out."), "ask_id": ask_id}
+
+    def reply_in_words(self, person: str, words: str, ask: Callable[[str], str], intent: str = "", new: bool = False) -> Dict[str, Any]:
+        return {"ok": False, "status": "refused", "message": plain("This arm applies nothing: a person carries the reply out.")}
 
     def route(self, text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
               focus_candidates: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:
