@@ -357,7 +357,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
   - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
 - **Ideals:**
   - **[Every prompt is a solution](SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
-- **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
 - **Selected implementation:** **[Recorded Lines](solution_prompts/SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
 - **Latest result:** Recorded Lines (`recorded_lines`), score 0.99 (34 of 34 cases), 2026-12-21
@@ -410,7 +410,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
   - **[Every part picks its own model](SPECS.md#hprob-every-part-picks-its-own-model):** When each part that needs a model chooses and calls it its own way, tier choice, cost and failover are repeated in each part and drift apart.
 - **Ideals:**
   - **[Swappable parts](../../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
-- **Used by:** [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../tools/file_editing/README.md), [Propose cards from files](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../tools/file_editing/README.md), [Propose cards from files](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("call-a-vendors-model", ...)`
 - **Selected implementation:** **[Multi-Provider Router](vendor_model_caller/SPECS.md#call-a-vendors-modelmulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
 - **Latest result:** `single_provider`, 40% (12 of 30 cases), 2026-10-31

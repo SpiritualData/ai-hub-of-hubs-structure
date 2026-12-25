@@ -185,7 +185,7 @@
 
 ### make-integrations-accessible-to-the-ai
 
-<!-- esoi-base: name=c10bb8a7 approach=1996314d purpose=609810a2 description=937fbc1b out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=7a9823f4 outputs=b92bf9b0 effects=359f90c0 usage_notes=5ec7a5ac problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb milestones_sentence=19cfb3a5 -->
+<!-- esoi-base: name=c10bb8a7 approach=1996314d purpose=609810a2 description=937fbc1b out_of_scope=b677ce7a measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=7a9823f4 outputs=b92bf9b0 effects=359f90c0 usage_notes=5ec7a5ac problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb milestones_sentence=19cfb3a5 -->
 
 > Chosen now: [Declared and Used](#make-integrations-accessible-to-the-aideclared_and_used) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -197,7 +197,7 @@
 
 **Description:** Makes sure a system's enduring integrations, such as an enterprise system's own AI tool registry, its LLM platform and its guardrails, are appropriately accessible to the system and used by it. The language models and guardrails themselves come from World, and generic tool calling such as MCP belongs to World as well. Specified to expect adaptation to a particular system.
 
-**Out of scope:** Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
+**Out of scope:** Calling a tool of the outside world (Use the best tool of each category does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
 
 **Measures of success:** Per-integration code changes (target 0); days from a hub listing an integration to a user connecting it; credential isolation checks all pass.
 

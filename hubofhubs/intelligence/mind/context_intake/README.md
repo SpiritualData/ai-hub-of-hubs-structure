@@ -25,7 +25,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/context_intake/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/context_intake/doctrine.py`](doctrine.py), [`hubofhubs/intelligence/mind/context_intake/intake.py`](intake.py), [`hubofhubs/intelligence/mind/context_intake/interface.py`](interface.py), [`hubofhubs/intelligence/mind/context_intake/tests/test_doctrine.py`](tests/test_doctrine.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/context_intake/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/context_intake/doctrine.py`](doctrine.py), [`hubofhubs/intelligence/mind/context_intake/intake.py`](intake.py), [`hubofhubs/intelligence/mind/context_intake/interface.py`](interface.py), [`hubofhubs/intelligence/mind/context_intake/tests/test_doctrine.py`](tests/test_doctrine.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 422 more
 
 ### Top implementations of Merge context into one view
 

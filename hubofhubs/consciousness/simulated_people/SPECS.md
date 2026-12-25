@@ -58,7 +58,7 @@
 
 ### simulate-people-for-measurement
 
-<!-- esoi-base: name=a7efd35b approach=193d9979 purpose=d30014fd description=67ec54e2 out_of_scope=e208a20c measures_of_success=072a6b53 milestones=c7787e36 parameters=9bf3266b inputs=c17bbe37 outputs=cc46dd36 effects=f7090041 usage_notes=bc55486c application_question=ad6b79bf problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 milestones_sentence=d7c4dbd7 -->
+<!-- esoi-base: name=a7efd35b approach=193d9979 purpose=d30014fd description=67ec54e2 out_of_scope=684497a4 measures_of_success=072a6b53 milestones=c7787e36 parameters=9bf3266b inputs=c17bbe37 outputs=cc46dd36 effects=f7090041 usage_notes=bc55486c application_question=ad6b79bf problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 milestones_sentence=d7c4dbd7 -->
 
 > Chosen now: [Cast Spread over Stated Differences](#simulate-people-for-measurementattribute_grid_cast) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -70,7 +70,7 @@
 
 **Description:** People who cannot be asked, or do not exist yet, take part in a measurement as believable characters: the owner of an intent, a delegate handed someone's specifications, a newcomer who has never seen the system. Each is drawn from a stated population and from real examples where the system has them, so a set of thirty differs the way thirty real people would.
 
-**Out of scope:** Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
+**Out of scope:** Replacing a real person's judgement where one is available, estimating how many people want something, comparing groups of people, showing that there is no problem, holding an identity over time once a person is cast, and judging the work a simulated person produces.
 
 **Measures of success:** A set of simulated people is as varied as the population it stands for, each one stays in character across what it is asked, and what the set concludes agrees with what real people of that kind concluded where both are known.
 

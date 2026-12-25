@@ -27,7 +27,7 @@ Part of [Model Plumbing](../README.md)
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Form a prompt from its solution
 
@@ -59,7 +59,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Select knowledge for a slot
 
@@ -93,7 +93,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Rate a prompt solution
 
@@ -127,7 +127,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Write a prompt solution spec
 
@@ -165,7 +165,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Get the data for named slots
 
@@ -199,7 +199,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 287 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 289 more
 
 ### Top implementations of Migrate a prompt to a solution
 
@@ -224,7 +224,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
 - **Ideals:**
   - **[Every prompt is a solution](../SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
-- **Used by:** [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
+- **Used by:** [Plan and respond to a request](../../../intelligence/SPECS.md#plan-and-respond-to-a-request), [Send model calls through one path](../../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
 - **Selected implementation:** **[Recorded Lines](SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
 - **Metric:** **[Check promises with scripts](SPECS.md#metric-for-brief-a-worker-session):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
@@ -232,7 +232,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Brief a worker session
 
@@ -268,7 +268,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/solution_prompts/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/solution_prompts/brief.py`](brief.py), [`hubofhubs/world/model_plumbing/solution_prompts/call_site_baseline.csv`](call_site_baseline.csv), [`hubofhubs/world/model_plumbing/solution_prompts/call_sites.py`](call_sites.py), [`hubofhubs/world/model_plumbing/solution_prompts/form_choice.py`](form_choice.py), [`hubofhubs/world/model_plumbing/solution_prompts/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/solution_prompts/knowledge.py`](knowledge.py), [`hubofhubs/world/model_plumbing/solution_prompts/migrate.py`](migrate.py) and 283 more
 
 ### Top implementations of Form a compact prompt from its solution
 

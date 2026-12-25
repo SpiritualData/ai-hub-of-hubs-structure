@@ -39,7 +39,7 @@
 
 ### operate-connected-systems
 
-<!-- esoi-base: name=03dbee08 approach=1bbafed2 purpose=b60cf88a description=c03a9f76 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=6c7331ae inputs=3d2b316c outputs=3169f579 effects=5fcff6cc usage_notes=58d6c530 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a milestones_sentence=2789a435 -->
+<!-- esoi-base: name=03dbee08 approach=1bbafed2 purpose=b60cf88a description=25d8bf60 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=6c7331ae inputs=3d2b316c outputs=3169f579 effects=5fcff6cc usage_notes=58d6c530 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a milestones_sentence=2789a435 -->
 
 > Chosen now: [One-Call MCP Write](#operate-connected-systemsmcp_operations) (it is the one selected).
 
@@ -49,7 +49,7 @@
 
 **Purpose:** Carry out an operation of a connected system on the AI's behalf.
 
-**Description:** Calls an operation of a connected system, such as a write through an MCP server. A consumer that declares its own system's operations (for example a product's operations tool) supplies that as another alternative of the same job.
+**Description:** Calls an operation of a connected system, such as a write through an MCP server. A consumer that declares its own system's operations (for example a product's operations tool) supplies that as another alternative of the same job. A change asked for in a request reaches it only as one of the operations that Carry out a system's operations lists, so that every change passes the same rules.
 
 **Out of scope:** Deciding to call it (the Planner and Delegation do that), the system's enduring integrations (Hands does that) and editing files (File Editing does that).
 
@@ -172,7 +172,7 @@
 
 ### write-through-mcp
 
-<!-- esoi-base: name=1bf63a2c approach=3f8c61e5 purpose=35a767eb description=e28ebe2b out_of_scope=58d9eda7 measures_of_success=b56ec19c milestones=9fc7012d knowledge=03e938eb parameters=866ca0f6 inputs=7ad16908 outputs=10f962cc effects=a392e512 usage_notes=f92219c3 application_question=605cd0b1 problem_ids=7eeb2140 ideal_ids=218dc476 metric_ids=dca4eb78 implementations=10182ab8 interface_name=215d282c selected=10182ab8 authoritative_metric_id=dca4eb78 milestones_sentence=88605323 -->
+<!-- esoi-base: name=1bf63a2c approach=3f8c61e5 purpose=35a767eb description=e8c0c4ed out_of_scope=58d9eda7 measures_of_success=b56ec19c milestones=9fc7012d knowledge=03e938eb parameters=866ca0f6 inputs=7ad16908 outputs=10f962cc effects=a392e512 usage_notes=f92219c3 application_question=605cd0b1 problem_ids=7eeb2140 ideal_ids=218dc476 metric_ids=dca4eb78 implementations=10182ab8 interface_name=215d282c selected=10182ab8 authoritative_metric_id=dca4eb78 milestones_sentence=88605323 -->
 
 > Chosen now: [MCP Operation Writer](#write-through-mcpmcp) (it is the one selected).
 
@@ -182,7 +182,7 @@
 
 **Purpose:** Carry out one named change on an external tool server, and only when an explicit allowlist permits that operation.
 
-**Description:** A write to an outside tool server happens only when it is allowed.
+**Description:** A write to an outside tool server happens only when it is allowed. A change asked for in a request reaches it only as one of the operations that Carry out a system's operations lists, so that every change passes the same rules.
 
 **Out of scope:** Reads from a tool server (read-from-a-connected-source does that), any operation that is not on the write allowlist, and deciding which change a request asks for (the planner and the consumer's own operations do that).
 

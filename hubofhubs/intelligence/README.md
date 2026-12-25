@@ -27,17 +27,14 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     accTitle: How the solutions of Intelligence connect
-    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
-    s0["Prepare information for the Mind<br/>(prepare-information-for-the-mind)"]
-    s1["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
-    s2["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
-    s0 -->|"cards, file_pieces, intuition_offers, part_steps"| s1
-    s2 -->|"risk_report"| s1
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
+    s0["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
+    s1["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
+    s1 -->|"risk_report"| s0
 ```
 
 The same in words:
 
-- Prepare information for the Mind gives cards, file pieces, intuition offers, part steps to Plan and respond to a request
 - Signal risks before risky steps gives risk report to Plan and respond to a request
 
 ## Code view
@@ -136,7 +133,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[The best option for each case is in use](../SPECS.md#hi1):** The implementations selected for solutions always reflect the best alternative available across all known resources and methods.
   - **[Every part earns its place in the whole](../SPECS.md#hi5):** The assembled whole does real work well for its users, and every part in it adds more to the whole than it costs.
 - **Uses:** [Give the AI a system's internal context](../body/internal_context/README.md), [Retrieve context within a token budget](subconscious/context_retriever/README.md), [Write search queries for a task](subconscious/context_retriever/README.md), [Write keyword queries for a task](subconscious/context_retriever/README.md), [Choose relevant candidates for a task](subconscious/context_retriever/README.md), [Describe what a task touches](subconscious/context_retriever/README.md), [Find what records say about a need](subconscious/context_retriever/README.md), [Find an applicable solution](subconscious/find_applicable_solution/README.md), [Measure solution applicability](subconscious/find_applicable_solution/README.md), [Start from the person's focus](subconscious/focus_context/README.md), [Find the guide sections that answer a question](subconscious/guide_search/README.md), [Surface useful information unasked](subconscious/intuition/README.md), [Provide local file context](subconscious/local_file_context/README.md), [Offer steps that similar requests needed](subconscious/neural_pathways/README.md), [Find relevant solutions](subconscious/relevant_solutions/README.md), [Propose cards from files](subconscious/local_file_context/cards_from_files/README.md), [Group overlapping topic cards](subconscious/local_file_context/cards_from_files/README.md), [Choose folder files to show first](subconscious/local_file_context/folder_view/README.md)
-- **Used by:** [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request), [Turn a request into a response](../README.md)
+- **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("prepare-information-for-the-mind", 'rust release')`
 - **Selected implementation:** **[The Subconscious](subconscious/README.md):** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
 - **Latest result:** not measured yet
@@ -167,7 +164,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[Swappable parts](../SPECS.md#hi4):** When a better part appears or a part fails, the system keeps working with the better or the working one, and no caller changes.
   - **[Agent work at the lowest cost that does it well](../SPECS.md#hideal-cheap-fast-harness-with-ideal-context):** Work handed to an agent finishes at the lowest cost and time that keeps the same quality, with context that is enough and no more.
   - **[The Mind sees what the request needs](SPECS.md#hideal-the-mind-sees-what-the-request-needs):** What the Mind sees for a request is fitted to that request, within a budget, and draws on the long view, the system's own data and the outside.
-- **Uses:** [Carry out a system's operations](../body/hands/system_operations/README.md), [Prepare information for the Mind](SPECS.md#prepare-information-for-the-mind), [Gate a piece before it is handed on](mind/delegation/README.md), [Judge response quality](critical_thinking/response_quality/README.md), [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path), [Decide when to ask a person](../consciousness/judgment_calls/README.md), [Replan the pieces that did not deliver](mind/planner/README.md), [Signal risks before risky steps](nervous_system/README.md), [Merge context into one view](mind/context_intake/README.md), [Delegate work with its authority](mind/delegation/README.md), [Change a project's code](mind/delegation/README.md), [Continue a path from kept outputs](mind/kept_path/README.md), [Plan a request into pieces](mind/planner/README.md), [Resolve a reference](mind/reference_resolver/README.md), [Route a request](mind/request_router/README.md), [Write the response](mind/response_writer/README.md)
+- **Uses:** [Carry out a system's operations](../body/hands/system_operations/README.md), [Call a vendor's model](../world/model_plumbing/vendor_model_caller/README.md), [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path), [Brief a worker session](../world/model_plumbing/solution_prompts/README.md), [Judge a claim against evidence](critical_thinking/decision_check/README.md), [Judge response quality](critical_thinking/response_quality/README.md), [Decide when to ask a person](../consciousness/judgment_calls/README.md), [Gate a piece before it is handed on](mind/delegation/README.md), [Replan the pieces that did not deliver](mind/planner/README.md), [Signal risks before risky steps](nervous_system/README.md), [Merge context into one view](mind/context_intake/README.md), [Delegate work with its authority](mind/delegation/README.md), [Change a project's code](mind/delegation/README.md), [Continue a path from kept outputs](mind/kept_path/README.md), [Plan a request into pieces](mind/planner/README.md), [Resolve a reference](mind/reference_resolver/README.md), [Route a request](mind/request_router/README.md), [Write the response](mind/response_writer/README.md)
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("plan-and-respond-to-a-request", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[The Mind](mind/README.md):** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.
@@ -223,10 +220,12 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
   - **[Guards earn their place](SPECS.md#hideal-guards-earn-their-place):** A guard is kept only when it catches something the model or harness would miss.
   - **[Attention follows learned risk](SPECS.md#hideal-attention-follows-learned-risk):** Rank the risks of a step by how much they matter, starting from what public sources say and learning from each person's corrections, and say where this departs from how a living nervous system avoids harm.
   - **[Risk and asking never disagree](../consciousness/SPECS.md#hideal-one-signal-contract):** How risky a step is and whether a person is asked about it never disagree, and a person's correction changes both at once.
+- **Uses:** `@esoi/find-risk-tags`, `@esoi/evolve-python-code`, `@esoi/apply-risk-tags`, [Send model calls through one path](../world/SPECS.md#send-model-calls-through-one-path)
 - **Used by:** [Gate a piece before it is handed on](mind/delegation/README.md), [Turn a request into a response](../README.md), [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("signal-risks-before-risky-steps", 'delete the old backup folder')`
-- **Selected implementation:** **[Consent Gate](nervous_system/SPECS.md#signal-risks-before-risky-stepsconsent_gate):** Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
-- **Latest result:** Consent Gate (`consent_gate`), score 0.74 (38 of 60 cases), 2026-11-17
+- **Selected implementation:** `ranked_report@detector=fast`
+  - **Who chose it:** promoted 2026-12-24 by esoi select --promote on the solution's metric cascade: ranked_report@detector=fast is chosen over consent_gate by the latest stage run; at their latest shared stage (cases_sha af498ff2) ranked_report@detector=fast 60/60 run 2026-12-24 at b691a961; consent_gate 38/60 run 2026-12-24 at b691a961; rule: two-sided paired test: best guess, not yet significant: ranked_report@detector=fast leads consent_gate (ranked_report@detector=fast 0.97 against consent_gate 0.737, difference +0.233; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); more cases would settle it
+- **Latest result:** `none`, score 0.64 (30 of 60 cases), 2026-12-24
 - **Metric:** **[Measure implementations on real cases](nervous_system/SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**

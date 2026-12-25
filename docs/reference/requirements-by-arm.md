@@ -235,7 +235,6 @@ at the repository root.
 | Route a request, Route Read Off the Plan (`route-a-request:plan_derived`) | none | none | none | none | no |
 | Route a request, One Cheap Classifier Call (`route-a-request:single_classifier`) | none | none | none | none | no |
 | Run an AI session in a terminal, ACP Client Session (an existing agent terminal draws the hub) (`run-an-ai-session-in-a-terminal:acp_client_session`) | none | none | `acp` via extra `acp` | program `toad` | no |
-| Run an AI session in a terminal, Adopted Session (the interface of an existing terminal agent) (`run-an-ai-session-in-a-terminal:adopted_session`) | none | none | `textual` via extra `textual`<br>`pydantic` via extra `adopted_ui` | none | no |
 | Run an AI session in a terminal, Line REPL (ahohs chat) (`run-an-ai-session-in-a-terminal:line_repl`) | none | none | none | none | no |
 | Run an AI session in a terminal, Live Session (reference terminal) (`run-an-ai-session-in-a-terminal:live_session`) | none | none | none | none | no |
 | Run an AI session in a terminal, Opencode Client Session (the stock opencode terminal draws the hub over its own HTTP API) (`run-an-ai-session-in-a-terminal:opencode_client_session`) | none | none | none | program `opencode` | no |

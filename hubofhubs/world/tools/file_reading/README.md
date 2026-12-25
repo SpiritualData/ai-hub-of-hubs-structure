@@ -24,7 +24,7 @@ Part of [The Tools](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/world/tools/file_reading/__init__.py`](__init__.py), [`hubofhubs/world/tools/file_reading/date_references.py`](date_references.py), [`hubofhubs/world/tools/file_reading/document_text.py`](document_text.py), [`hubofhubs/world/tools/file_reading/files_adapter.py`](files_adapter.py), [`hubofhubs/world/tools/file_reading/files_index.py`](files_index.py), [`hubofhubs/world/tools/file_reading/files_search_worker.py`](files_search_worker.py), [`hubofhubs/world/tools/file_reading/files_server.py`](files_server.py), [`hubofhubs/world/tools/file_reading/interface.py`](interface.py) and 281 more
+- Implemented by: [`hubofhubs/world/tools/file_reading/__init__.py`](__init__.py), [`hubofhubs/world/tools/file_reading/date_references.py`](date_references.py), [`hubofhubs/world/tools/file_reading/document_text.py`](document_text.py), [`hubofhubs/world/tools/file_reading/files_adapter.py`](files_adapter.py), [`hubofhubs/world/tools/file_reading/files_index.py`](files_index.py), [`hubofhubs/world/tools/file_reading/files_search_worker.py`](files_search_worker.py), [`hubofhubs/world/tools/file_reading/files_server.py`](files_server.py), [`hubofhubs/world/tools/file_reading/interface.py`](interface.py) and 283 more
 
 ### Top implementations of Read files within a folder
 

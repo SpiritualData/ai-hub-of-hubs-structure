@@ -184,7 +184,7 @@
 
 ### prioritize-what-competes-for-attention
 
-<!-- esoi-base: name=fdef35d0 approach=095910e8 purpose=08802dad description=ac2a0ec9 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=cc547fd4 inputs=e3c5ba3f outputs=9a05ee10 effects=aff3980e usage_notes=0f46bdc9 application_question=93aea3de problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d milestones_sentence=9c69d91b -->
+<!-- esoi-base: name=fdef35d0 approach=095910e8 purpose=23c83989 description=ac2a0ec9 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=cc547fd4 inputs=e3c5ba3f outputs=9a05ee10 effects=aff3980e usage_notes=0f46bdc9 application_question=93aea3de problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d milestones_sentence=9c69d91b -->
 
 > Chosen now: [Stated and Carried Fields](#prioritize-what-competes-for-attentionstated_fields) (it is the one selected and it leads the metric, 34 of 34 cases).
 
@@ -192,7 +192,7 @@
 
 **Approach:** Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most.
 
-**Purpose:** Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
+**Purpose:** Put what competes for a person's attention in the order that serves what they said matters: their work, the asks to them and their goals.
 
 **Description:** The one solution that orders, for a person, the three things that compete for their attention: the work the AI is about to start unasked (tasks, standing-work triggers), the asks the AI puts to the person (questions, decisions and approvals waiting for them), and the person's own goals, which in the hub are the milestones of the solutions of their intents. It reads what the person stated or implied and the fields the items carry, gives each place a reason and the priority in the form Metric Translation and the Planner use, and turns the person's priorities into ESOI weights. ESOI is the structure in which prioritization is carried out. It works with Proactivity, Judgment Calls, Objectives, Critical Thinking, Representatives and Guidance.
 

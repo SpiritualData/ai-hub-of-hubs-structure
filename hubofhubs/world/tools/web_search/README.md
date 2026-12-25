@@ -31,7 +31,7 @@ Part of [The Tools](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/tools/web_search/__init__.py`](__init__.py), [`hubofhubs/world/tools/web_search/apis.py`](apis.py), [`hubofhubs/world/tools/web_search/backends.py`](backends.py), [`hubofhubs/world/tools/web_search/cache.py`](cache.py), [`hubofhubs/world/tools/web_search/claude_login.py`](claude_login.py), [`hubofhubs/world/tools/web_search/fetch.py`](fetch.py), [`hubofhubs/world/tools/web_search/gemini.py`](gemini.py), [`hubofhubs/world/tools/web_search/google_link_reader.py`](google_link_reader.py) and 285 more
+- Implemented by: [`hubofhubs/world/tools/web_search/__init__.py`](__init__.py), [`hubofhubs/world/tools/web_search/apis.py`](apis.py), [`hubofhubs/world/tools/web_search/backends.py`](backends.py), [`hubofhubs/world/tools/web_search/cache.py`](cache.py), [`hubofhubs/world/tools/web_search/claude_login.py`](claude_login.py), [`hubofhubs/world/tools/web_search/fetch.py`](fetch.py), [`hubofhubs/world/tools/web_search/gemini.py`](gemini.py), [`hubofhubs/world/tools/web_search/google_link_reader.py`](google_link_reader.py) and 287 more
 
 ### Top implementations of Search the web
 

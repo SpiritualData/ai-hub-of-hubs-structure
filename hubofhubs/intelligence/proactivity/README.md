@@ -45,7 +45,7 @@ Part of [Intelligence](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[second-reading](../../self/integrity/measuring_methods/SPECS.md#second-reading)**
-- Implemented by: [`hubofhubs/intelligence/proactivity/__init__.py`](__init__.py), [`hubofhubs/intelligence/proactivity/instructions_lint.py`](instructions_lint.py), [`hubofhubs/intelligence/proactivity/interface.py`](interface.py), [`hubofhubs/intelligence/proactivity/recurrence.py`](recurrence.py), [`hubofhubs/intelligence/proactivity/standing.py`](standing.py), [`hubofhubs/intelligence/proactivity/standing_work.py`](standing_work.py), [`hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`](tests/test_instructions_lint.py), [`hubofhubs/intelligence/proactivity/tests/test_proactivity.py`](tests/test_proactivity.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/proactivity/__init__.py`](__init__.py), [`hubofhubs/intelligence/proactivity/instructions_lint.py`](instructions_lint.py), [`hubofhubs/intelligence/proactivity/interface.py`](interface.py), [`hubofhubs/intelligence/proactivity/recurrence.py`](recurrence.py), [`hubofhubs/intelligence/proactivity/standing.py`](standing.py), [`hubofhubs/intelligence/proactivity/standing_work.py`](standing_work.py), [`hubofhubs/intelligence/proactivity/tests/test_instructions_lint.py`](tests/test_instructions_lint.py), [`hubofhubs/intelligence/proactivity/tests/test_proactivity.py`](tests/test_proactivity.py) and 422 more
 
 ### Top implementations of Start standing work when due
 

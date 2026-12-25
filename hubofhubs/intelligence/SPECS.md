@@ -322,7 +322,7 @@
 > - [prepare-information-for-the-mind](#prepare-information-for-the-mind): Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each. Chosen now: [The Subconscious](subconscious/SPECS.md#subconscious) (it is the one selected).
 > - [plan-and-respond-to-a-request](#plan-and-respond-to-a-request): Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step. Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 > - [keep-working-toward-what-matters-beyond-the-request](#keep-working-toward-what-matters-beyond-the-request): Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking. Chosen now: [The Higher Mind](higher_mind/SPECS.md#higher_mind) (it is the one selected).
-> - [signal-risks-before-risky-steps](nervous_system/SPECS.md#signal-risks-before-risky-steps): Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. Chosen now: [Consent Gate](nervous_system/SPECS.md#signal-risks-before-risky-stepsconsent_gate) (it is the one selected and the metric determines it best, 38 of 60 cases).
+> - [signal-risks-before-risky-steps](nervous_system/SPECS.md#signal-risks-before-risky-steps): Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run. Chosen now: `ranked_report@detector=fast` (it is the one selected).
 > - [start-standing-work-when-due](proactivity/SPECS.md#start-standing-work-when-due): Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours). Chosen now: [Calendar Periods and Events](proactivity/SPECS.md#start-standing-work-when-duecalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
 > - [watch-the-structure](nervous_system/structure_watch/SPECS.md#watch-the-structure): Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls. Chosen now: [Best Tier Call](nervous_system/structure_watch/SPECS.md#watch-the-structurebest_tier_call) (it is the one selected and it leads the metric, 18 of 18 cases).
 
@@ -540,7 +540,7 @@
 
 **Implementations:**
 - [mind](mind/SPECS.md#mind) (The Mind)
-- [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker (not built))
+- [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker)
 
 **Interface name:** Reasoning;TurnSystem
 
@@ -616,26 +616,34 @@
 
 ### plan-and-respond-to-a-request:one_record
 
-<!-- esoi-base: name=2182b4e0 description=35b64feb advantages=da443c67 disadvantages=d6ac6d60 solution_id=1796ac8f uses_solution_ids=74ec402f -->
+<!-- esoi-base: name=3a219207 description=66fafcd2 advantages=f3334c07 disadvantages=c68c04ab artifacts=e6273a24 solution_id=1796ac8f uses_solution_ids=e9e9bdb7 -->
 
-**Name:** One Record, Read and Written by One Worker (not built)
+**Name:** One Record, Read and Written by One Worker
 
-**Description:** Would answer a request in one conversation with one model. It is given the record of the request and the operations the system offers, calls them until it can answer, and writes the reply itself. A check reads the reply against the same record. What it finds goes back into the same conversation, which may read or act again, and the best version checked is sent.
+**Description:** Answers a request in one conversation with one model that has the provider's native tool calls. It is given the record of the request; the operations the system offers are its tools, and a closed one is named with why. It calls them until it can answer and writes the reply itself; a change carries the person's own words, and a plain change is answered by its receipt. Code checks the reply for links, DOIs, figures, dates and form, then one model call judges each sentence against the same record and whether part of the request was left out. What is found goes back into the same conversation, and the best version checked is sent.
 
-**Advantages:** What was read reaches the reply because the same worker holds both. A simple question needs about three model calls: read, answer, check. A product plugs in by offering its operations.
+**Advantages:** What was read reaches the reply because the same worker holds both, and the conversation only grows, so the model's prompt cache holds. A plain change costs one model call, a question about records about three (call, reply, check). A product plugs in by offering its operations. Runs on a subscription login or a vendor key.
 
-**Disadvantages:** Not built. The record grows with every read. One model has to be good at acting and at writing, so a small one may need a stronger one for either.
+**Disadvantages:** The record grows with every read. One model has to be good at acting and at writing, so a small one may need a stronger one for either. Not selected and not measured on the metric yet. Attached pictures are not shown to the model. On a subscription login one tool result above 500,000 characters is not passed whole, and a transcript whose process ended is retold as text.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/one_worker/parts.py](mind/one_worker/parts.py)
+- [hubofhubs/intelligence/mind/one_worker/conversation.py](mind/one_worker/conversation.py)
+- [hubofhubs/intelligence/mind/one_worker/tools.py](mind/one_worker/tools.py)
+- [hubofhubs/intelligence/mind/one_worker/check.py](mind/one_worker/check.py)
+- [hubofhubs/world/model_plumbing/vendor_model_caller/claude_cli_turns.py](../world/model_plumbing/vendor_model_caller/claude_cli_turns.py)
 
 **Solution id:** [plan-and-respond-to-a-request](#plan-and-respond-to-a-request) (Plan and respond to a request)
 
 **Uses solution ids:**
 - [carry-out-a-systems-operations](../body/hands/system_operations/SPECS.md#carry-out-a-systems-operations) (Carry out a system's operations)
-- [prepare-information-for-the-mind](#prepare-information-for-the-mind) (Prepare information for the Mind)
-- [gate-a-piece-before-it-is-handed-on](mind/delegation/SPECS.md#gate-a-piece-before-it-is-handed-on) (Gate a piece before it is handed on)
-- [judge-response-quality](critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
+- [call-a-vendors-model](../world/model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
 - [send-model-calls-through-one-path](../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+- [brief-a-worker-session](../world/model_plumbing/solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
+- [judge-a-claim-against-evidence](critical_thinking/decision_check/SPECS.md#judge-a-claim-against-evidence) (Judge a claim against evidence)
+- [judge-response-quality](critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
 
-> Not filled in (add a line such as `**Artifacts:** text` to fill one): Artifacts, Sub intent.
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -36,7 +36,7 @@ Part of [The Self](../README.md)
   - **Measured by:**
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/self/assembler/__init__.py`](__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](arm_needs.py), [`hubofhubs/self/assembler/availability.py`](availability.py), [`hubofhubs/self/assembler/cli.py`](cli.py), [`hubofhubs/self/assembler/interface.py`](interface.py), [`hubofhubs/self/assembler/oneline.py`](oneline.py), [`hubofhubs/self/assembler/resolution.py`](resolution.py), [`hubofhubs/self/assembler/tests/test_availability.py`](tests/test_availability.py) and 770 more
+- Implemented by: [`hubofhubs/self/assembler/__init__.py`](__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](arm_needs.py), [`hubofhubs/self/assembler/availability.py`](availability.py), [`hubofhubs/self/assembler/cli.py`](cli.py), [`hubofhubs/self/assembler/interface.py`](interface.py), [`hubofhubs/self/assembler/oneline.py`](oneline.py), [`hubofhubs/self/assembler/resolution.py`](resolution.py), [`hubofhubs/self/assembler/tests/test_availability.py`](tests/test_availability.py) and 785 more
 
 ### Top implementations of Assemble the whole hub
 

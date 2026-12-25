@@ -19,7 +19,7 @@ Part of [Decide when to ask a person](../README.md)
 - **Ideals:**
   - **[One question worth answering](../../SPECS.md#hideal-one-question-worth-answering):** A question is a gift only when answering it leaves the person clearer than before and costs them less than it gives.
   - **[Asked only when wanted](../../SPECS.md#hideal-asked-only-when-the-person-would-want-it):** An AI representative asks a person when that person would want to be asked, and otherwise proceeds or declines.
-- **Used by:** [Understand next focus](../next_focus/README.md), [Align with the people served](../../../README.md)
+- **Used by:** [Align with the people served](../../../README.md)
 - **Entry call:** `hubofhubs.run("ask-the-question-that-matters-most", ...)`
 - **Selected implementation:** **[Worth Less the Interruption](SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption):** One formula of written assumptions: the doubt an answer removes times what waits on it, the person's own order and a milestone, times how likely this person answers that kind of question, less the minutes and the chance of an unwanted interruption; at most one a day and two passed over a week.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
@@ -28,7 +28,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 229 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 242 more
 
 ### Top implementations of Ask the question that matters most
 

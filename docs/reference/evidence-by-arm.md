@@ -25,7 +25,7 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | agent_sessions | subprocess_goal_runner@provider=anthropic,tier=best | 6 | 100.0% (61.0% to 100.0%), 6/6 | $0.07682 | 7.2 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | agent_sessions | subprocess_goal_runner@provider=anthropic,tier=fast | 18 | 100.0% (82.4% to 100.0%), 18/18 | $0.002339 | 6.3 (median) | ahead of subprocess_goal_runner@provider=anthropic,tier=fast (two-sided sign test p=6.1e-05) | none recorded |
 | agent_sessions_depth | native_tool_loop_runner@provider=anthropic,tier=fast (selected) | 9 | 88.9% (56.5% to 98.0%), 8/9 | $0.004525 | 12.6 (median) | selected | none recorded |
-| agent_sessions_depth | none | 5 | 0.0% (0.0% to 43.4%), 0/5 | no passing case | 0 (median) | none: best guess, no per-case rows to test (none 0.05 against native_tool_loop_runner@provider=anthropic,tier=fast 0.998) | none recorded |
+| agent_sessions_depth | none | 5 | 0.0% (0.0% to 43.4%), 0/5 | no passing case | 0 (median) | none: best guess, no per-case rows to test (none 0.05 against native_tool_loop_runner@provider=anthropic,tier=fast 0.998, difference -0.948) | none recorded |
 | agent_sessions_depth | solution_agents_native_runner@provider=anthropic,tier=fast | 9 | 88.9% (56.5% to 98.0%), 8/9 | $0.0067 | 9.1 (median) | solution_agents_native_runner@provider=anthropic,tier=fast is ahead, not significant (two-sided sign test p=1; 8/9, $0.0067 per pass) | none recorded |
 | agent_sessions_depth | stream_json_goal_runner@provider=anthropic,tier=fast | 9 | 100.0% (70.1% to 100.0%), 9/9 | $0.004122 | 10.7 (median) | stream_json_goal_runner@provider=anthropic,tier=fast is ahead, not significant (two-sided sign test p=1; 9/9, $0.004122 per pass) | public, grade D: cost Cache tokens written on an identical file-summarise task, Claude Sonnet 4.5 on OpenCode 1003: 53839 tokens (lower is better), grade D; flags: single_source, stale, confounded; needs an own run; public, grade C: quality Terminal-Bench 4.0 resolution rate, Claude Fable 5.1 (max effort) on mini-swe-agent with the same model on the Vals 4.0 board: 58.08: 0.5788 fraction (higher is better), grade C; flags: single_source, confounded; needs an own run; public, grade C: speed Terminal-Bench 4.0 mean trial duration, Claude Opus 5.5 (max effort) on Claude Code with Claude Sonnet 5.5 on the same board: 7431.6: 4790.4 seconds_per_task (lower is better), grade C; flags: single_source, confounded; needs an own run; public, grade D: token_efficiency Tokens sent before the user prompt on the first request, Claude Sonnet 4.5 on OpenCode 7000: 33000 tokens (lower is better), grade D; flags: single_source, confounded; needs an own run |
 | agent_sessions_hard | native_tool_loop_runner@provider=anthropic,tier=fast (selected) | 9 | 88.9% (56.5% to 98.0%), 8/9 | $0.008425 | 19.4 (median) | selected | none recorded |
@@ -59,11 +59,11 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | cards_from_files | cochange_topic_cards | 252 | 40.5% (34.6% to 46.6%), 102/252 | $0 | 0.1 (median) | ahead of cochange_topic_cards, not significant (two-sided sign test p=0.492) | none recorded |
 | cards_from_files | file_plus_topic_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of file_plus_topic_cards, not significant (two-sided sign test p=0.362) | none recorded |
 | cards_from_files | graphify_files | 63 | 4.8% (1.6% to 13.1%), 3/63 | $0 | 0.2 (median) | not compared: no run on the same cases as the selected arm | none recorded |
-| cards_from_files | llm_topic_cards | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0.02373 | 0 (median) | ahead of llm_topic_cards (two-sided sign test p=3.68e-05) | none recorded |
+| cards_from_files | llm_topic_cards | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0.02373 | 0 (median) | ahead of llm_topic_cards, not significant (two-sided sign test p=3.68e-05) | none recorded |
 | cards_from_files | one_card | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of one_card (two-sided sign test p=9.59e-70) | none recorded |
 | cards_from_files | one_card_per_folder | 252 | 15.1% (11.2% to 20.0%), 38/252 | $0 | 0.2 (median) | ahead of one_card_per_folder (two-sided sign test p=1.63e-36) | none recorded |
 | cards_from_files | per_file_symbols | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0 (median) | ahead of per_file_symbols, not significant (two-sided sign test p=0.492) | none recorded |
-| cards_from_files | topic_cards_replay | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0 | 0 (median) | ahead of topic_cards_replay (two-sided sign test p=0.00328) | none recorded |
+| cards_from_files | topic_cards_replay | 252 | 16.7% (12.6% to 21.8%), 42/252 | $0 | 0 (median) | ahead of topic_cards_replay, not significant (two-sided sign test p=0.00328) | none recorded |
 | cards_from_files | two_cards | 252 | 0.0% (0.0% to 1.5%), 0/252 | no passing case | 0.2 (median) | ahead of two_cards (two-sided sign test p=2.76e-70) | none recorded |
 | command_execution | bubblewrap_wrapper (selected) | 11 | 100.0% (74.1% to 100.0%), 11/11 | $0 | 0 (median) | selected | none recorded |
 | command_execution | refusal_floor | 11 | 81.8% (52.3% to 94.9%), 9/11 | $0 | 0 (median) | ahead of refusal_floor, not significant (two-sided McNemar p=0.5) | none recorded |
@@ -141,11 +141,11 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | file_edit_apply | claude_code_edit | 17 | 100.0% (81.6% to 100.0%), 17/17 | $0.03941 | 8.1 (median) | ahead of claude_code_edit (two-sided sign test p=0.000824) | none recorded |
 | file_edit_apply | fast_edit | 17 | 88.2% (65.7% to 96.7%), 15/17 | $0.002633 | 4.5 (median) | ahead of fast_edit, not significant (two-sided sign test p=0.332) | none recorded |
 | file_edit_apply | none | 17 | 0.0% (0.0% to 18.4%), 0/17 | no passing case | 0 (median) | ahead of none (two-sided sign test p=0.000824) | none recorded |
-| file_edit_apply | udiff | 17 | 88.2% (65.7% to 96.7%), 15/17 | $0.004573 | 7.81 (mean) | udiff: best guess, no per-case rows to test (udiff 0.892 against str_replace 0.946) | none recorded |
+| file_edit_apply | udiff | 17 | 88.2% (65.7% to 96.7%), 15/17 | $0.004573 | 7.81 (mean) | udiff: best guess, no per-case rows to test (udiff 0.892 against str_replace 0.946, difference -0.0535) | none recorded |
 | file_edit_goals | str_replace (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.00026 | 3.15 (median) | selected | none recorded |
 | file_edit_goals | claude_code_edit | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.03531 | 10.6 (median) | ahead of claude_code_edit (two-sided sign test p=5.59e-09) | none recorded |
 | file_edit_goals | fast_edit | 10 | 100.0% (72.2% to 100.0%), 10/10 | $0.00017 | 1.85 (median) | ahead of fast_edit, not significant (two-sided sign test p=0.0428) | none recorded |
-| file_edit_goals | none | 30 | 0.0% (0.0% to 11.4%), 0/30 | no passing case | 0.9 (median) | none: best guess, no per-case rows to test (none 0.298 against str_replace 0.992) | none recorded |
+| file_edit_goals | none | 30 | 0.0% (0.0% to 11.4%), 0/30 | no passing case | 0.9 (median) | none: best guess, no per-case rows to test (none 0.298 against str_replace 0.992, difference -0.694) | none recorded |
 | file_edit_goals | udiff | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0.0004133 | 4.75 (median) | ahead of udiff (two-sided sign test p=5.59e-09) | none recorded |
 | focus_context | llm_judged_focus_context (selected) | 52 | 92.3% (81.8% to 97.0%), 48/52 | $0.0009458 | 3.8 (median) | selected | none recorded |
 | focus_context | configured_focus_context | 64 | 79.7% (68.3% to 87.7%), 51/64 | $0 | 0 (median) | ahead of configured_focus_context, not significant (two-sided Fisher p=0.358) | none recorded |
@@ -153,7 +153,7 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | focus_context | no_context | 64 | 37.5% (26.7% to 49.7%), 24/64 | $0 | 0 (median) | ahead of no_context (two-sided Fisher p=7.73e-07) | none recorded |
 | focus_context | ranked_window_focus_context | 64 | 85.9% (75.4% to 92.4%), 55/64 | $0 | 0 (median) | not compared: no run on the same cases as the selected arm | none recorded |
 | folder_view | evidence_ranked (selected) | 41 | 95.1% (83.9% to 98.7%), 39/41 | $0 | 0.3 (median) | selected | none recorded |
-| folder_view | model_pick | 33 | 97.0% (84.7% to 99.5%), 32/33 | 0.5 model calls (no price) | 1 (median) | model_pick: best guess, no per-case rows to test (model_pick 0.97 against evidence_ranked 0.97) | none recorded |
+| folder_view | model_pick | 33 | 97.0% (84.7% to 99.5%), 32/33 | 0.5 model calls (no price) | 1 (median) | model_pick: best guess, no per-case rows to test (model_pick 0.97 (95% 0.85 to 0.99) against evidence_ranked 0.97, difference -0.000603) | none recorded |
 | folder_view | ported_baseline | 41 | 17.1% (8.5% to 31.3%), 7/41 | $0 | 0.1 (median) | ahead of ported_baseline (two-sided sign test p=1.94e-06) | none recorded |
 | form_a_prompt | records_render (selected) | 13 | 100.0% (77.2% to 100.0%), 13/13 | $0 | 0 (median) | selected | none recorded |
 | frontend_interface | json_wire (selected) | 28 | 100.0% (87.9% to 100.0%), 28/28 | $0 | 0 (median) | selected | none recorded |
@@ -175,7 +175,7 @@ the two-sided result against the selected arm, on the held-out cases, and the gr
 | intuition | nearest_cards | 20 | 50.0% (29.9% to 70.1%), 10/20 | $0 | 0 (median) | ahead of nearest_cards (two-sided McNemar p=0.00195) | none recorded |
 | judge_a_claim | formed_prompt (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |
 | judge_real_claims | formed_prompt (selected) | 31 | 96.8% (83.8% to 99.4%), 30/31 | $0.0002567 | 2.4 (median) | selected | none recorded |
-| judge_real_claims | hand_written | 31 | 87.1% (71.1% to 94.9%), 27/31 | $0.0001741 | 1.7 (median) | ahead of hand_written (two-sided sign test p=4.65e-06) | none recorded |
+| judge_real_claims | hand_written | 31 | 87.1% (71.1% to 94.9%), 27/31 | $0.0001741 | 1.7 (median) | ahead of hand_written, not significant (two-sided sign test p=4.65e-06) | none recorded |
 | judgment_calls | severity_policy (selected) | 72 | 100.0% (94.9% to 100.0%), 72/72 | $0 | 0 (median) | selected | none recorded |
 | judgment_calls | ask_every_time | 72 | 94.4% (86.6% to 97.8%), 68/72 | $0 | 0 (median) | ahead of ask_every_time, not significant (two-sided McNemar p=0.125) | none recorded |
 | kept_path | kept_by_digest (selected) | 30 | 100.0% (88.6% to 100.0%), 30/30 | $0 | 0 (median) | selected | none recorded |

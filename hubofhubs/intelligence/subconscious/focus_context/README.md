@@ -26,7 +26,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/subconscious/focus_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/focus_context/arms.py`](arms.py), [`hubofhubs/intelligence/subconscious/focus_context/brief.py`](brief.py), [`hubofhubs/intelligence/subconscious/focus_context/choose_reads.py`](choose_reads.py), [`hubofhubs/intelligence/subconscious/focus_context/grounded.py`](grounded.py), [`hubofhubs/intelligence/subconscious/focus_context/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/focus_context/judge.py`](judge.py), [`hubofhubs/intelligence/subconscious/focus_context/logged_days.py`](logged_days.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/focus_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/focus_context/arms.py`](arms.py), [`hubofhubs/intelligence/subconscious/focus_context/brief.py`](brief.py), [`hubofhubs/intelligence/subconscious/focus_context/choose_reads.py`](choose_reads.py), [`hubofhubs/intelligence/subconscious/focus_context/grounded.py`](grounded.py), [`hubofhubs/intelligence/subconscious/focus_context/interface.py`](interface.py), [`hubofhubs/intelligence/subconscious/focus_context/judge.py`](judge.py), [`hubofhubs/intelligence/subconscious/focus_context/logged_days.py`](logged_days.py) and 422 more
 
 ### Top implementations of Start from the person's focus
 

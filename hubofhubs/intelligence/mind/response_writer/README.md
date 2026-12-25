@@ -25,7 +25,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/response_writer/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/response_writer/answer.py`](answer.py), [`hubofhubs/intelligence/mind/response_writer/interface.py`](interface.py), [`hubofhubs/intelligence/mind/response_writer/out_of_reach.py`](out_of_reach.py), [`hubofhubs/intelligence/mind/response_writer/reply_from_reads.py`](reply_from_reads.py), [`hubofhubs/intelligence/mind/response_writer/second_reading.py`](second_reading.py), [`hubofhubs/intelligence/mind/response_writer/short_reply.py`](short_reply.py), [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/response_writer/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/response_writer/answer.py`](answer.py), [`hubofhubs/intelligence/mind/response_writer/interface.py`](interface.py), [`hubofhubs/intelligence/mind/response_writer/out_of_reach.py`](out_of_reach.py), [`hubofhubs/intelligence/mind/response_writer/reply_from_reads.py`](reply_from_reads.py), [`hubofhubs/intelligence/mind/response_writer/second_reading.py`](second_reading.py), [`hubofhubs/intelligence/mind/response_writer/short_reply.py`](short_reply.py), [`hubofhubs/intelligence/mind/response_writer/writer.py`](writer.py) and 422 more
 
 ### Top implementations of Write the response
 

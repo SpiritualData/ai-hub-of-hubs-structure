@@ -25,7 +25,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 422 more
 
 ### Top implementations of Plan a request into pieces
 
@@ -59,7 +59,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 422 more
 
 ### Top implementations of Replan the pieces that did not deliver
 

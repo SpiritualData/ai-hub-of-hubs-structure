@@ -1,6 +1,6 @@
 # Prioritize what competes for attention
 
-**Purpose:** Put what competes for a person's attention in the order they would: their work, the asks to them and their goals.
+**Purpose:** Put what competes for a person's attention in the order that serves what they said matters: their work, the asks to them and their goals.
 
 Breadcrumb: [Top](../../../esoi/README.md) > [Consciousness](../README.md) > Prioritize what competes for attention
 
@@ -32,7 +32,7 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/prioritization/__init__.py`](__init__.py), [`hubofhubs/consciousness/prioritization/interface.py`](interface.py), [`hubofhubs/consciousness/prioritization/ordering.py`](ordering.py), [`hubofhubs/consciousness/prioritization/signals.py`](signals.py), [`hubofhubs/consciousness/prioritization/tests/test_prioritization.py`](tests/test_prioritization.py), [`hubofhubs/consciousness/prioritization/types.py`](types.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py) and 229 more
+- Implemented by: [`hubofhubs/consciousness/prioritization/__init__.py`](__init__.py), [`hubofhubs/consciousness/prioritization/interface.py`](interface.py), [`hubofhubs/consciousness/prioritization/ordering.py`](ordering.py), [`hubofhubs/consciousness/prioritization/signals.py`](signals.py), [`hubofhubs/consciousness/prioritization/tests/test_prioritization.py`](tests/test_prioritization.py), [`hubofhubs/consciousness/prioritization/types.py`](types.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py) and 242 more
 
 ### Top implementations of Prioritize what competes for attention
 

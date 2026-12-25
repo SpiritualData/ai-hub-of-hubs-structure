@@ -26,7 +26,7 @@ Part of [The Mind](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/mind/kept_path/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/kept_path/continuing.py`](continuing.py), [`hubofhubs/intelligence/mind/kept_path/interface.py`](interface.py), [`hubofhubs/intelligence/mind/kept_path/stores.py`](stores.py), [`hubofhubs/intelligence/mind/kept_path/tests/test_kept_path.py`](tests/test_kept_path.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/kept_path/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/kept_path/continuing.py`](continuing.py), [`hubofhubs/intelligence/mind/kept_path/interface.py`](interface.py), [`hubofhubs/intelligence/mind/kept_path/stores.py`](stores.py), [`hubofhubs/intelligence/mind/kept_path/tests/test_kept_path.py`](tests/test_kept_path.py), [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py) and 422 more
 
 ### Top implementations of Continue a path from kept outputs
 

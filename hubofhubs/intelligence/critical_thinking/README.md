@@ -180,7 +180,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
   - **[Decisions held by independent checks](decision_check/SPECS.md#hideal-decisions-held-by-independent-checks):** A decision is accepted when small checks that each saw only their own evidence agree, and is settled from quoted evidence or not at all when they do not.
   - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
 - **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md), [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md)
-- **Used by:** [Check a decision with independent views](decision_check/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request), [Check a decision with independent views](decision_check/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-a-claim-against-evidence", ...)`
 - **Selected implementation:** **[Formed Prompt](decision_check/SPECS.md#judge-a-claim-against-evidenceformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the task, claims and evidence given, the standards supplied from ESOI records when the caller names an intent, and the verdicts asked.
 - **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21

@@ -105,7 +105,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
 
-**Out of scope:** Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
+**Out of scope:** Calling a tool of the outside world (Use the best tool of each category does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
 
 - **Problems:**
   - **[App connections rebuilt by every product](hands/SPECS.md#hp7):** Many products rebuild each app connection (calendar, drive, notes, chat) with their own screen, storage and tool code, so a new app costs code in every layer and often arrives months after hubs list it.

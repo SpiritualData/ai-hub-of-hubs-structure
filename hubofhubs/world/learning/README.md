@@ -51,7 +51,7 @@ Part of [The World](../README.md)
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py), [`hubofhubs/world/learning/registry_research.py`](registry_research.py), [`hubofhubs/world/learning/research_freshness_reader/__init__.py`](research_freshness_reader/__init__.py), [`hubofhubs/world/learning/research_freshness_reader/interface.py`](research_freshness_reader/interface.py) and 281 more
+- Implemented by: [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py), [`hubofhubs/world/learning/registry_research.py`](registry_research.py), [`hubofhubs/world/learning/research_freshness_reader/__init__.py`](research_freshness_reader/__init__.py), [`hubofhubs/world/learning/research_freshness_reader/interface.py`](research_freshness_reader/interface.py) and 283 more
 
 ### Top implementations of Keep recommendations current
 

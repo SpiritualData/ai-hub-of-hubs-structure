@@ -12,7 +12,7 @@ Part of [Consciousness](../README.md)
 
 **Application question:** How many people do you want to hear from?
 
-**Out of scope:** Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
+**Out of scope:** Replacing a real person's judgement where one is available, estimating how many people want something, comparing groups of people, showing that there is no problem, holding an identity over time once a person is cast, and judging the work a simulated person produces.
 
 - **Problems:**
   - **[Measurements that need people are not run](SPECS.md#hprob-measurement-waits-for-people):** A measurement that needs people (owners who apply a method, delegates who act from a specification, newcomers who read a page) is left unrun because the people cannot be gathered, so whether the work serves people stays unknown.
@@ -31,7 +31,7 @@ Part of [Consciousness](../README.md)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/simulated_people/__init__.py`](__init__.py), [`hubofhubs/consciousness/simulated_people/attribute_grid_cast.py`](attribute_grid_cast.py), [`hubofhubs/consciousness/simulated_people/interface.py`](interface.py), [`hubofhubs/consciousness/simulated_people/tests/test_simulated_people.py`](tests/test_simulated_people.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py) and 229 more
+- Implemented by: [`hubofhubs/consciousness/simulated_people/__init__.py`](__init__.py), [`hubofhubs/consciousness/simulated_people/attribute_grid_cast.py`](attribute_grid_cast.py), [`hubofhubs/consciousness/simulated_people/interface.py`](interface.py), [`hubofhubs/consciousness/simulated_people/tests/test_simulated_people.py`](tests/test_simulated_people.py), [`docs/reference/work-trace-event.schema.json`](../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../ai_session_experience/acp_agent/__init__.py) and 242 more
 
 ### Top implementations of Simulate people for measurement
 

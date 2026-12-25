@@ -77,7 +77,7 @@
 
 ### act-as-a-representative:declared_authority
 
-<!-- esoi-base: name=bca2e4a4 description=7e857fbc advantages=0cf52abf disadvantages=de963810 artifacts=6ee8d2fb solution_id=aef3d82b -->
+<!-- esoi-base: name=bca2e4a4 description=7e857fbc advantages=0cf52abf disadvantages=de963810 artifacts=6ee8d2fb solution_id=aef3d82b uses_solution_ids=7ab4dab0 -->
 
 **Name:** Declared Authority
 
@@ -92,7 +92,11 @@
 
 **Solution id:** [act-as-a-representative](#act-as-a-representative) (Act as a representative)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- @esoi/interpret-philosophy
+- @esoi/evolve-python-code
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 

@@ -27,7 +27,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 422 more
 
 ### Top implementations of Delegate work with its authority
 
@@ -62,7 +62,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 413 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 424 more
 
 ### Top implementations of Gate a piece before it is handed on
 
@@ -97,7 +97,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 422 more
 
 ### Top implementations of Change a project's code
 
