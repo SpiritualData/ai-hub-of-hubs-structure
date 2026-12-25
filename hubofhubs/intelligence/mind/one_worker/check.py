@@ -1,0 +1,89 @@
+"""The check of a reply against the record: what code can tell first, then one model call that judges each sentence and whether anything asked was left out."""
+from __future__ import annotations
+
+from datetime import date
+from typing import Callable, List, Optional, Sequence
+
+from hubofhubs.body.hands.system_operations.words import Operation
+from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
+from hubofhubs.intelligence.critical_thinking.response_quality.citations import dois_in, unlisted_dois
+from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import day_count_errors, event_offset_errors, right_weekdays
+from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, cut_unsupported
+from hubofhubs.intelligence.critical_thinking.response_quality.link_detect import extract_urls
+from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import evidence_urls, normalize_url_for_match, trim_url
+from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize
+from hubofhubs.intelligence.mind.one_worker.tools import closed_list
+from hubofhubs.intelligence.mind.request_record import FORM, REQUEST, TRUTH, Finding, RequestRecord
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+
+
+def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
+                private_roots: Sequence[str] = ()) -> List[Finding]:
+    """What is wrong with ``text`` as the reply to this record, empty when nothing is."""
+    if not text.strip():
+        return [Finding(REQUEST, "There is no reply.")]
+    evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
+    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots)
+    return found + judged(record, text, operations, judge, ask)
+
+
+def unseen_sources(text: str, evidence: str) -> List[Finding]:
+    """Links and DOIs that nothing in the record holds."""
+    seen = evidence_urls(evidence)
+    links = [url for url in extract_urls(text) if normalize_url_for_match(trim_url(url)) not in seen]
+    return [Finding(TRUTH, f"This link or DOI appears nowhere in the record: {source}", source) for source in links + unlisted_dois(text, dois_in(evidence))]
+
+
+def wrong_figures(record: RequestRecord, text: str, evidence: str) -> List[Finding]:
+    """Figures that nothing read for this request holds. A reply that read nothing is general knowledge or talk, which only the model check can judge."""
+    if not record.receipts:
+        return []
+    return [Finding(TRUTH, f"This figure appears nowhere in the record: {figure}", figure) for figure in dict.fromkeys(cut_unsupported(text, evidence)[1])]
+
+
+def wrong_dates(record: RequestRecord, text: str, evidence: str) -> List[Finding]:
+    """Day counts and weekdays that the calendar denies."""
+    found = [Finding(TRUTH, error) for error in day_count_errors(text, evidence) + event_offset_errors(text)]
+    today = day_of(record.asked.now)
+    if today is not None and right_weekdays(text, today, evidence) != text:
+        found.append(Finding(TRUTH, f"A weekday does not match its date. By the calendar it reads: {right_weekdays(text, today, evidence)}"))
+    return found
+
+
+def day_of(now: str) -> Optional[date]:
+    try:
+        return date.fromisoformat(now[:10])
+    except ValueError:
+        return None
+
+
+def wrong_form(text: str, private_roots: Sequence[str]) -> List[Finding]:
+    """What a reader is never shown, in a reply that no worker's text was cleaned for."""
+    found = [Finding(FORM, "It holds an em dash.")] if remove_em_dashes(text) != text else []
+    return found + ([Finding(FORM, "It shows a folder of the machine.")] if relativize(text, private_roots) != text else [])
+
+
+# ---- the one model check ---------------------------------------------------------------------------------------------------------------------------------------------------
+
+def sentences_of(text: str) -> List[str]:
+    return [piece.strip() for line in text.split("\n") for piece in SENTENCE_END.split(line) if any(c.isalnum() for c in piece)]
+
+
+def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: str) -> bool:
+    """A reply that only asks, or that is only what the receipts say."""
+    said = " ".join(r.said or r.why for r in record.receipts)
+    return all(s.endswith("?") for s in sentences) or (bool(said) and text.strip() == said.strip())
+
+
+def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
+    """One model call: each sentence against the record, and whether the reply leaves part of the request out."""
+    sentences = sentences_of(text)
+    if has_nothing_to_judge(record, sentences, text):
+        return []
+    can = "\n".join(f"- {op.name}: {op.does}" for op in operations if op.open)
+    evidence = "\n\n".join(part for part in (record.view(), "CAN BE DONE HERE\n" + can if can else "", closed_list(operations)) if part)
+    verdicts = judge.judge(brief_text("one_worker_check_task"), sentences + [brief_text("one_worker_check_whole")], evidence, ask)
+    failing = [index for index, verdict in sorted(verdicts.items()) if verdict["fails"]]
+    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason.") if index == len(sentences)
+            else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index]) for index in failing]

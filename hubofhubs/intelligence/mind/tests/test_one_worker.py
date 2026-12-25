@@ -1,0 +1,215 @@
+"""The one worker: one model in one conversation decides, calls operations in its tool format and writes; a check reads the reply against the record.
+
+The model is scripted and nothing leaves the machine. Each case is a promise of the request flow that rests on the worker."""
+import json
+
+from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
+from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
+from hubofhubs.intelligence.mind.request_record import Asked
+from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
+from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
+
+OPERATIONS = (
+    Operation("read_notes", "The notes that match are read."),
+    Operation("add_item", "The item is on the list.", inputs={"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"]}, effect="adds"),
+    Operation("search_web", "The web is searched."),
+    Operation("send_mail", "The mail is sent.", effect="sends", open=False, closed_because="no mail account is connected"),
+)
+
+
+class Shop:
+    def __init__(self, **answers):
+        self.answers, self.calls = answers, []
+
+    def offered(self, request="", person="", subject=""):
+        return OPERATIONS
+
+    def carry_out(self, name, inputs, person="", subject=""):
+        self.calls.append((name, dict(inputs)))
+        if name in self.answers:
+            return self.answers[name]
+        if name == "add_item":
+            return Receipt(name, "done", "adds", said=f"{inputs.get('title')} is on your list.")
+        return Receipt(name, "done", passages=(Passage("The launch is on 3 May.", where="Plan"),))
+
+
+def calls(*wanted):
+    """A model turn that calls tools: each wanted is ``(name, args)``."""
+    return ModelTurn(calls=[ToolCall(id=f"c{i}-{name}", name=name, args=dict(args)) for i, (name, args) in enumerate(wanted)])
+
+
+def says(text):
+    return ModelTurn(text=text)
+
+
+class Model:
+    """A scripted model that keeps what it was given."""
+
+    def __init__(self, *turns, fails=()):
+        self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
+
+    def turn(self, transcript, system, tools):
+        self.given.append([dict(m) for m in transcript])
+        self.systems.append(system)
+        self.tools.append(tools)
+        return self.turns.pop(0)
+
+    def ask(self, prompt):
+        """The judge: fails the claims whose number is listed for this call."""
+        self.judged.append(prompt)
+        failing = self.fails.pop(0) if self.fails else ()
+        return json.dumps({"verdicts": [{"n": n, "fails": n in failing, "quote": ""} for n in range(1, 41)]})
+
+
+def run(words, model, shop=None, reader=Reader(), limits=Limits(), host=QuietHost(), **asked):
+    shop = shop or Shop()
+    parts = one_worker_parts(model.turn, model.ask, reader)
+    return respond_to_request(Asked(words, person="p1", **asked), shop, parts, limits, host), shop
+
+
+def shown(model, turn=-1):
+    """Everything the model had been given at one of its turns, as text."""
+    return json.dumps(model.given[turn], ensure_ascii=False, default=str)
+
+
+def test_a_plain_change_costs_one_model_call_and_its_receipt_is_the_reply():
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
+    response, shop = run("Please add oil", model)
+    assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})]
+    assert len(model.given) == 1 and model.judged == []
+
+
+def test_a_change_needs_the_persons_own_words():
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "please buy oil", "settles": True})), says("Nothing was added."))
+    response, shop = run("What is on my list?", model)
+    assert shop.calls == [] and "none of their words ask for this change" in shown(model)
+
+
+def test_the_offered_operations_are_the_tools_and_a_closed_one_is_named_with_why():
+    model = Model(says("I can't send it: no mail account is connected."))
+    run("mail Sam", model)
+    names = {tool.name for tool in model.tools[0]}
+    assert names == {"read_notes", "add_item", "search_web"}
+    assert "send_mail" in shown(model, 0) and "no mail account is connected" in shown(model, 0)
+    add = next(tool for tool in model.tools[0] if tool.name == "add_item")
+    read = next(tool for tool in model.tools[0] if tool.name == "read_notes")
+    assert "their_words" in add.schema["required"] and "their_words" not in read.schema["properties"]
+
+
+def test_what_a_read_gave_comes_back_uncut_in_the_same_conversation():
+    long = "x" * 60_000
+    model = Model(calls(("read_notes", {})), says("Your notes hold one long line."))
+    run("what do my notes say?", model, Shop(read_notes=Receipt("read_notes", "done", passages=(Passage(long),))))
+    assert long in shown(model, 1) and model.given[1][:1] == model.given[0] and model.systems[0] == model.systems[1]
+    assert [m["role"] for m in model.given[1]] == ["user", "assistant", "tool"]
+
+
+def test_each_result_answers_its_own_call():
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil"}), ("read_notes", {}), ("add_item", {"title": "Wax", "their_words": "add oil"})),
+                  says("Both are on the list and the launch is on 3 May."))
+    run("add oil and wax, and when is the launch?", model)
+    results = {r["id"]: r["text"] for r in model.given[1][-1]["results"]}
+    assert "Oil is on" in results["c0-add_item"] and "3 May" in results["c1-read_notes"] and "Wax is on" in results["c2-add_item"]
+
+
+def test_a_follow_up_yes_has_the_conversation_and_can_order_the_change():
+    before = ({"by": "p1", "text": "what should I buy?"}, {"by": "assistant", "text": "Shall I add oil to your list?"})
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "yes", "settles": True})))
+    response, shop = run("yes", model, conversation=before)
+    assert shop.calls and "Shall I add oil" in shown(model, 0)
+
+
+def test_the_time_and_what_did_not_arrive_are_told():
+    model = Model(says("The file did not arrive."))
+    run("sum the attached sheet", model, now="2026-03-02 09:00")
+    assert "2026-03-02 09:00" in shown(model, 0) and "Nothing arrived with this message." in shown(model, 0)
+
+
+def test_the_readers_voice_and_preferences_reach_the_worker():
+    model = Model(says("Ok."))
+    run("hello", model, reader=Reader(voice="warm and brief", preferences=("no lists",)))
+    assert "warm and brief" in model.systems[0] and "no lists" in model.systems[0]
+
+
+def test_a_figure_or_link_no_read_gave_is_written_again():
+    model = Model(calls(("read_notes", {})), says("The launch is on 9 May, see https://example.com/plan"), says("The launch is on 3 May."))
+    response, shop = run("when is the launch?", model)
+    assert response.text == "The launch is on 3 May."
+    told = model.given[2][-1]["text"]
+    assert "9" in told and "https://example.com/plan" in told and "launch is on 9 May" in told
+    assert model.given[2][-2]["role"] == "assistant"
+
+
+def test_a_weekday_that_the_calendar_denies_is_a_finding():
+    record_says = Receipt("read_notes", "done", passages=(Passage("The launch is on 14 January 2027."),))
+    model = Model(calls(("read_notes", {})), says("It is Wednesday 14 January 2027."), says("It is 14 January 2027."))
+    assert run("when?", model, Shop(read_notes=record_says), now="2026-12-24")[0].text == "It is 14 January 2027."
+
+
+def test_one_model_check_reads_the_reply_against_the_record():
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam owns it."), says("The launch is on 3 May."), fails=[(2,)])
+    response, shop = run("when is the launch?", model)
+    assert response.text == "The launch is on 3 May." and len(model.judged) == 2
+    assert "Sam owns it." in model.given[2][-1]["text"] and "The launch is on 3 May." in model.judged[0] and "send_mail" in model.judged[0]
+    assert response.record.versions[0].findings[0].about == "truth"
+
+
+def test_a_part_of_the_request_left_out_is_a_finding():
+    model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), fails=[(2,)])
+    response, shop = run("what are oil and wax?", model)
+    assert response.text.endswith("solid.") and response.record.versions[0].findings[0].about == "request"
+
+
+def test_a_reply_that_only_asks_is_not_judged():
+    model = Model(says("Which list do you mean?"))
+    run("add it", model)
+    assert model.judged == []
+
+
+def test_dashes_and_private_folders_never_reach_the_reader():
+    model = Model(says("See /srv/work/run/notes.md \u2014 it is there."))
+    response, shop = run("where?", model, reader=Reader(private_roots=("/srv/work/run",)))
+    assert "\u2014" not in response.text and "/srv/work" not in response.text and "notes.md" in response.text
+
+
+def test_when_no_more_steps_are_taken_the_reply_is_still_written():
+    model = Model(calls(("read_notes", {})), calls(("search_web", {})), says("I read the notes only: the launch is on 3 May."))
+    response, shop = run("tell me all", model, limits=Limits(rounds=1))
+    assert response.text.startswith("I read the notes") and len(shop.calls) == 1 and "no more" in shown(model).lower()
+    assert "Write the reply now" in model.given[1][-1]["results"][-1]["text"]
+
+
+def test_words_added_while_it_runs_reach_the_worker():
+    class Adding(QuietHost):
+        turns = [(), ({"by": "p1", "text": "and add wax"},)]
+
+        def said_since(self):
+            return self.turns.pop(0) if self.turns else ()
+    model = Model(calls(("read_notes", {})), calls(("add_item", {"title": "Wax", "their_words": "add wax"})), says("Wax is on your list. The launch is on 3 May."))
+    response, shop = run("when is the launch?", model, host=Adding())
+    assert "and add wax" in shown(model, 1) and shop.calls[-1] == ("add_item", {"title": "Wax"})
+
+
+def test_each_request_has_its_own_conversation():
+    first, second = Model(says("A.")), Model(says("B."))
+    parts = one_worker_parts(first.turn, first.ask)
+    respond_to_request(Asked("one"), Shop(), parts)
+    parts = one_worker_parts(second.turn, second.ask)
+    respond_to_request(Asked("two"), Shop(), parts)
+    assert "one" not in shown(second, 0)
+
+
+def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
+    class Vendor:
+        used = []
+
+        def tool_turn(self, transcript, *, model, system="", tools=None):
+            self.used.append(model)
+            return says("Oil is a lubricant.")
+
+        def answer(self, messages, *, model, system=None):
+            self.used.append(model)
+            return json.dumps({"verdicts": []})
+
+    parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
+    assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small"]

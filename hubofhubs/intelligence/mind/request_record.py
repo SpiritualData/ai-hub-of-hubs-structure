@@ -126,6 +126,11 @@ class RequestRecord:
 
     # ---- what every step reads --------------------------------------------------------------------------------------------------------------------------------------------------
 
+    def speaker(self, turn: Mapping[str, Any]) -> str:
+        """Who said an earlier turn, with the person themselves named as such."""
+        by = str(turn.get("by") or "unknown")
+        return "the person" if self.asked.person and by == self.asked.person else by
+
     def view(self) -> str:
         """The record as text, whole. It is not cut here: a caller that has to stay within a size reads less, or asks for less, and says so in a receipt."""
         parts = ["THE PERSON'S WORDS\n" + self.asked.words]
@@ -134,7 +139,9 @@ class RequestRecord:
         if self.meaning:
             parts.append("WHAT IT SEEMS TO MEAN (a reading of the words above, which decide)\n" + self.meaning)
         if self.asked.conversation:
-            parts.append("SAID BEFORE\n" + "\n".join(f"{turn.get('by') or 'unknown'}: {turn.get('text') or ''}" for turn in self.asked.conversation))
+            parts.append("SAID BEFORE\n" + "\n".join(f"{self.speaker(turn)}: {turn.get('text') or ''}" for turn in self.asked.conversation))
+        if self.asked.subject:
+            parts.append("WHERE THEY ARE (context, which may not be what they mean)\n" + self.asked.subject)
         parts.append("ATTACHED\n" + ("\n".join(str(a.get("name") or a) for a in self.asked.attachments) if self.asked.attachments else "Nothing arrived with this message."))
         parts += [told(receipt) for receipt in self.receipts]
         if self.asked.now:

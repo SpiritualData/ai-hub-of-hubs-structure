@@ -1,0 +1,38 @@
+"""The ``Parts`` of the request flow as one worker: ``decide`` and ``write`` are one conversation, ``check`` reads against the same record."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import partial
+from typing import Any, Callable, Optional, Tuple
+
+from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
+from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
+from hubofhubs.intelligence.mind.request_flow import Parts
+from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
+
+
+@dataclass(frozen=True)
+class Reader:
+    """Who reads the reply: the voice and preferences to write in, and the folders of the machine that a reply never shows."""
+    voice: str = ""
+    preferences: Tuple[str, ...] = ()
+    private_roots: Tuple[str, ...] = ()
+
+
+def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None) -> Parts:
+    """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check. Make new ones for every request,
+    since they hold its conversation."""
+    if judge is None:
+        from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
+        judge = FormedJudge()
+    conversation = Conversation(turn, reader)
+    return Parts(conversation.decide, conversation.write,
+                 lambda record, text: check_reply(record, text, conversation.operations, judge, ask, reader.private_roots))
+
+
+def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast") -> Parts:
+    """The parts for one request on a vendor's model caller that has ``tool_turn``, with the model of each tier looked up by ``resolve_tier``."""
+    asking = ViaVendor(vendor, chooser=None, tiers={checker: resolve_tier(checker)})      # every tier named is given, so no chooser is asked
+    return one_worker_parts(partial(vendor.tool_turn, model=resolve_tier(worker)),
+                            partial(asking.ask, tier=checker), reader)

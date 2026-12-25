@@ -1,0 +1,127 @@
+"""The one conversation of a request: the record goes in, tool calls and replies come out, and receipts come back as the results of the calls."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Sequence
+
+from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOWN, Operation, Receipt
+from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
+from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
+from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, tool_name, tool_of
+from hubofhubs.intelligence.mind.request_flow import Decision
+from hubofhubs.intelligence.mind.request_record import RequestRecord, told
+from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
+from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall, ToolSpec, tool_message, user_message
+
+if TYPE_CHECKING:
+    from hubofhubs.intelligence.mind.one_worker.parts import Reader
+
+#: One model call with native tool use: the neutral transcript, the system text and the tools in, what the model said and called out.
+Turn = Callable[[List[Dict[str, Any]], str, List[ToolSpec]], ModelTurn]
+CALLS_AFTER_THE_LAST_STEP = 2
+
+
+class Conversation:
+    """What stays open between the steps of one request: the transcript, which only grows, so the model's prompt cache holds."""
+
+    def __init__(self, turn: Turn, reader: "Reader"):
+        self.turn, self.reader = turn, reader
+        self.system = system_text(reader)
+        self.transcript: List[Dict[str, Any]] = []
+        self.operations: Sequence[Operation] = ()
+        self.by_tool: Dict[str, Operation] = {}
+        self.tools: List[ToolSpec] = []
+        self.waiting: List[ToolCall] = []                  # calls that have no result yet
+        self.receipts_sent = self.added_sent = 0
+
+    # ---- the two parts of the flow ----------------------------------------------------------------------------------------------------------------------------------------
+
+    def decide(self, record: RequestRecord, operations: Sequence[Operation]) -> Decision:
+        """The calls the worker makes next, or its reply."""
+        if not self.transcript:
+            self.open(record, operations)
+        else:
+            self.deliver(record)
+        got = self.next_turn()
+        if got.calls:
+            return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), settled=settles(got.calls, self.by_tool))
+        return Decision(reply=self.clean(got.text))
+
+    def write(self, record: RequestRecord) -> str:
+        """The reply, in the same conversation, after the results still owed and what a check found. No step follows it, and the model is told so."""
+        if not self.transcript:
+            self.open(record, self.operations)
+        self.deliver(record, rewrite_note(record) or brief_text("one_worker_write"))
+        got = self.next_turn()
+        for _ in range(CALLS_AFTER_THE_LAST_STEP):
+            if not got.calls:
+                break
+            self.transcript.append(tool_message([{"id": c.id, "name": c.name, "text": brief_text("one_worker_no_more_steps")} for c in got.calls]))
+            self.waiting = []
+            got = self.next_turn()
+        text = self.clean(got.text)
+        if not text:
+            raise RuntimeError("the model gave no reply")
+        return text
+
+    # ---- what goes into the conversation -------------------------------------------------------------------------------------------------------------------------------------
+
+    def open(self, record: RequestRecord, operations: Sequence[Operation]) -> None:
+        self.operations = tuple(operations)
+        self.by_tool = {tool_name(op.name): op for op in operations if op.open}
+        self.tools = [tool_of(op) for op in self.by_tool.values()]
+        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations)) if part)))
+        self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+
+    def deliver(self, record: RequestRecord, note: str = "") -> None:
+        """Add what the record holds that the model has not seen: results of its calls first, then what the person added, then ``note``."""
+        fresh, added = record.receipts[self.receipts_sent:], record.asked.added[self.added_sent:]
+        self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+        said = "SAID SINCE\n" + "\n".join(str(t.get("text") or "") for t in added) if added else ""
+        extra = "\n\n".join(part for part in (said, note) if part)
+        if self.waiting:
+            results = results_of(self.waiting, fresh, self.by_tool)
+            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], extra) if part)
+            self.transcript.append(tool_message(results))
+            self.waiting = []
+            return
+        extra = "\n\n".join(part for part in [told(r) for r in fresh] + [extra] if part)
+        if extra:
+            self.transcript.append(user_message(extra))
+
+    def next_turn(self) -> ModelTurn:
+        got = self.turn(self.transcript, system=self.system, tools=self.tools)
+        self.transcript.append(got.as_message())
+        self.waiting = list(got.calls)
+        return got
+
+    def clean(self, text: str) -> str:
+        """A text of the model without what no reader is shown: em dashes, private folders and internal ids in brackets."""
+        return str(without_id_asides(relativize(remove_em_dashes(text), self.reader.private_roots))).strip()
+
+
+def system_text(reader: "Reader") -> str:
+    """The worker's rules, formed from their record, and how this reader likes replies."""
+    liked = "\n".join(f"- {line}" for line in ((reader.voice,) if reader.voice else ()) + tuple(reader.preferences))
+    return "\n\n".join(part for part in (brief_text("one_worker_rules"), "HOW THEY LIKE REPLIES\n" + liked if liked else "") if part)
+
+
+def rewrite_note(record: RequestRecord) -> str:
+    """What to tell the worker about the last version of the reply, empty when nothing was found."""
+    last = record.versions[-1] if record.versions else None
+    if last is None or not last.findings:
+        return ""
+    return "\n".join([brief_text("one_worker_rewrite"), "THE REPLY", last.text, "FAULTS"] + [f"- {finding.why}" for finding in last.findings])
+
+
+def results_of(calls: Sequence[ToolCall], receipts: Sequence[Receipt], by_tool: Dict[str, Operation]) -> List[Dict[str, Any]]:
+    """The receipt of each call as its result. Receipts of one operation come in the order of its calls."""
+    left, results = list(receipts), []
+    for call in calls:
+        name = by_tool[call.name].name if call.name in by_tool else call.name
+        receipt = next((r for r in left if r.operation == name), None)
+        if receipt is None:
+            results.append({"id": call.id, "name": call.name, "text": brief_text("one_worker_no_more_steps")})
+            continue
+        left.remove(receipt)
+        results.append({"id": call.id, "name": call.name, "text": told(receipt), "error": receipt.state in (REFUSED, FAILED, UNKNOWN)})
+    return results

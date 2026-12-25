@@ -953,6 +953,11 @@ class ClaudeCliProvider(ModelProviderBase):
             return self._invoke(prompt, model=model, system=system, content=messages[0]["content"])
         return self._invoke(prompt, model=model, system=system)
 
+    def tool_turn(self, transcript: List[Dict[str, Any]], *, model: str, system: str = "", tools: Optional[List[Any]] = None) -> Any:
+        """One turn of an agent loop with the model's native tool calls, on the subscription login (``claude_cli_turns``)."""
+        from hubofhubs.world.model_plumbing.vendor_model_caller import claude_cli_turns
+        return claude_cli_turns.tool_turn(self, transcript, model=model, system=system, tools=tools or ())
+
     # --- the CLI's own web tools ----------------------------------------------
 
     def supports_web_search(self, model: Optional[str] = None) -> bool:

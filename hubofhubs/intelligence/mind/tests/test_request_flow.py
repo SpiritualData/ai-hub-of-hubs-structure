@@ -126,3 +126,9 @@ def test_whoever_decides_can_give_the_reply_and_it_is_checked_like_any_other():
     fault = (Finding("truth", "the record says wax"),)
     response, shop, wrote = run("what is on it?", [Decision(reply="Oil.")], written=("Wax.",), findings=[fault, ()])
     assert response.text == "Wax." and len(wrote) == 1
+
+
+def test_the_record_names_the_persons_own_turns_and_where_they_are():
+    said = ({"by": "p1", "text": "add oil"}, {"by": "p2", "text": "why?"})
+    view = run("yes", [], conversation=said, subject="the kitchen list")[0].record.view()
+    assert "the person: add oil" in view and "p2: why?" in view and "the kitchen list" in view

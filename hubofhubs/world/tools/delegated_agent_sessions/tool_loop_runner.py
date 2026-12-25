@@ -5,7 +5,7 @@ tool use with the Claude Code tool names and shapes, Gemini function calling wit
 Everything around the loop is the text loop's runner (``SolutionLoopRunner``): the shared ceilings and the stop decision for every call the hub itself starts, steering,
 saved sessions and resume, the solution hierarchy's worker (``as_solution_worker``), the session events. What differs is only ``engine``. The model is called with a
 vendor key (``ANTHROPIC_API_KEY`` and its siblings, passed in the settings' environment mapping, never read from the process here); a Claude subscription login cannot
-serve this loop because it exposes no tool-use interface to a caller, only the Claude Code CLI's own loop. An arm is this harness with a provider and a tier,
+serve this loop as it is: the CLI runs its own loop, and ``ClaudeCliProvider.tool_turn``, which hands a caller's tools to it, has not been tried with these. An arm is this harness with a provider and a tier,
 written ``native_tool_calling_loop_runner@provider=anthropic,tier=fast``. Only the Anthropic path is measured end to end; Gemini and OpenAI are written against their
 documented interfaces.
 """
