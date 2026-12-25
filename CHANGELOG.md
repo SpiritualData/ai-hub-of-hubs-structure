@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The path `product_docs` is a short turn: one reply from the documentation the system read. A reply on what is behind is no longer read a second time, since code checks each of its matters.
 - A yes or no flag that only a neighbouring operation of the list declares is left out of a filled step, so the step is carried out instead of being refused.
 - A suggested practice follows something in the person's day only when they told of it; otherwise it has a clock time.
 - The second reading no longer takes a shortened name for a fault, which cost a whole rewrite.

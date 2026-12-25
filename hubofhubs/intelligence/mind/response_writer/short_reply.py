@@ -25,6 +25,7 @@ DECLINE = "decline"
 ASK_FIRST = "ask_first"
 #: Paths that reading and telling alone can serve. The read choice knows what the turn holds, so its ``only_reads`` decides for all of them
 #: (``quick_operation`` covers one plain read as well as one change; a path judged from the message alone may ask back for what is already held).
+PRODUCT_DOCS = "product_docs"
 READING_PATHS = (ACCOUNT_READ, "quick_operation", "direct_reply", ASK_FIRST, "web_search")      # web_search: only where the consumer offers web reads
 NO_TOOLS_RULE = "You have no tools in this step and cannot call any: write only words the person reads."
 #: A reply that opens a line with tool-call markup is a call, not a reply.
@@ -191,6 +192,8 @@ def short_path_of(path: str, only_reads: Optional[bool], reads: int = 0) -> str:
     is enough: two judgments disagree, and the writer's "enough" is the way out that costs one call."""
     if path in (NO_ACTION, DECLINE):
         return path
+    if path == PRODUCT_DOCS:      # read before this and told: an order beside the question is found by the writer (``to_change``)
+        return ACCOUNT_READ
     if path in READING_PATHS and (only_reads or (path in (ACCOUNT_READ, "direct_reply") and reads)):
         return ACCOUNT_READ
     return ASK_FIRST if path == ASK_FIRST else ""
@@ -445,18 +448,6 @@ def without_aside(text: str, faults: List[Any]) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
-def without_matter(text: str, faults: List[Any]) -> str:
-    """A reply on what is behind without the listed matters that hold a fault; "" when a fault stands elsewhere in it or no listed matter would be left."""
-    lines = str(text or "").split("\n")
-    for fault in faults:
-        quoted = plain_words(getattr(fault, "quoted", ""))
-        at = next((i for i, line in enumerate(lines) if quoted and quoted in plain_words(line)), None)
-        if at is None or not lines[at].startswith("- "):
-            return ""
-        del lines[at]
-    return "\n".join(lines).strip() if any(line.startswith("- ") for line in lines) else ""
-
-
 LAST_DAYS = re.compile(r"\b(\d+) of the last (\d+) days")
 IN_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven")
 
@@ -548,13 +539,13 @@ def written_from_material(provider: Any, *, message: str, material: str, rules: 
     answer = parse_material_answer(raw)
     if asks == "going":
         answer.text = right_window(answer.text, field_of(raw, "counted"))
-    if check is None or path == ASK_FIRST or (asks in JUDGED_KINDS and asks != "behind") or not (answer.enough and answer.text):      # a question back, words to someone in danger and a reply whose form code checks are not held up
+    if check is None or path == ASK_FIRST or asks in JUDGED_KINDS or not (answer.enough and answer.text):      # a question back, words to someone in danger and a reply whose form code checks are not held up
         return answer
     faults = faults_in(check, message=message, reply=answer.text, material=material, today=today, conversation=before)
     if not faults:
         return answer
     log.info("second reading: %s", "; ".join(faults))
-    shorter = without_matter(answer.text, faults) if asks == "behind" else without_aside(answer.text, faults)
+    shorter = without_aside(answer.text, faults)
     if shorter:
         return MaterialAnswer(shorter)
     again = parse_material_answer(write(prompt + WRITE_AGAIN.format(raw=raw, broken="; ".join(faults))))

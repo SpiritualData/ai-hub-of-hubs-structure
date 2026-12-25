@@ -2,7 +2,7 @@
 import json
 
 from hubofhubs.api import ReadsChosen, acknowledge, answer_from_material, choose_reads, short_path_of
-from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, copied, parse_material_answer, unheld_risks, without_matter
+from hubofhubs.intelligence.mind.response_writer.short_reply import broken_form, copied, parse_material_answer, unheld_risks
 from hubofhubs.intelligence.mind.response_writer.second_reading import Fault
 
 
@@ -18,6 +18,7 @@ class Provider:
 def test_only_a_path_that_reads_and_a_choice_that_only_reads_make_an_account_read():
     assert short_path_of("no_action", None) == "no_action"
     assert short_path_of("account_read", True) == short_path_of("quick_operation", True) == short_path_of("ask_first", True) == short_path_of("direct_reply", True) == short_path_of("web_search", True) == "account_read"
+    assert short_path_of("product_docs", False) == short_path_of("product_docs", None) == "account_read"      # the documentation is read; an order beside the question is the writer's to find
     assert short_path_of("quick_operation", False) == short_path_of("account_read", None) == short_path_of("external_environment", True) == ""
 
 
@@ -349,13 +350,6 @@ def test_a_figure_or_words_the_material_does_not_hold_are_a_fault():
 def test_words_the_material_does_not_hold_are_not_copied():
     assert copied("Run one tempo session (due 2026-12-27)", BEHIND_MATERIAL)
     assert not copied("Your plumber is booked for Tuesday", BEHIND_MATERIAL)
-
-
-def test_a_listed_matter_that_holds_a_fault_is_left_out():
-    text = "Two things.\n\nDeal with the budget first.\n\n- Your runs are old.\n- The launch slipped."
-    fault = Fault.in_words("the runs are recent", "Your runs are old")
-    assert without_matter(text, [fault]) == "Two things.\n\nDeal with the budget first.\n\n- The launch slipped."
-    assert without_matter(text, [Fault.in_words("no such budget", "Deal with the budget first")]) == ""
 
 
 def test_a_thing_that_only_starts_later_is_no_condition():
