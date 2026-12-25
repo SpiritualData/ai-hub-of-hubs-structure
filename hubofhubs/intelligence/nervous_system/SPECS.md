@@ -8,9 +8,9 @@
 
 ### signal-risks-before-risky-steps
 
-<!-- esoi-base: name=b7ef2a1e approach=1369047a purpose=72c9d674 description=002bbfbd out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=808323f8 inputs=1cd7761d outputs=5f04caab effects=a28f59c7 usage_notes=b3272e96 application_question=f2fdddff problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 interface_name=39b5fcff selected=a30a0b0d authoritative_metric_id=aab77e15 milestones_sentence=b13dadc8 -->
+<!-- esoi-base: name=b7ef2a1e approach=1369047a purpose=72c9d674 description=002bbfbd out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=808323f8 inputs=1cd7761d outputs=5f04caab effects=a28f59c7 usage_notes=970eea15 application_question=f2fdddff problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 interface_name=39b5fcff selected=0e5882ad authoritative_metric_id=aab77e15 milestones_sentence=b13dadc8 selected_by=803f644e -->
 
-> Chosen now: [Consent Gate](#signal-risks-before-risky-stepsconsent_gate) (it is the one selected and the metric determines it best, 38 of 60 cases).
+> Chosen now: `ranked_report@detector=fast` (it is the one selected).
 
 **Name:** Signal risks before risky steps
 
@@ -48,7 +48,7 @@
 
 **Effects:** report_only (none beyond the report: the fast rule reads a digest with no model call; ranking reads weights and writes nothing)
 
-**Usage notes:** The report goes to Judgment Calls, which works down it for the person; the overseer that routed a running worker five ways is a helper of Delegation, not an arm of this seat. The analogy to a living nervous system, and every place this part departs from it with the reason, is in docs/explanation/the-nervous-system-and-its-analogy.md. A single-signal consumer reads the first signal. A person's risk weight (how bad a class is for them, which changes this order) is not their threshold (how much risk they accept unasked, which Judgment Calls owns). Seven classes of the prior (irreversible_change, exposes_private_data, affects_third_party, runs_untrusted_code, grants_access, modifies_systems, spends_resources) are specified, not detected yet: no word rule names them and the model detector that can is built but not measured and not selected. The consent gate is still the selected arm, so the Mind and the autopilot get its single signal until a metric stage separates the arms.
+**Usage notes:** The report goes to Judgment Calls, which works down it for the person; the overseer that routed a running worker five ways is a helper of Delegation, not an arm of this seat. The analogy to a living nervous system, and every place this part departs from it with the reason, is in docs/explanation/the-nervous-system-and-its-analogy.md. A single-signal consumer reads the first signal. A person's risk weight (how bad a class is for them, which changes this order) is not their threshold (how much risk they accept unasked, which Judgment Calls owns). Seven classes of the prior (irreversible_change, exposes_private_data, affects_third_party, runs_untrusted_code, grants_access, modifies_systems, spends_resources) are detected only with the model detector, which is not in the selected arm: no word rule names them. The consent gate is still the selected arm, so the Mind and the autopilot get its single signal until a metric stage separates the arms.
 
 **Application question:** What risks matter most to you, and what should always wait for your yes?
 
@@ -76,9 +76,11 @@
 
 **Interface name:** RiskWatching
 
-**Selected:** [consent_gate](#signal-risks-before-risky-stepsconsent_gate) (Consent Gate)
+**Selected:** ranked_report@detector=fast
 
 **Authoritative metric id:** [metric-nervous-system](#metric-for-signal-risks-before-risky-steps-nervous-system)
+
+**Selected by:** promoted 2026-12-24 by esoi select --promote on the solution's metric cascade: ranked_report@detector=fast is chosen over consent_gate by the latest stage run; at their latest shared stage (cases_sha af498ff2) ranked_report@detector=fast 60/60 run 2026-12-24 at b691a961; consent_gate 38/60 run 2026-12-24 at b691a961; rule: two-sided paired test: best guess, not yet significant: ranked_report@detector=fast leads consent_gate (ranked_report@detector=fast 0.97 against consent_gate 0.737, difference +0.233; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); more cases would settle it
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
@@ -88,11 +90,11 @@
 
 ### signal-risks-before-risky-steps:consent_gate
 
-<!-- esoi-base: name=5031d26c description=2c346dbc advantages=154a16ee disadvantages=407b5165 artifacts=068ec427 solution_id=e001f01b -->
+<!-- esoi-base: name=5031d26c description=6d9f42af advantages=154a16ee disadvantages=407b5165 artifacts=068ec427 solution_id=e001f01b uses_solution_ids=08865239 -->
 
 **Name:** Consent Gate
 
-**Description:** Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
+**Description:** Reads a step by rule, with no model call, finds the classes its words name with ESOI's Find the risk tags, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
 
 **Advantages:** Free, instant and predictable.
 
@@ -103,32 +105,43 @@
 
 **Solution id:** [signal-risks-before-risky-steps](#signal-risks-before-risky-steps) (Signal risks before risky steps)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- @esoi/find-risk-tags
+- @esoi/evolve-python-code
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ### signal-risks-before-risky-steps:ranked_report
 
-<!-- esoi-base: name=47080257 description=ab838bd7 advantages=31bdf9b3 disadvantages=6979b1f2 artifacts=94962f22 solution_id=e001f01b -->
+<!-- esoi-base: name=47080257 description=dc3a77fc advantages=31bdf9b3 disadvantages=ff88a7db artifacts=9791520c solution_id=e001f01b uses_solution_ids=a69048a0 -->
 
 **Name:** Ranked Risk Report
 
-**Description:** Runs the consent gate as the fast reflex, then names every risk class the step carries and orders them by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a risk class already answered in the run is left out. With a model detector given, a step the rules leave unsure is also read by a fast-tier model for the classes no word list finds (built, tested on an offline stand-in, not measured).
+**Description:** Finds every risk class of the step with ESOI's Find the risk tags (the words that show it, or the tags the step's specification states) and takes each class's severity, weight and meaning from ESOI's Apply the risk tags. Classes are ordered by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a class already answered in the run is left out. With a model detector given, a step the rules are unsure of or flag only for its words is also read by a fast-tier model, which finds the classes no word list finds and can say there is none; a consent action is never dismissed.
 
 **Advantages:** Shows the risk that matters most first, learns a person's priorities, and costs nothing extra when the reflex finds nothing.
 
-**Disadvantages:** Weights are only as good as the public prior and the feedback received; with little feedback it behaves like the prior, and the class words still come from the plan text, so a risk in none of them is invisible. Not the selected arm: on the pooled digests it scores the same as the consent gate, so the metric does not separate them and the selection stays with the gate (esoi cascade signal-risks-before-risky-steps, 2026-11-17); the order check it passes is shown in the details but is not part of the number the cascade compares.
+**Disadvantages:** Without a model it behaves as the consent gate does: an action the rules do not know is reported though nothing shows a risk, and a risk in no word is invisible. With a model it costs a call for each such step. On the 60 step digests of metric-nervous-system it passes 57 with a fast-tier model and 38 without (one run each, 24 December 2026); the cases served to build it. Not the selected arm: the earlier tiers of the metric have not passed.
 
 **Artifacts:**
 - [hubofhubs/intelligence/nervous_system/ranked_report.py](ranked_report.py)
+- $ esoi run watch_for_risk --impl ranked_report
 
 **Solution id:** [signal-risks-before-risky-steps](#signal-risks-before-risky-steps) (Signal risks before risky steps)
 
-> Not filled in (add a line such as `**Uses solution ids:** text` to fill one): Uses solution ids, Sub intent.
+**Uses solution ids:**
+- @esoi/find-risk-tags
+- @esoi/apply-risk-tags
+- @esoi/evolve-python-code
+- [send-model-calls-through-one-path](../../world/SPECS.md#send-model-calls-through-one-path) (Send model calls through one path)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 
 ## Metrics
 
 ### Metric for Signal risks before risky steps (nervous-system)
 
-<!-- esoi-base: purpose=bf9e5939 limitations=13fd8892 cascading_conditionals=f83242bc formula=644783bf cascading_conditionals_when=1d5f08c0 solution_ids=e001f01b measuring_solution_ids=a2f110a0 ideal_ids=38294d4e command=d1d00ad6 parent_metric_ids=991da9df -->
+<!-- esoi-base: purpose=bf9e5939 limitations=13fd8892 cascading_conditionals=f83242bc formula=644783bf cascading_conditionals_when=1d5f08c0 solution_ids=e001f01b measuring_solution_ids=a2f110a0 ideal_ids=38294d4e command=df8cc65f parent_metric_ids=991da9df -->
 
 **Metric id:** metric-nervous-system · **Measures:** [signal-risks-before-risky-steps](#signal-risks-before-risky-steps)
 
@@ -167,7 +180,7 @@
 **Ideal ids:**
 - [HI1](../../SPECS.md#hi1) (The best option for each case is in use)
 
-**Command:** esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report
+**Command:** esoi run watch_for_risk --impl consent_gate; esoi run watch_for_risk --impl none; esoi run watch_for_risk --impl ranked_report; esoi run watch_for_risk --impl ranked_report@detector=fast
 
 **Parent metric ids:**
 - [metric-the-intelligence](../../SPECS.md#metric-for-turn-a-request-into-a-response)

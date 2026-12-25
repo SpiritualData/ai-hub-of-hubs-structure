@@ -289,8 +289,8 @@
   "tavily"
  ],
  "signal-risks-before-risky-steps": [
-  "consent_gate",
-  "ranked_report"
+  "ranked_report",
+  "consent_gate"
  ],
  "start-from-the-persons-focus": [
   "llm_judged_focus_context",

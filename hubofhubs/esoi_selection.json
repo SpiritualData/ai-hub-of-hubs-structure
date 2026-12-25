@@ -1139,11 +1139,12 @@
   }
  },
  "signal-risks-before-risky-steps": {
-  "default": "consent_gate",
+  "applies": "@esoi/evolve-python-code",
+  "default": "ranked_report@detector=fast",
   "evidence": {
-   "detail": "consent_gate leads none (none 0.65 against consent_gate 0.743; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.995, 52 of 60 cases disagree); consent_gate leads overseer (overseer 0.917 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.958, overseer passed 33 of 36, consent_gate 36 of 36); ranked_report is exactly equal to consent_gate on the metric (ranked_report 0.743 against consent_gate 0.743), so consent_gate stays; consent_gate leads two_stage (two_stage 0.944 against consent_gate 1; best guess, not yet significant, two-sided exact Fisher test on the pass counts (no per-case rows), Holm-adjusted p=0.995, two_stage passed 34 of 36, consent_gate 36 of 36)",
-   "p": 0.957746,
-   "verdict": "TIE"
+   "detail": "ranked_report@detector=fast leads consent_gate (consent_gate 0.737 against ranked_report@detector=fast 0.97, difference -0.233; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); ranked_report@detector=fast leads none (none 0.643 against ranked_report@detector=fast 0.97, difference -0.328; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=0.995, 52 of 60 cases disagree); ranked_report@detector=fast leads ranked_report (ranked_report 0.741 against ranked_report@detector=fast 0.97, difference -0.229; best guess, not yet significant, two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree)",
+   "p": 0.995249,
+   "verdict": "WIN"
   },
   "modules": {
    "consent_gate": "hubofhubs.intelligence.nervous_system.consent_gate",
@@ -1258,11 +1259,11 @@
   }
  },
  "understand-next-focus": {
+  "applies": "@esoi/evolve-python-code",
   "default": "compare_then_recommend",
   "modules": {
    "compare_then_recommend": "hubofhubs.consciousness.judgment_calls.next_focus.choosing"
-  },
-  "applies": "@esoi/evolve-python-code"
+  }
  },
  "use-the-best-tool-of-each-category": {
   "default": "tools",

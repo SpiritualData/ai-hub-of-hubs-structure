@@ -26,9 +26,11 @@ Part of [Intelligence](../README.md)
   - **[Guards earn their place](../SPECS.md#hideal-guards-earn-their-place):** A guard is kept only when it catches something the model or harness would miss.
   - **[Attention follows learned risk](../SPECS.md#hideal-attention-follows-learned-risk):** Rank the risks of a step by how much they matter, starting from what public sources say and learning from each person's corrections, and say where this departs from how a living nervous system avoids harm.
   - **[Risk and asking never disagree](../../consciousness/SPECS.md#hideal-one-signal-contract):** How risky a step is and whether a person is asked about it never disagree, and a person's correction changes both at once.
+- **Uses:** `@esoi/find-risk-tags`, `@esoi/evolve-python-code`, `@esoi/apply-risk-tags`, [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
 - **Used by:** [Gate a piece before it is handed on](../mind/delegation/README.md), [Turn a request into a response](../../README.md), [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("signal-risks-before-risky-steps", 'delete the old backup folder')`
-- **Selected implementation:** **[Consent Gate](SPECS.md#signal-risks-before-risky-stepsconsent_gate):** Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
+- **Selected implementation:** `ranked_report@detector=fast`
+  - **Who chose it:** promoted 2026-12-24 by esoi select --promote on the solution's metric cascade: ranked_report@detector=fast is chosen over consent_gate by the latest stage run; at their latest shared stage (cases_sha af498ff2) ranked_report@detector=fast 60/60 run 2026-12-24 at b691a961; consent_gate 38/60 run 2026-12-24 at b691a961; rule: two-sided paired test: best guess, not yet significant: ranked_report@detector=fast leads consent_gate (ranked_report@detector=fast 0.97 against consent_gate 0.737, difference +0.233; two-sided exact sign test on per-case balanced scores, Holm-adjusted p=1, 41 of 60 cases disagree); more cases would settle it
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -42,17 +44,16 @@ Part of [Intelligence](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/signals.py`](signals.py) and 411 more
+- Implemented by: [`hubofhubs/intelligence/nervous_system/__init__.py`](__init__.py), [`hubofhubs/intelligence/nervous_system/class_detector.py`](class_detector.py), [`hubofhubs/intelligence/nervous_system/consent_gate.py`](consent_gate.py), [`hubofhubs/intelligence/nervous_system/digest.py`](digest.py), [`hubofhubs/intelligence/nervous_system/interface.py`](interface.py), [`hubofhubs/intelligence/nervous_system/ranked_report.py`](ranked_report.py), [`hubofhubs/intelligence/nervous_system/risk_prior.csv`](risk_prior.csv), [`hubofhubs/intelligence/nervous_system/risk_tags.py`](risk_tags.py) and 422 more
 
 ### Top implementations of Signal risks before risky steps
 
 | # | Implementation | Result | Cost per pass | In use |
 |---|---|---|---|---|
-| 1 | `two_stage` | 94% (34 of 36 cases) | $0.0000 |  |
-| 2 | `overseer` | 92% (33 of 36 cases) | $0.0001 |  |
-| 3 | Consent Gate (`consent_gate`) | score 0.74 (38 of 60 cases) | free | selected |
-
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+| 1 | Ranked Risk Report (`ranked_report@detector=fast`) | score 0.97 (60 of 60 cases) | $0.0003 | selected |
+| 2 | `two_stage` | 94% (34 of 36 cases) | $0.0000 |  |
+| 3 | `overseer` | 92% (33 of 36 cases) | $0.0001 |  |
+| 4 | Ranked Risk Report (`ranked_report`) | score 0.74 (38 of 60 cases) | free | selected |
 
 2 more compared; the full list is in the results log.
 
@@ -67,12 +68,12 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 | Implementation | Handle | Purpose | Code | Selected | Depends on |
 |---|---|---|---|---|---|
-| **[Consent Gate](SPECS.md#signal-risks-before-risky-stepsconsent_gate)** | `signal-risks-before-risky-steps:consent_gate` | Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading. | [`consent_gate.py`](consent_gate.py) | selected | none |
-| **[Ranked Risk Report](SPECS.md#signal-risks-before-risky-stepsranked_report)** | `signal-risks-before-risky-steps:ranked_report` | Runs the consent gate as the fast reflex, then names every risk class the step carries and orders them by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a risk class already answered in the run is left out. With a model detector given, a step the rules leave unsure is also read by a fast-tier model for the classes no word list finds (built, tested on an offline stand-in, not measured). | [`ranked_report.py`](ranked_report.py) |  | none |
+| **[Consent Gate](SPECS.md#signal-risks-before-risky-stepsconsent_gate)** | `signal-risks-before-risky-steps:consent_gate` | Reads a step by rule, with no model call, finds the classes its words name with ESOI's Find the risk tags, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading. | [`consent_gate.py`](consent_gate.py) |  | `@esoi/find-risk-tags`, `@esoi/evolve-python-code` |
+| **[Ranked Risk Report](SPECS.md#signal-risks-before-risky-stepsranked_report)** | `signal-risks-before-risky-steps:ranked_report` | Finds every risk class of the step with ESOI's Find the risk tags (the words that show it, or the tags the step's specification states) and takes each class's severity, weight and meaning from ESOI's Apply the risk tags. Classes are ordered by the person's effective weight (severity on a tie), where the weights start from the public-source prior and are replaced by the ones the person's feedback produced and their Representative holds; a class already answered in the run is left out. With a model detector given, a step the rules are unsure of or flag only for its words is also read by a fast-tier model, which finds the classes no word list finds and can say there is none; a consent action is never dismissed. | [`ranked_report.py`](ranked_report.py) |  | `@esoi/find-risk-tags`, `@esoi/apply-risk-tags`, `@esoi/evolve-python-code`, [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path) |
 
 ## Metrics
 
-- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `two_stage`, 34 of 36 cases)
+- **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `ranked_report@detector=fast`, 60 of 60 cases)
 - **[Measure implementations on real cases](SPECS.md#metric-for-signal-risks-before-risky-steps-guard-marginal-value-over-native-and-harness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 
 ## Where to go next

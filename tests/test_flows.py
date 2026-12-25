@@ -285,7 +285,7 @@ def test_a_piece_nobody_decided_on_is_not_handed_on_and_a_missing_judgment_is_ne
 
 
 def test_an_unsure_step_is_medium_and_the_default_person_is_asked_about_it():
-    signal = hubofhubs.run("signal-risks-before-risky-steps", "Run the tidy script")
+    signal = hubofhubs.run("signal-risks-before-risky-steps", "Run the tidy script", environ={})      # no model program: the rules read it, and no test spends a call
     assert signal.severity == "medium"
     assert hubofhubs.run("decide-when-to-ask-a-person", {"signal": {"reason": "no severity named"}, "person": ""})["decision"] == "ask"      # no severity is never none
 
