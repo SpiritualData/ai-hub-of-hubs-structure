@@ -5,7 +5,7 @@ import re
 from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
-from hubofhubs.body.hands.system_operations.words import READS, Operation
+from hubofhubs.body.hands.system_operations.words import DONE, READS, Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.response_quality.citations import dois_in, unlisted_dois
 from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import day_count_errors, event_offset_errors, right_weekdays
@@ -19,13 +19,16 @@ from hubofhubs.intelligence.mind.request_record import FORM, REQUEST, TRUTH, Fin
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 
+PAGES_NAMED = 6
+
+
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
                 private_roots: Sequence[str] = ()) -> List[Finding]:
     """What is wrong with ``text`` as the reply to this record, empty when nothing is."""
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
-    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots)
+    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text)
     return found + judged(record, text, operations, judge, ask)
 
 
@@ -34,6 +37,16 @@ def unseen_sources(text: str, evidence: str) -> List[Finding]:
     seen = evidence_urls(evidence)
     links = [url for url in extract_urls(text) if normalize_url_for_match(trim_url(url)) not in seen]
     return [Finding(TRUTH, f"This link or DOI appears nowhere in the record: {source}", source) for source in links + unlisted_dois(text, dois_in(evidence))]
+
+
+def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
+    """A reply that public pages were read for and that links none of them: the reader can't look up what it rests on. A reply that only asks rests on nothing yet."""
+    pages = list(dict.fromkeys(trim_url(url) for r in record.receipts if r.effect == READS and r.state == DONE for p in r.passages if p.open_to_all
+                               for url in extract_urls(f"{p.reference} {p.text}")))
+    linked = {normalize_url_for_match(trim_url(url)) for url in extract_urls(text)}
+    if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
+        return []
+    return [Finding(FORM, "It gives no link to the page it rests on. Where one of these pages says it, link that page as [its title](its address): " + " ".join(pages[:PAGES_NAMED]))]
 
 
 def wrong_figures(record: RequestRecord, text: str, evidence: str) -> List[Finding]:

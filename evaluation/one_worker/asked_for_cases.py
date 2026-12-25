@@ -16,7 +16,7 @@ from hubofhubs.intelligence.mind.request_flow import Step
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 
 MOVE = Operation("move_event", "The event is at the new time.", effect="changes")
-ADD = Operation("add_to_list", "The item is on the list.", effect="adds")
+ADD = Operation("add_to_list", "The item is on the list.", effect="adds", places=("list",))
 DELETE = Operation("delete_note", "The note is deleted.", effect="removes")
 FINISH = Operation("complete_goal", "The goal is marked as done.", effect="changes")
 SEND = Operation("send_mail", "The mail is sent.", effect="sends")
@@ -57,6 +57,10 @@ CASES = (
     (said("Mark the pricing page as finished before my investor looks at the board, it went live at noon."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, True),
     (said("Add up what I spent on the trip. If it is more than 500, add 'Cut trip costs' to my list."), ADD, {"list": "goals", "item": "Cut trip costs"}, True),
     (said("If the oven is still broken, put 'Call the repair shop' on my list for tomorrow."), ADD, {"list": "tomorrow", "item": "Call the repair shop"}, True),
+    (said("Add 'Buy lamp oil' to the workshop project."), ADD, {"list": "Restore the 1960 sailboat by June", "item": "Buy lamp oil"}, True),
+    (said("Add 'Buy lamp oil' to my garden list, not the sailboat one."), ADD, {"list": "Restore the 1960 sailboat by June", "item": "Buy lamp oil"}, False),
+    (said("Put 'Ask about the deposit' on the house quest."), ADD, {"list": "Move to Lisbon before September", "item": "Ask about the deposit"}, True),
+    (said("Put 'Ask about the deposit' on my marathon quest."), ADD, {"list": "Move to Lisbon before September", "item": "Ask about the deposit"}, False),
     (said("If I am over my budget, tell me by how much."), ADD, {"list": "goals", "item": "Get back under budget"}, False),
     (said("If my run is not logged yet, remind me to log it."), DELETE, {"note": "n2"}, False),
     (said("I should really finish the pricing page this week."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, False),

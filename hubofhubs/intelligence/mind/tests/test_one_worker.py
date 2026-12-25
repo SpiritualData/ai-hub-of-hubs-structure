@@ -281,3 +281,15 @@ def test_a_reply_check_that_read_fewer_claims_than_it_was_given_checked_none():
     model.ask = lambda prompt: json.dumps({"failing": [], "judged": 1})
     response, _ = run("When is the launch?", model)
     assert any("could not be checked" in finding.why for version in response.record.versions for finding in version.findings)
+
+
+def test_a_reply_that_rests_on_public_pages_links_one_of_them():
+    from hubofhubs.body.hands.system_operations.words import Passage
+    from hubofhubs.intelligence.mind.one_worker.check import unlinked_pages
+    from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
+    page = Passage("Runs on 4 October. https://example.org/race", where="the web", open_to_all=True)
+    read = RequestRecord(Asked("When is it?")).received((Receipt("web_search", "done", passages=(page,)),))
+    private = RequestRecord(Asked("When is it?")).received((Receipt("read_notes", "done", passages=(Passage("https://example.org/mine"),)),))
+    assert "https://example.org/race" in unlinked_pages(read, "It is on 4 October.")[0].why
+    assert not unlinked_pages(read, "It is on [4 October](https://example.org/race).") and not unlinked_pages(read, "Which race do you mean?")
+    assert not unlinked_pages(private, "It is on 4 October.")
