@@ -1,7 +1,8 @@
 """Measures what Understand next focus recommends: a judge who stands for the person rates what it puts first against the best other thing they could do now
 (metric-understand-next-focus), and code checks each rule of choosing first. Each case is given as ESOI gives it: the options that are held and the solutions it found. The judge reads the
 proposal alone, and the passing level is 0.75. The arm and the judge run on the Claude CLI's subscription login, never an API key; a refusal for usage stops the run. The arm ``today``
-of runs.csv (ESOI's order with one question for a tie) is what stood before there was a comparison and is not run again.
+of runs.csv (ESOI's order with one question for a tie) is what stood before there was a comparison, and ``read_together`` (three
+readings of the whole list in different orders, each with what has to come before an option) lost to it; neither is run again.
 
     python3 evaluation/next_focus/run.py                      # every case, appended to runs.csv
     python3 evaluation/next_focus/run.py --cases sleep,choir  # only these
@@ -12,6 +13,7 @@ import json
 import statistics
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -23,7 +25,8 @@ from hubofhubs.consciousness.judgment_calls.next_focus import options as sources
 from hubofhubs.consciousness.judgment_calls.next_focus.choosing import CompareThenRecommend  # noqa: E402
 from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json          # noqa: E402
 
-ARM, ARM_MODEL, JUDGE_MODEL, JUDGES, PASSES = "compare_then_recommend", "haiku", "sonnet", 3, 0.75
+ARMS = {"compare_then_recommend": CompareThenRecommend}
+ARM_MODEL, JUDGE_MODEL, JUDGES, PASSES = "haiku", "sonnet", 3, 0.75
 
 JUDGE_PROMPT = """You stand for this person and judge one proposal for what they should do next.
 
@@ -65,10 +68,10 @@ def about_of(case):
     return f"Today is {case['situation']['now'][:10]}.\nWhat they want: {case['want']}\nAbout them: {case['about']}"
 
 
-def recommended(case, ask):
+def recommended(case, ask, arm):
     """What the arm puts first, the file it gave, and every rule of it that does not hold."""
     act = act_of(case)
-    given = CompareThenRecommend().focus(act, ask, about_of(case))
+    given = ARMS[arm]().focus(act, ask, about_of(case))
     held = {o["id"]: o["value"] for o in act["options"]}
     order = given.get("compare") or []
     text = held.get(order[0]["option"], order[0]["option"]) if order else ""
@@ -98,26 +101,29 @@ def version():
     return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
 
 
-def run_case(case, ask, judge, judged_by):
-    proposal, given, wrong = recommended(case, ask)
+def run_case(case, ask, judge, judged_by, arm):
+    started = time.monotonic()
+    proposal, given, wrong = recommended(case, ask, arm)
+    seconds = round(time.monotonic() - started, 1)
     value, said = rating(case, proposal, judge) if proposal else (None, {})
-    print(f"{case['id']:12} {value}  {proposal[:80]}  {'BROKEN ' + '; '.join(wrong) if wrong else ''}", flush=True)
+    print(f"{case['id']:12} {value}  {seconds}s  {proposal[:80]}  {'BROKEN ' + '; '.join(wrong) if wrong else ''}", flush=True)
     order = given.get("compare") or []
-    return {"date": date.today().isoformat(), "version": version(), "arm": ARM, "case": case["id"], "rating": value, "passed": value is not None and value >= PASSES,
+    return {"date": date.today().isoformat(), "version": version(), "arm": arm, "case": case["id"], "rating": value, "passed": value is not None and value >= PASSES,
             "broken": "; ".join(wrong), "weaker_recommended": proposal == case["weaker"], "proposal": proposal, "best_other": said.get("best_other", ""), "why": said.get("why", ""),
-            "compared": len(order), "options": len(act_of(case)["options"]) + len(given.get("options") or []), "note": f"on ESOI's acts, judged by {judged_by}"}
+            "compared": len(order), "options": len(act_of(case)["options"]) + len(given.get("options") or []), "note": f"on ESOI's acts, judged by {judged_by}, {seconds} s"}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cases", default="")
+    parser.add_argument("--arm", default="compare_then_recommend", choices=list(ARMS))
     parser.add_argument("--judge", default=JUDGE_MODEL, help="the model that rates; scores compare only under one judge")
     args = parser.parse_args()
     cases = [c for c in json.loads((HERE / "cases.json").read_text()) if not args.cases or c["id"] in args.cases.split(",")]
     ask, judge = model(ARM_MODEL), model(args.judge)
     target = HERE / "runs.csv"
     with ThreadPoolExecutor(3) as pool:
-        every = list(pool.map(lambda c: run_case(c, ask, judge, args.judge), cases))
+        every = list(pool.map(lambda c: run_case(c, ask, judge, args.judge, args.arm), cases))
     fresh = not target.exists()
     with target.open("a", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(every[0]), lineterminator="\n")
@@ -127,7 +133,7 @@ def main():
     for ids, name in (({c["id"] for c in cases}, "all cases"), ({c["id"] for c in cases if c.get("held_out")}, "held out")):
         mine = [r for r in every if r["case"] in ids and r["rating"] is not None]
         if mine:
-            print(f"{ARM}, {name}: {sum(r['passed'] for r in mine)} of {len(mine)} at {PASSES} or more, mean {statistics.mean(r['rating'] for r in mine):.2f}, "
+            print(f"{args.arm}, {name}: {sum(r['passed'] for r in mine)} of {len(mine)} at {PASSES} or more, mean {statistics.mean(r['rating'] for r in mine):.2f}, "
                   f"weaker line recommended {sum(r['weaker_recommended'] for r in mine)}, rules broken in {sum(bool(r['broken']) for r in mine)}")
 
 

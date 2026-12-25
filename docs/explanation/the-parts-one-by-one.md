@@ -223,7 +223,7 @@ What it follows, in this order: what the person said, then the intent they state
 - **Does:** judges whether a question is worth the interruption, and what may go on meanwhile.
 - **Should apply:** nothing we found that covers the cost of an interruption. **Contains an ESOI job:** *Understand next focus*, which recommends what to do next.
 - **Closest work:** the value of information, which depends on how likely an answer is to change the decision and how much that matters (Howard, 1966), weighed against the cost of interrupting (Horvitz, 1999). The hub adds each person's own limits. Steps that can't be undone are left out of the calculation: for those it asks.
-- **Result:** 72 of 72 cases, but asking every time does nearly as well on them, so these cases can't show good judgement yet. Recommending what to do next: 9 of 18 cases.
+- **Result:** 72 of 72 cases, but asking every time does nearly as well on them, so these cases can't show good judgement yet. Recommending what to do next: 10 of 18 cases.
 
 ### Prioritize what competes for attention
 - **Does:** orders waiting work, questions and goals by what the person said matters, shows why, and lets them change the order. *Understand next focus* recommends one step. This part orders what is already waiting.
