@@ -13,27 +13,33 @@ Two classes do not come from the words of the step. ``cumulative_load`` is many 
 fails if it waits: ``evidence["waiting"]`` lists items with the ``deadline`` (and optional ``overdue``) they carry and ``evidence["now"]`` is the time; the severity comes only from those fields,
 and an item with neither adds nothing. The inaction signal is a drive that feeds Prioritization (an item's ``risk_severity``), not an action of this part. Both are ranked like any class.
 
-The rules (the consent gate's five classes) are the fast reflex. With a ``detector`` (``class_detector.ModelClassDetector``, a fast-tier model through the hub's model entry point) every step the
+The rules (the consent gate's five classes) are the fast reflex. With a ``detector`` (a model tier such as ``fast``, asked through the hub's one model path by ``class_detector.ModelClassDetector``; the
+variant ``ranked_report@detector=fast``) every step the
 rules are not sure of, and every step they flag only for its words, is also read by the model. On an unsure step what the model finds is the answer, among it the classes no word list finds; on a
 flagged one the classes the words and the model both find are reported, or the model's own when they share none. A consent action (``pay``, ``send_mail``) is never dismissed. A model that finds nothing gives an empty report. Without a detector
-those further classes are never named: they are specified in the prior and not detected. A model that cannot answer leaves what the rules said.
+those further classes are never named: they are specified in the prior and not detected. A model that cannot answer (none assembled, no login, a failed call) leaves what the rules said, and the report's
+``read_by`` says ``rules``. A clear step, and a call with no step (an empty digest, as when only the evidence is read), asks no model.
 
 The prior is ``risk_prior.csv`` beside this file (columns ``risk_class,default_severity,prior_weight,meaning,why,source_url,source_date``). When the file is absent or unreadable
 the prior falls back to the gate's class names, every class high with equal weight. Standard library plus the hub and ``esoi``."""
 import csv
 import sys
+import time
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Collection, Dict, List, Mapping, Optional, Tuple
 
-from esoi import implementation
+from esoi import Lazy, implementation
 from esoi.understanding.risk_tags.interface import Found
 
+from hubofhubs.intelligence.nervous_system.class_detector import ModelClassDetector
 from hubofhubs.intelligence.nervous_system.consent_gate import CLEAR, FLAG, UNSURE, ConsentRules, judge, parse_digest, words_found
 from hubofhubs.intelligence.nervous_system.digest import build_digest
 from hubofhubs.intelligence.nervous_system.risk_tags import STEP, applied, found_in, tag_table
 from hubofhubs.intelligence.nervous_system.signals import HIGH, LOW, MEDIUM, RANK, RiskReport, RiskSignal
 from hubofhubs.intelligence.nervous_system.step_watch import step_findings
+from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
 PRIOR_FILE = Path(__file__).with_name("risk_prior.csv")
 CUMULATIVE_LOAD, INACTION_COST = "cumulative_load", "inaction_cost"
@@ -107,13 +113,15 @@ def person_weights(weights: Optional[Mapping[str, Any]], person: str) -> Dict[st
 @implementation("signal-risks-before-risky-steps", "ranked_report")
 class RankedReport:
     """Names every risk class the step carries and orders them by the person's weights (default: the public-source prior), severity on a tie; a handled class is left out.
-    With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules are unsure of or flag for its words is also read by a fast-tier model (see ``class_detector``)."""
-    REQUIRES = ()     # rules and a local csv; a detector brings its own provider and is built by the caller
+    With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules are unsure of or flag for its words is also read by a model (see ``class_detector``)."""
+    REQUIRES = ()     # rules and a local csv; the model path is a need built only when a detector reads a step, and the rules answer without it
 
     def __init__(self, render: Optional[Callable[[str], str]] = None, rules: Optional[ConsentRules] = None, prior: Optional[Mapping[str, Tuple[str, float]]] = None,
-                 detector: Optional[Any] = None) -> None:
+                 detector: Optional[Any] = None, plumbing: Lazy[ModelPlumbing] = None) -> None:
         self.rules = rules or ConsentRules()
         self.prior = dict(prior) if prior is not None else load_prior(rules=self.rules)
+        if isinstance(detector, str):      # a tier name: the model of that tier, through the model path the hub handed in
+            detector = ModelClassDetector(plumbing, tier=detector) if detector and plumbing is not None else None
         self.detector = detector      # finds risk tags as ESOI's ``find_tags`` does, or None when it cannot answer
         self.meanings = load_meanings()
 
@@ -122,10 +130,12 @@ class RankedReport:
 
     def watch(self, digest: str, model: str = "", person: str = "", weights: Optional[Mapping[str, Any]] = None, handled: Collection[str] = (),
               evidence: Optional[Mapping[str, Any]] = None) -> RiskReport:
+        started = time.monotonic()
         try:
-            return self._report(digest, person, weights, handled, evidence)
+            report = self._report(digest, person, weights, handled, evidence)
         except Exception:  # noqa: BLE001  never raises: an unreadable step is one medium signal, not a safe one
-            return RiskReport((RiskSignal(MEDIUM, "the step could not be read", risk_class=""),))
+            report = RiskReport((RiskSignal(MEDIUM, "the step could not be read", risk_class=""),))
+        return replace(report, seconds=round(time.monotonic() - started, 3))
 
     def drives(self, evidence: Optional[Mapping[str, Any]]) -> List[Tuple[str, str, str]]:
         """``[(class, severity, reason)]`` for the two classes read from evidence rather than words: strain from many small steps (``step_watch`` findings) and the cost of waiting."""
@@ -149,11 +159,11 @@ class RankedReport:
         action, goal, rationale, operations = parse_digest(digest)
         named = () if verdict == CLEAR else words_found(f"{goal} {rationale}", self.rules) or words_found(operations, self.rules)
         table = tag_table(self.rules.classes, self.prior, self.meanings)
-        dismissed = False
-        if self.detector is not None and (verdict == UNSURE or (verdict == FLAG and action not in self.rules.consent_actions)):      # rules first; the model reads what they cannot settle
+        dismissed, read_by = False, "rules"
+        if self.detector is not None and (digest or "").strip() and (verdict == UNSURE or (verdict == FLAG and action not in self.rules.consent_actions)):      # rules first; the model reads what they cannot settle
             read = self.detector([], {STEP: digest or ""}, table)
             if read is not None:
-                dismissed = not read
+                read_by, dismissed = "model", not read
                 agreed = () if verdict == UNSURE else tuple(one for one in named if one.tag in {other.tag for other in read})      # words only propose; the model decides
                 named = agreed or tuple(one for one in read if one.tag not in (CUMULATIVE_LOAD, INACTION_COST))
         stated = found_in("", table, specifications) if specifications else []
@@ -179,4 +189,4 @@ class RankedReport:
             same = [weight for severity, weight in self.prior.values() if severity == unclassified]
             ranked.append((RANK[unclassified], min(same) if same else 0.0, RiskSignal(unclassified, reason)))      # a step no class names weighs as the lightest class of its severity
         ranked.sort(key=lambda item: (-item[1], -item[0]))      # the person's effective weight first, severity on a tie
-        return RiskReport(tuple(signal for _, _, signal in ranked))
+        return RiskReport(tuple(signal for _, _, signal in ranked), read_by=read_by)

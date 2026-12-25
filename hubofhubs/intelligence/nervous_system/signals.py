@@ -28,8 +28,10 @@ class RiskSignal:
 class RiskReport:
     """The risk signals of a step, most important FOR THE PERSON first (their weights decide the order, severity breaks a tie). ``top`` is the first signal: the one this person should hear first, with its ``reason``,
     ``risk_class`` and ``degraded``. ``severity`` is the highest severity of any signal, whatever the order, so ranking for a person never hides how severe a step is. A consumer that wants one signal reads the
-    report as it would a ``RiskSignal``. An empty report is severity none."""
+    report as it would a ``RiskSignal``. An empty report is severity none. ``read_by`` says what read the step (``rules``, or ``model`` when a model answered) and ``seconds`` how long the reading took."""
     signals: Tuple[RiskSignal, ...] = field(default_factory=tuple)
+    read_by: str = field(default="rules", compare=False)
+    seconds: float = field(default=0.0, compare=False)
 
     @property
     def top(self) -> RiskSignal:
