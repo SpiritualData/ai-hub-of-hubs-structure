@@ -10,7 +10,7 @@ Part of [Give the AI a system's internal context](../README.md)
 
 **Approach:** Store each card under its id and search by every word of the query.
 
-**Application question:** Where should your cards be kept, and what do you want to save or look up in them?
+**Application question:** Where should your cards be kept?
 
 **Out of scope:** Building the cards from files (Cards From Files does that) and choosing which cards a request needs (the Context Retriever does that).
 
@@ -46,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Embeds each item and ranks stored items by how close their meaning is to the question.
 
-**Application question:** What do you want to find by meaning, and how many results do you want back?
+**Application question:** Where should the index be kept?
 
 **Out of scope:** Looking up an exact identifier or literal string, which needs keyword or content search, keeping the record of the cards it indexes (store-and-find-cards does that) and choosing which cards a request reads (retrieve-context-within-a-token-budget does that).
 

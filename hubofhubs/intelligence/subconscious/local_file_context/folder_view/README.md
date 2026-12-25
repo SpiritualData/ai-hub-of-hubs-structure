@@ -10,8 +10,6 @@ Part of [Provide local file context](../README.md)
 
 **Approach:** Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number.
 
-**Application question:** What are you trying to find out in your working folder, and how many characters of it may be shown first?
-
 **Out of scope:** Ranking pieces of text for an answer within a token budget from a corpus already read (Context Retriever does that), building cards from the files (Cards From Files does that), offering what was not asked for (Intuition does that), naming the consumer's ESOI solutions a request concerns (Relevant Solutions does that), and reading or editing the files (Read Files and File Editing do that).
 
 - **Problems:**

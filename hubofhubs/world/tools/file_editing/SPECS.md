@@ -37,7 +37,7 @@
 
 ### edit-files-as-asked
 
-<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 application_question=2732f07b problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ae878fec interface_name=fe02c53d selected=2e4da7b3 authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
+<!-- esoi-base: name=23eec762 approach=1c6ffb42 purpose=785d3b6d description=67be3465 out_of_scope=e63804ca measures_of_success=f0f99f5b milestones=2a2878a0 parameters=6c7331ae inputs=4f018a73 outputs=643c52cb effects=cf3c398b usage_notes=bd5e6855 problem_ids=f5717730 ideal_ids=38294d4e metric_ids=8f91156a implementations=ae878fec interface_name=fe02c53d selected=2e4da7b3 authoritative_metric_id=8f91156a milestones_sentence=0a51a4fc -->
 
 > Chosen now: [Exact String Replacement (Claude Edit Tool Format)](#edit-files-as-askedstr_replace) (it is the one selected). [One-Call File Edit](#edit-files-as-askedfast_edit) is a challenger at staged.
 
@@ -78,8 +78,6 @@
 
 **Usage notes:** Call hubofhubs.run('edit-files-as-asked', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides. No consumer in this ecosystem wires a file writer today; retiring this solution is proposed.
 
-**Application question:** What change should be made to a file, and in what folder may it write?
-
 **Problem ids:**
 - [hprob-small-edits-pay-for-an-agent](#hprob-small-edits-pay-for-an-agent) (Small edits pay for an agent)
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -107,7 +105,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

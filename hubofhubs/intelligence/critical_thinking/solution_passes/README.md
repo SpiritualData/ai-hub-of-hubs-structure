@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass.
 
-**Application question:** What request do you want weighed by every solution it touches, and how many calls may that take?
-
 **Out of scope:** Choosing which solutions are relevant and forming their prompts (Relevant Solutions and the Subconscious do that), turning findings into the goal's target (Metric Translation does that), checking the work (Goal Completion does that) and writing records (ESOI Application does that).
 
 - **Problems:**

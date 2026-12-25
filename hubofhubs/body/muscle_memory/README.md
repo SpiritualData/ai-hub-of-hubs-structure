@@ -10,7 +10,7 @@ Part of [The Body](../README.md)
 
 **Approach:** Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind.
 
-**Application question:** What requests does your system get every day, and what does it already do for each?
+**Application question:** Should a change happen at once, or wait for your yes?
 
 **Out of scope:** Running a step (the system's own governed path does that, with its consent and guards), anything a request asks beyond one practiced operation (the Mind does that), and saying where a system's data lives or where its requests arrive.
 

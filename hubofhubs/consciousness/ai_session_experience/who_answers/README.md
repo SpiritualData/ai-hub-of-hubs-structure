@@ -10,8 +10,6 @@ Part of [AI Session Experience](../README.md)
 
 **Approach:** Settle each pending input by what is known of it: what only a person holds goes to the person, a short list of alternatives becomes buttons with the AI's default preselected, an AI default is confirmed, and what is already known or is nobody's to answer is not asked.
 
-**Application question:** Which of these decisions are yours alone, and which may your AI representative settle and tell you afterwards?
-
 **Out of scope:** Whether a risky step needs a person (Decide when to ask a person does that), the order and batch of the asks (Prioritization), carrying an ask to a person and the answer back, and wording the question.
 
 - **Problems:**

@@ -60,7 +60,7 @@
 
 ### offer-steps-that-similar-requests-needed
 
-<!-- esoi-base: name=036a6589 approach=540d1a63 purpose=11942768 description=07884d6c out_of_scope=2beb7ae5 measures_of_success=97f2ac5a milestones=61847ef1 parameters=15c2a276 inputs=6b90bf51 outputs=6e8d9cdc effects=ca639c38 usage_notes=fdd037a0 application_question=100e974f problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=561b9380 interface_name=d7707a07 selected=d7ea6f23 authoritative_metric_id=fe32fdd7 milestones_sentence=b730c37e -->
+<!-- esoi-base: name=036a6589 approach=540d1a63 purpose=11942768 description=07884d6c out_of_scope=2beb7ae5 measures_of_success=97f2ac5a milestones=61847ef1 parameters=15c2a276 inputs=6b90bf51 outputs=6e8d9cdc effects=ca639c38 usage_notes=fdd037a0 problem_ids=a68e4495 ideal_ids=b4fa8cae metric_ids=fe32fdd7 implementations=561b9380 interface_name=d7707a07 selected=d7ea6f23 authoritative_metric_id=fe32fdd7 milestones_sentence=b730c37e -->
 
 > Chosen now: [Paths Matched by Meaning](#offer-steps-that-similar-requests-neededmatched_paths) (it is the one selected and the metric determines it best, 43 of 48 cases).
 
@@ -103,8 +103,6 @@
 
 **Usage notes:** `hubofhubs.run("offer-steps-that-similar-requests-needed", {"request": "what is on my schedule tomorrow?"})` returns steps; the consumer passes its log as `history` and the turn's tags as `scope_tags`, runs the `read` steps through its own read executor before the Mind plans, and shows the `tool` steps as a hint. The Subconscious calls it as a supporting step that cannot fail the answer.
 
-**Application question:** Where is the record of what earlier requests needed, and what can your system read without changing anything?
-
 **Problem ids:**
 - [hprob-common-steps-rediscovered-each-request](#hprob-common-steps-rediscovered-each-request) (Common steps are rediscovered for each request)
 
@@ -127,7 +125,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

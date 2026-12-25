@@ -8,7 +8,7 @@
 
 ### keep-milestones-measurable
 
-<!-- esoi-base: name=071ed07f approach=71939809 purpose=35b10e66 description=ea648a6c out_of_scope=acf8449a measures_of_success=c0b95263 milestones=9c2802d7 parameters=ac816fde inputs=33d2e833 outputs=9d3a9c22 effects=b696b77b usage_notes=a28fd0d6 application_question=2a8ed324 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b milestones_sentence=10b3ea1e -->
+<!-- esoi-base: name=071ed07f approach=71939809 purpose=35b10e66 description=ea648a6c out_of_scope=acf8449a measures_of_success=c0b95263 milestones=9c2802d7 parameters=ac816fde inputs=33d2e833 outputs=9d3a9c22 effects=b696b77b usage_notes=a28fd0d6 problem_ids=e761637b ideal_ids=bd0f7f38 metric_ids=acff9c3b implementations=06ba14aa interface_name=2b569fbe selected=06ba14aa authoritative_metric_id=acff9c3b milestones_sentence=10b3ea1e -->
 
 > Chosen now: [Record Fields](#keep-milestones-measurablerecord_fields) (it is the one selected).
 
@@ -42,8 +42,6 @@
 
 **Usage notes:** Construct with the ESOI Application and Decision Check seats; call `upkeep(spec, metrics, readers, today, ask)`. A metric with no readable source gets a checked proposal for how it becomes readable, kept as knowledge on the milestone's record. Justification against siblings: Metric Translation turns a request into a target, ESOI Application edits records, Goal Completion judges a goal met; none keeps the metrics themselves measurable over time.
 
-**Application question:** What milestone do you want kept measurable, and where can its numbers be read from?
-
 **Problem ids:**
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 
@@ -64,7 +62,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

@@ -10,7 +10,7 @@ Part of [Model Plumbing](../README.md)
 
 **Approach:** Read the prompt solution's own record and put into the prompt the application question first, then each chosen spec field with every slot's explanatory phrase, the risks of its tags, the knowledge for each slot and the given values, and ask for one standard reply: a value and a certainty per slot of the parameters or the inputs.
 
-**Application question:** What do you want the model to work out, and which of the solution's parameters or inputs should it supply?
+**Application question:** What should the prompt tell the model, and what should the model fill in?
 
 **Out of scope:** Choosing the model or tier (Model Tier Chooser), calling the vendor (Vendor Model Caller), choosing which knowledge bears on a slot (Select knowledge for a slot) and rating a prompt (Rate a prompt solution).
 
@@ -44,8 +44,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Group a solution's active knowledge items (and those of the solutions it specializes) by the slot they hold for; include a place's items directly when it holds a threshold number or fewer, otherwise rank them for the request through the Context Retriever with the offers of Neural Pathways and Muscle Memory and keep the best few.
 
-**Application question:** Which solution and which of its parameters or inputs do you need knowledge for?
-
 **Out of scope:** Writing or retiring knowledge items (Learn from feedback) and ranking files or cards for other purposes (Retrieve context within a token budget, which this solution uses).
 
 - **Problems:**
@@ -78,7 +76,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Run deterministic checks on the prompt as formed first (registered, every slot explained, question first, spec coverage, schema, certainty levels, no em dash, token budget, replies that fill every slot), and only when they all pass give the agent ESOI's first-tier questions for the prompt solution and record its levels and reasons through ESOI.
 
-**Application question:** Which prompt solution do you want to rate, and how many tokens may its prompt take?
+**Application question:** How long may a prompt be?
 
 **Out of scope:** Rating anything that is not a prompt solution, running a prompt against a model for a higher tier, and choosing which prompt solution is selected (the metric of each does that).
 
@@ -151,8 +149,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Make every datum of a prompt a named slot with a known source.
 
 **Approach:** Resolve each named slot of a prompt solution through the spec's own declarations: the slot is given by the caller, or supplied by a used solution whose Outputs cell names it; run each supplier once for all its slots, independent suppliers in parallel, and carry each datum with its name, value, certainty and provenance.
-
-**Application question:** Which prompt solution do you need data for, and which slots do you already have?
 
 **Out of scope:** Choosing which knowledge bears on a slot (Select knowledge for a slot, which this uses for large sources) and forming the prompt (Form a prompt from its solution).
 

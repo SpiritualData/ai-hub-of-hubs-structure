@@ -10,7 +10,7 @@ Part of [The Mind](../README.md)
 
 **Approach:** Hand each piece to the worker its category names only when a worker is needed, carrying the Representative's authority and the sub-goal's done-standard, enforce authority, budget and cancellation, and answer a piece that needs no worker from the view.
 
-**Application question:** What work should be handed on, what may it be trusted to do, and how much may it spend?
+**Application question:** How much may the work you hand on cost?
 
 **Out of scope:** Deciding the pieces (the Planner does that), checking the done-standard (Goal Completion does that), and carrying out the work (the tools do that).
 
@@ -45,8 +45,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
 
 **Approach:** Read what kind of step a piece is from the solution that does it, have the Nervous System rank its risk for the person, and have Judgment Calls decide on the whole report; a piece nobody decided on is not handed on.
-
-**Application question:** Which kinds of step may the AI take for you without asking, and which must it ask about first?
 
 **Out of scope:** Raising the risk signal (the Nervous System does that), the decision itself and what the person's thresholds are (Judgment Calls and Feedback Learning), handing the piece on (Delegation does that) and waiting for the person's answer.
 
@@ -83,7 +81,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Find from the files whose solution is being changed and what applies to it, tell the worker before it writes, judge the work by the same finding, and send it back with what is missing.
 
-**Application question:** Which project is changed, and who does the work?
+**Application question:** What must stop a change to your project, and how do you check one?
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 

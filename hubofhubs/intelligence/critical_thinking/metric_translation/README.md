@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Turn a statement of success into what would show it: for a request, a goal record with a metric, a target and a budget under its parent's; for a milestone, the tier of the metric that would show it met and a target time its containing milestone allows.
 
-**Application question:** What do you want to achieve, and what larger target does it serve, if any?
-
 **Out of scope:** Creating the specs (ESOI Application does that), keeping the objectives (Objectives does that) and checking the result (Goal Completion does that).
 
 - **Problems:**

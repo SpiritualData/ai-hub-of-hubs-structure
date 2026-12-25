@@ -10,8 +10,6 @@ Part of [Intelligence](../README.md)
 
 **Approach:** Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours).
 
-**Application question:** What should your system start by itself, and when?
-
 **Out of scope:** Doing the work (the flow does that) and deciding whether it may be done unasked (Judgment Calls and the Nervous System do that).
 
 **Normally carried out by:** scheduler (automation)

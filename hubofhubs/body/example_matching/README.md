@@ -10,8 +10,6 @@ Part of [The Body](../README.md)
 
 **Approach:** Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them.
 
-**Application question:** What do people ask your system for, and where are the requests they have already made?
-
 **Out of scope:** Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
 
 - **Problems:**

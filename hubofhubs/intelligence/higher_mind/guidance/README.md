@@ -10,8 +10,6 @@ Part of [The Higher Mind](../README.md)
 
 **Approach:** Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
 
-**Application question:** What longer-term goals should this request be pointed toward, and how close is each?
-
 **Out of scope:** Planning (the Planner does that), a person's own preferences (the Representative carries those) and translating implied priorities (Prioritization does that).
 
 - **Problems:**

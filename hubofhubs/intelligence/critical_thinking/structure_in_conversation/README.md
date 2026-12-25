@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces.
 
-**Application question:** What are you trying to get clear on, and what solutions of your own should the reply build on?
-
 **Out of scope:** Classifying the turn into a move (the planner does that), writing the reply (the Response Writer does that), applying an accepted offer (ESOI Application does that) and finding which solutions a request concerns (Relevant Solutions does that).
 
 - **Problems:**

@@ -51,8 +51,6 @@ role, contradictions = define_each_parts_role(part_id)
 
 **Approach:** Resolve each seat's selected arm and its needs, build what can be built and report what is still pending.
 
-**Application question:** What accounts, keys and programs are available on your machine?
-
 **Out of scope:** Running a request (The Self does that), deciding what a part does, and judging whether a response is good.
 
 - **Problems:**
@@ -87,7 +85,7 @@ role, contradictions = define_each_parts_role(part_id)
 
 **Approach:** Audit what the hub says about itself against what it holds and did: consumer wording found by scan, the steps of a run record that do not say why they did not run, and answers given with no Response Writer step.
 
-**Application question:** What names or terms belong only to your system and should never appear in the shared parts?
+**Application question:** What names or terms belong only to your system?
 
 **Out of scope:** Judging whether an answer to a person is good (Response Quality does that), fixing what it finds, and choosing which arm is best.
 
@@ -125,8 +123,6 @@ role, contradictions = define_each_parts_role(part_id)
 **Purpose:** Give every part a role in the whole that the part and the Assembler can both read.
 
 **Approach:** State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states.
-
-**Application question:** What part of the system do you want to understand the role of?
 
 **Out of scope:** Building the parts, and deciding which arm of a part is best.
 

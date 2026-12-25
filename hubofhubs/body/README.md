@@ -81,8 +81,6 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Embed a request the same way as the labeled examples, rank each label by its nearest examples, return the few best labels as candidates, and hold the example set to a measured share of fresh requests whose label is among them.
 
-**Application question:** What do people ask your system for, and where are the requests they have already made?
-
 **Out of scope:** Deciding whether a request asks for any label at all (nearness cannot tell, so whoever uses the candidates decides), what a label does once chosen, and hosting the vectors.
 
 - **Problems:**
@@ -106,8 +104,6 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 **Purpose:** Make the integrations a system already depends on accessible to the AI and actually used.
 
 **Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
-
-**Application question:** What outside services does your system depend on, and what should the AI be able to use?
 
 **Out of scope:** Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
 
@@ -137,8 +133,6 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
 
-**Application question:** What places do your system's requests come from, and how many should be read at once?
-
 **Out of scope:** Deciding who a request is from and what to do with it (Request Intake and the flow do that) and reading or writing the system's other data (Internal Context does that).
 
 - **Problems:**
@@ -161,8 +155,6 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 **Purpose:** Let the AI know what a particular system knows, without the hub being written for that system: the declaration of where its data lives and whether each source belongs to the system or to a person, the configuration its tools need, and the run record the flow writes.
 
 **Approach:** Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
-
-**Application question:** What do you want to look up in your system's own data, and does each source belong to the system or to a person?
 
 **Out of scope:** Reading or writing files and operations (World tools do that), retaining or recalling memories (Long-Term Memory does that), choosing the context a request needs (Subconscious does that) and proposing cards from files (Cards From Files does that).
 
@@ -187,7 +179,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Declare each operation a system practices with the requests it serves, its steps, its reply and how it is corrected or undone; confirm with one model call which operation a request asks for and what it needs, ask only for what is missing, carry it out directly or hold it for the person's approval, and leave everything else to the Mind.
 
-**Application question:** What requests does your system get every day, and what does it already do for each?
+**Application question:** Should a change happen at once, or wait for your yes?
 
 **Out of scope:** Running a step (the system's own governed path does that, with its consent and guards), anything a request asks beyond one practiced operation (the Mind does that), and saying where a system's data lives or where its requests arrive.
 
@@ -213,7 +205,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** State everything a system lets the AI read or change in one list, and answer every call with an account of what it did.
 
-**Application question:** What does your system let someone read and change, and which of those need a person's yes?
+**Application question:** What may the AI do in your system, and what waits for a person's yes?
 
 **Out of scope:** Choosing which operation a request needs, deciding whether a person should be asked first, and wording the reply.
 
@@ -238,7 +230,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Store each card under its id and search by every word of the query.
 
-**Application question:** Where should your cards be kept, and what do you want to save or look up in them?
+**Application question:** Where should your cards be kept?
 
 **Out of scope:** Building the cards from files (Cards From Files does that) and choosing which cards a request needs (the Context Retriever does that).
 
@@ -265,7 +257,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 
 **Approach:** Embeds each item and ranks stored items by how close their meaning is to the question.
 
-**Application question:** What do you want to find by meaning, and how many results do you want back?
+**Application question:** Where should the index be kept?
 
 **Out of scope:** Looking up an exact identifier or literal string, which needs keyword or content search, keeping the record of the cards it indexes (store-and-find-cards does that) and choosing which cards a request reads (retrieve-context-within-a-token-budget does that).
 

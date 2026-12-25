@@ -8,7 +8,7 @@
 
 ### apply-changes-to-esoi-specifications
 
-<!-- esoi-base: name=93ef3fc7 approach=ed104934 purpose=ef78550f description=362ae60e out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 knowledge=02964bf6 parameters=903ea500 inputs=c7e24fe3 outputs=4b9e01fa effects=24ddc908 usage_notes=7ded793f application_question=9fc0cd8b problem_ids=e761637b ideal_ids=796002d4 metric_ids=be5f78ce implementations=c1fd3e07 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c milestones_sentence=ca1b22da -->
+<!-- esoi-base: name=93ef3fc7 approach=ed104934 purpose=ef78550f description=362ae60e out_of_scope=9aa43358 measures_of_success=483f544a milestones=4ef0b460 knowledge=02964bf6 parameters=903ea500 inputs=c7e24fe3 outputs=4b9e01fa effects=24ddc908 usage_notes=7ded793f problem_ids=e761637b ideal_ids=796002d4 metric_ids=be5f78ce implementations=c1fd3e07 interface_name=e89735e3 selected=ddae6223 authoritative_metric_id=14ff016c milestones_sentence=ca1b22da -->
 
 > Chosen now: [Record Field Edit](#apply-changes-to-esoi-specificationsrecord_field_edit) (it is the one selected and it leads the metric, 10 of 10 cases).
 
@@ -50,8 +50,6 @@
 
 **Usage notes:** Construct with the records as `{table: {id: row}}` (problems, ideals, solutions, implementations, metrics, profiles), or with a `source` (a RecordsSource: `read(subject)` and `apply(edit)`) that says where the consumer's records live; call `apply` with a change from Feedback Learning or an `edit` of the same shape: a field edit (`spec_edit`, `metric_edit`, `problem_edit`, `ideal_edit`, `implementation_edit`, `quality_profile_edit`), or an ensure-one addition (`record_add` with a table, a key and fields; `milestone_add` with a solution, the milestone sentence and its metric), or a record taken out of use with its reason (`record_retire`, with `why`; nothing is deleted) or put back to what it said before its latest change (`record_undo`). `words` on a change are the person's own words asking for it: the records location keeps them and decides what they allow. A setting a person states that no parameter takes comes back from `elicit` as an `unplaced` finding with `said`, and `parameter_change(row, said, name)` makes it the edit that adds the parameter. A result is applied, proposed (held for approval, not done) or refused with the reason. Beside the arm, `elicit(request, interface, ask, known)`, `interface_of(row)`, `use_record(solution_id, values, certainty, by)`, `open_to_experiment(record)` and `certainty_from_words(text, ask)` (all in `hubofhubs.api`) turn a request into a structured use of a solution: they take the values the person already gave, ask only the missing part of the solution's Application Question, and record the answer and a five-level certainty (`CERTAINTY_SCALE`) per use, never in the specification.
 
-**Application question:** What change do you want made to your specifications, and what subject do they belong to?
-
 **Problem ids:**
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 
@@ -75,7 +73,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### read-how-sure-a-person-is-from-their-words
 

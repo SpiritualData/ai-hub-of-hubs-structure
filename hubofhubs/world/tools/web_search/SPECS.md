@@ -8,7 +8,7 @@
 
 ### search-the-web
 
-<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=77449024 problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=d718eae2 interface_name=81143226 selected=c143089a authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
+<!-- esoi-base: name=0d3d9dd6 approach=86f61304 purpose=1eb0cb5f description=d561a153 out_of_scope=3e9c4f12 measures_of_success=c5fb4162 milestones=21a3b8e4 tags=3c462384 parameters=8bdb7a88 inputs=cb966194 outputs=3cbe550f effects=494e6c54 usage_notes=8153a9ac application_question=682ad09c problem_ids=d2aaf303 ideal_ids=f52f1be1 metric_ids=6273ac28 implementations=d718eae2 interface_name=81143226 selected=c143089a authoritative_metric_id=6273ac28 milestones_sentence=6dd71765 -->
 
 > Chosen now: [Claude Code Login Search](#search-the-webclaude_login) (it is the one selected and the metric determines it best, 35 of 40 cases).
 
@@ -55,7 +55,7 @@
 
 **Usage notes:** The hub ships arms (searxng, serper, brave, tavily, gemini, provider) and a selector over them (hubofhubs.world.tools.web_search.backends.select_search_backend). None is selected by default: no metric run exists yet, so a consumer names an arm in its selections or provides its own object.
 
-**Application question:** What do you want to find on the web, and how many results do you want?
+**Application question:** What search service do you use?
 
 **Problem ids:**
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)

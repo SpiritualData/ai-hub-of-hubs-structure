@@ -10,8 +10,6 @@ Part of [Decide when to ask a person](../README.md)
 
 **Approach:** Weigh what an answer would settle against what asking costs this person, and put one question in front of them only when something is left.
 
-**Application question:** What do you want to be asked about first, and how much asking is too much?
-
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
 **Normally carried out by:** judgment calls (automation)

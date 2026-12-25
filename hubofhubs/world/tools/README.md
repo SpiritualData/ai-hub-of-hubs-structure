@@ -63,8 +63,6 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written.
 
-**Application question:** What is the model's reply to carry out, and in what folder should it work?
-
 **Out of scope:** Choosing which model or which loop drives the work (Delegated Agent Sessions does that), running a command safely (Command Execution does that) and editing a single file by instruction (File Editing does that).
 
 - **Problems:**
@@ -88,7 +86,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
 
-**Application question:** What command should run, in what folder, and for how long at most?
+**Application question:** What may a command see, and where may it write?
 
 **Out of scope:** Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
 
@@ -116,8 +114,6 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed.
 
-**Application question:** What should be changed in your connected system, and how will you know it was?
-
 **Out of scope:** Deciding to call it (the Planner and Delegation do that), the system's enduring integrations (Hands does that) and editing files (File Editing does that).
 
 - **Problems:**
@@ -143,7 +139,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Read one connected source through a shared vocabulary of read-a-part, search-by-pattern, query and discovery, with the credentials and settings handed in as data, and report what was found or why it could not be read.
 
-**Application question:** Which of your connected systems may your assistant read, and with whose access?
+**Application question:** With whose access may your assistant read?
 
 **Out of scope:** Writing to a source (Operate connected systems does that), choosing which sources a request needs (Context Retriever and the Planner do that), storing cards (Card Store) and reading the public web (Search the web).
 
@@ -168,7 +164,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Permit a write to an external tool server only when it is on the write allowlist, and run it once with the exact arguments given.
 
-**Application question:** What change do you want made on your connected tool, and what changes may it make at all?
+**Application question:** What changes may the AI make with your connected tool?
 
 **Out of scope:** Reads from a tool server (read-from-a-connected-source does that), any operation that is not on the write allowlist, and deciding which change a request asks for (the planner and the consumer's own operations do that).
 
@@ -192,7 +188,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal.
 
-**Application question:** What open-ended work should an agent take on, and what should its report show?
+**Application question:** How capable must the agent be, and how far may it go before it stops?
 
 **Out of scope:** Editing a single file (File Editing does that), calling one operation (Connected System Operations does that) and deciding the pieces (the Planner does that).
 
@@ -258,8 +254,6 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
 
-**Application question:** What change should be made to a file, and in what folder may it write?
-
 **Out of scope:** Deciding what to change (the Planner does that), checking the goal (Goal Completion does that) and running open-ended agent work (Delegated Agent Sessions does that).
 
 - **Problems:**
@@ -289,8 +283,6 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
 
-**Application question:** What folder should be read, and what kinds of files in it?
-
 **Out of scope:** Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
 
 - **Problems:**
@@ -313,7 +305,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Approach:** Send the query to the chosen service and return hits with a title, a link and a snippet.
 
-**Application question:** What do you want to find on the web, and how many results do you want?
+**Application question:** What search service do you use?
 
 **Out of scope:** Public research papers (Science does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
 

@@ -90,8 +90,6 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Translate the request into a metric, weigh each judgement on its evidence, read in the request's context, and the perspectives considered before acting on it, keep working while the goal is unmet and means remain, and let recorded outcomes calibrate the weighing.
 
-**Application question:** What do you want achieved, and how good does the response need to be?
-
 **Out of scope:** Planning and writing the response (the Mind does that), carrying out the means (the tools do that), keeping a person's preferences (Representatives do that) and deciding when to ask (Judgment Calls do that).
 
 - **Problems:**
@@ -127,8 +125,6 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Read what Internal Context returns, pick what bears on the request with the Context Retriever within the scope of the asker, and hand the Mind the cards, the pieces and what Intuition offers, with a step for each.
 
-**Application question:** What do you need background for, and where are your files and notes?
-
 **Out of scope:** Retaining memories (Long-Term Memory does that), storing cards and run records (Internal Context does that) and bringing in the outside (World does that).
 
 - **Problems:**
@@ -156,7 +152,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Run the four parts in order, and check the Nervous System signal and Judgment Calls before a risky step.
 
-**Application question:** What do you want planned and answered, and what is the AI allowed to do for you?
+**Application question:** How much may answering one request cost?
 
 **Out of scope:** Finding the information (Subconscious and World do that), the long view across requests (Higher Mind), deciding whether the goal was met (Critical Thinking) and deciding when to ask a person (Judgment Calls).
 
@@ -188,8 +184,6 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Read Objectives, Long-Term Memory and Guidance for one request and hand the result to the Planner and Critical Thinking.
 
-**Application question:** What do you want the AI to keep pursuing beyond the request in front of it?
-
 **Out of scope:** Finding the information a single request needs (Subconscious does that) and planning one request (the Mind does that).
 
 - **Problems:**
@@ -213,7 +207,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run.
 
-**Application question:** What steps would you want a warning before, and what risks matter most to you?
+**Application question:** What risks matter most to you, and what should always wait for your yes?
 
 **Out of scope:** Deciding whether to ask a particular person (Judgment Calls does that, with the person's thresholds), ordering work, asks and goals or the fatigue of being asked too often (Prioritization does that; it may read the inaction cost as an item's risk severity), routing a run (the Planner and Delegation do that), carrying out the step (the tools do that) and learning a person's weights from feedback (Feedback Learning proposes them, Representatives hold them).
 
@@ -252,8 +246,6 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 **Purpose:** Let the system start its standing work when it is due, without being asked.
 
 **Approach:** Given the system's standing schedules and the time, say which are due and as what request, so the Planner can plan them; each trigger says its kind (a requested run, an event, a calendar period, a window of days and time of day, or elapsed time). A schedule may carry a window (`days`, `run_time`, `time_zone`, `grace_minutes`): it is due once in each occasion, from the local time of day until the grace window ends, and not again until the next occasion. Events of a consumer's own come through Body's Intake Sources and are attached to the schedules that name their source. The due work and the other work waiting go to Prioritization, which says what matters first, and the triggers come back in that order. The arms differ in how due is decided (calendar, event, window or elapsed hours).
-
-**Application question:** What should your system start by itself, and when?
 
 **Out of scope:** Doing the work (the flow does that) and deciding whether it may be done unasked (Judgment Calls and the Nervous System do that).
 
@@ -298,7 +290,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Approach:** Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls.
 
-**Application question:** What structure should be watched for trouble, and how many things should it raise at once?
+**Application question:** How many troubles do you want raised at once?
 
 **Out of scope:** Watching a run's steps for irreversible or person-owned acts (the Nervous System's consent gate does that), deciding when it runs (Proactivity does that), ordering what it raises (Prioritization does that), and editing records other than as a recorded, undoable change of structure nobody reviewed (ESOI Application does that).
 

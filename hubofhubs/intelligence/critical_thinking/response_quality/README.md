@@ -10,7 +10,7 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
 
-**Application question:** What do you want judged, what makes it good, and whose view should the judge take?
+**Application question:** What must every answer meet, and should the judge know who wrote it?
 
 **Out of scope:** Deciding what the criteria should be, and whether a goal was met.
 

@@ -8,7 +8,7 @@
 
 ### act-as-a-representative
 
-<!-- esoi-base: name=8e6f1b6c approach=7ab4220e purpose=fe38ce02 description=2fdd2eab out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=44c88c63 knowledge=82089f8c parameters=903ea500 inputs=70195029 outputs=25ce70be effects=a05c2e34 usage_notes=34652aaf application_question=57afc95d problem_ids=0da382c3 ideal_ids=12c137d8 metric_ids=0da8c35c implementations=0f30a744 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c milestones_sentence=7d650a32 -->
+<!-- esoi-base: name=8e6f1b6c approach=7ab4220e purpose=fe38ce02 description=2fdd2eab out_of_scope=0f628c71 measures_of_success=f744dae1 milestones=44c88c63 knowledge=82089f8c parameters=903ea500 inputs=70195029 outputs=25ce70be effects=a05c2e34 usage_notes=34652aaf problem_ids=0da382c3 ideal_ids=12c137d8 metric_ids=0da8c35c implementations=0f30a744 interface_name=75d00349 selected=0f30a744 authoritative_metric_id=0da8c35c milestones_sentence=7d650a32 -->
 
 > Chosen now: [Declared Authority](#act-as-a-representativedeclared_authority) (it is the one selected).
 
@@ -45,8 +45,6 @@
 
 **Usage notes:** `hubofhubs.run("act-as-a-representative", "")` returns the representative's authority, data scope and preferences. In a person's words it is asked for as: answer or write as me, in my voice or my style, on my behalf, with my authority, the way I would say it; or speak as a named character. Words: people see this as an AI Representative (short form AI rep); its persona is the instruction and character text it carries. A request that names no representative gets the built-in General assistant, a character with no person and the least authority, so an answer always has a real identity.
 
-**Application question:** Who or what should the AI act as, and who stands behind it, if anyone?
-
 **Problem ids:**
 - [hprob-ai-treats-every-person-alike](../../SPECS.md#hprob-ai-treats-every-person-alike) (Every person treated alike)
 - [hprob-ai-asks-on-one-fixed-rule](../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
@@ -73,7 +71,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

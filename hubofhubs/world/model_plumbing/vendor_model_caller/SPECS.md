@@ -8,7 +8,7 @@
 
 ### call-a-vendors-model
 
-<!-- esoi-base: name=753878f9 approach=6984cb1a purpose=7d84df1e description=cd74ce59 out_of_scope=0690c05a measures_of_success=39ed5367 milestones=79d03847 knowledge=6357cb0c tags=3c462384 parameters=a7a0d89f inputs=05a8fda1 outputs=5f7b7d9b effects=eed1a04e usage_notes=5dae1445 application_question=0b5871c0 problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 milestones_sentence=a9586ae6 -->
+<!-- esoi-base: name=753878f9 approach=6984cb1a purpose=7d84df1e description=cd74ce59 out_of_scope=0690c05a measures_of_success=39ed5367 milestones=79d03847 knowledge=6357cb0c tags=3c462384 parameters=a7a0d89f inputs=05a8fda1 outputs=5f7b7d9b effects=eed1a04e usage_notes=5dae1445 application_question=98611ed0 problem_ids=a5dce775 ideal_ids=f52f1be1 metric_ids=ca4b1246 implementations=8616af2a interface_name=3755f5e0 selected=775e17be authoritative_metric_id=ca4b1246 milestones_sentence=a9586ae6 -->
 
 > Chosen now: [Multi-Provider Router](#call-a-vendors-modelmulti_provider) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -50,7 +50,7 @@
 
 **Usage notes:** The router (multi_provider) is the arm the failover metric selects and the one a consumer wires; the vendor adapters and the keyless claude_cli program are the providers it routes to, recorded as complementary arms of the call_a_model component and never ranked against it. What a subscription call costs counts inside the balanced number of the tier choice, not as a default typed into the selection.
 
-**Application question:** What model do you want to ask, what do you want to ask it, and what should be tried if it fails?
+**Application question:** What model providers do you use?
 
 **Problem ids:**
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)

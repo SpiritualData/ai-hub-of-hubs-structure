@@ -44,8 +44,6 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
 
 **Approach:** Decide first whether this is a moment for the answer alone (urgent, upset, asked to stop, unrelated to the objectives, raised lately); otherwise name the next target of the focused or most related objective with where it stands now, in one sentence made only of what the objective holds, and carry the quality criteria the objective states.
 
-**Application question:** What longer-term goals should this request be pointed toward, and how close is each?
-
 **Out of scope:** Planning (the Planner does that), a person's own preferences (the Representative carries those) and translating implied priorities (Prioritization does that).
 
 - **Problems:**
@@ -68,8 +66,6 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
 **Purpose:** Let the AI keep and recall what happened across requests for each subject it serves, a person or a representative, showing each asker only what they may see.
 
 **Approach:** Keep dated records of what happened and recall them by relevance and recency.
-
-**Application question:** What do you want the AI to remember or recall, and who may see it?
 
 **Out of scope:** Where the data is stored (Internal Context declares that) and finding information for one request (Subconscious does that).
 
@@ -96,8 +92,6 @@ hierarchy, served_objective = track_live_objectives(person, objectives, request)
 **Purpose:** Let the AI keep working toward a goal over many requests and know which objective a request serves.
 
 **Approach:** Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most.
-
-**Application question:** What are you working toward over many requests, and what shows each step is met?
 
 **Out of scope:** Turning a request into a metric (Metric Translation does that) nudging the Planner (Guidance does that) and deciding which milestones matter most to the person (Prioritization does that).
 

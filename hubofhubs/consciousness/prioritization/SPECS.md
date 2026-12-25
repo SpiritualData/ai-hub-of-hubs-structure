@@ -184,7 +184,7 @@
 
 ### prioritize-what-competes-for-attention
 
-<!-- esoi-base: name=fdef35d0 approach=095910e8 purpose=08802dad description=ac2a0ec9 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=cc547fd4 inputs=e3c5ba3f outputs=9a05ee10 effects=aff3980e usage_notes=0f46bdc9 application_question=dbcc144e problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d milestones_sentence=9c69d91b -->
+<!-- esoi-base: name=fdef35d0 approach=095910e8 purpose=08802dad description=ac2a0ec9 out_of_scope=dec73157 measures_of_success=0a13d65e milestones=b6308a4e parameters=cc547fd4 inputs=e3c5ba3f outputs=9a05ee10 effects=aff3980e usage_notes=0f46bdc9 application_question=93aea3de problem_ids=2f80ab07 ideal_ids=7c326a51 metric_ids=1000a60d implementations=492f5a67 interface_name=09a9179e selected=47133491 authoritative_metric_id=1000a60d milestones_sentence=9c69d91b -->
 
 > Chosen now: [Stated and Carried Fields](#prioritize-what-competes-for-attentionstated_fields) (it is the one selected and it leads the metric, 34 of 34 cases).
 
@@ -224,7 +224,7 @@
 
 **Usage notes:** `hubofhubs.run("prioritize-what-competes-for-attention", {"person": "...", "candidates": [...], "stated": {...}, "now": "2026-07-12T09:00:00Z"})` returns the ordered work; add `"subject": "asks"` and `"batch_limit": 3` for the asks, or `"subject": "goals"` with milestone candidates (`kind` `milestone`, `solution`, `intent`, `metric`, `deadline`, `blocked_by`, `unblocks`, `met`) for the goals. Any item may carry `risk_severity` (none, low, medium or high, such as the Nervous System's inaction cost), which puts the higher one first after the person's own rank. In a person's words it is asked for as: what should I do first, what matters most today, put my tasks, asks and goals in order, what can wait.
 
-**Application question:** What is competing for your attention, what matters most among it, and how many asks do you want in front of you at once?
+**Application question:** How many decisions do you want in front of you at once?
 
 **Problem ids:**
 - [hprob-priorities-are-implied-not-stated](#hprob-priorities-are-implied-not-stated) (Priorities implied, not stated)

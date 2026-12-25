@@ -8,7 +8,7 @@
 
 ### find-relevant-solutions
 
-<!-- esoi-base: name=046c3177 approach=ddd4da8d purpose=0f15b31c description=ff26a3d6 out_of_scope=2fa7df51 measures_of_success=e2b501db milestones=eb45fc91 knowledge=010b1499 parameters=682077e7 inputs=2dabc2d9 outputs=99d62386 effects=42fc90c7 usage_notes=9a8857d9 application_question=8d7f8120 problem_ids=9afa141c ideal_ids=46e4c6e7 metric_ids=98c0066b implementations=ec83b735 interface_name=757c5169 selected=d24dd5f9 authoritative_metric_id=98c0066b milestones_sentence=a91327c6 -->
+<!-- esoi-base: name=046c3177 approach=ddd4da8d purpose=0f15b31c description=ff26a3d6 out_of_scope=2fa7df51 measures_of_success=e2b501db milestones=eb45fc91 knowledge=010b1499 parameters=682077e7 inputs=2dabc2d9 outputs=99d62386 effects=42fc90c7 usage_notes=9a8857d9 problem_ids=9afa141c ideal_ids=46e4c6e7 metric_ids=98c0066b implementations=ec83b735 interface_name=757c5169 selected=d24dd5f9 authoritative_metric_id=98c0066b milestones_sentence=a91327c6 -->
 
 > Chosen now: [Records Index](#find-relevant-solutionsrecords_index) (it is the one selected and it leads the metric, 49 of 62 cases).
 
@@ -48,8 +48,6 @@
 
 **Usage notes:** Called by the Subconscious composition's prepare step when the consumer passes records. Justification against siblings: Context Retriever picks text units for an answer by a balanced retrieval score, Cards From Files builds cards and Intuition offers what is near; none names the solutions a request concerns, and its definition of best (recall of solutions needing consideration) differs from theirs.
 
-**Application question:** What are you asking about, and where are your specification records?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-solution-skipped-or-judged-broadly](../../critical_thinking/SPECS.md#hprob-solution-skipped-or-judged-broadly) (Solution skipped or judged broadly)
@@ -72,7 +70,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

@@ -121,8 +121,6 @@ measure_likelihood_calibration()
 
 **Approach:** Build the accounts, records and earlier conversation a case needs, run the request through the implementation, and record what changed and the reply.
 
-**Application question:** What does each request act on, and what must and must not change?
-
 **Out of scope:** Deciding whether the change was right (a scripted check does that), judging the reply, and reaching a real outside system.
 
 - **Problems:**

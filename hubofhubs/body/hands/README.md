@@ -10,8 +10,6 @@ Part of [The Body](../README.md)
 
 **Approach:** Read the system's declaration of its integrations, check that each is reachable by the AI, and report the ones that are declared but unused.
 
-**Application question:** What outside services does your system depend on, and what should the AI be able to use?
-
 **Out of scope:** Calling a tool (Tools does that), supplying the models and guardrails (World and Model Plumbing do that), and measuring how much code a connection needs (a metric of Tools).
 
 - **Problems:**

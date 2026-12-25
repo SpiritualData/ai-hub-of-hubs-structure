@@ -60,7 +60,7 @@
 
 ### show-which-solutions-the-ai-works-on
 
-<!-- esoi-base: name=1dcf7b90 approach=7a78d632 purpose=79b3cdd8 description=1e853f0a out_of_scope=e093a1a2 measures_of_success=f260ce34 milestones=78c501b3 knowledge=e42b4f96 tags=d4ed8f16 parameters=f6458542 inputs=2e36938e outputs=da775d55 effects=c8011486 usage_notes=ce15103c application_question=81fc31e9 problem_ids=a94b9d60 ideal_ids=c77b5227 metric_ids=0d620426 implementations=d8c829d7 interface_name=b9b8e878 selected=b134af8e authoritative_metric_id=0d620426 milestones_sentence=eae64cbb -->
+<!-- esoi-base: name=1dcf7b90 approach=7a78d632 purpose=79b3cdd8 description=1e853f0a out_of_scope=e093a1a2 measures_of_success=f260ce34 milestones=78c501b3 knowledge=e42b4f96 tags=d4ed8f16 parameters=f6458542 inputs=2e36938e outputs=da775d55 effects=c8011486 usage_notes=ce15103c application_question=ff123de8 problem_ids=a94b9d60 ideal_ids=c77b5227 metric_ids=0d620426 implementations=d8c829d7 interface_name=b9b8e878 selected=b134af8e authoritative_metric_id=0d620426 milestones_sentence=eae64cbb -->
 
 > Chosen now: [Agents Arranged by Solution, Records Read on Request](#show-which-solutions-the-ai-works-onevent_tree) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -100,7 +100,7 @@
 
 **Usage notes:** `hubofhubs.run("show-which-solutions-the-ai-works-on", {"events": [...], "records": "<records root>", "expanded": ["plan-and-respond-to-a-request"]})` returns the tree; pass "*" to open every solution.
 
-**Application question:** Where are your structure records, and what solutions do you want opened in detail?
+**Application question:** What solutions do you want to see in detail?
 
 **Problem ids:**
 - [hprob-the-person-cannot-see-how-structure-is-in-the-work](#hprob-the-person-cannot-see-how-structure-is-in-the-work) (The person cannot see how structure is in the work)

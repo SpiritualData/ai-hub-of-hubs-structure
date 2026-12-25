@@ -10,7 +10,7 @@ Part of [Make integrations accessible to the AI](../README.md)
 
 **Approach:** State everything a system lets the AI read or change in one list, and answer every call with an account of what it did.
 
-**Application question:** What does your system let someone read and change, and which of those need a person's yes?
+**Application question:** What may the AI do in your system, and what waits for a person's yes?
 
 **Out of scope:** Choosing which operation a request needs, deciding whether a person should be asked first, and wording the reply.
 

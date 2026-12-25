@@ -8,7 +8,7 @@
 
 ### retrieve-context-within-a-token-budget
 
-<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab application_question=16cc6058 problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=d60b79a7 interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
+<!-- esoi-base: name=93b37d82 approach=28705f68 purpose=ebb597ab description=fd5afaf0 out_of_scope=227dc1fa measures_of_success=7f09c9d8 milestones=dfda7746 knowledge=8fcd6141 parameters=40f17073 inputs=17592168 outputs=305d9d70 effects=1849ca22 usage_notes=d8a825ab problem_ids=9987dfe9 ideal_ids=b53ec256 metric_ids=700b532d implementations=d60b79a7 interface_name=1dc0f16a selected=fd00c43a authoritative_metric_id=700b532d milestones_sentence=3606f4f3 -->
 
 > Chosen now: [Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can...](#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap) (it is the one selected and the metric determines it best, 235 of 395 cases).
 
@@ -50,8 +50,6 @@
 - no_network (no network, and no model unless the arm is a model reranker)
 
 **Usage notes:** `hubofhubs.run("retrieve-context-within-a-token-budget", {"query": "where is the retry delay computed?", "files": {"net.py": "def retry_delay(attempt): ..."}})` returns the hits.
-
-**Application question:** What are you trying to find, where should it look, and how much text can be read?
 
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
@@ -123,7 +121,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### write-search-queries-for-a-task
 

@@ -185,7 +185,7 @@
 
 ### make-integrations-accessible-to-the-ai
 
-<!-- esoi-base: name=c10bb8a7 approach=1996314d purpose=609810a2 description=937fbc1b out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=7a9823f4 outputs=b92bf9b0 effects=359f90c0 usage_notes=5ec7a5ac application_question=9f8583fa problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb milestones_sentence=19cfb3a5 -->
+<!-- esoi-base: name=c10bb8a7 approach=1996314d purpose=609810a2 description=937fbc1b out_of_scope=dc61740d measures_of_success=3f6c9265 milestones=40041eaf parameters=903ea500 inputs=7a9823f4 outputs=b92bf9b0 effects=359f90c0 usage_notes=5ec7a5ac problem_ids=72cf4a45 ideal_ids=1d49f707 metric_ids=501525cb implementations=e97f68d0 interface_name=d403c686 selected=d3ab81d7 authoritative_metric_id=501525cb milestones_sentence=19cfb3a5 -->
 
 > Chosen now: [Declared and Used](#make-integrations-accessible-to-the-aideclared_and_used) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -215,8 +215,6 @@
 
 **Usage notes:** Construct with the system's declaration (`name`, `kind`, `system`, `tool`, optional `disabled`) and its run records (`used`: the names an AI run used); call `integrations(system)`.
 
-**Application question:** What outside services does your system depend on, and what should the AI be able to use?
-
 **Problem ids:**
 - [HP7](#hp7) (App connections rebuilt by every product)
 - [hprob-enduring-integrations-unused](#hprob-enduring-integrations-unused) (Enduring integrations unused)
@@ -243,7 +241,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

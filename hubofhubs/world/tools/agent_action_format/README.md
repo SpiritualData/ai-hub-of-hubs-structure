@@ -10,8 +10,6 @@ Part of [The Tools](../README.md)
 
 **Approach:** Read a reply as the format its model family emits, run each action inside the folder it was given, and return one outcome per action in the order they were written.
 
-**Application question:** What is the model's reply to carry out, and in what folder should it work?
-
 **Out of scope:** Choosing which model or which loop drives the work (Delegated Agent Sessions does that), running a command safely (Command Execution does that) and editing a single file by instruction (File Editing does that).
 
 - **Problems:**

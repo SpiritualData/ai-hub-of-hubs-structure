@@ -60,7 +60,7 @@
 
 ### connect-a-frontend-to-an-ai-session
 
-<!-- esoi-base: name=2d682ef3 approach=40ca4b27 purpose=aac9f07e description=2d318acc out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=7968c149 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=79a6186f outputs=982f4d05 effects=75801f78 usage_notes=0d09daf5 application_question=58bc23f8 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a milestones_sentence=b5b072af -->
+<!-- esoi-base: name=2d682ef3 approach=40ca4b27 purpose=aac9f07e description=2d318acc out_of_scope=16c55b1f measures_of_success=2017c7a5 milestones=7968c149 knowledge=38925102 tags=d584bf79 parameters=903ea500 inputs=79a6186f outputs=982f4d05 effects=75801f78 usage_notes=0d09daf5 problem_ids=717bc759 ideal_ids=dcc6becf metric_ids=8c590f1a implementations=02c0650b interface_name=d90b29a6 selected=94a44fe8 authoritative_metric_id=8c590f1a milestones_sentence=b5b072af -->
 
 > Chosen now: [Plain JSON Picture of the Session](#connect-a-frontend-to-an-ai-sessionjson_wire) (it is the one selected and it leads the metric, 28 of 28 cases).
 
@@ -100,8 +100,6 @@
 
 **Usage notes:** `hubofhubs.run("connect-a-frontend-to-an-ai-session", {"events": [...], "controls": []})` returns the picture. A backend maps its own stream to the contract's events and sends the picture, or each event, to the page.
 
-**Application question:** What is happening in the AI session you want to show, and what controls should a person have over it?
-
 **Problem ids:**
 - [hprob-a-separate-frontend-cannot-draw-the-ai-session](#hprob-a-separate-frontend-cannot-draw-the-ai-session) (A separate frontend cannot draw the AI session)
 
@@ -122,6 +120,8 @@
 **Authoritative metric id:** [metric-frontend-interface](#metric-for-connect-a-frontend-to-an-ai-session)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Application question:** text` to fill one): Application question.
 
 ## Implementations
 

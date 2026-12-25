@@ -10,7 +10,7 @@ Part of [Consciousness](../README.md)
 
 **Approach:** Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own.
 
-**Application question:** Who are the people you cannot ask directly, how many do you need, and what should each do?
+**Application question:** How many people do you want to hear from?
 
 **Out of scope:** Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
 

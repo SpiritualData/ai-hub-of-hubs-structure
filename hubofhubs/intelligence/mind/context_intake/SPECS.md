@@ -8,7 +8,7 @@
 
 ### merge-context-into-one-view
 
-<!-- esoi-base: name=306e2d3d approach=1257f20f purpose=fd2a3fe5 description=6acc06fa out_of_scope=5fda0507 measures_of_success=24ac4676 milestones=0aad3131 parameters=903ea500 inputs=1fd414bf outputs=e8c01f50 effects=a05c2e34 usage_notes=739d02f2 application_question=6586d232 problem_ids=e4ec53e5 ideal_ids=54b0b62d metric_ids=fb670f20 implementations=a6c132ab interface_name=f56ea490 selected=a6c132ab authoritative_metric_id=fb670f20 milestones_sentence=9e726f37 -->
+<!-- esoi-base: name=306e2d3d approach=1257f20f purpose=fd2a3fe5 description=6acc06fa out_of_scope=5fda0507 measures_of_success=24ac4676 milestones=0aad3131 parameters=903ea500 inputs=1fd414bf outputs=e8c01f50 effects=a05c2e34 usage_notes=739d02f2 problem_ids=e4ec53e5 ideal_ids=54b0b62d metric_ids=fb670f20 implementations=a6c132ab interface_name=f56ea490 selected=a6c132ab authoritative_metric_id=fb670f20 milestones_sentence=9e726f37 -->
 
 > Chosen now: [Merge into One Labelled View](#merge-context-into-one-viewone_view) (it is the one selected).
 
@@ -45,8 +45,6 @@
 
 **Usage notes:** `hubofhubs.run("merge-context-into-one-view", {"request": ...})` returns the view; pass `instructions` (rules, a situation and a token budget) to add the third source.
 
-**Application question:** What are you asking, and where should its background be gathered from?
-
 **Problem ids:**
 - [hprob-mind-has-two-intakes-wired-by-hand](../SPECS.md#hprob-mind-has-two-intakes-wired-by-hand) (Two intakes wired by hand)
 
@@ -68,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

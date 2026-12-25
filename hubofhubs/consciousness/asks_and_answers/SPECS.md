@@ -60,7 +60,7 @@
 
 ### carry-an-ask-to-a-person-and-the-answer-back
 
-<!-- esoi-base: name=0b4ea270 approach=52209d2e purpose=4211da98 description=a64cf7b9 out_of_scope=1be76574 measures_of_success=70de2ae5 milestones=763af2a3 knowledge=69a17941 parameters=bc24611b inputs=a8a35c8e outputs=44c43e47 effects=5bc72245 usage_notes=23742bee application_question=2b4c48f1 problem_ids=698256ce ideal_ids=b223ef3b metric_ids=2206bf5e implementations=e1c6a127 interface_name=b868386f selected=8fded08c authoritative_metric_id=2206bf5e milestones_sentence=2d51f0d9 -->
+<!-- esoi-base: name=0b4ea270 approach=52209d2e purpose=4211da98 description=a64cf7b9 out_of_scope=1be76574 measures_of_success=70de2ae5 milestones=763af2a3 knowledge=69a17941 parameters=bc24611b inputs=a8a35c8e outputs=44c43e47 effects=5bc72245 usage_notes=5a305c10 problem_ids=698256ce ideal_ids=b223ef3b metric_ids=2206bf5e implementations=e1c6a127 interface_name=b868386f selected=8fded08c authoritative_metric_id=2206bf5e milestones_sentence=2d51f0d9 -->
 
 > Chosen now: [ESOI Queue](#carry-an-ask-to-a-person-and-the-answer-backesoi_queue) (it is the one selected and the metric determines it best, 26 of 26 cases).
 
@@ -110,8 +110,6 @@
 
 **Usage notes:** `hubofhubs.run(AskCarrying)` returns the arm; construct `EsoiQueue(command=..., pythonpath=..., folder=..., answers_path=..., classifier=...)` from `hubofhubs.api` when a deployment sets them, call `offer(person)` for the asks, `answer(person, ask_id, choice_id)` for a button and `route(text, ...)` for a reply; for an ask that takes words, `reply_in_words(person, words, model_call, intent=ask['intent'])`, with `new=True` when the words begin another intent. Where the host product has its own access rule, construct with `may_decide=True` for a person it lets decide. The consumer maps an ask to its own request type and passes its authenticated person key. Justification against siblings: Prioritization orders asks and holds the rest back, Judgment Calls decides whether to ask, Request Intake takes in what people ask the system, Frontend Interface and Terminal Experience draw a live session, and ESOI Application writes a proposed change to specifications; none takes the next decision from the source, shows it as buttons and applies the pressed one once.
 
-**Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
-
 **Problem ids:**
 - [hprob-decisions-wait-where-the-person-is-not](#hprob-decisions-wait-where-the-person-is-not) (Decisions wait where the person is not)
 
@@ -133,7 +131,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

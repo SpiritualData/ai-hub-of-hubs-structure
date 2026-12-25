@@ -348,7 +348,7 @@
 
 ### build-a-world-for-a-request-to-act-on
 
-<!-- esoi-base: name=d42556f3 approach=e740e524 purpose=4118f389 description=e0390e23 out_of_scope=d6e82fd6 measures_of_success=7db4079d milestones=9e24a0c7 parameters=09dc2bf9 inputs=a7643654 outputs=0a960273 effects=da1d96c7 usage_notes=61437e56 application_question=fc02b407 problem_ids=dc36817f ideal_ids=9dbfb85f metric_ids=c37fc242 implementations=83c421a6 selected=83c421a6 authoritative_metric_id=c37fc242 milestones_sentence=b9cb374d -->
+<!-- esoi-base: name=d42556f3 approach=e740e524 purpose=4118f389 description=e0390e23 out_of_scope=d6e82fd6 measures_of_success=7db4079d milestones=9e24a0c7 parameters=09dc2bf9 inputs=a7643654 outputs=0a960273 effects=da1d96c7 usage_notes=61437e56 problem_ids=dc36817f ideal_ids=9dbfb85f metric_ids=c37fc242 implementations=83c421a6 selected=83c421a6 authoritative_metric_id=c37fc242 milestones_sentence=b9cb374d -->
 
 > Chosen now: [The Built World](built_world/SPECS.md#built_world) (it is the one selected).
 
@@ -388,8 +388,6 @@
 
 **Usage notes:** No code exists for it yet. Checking what changed against what must and must not change is done by the scripted-check method of ESOI (id scripted-check). Outside services are stood in by recorded responses, built on the cassette support of ESOI's measurement harness. A request that needs a real outside system is measured only against its stand-in.
 
-**Application question:** What does each request act on, and what must and must not change?
-
 **Problem ids:**
 - [hprob-requests-judged-without-the-world-they-act-on](built_world/SPECS.md#hprob-requests-judged-without-the-world-they-act-on) (Requests judged by reply, not by what they changed)
 - [hprob-what-a-request-did-outside-is-taken-from-its-reply](../../../world/SPECS.md#hprob-what-a-request-did-outside-is-taken-from-its-reply) (What a request did outside is taken from its reply)
@@ -409,7 +407,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Interface name, Adopts.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Interface name, Adopts.
 
 ### measure-likelihood-calibration
 

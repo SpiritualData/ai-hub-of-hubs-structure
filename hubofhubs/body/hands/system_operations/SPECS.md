@@ -8,7 +8,7 @@
 
 ### carry-out-a-systems-operations
 
-<!-- esoi-base: name=d48aa04d approach=3cdefd8b purpose=bc0643ed description=150c19e6 out_of_scope=5628544b measures_of_success=e699492d milestones=0a5b7c60 knowledge=f89c2a2e parameters=41237805 inputs=cd98418f outputs=1db7ccdd effects=d87a12a1 usage_notes=31c295f3 application_question=a7f31b9f problem_ids=0c7bbae9 ideal_ids=4aca40e5 metric_ids=4e4bcaab implementations=389324b2 interface_name=6c447309 authoritative_metric_id=4e4bcaab milestones_sentence=9a2ab258 -->
+<!-- esoi-base: name=d48aa04d approach=3cdefd8b purpose=bc0643ed description=150c19e6 out_of_scope=5628544b measures_of_success=e699492d milestones=0a5b7c60 knowledge=f89c2a2e parameters=41237805 inputs=cd98418f outputs=1db7ccdd effects=d87a12a1 usage_notes=31c295f3 application_question=675dc664 problem_ids=0c7bbae9 ideal_ids=4aca40e5 metric_ids=4e4bcaab implementations=389324b2 interface_name=6c447309 authoritative_metric_id=4e4bcaab milestones_sentence=9a2ab258 -->
 
 > No implementation is selected yet.
 
@@ -50,7 +50,7 @@
 
 **Usage notes:** A product writes one class with `offered` and `carry_out` and selects it as its arm; the hub's flow asks for this interface and is given that arm. `hubofhubs.api` holds `Operation`, `Passage`, `Receipt` and `SystemOperating`. No arm is built in the hub yet.
 
-**Application question:** What does your system let someone read and change, and which of those need a person's yes?
+**Application question:** What may the AI do in your system, and what waits for a person's yes?
 
 **Problem ids:**
 - [hprob-an-ai-acts-in-a-system-it-cannot-see](../SPECS.md#hprob-an-ai-acts-in-a-system-it-cannot-see) (An AI acts in a system it cannot see)

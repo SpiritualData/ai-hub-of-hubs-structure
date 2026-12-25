@@ -8,7 +8,7 @@
 
 ### delegate-work-to-agent-sessions
 
-<!-- esoi-base: name=8b8aaa0a approach=85ef345e purpose=a31aabce description=35bc0838 out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=0cf9836d knowledge=55e33e4b tags=426364c2 parameters=974497e9 inputs=69efff81 outputs=ae5c201e effects=5fcff6cc usage_notes=4f3cb875 application_question=0fa1a87f problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 milestones_sentence=2ec7cbf5 -->
+<!-- esoi-base: name=8b8aaa0a approach=85ef345e purpose=a31aabce description=35bc0838 out_of_scope=9ccbf907 measures_of_success=bd9c3500 milestones=0cf9836d knowledge=55e33e4b tags=426364c2 parameters=974497e9 inputs=69efff81 outputs=ae5c201e effects=5fcff6cc usage_notes=4f3cb875 application_question=e52d6cd8 problem_ids=879bd97b ideal_ids=73ee30da metric_ids=a8467a55 implementations=756377ca interface_name=5faa392b selected=30abea16 authoritative_metric_id=6a02e219 milestones_sentence=2ec7cbf5 -->
 
 > Chosen now: `native_tool_loop_runner@provider=anthropic,tier=fast` (it is the one selected).
 
@@ -53,7 +53,7 @@
 
 **Usage notes:** Call hubofhubs.run('delegate-work-to-agent-sessions', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides. To pick the arm for a consumer, call choose_agent_arm(providers) from hubofhubs.api with the providers it holds credentials for (anthropic, openai, gemini, deepseek); it returns the best eligible arm at the latest cascade stage reached, else the best eligible arm by public prior or idea rating, with the reason.
 
-**Application question:** What open-ended work should an agent take on, and what should its report show?
+**Application question:** How capable must the agent be, and how far may it go before it stops?
 
 **Problem ids:**
 - [hprob-harness-dear-and-slow-on-the-subscription](../../SPECS.md#hprob-harness-dear-and-slow-on-the-subscription) (Agent harness costly and slow on a subscription)

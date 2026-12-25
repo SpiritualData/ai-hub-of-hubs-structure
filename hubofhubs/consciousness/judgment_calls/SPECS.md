@@ -8,7 +8,7 @@
 
 ### decide-when-to-ask-a-person
 
-<!-- esoi-base: name=0e38becb approach=b1a4defa purpose=e630b7a4 description=ca3fb237 out_of_scope=de69f398 measures_of_success=30825b56 milestones=3191fc69 parameters=903ea500 inputs=28f6a5ce outputs=7341d073 effects=a05c2e34 usage_notes=1f039049 application_question=7f7b5572 problem_ids=4a1b1ed9 ideal_ids=03f3ce14 metric_ids=4e170151 implementations=c8f366d4 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 milestones_sentence=77228934 -->
+<!-- esoi-base: name=0e38becb approach=b1a4defa purpose=e630b7a4 description=ca3fb237 out_of_scope=de69f398 measures_of_success=30825b56 milestones=3191fc69 parameters=5c5df0c2 inputs=28f6a5ce outputs=7341d073 effects=a05c2e34 usage_notes=1f039049 application_question=dfb0004d problem_ids=4a1b1ed9 ideal_ids=03f3ce14 metric_ids=4e170151 implementations=c8f366d4 interface_name=54927fba selected=8baf4988 authoritative_metric_id=4e170151 milestones_sentence=77228934 -->
 
 > Chosen now: [Per-Person Severity Policy](#decide-when-to-ask-a-personseverity_policy) (it is the one selected and it leads the metric, 72 of 72 cases).
 
@@ -28,7 +28,7 @@
 - decision-matches-what [metric=metric-judgment-calls@tier-2]
   - **Sentence:** The decision matches what the person would have chosen (metric-judgment-calls).
 
-**Parameters:** None.
+**Parameters:** policies (for each person: proceed_up_to, the severity up to which work goes ahead; decline_from, the severity from which it is refused; ask_to, who is asked. The person asking, and medium or high steps asked about, when none is given)
 
 **Inputs:**
 - risk_signal (a risk signal with its severity and reason)
@@ -51,7 +51,7 @@
 
 **Usage notes:** `hubofhubs.run("decide-when-to-ask-a-person", {"signal": {"severity": "high", "reason": "a deletion"}, "person": ""})` returns ask, proceed or decline for that person. `hubofhubs.run("decide-when-to-ask-a-person", {"signal": {"finished": {"output": "...", "brief": "..."}}, "person": "", "context": {"ask": model_call}})` says whether the finished output needs a person (hubofhubs/consciousness/judgment_calls/finished_output.py).
 
-**Application question:** What would you want to be asked about before the AI goes ahead, and what may carry on while it waits for you?
+**Application question:** How risky may a step be before you want to be asked?
 
 **Problem ids:**
 - [hprob-ai-asks-on-one-fixed-rule](../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)

@@ -10,7 +10,7 @@ Part of [The World](../README.md)
 
 **Approach:** Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
 
-**Application question:** What do you need to find out, what decision will it inform, and how much rides on it?
+**Application question:** How much rides on your decision, and how old may the research be?
 
 **Out of scope:** Judging whether a recommendation is still best (the metric of each solution does that), and acting on a finding (the applied part names what changes; the owner of the record changes it).
 

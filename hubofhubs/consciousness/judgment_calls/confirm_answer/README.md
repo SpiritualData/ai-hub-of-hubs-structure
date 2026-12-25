@@ -10,8 +10,6 @@ Part of [Decide when to ask a person](../README.md)
 
 **Approach:** Weigh the chance that an AI's answer is wrong against what being wrong would cost through each step that uses it, and stop a person only where that is more than the cost of asking.
 
-**Application question:** What would a wrong answer do through each step that uses it: nothing, a rerun, something you notice, something lasting, or something nobody can undo?
-
 **Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
 
 **Normally carried out by:** judgment calls (automation)

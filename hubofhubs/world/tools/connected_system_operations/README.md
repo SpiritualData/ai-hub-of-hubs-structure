@@ -10,8 +10,6 @@ Part of [The Tools](../README.md)
 
 **Approach:** Call one write operation of a connected system through its protocol, with the operation named by the goal, and report the result; nothing else is changed.
 
-**Application question:** What should be changed in your connected system, and how will you know it was?
-
 **Out of scope:** Deciding to call it (the Planner and Delegation do that), the system's enduring integrations (Hands does that) and editing files (File Editing does that).
 
 - **Problems:**
@@ -48,7 +46,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Read one connected source through a shared vocabulary of read-a-part, search-by-pattern, query and discovery, with the credentials and settings handed in as data, and report what was found or why it could not be read.
 
-**Application question:** Which of your connected systems may your assistant read, and with whose access?
+**Application question:** With whose access may your assistant read?
 
 **Out of scope:** Writing to a source (Operate connected systems does that), choosing which sources a request needs (Context Retriever and the Planner do that), storing cards (Card Store) and reading the public web (Search the web).
 
@@ -88,7 +86,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Permit a write to an external tool server only when it is on the write allowlist, and run it once with the exact arguments given.
 
-**Application question:** What change do you want made on your connected tool, and what changes may it make at all?
+**Application question:** What changes may the AI make with your connected tool?
 
 **Out of scope:** Reads from a tool server (read-from-a-connected-source does that), any operation that is not on the write allowlist, and deciding which change a request asks for (the planner and the consumer's own operations do that).
 

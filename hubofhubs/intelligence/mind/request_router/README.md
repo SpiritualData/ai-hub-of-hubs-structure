@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
 
-**Application question:** What are you asking the system for, in your own words?
-
 **Out of scope:** Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 
 - **Problems:**

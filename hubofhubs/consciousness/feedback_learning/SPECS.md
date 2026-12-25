@@ -8,7 +8,7 @@
 
 ### learn-from-feedback
 
-<!-- esoi-base: name=7d5a12a1 approach=643d6ead purpose=70d5e7c3 description=ad2a5a2d out_of_scope=1fc1f09a measures_of_success=5903a338 milestones=9398f58f parameters=903ea500 inputs=6d4bab3e outputs=a0751a24 effects=3e1185de usage_notes=593abc31 application_question=939dd80d problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=3e6085a5 interface_name=82f8fb1e selected=b7962c08 authoritative_metric_id=7da834f6 milestones_sentence=d294993d -->
+<!-- esoi-base: name=7d5a12a1 approach=643d6ead purpose=70d5e7c3 description=ad2a5a2d out_of_scope=1fc1f09a measures_of_success=5903a338 milestones=9398f58f parameters=903ea500 inputs=6d4bab3e outputs=a0751a24 effects=3e1185de usage_notes=593abc31 problem_ids=bd33602b ideal_ids=fe08a6ee metric_ids=7da834f6 implementations=3e6085a5 interface_name=82f8fb1e selected=b7962c08 authoritative_metric_id=7da834f6 milestones_sentence=d294993d -->
 
 > Chosen now: [Scoped Record Edit](#learn-from-feedbackscoped_record_edit) (it is the one selected and it leads the metric, 19 of 19 cases).
 
@@ -54,8 +54,6 @@
 
 **Usage notes:** Hand it what a person said or changed together with the work it answers. A product records each mistake where it is noticed, off the reply path, keeps the real words in its own store, and runs attribution and the rewrite in small batches. Give attribution only the solutions on the turn's trace and the product's top-level ones, never the whole collection. A rewrite that still carries a private term is dropped, never retried with a weaker check. Only neutral cases leave a deployment, and through a reviewed path.
 
-**Application question:** What did the AI do that you corrected or were unhappy with, and what did you say, change or do next?
-
 **Problem ids:**
 - [hprob-feedback-is-forgotten](../SPECS.md#hprob-feedback-is-forgotten) (Feedback forgotten)
 - [hprob-judgement-built-into-each-method-and-product](../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
@@ -81,7 +79,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

@@ -60,7 +60,7 @@
 
 ### choose-folder-files-to-show-first
 
-<!-- esoi-base: name=4694ed46 approach=24445c88 purpose=a60ee2ce description=115a5158 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=2df359bb knowledge=71fc355d parameters=ba00e46e inputs=0a8e2ab4 outputs=b406e1f6 effects=84737fa3 usage_notes=b799c8d8 application_question=259f6ed0 problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 milestones_sentence=b32e9ec4 -->
+<!-- esoi-base: name=4694ed46 approach=24445c88 purpose=a60ee2ce description=115a5158 out_of_scope=33fc48e2 measures_of_success=dcd07bd6 milestones=2df359bb knowledge=71fc355d parameters=ba00e46e inputs=0a8e2ab4 outputs=b406e1f6 effects=84737fa3 usage_notes=b799c8d8 problem_ids=388f4cb7 ideal_ids=c7ec5788 metric_ids=2d3b6320 implementations=6977804b interface_name=e5ae2770 selected=be5498e1 authoritative_metric_id=2d3b6320 milestones_sentence=b32e9ec4 -->
 
 > Chosen now: [Folders Judged by Evidence, Files Ranked by What the Work Points at](#choose-folder-files-to-show-firstevidence_ranked) (it is the one selected and the metric determines it best, 39 of 41 cases).
 
@@ -108,8 +108,6 @@
 
 **Usage notes:** `hubofhubs.run("choose-folder-files-to-show-first", {"goal": "...", "context": "", "root": ".", "budget_chars": 24000})` returns the choice. The hub's own work harness calls it before its first model call and lists the folders left out in its folder map. Justification against siblings: Context Retriever returns text units of a corpus that is already read and indexed, by a token-budget retrieval score, and its folder-level cost is the index; this solution decides which folders of a live working folder may be scanned at all and which files to show, never reads a risky place, and its definition of best adds safety and the report of what was left out. Cards From Files proposes cards for kept files, Intuition offers what is near a request, and Relevant Solutions names ESOI solutions; none chooses files of a folder for a piece of work or judges folders. One new use of Context Retriever was considered first and rejected: its input is a mapping of path to text, so a corpus of thousands of files, dependency folders and secrets would have to be read before it could be judged.
 
-**Application question:** What are you trying to find out in your working folder, and how many characters of it may be shown first?
-
 **Problem ids:**
 - [hprob-work-starts-on-noise-or-risky-files](#hprob-work-starts-on-noise-or-risky-files) (Work starts on noise or risky files)
 
@@ -132,7 +130,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

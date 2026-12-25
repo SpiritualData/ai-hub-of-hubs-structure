@@ -8,7 +8,7 @@
 
 ### choose-a-model-for-each-tier
 
-<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=6835f080 problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=5a1aa287 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
+<!-- esoi-base: name=2f8e88eb approach=612181c7 purpose=4ca0fd70 description=9496718e out_of_scope=4ed44d04 measures_of_success=c99d374e milestones=8ed74de0 knowledge=17b7047f parameters=cd5315e5 inputs=b98f76e1 outputs=cf652934 effects=903ea500 usage_notes=7894080d application_question=7a4b452b problem_ids=034c6c9e ideal_ids=2219d7ab metric_ids=70a828bf implementations=5a1aa287 interface_name=fb1a486b selected=c26c4a70 authoritative_metric_id=7b948126 milestones_sentence=32657b1a -->
 
 > Chosen now: [Tier Metric Selector](#choose-a-model-for-each-tiertier_selector) (it is the one selected and the metric determines it best, 36 of 36 cases).
 
@@ -48,7 +48,7 @@
 
 **Usage notes:** The default arm needs nothing from the consumer.
 
-**Application question:** What model accounts and credits do you have, and how good must each tier of work be?
+**Application question:** How good must each kind of work be?
 
 **Problem ids:**
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)

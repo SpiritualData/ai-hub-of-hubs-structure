@@ -38,7 +38,7 @@
 
 ### propose-cards-from-files
 
-<!-- esoi-base: name=f7ab021f approach=f3162d44 purpose=78107884 description=0063a6fd out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=56e1ad69 parameters=4b299c53 inputs=44e0ec07 outputs=64e5c057 effects=8d34dff8 usage_notes=f97ce4a9 application_question=5dab39c8 problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 milestones_sentence=062187c9 -->
+<!-- esoi-base: name=f7ab021f approach=f3162d44 purpose=78107884 description=0063a6fd out_of_scope=a53d2fb9 measures_of_success=5a0ffc30 milestones=e3e6f113 knowledge=56e1ad69 parameters=4b299c53 inputs=44e0ec07 outputs=64e5c057 effects=8d34dff8 usage_notes=f97ce4a9 problem_ids=1b94ac86 ideal_ids=3b2d9513 metric_ids=85efedc6 implementations=91c66dd1 interface_name=1e02ad9b selected=a855843d authoritative_metric_id=85efedc6 milestones_sentence=062187c9 -->
 
 > Chosen now: [Import Graph Topic Cards](#propose-cards-from-filesimport_graph_topic_cards) (it is the one selected and the metric determines it best, 112 of 252 cases).
 
@@ -79,8 +79,6 @@
 
 **Usage notes:** Run it for a first index and after edits, passing the cards already kept so a builder skips covered files. The per-file builder is the free floor; a builder that calls a model has to buy its price in accuracy on the balanced score. The per-file builder is a baseline for finding one file, not a card builder. The free topic builders (cochange_topic_cards, import_graph_topic_cards, the replay of the saved paid build) are scored for free; docs/how-to/iterate-on-card-builders-without-repeating-model-calls.md says how to iterate before any paid run.
 
-**Application question:** What folder do you want turned into cards, and what files in it should be read?
-
 **Problem ids:**
 - [hprob-files-without-cards](#hprob-files-without-cards) (Files without cards)
 
@@ -107,7 +105,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### group-overlapping-topic-cards
 

@@ -87,7 +87,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 **Approach:** Choose the measured model for the tier, ask it through the vendor caller and report the text.
 
-**Application question:** What do you want to ask a model, and how much may the answer cost?
+**Application question:** How capable must the model be, and how much may a call cost?
 
 **Out of scope:** What to ask the model (each part does that), writing the response (the Response Writer does that) and the language models themselves, which are the vendors'.
 
@@ -116,7 +116,7 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 
 **Approach:** Search the strongest sources available and return their findings as citable observations.
 
-**Application question:** What question do you want public science to answer, and how recent must it be?
+**Application question:** Must the research be new, or does older research do?
 
 **Out of scope:** Searching the web in general (Web Search does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
 
@@ -155,8 +155,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Let the AI use the best tool of each category (web search, reading files, editing files, connected systems, agent sessions) without a product wiring each one, refusing a category the Representative's authority does not allow and data outside its data scope.
 
 **Approach:** Choose the best integration of each category by measurement, and keep the long tail as registry entries.
-
-**Application question:** What do you want done with a tool, and what is the AI allowed to reach?
 
 **Out of scope:** Which tool the system's own data uses (Internal Context declares that), judging whether a goal was met (Goal Completion does that) and the system's enduring integrations (Hands does that).
 
@@ -209,7 +207,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Take a question and the decision it informs, size the review to that decision, fix the method before searching, search through Web Search and The Science, screen, extract and grade, synthesise, decide for each candidate, state what each item changed, set the revisit date, and return the investigation record of the ESOI knowledge search standard; report what is past its revisit date.
 
-**Application question:** What do you need to find out, what decision will it inform, and how much rides on it?
+**Application question:** How much rides on your decision, and how old may the research be?
 
 **Out of scope:** Judging whether a recommendation is still best (the metric of each solution does that), and acting on a finding (the applied part names what changes; the owner of the record changes it).
 
@@ -257,8 +255,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Read the registry's recorded dates and report how old each area's research is.
 
 **Approach:** Read the recorded research dates and report the days since each.
-
-**Application question:** What connections does your system use, and from what date should their research be judged?
 
 **Out of scope:** Deciding which areas to research again (Learning does that) and doing the research.
 

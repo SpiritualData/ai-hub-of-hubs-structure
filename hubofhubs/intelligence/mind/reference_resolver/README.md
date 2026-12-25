@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Offer the phrase and the candidates to an arm that returns match with the one candidate's id, or abstain; a match is always a candidate offered, and the caller does nothing on an abstain except say it did not find the thing.
 
-**Application question:** What are you referring to, and what are the things it could mean?
-
 **Out of scope:** Deciding whether the matched thing may be changed (the caller's own safety rule decides that) and finding the candidates (the caller supplies them).
 
 - **Problems:**

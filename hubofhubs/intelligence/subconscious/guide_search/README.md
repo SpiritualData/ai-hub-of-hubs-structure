@@ -10,8 +10,6 @@ Part of [The Subconscious](../README.md)
 
 **Approach:** Cut the guide at its headings, let code read it before the reply is planned, rank by the question's words and let a model choose from the shortlist by meaning, and give each section its public address only when the page opens.
 
-**Application question:** Which sections of the product's guide answer what the person asked?
-
 **Out of scope:** Writing the reply, publishing the guide and checking the links in a written reply (the link check of response quality does that). Picking from files, cards or memory (Retrieve context within a token budget does that).
 
 - **Problems:**

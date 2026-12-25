@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Read what a person's own sources already hold before any problem is argued for, keep each real signal with its time and source, and name the problem that the leftover signals show.
 
-**Application question:** What has happened that shows what is in the way?
-
 **Out of scope:** Reaching into the sources (the consumer hands the items over, already limited to what the person may see), deciding the set of problems or their significance (the owner does), and writing a specification.
 
 - **Problems:**

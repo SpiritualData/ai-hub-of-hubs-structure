@@ -10,8 +10,6 @@ Part of [The Tools](../README.md)
 
 **Approach:** List the text files of one folder and read the ones asked for, never outside the folder and never more than a size cap, so one read cannot flood a context.
 
-**Application question:** What folder should be read, and what kinds of files in it?
-
 **Out of scope:** Writing files (File Editing does that) and deciding which files matter (Cards From Files and the Context Retriever do that).
 
 - **Problems:**

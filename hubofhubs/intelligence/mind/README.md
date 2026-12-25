@@ -87,8 +87,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Approach:** Merge what was prepared, what the world brought and the instructions chosen for the request within a token budget into one labelled view, each line naming where it came from; picking information stays with the Subconscious.
 
-**Application question:** What are you asking, and where should its background be gathered from?
-
 **Out of scope:** Finding or preparing the information, which is the Subconscious and the World.
 
 - **Problems:**
@@ -112,7 +110,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Approach:** Hand each piece to the worker its category names only when a worker is needed, carrying the Representative's authority and the sub-goal's done-standard, enforce authority, budget and cancellation, and answer a piece that needs no worker from the view.
 
-**Application question:** What work should be handed on, what may it be trusted to do, and how much may it spend?
+**Application question:** How much may the work you hand on cost?
 
 **Out of scope:** Deciding the pieces (the Planner does that), checking the done-standard (Goal Completion does that), and carrying out the work (the tools do that).
 
@@ -136,8 +134,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
 
 **Approach:** Read what kind of step a piece is from the solution that does it, have the Nervous System rank its risk for the person, and have Judgment Calls decide on the whole report; a piece nobody decided on is not handed on.
-
-**Application question:** Which kinds of step may the AI take for you without asking, and which must it ask about first?
 
 **Out of scope:** Raising the risk signal (the Nervous System does that), the decision itself and what the person's thresholds are (Judgment Calls and Feedback Learning), handing the piece on (Delegation does that) and waiting for the person's answer.
 
@@ -163,7 +159,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Approach:** Find from the files whose solution is being changed and what applies to it, tell the worker before it writes, judge the work by the same finding, and send it back with what is missing.
 
-**Application question:** Which project is changed, and who does the work?
+**Application question:** What must stop a change to your project, and how do you check one?
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
@@ -186,8 +182,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Purpose:** Let a person take their time, change their mind or lose the connection without the AI paying twice, or doing twice, what it already did.
 
 **Approach:** Keep each step's output under everything that fed it and each write under a claim made before it, so a path that stops goes on from there and a changed answer runs only what rests on it.
-
-**Application question:** Which steps change something outside, and for each: can it look whether it already happened, be changed, or be taken back?
 
 **Out of scope:** What the steps are and what they do, which answers to confirm, and showing the questions.
 
@@ -213,8 +207,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
 
-**Application question:** What do you want done, and what must the plan achieve?
-
 **Out of scope:** Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
 
 - **Problems:**
@@ -237,8 +229,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 
 **Approach:** Read from the last attempt's results which pieces were refused, failed or fell short of their sub-goal, tell the Planner those and why, and plan only them again.
-
-**Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 
@@ -263,8 +253,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Purpose:** Tie a phrase to the thing it names only when it is that thing.
 
 **Approach:** Offer the phrase and the candidates to an arm that returns match with the one candidate's id, or abstain; a match is always a candidate offered, and the caller does nothing on an abstain except say it did not find the thing.
-
-**Application question:** What are you referring to, and what are the things it could mean?
 
 **Out of scope:** Deciding whether the matched thing may be changed (the caller's own safety rule decides that) and finding the candidates (the caller supplies them).
 
@@ -291,8 +279,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Approach:** Decide the path once, from the request, what the Mind can see and labelled requests of the same kind; never let several judges decide it in turn, and never guess when no arm can decide.
 
-**Application question:** What are you asking the system for, in your own words?
-
 **Out of scope:** Choosing the worker for each piece (the Planner does that), whether an action is allowed (Judgment Calls) and writing the reply (the Response Writer).
 
 - **Problems:**
@@ -317,8 +303,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Purpose:** Write what the Mind outputs for its reader.
 
 **Approach:** Write the reply from the results of the delegated pieces to the profile's criteria, saying plainly what a step could not do, and nothing a result did not hold.
-
-**Application question:** Who will read the answer, and how should it sound to them?
 
 **Out of scope:** Judging the response against the quality profile (Response Quality does that) and deciding what to say (the Planner and workers do that).
 

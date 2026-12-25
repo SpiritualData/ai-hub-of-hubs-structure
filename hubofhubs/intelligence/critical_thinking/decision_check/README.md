@@ -10,7 +10,7 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found.
 
-**Application question:** What decision is being checked, what are its options, and how many checks is it worth?
+**Application question:** How many independent checks is your decision worth?
 
 **Out of scope:** Judging a reply against a person's quality profile (Response Quality does that), whether the goal was met (Goal Completion does that), producing the draft, and the consumer's evidence, prompts and records of mistakes (the consumer supplies them).
 

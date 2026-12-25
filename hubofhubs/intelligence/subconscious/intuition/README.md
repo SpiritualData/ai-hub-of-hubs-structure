@@ -10,7 +10,7 @@ Part of [The Subconscious](../README.md)
 
 **Approach:** Offer the closest items to a request, within a budget, and let the Mind take or ignore them.
 
-**Application question:** What are you working on, and how many suggestions do you want unasked?
+**Application question:** How many suggestions do you want without asking for them?
 
 **Out of scope:** Answering a query (the Context Retriever does that).
 

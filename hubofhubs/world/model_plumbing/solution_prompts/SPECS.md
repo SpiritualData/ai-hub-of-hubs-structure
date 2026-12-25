@@ -8,7 +8,7 @@
 
 ### form-a-prompt-from-its-solution
 
-<!-- esoi-base: name=1795d5d1 approach=4fce574c purpose=9d2eb615 description=39880da4 out_of_scope=92524d24 measures_of_success=f9dfe0a6 milestones=a71caf4a knowledge=3a0d14f6 parameters=3efa8817 inputs=29a71ec9 outputs=f77999b5 effects=903ea500 usage_notes=8d46aacc application_question=0b94141b problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=60c77db8 implementations=4bf136ee interface_name=7061deae selected=4bf136ee authoritative_metric_id=60c77db8 milestones_sentence=eae7c916 -->
+<!-- esoi-base: name=1795d5d1 approach=4fce574c purpose=9d2eb615 description=39880da4 out_of_scope=92524d24 measures_of_success=f9dfe0a6 milestones=a71caf4a knowledge=3a0d14f6 parameters=3efa8817 inputs=29a71ec9 outputs=f77999b5 effects=903ea500 usage_notes=8d46aacc application_question=e7d81c03 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=60c77db8 implementations=4bf136ee interface_name=7061deae selected=4bf136ee authoritative_metric_id=60c77db8 milestones_sentence=eae7c916 -->
 
 > Chosen now: [Records Render](#form-a-prompt-from-its-solutionrecords_render) (it is the one selected and the metric determines it best, 13 of 13 cases).
 
@@ -54,7 +54,7 @@
 
 **Usage notes:** `hubofhubs.run_prompt(records, solution_id, values, ask)` forms, asks and reads in one call; `render` and `parse` are the two halves. A solution is a prompt solution when a knowledge row marks it as using this one (context `parameter:values`, the claim naming the slots it hands over), with this one among its implementation's dependencies, or when it specializes this one. A consumer records its own prompt solutions the same way. A section of the scaffold is replaced only by an `override` knowledge row of the solution (context `section:<name>`), so every departure from the scaffold is a recorded row. `template_of` shows the code-rendered template with a placeholder per slot.
 
-**Application question:** What do you want the model to work out, and which of the solution's parameters or inputs should it supply?
+**Application question:** What should the prompt tell the model, and what should the model fill in?
 
 **Problem ids:**
 - [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -80,7 +80,7 @@
 
 ### select-knowledge-for-a-slot
 
-<!-- esoi-base: name=daa94a79 approach=185406ab purpose=52214d9f description=0e09cd7a out_of_scope=6fd7a2b2 measures_of_success=d823e7b6 milestones=2fa2bd43 knowledge=93ec756e parameters=e6b22125 inputs=5fb78a52 outputs=634e7882 effects=903ea500 usage_notes=3ee0694e application_question=8ee0810f problem_ids=d1f725e5 ideal_ids=303df38e metric_ids=4bfe7959 implementations=f23cd1e5 interface_name=fa92f87a selected=f23cd1e5 authoritative_metric_id=4bfe7959 milestones_sentence=731c0252 -->
+<!-- esoi-base: name=daa94a79 approach=185406ab purpose=52214d9f description=0e09cd7a out_of_scope=6fd7a2b2 measures_of_success=d823e7b6 milestones=2fa2bd43 knowledge=93ec756e parameters=e6b22125 inputs=5fb78a52 outputs=634e7882 effects=903ea500 usage_notes=3ee0694e problem_ids=d1f725e5 ideal_ids=303df38e metric_ids=4bfe7959 implementations=f23cd1e5 interface_name=fa92f87a selected=f23cd1e5 authoritative_metric_id=4bfe7959 milestones_sentence=731c0252 -->
 
 > Chosen now: [Direct Then Ranked Knowledge](#select-knowledge-for-a-slotdirect_then_ranked) (it is the one selected and the metric determines it best, 8 of 8 cases).
 
@@ -120,8 +120,6 @@
 
 **Usage notes:** An item is tied to one slot by writing `slot:<name>` in its `context`; an item with no slot informs the whole solution.
 
-**Application question:** Which solution and which of its parameters or inputs do you need knowledge for?
-
 **Problem ids:**
 - [hprob-prompt-knowledge-all-or-nothing](../SPECS.md#hprob-prompt-knowledge-all-or-nothing) (Prompt knowledge is all or nothing)
 
@@ -142,11 +140,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes, Adopts.
 
 ### rate-a-prompt-solution
 
-<!-- esoi-base: name=67905538 approach=4558fe34 purpose=249a20dc description=1679c634 out_of_scope=7d801788 measures_of_success=2f159124 milestones=2217c4cf knowledge=79341ab9 parameters=7dff109c inputs=30c24439 outputs=8a8a0a10 effects=903ea500 usage_notes=e30df525 application_question=de7eda1a problem_ids=5870ed1c ideal_ids=1d0a6cfe metric_ids=9c6cd5df implementations=4bf31517 interface_name=94458ecd selected=4bf31517 authoritative_metric_id=9c6cd5df milestones_sentence=e638fb21 -->
+<!-- esoi-base: name=67905538 approach=4558fe34 purpose=249a20dc description=1679c634 out_of_scope=7d801788 measures_of_success=2f159124 milestones=2217c4cf knowledge=79341ab9 parameters=7dff109c inputs=30c24439 outputs=8a8a0a10 effects=903ea500 usage_notes=e30df525 application_question=437c45e0 problem_ids=5870ed1c ideal_ids=1d0a6cfe metric_ids=9c6cd5df implementations=4bf31517 interface_name=94458ecd selected=4bf31517 authoritative_metric_id=9c6cd5df milestones_sentence=e638fb21 -->
 
 > Chosen now: [Checks Then Tier One](#rate-a-prompt-solutionchecks_then_tier_one) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -185,7 +183,7 @@
 
 **Usage notes:** `rate` runs the checks, `brief` needs the ESOI configuration of the records, `record` refuses while a check fails.
 
-**Application question:** Which prompt solution do you want to rate, and how many tokens may its prompt take?
+**Application question:** How long may a prompt be?
 
 **Problem ids:**
 - [hprob-prompt-quality-unrated](../SPECS.md#hprob-prompt-quality-unrated) (Prompt quality is unrated)
@@ -307,7 +305,7 @@
 
 ### get-the-data-for-named-slots
 
-<!-- esoi-base: name=ce932959 approach=957e74c5 purpose=499182bc description=58f75e7a out_of_scope=cabfa6b7 measures_of_success=0aed0508 milestones=581529f0 parameters=4bcb6183 inputs=7ecbd989 outputs=f85bb54d effects=903ea500 usage_notes=374a53c6 application_question=3af85dc5 problem_ids=1719d3e2 ideal_ids=ceac2c01 metric_ids=3a66e2bd implementations=1af12b93 interface_name=b2ab2e6d selected=1af12b93 authoritative_metric_id=3a66e2bd milestones_sentence=28129a8b -->
+<!-- esoi-base: name=ce932959 approach=957e74c5 purpose=499182bc description=58f75e7a out_of_scope=cabfa6b7 measures_of_success=0aed0508 milestones=581529f0 parameters=4bcb6183 inputs=7ecbd989 outputs=f85bb54d effects=903ea500 usage_notes=374a53c6 problem_ids=1719d3e2 ideal_ids=ceac2c01 metric_ids=3a66e2bd implementations=1af12b93 interface_name=b2ab2e6d selected=1af12b93 authoritative_metric_id=3a66e2bd milestones_sentence=28129a8b -->
 
 > Chosen now: [Threaded Suppliers](#get-the-data-for-named-slotsthreaded_suppliers) (it is the one selected and the metric determines it best, 6 of 6 cases).
 
@@ -346,8 +344,6 @@
 
 **Usage notes:** Pass the suppliers as `{solution id: callable(slot names, given values) -> {slot: value}}`.
 
-**Application question:** Which prompt solution do you need data for, and which slots do you already have?
-
 **Problem ids:**
 - [hprob-prompt-data-unnamed](../SPECS.md#hprob-prompt-data-unnamed) (Prompt data is an unnamed blob)
 
@@ -368,7 +364,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes, Adopts.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes, Adopts.
 
 ### migrate-a-prompt-to-a-solution
 

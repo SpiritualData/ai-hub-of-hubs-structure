@@ -10,7 +10,7 @@ Part of [AI Session Experience](../README.md)
 
 **Approach:** Arrange the session's agents by the solution each works on and read the records only for the solutions a person opens, so the overview stays small and the depth is one action away.
 
-**Application question:** Where are your structure records, and what solutions do you want opened in detail?
+**Application question:** What solutions do you want to see in detail?
 
 **Out of scope:** Drawing the tree on a surface (Terminal Experience, Frontend Interface), choosing which solution a sub-agent works on (Delegation and the solution workers), editing records, and running metrics.
 

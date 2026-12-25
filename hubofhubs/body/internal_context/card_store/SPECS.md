@@ -8,7 +8,7 @@
 
 ### store-and-find-cards
 
-<!-- esoi-base: name=d20d760f approach=0568a8cc purpose=04b69f34 description=028f8553 out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=ec6d07ab parameters=67570e5e inputs=5e1b49f2 outputs=c2d103f5 effects=9e9d2865 usage_notes=2fed33c8 application_question=4b729f43 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 milestones_sentence=365c0bd0 -->
+<!-- esoi-base: name=d20d760f approach=0568a8cc purpose=04b69f34 description=028f8553 out_of_scope=939a5881 measures_of_success=5a1631d3 milestones=ec6d07ab parameters=67570e5e inputs=5e1b49f2 outputs=c2d103f5 effects=9e9d2865 usage_notes=2fed33c8 application_question=feaf4615 problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=17164dc4 implementations=7d297f1c interface_name=7995ded8 selected=7d297f1c authoritative_metric_id=17164dc4 milestones_sentence=365c0bd0 -->
 
 > Chosen now: [Local Card Store](#store-and-find-cardslocal_card_store) (it is the one selected and the metric determines it best, 35 of 35 cases).
 
@@ -51,7 +51,7 @@
 
 **Usage notes:** Default arm is local SQLite, in memory or one file. In a person's words it is asked for as: where cards are kept and found again, cards that are stale or out of date after files changed, refresh or replace what is kept, too many or duplicate cards.
 
-**Application question:** Where should your cards be kept, and what do you want to save or look up in them?
+**Application question:** Where should your cards be kept?
 
 **Problem ids:**
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -79,7 +79,7 @@
 
 ### index-by-meaning
 
-<!-- esoi-base: name=0d9d885a approach=a298b2df purpose=7717844d description=8fe3d2b3 out_of_scope=168d0f75 measures_of_success=23a43eb3 milestones=0ec92cca knowledge=6acc11b7 parameters=0d6caeab inputs=03e81e0f outputs=ec54d7a4 effects=f52da7dd usage_notes=94b62295 application_question=8656b43e problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=8dcb4f31 implementations=cfc35d18 interface_name=c547afb8 selected=cfc35d18 authoritative_metric_id=8dcb4f31 milestones_sentence=19263dbf -->
+<!-- esoi-base: name=0d9d885a approach=a298b2df purpose=7717844d description=8fe3d2b3 out_of_scope=168d0f75 measures_of_success=23a43eb3 milestones=0ec92cca knowledge=6acc11b7 parameters=0d6caeab inputs=03e81e0f outputs=ec54d7a4 effects=f52da7dd usage_notes=94b62295 application_question=55303cba problem_ids=ccea97d8 ideal_ids=f52f1be1 metric_ids=8dcb4f31 implementations=cfc35d18 interface_name=c547afb8 selected=cfc35d18 authoritative_metric_id=8dcb4f31 milestones_sentence=19263dbf -->
 
 > Chosen now: [Qdrant Vector Store](#index-by-meaningqdrant) (it is the one selected).
 
@@ -111,7 +111,7 @@
 
 **Usage notes:** Call sync on every run to keep the index fresh, pass a scope so private points stay private, and treat unscoped points as shared. Add a second store by implementing the protocol.
 
-**Application question:** What do you want to find by meaning, and how many results do you want back?
+**Application question:** Where should the index be kept?
 
 **Problem ids:**
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)

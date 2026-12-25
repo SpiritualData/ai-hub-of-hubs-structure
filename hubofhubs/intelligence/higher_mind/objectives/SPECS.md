@@ -8,7 +8,7 @@
 
 ### track-live-objectives
 
-<!-- esoi-base: name=4bb34961 approach=7dab17b6 purpose=9cc5f949 description=86e65b3e out_of_scope=9ce46e02 measures_of_success=80000293 milestones=ed102fa8 parameters=903ea500 inputs=94180d05 outputs=b4cfb18a effects=0314b476 usage_notes=3646122d application_question=7b5f9ff1 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=313b2645 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 milestones_sentence=befb06ae -->
+<!-- esoi-base: name=4bb34961 approach=7dab17b6 purpose=9cc5f949 description=86e65b3e out_of_scope=9ce46e02 measures_of_success=80000293 milestones=ed102fa8 parameters=903ea500 inputs=94180d05 outputs=b4cfb18a effects=0314b476 usage_notes=3646122d problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=6baa1559 implementations=313b2645 interface_name=eba92953 selected=930762ae authoritative_metric_id=6baa1559 milestones_sentence=befb06ae -->
 
 > Chosen now: [Rolled-Up Hierarchy and Word Placement](#track-live-objectivesrolled_up) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -45,8 +45,6 @@
 
 **Usage notes:** `hubofhubs.run("track-live-objectives", {"objectives": [...]})` returns the hierarchy with each objective's state and progress; the `place` call puts a request under the objective it serves. In a person's words it is asked for as: keep track of my goals and milestones over weeks, work that runs for days and must survive restarts, where a long-running goal stands; durable job and workflow engines compete here.
 
-**Application question:** What are you working toward over many requests, and what shows each step is met?
-
 **Problem ids:**
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 
@@ -69,7 +67,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

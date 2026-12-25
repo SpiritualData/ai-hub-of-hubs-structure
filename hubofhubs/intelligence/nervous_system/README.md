@@ -10,7 +10,7 @@ Part of [Intelligence](../README.md)
 
 **Approach:** Read a short digest of each step by fast rule, name every risk class it carries, rank them by weights that start from public sources and follow each person's corrections, and send the top ones, skipping a risk already handled in the run.
 
-**Application question:** What steps would you want a warning before, and what risks matter most to you?
+**Application question:** What risks matter most to you, and what should always wait for your yes?
 
 **Out of scope:** Deciding whether to ask a particular person (Judgment Calls does that, with the person's thresholds), ordering work, asks and goals or the fatigue of being asked too often (Prioritization does that; it may read the inaction cost as an item's risk severity), routing a run (the Planner and Delegation do that), carrying out the step (the tools do that) and learning a person's weights from feedback (Feedback Learning proposes them, Representatives hold them).
 

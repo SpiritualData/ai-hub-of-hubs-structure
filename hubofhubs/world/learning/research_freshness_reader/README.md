@@ -10,8 +10,6 @@ Part of [Keep recommendations current](../README.md)
 
 **Approach:** Read the recorded research dates and report the days since each.
 
-**Application question:** What connections does your system use, and from what date should their research be judged?
-
 **Out of scope:** Deciding which areas to research again (Learning does that) and doing the research.
 
 **Normally carried out by:** registry scan (automation)

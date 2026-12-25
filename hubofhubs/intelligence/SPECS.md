@@ -328,7 +328,7 @@
 
 ### think-critically-about-a-request
 
-<!-- esoi-base: name=871fb43d approach=ccf7e10f purpose=529d821b description=e83998c4 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=05c69752 parameters=903ea500 inputs=d34679ec outputs=6aa70870 effects=a05c2e34 usage_notes=198d9ffc application_question=964a0c54 problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 milestones_sentence=ef58d683 -->
+<!-- esoi-base: name=871fb43d approach=ccf7e10f purpose=529d821b description=e83998c4 out_of_scope=40cf2fca measures_of_success=692ede6b milestones=05c69752 parameters=903ea500 inputs=d34679ec outputs=6aa70870 effects=a05c2e34 usage_notes=198d9ffc problem_ids=ff82b730 ideal_ids=f90d88f1 metric_ids=22b78ed3 implementations=cc4f3c74 interface_name=1a757acd selected=cc4f3c74 authoritative_metric_id=22b78ed3 milestones_sentence=ef58d683 -->
 
 > Chosen now: [Critical Thinking](critical_thinking/SPECS.md#critical_thinking) (it is the one selected and the metric determines it best, 18 of 18 cases).
 
@@ -373,8 +373,6 @@
 
 **Usage notes:** Pass the answer and the evidence text: critique(answer, evidence).
 
-**Application question:** What do you want achieved, and how good does the response need to be?
-
 **Problem ids:**
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
 - [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
@@ -404,11 +402,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ### prepare-information-for-the-mind
 
-<!-- esoi-base: name=dee86087 approach=01073f02 purpose=c6393d26 description=53d67ba1 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=b74ea5ec parameters=94fe8e06 inputs=5c6e3934 outputs=76c67e7b effects=a05c2e34 usage_notes=115bc21c application_question=b6db313d problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c milestones_sentence=4978e649 -->
+<!-- esoi-base: name=dee86087 approach=01073f02 purpose=c6393d26 description=53d67ba1 out_of_scope=3f568f30 measures_of_success=2f9be69f milestones=b74ea5ec parameters=94fe8e06 inputs=5c6e3934 outputs=76c67e7b effects=a05c2e34 usage_notes=115bc21c problem_ids=061b9fad ideal_ids=37a05d5f metric_ids=013f242c implementations=34b6619f interface_name=cd58707a selected=34b6619f authoritative_metric_id=013f242c milestones_sentence=4978e649 -->
 
 > Chosen now: [The Subconscious](subconscious/SPECS.md#subconscious) (it is the one selected).
 
@@ -451,8 +449,6 @@
 
 **Usage notes:** `hubofhubs.run("prepare-information-for-the-mind", "rust release")` recalls the cards; `prepare` returns what the Mind is handed.
 
-**Application question:** What do you need background for, and where are your files and notes?
-
 **Problem ids:**
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
 - [HP5](../SPECS.md#hp5) (Parts not judged by what they add to the whole)
@@ -477,11 +473,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=307959de problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=dc0d2082 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=dc0d2082 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
 
 > Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 
@@ -524,7 +520,7 @@
 
 **Usage notes:** `hubofhubs.run("plan-and-respond-to-a-request", {"request": ...})` plans, delegates and writes for one request. A product takes part by selecting its own arm for the solutions the flow applies (its operations, its context, its people and what they allow), never by changing the flow.
 
-**Application question:** What do you want planned and answered, and what is the AI allowed to do for you?
+**Application question:** How much may answering one request cost?
 
 **Problem ids:**
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -558,7 +554,7 @@
 
 ### keep-working-toward-what-matters-beyond-the-request
 
-<!-- esoi-base: name=3a38d5fa approach=bf150695 purpose=78ddd574 description=43a2002b out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=4579413a parameters=903ea500 inputs=72dff8df outputs=673a920d effects=a05c2e34 usage_notes=f636b5a5 application_question=a01e22e5 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 milestones_sentence=f0d77e7b -->
+<!-- esoi-base: name=3a38d5fa approach=bf150695 purpose=78ddd574 description=43a2002b out_of_scope=20e60257 measures_of_success=a66a83b4 milestones=4579413a parameters=903ea500 inputs=72dff8df outputs=673a920d effects=a05c2e34 usage_notes=f636b5a5 problem_ids=ecd73936 ideal_ids=870cd1cc metric_ids=17e64993 implementations=9570cb84 interface_name=a261c3ed selected=9570cb84 authoritative_metric_id=17e64993 milestones_sentence=f0d77e7b -->
 
 > Chosen now: [The Higher Mind](higher_mind/SPECS.md#higher_mind) (it is the one selected).
 
@@ -593,8 +589,6 @@
 
 **Usage notes:** `hubofhubs.run("keep-working-toward-what-matters-beyond-the-request", {"request": ...})` returns the objectives, the memory and the nudge for a request.
 
-**Application question:** What do you want the AI to keep pursuing beyond the request in front of it?
-
 **Problem ids:**
 - [hprob-long-view-lost-between-requests](higher_mind/SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 - [hprob-the-mind-sees-too-little-or-too-much](#hprob-the-mind-sees-too-little-or-too-much) (The Mind sees too little or too much)
@@ -616,7 +610,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

@@ -60,7 +60,7 @@
 
 ### assemble-the-whole-hub
 
-<!-- esoi-base: name=cb152f84 approach=beeec07e purpose=9161cfe7 description=dd38cc8d out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=8102c12b parameters=ba2fe713 inputs=903ea500 outputs=0bc4f41d effects=a05c2e34 usage_notes=9ae433a8 application_question=b11a9807 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 milestones_sentence=2d1411f8 -->
+<!-- esoi-base: name=cb152f84 approach=beeec07e purpose=9161cfe7 description=dd38cc8d out_of_scope=d7e34a0d measures_of_success=ca52f912 milestones=8102c12b parameters=ba2fe713 inputs=903ea500 outputs=0bc4f41d effects=a05c2e34 usage_notes=9ae433a8 problem_ids=e53cc636 ideal_ids=db8d2a57 metric_ids=cd1e2336 implementations=cfb3d6e0 interface_name=c61cde72 selected=cfb3d6e0 authoritative_metric_id=cd1e2336 milestones_sentence=2d1411f8 -->
 
 > Chosen now: [One-Call Assembly of the Whole Hub](#assemble-the-whole-hubzero_config) (it is the one selected).
 
@@ -97,8 +97,6 @@
 
 **Usage notes:** `hubofhubs.run("assemble-the-whole-hub", {})` reports the coverage of the hub from the environment it is given.
 
-**Application question:** What accounts, keys and programs are available on your machine?
-
 **Problem ids:**
 - [HP1](../../SPECS.md#hp1) (Parts re-glued by every team)
 - [HP5](../../SPECS.md#hp5) (Parts not judged by what they add to the whole)
@@ -131,7 +129,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

@@ -10,8 +10,6 @@ Part of [The Self](../README.md)
 
 **Approach:** Resolve each seat's selected arm and its needs, build what can be built and report what is still pending.
 
-**Application question:** What accounts, keys and programs are available on your machine?
-
 **Out of scope:** Running a request (The Self does that), deciding what a part does, and judging whether a response is good.
 
 - **Problems:**

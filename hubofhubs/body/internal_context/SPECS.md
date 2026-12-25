@@ -8,7 +8,7 @@
 
 ### give-the-ai-a-systems-internal-context
 
-<!-- esoi-base: name=db1cd176 approach=c7bca929 purpose=e971af2d description=58257a44 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=5cf1cb18 parameters=1d870955 inputs=e944dbf1 outputs=227ab91b effects=a05c2e34 usage_notes=c40c7f12 application_question=6f529533 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b milestones_sentence=464c911e -->
+<!-- esoi-base: name=db1cd176 approach=c7bca929 purpose=e971af2d description=58257a44 out_of_scope=2e3665cf measures_of_success=cb5bd9ca milestones=5cf1cb18 parameters=1d870955 inputs=e944dbf1 outputs=227ab91b effects=a05c2e34 usage_notes=c40c7f12 problem_ids=9869cd33 ideal_ids=ab2a0581 metric_ids=5c0b922b implementations=730d725c interface_name=92631a81 selected=730d725c authoritative_metric_id=5c0b922b milestones_sentence=464c911e -->
 
 > Chosen now: [Declared Sources, Cards Kept and Built from Files](#give-the-ai-a-systems-internal-contextcomposition) (it is the one selected).
 
@@ -47,8 +47,6 @@
 
 **Usage notes:** `hubofhubs.run("give-the-ai-a-systems-internal-context", "rust release")` returns the matching cards; `corpus` returns everything readable.
 
-**Application question:** What do you want to look up in your system's own data, and does each source belong to the system or to a person?
-
 **Problem ids:**
 - [hprob-system-context-not-declared](../SPECS.md#hprob-system-context-not-declared) (System context not declared)
 
@@ -69,7 +67,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

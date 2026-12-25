@@ -8,7 +8,7 @@
 
 ### declare-and-read-request-sources
 
-<!-- esoi-base: name=9204acfc approach=ca87155f purpose=8b18024c description=9ce08a72 out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d knowledge=3ea09094 parameters=52a1dfcf inputs=6127241f outputs=4ecd2477 effects=d4849084 usage_notes=78ec5ff3 application_question=f8da2f6e problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f milestones_sentence=fa72ad47 -->
+<!-- esoi-base: name=9204acfc approach=ca87155f purpose=8b18024c description=9ce08a72 out_of_scope=974a8c9f measures_of_success=8b18024c milestones=13c09f4d knowledge=3ea09094 parameters=52a1dfcf inputs=6127241f outputs=4ecd2477 effects=d4849084 usage_notes=78ec5ff3 problem_ids=ae23c3a3 ideal_ids=a608b415 metric_ids=0a84de5f implementations=17d7a59e interface_name=1cf886b7 selected=17d7a59e authoritative_metric_id=0a84de5f milestones_sentence=fa72ad47 -->
 
 > Chosen now: [Folder of Queued Requests](#declare-and-read-request-sourcesfolder_queue) (it is the one selected).
 
@@ -45,8 +45,6 @@
 
 **Usage notes:** `hubofhubs.run("declare-and-read-request-sources", {"source": "", "limit": 10})` takes the waiting requests.
 
-**Application question:** What places do your system's requests come from, and how many should be read at once?
-
 **Problem ids:**
 - [hprob-requests-come-from-places-the-system-cannot-see](../../consciousness/SPECS.md#hprob-requests-come-from-places-the-system-cannot-see) (Requests from unseen places)
 - [hprob-system-context-not-declared](../SPECS.md#hprob-system-context-not-declared) (System context not declared)
@@ -68,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

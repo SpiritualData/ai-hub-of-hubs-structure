@@ -8,7 +8,7 @@
 
 ### keep-recommendations-current
 
-<!-- esoi-base: name=42a1d36a approach=c7cc6717 purpose=09d8a4c3 description=c3e414d0 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=d36238a3 parameters=7ddfe557 inputs=8f097c3f outputs=0bea279c effects=8dd37eb0 usage_notes=af214bf3 application_question=dd9c67ba problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 milestones_sentence=6643ffa8 -->
+<!-- esoi-base: name=42a1d36a approach=c7cc6717 purpose=09d8a4c3 description=c3e414d0 out_of_scope=b538b877 measures_of_success=666c7f13 milestones=b66f7989 knowledge=d36238a3 parameters=7ddfe557 inputs=8f097c3f outputs=0bea279c effects=8dd37eb0 usage_notes=af214bf3 application_question=e77a8e2b problem_ids=923936c8 ideal_ids=3b126d90 metric_ids=dde02959 implementations=ce211e0b interface_name=07537063 selected=27a44ffe authoritative_metric_id=f10323c0 milestones_sentence=6643ffa8 -->
 
 > Chosen now: [Systematic Review](#keep-recommendations-currentsystematic_review) (it is the one selected and it leads the metric, 30 of 30 cases).
 
@@ -65,7 +65,7 @@
 
 **Usage notes:** `hubofhubs.run('keep-recommendations-current', '2026-11-03')` lists the stale areas as of that day. Through the assembled system: `system['keep-recommendations-current'].review(question, decision, weight='quick')` returns the investigation record; `system['keep-recommendations-current'].due_investigations('2026-11-10')` returns what learning is due, most overdue first (kind investigation, experiment or registry-area, each with the request to run); `system['keep-recommendations-current'].standing_schedule(last_run)` is the weekly refresh as a schedule for Proactivity. An investigation is written without editing the CSV files by `ahohs investigation record FILE.json` (or `hubofhubs.api.record_investigation`, which fills the cells left out, refuses a record with gaps and calls `investigation_store.store(record)`) beside the registry (files `investigations.csv` and `investigation_items.csv`; the older `research` names are still read). `python -m hubofhubs.world.learning.research_log research <solution_id>` lists what was researched for a solution.
 
-**Application question:** What do you need to find out, what decision will it inform, and how much rides on it?
+**Application question:** How much rides on your decision, and how old may the research be?
 
 **Problem ids:**
 - [HP3](../../SPECS.md#hp3) (Picks go out of date)

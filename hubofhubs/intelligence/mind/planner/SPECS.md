@@ -8,7 +8,7 @@
 
 ### plan-a-request-into-pieces
 
-<!-- esoi-base: name=e9bde20f approach=e358c8bf purpose=fcaebb2b description=74e28510 out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 knowledge=e2086c7d parameters=903ea500 inputs=0687626c outputs=db38500b effects=a05c2e34 usage_notes=43b3db72 application_question=71fd63a4 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 milestones_sentence=55ba183b -->
+<!-- esoi-base: name=e9bde20f approach=e358c8bf purpose=fcaebb2b description=74e28510 out_of_scope=e8b5b82b measures_of_success=29858a0e milestones=516a09d9 knowledge=e2086c7d parameters=903ea500 inputs=0687626c outputs=db38500b effects=a05c2e34 usage_notes=43b3db72 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=6fd917f4 implementations=32655fac interface_name=21cc3050 selected=2a194f98 authoritative_metric_id=6fd917f4 milestones_sentence=55ba183b -->
 
 > Chosen now: [Split and Route by Cues](#plan-a-request-into-piecescue_router) (it is the one selected and it leads the metric, 67 of 105 cases).
 
@@ -44,8 +44,6 @@
 
 **Usage notes:** `hubofhubs.run("plan-a-request-into-pieces", {"request": ...})` returns the pieces.
 
-**Application question:** What do you want done, and what must the plan achieve?
-
 **Problem ids:**
 - [hprob-one-prompt-carries-every-instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction) (One prompt carries every instruction)
 
@@ -68,11 +66,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### replan-the-pieces-that-did-not-deliver
 
-<!-- esoi-base: name=ea93315d approach=7b02f080 purpose=74854f18 description=9b20bb92 out_of_scope=a4b4f47f measures_of_success=83e406c8 milestones=3fc8cc22 parameters=903ea500 inputs=3bb2142f outputs=12cc77ad effects=a05c2e34 usage_notes=a3ecbd0f application_question=800ba7c0 problem_ids=f99a83e7 ideal_ids=a53a5712 metric_ids=d46bf08b implementations=be5e189c interface_name=3055a89c selected=be5e189c authoritative_metric_id=d46bf08b milestones_sentence=ee2425ad -->
+<!-- esoi-base: name=ea93315d approach=7b02f080 purpose=74854f18 description=9b20bb92 out_of_scope=a4b4f47f measures_of_success=83e406c8 milestones=3fc8cc22 parameters=903ea500 inputs=3bb2142f outputs=12cc77ad effects=a05c2e34 usage_notes=a3ecbd0f problem_ids=f99a83e7 ideal_ids=a53a5712 metric_ids=d46bf08b implementations=be5e189c interface_name=3055a89c selected=be5e189c authoritative_metric_id=d46bf08b milestones_sentence=ee2425ad -->
 
 > Chosen now: [Plan Again What Failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (it is the one selected).
 
@@ -109,8 +107,6 @@
 
 **Usage notes:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", {"request": ..., "results": [...], "reason": ...})` returns the pieces to do next. The Mind calls it when it is handed what the last attempt left unmet.
 
-**Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
-
 **Problem ids:**
 - [hprob-a-retry-forgets-what-already-worked](../SPECS.md#hprob-a-retry-forgets-what-already-worked) (A retry forgets what already worked)
 
@@ -132,7 +128,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

@@ -8,7 +8,7 @@
 
 ### define-each-parts-role
 
-<!-- esoi-base: name=47d8a2a0 approach=e452b8b4 purpose=ea4342e9 description=1c0779c6 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=3bed7480 parameters=903ea500 inputs=be755521 outputs=55b1b466 effects=8a3dd90a usage_notes=a782e37c application_question=3e8fe3b9 problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 milestones_sentence=fb3c5062 -->
+<!-- esoi-base: name=47d8a2a0 approach=e452b8b4 purpose=ea4342e9 description=1c0779c6 out_of_scope=5ea61a86 measures_of_success=23186512 milestones=3bed7480 parameters=903ea500 inputs=be755521 outputs=55b1b466 effects=8a3dd90a usage_notes=a782e37c problem_ids=1a70e96e ideal_ids=2c65e75c metric_ids=9f07e158 implementations=6b546f0f interface_name=142d9e5c selected=8dcd5d2f authoritative_metric_id=9f07e158 milestones_sentence=fb3c5062 -->
 
 > Chosen now: [Role Checked against the Part's Calls](#define-each-parts-rolechecked_role) (it is the one selected and it leads the metric, 13 of 13 cases).
 
@@ -40,8 +40,6 @@
 
 **Usage notes:** Two arms: the recorded role, and the role checked against the part's calls; selected by the metric.
 
-**Application question:** What part of the system do you want to understand the role of?
-
 **Problem ids:**
 - [hprob-parts-forget-their-role](../SPECS.md#hprob-parts-forget-their-role) (Parts forget their role)
 
@@ -63,7 +61,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

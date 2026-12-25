@@ -10,7 +10,7 @@ Part of [Model Plumbing](../README.md)
 
 **Approach:** Wrap each vendor behind one interface and route each call to the provider that serves its model, with a fallback when it fails.
 
-**Application question:** What model do you want to ask, what do you want to ask it, and what should be tried if it fails?
+**Application question:** What model providers do you use?
 
 **Out of scope:** Choosing the tier (the Model Tier Chooser does that) and the wording of the question (each part does that).
 

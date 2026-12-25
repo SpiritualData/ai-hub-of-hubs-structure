@@ -8,7 +8,7 @@
 
 ### signal-risks-before-risky-steps
 
-<!-- esoi-base: name=b7ef2a1e approach=1369047a purpose=72c9d674 description=002bbfbd out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=808323f8 inputs=1cd7761d outputs=5f04caab effects=a28f59c7 usage_notes=b3272e96 application_question=989e6036 problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 interface_name=39b5fcff selected=a30a0b0d authoritative_metric_id=aab77e15 milestones_sentence=b13dadc8 -->
+<!-- esoi-base: name=b7ef2a1e approach=1369047a purpose=72c9d674 description=002bbfbd out_of_scope=44ffc835 measures_of_success=f683048e milestones=c6212c9b parameters=808323f8 inputs=1cd7761d outputs=5f04caab effects=a28f59c7 usage_notes=b3272e96 application_question=f2fdddff problem_ids=489bd612 ideal_ids=eb778406 metric_ids=b019b403 implementations=551387e7 interface_name=39b5fcff selected=a30a0b0d authoritative_metric_id=aab77e15 milestones_sentence=b13dadc8 -->
 
 > Chosen now: [Consent Gate](#signal-risks-before-risky-stepsconsent_gate) (it is the one selected and the metric determines it best, 38 of 60 cases).
 
@@ -50,7 +50,7 @@
 
 **Usage notes:** The report goes to Judgment Calls, which works down it for the person; the overseer that routed a running worker five ways is a helper of Delegation, not an arm of this seat. The analogy to a living nervous system, and every place this part departs from it with the reason, is in docs/explanation/the-nervous-system-and-its-analogy.md. A single-signal consumer reads the first signal. A person's risk weight (how bad a class is for them, which changes this order) is not their threshold (how much risk they accept unasked, which Judgment Calls owns). Seven classes of the prior (irreversible_change, exposes_private_data, affects_third_party, runs_untrusted_code, grants_access, modifies_systems, spends_resources) are specified, not detected yet: no word rule names them and the model detector that can is built but not measured and not selected. The consent gate is still the selected arm, so the Mind and the autopilot get its single signal until a metric stage separates the arms.
 
-**Application question:** What steps would you want a warning before, and what risks matter most to you?
+**Application question:** What risks matter most to you, and what should always wait for your yes?
 
 **Problem ids:**
 - [HP2](../../SPECS.md#hp2) (Parts not compared on the job at hand)

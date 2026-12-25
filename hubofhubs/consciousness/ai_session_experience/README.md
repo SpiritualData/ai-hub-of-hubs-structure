@@ -58,8 +58,6 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
 
 **Approach:** Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.
 
-**Application question:** What is happening in the AI session you want to show, and what controls should a person have over it?
-
 **Out of scope:** How a screen looks, the transport (a socket, a stream, polling), a consumer's data model and settings, drawing as text (Terminal Experience), and choosing which structure to show (Structure In View, whose result it carries).
 
 - **Problems:**
@@ -83,7 +81,7 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
 
 **Approach:** Arrange the session's agents by the solution each works on and read the records only for the solutions a person opens, so the overview stays small and the depth is one action away.
 
-**Application question:** Where are your structure records, and what solutions do you want opened in detail?
+**Application question:** What solutions do you want to see in detail?
 
 **Out of scope:** Drawing the tree on a surface (Terminal Experience, Frontend Interface), choosing which solution a sub-agent works on (Delegation and the solution workers), editing records, and running metrics.
 
@@ -107,8 +105,6 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
 **Purpose:** Let a person converse with the hub and watch, stop, resume and steer the AI from a plain terminal, with any harness.
 
 **Approach:** Draw the session's events and read keys and lines back as the session's controls, through one shared driver: in place with the standard library (live_session), as a full-screen Textual screen with a scrolling transcript, input history, command completion and a rendered answer (textual_session), or as plain lines (line_repl). Built on the strongest open-source parts, and the decision for every reviewed terminal (arm, part or not adopted with its reason) is recorded in the registry.
-
-**Application question:** What do you want the AI to work on, and what earlier session, if any, should it pick back up?
 
 **Out of scope:** The contract of events and controls and the harness adapters (AI Session Experience), plain data for a separate frontend (Frontend Interface), choosing which structure to show and what is inside it (Structure In View), how a run is answered (the front door), and a consumer's own commands, data and words, which stay in its binding (`commands`, `segments`, `panels`, `front_door`, `represent`, `records`).
 
@@ -145,8 +141,6 @@ answerer, way, ask, mode, buttons, reason = choose_who_answers_a_pending_input(p
 **Purpose:** Keep a person's attention for what only that person can answer, and let an AI representative answer the rest in the person's name.
 
 **Approach:** Settle each pending input by what is known of it: what only a person holds goes to the person, a short list of alternatives becomes buttons with the AI's default preselected, an AI default is confirmed, and what is already known or is nobody's to answer is not asked.
-
-**Application question:** Which of these decisions are yours alone, and which may your AI representative settle and tell you afterwards?
 
 **Out of scope:** Whether a risky step needs a person (Decide when to ask a person does that), the order and batch of the asks (Prioritization), carrying an ask to a person and the answer back, and wording the question.
 

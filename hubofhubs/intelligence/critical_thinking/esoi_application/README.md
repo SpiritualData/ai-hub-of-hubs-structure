@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Find the specification and field a change names, write it through the structure's own writer as the author it came from, and say what changed or why it was refused.
 
-**Application question:** What change do you want made to your specifications, and what subject do they belong to?
-
 **Out of scope:** Choosing the metric for a request (Metric Translation does that), proposing edits from feedback (Feedback Learning does that) and deciding whether anyone is asked first (Judgment Calls does that).
 
 - **Problems:**
@@ -63,7 +61,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[Every prompt is a solution](../../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
   - **[Sureness kept with the answer](../SPECS.md#hideal-sureness-kept-with-the-answer):** An answer is kept with how sure the person is of it, on the one scale ESOI defines.
 - **Uses:** [Form a prompt from its solution](../../../world/model_plumbing/solution_prompts/README.md)
-- **Used by:** [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
+- **Used by:** [Carry an ask to a person and the answer back](../../../consciousness/asks_and_answers/README.md), [Think critically about a request](../../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("read-how-sure-a-person-is-from-their-words", {'words': 'probably Lisbon'})`
 - **Selected implementation:** **[Formed Prompt](SPECS.md#read-how-sure-a-person-is-from-their-wordsformed_prompt):** The prompt is formed from this solution's own row by the core, with the words given and the level asked.
 - **Metric:** **[Check promises with scripts](SPECS.md#metric-for-read-how-sure-a-person-is-from-their-words):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.

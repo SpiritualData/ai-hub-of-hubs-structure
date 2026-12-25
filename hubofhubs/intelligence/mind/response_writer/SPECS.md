@@ -8,7 +8,7 @@
 
 ### write-the-response
 
-<!-- esoi-base: name=5fd173d5 approach=5d1fc65a purpose=96164448 description=65c63081 out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b knowledge=55aa9d66 parameters=903ea500 inputs=c5a6ee6f outputs=dd785aac effects=a05c2e34 usage_notes=2c95445c application_question=21b93008 problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 milestones_sentence=2f8def73 -->
+<!-- esoi-base: name=5fd173d5 approach=5d1fc65a purpose=96164448 description=65c63081 out_of_scope=c5aa4798 measures_of_success=e219c8fb milestones=339b942b knowledge=55aa9d66 parameters=903ea500 inputs=c5a6ee6f outputs=dd785aac effects=a05c2e34 usage_notes=2c95445c problem_ids=a13ac673 ideal_ids=6b6d74b6 metric_ids=33ee6180 implementations=5eb7ee5b interface_name=6833d669 selected=2b649316 authoritative_metric_id=33ee6180 milestones_sentence=2f8def73 -->
 
 > Chosen now: [Cited Results](#write-the-responsecited_results) (it is the one selected and the metric determines it best, 44 of 44 cases).
 
@@ -43,8 +43,6 @@
 
 **Usage notes:** `hubofhubs.run("write-the-response", {"results": [], "profile": None})` returns the written text.
 
-**Application question:** Who will read the answer, and how should it sound to them?
-
 **Problem ids:**
 - [hprob-one-prompt-carries-every-instruction](../SPECS.md#hprob-one-prompt-carries-every-instruction) (One prompt carries every instruction)
 
@@ -66,7 +64,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

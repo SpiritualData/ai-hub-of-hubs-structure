@@ -49,7 +49,7 @@ Each solution as a function call: inputs by position, parameters by name, output
 structure_view, frontend_data, structure_lines, exit_code = work_with_the_ai_during_a_session(session_events, controls, esoi_records, line_width=line_width, prompt_text=prompt_text, open_solution_ids=open_solution_ids)
 result = carry_an_ask_to_a_person_and_the_answer_back(..., command=command, pythonpath=pythonpath, folder=folder, timeout=timeout, runner=runner, answers=answers, classifier=classifier)
 is_correction, proposed_change, attributed_solution, neutral_case, grouped_mistakes, landing_places = learn_from_feedback(person_feedback, stated_correction, mistake_record, noticing_kind, candidate_solutions, private_terms)
-decision, report_decision, person_needed, question, ask_policy = decide_when_to_ask_a_person(risk_signal, risk_report, handled_classes, person, finished_work, standing, asks, ask)
+decision, report_decision, person_needed, question, ask_policy = decide_when_to_ask_a_person(risk_signal, risk_report, handled_classes, person, finished_work, standing, asks, ask, policies=policies)
 ordered_items, held_back_items, quality_profile_weights = prioritize_what_competes_for_attention(person, request, items, stated_preferences, item_kind=item_kind, ask_batch_size=ask_batch_size, time=time)
 representative_profile = act_as_a_representative(representative_id, asking_person)
 requests = take_in_requests_once(sources, person)
@@ -98,7 +98,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Draw typed events from the run and send typed controls back, so one contract serves every harness and every surface; show only what the run reports, mark what it does not, and keep detail one action away.
 
-**Application question:** What do you want to see of the AI's work as it happens, and how do you want to stop or steer it?
+**Application question:** What solutions do you want to see in detail as the AI works?
 
 **Out of scope:** How a run is answered (the front door), what a harness does to the work, a consumer's settings, screens and data model, and any screen that needs a UI library.
 
@@ -122,17 +122,16 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Fetch what a person should decide next from its source, give it as a neutral ask whose buttons carry only a choice id, and apply the pressed button once from the source's own record, never from the button or the request text.
 
-**Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
-
 **Out of scope:** Ordering the asks (Prioritization does that), deciding whether anyone is asked at all (Judgment Calls does that), taking in what a person asks of the system (Request Intake does that), drawing the ask in a terminal or a frontend (AI Session Experience does that), changing the system's own specifications from feedback (ESOI Application does that) and mapping an ask to a consumer's own request or notification type (the consumer does that).
 
 - **Problems:**
   - **[Decisions wait where the person is not](asks_and_answers/SPECS.md#hprob-decisions-wait-where-the-person-is-not):** What an AI system needs a person to decide next sits in a queue the person never opens, or is shown as text they must answer in words that someone then turns into a command, so the decision waits, is misread, or is applied differently from what the person meant.
 - **Ideals:**
   - **[A decision reaches the person and is applied once](asks_and_answers/SPECS.md#hideal-a-decision-reaches-the-person-and-is-applied-once):** What a person should decide next reaches them as a plain ask with one button per choice, and the button they press changes the source of the decision exactly once, as that source recorded the choice.
+- **Uses:** [Read how sure a person is from their words](../intelligence/critical_thinking/esoi_application/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md)
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("carry-an-ask-to-a-person-and-the-answer-back", {'person': 'person-1'})`
-- **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-backesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+- **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-backesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. An act answered in words is laid out in the approved columns and given as data, and its reply is taken apart by the caller's model, with a second reading that looks only for a settled answer now said differently, how sure the person is read by the hub's reading of it, and the solutions that exist found by its finder of relevant ones; then `esoi answer INTENT --from FILE --by ai --apply` writes it. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
 - **Latest result:** ESOI Queue (`esoi_queue`), score 0.99 (26 of 26 cases), 2026-12-20
 - **Metric:** **[Measure implementations on real cases](asks_and_answers/SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
@@ -146,8 +145,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 **Purpose:** Make what went wrong once change behaviour afterwards.
 
 **Approach:** Recognise a mistake in what a person says, changes or does next, find the specification that allowed it, and propose what would have prevented it, in words that carry nothing private.
-
-**Application question:** What did the AI do that you corrected or were unhappy with, and what did you say, change or do next?
 
 **Out of scope:** Applying the edit (ESOI Application does that), deciding the profile the person prefers (Representatives own it) and the thresholds for asking (Judgment Calls owns them).
 
@@ -175,7 +172,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it.
 
-**Application question:** What would you want to be asked about before the AI goes ahead, and what may carry on while it waits for you?
+**Application question:** How risky may a step be before you want to be asked?
 
 **Out of scope:** Raising the risk signal (the Nervous System does that) and learning the person's thresholds from feedback (Feedback Learning does that) and the order and batch of the asks it decides to make (Prioritization does that).
 
@@ -201,7 +198,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Read the items' own fields and what the person stated or implied, and order by the rules they state and the fields carry. Three subjects share one rule set with the subject's own signals added. Work (what is due unasked): the person's rank, deadline, who is waiting, what blocks it and the time since a nudge. Asks (what is waiting for the person): what each unblocks first, then deadline, the effort to answer and when the person was last asked, with a batch limit so only that many are put in front of them at once and the held remainder says why it waits. Goals (what the person cares about) are solution milestones as the ESOI specification defines them, each a priority of one solution of an intent with a target time, dependencies on other milestones and, when the person gave one, a metric value (a milestone with none is ordered by the same fields): a met milestone or one whose end condition passed is held back, what the person said about a milestone's solution or intent counts for it, and the order follows the person's own rank, what reaching the milestone unblocks and the earlier target time. Proactivity asks it to order due work, Judgment Calls to order and batch the asks it decided to make, and Objectives which goals matter most.
 
-**Application question:** What is competing for your attention, what matters most among it, and how many asks do you want in front of you at once?
+**Application question:** How many decisions do you want in front of you at once?
 
 **Out of scope:** Whether an ask is made at all (Judgment Calls decides that), holding the goals and their progress (Objectives does that), carrying the person's preferences (Representatives do that), turning a request into a metric (Metric Translation does that), long-term nudges (Guidance does that), deciding what is due (Proactivity does that) and whether work may be done unasked (Judgment Calls does that).
 
@@ -231,8 +228,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it.
 
-**Application question:** Who or what should the AI act as, and who stands behind it, if anyone?
-
 **Out of scope:** Keeping and recalling its history, choosing which part a request needs, deciding when to ask, learning from feedback and translating implied priorities.
 
 - **Problems:**
@@ -261,8 +256,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow.
 
-**Application question:** Where do people make requests to your system, and whose requests do you want read?
-
 **Out of scope:** Where requests come from (Body's Intake Sources define the adapters), answering them (the flow does that) and what each person is allowed (Representatives do that).
 
 - **Problems:**
@@ -286,7 +279,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Cast each person from the stated population and the real examples given, spread the set across the ways such people differ, and have every person act as a Representative of its own.
 
-**Application question:** Who are the people you cannot ask directly, how many do you need, and what should each do?
+**Application question:** How many people do you want to hear from?
 
 **Out of scope:** Replacing a real person's judgement where one is available, holding an identity over time once a person is cast, and judging the work a simulated person produces.
 
@@ -314,8 +307,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 **Purpose:** Let work go on with the answers an AI can give in a person's place, and put in front of that person the few whose mistakes they would pay for.
 
 **Approach:** Weigh the chance that an AI's answer is wrong against what being wrong would cost through each step that uses it, and stop a person only where that is more than the cost of asking.
-
-**Application question:** What would a wrong answer do through each step that uses it: nothing, a rerun, something you notice, something lasting, or something nobody can undo?
 
 **Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
 
@@ -350,8 +341,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Approach:** Weigh what an answer would settle against what asking costs this person, and put one question in front of them only when something is left.
 
-**Application question:** What do you want to be asked about first, and how much asking is too much?
-
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
 **Normally carried out by:** judgment calls (automation)
@@ -377,8 +366,6 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 **Purpose:** Keep a long piece of work from wearing a person out with questions, without letting through the mistakes they would have caught.
 
 **Approach:** Look at all the answers of a path together, ask the costliest few at once, leave what can be put right for the end, and ask less about what this person has kept before.
-
-**Application question:** How often may one piece of work stop you, and how many questions may it ask at once?
 
 **Out of scope:** What one answer is worth asking about, carrying the question to the person, and the order of asks from different work.
 

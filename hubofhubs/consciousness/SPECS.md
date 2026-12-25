@@ -392,7 +392,7 @@
 
 ### work-with-the-ai-during-a-session
 
-<!-- esoi-base: name=da699578 approach=56ebc8c8 purpose=6a1f55b2 description=24938722 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=32d998e1 inputs=67e18de6 outputs=6fb49a16 effects=64eb41ac usage_notes=c275cf02 application_question=041aec53 problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 milestones_sentence=850c279f -->
+<!-- esoi-base: name=da699578 approach=56ebc8c8 purpose=6a1f55b2 description=24938722 out_of_scope=257dbd14 measures_of_success=8db01442 milestones=9d1bd049 knowledge=354a7881 tags=b71d03ee parameters=32d998e1 inputs=67e18de6 outputs=6fb49a16 effects=64eb41ac usage_notes=c275cf02 application_question=d1ef6776 problem_ids=b361af03 ideal_ids=3e08650e metric_ids=f9f40583 implementations=4fc65b5d interface_name=76884a5d selected=4fc65b5d authoritative_metric_id=f9f40583 milestones_sentence=850c279f -->
 
 > Chosen now: [AI Session Experience](ai_session_experience/SPECS.md#ai_session_experience) (it is the one selected).
 
@@ -436,7 +436,7 @@
 
 **Usage notes:** `hubofhubs.run("work-with-the-ai-during-a-session", {"events": [...]})` returns the three views of a session. The contract (events, controls, harness adapters) is hubofhubs/consciousness/ai_session_experience/session_events.py. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
 
-**Application question:** What do you want to see of the AI's work as it happens, and how do you want to stop or steer it?
+**Application question:** What solutions do you want to see in detail as the AI works?
 
 **Problem ids:**
 - [hprob-a-person-cannot-work-with-the-ai-while-it-works](#hprob-a-person-cannot-work-with-the-ai-while-it-works) (A person cannot work with the AI while it works)

@@ -8,7 +8,7 @@
 
 ### guide-toward-longer-term-outcomes
 
-<!-- esoi-base: name=6c7a0e88 approach=33d981bd purpose=51286321 description=7b10c02f out_of_scope=44f3099e measures_of_success=923040ac milestones=4cdae450 parameters=903ea500 inputs=0063e933 outputs=b786e033 effects=a05c2e34 usage_notes=e0a664e2 application_question=00ff091d problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be milestones_sentence=fbc5ba0c -->
+<!-- esoi-base: name=6c7a0e88 approach=33d981bd purpose=51286321 description=7b10c02f out_of_scope=44f3099e measures_of_success=923040ac milestones=4cdae450 parameters=903ea500 inputs=0063e933 outputs=b786e033 effects=a05c2e34 usage_notes=e0a664e2 problem_ids=99de7ebb ideal_ids=870cd1cc metric_ids=a86888be implementations=3dc8bf17 interface_name=81854c52 selected=875ac5c7 authoritative_metric_id=a86888be milestones_sentence=fbc5ba0c -->
 
 > Chosen now: [Rule Gate](#guide-toward-longer-term-outcomesrule_gate) (it is the one selected and the metric determines it best, 24 of 24 cases).
 
@@ -44,8 +44,6 @@
 
 **Usage notes:** `hubofhubs.run("guide-toward-longer-term-outcomes", {"request": ..., "objectives": [...]})` returns the nudge or nothing; Higher Mind calls it after Objectives. Consumer-specific wording of a nudge stays in the consumer as its own arm.
 
-**Application question:** What longer-term goals should this request be pointed toward, and how close is each?
-
 **Problem ids:**
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 
@@ -68,7 +66,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

@@ -110,8 +110,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number.
 
-**Application question:** What are you trying to find, where should it look, and how much text can be read?
-
 **Out of scope:** Formatting the picked text (the renderer where the picks are used does that) and offering what is not asked for (Intuition does that).
 
 - **Problems:**
@@ -292,8 +290,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Read the sources the person configured (a folder of saved cards, a folder of text files, a program's output or a consumer's provider function) into notes, rank the notes at home in the named focus first through the Context Retriever's focus_first arm (soft affinity, ranking only, the scope fence kept), always offer the focus's short overview, add the few best notes to the brief with the rule to use them before searching, and name them in one line on screen. Relevance is decided by a fast-tier judge, never by a word count: the ranking (words, affinity, recency) only orders the candidates, the judge reviews them top down in pages and stops at the first page with nothing relevant, and a judge that cannot answer adds nothing.
 
-**Application question:** What are you focused on, and what notes of yours may be read for it?
-
 **Out of scope:** Ranking pieces of text for an answer within a token budget (Context Retriever does that), building cards from files (Cards From Files), choosing the files of a working folder to show (Folder View), what a consumer's data model calls a focus (the consumer maps it onto the focus tag).
 
 - **Problems:**
@@ -318,8 +314,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Cut the guide at its headings, let code read it before the reply is planned, rank by the question's words and let a model choose from the shortlist by meaning, and give each section its public address only when the page opens.
 
-**Application question:** Which sections of the product's guide answer what the person asked?
-
 **Out of scope:** Writing the reply, publishing the guide and checking the links in a written reply (the link check of response quality does that). Picking from files, cards or memory (Retrieve context within a token budget does that).
 
 - **Problems:**
@@ -343,7 +337,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Offer the closest items to a request, within a budget, and let the Mind take or ignore them.
 
-**Application question:** What are you working on, and how many suggestions do you want unasked?
+**Application question:** How many suggestions do you want without asking for them?
 
 **Out of scope:** Answering a query (the Context Retriever does that).
 
@@ -371,8 +365,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
 
-**Application question:** What work are you doing, and where do its files sit?
-
 **Out of scope:** Ranking text for an answer within a token budget from a corpus already read (Context Retriever), keeping cards (Card Store) and reading or writing files in general (Read Files and File Editing).
 
 - **Problems:**
@@ -395,8 +387,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Make common context gathering and tool calls faster and more reliable by offering the steps requests like this one needed when they succeeded.
 
 **Approach:** Learn from a log of earlier requests which steps repeatedly served an answer, find the earlier requests and declared reads nearest a new request in meaning, offer their steps, and say which may run ahead because they change nothing.
-
-**Application question:** Where is the record of what earlier requests needed, and what can your system read without changing anything?
 
 **Out of scope:** Running the steps (the consumer runs reads through its own read executor, and a mutating tool call is never run by this part, only offered), storing the log (the consumer passes it in), offering items such as cards (Intuition does that), answering a query with cards and file units (Context Retriever does that), declaring operations (Muscle Memory does that) and deciding whether to use a step (the Mind does that). Justification against each sibling: Intuition offers items for a request, this part offers steps to take; Context Retriever answers a query with cards and file units, this part says which reads and tool calls were usually made; Focus Context picks the notes of a named focus, this part has no focus; Local File Context makes the files of a working folder usable, this part reads no file; Relevant Solutions names the solutions a request concerns, this part names steps. Outside the Subconscious, Learning is the hub's own research upkeep, and Muscle Memory declares operations where this part learns them.
 
@@ -422,8 +412,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents.
 
-**Application question:** What are you asking about, and where are your specification records?
-
 **Out of scope:** Forming each solution's prompt and picking its knowledge (the Subconscious composition does that with Cards From Files and Context Retriever), judging the request against a solution (Solution Passes does that) and ranking cards for an answer (Context Retriever does that).
 
 - **Problems:**
@@ -432,7 +420,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Ideals:**
   - **[Each solution considered on its own records](../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
 - **Uses:** [Send model calls through one path](../../world/SPECS.md#send-model-calls-through-one-path)
-- **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
+- **Used by:** [Carry an ask to a person and the answer back](../../consciousness/asks_and_answers/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
 - **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
 - **Latest result:** Records Index (`records_index`), score 0.77 (49 of 62 cases), 2026-11-08
@@ -449,8 +437,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Propose the cards a folder of files needs, in the card store record shape, for the Subconscious to keep and recall.
 
 **Approach:** Group the files that belong together, describe each group, and report which cards an edit has made stale.
-
-**Application question:** What folder do you want turned into cards, and what files in it should be read?
 
 **Out of scope:** Keeping the cards (Card Store does that) and reading or writing files in general (Read Files and File Editing do that).
 
@@ -502,8 +488,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Choose the files of a working folder a piece of work should be shown first, and never read what is risky or unlikely to help, for any programming language and tool.
 
 **Approach:** Judge each folder by evidence and a table of markers, leave out what is dependency, build, cache, generated, binary or risky and say why, then rank the rest by what the work itself points at; every arm answers the same call and is scored on one number.
-
-**Application question:** What are you trying to find out in your working folder, and how many characters of it may be shown first?
 
 **Out of scope:** Ranking pieces of text for an answer within a token budget from a corpus already read (Context Retriever does that), building cards from the files (Cards From Files does that), offering what was not asked for (Intuition does that), naming the consumer's ESOI solutions a request concerns (Relevant Solutions does that), and reading or editing the files (Read Files and File Editing do that).
 

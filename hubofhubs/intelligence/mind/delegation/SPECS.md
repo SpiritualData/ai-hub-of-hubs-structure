@@ -89,7 +89,7 @@
 
 ### delegate-work-with-its-authority
 
-<!-- esoi-base: name=a695d070 approach=38e9d9e6 purpose=af7139aa description=4e580e22 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=08b65230 knowledge=cbbaf04f parameters=bb2d7d63 inputs=9f44dd1c outputs=d0834458 effects=a05c2e34 usage_notes=ce1eef95 application_question=ab889f40 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c milestones_sentence=d964d35d -->
+<!-- esoi-base: name=a695d070 approach=38e9d9e6 purpose=af7139aa description=4e580e22 out_of_scope=281dda81 measures_of_success=8bf96043 milestones=08b65230 knowledge=cbbaf04f parameters=bb2d7d63 inputs=9f44dd1c outputs=d0834458 effects=a05c2e34 usage_notes=ce1eef95 application_question=ac7c7fb2 problem_ids=044b17a0 ideal_ids=b6c47b21 metric_ids=7b07c75c implementations=df3aeff8 interface_name=c5dfb7c2 selected=df3aeff8 authoritative_metric_id=7b07c75c milestones_sentence=d964d35d -->
 
 > Chosen now: [Route to Tools and Science](#delegate-work-with-its-authorityto_tools) (it is the one selected).
 
@@ -125,7 +125,7 @@
 
 **Usage notes:** `hubofhubs.run("delegate-work-with-its-authority", {"pieces": [], "authority": {}})` returns one result per piece. `hubofhubs.intelligence.mind.delegation.solution_workers.work_solution(solution_id, frame=, children=, work=, check=)` works a task through the hierarchy of solutions instead of ad hoc sub-agents: one injected worker per solution, briefed only with that solution's frame and the line its parent hands down, children first (in parallel, within a shared depth, width, calls and rounds budget), their compact reports then going to the parent, each solution's next unmet milestone checked by something other than the worker; it returns a SolutionReport tree.
 
-**Application question:** What work should be handed on, what may it be trusted to do, and how much may it spend?
+**Application question:** How much may the work you hand on cost?
 
 **Problem ids:**
 - [hprob-handoff-loses-authority-and-done-standard](#hprob-handoff-loses-authority-and-done-standard) (Handoff loses authority and done standard)
@@ -151,7 +151,7 @@
 
 ### gate-a-piece-before-it-is-handed-on
 
-<!-- esoi-base: name=a16371d2 approach=5ba0138e purpose=cfc45d6f description=14d38650 out_of_scope=53e318eb measures_of_success=12f93522 milestones=daa68a26 parameters=903ea500 inputs=a45f361b outputs=76818003 effects=a05c2e34 usage_notes=0da5c148 application_question=5aa8df90 problem_ids=330bf956 ideal_ids=9ed0b5f0 metric_ids=16d55ff0 implementations=c9ab1fb6 interface_name=5fb785a5 selected=c9ab1fb6 authoritative_metric_id=16d55ff0 milestones_sentence=8f2469d1 -->
+<!-- esoi-base: name=a16371d2 approach=5ba0138e purpose=cfc45d6f description=14d38650 out_of_scope=53e318eb measures_of_success=12f93522 milestones=daa68a26 parameters=903ea500 inputs=a45f361b outputs=76818003 effects=a05c2e34 usage_notes=0da5c148 problem_ids=330bf956 ideal_ids=9ed0b5f0 metric_ids=16d55ff0 implementations=c9ab1fb6 interface_name=5fb785a5 selected=c9ab1fb6 authoritative_metric_id=16d55ff0 milestones_sentence=8f2469d1 -->
 
 > Chosen now: [Risk Report Then Judgment](#gate-a-piece-before-it-is-handed-onrisk_then_judgment) (it is the one selected).
 
@@ -191,8 +191,6 @@
 
 **Usage notes:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", {"piece": {"piece": "read the file", "tool": "read-files-within-a-folder"}, "person": ""})` returns whether the piece may be handed on. The Mind calls it once per planned piece. The kind of step is read from `step_action` declared on the interface of the solution the piece names (`hubofhubs.self.steps.declares_step_action`), never from a table in the Mind.
 
-**Application question:** Which kinds of step may the AI take for you without asking, and which must it ask about first?
-
 **Problem ids:**
 - [hprob-the-mind-judges-risk-in-its-own-flow](../SPECS.md#hprob-the-mind-judges-risk-in-its-own-flow) (The Mind judges risk in its own flow)
 
@@ -214,11 +212,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ### change-a-projects-code
 
-<!-- esoi-base: name=1ebbb865 approach=7eb228dd purpose=2830c210 description=77fa029a out_of_scope=827fc6c5 measures_of_success=80b9e667 milestones=10a6a57b knowledge=813bc6ed parameters=bb1618b0 inputs=66e743ea outputs=2d0babe2 effects=ac7bf889 usage_notes=d32456d6 application_question=d2c5a6f8 problem_ids=874cf298 ideal_ids=b6c47b21 metric_ids=dbb3d182 implementations=056d760e interface_name=fde6a995 selected=056d760e authoritative_metric_id=dbb3d182 milestones_sentence=b0b4c964 -->
+<!-- esoi-base: name=1ebbb865 approach=7eb228dd purpose=2830c210 description=77fa029a out_of_scope=827fc6c5 measures_of_success=80b9e667 milestones=10a6a57b knowledge=813bc6ed parameters=bb1618b0 inputs=66e743ea outputs=2d0babe2 effects=ac7bf889 usage_notes=d32456d6 application_question=c2ba942d problem_ids=874cf298 ideal_ids=b6c47b21 metric_ids=dbb3d182 implementations=056d760e interface_name=fde6a995 selected=056d760e authoritative_metric_id=dbb3d182 milestones_sentence=b0b4c964 -->
 
 > Chosen now: [Rules, Then Rating](#change-a-projects-coderules_then_rating) (it is the one selected).
 
@@ -263,7 +261,7 @@
 
 **Usage notes:** `hubofhubs.run("change-a-projects-code", {"root": ".", "goal": "..."})` returns the brief. `RulesThenRating().rate(root, files)` judges what is on disk and not committed, `rate(..., advise=True)` adds a model's reading of each rule and of the structure, and `change(goal, root, work)` does the whole.
 
-**Application question:** Which project is changed, and who does the work?
+**Application question:** What must stop a change to your project, and how do you check one?
 
 **Problem ids:**
 - [hprob-coder-not-told-the-projects-rules](#hprob-coder-not-told-the-projects-rules) (Coder not told the rules)

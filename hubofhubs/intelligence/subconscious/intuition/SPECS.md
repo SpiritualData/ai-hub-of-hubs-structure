@@ -8,7 +8,7 @@
 
 ### surface-useful-information-unasked
 
-<!-- esoi-base: name=9a9db73c approach=f6af2c45 purpose=3c8a1491 description=143e0a34 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=faf672b4 parameters=3b822fe5 inputs=c5fa66eb outputs=36a3c112 effects=4f25f683 usage_notes=529372a3 application_question=bb996992 problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 milestones_sentence=d7a7ecb3 -->
+<!-- esoi-base: name=9a9db73c approach=f6af2c45 purpose=3c8a1491 description=143e0a34 out_of_scope=8ce705e6 measures_of_success=45600a2c milestones=faf672b4 parameters=3b822fe5 inputs=c5fa66eb outputs=36a3c112 effects=4f25f683 usage_notes=529372a3 application_question=60c96f34 problem_ids=75677158 ideal_ids=b53ec256 metric_ids=1d7e52e3 implementations=967c1bd9 interface_name=1d7a5a10 selected=4a9b04af authoritative_metric_id=1d7e52e3 milestones_sentence=d7a7ecb3 -->
 
 > Chosen now: [What Was Taken for Similar Requests](#surface-useful-information-unaskedco_taken) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -41,7 +41,7 @@
 
 **Usage notes:** `hubofhubs.run("surface-useful-information-unasked", {"request": "...", "limit": 5})` returns items with id, text, score and why; the Subconscious calls it before the Mind asks. A consumer passes its own log of takes as `history` (request, taken ids, age_days) to the arm that learns from it. In a person's words it is asked for as: show me anything useful I did not ask about, what else should I know, surface related things when I open something, suggestions that come up on their own.
 
-**Application question:** What are you working on, and how many suggestions do you want unasked?
+**Application question:** How many suggestions do you want without asking for them?
 
 **Problem ids:**
 - [hprob-one-request-answered-from-too-much-or-too-little](../../../SPECS.md#hprob-one-request-answered-from-too-much-or-too-little) (Too much or too little context)

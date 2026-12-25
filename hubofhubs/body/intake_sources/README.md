@@ -10,8 +10,6 @@ Part of [The Body](../README.md)
 
 **Approach:** Offer one adapter shape for a source of requests (list the sources, pull what waits at one, each handed over once) and let a system declare its own adapter; the hub ships a folder queue.
 
-**Application question:** What places do your system's requests come from, and how many should be read at once?
-
 **Out of scope:** Deciding who a request is from and what to do with it (Request Intake and the flow do that) and reading or writing the system's other data (Internal Context does that).
 
 - **Problems:**

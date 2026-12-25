@@ -10,7 +10,7 @@ Part of [Signal risks before risky steps](../README.md)
 
 **Approach:** Build a capped digest of the changes, recent runs, planned work and the findings of the records' own rules, make one best-tier call only when the digest is new, keep at most three items, leave out what was raised before and is not worse, and route each item through Judgment Calls.
 
-**Application question:** What structure should be watched for trouble, and how many things should it raise at once?
+**Application question:** How many troubles do you want raised at once?
 
 **Out of scope:** Watching a run's steps for irreversible or person-owned acts (the Nervous System's consent gate does that), deciding when it runs (Proactivity does that), ordering what it raises (Prioritization does that), and editing records other than as a recorded, undoable change of structure nobody reviewed (ESOI Application does that).
 

@@ -10,8 +10,6 @@ Part of [AI Session Experience](../README.md)
 
 **Approach:** Carry each event and control as the data form the contract defines, fold them into one picture of the run, and keep everything specific to a terminal out of it.
 
-**Application question:** What is happening in the AI session you want to show, and what controls should a person have over it?
-
 **Out of scope:** How a screen looks, the transport (a socket, a stream, polling), a consumer's data model and settings, drawing as text (Terminal Experience), and choosing which structure to show (Structure In View, whose result it carries).
 
 - **Problems:**

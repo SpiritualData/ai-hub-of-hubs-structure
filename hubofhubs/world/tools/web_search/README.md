@@ -10,7 +10,7 @@ Part of [The Tools](../README.md)
 
 **Approach:** Send the query to the chosen service and return hits with a title, a link and a snippet.
 
-**Application question:** What do you want to find on the web, and how many results do you want?
+**Application question:** What search service do you use?
 
 **Out of scope:** Public research papers (Science does that) and reading a person's own data (Internal Context declares where it is and File Reading reads it).
 

@@ -10,7 +10,7 @@ Part of [The Tools](../README.md)
 
 **Approach:** Hand the goal to an agent that runs in its own session under a written done-standard and a turn limit, and return what it reported and whether it met the goal.
 
-**Application question:** What open-ended work should an agent take on, and what should its report show?
+**Application question:** How capable must the agent be, and how far may it go before it stops?
 
 **Out of scope:** Editing a single file (File Editing does that), calling one operation (Connected System Operations does that) and deciding the pieces (the Planner does that).
 

@@ -10,8 +10,6 @@ Part of [The Subconscious](../README.md)
 
 **Approach:** Treat a folder of files as one source with two needs: group its files into cards for recall, and choose which files and folders the work sees first, each measured on its own.
 
-**Application question:** What work are you doing, and where do its files sit?
-
 **Out of scope:** Ranking text for an answer within a token budget from a corpus already read (Context Retriever), keeping cards (Card Store) and reading or writing files in general (Read Files and File Editing).
 
 - **Problems:**

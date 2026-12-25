@@ -8,7 +8,7 @@
 
 ### pass-requests-through-every-relevant-solution
 
-<!-- esoi-base: name=5c504c0c approach=2921e22d purpose=649de89e description=ac13d39c out_of_scope=41a68323 measures_of_success=8ec80b4c milestones=60e88d06 knowledge=7079d562 parameters=7c501868 inputs=ecbeab7d outputs=e7fd3d19 effects=96e5aac7 usage_notes=4da8c888 application_question=b5f23069 problem_ids=79f5c2f6 ideal_ids=46e4c6e7 metric_ids=fe0e3ba0 implementations=a6c31e57 interface_name=1e4a444f selected=a6c31e57 authoritative_metric_id=470a1561 milestones_sentence=f51148b1 -->
+<!-- esoi-base: name=5c504c0c approach=2921e22d purpose=649de89e description=ac13d39c out_of_scope=41a68323 measures_of_success=8ec80b4c milestones=60e88d06 knowledge=7079d562 parameters=7c501868 inputs=ecbeab7d outputs=e7fd3d19 effects=96e5aac7 usage_notes=4da8c888 problem_ids=79f5c2f6 ideal_ids=46e4c6e7 metric_ids=fe0e3ba0 implementations=a6c31e57 interface_name=1e4a444f selected=a6c31e57 authoritative_metric_id=470a1561 milestones_sentence=f51148b1 -->
 
 > Chosen now: [Network Passes](#pass-requests-through-every-relevant-solutionnetwork_passes) (it is the one selected and it leads the metric, 10 of 11 cases).
 
@@ -56,8 +56,6 @@
 
 **Usage notes:** Called by Critical Thinking's consider step. Justification against siblings: Decision Check tests one draft decision with independent views, Metric Translation turns a request into a target and Goal Completion judges an outcome; none gives each solution of the records its own pass on a request before the work. Working on one solution after the passes uses the same folder: build_out deepens one unit against its requirements, choose_approach proposes distinct ways from several cheap views and picks one unlabelled by the requirements, solution_frame labels what a worker needs from the solution (approach, next milestone not met, what the metric cannot see, the weakness of the way in use, the last value), and unmet_by_unit with keep_better carry what failed into the next run and keep a rewrite only when it meets more.
 
-**Application question:** What request do you want weighed by every solution it touches, and how many calls may that take?
-
 **Problem ids:**
 - [hprob-solution-skipped-or-judged-broadly](../SPECS.md#hprob-solution-skipped-or-judged-broadly) (Solution skipped or judged broadly)
 
@@ -79,7 +77,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

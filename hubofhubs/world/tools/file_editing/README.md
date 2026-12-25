@@ -10,8 +10,6 @@ Part of [The Tools](../README.md)
 
 **Approach:** Land one bounded change to a file named by the goal in one model call, with the file read first and the change checked against it; nothing else is changed.
 
-**Application question:** What change should be made to a file, and in what folder may it write?
-
 **Out of scope:** Deciding what to change (the Planner does that), checking the goal (Goal Completion does that) and running open-ended agent work (Delegated Agent Sessions does that).
 
 - **Problems:**

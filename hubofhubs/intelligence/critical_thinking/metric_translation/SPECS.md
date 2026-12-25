@@ -8,7 +8,7 @@
 
 ### translate-success-into-metrics
 
-<!-- esoi-base: name=e450ba1d approach=784108d4 purpose=c6d81ae9 description=2ca6f27e out_of_scope=0aa19608 measures_of_success=0889530d milestones=0ead7be5 parameters=903ea500 inputs=3288912c outputs=d54314b0 effects=a05c2e34 usage_notes=a500c13f application_question=fd082f0d problem_ids=883c7c44 ideal_ids=f9bd618a metric_ids=bbc2ae50 implementations=a74ef9fe interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 milestones_sentence=59bf0e51 -->
+<!-- esoi-base: name=e450ba1d approach=784108d4 purpose=c6d81ae9 description=2ca6f27e out_of_scope=0aa19608 measures_of_success=0889530d milestones=0ead7be5 parameters=903ea500 inputs=3288912c outputs=d54314b0 effects=a05c2e34 usage_notes=a500c13f problem_ids=883c7c44 ideal_ids=f9bd618a metric_ids=bbc2ae50 implementations=a74ef9fe interface_name=2c714dd6 selected=c5c12a3d authoritative_metric_id=bbc2ae50 milestones_sentence=59bf0e51 -->
 
 > Chosen now: [Goal Record with Default Budget](#translate-success-into-metricsgoal_record) (it is the one selected).
 
@@ -42,8 +42,6 @@
 
 **Usage notes:** `hubofhubs.run("translate-success-into-metrics", {"request": ...})` returns the target, its done-standard and its budget.
 
-**Application question:** What do you want to achieve, and what larger target does it serve, if any?
-
 **Problem ids:**
 - [hprob-goal-not-turned-into-a-metric](../SPECS.md#hprob-goal-not-turned-into-a-metric) (Goal not turned into a metric)
 - [hprob-judgement-built-into-each-method-and-product](../../../SPECS.md#hprob-judgement-built-into-each-method-and-product) (Judgement built into each method and product)
@@ -67,7 +65,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

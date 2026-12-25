@@ -60,7 +60,7 @@
 
 ### match-requests-to-labeled-examples
 
-<!-- esoi-base: name=49d315bc approach=79a27dd0 purpose=dcd0919a description=80e5937f out_of_scope=c07ab22f measures_of_success=8a139f8f milestones=6a2398bc knowledge=3170dd88 parameters=85f7e68c inputs=5dbf7081 outputs=d5bc163a effects=d350c234 usage_notes=cd9f3b6c application_question=ca2a8fe7 problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=4718a81e interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=1e0c561b -->
+<!-- esoi-base: name=49d315bc approach=79a27dd0 purpose=dcd0919a description=80e5937f out_of_scope=c07ab22f measures_of_success=8a139f8f milestones=6a2398bc knowledge=3170dd88 parameters=85f7e68c inputs=5dbf7081 outputs=d5bc163a effects=d350c234 usage_notes=cd9f3b6c problem_ids=a52973b7 ideal_ids=92b94c68 metric_ids=2700be96 implementations=4718a81e interface_name=f9b8704d selected=7681fe06 authoritative_metric_id=2700be96 milestones_sentence=1e0c561b -->
 
 > Chosen now: [Vote of the Nearest Three](#match-requests-to-labeled-examplesvoted_examples) (it is the one selected and the metric determines it best, 94 of 96 cases).
 
@@ -112,8 +112,6 @@
 
 **Usage notes:** To build this for a product: (1) list the labels and what each is for; (2) have a model give each request already logged its label, or none, where the requests are kept privately; (3) see which labels have fewer than eight examples and which requests have no label; (4) add examples, as reworded copies with names and figures replaced where the declaration is public; (5) keep labelled requests that are not examples as test requests and run the report with the product's own embedder and store; (6) hand the candidates to whatever decides, since nearness cannot say whether a request has a label at all.
 
-**Application question:** What do people ask your system for, and where are the requests they have already made?
-
 **Problem ids:**
 - [hprob-request-matched-to-examples-unmeasured](#hprob-request-matched-to-examples-unmeasured) (A request is matched to examples with nothing measured)
 
@@ -137,7 +135,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

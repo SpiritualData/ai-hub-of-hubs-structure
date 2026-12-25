@@ -10,8 +10,6 @@ Part of [Consciousness](../README.md)
 
 **Approach:** Resolve who the representative is and what it may do before work starts, and pass that identity to every part that remembers, recalls, asks or learns for it.
 
-**Application question:** Who or what should the AI act as, and who stands behind it, if anyone?
-
 **Out of scope:** Keeping and recalling its history, choosing which part a request needs, deciding when to ask, learning from feedback and translating implied priorities.
 
 - **Problems:**

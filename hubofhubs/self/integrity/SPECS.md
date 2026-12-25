@@ -37,7 +37,7 @@
 
 ### verify-system-integrity
 
-<!-- esoi-base: name=0350a268 approach=858923d1 purpose=a88821f4 description=1f1266d3 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=d6f2413a outputs=563799aa effects=a05c2e34 usage_notes=233167be application_question=cd9dfe70 operator=133cf8af problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=0abf58c6 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f milestones_sentence=0f042972 -->
+<!-- esoi-base: name=0350a268 approach=858923d1 purpose=a88821f4 description=1f1266d3 out_of_scope=8aba4ebf measures_of_success=7b5dc591 milestones=895d83ef parameters=903ea500 inputs=d6f2413a outputs=563799aa effects=a05c2e34 usage_notes=233167be application_question=238916c3 operator=133cf8af problem_ids=f0ef3a34 ideal_ids=d54f15d3 metric_ids=34d16efe implementations=0abf58c6 interface_name=535e8624 selected=c99b0d91 authoritative_metric_id=fae4558f milestones_sentence=0f042972 -->
 
 > Chosen now: [Audit of Vendor Wording, Staleness and Configuration](#verify-system-integrityprompts_as_data) (it is the one selected).
 
@@ -73,7 +73,7 @@
 
 **Usage notes:** `hubofhubs.run("verify-system-integrity", ["examplevendor"])` audits the hub for the terms given; `audit_run` audits one run record.
 
-**Application question:** What names or terms belong only to your system and should never appear in the shared parts?
+**Application question:** What names or terms belong only to your system?
 
 **Operator:** integrity check (automation)
 

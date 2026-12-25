@@ -10,8 +10,6 @@ Part of [The Higher Mind](../README.md)
 
 **Approach:** Keep dated records of what happened and recall them by relevance and recency.
 
-**Application question:** What do you want the AI to remember or recall, and who may see it?
-
 **Out of scope:** Where the data is stored (Internal Context declares that) and finding information for one request (Subconscious does that).
 
 - **Problems:**

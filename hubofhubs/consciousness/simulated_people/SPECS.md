@@ -58,7 +58,7 @@
 
 ### simulate-people-for-measurement
 
-<!-- esoi-base: name=a7efd35b approach=193d9979 purpose=d30014fd description=67ec54e2 out_of_scope=e208a20c measures_of_success=072a6b53 milestones=c7787e36 parameters=9bf3266b inputs=c17bbe37 outputs=cc46dd36 effects=f7090041 usage_notes=bc55486c application_question=07a6fc8b problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 milestones_sentence=d7c4dbd7 -->
+<!-- esoi-base: name=a7efd35b approach=193d9979 purpose=d30014fd description=67ec54e2 out_of_scope=e208a20c measures_of_success=072a6b53 milestones=c7787e36 parameters=9bf3266b inputs=c17bbe37 outputs=cc46dd36 effects=f7090041 usage_notes=bc55486c application_question=ad6b79bf problem_ids=c06b74eb ideal_ids=5bfe3ee5 metric_ids=9605e797 implementations=f20457b9 interface_name=0c9e7b06 selected=76e23ec5 authoritative_metric_id=9605e797 milestones_sentence=d7c4dbd7 -->
 
 > Chosen now: [Cast Spread over Stated Differences](#simulate-people-for-measurementattribute_grid_cast) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -101,7 +101,7 @@
 
 **Usage notes:** Use it for a metric tier that names people (one owner, thirty owners, delegates, newcomers). Every judgement a simulated person gives is recorded as simulated, and a real person's judgement overrides it.
 
-**Application question:** Who are the people you cannot ask directly, how many do you need, and what should each do?
+**Application question:** How many people do you want to hear from?
 
 **Problem ids:**
 - [hprob-measurement-waits-for-people](#hprob-measurement-waits-for-people) (Measurements that need people are not run)

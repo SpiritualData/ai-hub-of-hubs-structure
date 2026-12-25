@@ -284,7 +284,7 @@
 
 ### send-model-calls-through-one-path
 
-<!-- esoi-base: name=7a8d75aa approach=2319f83d purpose=057147f6 description=7d5174ac out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=ac965803 parameters=b3b2b662 inputs=9b480ac8 outputs=5df9d02d effects=a05c2e34 usage_notes=ddc1f6ee application_question=e13c4d1e problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 milestones_sentence=fc38b265 -->
+<!-- esoi-base: name=7a8d75aa approach=2319f83d purpose=057147f6 description=7d5174ac out_of_scope=a046bb64 measures_of_success=d384a7b6 milestones=ac965803 parameters=b3b2b662 inputs=9b480ac8 outputs=5df9d02d effects=a05c2e34 usage_notes=ddc1f6ee application_question=86e6c7eb problem_ids=cf1e61bb ideal_ids=7eb5f03d metric_ids=10771f41 implementations=a7d79fd4 interface_name=af86f66e selected=a7d79fd4 authoritative_metric_id=10771f41 milestones_sentence=fc38b265 -->
 
 > Chosen now: [Model Plumbing](model_plumbing/SPECS.md#model_plumbing) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -316,7 +316,7 @@
 
 **Usage notes:** `hubofhubs.run("send-model-calls-through-one-path", {"prompt": ..., "tier": "cheap"})` asks the model measured best for the tier.
 
-**Application question:** What do you want to ask a model, and how much may the answer cost?
+**Application question:** How capable must the model be, and how much may a call cost?
 
 **Problem ids:**
 - [hprob-every-part-picks-its-own-model](model_plumbing/SPECS.md#hprob-every-part-picks-its-own-model) (Every part picks its own model)
@@ -344,7 +344,7 @@
 
 ### bring-in-public-science
 
-<!-- esoi-base: name=19b24091 approach=8aa8aa2d purpose=a6bf1286 description=28f7a0ae out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=55690bea inputs=60b7be3d outputs=463739f8 effects=fb11fbc5 usage_notes=0519a890 application_question=5c7247a0 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df milestones_sentence=4f1186c4 -->
+<!-- esoi-base: name=19b24091 approach=8aa8aa2d purpose=a6bf1286 description=28f7a0ae out_of_scope=cc937b67 measures_of_success=380a139b milestones=b83bbfd3 parameters=55690bea inputs=60b7be3d outputs=463739f8 effects=fb11fbc5 usage_notes=0519a890 application_question=f8db8e01 problem_ids=6b4c44d7 ideal_ids=38294d4e metric_ids=b2f5c9df implementations=a3be24c5 interface_name=47244438 selected=c46651c2 authoritative_metric_id=b2f5c9df milestones_sentence=4f1186c4 -->
 
 > Chosen now: [OpenAlex Semantic Search](science/SPECS.md#bring-in-public-scienceopenalex_semantic) (it is the one selected and the metric determines it best, 52 of 150 cases).
 
@@ -396,7 +396,7 @@
 
 **Usage notes:** Pass a query and read the hits of the returned observation, each with a link a reader can check.
 
-**Application question:** What question do you want public science to answer, and how recent must it be?
+**Application question:** Must the research be new, or does older research do?
 
 **Problem ids:**
 - [HP2](../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -428,7 +428,7 @@
 
 ### use-the-best-tool-of-each-category
 
-<!-- esoi-base: name=d2cac205 approach=338914a7 purpose=981546b9 description=167ebe91 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=13d9c4d0 parameters=903ea500 inputs=eae6bdf2 outputs=d6f1a6a0 effects=a05c2e34 usage_notes=393f3f14 application_question=d46d55de problem_ids=c79e5a6b ideal_ids=dccfc1db metric_ids=36dc7984 implementations=f9d35d43 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 milestones_sentence=c8220c5a -->
+<!-- esoi-base: name=d2cac205 approach=338914a7 purpose=981546b9 description=167ebe91 out_of_scope=32d5774b measures_of_success=6b06a643 milestones=13d9c4d0 parameters=903ea500 inputs=eae6bdf2 outputs=d6f1a6a0 effects=a05c2e34 usage_notes=393f3f14 problem_ids=c79e5a6b ideal_ids=dccfc1db metric_ids=36dc7984 implementations=f9d35d43 interface_name=71ef5392 selected=f9d35d43 authoritative_metric_id=dccdef10 milestones_sentence=c8220c5a -->
 
 > Chosen now: [The Tools](tools/SPECS.md#tools) (it is the one selected).
 
@@ -460,8 +460,6 @@
 
 **Usage notes:** `hubofhubs.run("use-the-best-tool-of-each-category", {"category": "search-the-web", "request": "latest Rust version"})` uses the tool of a category, refusing one the authority does not allow.
 
-**Application question:** What do you want done with a tool, and what is the AI allowed to reach?
-
 **Problem ids:**
 - [hprob-each-product-wires-its-own-tools](tools/SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
 - [hprob-the-outside-is-wired-into-each-part-by-hand](#hprob-the-outside-is-wired-into-each-part-by-hand) (The outside is wired into each part by hand)
@@ -489,7 +487,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

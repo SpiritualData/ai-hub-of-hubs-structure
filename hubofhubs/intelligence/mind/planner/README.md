@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Break the request into pieces, each with the sub-goal it must meet and one worker category, and plan again only the pieces that failed when the goal was unmet; the arms differ in how they read the request (by its words, or by a model), not in what they return.
 
-**Application question:** What do you want done, and what must the plan achieve?
-
 **Out of scope:** Doing a piece (Delegation hands it on), and setting the target of the request (Metric Translation).
 
 - **Problems:**
@@ -44,8 +42,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 
 **Approach:** Read from the last attempt's results which pieces were refused, failed or fell short of their sub-goal, tell the Planner those and why, and plan only them again.
-
-**Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 

@@ -10,7 +10,7 @@ Part of [Consciousness](../README.md)
 
 **Approach:** Take a risk signal with its severity and reason, decide per person, and let feedback move the thresholds. For a finished piece of work, small independent structured checks (Decision Check, a pick between done and person) judge the output against its brief, the person's standing answers and the asks already made, each quoting evidence code finds in its slice; one call words the question. No keyword, marker line or placeholder decides it.
 
-**Application question:** What would you want to be asked about before the AI goes ahead, and what may carry on while it waits for you?
+**Application question:** How risky may a step be before you want to be asked?
 
 **Out of scope:** Raising the risk signal (the Nervous System does that) and learning the person's thresholds from feedback (Feedback Learning does that) and the order and batch of the asks it decides to make (Prioritization does that).
 

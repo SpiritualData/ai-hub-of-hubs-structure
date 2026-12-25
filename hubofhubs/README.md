@@ -10,8 +10,6 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
 
 **Approach:** Admit every outside tool, model and source through a narrow interface, and keep in use the one that measures best on the same tasks.
 
-**Application question:** What do you need from outside the system, and what may be done there on your behalf?
-
 **Out of scope:** What the system itself keeps (its own data and its records), and what a particular system declares as its own.
 
 - **Problems:**
@@ -50,8 +48,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Run each request through one declared flow of the parts, and check what the whole says it did against the record of what it did.
 
-**Application question:** What is your request, and who is it for?
-
 **Out of scope:** How any part does its own work.
 
 - **Problems:**
@@ -89,8 +85,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Take what a system declares as its own (where its data lives, where its requests arrive, which integrations it depends on, which operations it practices) and keep what a run needs in order to act there.
 
-**Application question:** Where does your system keep its data, where do its requests arrive, and what can it already do?
-
 **Out of scope:** Reading or changing a system's data, and choosing what a request needs from it.
 
 - **Problems:**
@@ -126,8 +120,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Hold each request to a measure, plan and answer it from only what bears on it, and keep in view what matters beyond the request.
 
-**Application question:** What do you want answered or done, and what should be taken as already known?
-
 **Out of scope:** Where a system's data lives, what lies outside the system, and what the person a request is for would want.
 
 - **Problems:**
@@ -162,8 +154,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Purpose:** Keep the system aligned with the humans and policies it works for.
 
 **Approach:** Resolve who is represented before work starts, ask them only what they would want to be asked, and let their feedback change what the system does.
-
-**Application question:** Who does the system work for, and what have they said about the work?
 
 **Out of scope:** Noticing that a step is risky, judging a piece of work, and keeping what the system remembers.
 

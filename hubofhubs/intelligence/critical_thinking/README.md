@@ -117,7 +117,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Score what a person gave for one item against that item's own rules, from categorical answers weighted in code into a 0 to 100 score, and call it sufficient at a line fixed from labelled cases, never by hand.
 
-**Application question:** Which items need their context judged, and what makes a value enough for each?
+**Application question:** How sure must you be before what is known counts as enough?
 
 **Out of scope:** Asking the person (Elicit does that, using this verdict), deciding what the interface's items are (the solution's interface does that), writing the scorer's field rules (the consumer's), and judging whether a goal was met (Goal Completion does that).
 
@@ -141,7 +141,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Run the checks in parallel, accept where they agree, decide a disagreement from quoted evidence or abstain, repair only the failing part, and learn the mistakes found.
 
-**Application question:** What decision is being checked, what are its options, and how many checks is it worth?
+**Application question:** How many independent checks is your decision worth?
 
 **Out of scope:** Judging a reply against a person's quality profile (Response Quality does that), whether the goal was met (Goal Completion does that), producing the draft, and the consumer's evidence, prompts and records of mistakes (the consumer supplies them).
 
@@ -196,8 +196,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Find the specification and field a change names, write it through the structure's own writer as the author it came from, and say what changed or why it was refused.
 
-**Application question:** What change do you want made to your specifications, and what subject do they belong to?
-
 **Out of scope:** Choosing the metric for a request (Metric Translation does that), proposing edits from feedback (Feedback Learning does that) and deciding whether anyone is asked first (Judgment Calls does that).
 
 - **Problems:**
@@ -239,7 +237,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
   - **[Every prompt is a solution](../../world/model_plumbing/SPECS.md#hideal-every-prompt-is-a-solution):** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
   - **[Sureness kept with the answer](SPECS.md#hideal-sureness-kept-with-the-answer):** An answer is kept with how sure the person is of it, on the one scale ESOI defines.
 - **Uses:** [Form a prompt from its solution](../../world/model_plumbing/solution_prompts/README.md)
-- **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
+- **Used by:** [Carry an ask to a person and the answer back](../../consciousness/asks_and_answers/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("read-how-sure-a-person-is-from-their-words", {'words': 'probably Lisbon'})`
 - **Selected implementation:** **[Formed Prompt](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-wordsformed_prompt):** The prompt is formed from this solution's own row by the core, with the words given and the level asked.
 - **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (7 of 7 cases), 2026-12-21
@@ -254,8 +252,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 **Purpose:** Check that the goal was met, and that unasked iteration stops when it should.
 
 **Approach:** Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it.
-
-**Application question:** What goal are you working toward, and what must the outcome show for it to count as met?
 
 **Out of scope:** Judging how good the response is (Response Quality does that) and making the change (the tools do that).
 
@@ -283,8 +279,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Turn a statement of success into what would show it: for a request, a goal record with a metric, a target and a budget under its parent's; for a milestone, the tier of the metric that would show it met and a target time its containing milestone allows.
 
-**Application question:** What do you want to achieve, and what larger target does it serve, if any?
-
 **Out of scope:** Creating the specs (ESOI Application does that), keeping the objectives (Objectives does that) and checking the result (Goal Completion does that).
 
 - **Problems:**
@@ -310,8 +304,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Decide each metric's state from its record fields, read a stale or unmeasured metric through the reader its source names, and add one intermediate child metric, checked by independent views to track the parent's done test, when the parent moves only through a person.
 
-**Application question:** What milestone do you want kept measurable, and where can its numbers be read from?
-
 **Out of scope:** Choosing a request's metric (Metric Translation does that), writing the records (ESOI Application does that), checking a decision (Decision Check does that) and doing the work the metric counts (the consumer's work step does that).
 
 - **Problems:**
@@ -335,8 +327,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Read what a person's own sources already hold before any problem is argued for, keep each real signal with its time and source, and name the problem that the leftover signals show.
 
-**Application question:** What has happened that shows what is in the way?
-
 **Out of scope:** Reaching into the sources (the consumer hands the items over, already limited to what the person may see), deciding the set of problems or their significance (the owner does), and writing a specification.
 
 - **Problems:**
@@ -359,7 +349,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Approach:** Judge each criterion on its own stated scale with a reason, from the perspective asked for, and report one weighted score with who judged.
 
-**Application question:** What do you want judged, what makes it good, and whose view should the judge take?
+**Application question:** What must every answer meet, and should the judge know who wrote it?
 
 **Out of scope:** Deciding what the criteria should be, and whether a goal was met.
 
@@ -388,8 +378,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 **Purpose:** Make every relevant solution judge a request against its own records, at every level of the hierarchy, so durable memory and expertise are never skipped.
 
 **Approach:** Run one pass per relevant solution in parallel on its generated prompt, climb the scopes above one level at a time until a scope finds no effect on how its children combine, ask each dependent whether what it relies on still holds, and cap depth and calls without ever cutting a relevant solution's own pass.
-
-**Application question:** What request do you want weighed by every solution it touches, and how many calls may that take?
 
 **Out of scope:** Choosing which solutions are relevant and forming their prompts (Relevant Solutions and the Subconscious do that), turning findings into the goal's target (Metric Translation does that), checking the work (Goal Completion does that) and writing records (ESOI Application does that).
 
@@ -422,8 +410,6 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 **Purpose:** Give a person grounded clarity in a conversation by building the reply on the structure of their intent, and stay out of the way when a turn needs none.
 
 **Approach:** Take the move the turn calls for and the records held, show each part from the records first and from the caller's draft for what is missing, never state a metric value the records do not hold, and offer at most one batch of ensure-one additions for the missing pieces.
-
-**Application question:** What are you trying to get clear on, and what solutions of your own should the reply build on?
 
 **Out of scope:** Classifying the turn into a move (the planner does that), writing the reply (the Response Writer does that), applying an accepted offer (ESOI Application does that) and finding which solutions a request concerns (Relevant Solutions does that).
 

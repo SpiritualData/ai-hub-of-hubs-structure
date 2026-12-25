@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Write the reply from the results of the delegated pieces to the profile's criteria, saying plainly what a step could not do, and nothing a result did not hold.
 
-**Application question:** Who will read the answer, and how should it sound to them?
-
 **Out of scope:** Judging the response against the quality profile (Response Quality does that) and deciding what to say (the Planner and workers do that).
 
 - **Problems:**

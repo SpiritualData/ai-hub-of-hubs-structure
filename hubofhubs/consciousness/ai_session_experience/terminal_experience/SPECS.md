@@ -136,7 +136,7 @@
 
 ### run-an-ai-session-in-a-terminal
 
-<!-- esoi-base: name=b08f30ab approach=52cfa1c4 purpose=663aad09 description=295d049f out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=9ff9e30c tags=abf43603 parameters=a8f93df7 inputs=f291e573 outputs=6b4d79e6 effects=d1110731 usage_notes=acbec03f application_question=f1c29872 problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 milestones_sentence=6002d784 -->
+<!-- esoi-base: name=b08f30ab approach=52cfa1c4 purpose=663aad09 description=295d049f out_of_scope=d35ae674 measures_of_success=34a2f4be milestones=51a05417 knowledge=9ff9e30c tags=abf43603 parameters=a8f93df7 inputs=f291e573 outputs=6b4d79e6 effects=d1110731 usage_notes=acbec03f problem_ids=7273fa69 ideal_ids=5c801805 metric_ids=c60011b9 implementations=86a7edb6 interface_name=f4b46bd9 selected=44870eed authoritative_metric_id=23f51ec3 milestones_sentence=6002d784 -->
 
 > Chosen now: [Opencode Client Session (the stock opencode terminal draws the hub over its o...](#run-an-ai-session-in-a-terminalopencode_client_session) (it is the one selected). [Textual Session (full-screen terminal)](#run-an-ai-session-in-a-terminaltextual_session) is a challenger at free.
 
@@ -186,8 +186,6 @@
 
 **Usage notes:** Contract: hubofhubs/consciousness/ai_session_experience/session_events.py. The command: hubofhubs/consciousness/ai_session_experience/terminal_experience/work.py (`ahohs work`, bare `ahohs`). Demo with no model: python -m hubofhubs.consciousness.ai_session_experience.terminal_experience.live --demo loop. Requirements and research: docs/explanation/working-with-the-ai-while-it-works.md.
 
-**Application question:** What do you want the AI to work on, and what earlier session, if any, should it pick back up?
-
 **Problem ids:**
 - [hprob-the-hub-runs-one-input-at-a-time-from-a-command-line](#hprob-the-hub-runs-one-input-at-a-time-from-a-command-line) (The hub runs one input per command)
 - [hprob-the-same-update-is-shown-twice-while-the-ai-works](#hprob-the-same-update-is-shown-twice-while-the-ai-works) (The same update is shown twice while the AI works)
@@ -219,6 +217,8 @@
 **Authoritative metric id:** [metric-terminal-presentation](#metric-for-run-an-ai-session-in-a-terminal-terminal-presentation)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Application question:** text` to fill one): Application question.
 
 ## Implementations
 

@@ -10,8 +10,6 @@ Part of [The Subconscious](../README.md)
 
 **Approach:** Cut the corpus Internal Context returns into units, rank the units for the request and return the best within a token budget, or nothing when the request needs no context; every arm answers the same call and is scored on one balanced number.
 
-**Application question:** What are you trying to find, where should it look, and how much text can be read?
-
 **Out of scope:** Formatting the picked text (the renderer where the picks are used does that) and offering what is not asked for (Intuition does that).
 
 - **Problems:**

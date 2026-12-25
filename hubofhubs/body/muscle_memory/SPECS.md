@@ -60,7 +60,7 @@
 
 ### answer-requests-with-practiced-operations
 
-<!-- esoi-base: name=0cd845e7 approach=5262d3fb purpose=5f1278a4 description=8c53385b out_of_scope=c83c78cf measures_of_success=3dec642a milestones=b53bf459 knowledge=70f88f4c parameters=87dfc250 inputs=d57fefd8 outputs=444e732e effects=68036020 usage_notes=11c39f3d application_question=f61633ca problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d milestones_sentence=c230b2a6 -->
+<!-- esoi-base: name=0cd845e7 approach=5262d3fb purpose=5f1278a4 description=8c53385b out_of_scope=c83c78cf measures_of_success=3dec642a milestones=b53bf459 knowledge=70f88f4c parameters=87dfc250 inputs=d57fefd8 outputs=444e732e effects=68036020 usage_notes=11c39f3d application_question=3247c824 problem_ids=842bc664 ideal_ids=d93225f8 metric_ids=ae3ec99d implementations=6faa9cab interface_name=1767e417 selected=be1437e0 authoritative_metric_id=ae3ec99d milestones_sentence=c230b2a6 -->
 
 > Chosen now: [Declared Operations by Wording](#answer-requests-with-practiced-operationsdeclared_operations) (it is the one selected and it leads the metric, 20 of 20 cases).
 
@@ -113,7 +113,7 @@
 
 **Usage notes:** A system declares for each operation: example requests, steps, the reply (a sentence filled from the results, the result itself, or one worded call for a narrower question), and where it applies how to correct and how to undo. With approval required for changes, a confirmed change is held and shown with its values, which the person may edit before it runs. The record of each direct action lets a later message or a form correct or undo it. An operation with no declared undo is shown as not undoable.
 
-**Application question:** What requests does your system get every day, and what does it already do for each?
+**Application question:** Should a change happen at once, or wait for your yes?
 
 **Problem ids:**
 - [hprob-common-request-replanned-each-time](#hprob-common-request-replanned-each-time) (A common request is planned from scratch each time)

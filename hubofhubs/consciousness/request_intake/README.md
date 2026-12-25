@@ -10,8 +10,6 @@ Part of [Consciousness](../README.md)
 
 **Approach:** For each source Body declares, pull the waiting requests once, attach each to the person it is from, and hand them to the flow.
 
-**Application question:** Where do people make requests to your system, and whose requests do you want read?
-
 **Out of scope:** Where requests come from (Body's Intake Sources define the adapters), answering them (the flow does that) and what each person is allowed (Representatives do that).
 
 - **Problems:**

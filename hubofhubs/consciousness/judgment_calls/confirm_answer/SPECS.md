@@ -8,7 +8,7 @@
 
 ### confirm-or-proceed-on-an-ai-answer
 
-<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=7a8d99ec out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a knowledge=208a4725 parameters=4fdaef7d inputs=d323fabc outputs=7b3ab990 effects=3128e51e usage_notes=8456ff95 application_question=51270faf operator=207acaf8 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 -->
+<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=7a8d99ec out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a knowledge=208a4725 parameters=4fdaef7d inputs=d323fabc outputs=7b3ab990 effects=3128e51e usage_notes=8456ff95 operator=207acaf8 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 -->
 
 > Chosen now: [Expected Loss Against One Interruption](#confirm-or-proceed-on-an-ai-answerexpected_loss) (it is the one selected and the metric determines it best, 480 of 480 cases).
 
@@ -50,8 +50,6 @@
 
 **Usage notes:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", {"answer": {"value": "weekly", "sure": 0.75}, "dependents": [{"id": "send", "harm": "lasting"}]})`. A prompt that asks for a certainty uses the one wording in `stated.py` (SURE_RULE), because the table holds for that wording. The harm levels are stated in `judging.py`.
 
-**Application question:** What would a wrong answer do through each step that uses it: nothing, a rerun, something you notice, something lasting, or something nobody can undo?
-
 **Operator:** judgment calls (automation)
 
 **Problem ids:**
@@ -76,7 +74,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ## Implementations
 

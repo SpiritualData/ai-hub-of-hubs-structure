@@ -8,7 +8,7 @@
 
 ### read-files-within-a-folder
 
-<!-- esoi-base: name=fc6c7233 approach=1113c411 purpose=ae7880f7 description=29f0c03a out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=9f6618aa outputs=5121628f effects=f6c56c02 usage_notes=453b3f91 application_question=e4ead3a3 problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 milestones_sentence=a43a464f -->
+<!-- esoi-base: name=fc6c7233 approach=1113c411 purpose=ae7880f7 description=29f0c03a out_of_scope=47d73d32 measures_of_success=ae7880f7 milestones=02b4af19 parameters=903ea500 inputs=9f6618aa outputs=5121628f effects=f6c56c02 usage_notes=453b3f91 problem_ids=38f6a005 ideal_ids=f52f1be1 metric_ids=ad368e95 implementations=4f13e637 interface_name=ce36a9ab selected=4f13e637 authoritative_metric_id=ad368e95 milestones_sentence=a43a464f -->
 
 > Chosen now: [Folder Reader](#read-files-within-a-folderfolder_reader) (it is the one selected).
 
@@ -43,8 +43,6 @@
 
 **Usage notes:** `hubofhubs.run("read-files-within-a-folder", {"root": ".", "paths": []})` reads the text files of a folder.
 
-**Application question:** What folder should be read, and what kinds of files in it?
-
 **Problem ids:**
 - [hprob-each-product-wires-its-own-tools](../SPECS.md#hprob-each-product-wires-its-own-tools) (Every product wires its own tools)
 
@@ -65,7 +63,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

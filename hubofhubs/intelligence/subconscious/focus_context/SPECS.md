@@ -60,7 +60,7 @@
 
 ### start-from-the-persons-focus
 
-<!-- esoi-base: name=e5ea6702 approach=d13207e6 purpose=44c8ba2d description=62983b20 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=7a18c15c parameters=dddeac5e inputs=909dfc3c outputs=4b9ea594 effects=8e74f5b4 usage_notes=55179008 application_question=1a81039b problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d milestones_sentence=59c63e58 -->
+<!-- esoi-base: name=e5ea6702 approach=d13207e6 purpose=44c8ba2d description=62983b20 out_of_scope=ca624493 measures_of_success=7684afd3 milestones=7a18c15c parameters=dddeac5e inputs=909dfc3c outputs=4b9ea594 effects=8e74f5b4 usage_notes=55179008 problem_ids=8aba1ba8 ideal_ids=5d7a92dd metric_ids=8d0ff26d implementations=952f9dbb interface_name=4c348edc selected=f3461977 authoritative_metric_id=8d0ff26d milestones_sentence=59c63e58 -->
 
 > Chosen now: [Candidates Ranked by Words, Relevance Judged by the Fast Tier](#start-from-the-persons-focusllm_judged_focus_context) (it is the one selected). [Window and Status First, Rare Words, Then Representatives](#start-from-the-persons-focusranked_window_focus_context) is a challenger at free.
 
@@ -103,8 +103,6 @@
 
 **Usage notes:** `ahohs work` reads the person's context file (`--context FILE`, `AHOHS_CONTEXT`, else `~/.config/ahohs/context.toml`; no file, no change) and wraps its harness so every run starts from the notes of the focus. The file's keys are documented in `hubofhubs/intelligence/subconscious/focus_context/settings.py`. A consumer passes `context_provider` (a function from a focus to notes) to the work command.
 
-**Application question:** What are you focused on, and what notes of yours may be read for it?
-
 **Problem ids:**
 - [hprob-work-starts-without-the-persons-own-context](#hprob-work-starts-without-the-persons-own-context) (Work starts without the person's own context)
 
@@ -129,7 +127,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

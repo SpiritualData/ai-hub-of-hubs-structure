@@ -10,8 +10,6 @@ Part of [The Subconscious](../README.md)
 
 **Approach:** Rank the records the request matches in the records' own specification index, carry each match to the solution it belongs to or links to, and add each solution's chain of parents and its dependents.
 
-**Application question:** What are you asking about, and where are your specification records?
-
 **Out of scope:** Forming each solution's prompt and picking its knowledge (the Subconscious composition does that with Cards From Files and Context Retriever), judging the request against a solution (Solution Passes does that) and ranking cards for an answer (Context Retriever does that).
 
 - **Problems:**
@@ -20,7 +18,7 @@ Part of [The Subconscious](../README.md)
 - **Ideals:**
   - **[Each solution considered on its own records](../../critical_thinking/SPECS.md#hideal-each-solution-considered-on-its-own-records):** Every relevant solution, every scope above it that the change affects and every solution relying on it gets its own consideration, reading its own records first.
 - **Uses:** [Send model calls through one path](../../../world/SPECS.md#send-model-calls-through-one-path)
-- **Used by:** [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
+- **Used by:** [Carry an ask to a person and the answer back](../../../consciousness/asks_and_answers/README.md), [Prepare information for the Mind](../../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
 - **Selected implementation:** **[Records Index](SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.

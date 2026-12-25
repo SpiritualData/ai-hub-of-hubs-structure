@@ -8,7 +8,7 @@
 
 ### remember-across-requests
 
-<!-- esoi-base: name=9d63afdd approach=93c499cc purpose=9ea085b9 description=145c3095 out_of_scope=3a42d115 measures_of_success=264e4666 milestones=71685177 parameters=895a76a3 inputs=1f33f664 outputs=8f80c6e0 effects=3aafb16b usage_notes=2667c2aa application_question=9c3d5630 problem_ids=4422a169 ideal_ids=f55d5af5 metric_ids=f9cd03fd implementations=87adf60f interface_name=0425a012 selected=b6edea32 authoritative_metric_id=f9cd03fd milestones_sentence=3a15554a -->
+<!-- esoi-base: name=9d63afdd approach=93c499cc purpose=9ea085b9 description=145c3095 out_of_scope=3a42d115 measures_of_success=264e4666 milestones=71685177 parameters=895a76a3 inputs=1f33f664 outputs=8f80c6e0 effects=3aafb16b usage_notes=2667c2aa problem_ids=4422a169 ideal_ids=f55d5af5 metric_ids=f9cd03fd implementations=87adf60f interface_name=0425a012 selected=b6edea32 authoritative_metric_id=f9cd03fd milestones_sentence=3a15554a -->
 
 > Chosen now: [File Recall](#remember-across-requestsfile_recall) (it is the one selected and the metric determines it best, 24 of 25 cases).
 
@@ -49,8 +49,6 @@
 
 **Usage notes:** `hubofhubs.run("remember-across-requests", {"query": "rust release", "person": ""})` recalls; the consumer calls `retain` after a request with what is worth keeping. In a person's words it is asked for as: remind me what we decided or said before, what happened last time, recall an earlier conversation or note; and it is what a graph or memory product that keeps knowledge across sessions competes to be.
 
-**Application question:** What do you want the AI to remember or recall, and who may see it?
-
 **Problem ids:**
 - [hprob-long-view-lost-between-requests](../SPECS.md#hprob-long-view-lost-between-requests) (Long view lost between requests)
 - [hprob-a-representative-forgets-its-own-past](../../../consciousness/SPECS.md#hprob-a-representative-forgets-its-own-past) (A representative forgets its own past)
@@ -75,7 +73,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question.
 
 ## Implementations
 

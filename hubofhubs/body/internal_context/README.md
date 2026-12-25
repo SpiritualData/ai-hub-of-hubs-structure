@@ -10,8 +10,6 @@ Part of [The Body](../README.md)
 
 **Approach:** Offer one declaration for each internal source, read it through the tool the declaration names, and keep what is read as cards; keep run records in a separate run store.
 
-**Application question:** What do you want to look up in your system's own data, and does each source belong to the system or to a person?
-
 **Out of scope:** Reading or writing files and operations (World tools do that), retaining or recalling memories (Long-Term Memory does that), choosing the context a request needs (Subconscious does that) and proposing cards from files (Cards From Files does that).
 
 - **Problems:**

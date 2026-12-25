@@ -10,8 +10,6 @@ Part of [Consciousness](../README.md)
 
 **Approach:** Recognise a mistake in what a person says, changes or does next, find the specification that allowed it, and propose what would have prevented it, in words that carry nothing private.
 
-**Application question:** What did the AI do that you corrected or were unhappy with, and what did you say, change or do next?
-
 **Out of scope:** Applying the edit (ESOI Application does that), deciding the profile the person prefers (Representatives own it) and the thresholds for asking (Judgment Calls owns them).
 
 - **Problems:**

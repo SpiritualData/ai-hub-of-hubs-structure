@@ -8,7 +8,7 @@
 
 ### ask-the-question-that-matters-most
 
-<!-- esoi-base: name=4aade1d7 approach=5bb0a591 purpose=541c205c description=5cfc1156 out_of_scope=f77903d1 measures_of_success=6e435788 milestones=02d46279 parameters=903ea500 inputs=8a4a0398 outputs=b49a8eba effects=690cfc19 usage_notes=32863d0a application_question=6446a1a7 operator=207acaf8 problem_ids=7b3557c9 ideal_ids=3aff17f8 metric_ids=36e8c239 implementations=d583e1e1 interface_name=4e98b89b selected=b2287daf authoritative_metric_id=36e8c239 milestones_sentence=91e704e4 -->
+<!-- esoi-base: name=4aade1d7 approach=5bb0a591 purpose=541c205c description=5cfc1156 out_of_scope=f77903d1 measures_of_success=6e435788 milestones=02d46279 parameters=903ea500 inputs=8a4a0398 outputs=b49a8eba effects=690cfc19 usage_notes=32863d0a operator=207acaf8 problem_ids=7b3557c9 ideal_ids=3aff17f8 metric_ids=36e8c239 implementations=d583e1e1 interface_name=4e98b89b selected=b2287daf authoritative_metric_id=36e8c239 milestones_sentence=91e704e4 -->
 
 > Chosen now: [Worth Less the Interruption](#ask-the-question-that-matters-mostworth_less_the_interruption) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
@@ -48,8 +48,6 @@
 
 **Usage notes:** `hubofhubs.run("ask-the-question-that-matters-most", {"questions": [...], "history": {}, "now": "2026-01-05T09:00:00+00:00"})`. The caller words the question and saves the answer where it belongs; this only says which one.
 
-**Application question:** What do you want to be asked about first, and how much asking is too much?
-
 **Operator:** judgment calls (automation)
 
 **Problem ids:**
@@ -75,7 +73,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

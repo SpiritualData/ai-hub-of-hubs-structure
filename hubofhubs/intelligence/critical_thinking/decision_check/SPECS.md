@@ -110,7 +110,7 @@
 
 ### check-a-decision-with-independent-views
 
-<!-- esoi-base: name=7abacb59 approach=8b08ce90 purpose=ffa4071f description=84a4beaa out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=889bf57d parameters=6a4635f5 inputs=3fde01dd outputs=7b9a66b2 effects=93b2a80b usage_notes=da529661 application_question=14996fb2 problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 milestones_sentence=8c3d29a0 -->
+<!-- esoi-base: name=7abacb59 approach=8b08ce90 purpose=ffa4071f description=84a4beaa out_of_scope=b9a5e2cb measures_of_success=90063a6e milestones=5b47b758 knowledge=889bf57d parameters=6a4635f5 inputs=3fde01dd outputs=7b9a66b2 effects=93b2a80b usage_notes=da529661 application_question=aef0c439 problem_ids=ea527d48 ideal_ids=e2433e86 metric_ids=f944b553 implementations=614c100e interface_name=2567b941 selected=1c1ec38a authoritative_metric_id=f944b553 milestones_sentence=8c3d29a0 -->
 
 > Chosen now: [Independent Views, Adjudicated on Disagreement](#check-a-decision-with-independent-viewsagreement_check) (it is the one selected and the metric determines it best, 33 of 37 cases).
 
@@ -159,7 +159,7 @@
 
 **Usage notes:** `hubofhubs.run("check-a-decision-with-independent-views", {"draft": ..., "binding": {...}})`. The learning loop (`Mistake`, `MistakeLog`, `distill`, `LineBook`, `adopt`, `retire`) is imported from hubofhubs.api and run offline by the consumer on its own records; its lines go back in through `binding.known`.
 
-**Application question:** What decision is being checked, what are its options, and how many checks is it worth?
+**Application question:** How many independent checks is your decision worth?
 
 **Problem ids:**
 - [hprob-cheap-model-decisions-unreliable](#hprob-cheap-model-decisions-unreliable) (Cheap model decisions are unreliable)

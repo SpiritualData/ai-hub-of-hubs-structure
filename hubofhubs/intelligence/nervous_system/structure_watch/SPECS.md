@@ -60,7 +60,7 @@
 
 ### watch-the-structure
 
-<!-- esoi-base: name=905f4035 approach=9cbc9d1c purpose=fb80afd6 description=424ba1ac out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90119692 inputs=a9a8390e outputs=14a5f2f5 effects=52f5d7c7 usage_notes=6728c39f application_question=179f2cf6 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 milestones_sentence=b48a756e -->
+<!-- esoi-base: name=905f4035 approach=9cbc9d1c purpose=fb80afd6 description=424ba1ac out_of_scope=82be6545 measures_of_success=4ba7a0fc milestones=63bcd973 parameters=90119692 inputs=a9a8390e outputs=14a5f2f5 effects=52f5d7c7 usage_notes=6728c39f application_question=758c33c6 problem_ids=ed6b81e0 ideal_ids=fa8f596d metric_ids=ee682384 implementations=22987cfb interface_name=e4f8bc3d selected=7278bb53 authoritative_metric_id=ee682384 milestones_sentence=b48a756e -->
 
 > Chosen now: [Best Tier Call](#watch-the-structurebest_tier_call) (it is the one selected and it leads the metric, 18 of 18 cases).
 
@@ -108,7 +108,7 @@
 
 **Usage notes:** Justification against siblings: the Nervous System's consent gate reads one step by rule for a risk to do now, a different definition of best (risky steps stopped) from structure that needs attention (planted problems raised, clean ones silent); Proactivity decides when; Metric Upkeep keeps one milestone's metrics measurable and acts; ESOI Application applies a given edit. None looks over the structure for what to attend to first. A run-step risk and a structural risk have different metrics, so this is a solution of its own under the Nervous System.
 
-**Application question:** What structure should be watched for trouble, and how many things should it raise at once?
+**Application question:** How many troubles do you want raised at once?
 
 **Problem ids:**
 - [hprob-structure-built-on-before-it-is-attended-to](#hprob-structure-built-on-before-it-is-attended-to) (Work is built on structure that needs attention)

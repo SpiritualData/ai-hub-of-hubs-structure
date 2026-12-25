@@ -10,8 +10,6 @@ Part of [Decide when to ask a person](../README.md)
 
 **Approach:** Look at all the answers of a path together, ask the costliest few at once, leave what can be put right for the end, and ask less about what this person has kept before.
 
-**Application question:** How often may one piece of work stop you, and how many questions may it ask at once?
-
 **Out of scope:** What one answer is worth asking about, carrying the question to the person, and the order of asks from different work.
 
 **Normally carried out by:** judgment calls (automation)

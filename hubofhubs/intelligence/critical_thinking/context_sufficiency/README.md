@@ -10,7 +10,7 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Score what a person gave for one item against that item's own rules, from categorical answers weighted in code into a 0 to 100 score, and call it sufficient at a line fixed from labelled cases, never by hand.
 
-**Application question:** Which items need their context judged, and what makes a value enough for each?
+**Application question:** How sure must you be before what is known counts as enough?
 
 **Out of scope:** Asking the person (Elicit does that, using this verdict), deciding what the interface's items are (the solution's interface does that), writing the scorer's field rules (the consumer's), and judging whether a goal was met (Goal Completion does that).
 

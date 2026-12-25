@@ -39,7 +39,7 @@
 
 ### operate-connected-systems
 
-<!-- esoi-base: name=03dbee08 approach=1bbafed2 purpose=b60cf88a description=c03a9f76 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=6c7331ae inputs=3d2b316c outputs=3169f579 effects=5fcff6cc usage_notes=58d6c530 application_question=11d9bf58 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a milestones_sentence=2789a435 -->
+<!-- esoi-base: name=03dbee08 approach=1bbafed2 purpose=b60cf88a description=c03a9f76 out_of_scope=f9c7dd0a measures_of_success=07865934 milestones=58e82455 tags=51262688 parameters=6c7331ae inputs=3d2b316c outputs=3169f579 effects=5fcff6cc usage_notes=58d6c530 problem_ids=43a90f2f ideal_ids=218dc476 metric_ids=d1d4915a implementations=65715ea9 interface_name=d9382d5d authoritative_metric_id=d1d4915a milestones_sentence=2789a435 -->
 
 > Chosen now: [One-Call MCP Write](#operate-connected-systemsmcp_operations) (it is the one selected).
 
@@ -82,8 +82,6 @@
 
 **Usage notes:** Call hubofhubs.run('operate-connected-systems', {'goal': ..., 'brief': ...}); the model or writer the arm needs is a constructor argument the consumer provides.
 
-**Application question:** What should be changed in your connected system, and how will you know it was?
-
 **Problem ids:**
 - [hprob-each-system-operation-is-wired-by-hand](#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)
 - [HP2](../../../SPECS.md#hp2) (Parts not compared on the job at hand)
@@ -105,11 +103,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Selected.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Application question, Selected.
 
 ### read-from-a-connected-source
 
-<!-- esoi-base: name=abfdf61e approach=6da85b05 purpose=419ea7c5 description=865c6938 out_of_scope=83e47551 measures_of_success=3bc8f942 milestones=d085cf52 tags=51262688 parameters=4df89364 inputs=766ba46f outputs=0f1876bc effects=2852daab usage_notes=adb56897 application_question=9043c0ce problem_ids=1b140d9f ideal_ids=218dc476 metric_ids=c32010bf implementations=afcade5e interface_name=e848439e selected=3d7db37d authoritative_metric_id=c32010bf milestones_sentence=d4e711e2 -->
+<!-- esoi-base: name=abfdf61e approach=6da85b05 purpose=419ea7c5 description=865c6938 out_of_scope=83e47551 measures_of_success=3bc8f942 milestones=d085cf52 tags=51262688 parameters=4df89364 inputs=766ba46f outputs=0f1876bc effects=2852daab usage_notes=adb56897 application_question=6d8aa9e2 problem_ids=1b140d9f ideal_ids=218dc476 metric_ids=c32010bf implementations=afcade5e interface_name=e848439e selected=3d7db37d authoritative_metric_id=c32010bf milestones_sentence=d4e711e2 -->
 
 > Chosen now: [Local File Tree Reader](#read-from-a-connected-sourcefiles) (it is the one selected).
 
@@ -141,7 +139,7 @@
 
 **Usage notes:** Call hubofhubs.run('read-from-a-connected-source', ...) or build the arm with its settings and credentials; a consumer merges several sources with its own composite.
 
-**Application question:** Which of your connected systems may your assistant read, and with whose access?
+**Application question:** With whose access may your assistant read?
 
 **Problem ids:**
 - [hprob-each-system-operation-is-wired-by-hand](#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)
@@ -174,7 +172,7 @@
 
 ### write-through-mcp
 
-<!-- esoi-base: name=1bf63a2c approach=3f8c61e5 purpose=35a767eb description=e28ebe2b out_of_scope=58d9eda7 measures_of_success=b56ec19c milestones=9fc7012d knowledge=03e938eb parameters=866ca0f6 inputs=7ad16908 outputs=10f962cc effects=a392e512 usage_notes=f92219c3 application_question=e70f87a0 problem_ids=7eeb2140 ideal_ids=218dc476 metric_ids=dca4eb78 implementations=10182ab8 interface_name=215d282c selected=10182ab8 authoritative_metric_id=dca4eb78 milestones_sentence=88605323 -->
+<!-- esoi-base: name=1bf63a2c approach=3f8c61e5 purpose=35a767eb description=e28ebe2b out_of_scope=58d9eda7 measures_of_success=b56ec19c milestones=9fc7012d knowledge=03e938eb parameters=866ca0f6 inputs=7ad16908 outputs=10f962cc effects=a392e512 usage_notes=f92219c3 application_question=605cd0b1 problem_ids=7eeb2140 ideal_ids=218dc476 metric_ids=dca4eb78 implementations=10182ab8 interface_name=215d282c selected=10182ab8 authoritative_metric_id=dca4eb78 milestones_sentence=88605323 -->
 
 > Chosen now: [MCP Operation Writer](#write-through-mcpmcp) (it is the one selected).
 
@@ -208,7 +206,7 @@
 
 **Usage notes:** List writable operations first, pick at most one, and escalate when refused or failed. Keep the write allowlist narrower than the read one.
 
-**Application question:** What change do you want made on your connected tool, and what changes may it make at all?
+**Application question:** What changes may the AI make with your connected tool?
 
 **Problem ids:**
 - [hprob-each-system-operation-is-wired-by-hand](#hprob-each-system-operation-is-wired-by-hand) (System operations wired by hand)

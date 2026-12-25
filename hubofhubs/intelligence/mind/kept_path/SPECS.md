@@ -8,7 +8,7 @@
 
 ### continue-a-path-from-kept-outputs
 
-<!-- esoi-base: name=87509ae7 approach=382580a1 purpose=eb55b73e description=62ccf9d0 out_of_scope=6bb07060 measures_of_success=ba384b6d milestones=4194de4f parameters=e42e5af1 inputs=19ee3666 outputs=a4f11b54 effects=584ab4e1 usage_notes=b118988d application_question=76efd8a2 problem_ids=f99a83e7 ideal_ids=46e2df23 metric_ids=65eca3df implementations=fbe2c0c4 interface_name=43cca7c0 selected=eefda1ad authoritative_metric_id=65eca3df milestones_sentence=b70b14cf -->
+<!-- esoi-base: name=87509ae7 approach=382580a1 purpose=eb55b73e description=62ccf9d0 out_of_scope=6bb07060 measures_of_success=ba384b6d milestones=4194de4f parameters=e42e5af1 inputs=19ee3666 outputs=a4f11b54 effects=584ab4e1 usage_notes=b118988d problem_ids=f99a83e7 ideal_ids=46e2df23 metric_ids=65eca3df implementations=fbe2c0c4 interface_name=43cca7c0 selected=eefda1ad authoritative_metric_id=65eca3df milestones_sentence=b70b14cf -->
 
 > Chosen now: [Outputs Kept by What Fed Them](#continue-a-path-from-kept-outputskept_by_digest) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -53,8 +53,6 @@
 
 **Usage notes:** `hubofhubs.api.KeptByDigest(FolderKept(folder)).carry_on("trip", steps)`, then the same call with `answers`. A step's `version` names the code, prompt and model that make its output (`esoi.runtime.reuse_outputs.reuse.version_of`). A write that failed before changing anything raises `NothingHappened`; any other error is taken as unknown. `KeptAsk` keeps single model calls on a path the same way.
 
-**Application question:** Which steps change something outside, and for each: can it look whether it already happened, be changed, or be taken back?
-
 **Problem ids:**
 - [hprob-a-retry-forgets-what-already-worked](../SPECS.md#hprob-a-retry-forgets-what-already-worked) (A retry forgets what already worked)
 
@@ -76,7 +74,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

@@ -10,8 +10,6 @@ Part of [The Higher Mind](../README.md)
 
 **Approach:** Read each objective's done-standard (its criteria), roll progress up from goals to their parents, and place a request under the live objective whose own words it shares most.
 
-**Application question:** What are you working toward over many requests, and what shows each step is met?
-
 **Out of scope:** Turning a request into a metric (Metric Translation does that) nudging the Planner (Guidance does that) and deciding which milestones matter most to the person (Prioritization does that).
 
 - **Problems:**

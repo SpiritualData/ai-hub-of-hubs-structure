@@ -10,8 +10,6 @@ Part of [Provide local file context](../README.md)
 
 **Approach:** Group the files that belong together, describe each group, and report which cards an edit has made stale.
 
-**Application question:** What folder do you want turned into cards, and what files in it should be read?
-
 **Out of scope:** Keeping the cards (Card Store does that) and reading or writing files in general (Read Files and File Editing do that).
 
 - **Problems:**

@@ -10,7 +10,7 @@ Part of [Model Plumbing](../README.md)
 
 **Approach:** Keep arms with current public numbers, a list price and a published speed that reach the tier's anchored minimums (the held default's scores less a tolerance; tier_metrics.csv over registry/tier_public_scores.csv and tier_prices.csv), then score cost and speed with a small capability bonus; a missing number means not eligible; an arm at an effort the caller does not apply is not eligible; best uses capability alone.
 
-**Application question:** What model accounts and credits do you have, and how good must each tier of work be?
+**Application question:** How good must each kind of work be?
 
 **Out of scope:** Calling the model (the Vendor Model Caller does that) and the wording of the question (each part does that).
 

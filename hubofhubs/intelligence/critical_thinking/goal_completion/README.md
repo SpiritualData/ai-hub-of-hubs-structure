@@ -10,8 +10,6 @@ Part of [Critical Thinking](../README.md)
 
 **Approach:** Compare the outcome of a goal with its done-standard, reading the outcome's own structured facts (its coverage, its errors, its refusals) before any prose, and say met or not with a reason; given the history of the iterations so far, say continue, stop (met), stop (good enough, with what is left), stop (not worth it) or ask, so that the hub iterates only while the expected gain toward the next milestone is worth its cost and always within what the person stated and the policy that bounds it.
 
-**Application question:** What goal are you working toward, and what must the outcome show for it to count as met?
-
 **Out of scope:** Judging how good the response is (Response Quality does that) and making the change (the tools do that).
 
 - **Problems:**

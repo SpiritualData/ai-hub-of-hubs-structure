@@ -81,7 +81,7 @@
 
 ### provide-local-file-context
 
-<!-- esoi-base: name=e3753824 approach=408fdbda purpose=b6efa194 description=038ef96a out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=b6afafa3 knowledge=a8671876 tags=f0e4caf3 parameters=6d4e0e29 inputs=3fa079cc outputs=3cfba608 effects=f6c56c02 usage_notes=678f6499 application_question=c5270392 problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 milestones_sentence=642bc85e -->
+<!-- esoi-base: name=e3753824 approach=408fdbda purpose=b6efa194 description=038ef96a out_of_scope=f6b70327 measures_of_success=f0f15d76 milestones=b6afafa3 knowledge=a8671876 tags=f0e4caf3 parameters=6d4e0e29 inputs=3fa079cc outputs=3cfba608 effects=f6c56c02 usage_notes=678f6499 problem_ids=f3a7aadf ideal_ids=b2746e11 metric_ids=5b5f4630 implementations=730d725c interface_name=c6b86126 selected=730d725c authoritative_metric_id=5b5f4630 milestones_sentence=642bc85e -->
 
 > Chosen now: [Folder View and Card Builder, Called as They are Selected](#provide-local-file-contextcomposition) (it is the one selected).
 
@@ -119,8 +119,6 @@
 
 **Usage notes:** `hubofhubs.run("provide-local-file-context", {"goal": "...", "root": "."})` returns the files to show first and the folders left out; `build` proposes cards. The Subconscious calls it with a working folder.
 
-**Application question:** What work are you doing, and where do its files sit?
-
 **Problem ids:**
 - [hprob-local-files-are-not-yet-context](#hprob-local-files-are-not-yet-context) (Local files are not yet context)
 
@@ -140,6 +138,8 @@
 **Authoritative metric id:** [metric-local-file-context](#metric-for-provide-local-file-context)
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
+
+> Not filled in (add a line such as `**Application question:** text` to fill one): Application question.
 
 ## Implementations
 

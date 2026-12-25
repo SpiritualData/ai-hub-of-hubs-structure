@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Keep each step's output under everything that fed it and each write under a claim made before it, so a path that stops goes on from there and a changed answer runs only what rests on it.
 
-**Application question:** Which steps change something outside, and for each: can it look whether it already happened, be changed, or be taken back?
-
 **Out of scope:** What the steps are and what they do, which answers to confirm, and showing the questions.
 
 - **Problems:**

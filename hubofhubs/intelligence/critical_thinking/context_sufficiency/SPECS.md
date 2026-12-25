@@ -8,7 +8,7 @@
 
 ### judge-whether-context-is-sufficient
 
-<!-- esoi-base: name=33890ebb approach=29956388 purpose=cb1ea19d description=390e7802 out_of_scope=f90b7fcf measures_of_success=afd0b88f milestones=57f3f144 knowledge=642bcfc8 parameters=e91e88c7 inputs=81eaec02 outputs=ba7f16a1 effects=903ea500 usage_notes=c6e4948e application_question=7e63ea49 problem_ids=c2af4f5d ideal_ids=bdf35c56 metric_ids=1bd905b6 implementations=f42ae46c interface_name=3dfa2929 selected=f42ae46c authoritative_metric_id=1bd905b6 milestones_sentence=4e44d41f -->
+<!-- esoi-base: name=33890ebb approach=29956388 purpose=cb1ea19d description=390e7802 out_of_scope=f90b7fcf measures_of_success=afd0b88f milestones=57f3f144 knowledge=642bcfc8 parameters=e91e88c7 inputs=81eaec02 outputs=ba7f16a1 effects=903ea500 usage_notes=c6e4948e application_question=b89380f3 problem_ids=c2af4f5d ideal_ids=bdf35c56 metric_ids=1bd905b6 implementations=f42ae46c interface_name=3dfa2929 selected=f42ae46c authoritative_metric_id=1bd905b6 milestones_sentence=4e44d41f -->
 
 > Chosen now: [Scored Against a Line](#judge-whether-context-is-sufficientscored_against_a_line) (it is the one selected).
 
@@ -43,7 +43,7 @@
 
 **Usage notes:** Construct with the consumer's scorers by item name and a line; pass `judge` as the `sufficient` check of Elicit (`elicit`, `elicit_together`). A consumer measures its own scorers on its labelled data and fixes the line from those cases with `line_from_cases`; the hub fixes none. Justification against siblings: Elicit decides what is still to ask, Goal Completion judges that a goal was met, Decision Check checks a draft decision with independent views; none says whether a value given for an item is enough.
 
-**Application question:** Which items need their context judged, and what makes a value enough for each?
+**Application question:** How sure must you be before what is known counts as enough?
 
 **Problem ids:**
 - [hprob-thin-context-taken-as-enough](../SPECS.md#hprob-thin-context-taken-as-enough) (Thin context taken as enough)

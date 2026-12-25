@@ -10,8 +10,6 @@ Part of [The Mind](../README.md)
 
 **Approach:** Merge what was prepared, what the world brought and the instructions chosen for the request within a token budget into one labelled view, each line naming where it came from; picking information stays with the Subconscious.
 
-**Application question:** What are you asking, and where should its background be gathered from?
-
 **Out of scope:** Finding or preparing the information, which is the Subconscious and the World.
 
 - **Problems:**

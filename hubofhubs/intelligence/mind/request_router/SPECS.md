@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=b6ce87c2 approach=e81c99f1 purpose=9e28e3e1 description=4e01832e out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f application_question=06a526e6 problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
+<!-- esoi-base: name=b6ce87c2 approach=e81c99f1 purpose=9e28e3e1 description=4e01832e out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
 
 > Chosen now: [One Cheap Classifier Call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 
@@ -99,8 +99,6 @@
 
 **Usage notes:** `hubofhubs.run("route-a-request", {"request": ...})` returns the route and reason. The selected arm is the classifier (one cheap model call); a consumer whose planner already reports drafts and unclear requests can choose `plan_derived` instead and make no extra call.
 
-**Application question:** What are you asking the system for, in your own words?
-
 **Problem ids:**
 - [hprob-request-route-decided-in-many-places](#hprob-request-route-decided-in-many-places) (The route of a request is decided in many places)
 
@@ -125,7 +123,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

@@ -8,7 +8,7 @@
 
 ### limit-confirmations-along-a-path
 
-<!-- esoi-base: name=03b27c17 approach=d24270b7 purpose=a3bc0cfd description=b998e556 out_of_scope=dabd653a measures_of_success=b7874383 milestones=139b1472 parameters=03433164 inputs=c996b116 outputs=a1bf8300 effects=690cfc19 usage_notes=7b5e7d58 application_question=4c0cf07a operator=207acaf8 problem_ids=02bf2e9a ideal_ids=3ae861cb metric_ids=6df15b27 implementations=e6a02ffd interface_name=28945302 selected=b2e4e685 authoritative_metric_id=6df15b27 milestones_sentence=fc20f140 -->
+<!-- esoi-base: name=03b27c17 approach=d24270b7 purpose=a3bc0cfd description=b998e556 out_of_scope=dabd653a measures_of_success=b7874383 milestones=139b1472 parameters=03433164 inputs=c996b116 outputs=a1bf8300 effects=690cfc19 usage_notes=7b5e7d58 operator=207acaf8 problem_ids=02bf2e9a ideal_ids=3ae861cb metric_ids=6df15b27 implementations=e6a02ffd interface_name=28945302 selected=b2e4e685 authoritative_metric_id=6df15b27 milestones_sentence=fc20f140 -->
 
 > Chosen now: [One Batch and a Record of Each Person](#limit-confirmations-along-a-pathbatched_and_learned) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
@@ -48,8 +48,6 @@
 
 **Usage notes:** `hubofhubs.run("limit-confirmations-along-a-path", {"pending": [...], "history": {}, "interruptions": 0})`. Continue a path from kept outputs calls it on every run and keeps the history in the same store.
 
-**Application question:** How often may one piece of work stop you, and how many questions may it ask at once?
-
 **Operator:** judgment calls (automation)
 
 **Problem ids:**
@@ -75,7 +73,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

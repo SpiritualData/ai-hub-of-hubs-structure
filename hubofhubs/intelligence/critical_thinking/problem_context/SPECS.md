@@ -8,7 +8,7 @@
 
 ### gather-context-for-problems
 
-<!-- esoi-base: name=0d4fdb4c approach=98687717 purpose=ea215b26 description=c2d9b570 out_of_scope=0b5a8346 measures_of_success=e2468632 milestones=925f875a knowledge=44404d12 parameters=45d66f58 inputs=3a8d89fc outputs=b9cd84ff effects=97364f87 usage_notes=e939b560 application_question=b6e7e1e3 problem_ids=3a947d5e ideal_ids=6ade79c5 metric_ids=f64c2a2b implementations=8988da18 interface_name=c0acc218 selected=b2bf2765 authoritative_metric_id=f64c2a2b milestones_sentence=49d9b656 -->
+<!-- esoi-base: name=0d4fdb4c approach=98687717 purpose=ea215b26 description=c2d9b570 out_of_scope=0b5a8346 measures_of_success=e2468632 milestones=925f875a knowledge=44404d12 parameters=45d66f58 inputs=3a8d89fc outputs=b9cd84ff effects=97364f87 usage_notes=e939b560 problem_ids=3a947d5e ideal_ids=6ade79c5 metric_ids=f64c2a2b implementations=8988da18 interface_name=c0acc218 selected=b2bf2765 authoritative_metric_id=f64c2a2b milestones_sentence=49d9b656 -->
 
 > Chosen now: [Signals First](#gather-context-for-problemssignals_first) (it is the one selected and the metric determines it best, 20 of 20 cases).
 
@@ -58,8 +58,6 @@
 
 **Usage notes:** Call it when an intent's problems are first decided, and again when its owner reviews them or much has happened since. Write a kept signal into the problem's context as the person whose words they are. When `unread` is true, say that nothing could be read, never that nothing was found. Use the fast tier. Justification against siblings: Give the AI a system's internal context finds what helps answer a request, Learn from feedback turns a correction into a lesson, and Watch the structure notices gaps in what is written; none of them asks what happened that shows a problem is present.
 
-**Application question:** What has happened that shows what is in the way?
-
 **Problem ids:**
 - [hprob-problems-named-without-looking](../SPECS.md#hprob-problems-named-without-looking) (Problems named without looking)
 
@@ -81,7 +79,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question.
 
 ## Implementations
 

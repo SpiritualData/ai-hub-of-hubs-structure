@@ -10,8 +10,6 @@ Part of [The Self](../README.md)
 
 **Approach:** State each part's role as data the part and the Assembler can read, and compare what a part does with the role it states.
 
-**Application question:** What part of the system do you want to understand the role of?
-
 **Out of scope:** Building the parts, and deciding which arm of a part is best.
 
 - **Problems:**

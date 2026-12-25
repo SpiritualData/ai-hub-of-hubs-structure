@@ -10,7 +10,7 @@ Part of [The Tools](../README.md)
 
 **Approach:** Run each command in its own process group with a timeout that ends the group, merge and clip its output, refuse the few commands that must never run unattended, and where a sandbox is available let the system enforce the folder boundary.
 
-**Application question:** What command should run, in what folder, and for how long at most?
+**Application question:** What may a command see, and where may it write?
 
 **Out of scope:** Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
 

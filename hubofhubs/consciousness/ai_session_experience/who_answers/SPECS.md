@@ -60,7 +60,7 @@
 
 ### choose-who-answers-a-pending-input
 
-<!-- esoi-base: name=4ba19b64 approach=1e552999 purpose=839cac15 description=c7ed2ada out_of_scope=3bd57838 measures_of_success=c6239f64 milestones=465ba3e7 parameters=903ea500 inputs=fd0df6aa outputs=d2a6b8e9 effects=b71d2d9e usage_notes=17e36ce4 application_question=665e6b73 problem_ids=e9a3a624 ideal_ids=550ce523 metric_ids=b61c65c2 implementations=444e810e interface_name=fbb2d84c selected=3514e222 authoritative_metric_id=b61c65c2 milestones_sentence=c824a3ce -->
+<!-- esoi-base: name=4ba19b64 approach=1e552999 purpose=839cac15 description=c7ed2ada out_of_scope=3bd57838 measures_of_success=c6239f64 milestones=465ba3e7 parameters=903ea500 inputs=fd0df6aa outputs=d2a6b8e9 effects=b71d2d9e usage_notes=17e36ce4 problem_ids=e9a3a624 ideal_ids=550ce523 metric_ids=b61c65c2 implementations=444e810e interface_name=fbb2d84c selected=3514e222 authoritative_metric_id=b61c65c2 milestones_sentence=c824a3ce -->
 
 > Chosen now: [By What Only a Person Holds](#choose-who-answers-a-pending-inputby_what_only_a_person_holds) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
@@ -99,8 +99,6 @@
 
 **Usage notes:** `hubofhubs.run("choose-who-answers-a-pending-input", {"pending": {"name": "dollar cap per call", "kind": "money"}})` returns who answers and how. `ConsciousnessComposition.who_answers(pending, person)` passes the standing answers the person's Representative holds. The caller states what it knows of the input from the solution's own declaration (a parameter with a stated default, the alternatives it names); what only a person holds is `money`, `credential`, `verdict`, `reflection` and `policy`.
 
-**Application question:** Which of these decisions are yours alone, and which may your AI representative settle and tell you afterwards?
-
 **Problem ids:**
 - [hprob-a-person-is-asked-what-an-ai-could-answer](#hprob-a-person-is-asked-what-an-ai-could-answer) (A person is asked what an AI could answer)
 
@@ -123,7 +121,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

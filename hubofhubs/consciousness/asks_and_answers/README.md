@@ -10,8 +10,6 @@ Part of [Consciousness](../README.md)
 
 **Approach:** Fetch what a person should decide next from its source, give it as a neutral ask whose buttons carry only a choice id, and apply the pressed button once from the source's own record, never from the button or the request text.
 
-**Application question:** Where do the decisions a person owes come from, and in which surface does the person see and answer them?
-
 **Out of scope:** Ordering the asks (Prioritization does that), deciding whether anyone is asked at all (Judgment Calls does that), taking in what a person asks of the system (Request Intake does that), drawing the ask in a terminal or a frontend (AI Session Experience does that), changing the system's own specifications from feedback (ESOI Application does that) and mapping an ask to a consumer's own request or notification type (the consumer does that).
 
 - **Problems:**
