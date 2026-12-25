@@ -12,10 +12,11 @@ step is given the same record and adds to it:
 ``view`` is the one rendering of the record. A step that plans, writes or judges is given it whole. Standard library and the hub only."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass, replace
 from typing import Any, List, Mapping, Optional, Sequence, Tuple
 
-from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, WAITING, Receipt
+from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, UNKNOWN, WAITING, Receipt
 
 #: What a finding is about. ``truth``: it says something the record does not hold, or that contradicts it. ``request``: something asked for, or said by the person, is not honoured.
 #: ``form``: length, tone or layout. Any difference in the first two outweighs every difference in form.
@@ -25,13 +26,17 @@ FINDINGS = (TRUTH, REQUEST, FORM)
 
 @dataclass(frozen=True)
 class Asked:
-    """A request as it came in. ``conversation`` is what was said before it, oldest first, each with ``by`` and ``text``. ``attachments`` are only the ones that arrived."""
+    """A request as it came in. ``conversation`` is what was said before it, oldest first, each with ``by`` and ``text``. ``attachments`` are only the ones that arrived.
+    ``shared``: others read this conversation too. ``only_talk``: the person asked that nothing is changed for now."""
     words: str
     person: str = ""
     subject: str = ""                                        # what it is about in the system's own terms, when that is known
     conversation: Tuple[Mapping[str, Any], ...] = ()
     attachments: Tuple[Mapping[str, Any], ...] = ()
     now: str = ""
+    added: Tuple[Mapping[str, Any], ...] = ()                # what the person said while the work ran, each with ``by`` and ``text``
+    shared: bool = False
+    only_talk: bool = False
 
 
 @dataclass(frozen=True)
@@ -60,15 +65,44 @@ class Version:
         return (0 if self.checked else 1, serious, len(self.findings) - serious)
 
 
-@dataclass
+@dataclass(frozen=True)
 class RequestRecord:
-    """What is known, done and said for one request. Steps add to it; nothing in it is replaced."""
+    """What is known, done and said for one request. A step makes a new record with something added; nothing in it is replaced."""
     asked: Asked
     meaning: str = ""
-    receipts: List[Receipt] = field(default_factory=list)
-    versions: List[Version] = field(default_factory=list)
+    receipts: Tuple[Receipt, ...] = ()
+    versions: Tuple[Version, ...] = ()
+
+    # ---- what the steps add ---------------------------------------------------------------------------------------------------------------------------------------------------
+
+    def heard(self, turns: Sequence[Mapping[str, Any]]) -> RequestRecord:
+        """With what the person said while the work ran."""
+        return replace(self, asked=replace(self.asked, added=self.asked.added + tuple(turns))) if turns else self
+
+    def meant(self, meaning: str) -> RequestRecord:
+        """With what the words seem to mean, as last understood."""
+        return replace(self, meaning=meaning) if meaning else self
+
+    def received(self, receipts: Sequence[Receipt]) -> RequestRecord:
+        """With what became of the calls just made."""
+        return replace(self, receipts=self.receipts + tuple(receipts)) if receipts else self
+
+    def version(self, text: str, findings: Optional[Sequence[Finding]] = None) -> RequestRecord:
+        """With one more version of the reply. ``findings`` None means that nothing has checked it yet."""
+        return replace(self, versions=self.versions + (Version(text, tuple(findings or ()), findings is not None),))
 
     # ---- what the steps ask of it ---------------------------------------------------------------------------------------------------------------------------------------------
+
+    def said_by_person(self, words: str) -> bool:
+        """Whether the person used these words in this request, or earlier in the conversation."""
+        own = [self.asked.words] + [str(turn.get("text") or "") for turn in self.asked.added]
+        own += [str(turn.get("text") or "") for turn in self.asked.conversation if self.asked.person and turn.get("by") == self.asked.person]
+        wanted = plain_words(words)
+        return bool(wanted) and any(f" {wanted} " in f" {plain_words(text)} " for text in own)
+
+    def settled_change(self, operation: str, inputs: Mapping[str, Any]) -> bool:
+        """Whether this change was already sent, also when nobody knows whether it happened."""
+        return any(r.operation == operation and r.effect != READS and dict(r.inputs) == dict(inputs) and r.state not in (REFUSED, FAILED) for r in self.receipts)
 
     def changed(self) -> List[Receipt]:
         """What the reply has to account for: every change made, already true, waiting for a yes or handed on."""
@@ -76,7 +110,7 @@ class RequestRecord:
 
     def not_done(self) -> List[Receipt]:
         """Changes that were tried and did not happen, and for which no later call of the same operation succeeded."""
-        return [r for i, r in enumerate(self.receipts) if r.effect != READS and r.state in (REFUSED, FAILED) and not self.succeeded_after(i)]
+        return [r for i, r in enumerate(self.receipts) if r.effect != READS and r.state in (REFUSED, FAILED, UNKNOWN) and not self.succeeded_after(i)]
 
     def not_read(self) -> List[Receipt]:
         """Reads that could not be made, or gave only a part, and that no later read made good. A reply may not say "there is none" while one of these stands."""
@@ -85,12 +119,6 @@ class RequestRecord:
     def succeeded_after(self, index: int) -> bool:
         tried = self.receipts[index]
         return any(r.operation == tried.operation and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in self.receipts[index + 1:])
-
-    def add_version(self, text: str, findings: Optional[Sequence[Finding]] = None) -> Version:
-        """Keep a version of the reply. ``findings`` None means nothing has checked it yet."""
-        version = Version(text, tuple(findings or ()), findings is not None)
-        self.versions.append(version)
-        return version
 
     def reply(self) -> Optional[Version]:
         """The version to send: the one with the least against it, and the earlier of two that are equal, since a rewrite has to earn its place."""
@@ -101,6 +129,8 @@ class RequestRecord:
     def view(self) -> str:
         """The record as text, whole. It is not cut here: a caller that has to stay within a size reads less, or asks for less, and says so in a receipt."""
         parts = ["THE PERSON'S WORDS\n" + self.asked.words]
+        if self.asked.added:
+            parts.append("SAID SINCE\n" + "\n".join(str(turn.get("text") or "") for turn in self.asked.added))
         if self.meaning:
             parts.append("WHAT IT SEEMS TO MEAN (a reading of the words above, which decide)\n" + self.meaning)
         if self.asked.conversation:
@@ -110,6 +140,11 @@ class RequestRecord:
         if self.asked.now:
             parts.append("NOW\n" + self.asked.now)
         return "\n\n".join(parts)
+
+
+def plain_words(text: str) -> str:
+    """The words alone, in lower case, so that a comma or a curly quote does not make them different ones."""
+    return " ".join(re.findall(r"\w+", text.lower()))
 
 
 def told(receipt: Receipt) -> str:

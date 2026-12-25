@@ -1,0 +1,223 @@
+"""The flow of one request, from the person's words to the reply. ``respond_to_request`` shows the whole order. It calls no model itself: deciding, writing and checking are ``Parts``.
+
+Everything the AI can do for a request is an operation of the connected system: reading a record, searching the web, making a change, applying a solution, comparing what to do next,
+handing work to another worker. So there is one kind of step and one door every step goes through (``DOOR``), and each rule about what may happen is stated there, once."""
+from __future__ import annotations
+
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field, replace
+from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
+
+from hubofhubs.body.hands.system_operations.interface import SystemOperating
+from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
+from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
+
+STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
+
+
+@dataclass(frozen=True)
+class Step:
+    """One operation to carry out. ``words`` are the person's own words that ask for it, copied exactly: a change needs them."""
+    operation: str
+    inputs: Mapping[str, Any] = field(default_factory=dict)
+    words: str = ""
+
+
+@dataclass(frozen=True)
+class Decision:
+    """What to do next for a request. No steps means the reply can be written. ``settled`` means that nothing more has to be decided when these steps succeed.
+    ``reply``: the reply itself, when whoever decided can already give it. It is checked like any other."""
+    steps: Tuple[Step, ...] = ()
+    meaning: str = ""
+    settled: bool = False
+    reply: str = ""
+
+
+@dataclass(frozen=True)
+class Parts:
+    """What the flow calls. Each is a solution whose implementations compete, handed in already chosen."""
+    decide: Callable[[RequestRecord, Sequence[Operation]], Decision]
+    write: Callable[[RequestRecord], str]
+    check: Callable[[RequestRecord, str], Sequence[Finding]]
+
+
+@dataclass(frozen=True)
+class Limits:
+    """How far one request may go. What a limit leaves undone is a receipt, so the reply can say it."""
+    rounds: int = 15
+    seconds: float = 90.0
+    steps_at_once: int = 8
+    rewrites: int = 1
+
+
+@dataclass(frozen=True)
+class Response:
+    """The reply, everything it rests on, and why the work ended early when it did."""
+    text: str
+    record: RequestRecord
+    stopped: str = ""
+
+
+class Host(Protocol):
+    """The surface the person is on while the request runs."""
+
+    def tell(self, steps: Sequence[Step], receipts: Sequence[Receipt]) -> None: ...      # before the steps with no receipts, after them with all
+    def stopped(self) -> bool: ...
+    def said_since(self) -> Sequence[Mapping[str, Any]]: ...                              # what the person added while this ran, each with ``by`` and ``text``
+
+
+class QuietHost:
+    """A host that shows nothing and adds nothing."""
+
+    def tell(self, steps: Sequence[Step], receipts: Sequence[Receipt]) -> None: ...
+
+    def stopped(self) -> bool:
+        return False
+
+    def said_since(self) -> Sequence[Mapping[str, Any]]:
+        return ()
+
+
+# ---- the flow ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limits: Limits = Limits(), host: Host = QuietHost()) -> Response:
+    """Answer one request: decide, carry out, and decide again on what came back, until the reply can be written; then write it and check it."""
+    until = time.monotonic() + limits.seconds
+    record = RequestRecord(asked)
+    operations = tuple(system.offered(asked.words, asked.person, asked.subject))
+    stopped = ""
+    for _ in range(limits.rounds):
+        record = record.heard(host.said_since())
+        decision = parts.decide(record, operations)
+        record = record.meant(decision.meaning)
+        if not decision.steps:
+            break
+        record = carry_out(decision.steps, record, operations, system, limits, host)
+        stopped = why_stop(host, until)
+        if stopped or (decision.settled and all_succeeded(record, len(decision.steps))):
+            break
+    else:
+        stopped = OUT_OF_ROUNDS
+    if stopped == STOPPED_BY_PERSON:
+        return Response("", record, stopped)
+    record = write_reply(record, parts, limits, decision.reply or what_receipts_say(record, decision))
+    return Response(record.reply().text, record, stopped)
+
+
+def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "") -> RequestRecord:
+    """The record with its reply: the one that is ready, else a written one, checked, and written again where something is wrong with it."""
+    for text in [ready] * bool(ready) + [""] * (limits.rewrites + (not ready)):
+        text = text or parts.write(record)
+        record = record.version(text, tuple(parts.check(record, text)))
+        if not record.versions[-1].findings:
+            break
+    return record
+
+
+def why_stop(host: Host, until: float) -> str:
+    """Why no further step is taken, empty while there is no reason."""
+    if host.stopped():
+        return STOPPED_BY_PERSON
+    return OUT_OF_TIME if time.monotonic() > until else ""
+
+
+def all_succeeded(record: RequestRecord, count: int) -> bool:
+    """Whether the last ``count`` steps all did what they were for, wholly."""
+    return all(r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in record.receipts[-count:])
+
+
+def what_receipts_say(record: RequestRecord, decision: Decision) -> str:
+    """The reply made of the receipts alone, when changes were all that was asked and all of them went as asked. Empty otherwise: what a read gave needs an answer, not a report."""
+    if not decision.settled or not all_succeeded(record, len(record.receipts)) or any(r.effect == READS for r in record.receipts):
+        return ""
+    return " ".join(r.said or r.why for r in record.receipts)
+
+
+# ---- carrying out ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence[Operation], system: SystemOperating, limits: Limits, host: Host) -> RequestRecord:
+    """The record with a receipt for every step: reads together, then changes one after the other, each seeing what the ones before it did."""
+    known = {operation.name: operation for operation in operations}
+    host.tell(steps, ())
+    now, later = steps[:limits.steps_at_once], steps[limits.steps_at_once:]
+    reads = [step for step in now if step.operation in known and known[step.operation].effect == READS]
+    before = len(record.receipts)
+    if reads:
+        with ThreadPoolExecutor(max_workers=len(reads)) as pool:
+            record = record.received(tuple(pool.map(lambda step: through_the_door(step, record, known, system), reads)))
+    for step in now:
+        if step not in reads:
+            record = record.received((through_the_door(step, record, known, system),))
+    record = record.received(tuple(Receipt(step.operation, REFUSED, effect_of(step, known), why=f"only {limits.steps_at_once} steps are taken at once; ask for it again") for step in later))
+    host.tell(steps, record.receipts[before:])
+    return record
+
+
+def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Operation], system: SystemOperating) -> Receipt:
+    """Carry out one step, or the receipt that says which rule kept it from being carried out."""
+    for rule in DOOR:
+        refused = rule(step, record, known)
+        if refused is not None:
+            return refused
+    effect = effect_of(step, known)
+    try:
+        receipt = system.carry_out(step.operation, step.inputs, record.asked.person, record.asked.subject)
+    except Exception as error:      # noqa: BLE001  the system promises a receipt; without one nobody knows what happened, and the reply has to say so
+        state, why = (FAILED, "it could not be read") if effect == READS else (UNKNOWN, "it was sent, and nobody knows whether it happened")
+        receipt = Receipt(step.operation, state, effect, why=f"{why} ({type(error).__name__})")
+    return open_to_readers(replace(receipt, inputs=dict(step.inputs)), record.asked)
+
+
+def open_to_readers(receipt: Receipt, asked: Asked) -> Receipt:
+    """The receipt without what other readers of the conversation may not see, so that nothing after this step holds it. What was left out is said, not what it was."""
+    if not asked.shared or receipt.effect != READS:
+        return receipt
+    shown = tuple(passage for passage in receipt.passages if passage.open_to_all)
+    left_out = len(receipt.passages) - len(shown)
+    said = "" if left_out else receipt.said
+    return replace(receipt, passages=shown, said=said, why=f"{left_out} left out: they are private and others read this conversation" if left_out else receipt.why)
+
+
+def effect_of(step: Step, known: Mapping[str, Operation]) -> str:
+    """What a step does to the system, a read when the operation is not known."""
+    return known[step.operation].effect if step.operation in known else READS
+
+
+# ---- the door --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def is_offered(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
+    """Only an operation the system offers can be carried out, and only while it is open to this person."""
+    operation = known.get(step.operation)
+    if operation is None:
+        return Receipt(step.operation, REFUSED, why="there is no such operation")
+    return None if operation.open else Receipt(step.operation, REFUSED, operation.effect, why=operation.closed_because)
+
+
+def has_its_inputs(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
+    """An operation is not called without what it needs."""
+    missing = known[step.operation].missing(step.inputs)
+    return Receipt(step.operation, REFUSED, effect_of(step, known), missing=missing) if missing else None
+
+
+def was_asked_for(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
+    """Nothing is changed unless words of the person ask for it, and nothing at all while they want only to talk it through."""
+    effect = effect_of(step, known)
+    if effect == READS:
+        return None
+    if record.asked.only_talk:
+        return Receipt(step.operation, REFUSED, effect, why="they want to talk it through and nothing changed yet")
+    return None if record.said_by_person(step.words) else Receipt(step.operation, REFUSED, effect, why="none of their words ask for this change")
+
+
+def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
+    """The same change is not made twice for one request, also when nobody knows whether the first one happened."""
+    effect = effect_of(step, known)
+    if effect == READS or not record.settled_change(step.operation, step.inputs):
+        return None
+    return Receipt(step.operation, REFUSED, effect, why="this change was already sent for this request")
+
+
+Rule = Callable[[Step, RequestRecord, Mapping[str, Operation]], Optional[Receipt]]
+#: Every rule about what may be done for a request, in the order they are asked. A new rule is one more function here.
+DOOR: Tuple[Rule, ...] = (is_offered, has_its_inputs, was_asked_for, is_new)

@@ -11,8 +11,9 @@ READS, ADDS, CHANGES, REMOVES, HANDS_ON, SENDS, SPENDS = "reads", "adds", "chang
 EFFECTS = (READS, ADDS, CHANGES, REMOVES, HANDS_ON, SENDS, SPENDS)
 
 #: What became of one call. ``already_so``: it was asked for and was true before. ``waiting``: a person has to say yes first. ``handed_on``: another worker has it, and it is not finished.
-DONE, ALREADY_SO, WAITING, HANDED_ON, REFUSED, FAILED = "done", "already_so", "waiting", "handed_on", "refused", "failed"
-STATES = (DONE, ALREADY_SO, WAITING, HANDED_ON, REFUSED, FAILED)
+#: ``unknown``: a change was sent and nobody knows whether it happened, so it is neither reported as done nor sent again.
+DONE, ALREADY_SO, WAITING, HANDED_ON, REFUSED, FAILED, UNKNOWN = "done", "already_so", "waiting", "handed_on", "refused", "failed", "unknown"
+STATES = (DONE, ALREADY_SO, WAITING, HANDED_ON, REFUSED, FAILED, UNKNOWN)
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,7 @@ class Passage:
     about: str = ""                             # the day it is about, as far as it is stated (a day with no year stays without one)
     written_on: str = ""
     reference: str = ""                         # what opens the record
+    open_to_all: bool = False                   # whether everybody who reads the conversation may see it; the system says so, and silence means no
 
 
 @dataclass(frozen=True)
@@ -64,11 +66,12 @@ class Receipt:
     total: Optional[int] = None                 # how many there are, when known, so a part is never taken for the whole
     missing: Tuple[str, ...] = ()               # inputs the call lacked
     reference: str = ""                         # what opens the changed record, the ask or the handed-on work
+    inputs: Mapping[str, Any] = field(default_factory=dict)      # what the call was given, so the same change is recognized
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
             raise ValueError(f"{self.operation}: state {self.state!r} is not one of {', '.join(STATES)}")
-        if self.state in (REFUSED, FAILED, WAITING) and not (self.why or self.missing):
+        if self.state in (REFUSED, FAILED, WAITING, UNKNOWN) and not (self.why or self.missing):
             raise ValueError(f"{self.operation}: a call that is {self.state} says why")
         if self.effect != READS and self.state in (DONE, ALREADY_SO, HANDED_ON) and not self.said:
             raise ValueError(f"{self.operation}: a change says what is now so")

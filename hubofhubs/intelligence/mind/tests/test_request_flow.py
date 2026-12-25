@@ -1,0 +1,128 @@
+"""The flow of one request: what is asked is carried out once, only when asked for, and the reply says what became of it."""
+from hubofhubs.api import Asked, Finding, Operation, Passage, Receipt
+from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_PERSON, Decision, Limits, Parts, QuietHost, Step, respond_to_request
+
+OPERATIONS = (
+    Operation("read_plan", "The plan is read."),
+    Operation("read_notes", "The notes are read."),
+    Operation("add_item", "The item is on the list.", inputs={"required": ["title"]}, effect="adds"),
+    Operation("send_mail", "The mail is sent.", effect="sends", open=False, closed_because="no mail account is connected"),
+)
+
+
+class Shop:
+    """A connected system that remembers its calls and answers from ``answers``."""
+
+    def __init__(self, **answers):
+        self.answers, self.calls = answers, []
+
+    def offered(self, request="", person="", subject=""):
+        return OPERATIONS
+
+    def carry_out(self, name, inputs, person="", subject=""):
+        self.calls.append((name, dict(inputs)))
+        answer = self.answers.get(name)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer or (Receipt(name, "done", "adds", said=f"{inputs.get('title')} is on your list.") if name == "add_item" else Receipt(name, "done", passages=(Passage(f"from {name}"),)))
+
+
+def run(words, decisions, shop=None, written=("the reply",), findings=(), host=None, limits=Limits(), **asked):
+    """Answer ``words`` with scripted parts. Returns the response, the system and how often the writer was called."""
+    shop, decisions, written, wrote = shop or Shop(), list(decisions), list(written), []
+    found = list(findings)
+
+    def write(record):
+        wrote.append(record.view())
+        return written[min(len(wrote), len(written)) - 1]
+    parts = Parts(lambda record, operations: decisions.pop(0) if decisions else Decision(), write, lambda record, text: found.pop(0) if found else ())
+    return respond_to_request(Asked(words, person="p1", **asked), shop, parts, limits, host or QuietHost()), shop, wrote
+
+
+ADD = Step("add_item", {"title": "Oil"}, "add oil")
+
+
+def test_a_settled_change_is_told_by_its_receipt_and_costs_no_writing():
+    response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)])
+    assert response.text == "Oil is on your list." and shop.calls == [("add_item", {"title": "Oil"})] and wrote == []
+
+
+def test_a_change_nobody_asked_for_is_not_made_and_the_writer_knows():
+    response, shop, wrote = run("What is on my list?", [Decision((ADD,), settled=True)])
+    assert shop.calls == [] and "none of their words ask for this change" in wrote[0]
+
+
+def test_what_somebody_else_said_does_not_ask_for_a_change():
+    said = ({"by": "p2", "text": "add oil"},)
+    assert run("What do you think?", [Decision((ADD,))], conversation=said)[1].calls == []
+    assert run("Yes, do that", [Decision((ADD,))], conversation=({"by": "p1", "text": "maybe add oil"},))[1].calls
+
+
+def test_nothing_changes_while_they_only_want_to_talk():
+    assert run("add oil", [Decision((ADD,))], only_talk=True)[1].calls == []
+
+
+def test_a_change_is_sent_once_also_when_nobody_knows_whether_it_happened():
+    response, shop, wrote = run("add oil", [Decision((ADD,)), Decision((ADD,))], Shop(add_item=TimeoutError()))
+    assert len(shop.calls) == 1 and "nobody knows whether it happened" in wrote[0] and "already sent" in wrote[0]
+
+
+def test_what_is_closed_or_lacks_something_is_said_and_not_called():
+    response, shop, wrote = run("send a mail and add something", [Decision((Step("send_mail", {}, "send a mail"), Step("add_item", {}, "add something"), Step("fly")))])
+    assert shop.calls == []
+    assert all(words in wrote[0] for words in ("no mail account is connected", "missing: title", "there is no such operation"))
+
+
+def test_every_step_is_answered_also_those_beyond_what_is_taken_at_once():
+    response, shop, wrote = run("read it all", [Decision((Step("read_plan"), Step("read_notes"), Step("read_plan")))], limits=Limits(steps_at_once=2))
+    assert len(shop.calls) == 2 and len(response.record.receipts) == 3 and "only 2 steps are taken at once" in wrote[0]
+
+
+def test_what_was_read_reaches_the_next_decision_and_the_writer_whole():
+    seen = []
+    parts = Parts(lambda record, operations: seen.append(record) or (Decision((Step("read_notes"),)) if len(seen) == 1 else Decision()), lambda record: record.view(), lambda record, text: ())
+    long = "x" * 50_000
+    response = respond_to_request(Asked("what do my notes say?"), Shop(read_notes=Receipt("read_notes", "done", passages=(Passage(long),))), parts)
+    assert long in seen[1].view() and long in response.text
+
+
+def test_nothing_private_enters_the_record_when_others_read_the_conversation():
+    notes = Receipt("read_notes", "done", passages=(Passage("the launch is in May", open_to_all=True), Passage("my diagnosis")), said="2 notes, one on a diagnosis")
+    response, shop, wrote = run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=notes), shared=True)
+    assert "in May" in wrote[0] and "diagnosis" not in repr(response.record) and "1 left out" in repr(response.record)
+    assert "diagnosis" in run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=notes))[2][0]
+
+
+def test_a_reply_with_a_fault_is_written_again_and_the_better_one_is_sent():
+    fault = (Finding("truth", "the record holds no such date"),)
+    assert run("when?", [], written=("in June", "I don't know"), findings=[fault, ()])[0].text == "I don't know"
+    worse = fault + (Finding("request", "does not answer"),)
+    assert run("when?", [], written=("in June", "hello"), findings=[fault, worse])[0].text == "in June"
+
+
+def test_words_added_while_it_runs_are_heard_and_can_ask_for_a_change():
+    class Adding(QuietHost):
+        turns = [(), ({"by": "p1", "text": "and add oil"},)]
+
+        def said_since(self):
+            return self.turns.pop(0) if self.turns else ()
+    response, shop, wrote = run("what is on it?", [Decision((Step("read_plan"),)), Decision((ADD,))], host=Adding())
+    assert [name for name, _ in shop.calls] == ["read_plan", "add_item"] and "SAID SINCE\nand add oil" in wrote[0]
+
+
+def test_stop_ends_it_with_no_reply_and_running_out_still_gives_one():
+    class Stopped(QuietHost):
+        def stopped(self):
+            return True
+    response, shop, wrote = run("read", [Decision((Step("read_plan"),)), Decision((Step("read_notes"),))], host=Stopped())
+    assert (response.text, response.stopped, len(shop.calls), wrote) == ("", STOPPED_BY_PERSON, 1, [])
+    response, shop, wrote = run("read", [Decision((Step("read_plan"),))] * 3, limits=Limits(rounds=2))
+    assert (response.text, response.stopped) == ("the reply", OUT_OF_ROUNDS)
+
+
+def test_whoever_decides_can_give_the_reply_and_it_is_checked_like_any_other():
+    response, shop, wrote = run("what is on it?", [Decision((Step("read_plan"),)), Decision(reply="Oil.")])
+    assert response.text == "Oil." and wrote == []
+    fault = (Finding("truth", "the record says wax"),)
+    response, shop, wrote = run("what is on it?", [Decision(reply="Oil.")], written=("Wax.",), findings=[fault, ()])
+    assert response.text == "Wax." and len(wrote) == 1
