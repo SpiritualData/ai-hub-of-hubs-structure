@@ -36,6 +36,8 @@ def context_of(about: str) -> str:
 def gathered(act: Mapping[str, Any], context: str, map_ask: compare.MapAsk) -> Tuple[Option, ...]:
     """Step 1: what is held, what ESOI found, other ways and new ideas, each action once."""
     known = sources.merged((*sources.held(act), *sources.found_by_esoi(act)))
+    if act.get("closed"):
+        return known      # the caller gives the whole list: nothing is thought up beside it
     return compare.deduplicated(sources.merged((*known, *sources.invented(context, known, map_ask))), map_ask)
 
 
