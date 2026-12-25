@@ -74,6 +74,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("execute-actions-in-the-models-format", {'reply': 'READ: README.md', 'working_dir': '.'})`
 - **Selected implementation:** **[Either Format](agent_action_format/SPECS.md#execute-actions-in-the-models-formatany_format):** Takes native tool calls when the reply is a JSON list of them and the text protocol otherwise, so a harness that drives several model families reads each in the format it emits.
+- **Latest result:** Hub Text Protocol (`text_protocol`), 60% (9 of 15 cases), 2026-11-10
 - **Metric:** **[Measure implementations on real cases](agent_action_format/SPECS.md#metric-for-execute-actions-in-the-models-format):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -99,6 +100,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("run-commands-safely", {'command': 'sudo true', 'working_dir': '.'})`
 - **Selected implementation:** **[Bubblewrap Wrapper](command_execution/SPECS.md#run-commands-safelybubblewrap_wrapper):** Runs the command in a bubblewrap sandbox with the whole disk read-only, the working folder and the session scratch folder (bound at /tmp) writable, after the floor; the sandbox enforces the folder boundary so a program that opens a path itself cannot write outside.
+- **Latest result:** Bubblewrap Wrapper (`bubblewrap_wrapper`), 100% (11 of 11 cases), 2026-11-10
 - **Metric:** **[Measure implementations on real cases](command_execution/SPECS.md#metric-for-run-commands-safely):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -126,6 +128,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("operate-connected-systems", ...)`
 - **Selected implementation:** **[One-Call MCP Write](connected_system_operations/SPECS.md#operate-connected-systemsmcp_operations):** Picks at most one writable operation of an MCP server and its arguments in one model call and runs it.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-operate-connected-systems):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (build-a-world-for-a-request-to-act-on, 0.5)]
   - **Measured by:**
@@ -150,6 +153,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("read-from-a-connected-source", 'notes/README.md')`
 - **Selected implementation:** **[Local File Tree Reader](connected_system_operations/SPECS.md#read-from-a-connected-sourcefiles):** Reads and greps files under one configured root using only regular expressions and directory walking, with no shell. It resolves paths through the shared containment check, skips secret-like, binary and oversize files, and returns partial hits within a wall-clock grep budget.
+- **Latest result:** `chat_threads`, score 0.92 (19 of 21 cases), 2026-12-21
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-read-from-a-connected-source):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -173,6 +177,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("write-through-mcp", ...)`
 - **Selected implementation:** **[MCP Operation Writer](connected_system_operations/SPECS.md#write-through-mcpmcp):** Lists the allow-listed subset of a server's tools as writable operations and executes one by name through the client, refusing anything off the allowlist before the network, with alias namespacing and an audit detail on every result.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](connected_system_operations/SPECS.md#metric-for-write-through-mcp):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -205,6 +210,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("delegate-work-to-agent-sessions", ...)`
 - **Selected implementation:** `native_tool_loop_runner@provider=anthropic,tier=fast`
+- **Latest result:** `no_check`, 44% (8 of 18 cases), 2026-11-12
 - **Metric:** **[Measure implementations on real cases](delegated_agent_sessions/SPECS.md#metric-for-delegate-work-to-agent-sessions-harness-context-subagents-recursion-ranked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
@@ -265,6 +271,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("edit-files-as-asked", ...)`
 - **Selected implementation:** **[Exact String Replacement (Claude Edit Tool Format)](file_editing/SPECS.md#edit-files-as-askedstr_replace):** Lands a file edit in one model call in the shape of Claude Code's Edit tool: a list of old_string and new_string pairs, each old_string required to occur exactly once in the file, applied in-process with one retry that shows the failure. The same tool shape OpenHands' str_replace_editor and Anthropic's text editor tool (str_replace) use.
+- **Latest result:** One-Call File Edit (`fast_edit`), score 0.99 (10 of 10 cases), 2026-12-21
 - **Metric:** **[Measure implementations on real cases](file_editing/SPECS.md#metric-for-edit-files-as-asked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (resource-metering, 0.2), (public-evidence, 0.2), (when-metrics-are-run, 0.2)]
   - **Measured by:**
@@ -291,6 +298,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Give the AI a system's internal context](../../body/internal_context/README.md), [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("read-files-within-a-folder", {'root': '.', 'paths': []})`
 - **Selected implementation:** **[Folder Reader](file_reading/SPECS.md#read-files-within-a-folderfolder_reader):** Lists and reads the text files of one folder, never outside it, skipping what is not text or too large.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](file_reading/SPECS.md#metric-for-read-files-within-a-folder):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -317,6 +325,7 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 - **Used by:** [Bring in public science](../SPECS.md#bring-in-public-science), [Keep recommendations current](../learning/README.md), [Use the best tool of each category](../SPECS.md#use-the-best-tool-of-each-category)
 - **Entry call:** `hubofhubs.run("search-the-web", 'latest Rust version')`
 - **Selected implementation:** **[Claude Code Login Search](web_search/SPECS.md#search-the-webclaude_login):** Searches the web through the Claude Code login: one headless claude call allowed only the CLI's own web search tool, which returns titles, links, snippets and dates as JSON.
+- **Latest result:** SearXNG Metasearch (`searxng`), 85% (34 of 40 cases), 2026-12-21
 - **Metric:** **[Measure implementations on real cases](web_search/SPECS.md#metric-for-search-the-web):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**

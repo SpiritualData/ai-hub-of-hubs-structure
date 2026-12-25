@@ -33,7 +33,7 @@ Part of [The Tools](../README.md)
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`evaluation/file_edit_apply/impls/claude_code_edit.py`](../../../../evaluation/file_edit_apply/impls/claude_code_edit.py), [`evaluation/file_edit_apply/impls/udiff.py`](../../../../evaluation/file_edit_apply/impls/udiff.py), [`evaluation/file_edit_apply/one_call.py`](../../../../evaluation/file_edit_apply/one_call.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py) and 284 more
+- Implemented by: [`hubofhubs/world/tools/file_editing/__init__.py`](__init__.py), [`hubofhubs/world/tools/file_editing/editblock.py`](editblock.py), [`hubofhubs/world/tools/file_editing/fast_edit.py`](fast_edit.py), [`hubofhubs/world/tools/file_editing/folder_writer.py`](folder_writer.py), [`hubofhubs/world/tools/file_editing/interface.py`](interface.py), [`hubofhubs/world/tools/file_editing/str_replace_edit.py`](str_replace_edit.py), [`hubofhubs/world/tools/file_editing/str_replace_format.py`](str_replace_format.py), [`hubofhubs/world/tools/file_editing/tests/test_act_editblock.py`](tests/test_act_editblock.py) and 284 more
 
 ### Top implementations of Edit files as asked
 

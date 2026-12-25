@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Model Plumbing connect
+    accDescr: 8 solutions and 9 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Form a prompt from its solution<br/>(form-a-prompt-from-its-solution)"]
     s1["Select knowledge for a slot<br/>(select-knowledge-for-a-slot)"]
     s2["Rate a prompt solution<br/>(rate-a-prompt-solution)"]
@@ -44,6 +46,18 @@ flowchart LR
     s4 --> s3
     s5 -->|"data, selections, problems"| s0
 ```
+
+The same in words:
+
+- Form a prompt from its solution gives prompt, schema, filled to Rate a prompt solution
+- Form a prompt from its solution gives prompt, schema, filled to Write a prompt solution spec
+- Form a prompt from its solution gives prompt, schema, filled to Migrate a prompt to a solution
+- Form a prompt from its solution gives prompt, schema, filled to Form a compact prompt from its solution
+- Select knowledge for a slot gives selection, standards to Form a prompt from its solution
+- Select knowledge for a slot gives selection, standards to Get the data for named slots
+- Rate a prompt solution gives checks, brief, rating to Migrate a prompt to a solution
+- specification-writing gives its result to Write a prompt solution spec
+- Get the data for named slots gives data, selections, problems to Form a prompt from its solution
 
 ## Code view
 
@@ -110,6 +124,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Edit files as asked](../tools/file_editing/README.md), [Search the web](../tools/web_search/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("choose-a-model-for-each-tier", {'available': ['anthropic']})`
 - **Selected implementation:** **[Tier Metric Selector](model_tier_chooser/SPECS.md#choose-a-model-for-each-tiertier_selector):** Keeps the arms at least as good as the tier's held default on public evaluations (anchored minimums) and picks the cheapest and fastest of them by list price and published speed (public_metric.py); passing work per dollar on shared cases stays available as select and pick over measured arms. Role_tiers.py computes the tier of each per-call role from the same public rows (the lowest tier unless the next tier up shows a significant gain on the evaluations of the role's kind) and applies the owner's hard constraints after; a deep-run role takes the cheapest tier whose recorded pass rate on the deep-work cases (for file editing, on its own component, own_pass_rates) meets the sufficiency bar (sufficient_tier), and choose_tier, escalate and sub_agent_choice resolve a person's tier (current request, then standing guidance through the StandingTierGuidance port), a one-rung per-task escalation with a recorded reason, and a sub-agent's own default.
+- **Latest result:** `tier_arm@tier=balanced`, score 0.81 (18 of 20 cases), 2026-11-30
 - **Metric:** **[Measure implementations on real cases](model_tier_chooser/SPECS.md#metric-for-choose-a-model-for-each-tier-model-tier-chooser):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (public-evidence, 0.5)]
   - **Measured by:**
@@ -193,6 +208,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Judge a claim against evidence](../../intelligence/critical_thinking/decision_check/README.md), [Read how sure a person is from their words](../../intelligence/critical_thinking/esoi_application/README.md), [Write search queries for a task](../../intelligence/subconscious/context_retriever/README.md), [Write keyword queries for a task](../../intelligence/subconscious/context_retriever/README.md), [Choose relevant candidates for a task](../../intelligence/subconscious/context_retriever/README.md), [Describe what a task touches](../../intelligence/subconscious/context_retriever/README.md), [Find what records say about a need](../../intelligence/subconscious/context_retriever/README.md), [Rate a prompt solution](solution_prompts/README.md), [Write a prompt solution spec](solution_prompts/README.md), [Migrate a prompt to a solution](solution_prompts/README.md), [Form a compact prompt from its solution](solution_prompts/README.md), [Group overlapping topic cards](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("form-a-prompt-from-its-solution", ...)`
 - **Selected implementation:** **[Records Render](solution_prompts/SPECS.md#form-a-prompt-from-its-solutionrecords_render):** Forms the prompt from the solution's row and the knowledge rows beside it, one section per chosen field, with the standard reply schema generated from the slots asked and ESOI's certainty scale for each value.
+- **Latest result:** Records Render (`records_render`), score 1.00 (13 of 13 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-form-a-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -217,6 +233,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Judge a claim against evidence](../../intelligence/critical_thinking/decision_check/README.md), [Form a prompt from its solution](solution_prompts/README.md), [Get the data for named slots](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("select-knowledge-for-a-slot", ...)`
 - **Selected implementation:** **[Direct Then Ranked Knowledge](solution_prompts/SPECS.md#select-knowledge-for-a-slotdirect_then_ranked):** Includes a place's items as they are when there are a threshold number or fewer, and otherwise ranks them with the selected Context Retriever, the person's own items first and the offers of Neural Pathways and Muscle Memory next, cut to a limit.
+- **Latest result:** Direct Then Ranked Knowledge (`direct_then_ranked`), score 1.00 (8 of 8 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-select-knowledge-for-a-slot):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -241,6 +258,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Migrate a prompt to a solution](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("rate-a-prompt-solution", ...)`
 - **Selected implementation:** **[Checks Then Tier One](solution_prompts/SPECS.md#rate-a-prompt-solutionchecks_then_tier_one):** Runs the deterministic checks on the formed prompt, blocks the rating while one fails, and then hands the agent ESOI's first-tier questions and records its answers through ESOI.
+- **Latest result:** Checks Then Tier One (`checks_then_tier_one`), score 1.00 (20 of 20 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-rate-a-prompt-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -257,6 +275,8 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 **Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
 - **Ideals:**
@@ -265,6 +285,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("write-a-prompt-solution-spec", ...)`
 - **Selected implementation:** **[Formed Prompt](solution_prompts/SPECS.md#write-a-prompt-solution-specformed_prompt):** The prompt of this solution is formed from its own row by the core, with the new spec's parts as its inputs.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (4 of 4 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-write-a-prompt-solution-spec):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -276,6 +297,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Write a prompt solution spec](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Latest result:** not measured yet
 
 ### [Get the data for named slots](solution_prompts/README.md) ([`get-the-data-for-named-slots`](solution_prompts/SPECS.md#get-the-data-for-named-slots))
 
@@ -295,6 +317,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Form a prompt from its solution](solution_prompts/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("get-the-data-for-named-slots", ...)`
 - **Selected implementation:** **[Threaded Suppliers](solution_prompts/SPECS.md#get-the-data-for-named-slotsthreaded_suppliers):** Reads each used solution's Outputs cell for the slot names, runs each supplier once on a thread pool and merges the results by name with their provenance.
+- **Latest result:** Threaded Suppliers (`threaded_suppliers`), score 1.00 (6 of 6 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-get-the-data-for-named-slots):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -319,6 +342,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("migrate-a-prompt-to-a-solution", ...)`
 - **Selected implementation:** **[Accounted Gate](solution_prompts/SPECS.md#migrate-a-prompt-to-a-solutionaccounted_gate):** Cuts the old text into numbered units, verifies a proposed home for each against the spec, the knowledge rows and the rules of the standard reply, compares old and new scores on the same cases in pairs, and keeps the accounting with a digest of the spec and its knowledge.
+- **Latest result:** Accounted Gate (`accounted_gate`), score 1.00 (11 of 11 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-migrate-a-prompt-to-a-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -342,6 +366,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("brief-a-worker-session", {'part': 'wrap_up_message'})`
 - **Selected implementation:** **[Recorded Lines](solution_prompts/SPECS.md#brief-a-worker-sessionrecorded_lines):** Forms a brief from the recorded lines of one part (override rows of the solution's knowledge, context part:<name>), those that fit the options given, joined in id order with the named values put in.
+- **Latest result:** Recorded Lines (`recorded_lines`), score 0.99 (34 of 34 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-brief-a-worker-session):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -358,6 +383,8 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 **Out of scope:** Deciding which form a solution takes (its measurement and form_choice do) and the slots and knowledge themselves (the core).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
 - **Ideals:**
@@ -366,6 +393,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("form-a-compact-prompt-from-its-solution", ...)`
 - **Selected implementation:** **[Compact Fields](solution_prompts/SPECS.md#form-a-compact-prompt-from-its-solutioncompact_fields):** The core's render with the compact field set (question and slots), chosen per solution by its parameter:form row.
+- **Latest result:** `formed_prompt`, score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](solution_prompts/SPECS.md#metric-for-form-a-compact-prompt-from-its-solution):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -391,6 +419,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 - **Used by:** [Retrieve context within a token budget](../../intelligence/subconscious/context_retriever/README.md), [Edit files as asked](../tools/file_editing/README.md), [Propose cards from files](../../intelligence/subconscious/local_file_context/cards_from_files/README.md), [Send model calls through one path](../SPECS.md#send-model-calls-through-one-path)
 - **Entry call:** `hubofhubs.run("call-a-vendors-model", ...)`
 - **Selected implementation:** **[Multi-Provider Router](vendor_model_caller/SPECS.md#call-a-vendors-modelmulti_provider):** Routes each call to the provider that serves its model, and steps to a fallback model on a quota, billing, timeout or outage error, and, when given a call guard (call_guard.py), counts every routed call per named job and per rolling hour, runs a request above balanced on balanced after many calls in one job, runs best on quality unless a person asked for it or the role is allowed, refuses models a consumer lists as never used, and in keyless mode refuses any call that would use an API key.
+- **Latest result:** `single_provider`, 40% (12 of 30 cases), 2026-10-31
 - **Metric:** **[Measure implementations on real cases](vendor_model_caller/SPECS.md#metric-for-call-a-vendors-model):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

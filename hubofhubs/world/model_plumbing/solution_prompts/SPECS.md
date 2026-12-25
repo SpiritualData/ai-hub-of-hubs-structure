@@ -215,6 +215,8 @@
 
 > Chosen now: [Formed Prompt](#write-a-prompt-solution-specformed_prompt) (it is the one selected and the metric determines it best, 4 of 4 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Write a prompt solution spec
 
 **Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with its specialization of the core set.
@@ -516,6 +518,8 @@
 <!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=4685b0b0 milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 application_question=c1d529bd problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
 
 > Chosen now: [Compact Fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (it is the one selected).
+
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Form a compact prompt from its solution
 

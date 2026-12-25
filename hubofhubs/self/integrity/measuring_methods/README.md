@@ -133,6 +133,7 @@ measure_likelihood_calibration()
 - **Used by:** [Verify system integrity](../README.md)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[The Built World](built_world/README.md):** Standing in for the world a request acts on. Builds the accounts, records and outside services a request acts on and runs the request in them.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-build-a-world-for-a-request-to-act-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**

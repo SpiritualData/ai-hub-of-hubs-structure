@@ -30,7 +30,7 @@ Part of [Critical Thinking](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](remainder.py), [`hubofhubs/intelligence/critical_thinking/decision_check/sentence_ends.py`](sentence_ends.py), [`hubofhubs/intelligence/critical_thinking/decision_check/tests/test_decision_check.py`](tests/test_decision_check.py) and 411 more
 
 ### Top implementations of Check a decision with independent views
 
@@ -55,6 +55,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Cheap model decisions are unreliable](SPECS.md#hprob-cheap-model-decisions-unreliable):** A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -70,7 +72,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../context_sufficiency/__init__.py) and 385 more
+- Implemented by: [`hubofhubs/intelligence/critical_thinking/decision_check/__init__.py`](__init__.py), [`hubofhubs/intelligence/critical_thinking/decision_check/agreement.py`](agreement.py), [`hubofhubs/intelligence/critical_thinking/decision_check/checks.py`](checks.py), [`hubofhubs/intelligence/critical_thinking/decision_check/interface.py`](interface.py), [`hubofhubs/intelligence/critical_thinking/decision_check/mistakes.py`](mistakes.py), [`hubofhubs/intelligence/critical_thinking/decision_check/remainder.py`](remainder.py), [`hubofhubs/intelligence/critical_thinking/decision_check/sentence_ends.py`](sentence_ends.py), [`hubofhubs/intelligence/critical_thinking/decision_check/tests/test_decision_check.py`](tests/test_decision_check.py) and 412 more
 
 ### Top implementations of Judge a claim against evidence
 
@@ -87,10 +89,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of critical_thinking connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
     s1["Judge a claim against evidence<br/>(judge-a-claim-against-evidence)"]
     s1 -->|"failing"| s0
 ```
+
+The same in words:
+
+- Judge a claim against evidence gives failing to Check a decision with independent views
 
 ## Implementations
 

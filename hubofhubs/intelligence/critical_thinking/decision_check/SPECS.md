@@ -195,6 +195,8 @@
 
 > Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Judge a claim against evidence
 
 **Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.

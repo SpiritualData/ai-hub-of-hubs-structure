@@ -8,9 +8,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Mind connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Plan a request into pieces<br/>(plan-a-request-into-pieces)"]
     s1["Replan the pieces that did not deliver<br/>(replan-the-pieces-that-did-not-deliver)"]
     s2["Route a request<br/>(route-a-request)"]
     s0 -->|"pieces"| s1
     s0 -->|"pieces"| s2
 ```
+
+The same in words:
+
+- Plan a request into pieces gives pieces to Replan the pieces that did not deliver
+- Plan a request into pieces gives pieces to Route a request

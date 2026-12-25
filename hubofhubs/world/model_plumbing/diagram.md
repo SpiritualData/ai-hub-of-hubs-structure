@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Model Plumbing connect
+    accDescr: 8 solutions and 9 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Form a prompt from its solution<br/>(form-a-prompt-from-its-solution)"]
     s1["Select knowledge for a slot<br/>(select-knowledge-for-a-slot)"]
     s2["Rate a prompt solution<br/>(rate-a-prompt-solution)"]
@@ -26,3 +28,15 @@ flowchart LR
     s4 --> s3
     s5 -->|"data, selections, problems"| s0
 ```
+
+The same in words:
+
+- Form a prompt from its solution gives prompt, schema, filled to Rate a prompt solution
+- Form a prompt from its solution gives prompt, schema, filled to Write a prompt solution spec
+- Form a prompt from its solution gives prompt, schema, filled to Migrate a prompt to a solution
+- Form a prompt from its solution gives prompt, schema, filled to Form a compact prompt from its solution
+- Select knowledge for a slot gives selection, standards to Form a prompt from its solution
+- Select knowledge for a slot gives selection, standards to Get the data for named slots
+- Rate a prompt solution gives checks, brief, rating to Migrate a prompt to a solution
+- specification-writing gives its result to Write a prompt solution spec
+- Get the data for named slots gives data, selections, problems to Form a prompt from its solution

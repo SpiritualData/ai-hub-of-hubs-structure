@@ -159,7 +159,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](intelligence/critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](intelligence/critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](intelligence/critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](intelligence/critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py) and 406 more
+- Implemented by: [`hubofhubs/intelligence/__init__.py`](intelligence/__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](intelligence/critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](intelligence/critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](intelligence/critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](intelligence/critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](intelligence/critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](intelligence/critical_thinking/context_sufficiency/__init__.py) and 411 more
 
 ### Top implementations of Turn a request into a response
 
@@ -195,7 +195,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`docs/reference/work-trace-event.schema.json`](../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py) and 226 more
+- Implemented by: [`hubofhubs/consciousness/__init__.py`](consciousness/__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](consciousness/ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](consciousness/ai_session_experience/acp_agent/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__main__.py`](consciousness/ai_session_experience/acp_agent/__main__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/mapping.py`](consciousness/ai_session_experience/acp_agent/mapping.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/server.py`](consciousness/ai_session_experience/acp_agent/server.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py`](consciousness/ai_session_experience/acp_agent/tests/test_acp_agent.py), [`hubofhubs/consciousness/ai_session_experience/flow.py`](consciousness/ai_session_experience/flow.py) and 226 more
 
 ### Top implementations of Align with the people served
 
@@ -304,6 +304,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of hub-of-hubs connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Bring in the outside world<br/>(bring-in-the-outside-world)"]
     s1["Run the parts as one whole<br/>(run-the-parts-as-one-whole)"]
     s2["Fit the hub to a system<br/>(fit-the-hub-to-a-system)"]
@@ -314,6 +316,13 @@ flowchart LR
     s3 -->|"response"| s1
     s4 -->|"acting_for, order, whether_to_ask, feedback_changes"| s1
 ```
+
+The same in words:
+
+- Bring in the outside world gives outside result to Run the parts as one whole
+- Fit the hub to a system gives data location, request arrival, allowed tools, practiced operations to Run the parts as one whole
+- Turn a request into a response gives response to Run the parts as one whole
+- Align with the people served gives acting for, order, whether to ask, feedback changes to Run the parts as one whole
 
 ## Implementations
 

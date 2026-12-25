@@ -224,6 +224,8 @@
 
 > Chosen now: [Rules, Then Rating](#change-a-projects-coderules_then_rating) (it is the one selected).
 
+> Inherited, and not written here: knowledge from delegate-work-with-its-authority.
+
 **Name:** Change a project's code
 
 **Approach:** Find from the files whose solution is being changed and what applies to it, tell the worker before it writes, judge the work by the same finding, and send it back with what is missing.

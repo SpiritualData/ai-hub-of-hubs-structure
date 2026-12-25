@@ -51,7 +51,7 @@ Part of [The World](../README.md)
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[real-use-replay](../../self/integrity/measuring_methods/SPECS.md#real-use-replay)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../__init__.py), [`hubofhubs/world/flow.py`](../flow.py), [`hubofhubs/world/interface.py`](../interface.py), [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py) and 281 more
+- Implemented by: [`hubofhubs/world/learning/__init__.py`](__init__.py), [`hubofhubs/world/learning/interface.py`](interface.py), [`hubofhubs/world/learning/investigation_record.py`](investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](recorded_research.py), [`hubofhubs/world/learning/registry_research.py`](registry_research.py), [`hubofhubs/world/learning/research_freshness_reader/__init__.py`](research_freshness_reader/__init__.py), [`hubofhubs/world/learning/research_freshness_reader/interface.py`](research_freshness_reader/interface.py) and 281 more
 
 ### Top implementations of Keep recommendations current
 
@@ -73,10 +73,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of world connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Keep recommendations current<br/>(keep-recommendations-current)"]
     s1["Report research freshness<br/>(report-research-freshness)"]
     s1 -->|"days_since, freshness_reading"| s0
 ```
+
+The same in words:
+
+- Report research freshness gives days since, freshness reading to Keep recommendations current
 
 ## Implementations
 

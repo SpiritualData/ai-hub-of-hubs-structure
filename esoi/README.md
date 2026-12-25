@@ -16,6 +16,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Best Parts for AI Intelligence, Assembled and Proven connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Bring in the outside world<br/>(bring-in-the-outside-world)"]
     s1["Run the parts as one whole<br/>(run-the-parts-as-one-whole)"]
     s2["Fit the hub to a system<br/>(fit-the-hub-to-a-system)"]
@@ -26,6 +28,13 @@ flowchart LR
     s3 -->|"response"| s1
     s4 -->|"acting_for, order, whether_to_ask, feedback_changes"| s1
 ```
+
+The same in words:
+
+- Bring in the outside world gives outside result to Run the parts as one whole
+- Fit the hub to a system gives data location, request arrival, allowed tools, practiced operations to Run the parts as one whole
+- Turn a request into a response gives response to Run the parts as one whole
+- Align with the people served gives acting for, order, whether to ask, feedback changes to Run the parts as one whole
 
 ## Code view
 
@@ -96,6 +105,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("bring-in-the-outside-world", 'latest Rust version')`
 - **Selected implementation:** **[The World](../hubofhubs/world/README.md):** Awareness of the outside and interaction with it. Brings the outside in through Tools (Web Search) and Science. Model Plumbing and Learning are the other parts of World and have their own entries.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-bring-in-the-outside-world):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (resource-metering, 0.5)]
   - **Measured by:**
@@ -123,6 +133,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Uses:** [Fit the hub to a system](../hubofhubs/README.md), [Align with the people served](../hubofhubs/README.md), [Turn a request into a response](../hubofhubs/README.md), [Bring in the outside world](../hubofhubs/README.md), [Assemble the whole hub](../hubofhubs/self/assembler/README.md), [Verify system integrity](../hubofhubs/self/integrity/README.md), [Define each part's role](../hubofhubs/self/role_understanding/README.md)
 - **Entry call:** `hubofhubs.run("run-the-parts-as-one-whole", ...)`
 - **Selected implementation:** **[The Self](../hubofhubs/self/README.md):** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
+- **Latest result:** `front_door`, 100% (10 of 10 cases), 2026-11-10
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (scripted-check, 0.25), (judge-response-quality, 0.25)]
   - **Measured by:**
@@ -163,6 +174,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("fit-the-hub-to-a-system", '')`
 - **Selected implementation:** **[The Body](../hubofhubs/body/README.md):** The form and internal context of a system. Describes the form of the system: where its data lives which enduring integrations the AI may use and which common operations it supports.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-fit-the-hub-to-a-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -188,6 +200,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("turn-a-request-into-a-response", ...)`
 - **Selected implementation:** **[Intelligence](../hubofhubs/intelligence/README.md):** How the AI processes information. Reads the long view, translates the request into a target, runs the Mind, and checks goal completion and response quality.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-turn-a-request-into-a-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
@@ -212,6 +225,7 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Used by:** [Run the parts as one whole](../hubofhubs/README.md)
 - **Entry call:** `hubofhubs.run("align-with-the-people-served", '')`
 - **Selected implementation:** **[Consciousness](../hubofhubs/consciousness/README.md):** Adapting to the humans the system works with. Represents a person, resolves priorities and learns from feedback.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**

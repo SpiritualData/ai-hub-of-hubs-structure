@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The World connect
+    accDescr: 4 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Send model calls through one path<br/>(send-model-calls-through-one-path)"]
     s1["Bring in public science<br/>(bring-in-public-science)"]
     s2["Keep recommendations current<br/>(keep-recommendations-current)"]
@@ -17,3 +19,10 @@ flowchart LR
     s1 -->|"paper_observations"| s2
     s3 -->|"days_since, freshness_reading"| s2
 ```
+
+The same in words:
+
+- Send model calls through one path gives answer to Bring in public science
+- Send model calls through one path gives answer to Keep recommendations current
+- Bring in public science gives paper observations to Keep recommendations current
+- Report research freshness gives days since, freshness reading to Keep recommendations current

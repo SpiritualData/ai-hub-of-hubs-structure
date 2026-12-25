@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Subconscious connect
+    accDescr: 10 solutions and 7 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Retrieve context within a token budget<br/>(retrieve-context-within-a-token-budget)"]
     s1["Write search queries for a task<br/>(write-search-queries-for-a-task)"]
     s2["Write keyword queries for a task<br/>(write-keyword-queries-for-a-task)"]
@@ -44,6 +46,16 @@ flowchart LR
     s8 -->|"cards, changed_card_ids"| s7
     s9 -->|"picks, left_out, pass_over_counts"| s7
 ```
+
+The same in words:
+
+- Write search queries for a task gives hits to Retrieve context within a token budget
+- Write keyword queries for a task gives hits to Retrieve context within a token budget
+- Choose relevant candidates for a task gives kept to Retrieve context within a token budget
+- Describe what a task touches gives association to Retrieve context within a token budget
+- Measure solution applicability gives its result to Find an applicable solution
+- Propose cards from files gives cards, changed card ids to Provide local file context
+- Choose folder files to show first gives picks, left out, pass over counts to Provide local file context
 
 ## Code view
 
@@ -110,6 +122,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("retrieve-context-within-a-token-budget", ...)`
 - **Selected implementation:** **[Rare Named File Floor Search with a Mean Units per File Cap Where No Cap Can Be Learned](context_retriever/SPECS.md#retrieve-context-within-a-token-budgetbm25_capped_outline_floorpathrare_memcap):** The rare named file floor outline search with the same ranking, floor, named files and outline fill; a corpus with too little labelled history to learn a cap (memory sessions, a new folder) caps each file at its own mean units per file, so one long file no longer fills the whole budget.
+- **Latest result:** Floor Outline Search That Stays Silent in a Corpus with No History (`bm25_capped_outline_floorgeneric`), score 0.70 (233 of 395 cases), 2026-12-01
 - **Metric:** **[Measure implementations on real cases](context_retriever/SPECS.md#metric-for-retrieve-context-within-a-token-budget):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -128,6 +141,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -138,6 +153,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("write-search-queries-for-a-task", ...)`
 - **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#write-search-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -154,6 +170,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -164,6 +182,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("write-keyword-queries-for-a-task", ...)`
 - **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#write-keyword-queries-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -180,6 +199,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -190,6 +211,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("choose-relevant-candidates-for-a-task", ...)`
 - **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#choose-relevant-candidates-for-a-taskformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -206,6 +228,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -216,6 +240,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Retrieve context within a token budget](context_retriever/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("describe-what-a-task-touches", ...)`
 - **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#describe-what-a-task-touchesformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -232,6 +257,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -242,6 +269,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-what-records-say-about-a-need", ...)`
 - **Selected implementation:** **[Formed Prompt](context_retriever/SPECS.md#find-what-records-say-about-a-needformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the data given and the asked slot read in the standard reply.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](context_retriever/SPECS.md#metric-for-write-search-queries-for-a-task):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -254,6 +282,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** None selected
+- **Latest result:** not measured yet
 - **Metric:** **[Measure solution applicability](find_applicable_solution/SPECS.md#metric-for-find-an-applicable-solution):** Tell those about to create something whether an existing solution could already do the job.
   - **Formula:** [(measure-solution-applicability, 1)]
   - **Measured by:**
@@ -265,6 +294,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Find an applicable solution](find_applicable_solution/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** No entry declared
 - **Selected implementation:** **[Model Judge of Applicability](find_applicable_solution/SPECS.md#measure-solution-applicabilitymodel_judge):** A model of the hub's fast tier reads the job (the purpose, and the approach, problems and ideals when given) and each candidate with its purpose, approach, parameters and the problems and ideals connected to it in the intent that created it, and gives each a likelihood on five equally spaced levels, a one-sentence reason and the parameters of the candidate, by name, with the values that would fit the job. With more than one judge, each reads the candidates in its own order and sees no other judge's answer, and the judges are compared by Second reading. A reply that is not the JSON asked for, a level that is not one of the five, or a parameter the candidate does not have is not accepted. The judgement is made through the library's Apply philosophy, inside the interpretive framework the call carries (the caller's, else the project's, else the author's), and the assumptions the judge applied are recorded with its result.
+- **Latest result:** not measured yet
 
 ### [Start from the person's focus](focus_context/README.md) ([`start-from-the-persons-focus`](focus_context/SPECS.md#start-from-the-persons-focus))
 
@@ -283,6 +313,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("start-from-the-persons-focus", ...)`
 - **Selected implementation:** **[Candidates Ranked by Words, Relevance Judged by the Fast Tier](focus_context/SPECS.md#start-from-the-persons-focusllm_judged_focus_context):** The configured focus first, made generous (no word-count floor: every note that matches at all, the focus's notes first, then the overview and the newest), only proposes candidates. A fast-tier model judges them top down in pages of five: two independent views (does the answer need it, is the request about it) run in parallel and a note is kept only when both name it; the next page is reviewed only while the page just reviewed held a relevant note, so a request nothing bears on costs one page. Only judged notes reach the brief; with no model, an error or a timeout nothing is added and the failure is logged.
+- **Latest result:** Nothing Gathered (`no_context`), 38% (24 of 64 cases), 2026-11-13
 - **Metric:** **[Measure implementations on real cases](focus_context/SPECS.md#metric-for-start-from-the-persons-focus):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -308,6 +339,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-the-guide-sections-that-answer-a-question", ...)`
 - **Selected implementation:** **[A Word Shortlist and a Model's Choice](guide_search/SPECS.md#find-the-guide-sections-that-answer-a-questionshortlist_model_choice):** The best sections by words and the opening of every how-to page are offered one line each, and one small model call chooses by meaning and says whether the message is outside the scope.
+- **Latest result:** The Words Alone (`words_alone`), score 0.68 (12 of 22 cases), 2026-12-24
 - **Metric:** **[Measure implementations on real cases](guide_search/SPECS.md#metric-for-find-the-guide-sections-that-answer-a-question):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -334,6 +366,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("surface-useful-information-unasked", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[What Was Taken for Similar Requests](intuition/SPECS.md#surface-useful-information-unaskedco_taken):** Nearest items by wording, plus the items the Mind took for similar earlier requests, each take fading with a 14-day half-life.
+- **Latest result:** What Was Taken for Similar Requests (`co_taken`), 100% (20 of 20 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](intuition/SPECS.md#metric-for-surface-useful-information-unasked):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -360,6 +393,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("provide-local-file-context", ...)`
 - **Selected implementation:** **[Folder View and Card Builder, Called as They are Selected](local_file_context/SPECS.md#provide-local-file-contextcomposition):** Prepares a working folder by calling the selected Folder View for the files to show first and the folders left out, and hands card building to the selected Cards From Files.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](local_file_context/SPECS.md#metric-for-provide-local-file-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
@@ -383,6 +417,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Select knowledge for a slot](../../world/model_plumbing/solution_prompts/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("offer-steps-that-similar-requests-needed", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Paths Matched by Meaning](neural_pathways/SPECS.md#offer-steps-that-similar-requests-neededmatched_paths):** Earlier requests that met their goal are labeled examples whose labels are the steps they took, and a system's declared reads are labeled by their own example requests; a search by meaning the system supplies finds the nearest of both, and the strengthening, fading, minimum support and scope rules then decide what is offered.
+- **Latest result:** No Pathway (`no_pathway`), score 0.59 (20 of 48 cases), 2026-12-14
 - **Metric:** **[Measure implementations on real cases](neural_pathways/SPECS.md#metric-for-offer-steps-that-similar-requests-needed):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -410,6 +445,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("find-relevant-solutions", ...)`
 - **Selected implementation:** **[Records Index](relevant_solutions/SPECS.md#find-relevant-solutionsrecords_index):** The esoi library's classifier over the consumer's specification index (lexical hits plus the records each hit links to), each solution with its chain of parents and its dependents from the records' own edges.
+- **Latest result:** Records Index (`records_index`), score 0.77 (49 of 62 cases), 2026-11-08
 - **Metric:** **[Measure implementations on real cases](relevant_solutions/SPECS.md#metric-for-find-relevant-solutions):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -436,6 +472,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("propose-cards-from-files", {'root': '.', 'files': [], 'existing': {}})`
 - **Selected implementation:** **[Import Graph Topic Cards](local_file_context/cards_from_files/SPECS.md#propose-cards-from-filesimport_graph_topic_cards):** Topic cards from the import graph: files that import each other are one card (at most ``cap`` files, a file in one card), the most connected pairs first; files that import nothing in the corpus get folder cards when ``backfill`` is true.
+- **Latest result:** One Card per File (`per_file_symbols`), score 0.30 (0 of 252 cases), 2026-11-04
 - **Metric:** **[Measure implementations on real cases](local_file_context/cards_from_files/SPECS.md#metric-for-propose-cards-from-files):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -454,6 +491,8 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Files without cards](local_file_context/cards_from_files/SPECS.md#hprob-files-without-cards):** A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -463,6 +502,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("group-overlapping-topic-cards", {'cards': 'Card 1: a'})`
 - **Selected implementation:** **[Formed Prompt](local_file_context/cards_from_files/SPECS.md#group-overlapping-topic-cardsformed_prompt):** The prompt is formed from this solution's own row by the core, with the numbered cards given and the groups asked.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (7 of 7 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](local_file_context/cards_from_files/SPECS.md#metric-for-group-overlapping-topic-cards):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -486,6 +526,7 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 - **Used by:** [Provide local file context](local_file_context/README.md), [Prepare information for the Mind](../SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("choose-folder-files-to-show-first", ...)`
 - **Selected implementation:** **[Folders Judged by Evidence, Files Ranked by What the Work Points at](local_file_context/folder_view/SPECS.md#choose-folder-files-to-show-firstevidence_ranked):** Judges each folder by a table of markers and rules (a project file beside it, a marker inside it, what its files are, the project's own .gitignore) and leaves out dependency, build, cache, generated and risky places with the reason; ranks the rest by rare goal words in the path, headings and opening, the work's own ids and quoted strings, links from a named file, the trail of earlier runs and the newest of a numbered series.
+- **Latest result:** Folders Judged by Evidence, Files Ranked by What the Work Points at (`evidence_ranked`), score 0.98 (39 of 41 cases), 2026-11-10
 - **Metric:** **[Measure implementations on real cases](local_file_context/folder_view/SPECS.md#metric-for-choose-folder-files-to-show-first):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**

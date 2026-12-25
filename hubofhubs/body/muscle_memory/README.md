@@ -28,7 +28,7 @@ Part of [The Body](../README.md)
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[outcome-observation](../../self/integrity/measuring_methods/SPECS.md#outcome-observation)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 109 more
+- Implemented by: [`hubofhubs/body/muscle_memory/__init__.py`](__init__.py), [`hubofhubs/body/muscle_memory/carried_out.py`](carried_out.py), [`hubofhubs/body/muscle_memory/confirmed_recall.py`](confirmed_recall.py), [`hubofhubs/body/muscle_memory/declared_operations.py`](declared_operations.py), [`hubofhubs/body/muscle_memory/interface.py`](interface.py), [`hubofhubs/body/muscle_memory/labeled_examples.py`](labeled_examples.py), [`hubofhubs/body/muscle_memory/offers.py`](offers.py), [`hubofhubs/body/muscle_memory/operation_records.py`](operation_records.py) and 109 more
 
 ### Top implementations of Answer requests with practiced operations
 

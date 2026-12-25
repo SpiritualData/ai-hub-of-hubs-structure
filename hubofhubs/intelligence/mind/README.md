@@ -26,12 +26,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Mind connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Plan a request into pieces<br/>(plan-a-request-into-pieces)"]
     s1["Replan the pieces that did not deliver<br/>(replan-the-pieces-that-did-not-deliver)"]
     s2["Route a request<br/>(route-a-request)"]
     s0 -->|"pieces"| s1
     s0 -->|"pieces"| s2
 ```
+
+The same in words:
+
+- Plan a request into pieces gives pieces to Replan the pieces that did not deliver
+- Plan a request into pieces gives pieces to Route a request
 
 ## Code view
 
@@ -92,6 +99,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("merge-context-into-one-view", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Merge into One Labelled View](context_intake/SPECS.md#merge-context-into-one-viewone_view):** Merges the cards, picked file pieces and offered items the Subconscious prepared with the answer and sources the World brought into one view, each line naming where it came from.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](context_intake/SPECS.md#metric-for-merge-context-into-one-view):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -116,6 +124,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("delegate-work-with-its-authority", {'pieces': [], 'authority': {}})`
 - **Selected implementation:** **[Route to Tools and Science](delegation/SPECS.md#delegate-work-with-its-authorityto_tools):** Hands each piece to the worker its tool names (web search, file reading or editing, connected systems, agent sessions, Science), refusing a category the authority does not allow, a piece past the budget or after a cancel, and handing a stop hook to the worker.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-delegate-work-with-its-authority):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -141,6 +150,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("gate-a-piece-before-it-is-handed-on", ...)`
 - **Selected implementation:** **[Risk Report Then Judgment](delegation/SPECS.md#gate-a-piece-before-it-is-handed-onrisk_then_judgment):** Reads the kind of step from the solution the piece names (its declared action; an answer when the piece names none), asks the Nervous System for one digest and the ranked risk report of that step for the person (their weights, the classes already answered, the evidence the caller has), then asks Judgment Calls to decide on the whole report with the answered classes in its context. It returns the decision, why the piece was refused when it was, and the steps it took.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](delegation/SPECS.md#metric-for-gate-a-piece-before-it-is-handed-on):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -157,6 +167,8 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
+**Inherited:** knowledge from delegate-work-with-its-authority
+
 - **Problems:**
   - **[Coder not told the rules](delegation/SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
 - **Ideals:**
@@ -165,6 +177,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("change-a-projects-code", {'root': '.', 'goal': 'add a line to README.md'})`
 - **Selected implementation:** **[Rules, Then Rating](delegation/SPECS.md#change-a-projects-coderules_then_rating):** Selects from the files the goal names, or from the standards its words point to when it names none. After the work it selects again from what was written, makes the measures the project's tags call for, and asks the worker again with the reasons. Structure fit and the reading of each rule are advice on request.
+- **Latest result:** not measured yet
 - **Metric:** **[Check promises with scripts](delegation/SPECS.md#metric-for-change-a-projects-code):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
@@ -188,6 +201,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("continue-a-path-from-kept-outputs", {'path': 'demo', 'steps': []})`
 - **Selected implementation:** **[Outputs Kept by What Fed Them](kept_path/SPECS.md#continue-a-path-from-kept-outputskept_by_digest):** Keeps each output under a digest of what fed it and each write under a claim, sweeps the path until only what waits is left, asks once and goes on with the answers. Digests and versions are ESOI's Reuse unchanged outputs; what it adds is the graph, the person's answers, the claims and a store that can be a database.
+- **Latest result:** Outputs Kept by What Fed Them (`kept_by_digest`), score 1.00 (30 of 30 cases), 2026-12-22
 - **Metric:** **[Measure implementations on real cases](kept_path/SPECS.md#metric-for-continue-a-path-from-kept-outputs):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -213,6 +227,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Replan the pieces that did not deliver](planner/README.md), [Route a request](request_router/README.md), [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("plan-a-request-into-pieces", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Split and Route by Cues](planner/SPECS.md#plan-a-request-into-piecescue_router):** Splits a request at numbered or bulleted steps and at "then", and routes each piece to a worker category by the words it uses (an edit verb, a literature word, a question or freshness word); on a replan it plans only the pieces that failed.
+- **Latest result:** Split and Route by Cues (`cue_router`), 64% (67 of 105 cases), 2026-11-04
 - **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-plan-a-request-into-pieces):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
@@ -229,6 +244,8 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 
+**Inherited:** knowledge from plan-a-request-into-pieces
+
 - **Problems:**
   - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **Ideals:**
@@ -238,6 +255,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("replan-the-pieces-that-did-not-deliver", ...)`
 - **Selected implementation:** **[Plan Again What Failed](planner/SPECS.md#replan-the-pieces-that-did-not-deliverplan_again_what_failed):** Collects the pieces of the last attempt that were refused, failed or said they did not meet their sub-goal, adds the pieces that fell short of their own solution's target, and calls the Planner with that list and the reason as what is unmet, so a piece that met its sub-goal is not planned again.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](planner/SPECS.md#metric-for-replan-the-pieces-that-did-not-deliver):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -262,6 +280,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("resolve-a-reference", ...)`
 - **Selected implementation:** **[ID and Exact Match](reference_resolver/SPECS.md#resolve-a-referenceexact_match):** Matches by id, by the whole name or an alias, or by every word of the phrase being a whole word of one candidate's name (a caller can ask for the whole name only); two candidates that fit, or none, is an abstain.
+- **Latest result:** ID and Exact Match (`exact_match`), 88% (28 of 32 cases), 2026-11-07
 - **Metric:** **[Measure implementations on real cases](reference_resolver/SPECS.md#metric-for-resolve-a-reference):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (parent-confirmation, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -288,6 +307,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("route-a-request", ...)`
 - **Selected implementation:** **[One Cheap Classifier Call](request_router/SPECS.md#route-a-requestsingle_classifier):** One model call through Model Plumbing, at the cheap tier, is asked which of information, act, draft or clarify the request is, reading the request and what the Mind can already see; a reply outside the list raises.
+- **Latest result:** Always Information (`majority_floor`), 28% (16 of 57 cases), 2026-11-25
 - **Metric:** **[Measure implementations on real cases](request_router/SPECS.md#metric-for-route-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (parent-confirmation, 0.25), (when-metrics-are-run, 0.25)]
   - **Measured by:**
@@ -314,6 +334,7 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("write-the-response", {'results': [], 'profile': None})`
 - **Selected implementation:** **[Cited Results](response_writer/SPECS.md#write-the-responsecited_results):** Writes the results in order, one paragraph each, then the sources by title and link, and says plainly when a piece was refused or failed.
+- **Latest result:** Cited Results (`cited_results`), 100% (44 of 44 cases), 2026-11-04
 - **Metric:** **[Measure implementations on real cases](response_writer/SPECS.md#metric-for-write-the-response):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**

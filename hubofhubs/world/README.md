@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The World connect
+    accDescr: 4 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Send model calls through one path<br/>(send-model-calls-through-one-path)"]
     s1["Bring in public science<br/>(bring-in-public-science)"]
     s2["Keep recommendations current<br/>(keep-recommendations-current)"]
@@ -35,6 +37,13 @@ flowchart LR
     s1 -->|"paper_observations"| s2
     s3 -->|"days_since, freshness_reading"| s2
 ```
+
+The same in words:
+
+- Send model calls through one path gives answer to Bring in public science
+- Send model calls through one path gives answer to Keep recommendations current
+- Bring in public science gives paper observations to Keep recommendations current
+- Report research freshness gives days since, freshness reading to Keep recommendations current
 
 ## Code view
 
@@ -92,6 +101,8 @@ days_since, freshness_reading = report_research_freshness(iso_date, registry_fac
 - **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Learn from feedback](../consciousness/feedback_learning/README.md), [Simulate people for measurement](../consciousness/simulated_people/README.md), [Keep recommendations current](learning/README.md), [Bring in public science](SPECS.md#bring-in-public-science), [Check a decision with independent views](../intelligence/critical_thinking/decision_check/README.md), [Apply changes to ESOI specifications](../intelligence/critical_thinking/esoi_application/README.md), [Check goal completion](../intelligence/critical_thinking/goal_completion/README.md), [Translate success into metrics](../intelligence/critical_thinking/metric_translation/README.md), [Judge response quality](../intelligence/critical_thinking/response_quality/README.md), [Pass requests through every relevant solution](../intelligence/critical_thinking/solution_passes/README.md), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Change a project's code](../intelligence/mind/delegation/README.md), [Plan a request into pieces](../intelligence/mind/planner/README.md), [Resolve a reference](../intelligence/mind/reference_resolver/README.md), [Route a request](../intelligence/mind/request_router/README.md), [Write the response](../intelligence/mind/response_writer/README.md), [Find relevant solutions](../intelligence/subconscious/relevant_solutions/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("send-model-calls-through-one-path", ...)`
 - **Selected implementation:** **[Model Plumbing](model_plumbing/README.md):** Asking a model through one measured path. Asks the vendor the hub assembled with the model the tier chooser measured best for the tier, a model id used as given, and spends the goal record's model calls.
+- **Latest result:** Model Plumbing (`model_plumbing`), 100% (30 of 30 cases), 2026-11-04
+- **Declared, but not returned by the entry call yet:** `answer`. The call returns a report on the parts of the solution
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-send-model-calls-through-one-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -159,6 +170,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("use-the-best-tool-of-each-category", ...)`
 - **Selected implementation:** **[The Tools](tools/README.md):** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-use-the-best-tool-of-each-category-the-tools):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
@@ -214,6 +226,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Verify system integrity](../self/integrity/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("keep-recommendations-current", '2026-11-03')`
 - **Selected implementation:** **[Systematic Review](learning/SPECS.md#keep-recommendations-currentsystematic_review):** Does a knowledge search as a small systematic review sized to the decision, searches through Web Search and The Science, and returns the investigation record: protocol, queries with dates, counted screening, graded items, synthesis, decisions, the applied part and a revisit date. Reports what learning is due.
+- **Latest result:** Systematic Review (`systematic_review`), 15% (5 of 33 cases), 2026-11-11
 - **Metric:** **[Measure implementations on real cases](learning/SPECS.md#metric-for-keep-recommendations-current-learning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -257,6 +270,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Used by:** [Keep recommendations current](learning/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("report-research-freshness", '2026-10-01')`
 - **Selected implementation:** **[Registry Date Scan](learning/research_freshness_reader/SPECS.md#report-research-freshnessregistry_scan):** Reads the last researched date of each area in the registry and reports days since, with a 90 day staleness bar and the stale areas.
+- **Latest result:** Registry Date Scan (`registry_scan`), 100% (41 of 41 cases), 2026-10-31
 - **Metric:** **[Measure implementations on real cases](learning/research_freshness_reader/SPECS.md#metric-for-report-research-freshness):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

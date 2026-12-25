@@ -27,7 +27,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 411 more
 
 ### Top implementations of Plan a request into pieces
 
@@ -49,6 +49,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 
+**Inherited:** knowledge from plan-a-request-into-pieces
+
 - **Problems:**
   - **[A retry forgets what already worked](../SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **Ideals:**
@@ -63,7 +65,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/mind/planner/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/planner/cascade.py`](cascade.py), [`hubofhubs/intelligence/mind/planner/interface.py`](interface.py), [`hubofhubs/intelligence/mind/planner/model_planner.py`](model_planner.py), [`hubofhubs/intelligence/mind/planner/plan.py`](plan.py), [`hubofhubs/intelligence/mind/planner/planning.py`](planning.py), [`hubofhubs/intelligence/mind/planner/replan.py`](replan.py), [`hubofhubs/intelligence/mind/planner/schema.py`](schema.py) and 411 more
 
 ### Top implementations of Replan the pieces that did not deliver
 
@@ -82,10 +84,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of mind connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Plan a request into pieces<br/>(plan-a-request-into-pieces)"]
     s1["Replan the pieces that did not deliver<br/>(replan-the-pieces-that-did-not-deliver)"]
     s0 -->|"pieces"| s1
 ```
+
+The same in words:
+
+- Plan a request into pieces gives pieces to Replan the pieces that did not deliver
 
 ## Implementations
 

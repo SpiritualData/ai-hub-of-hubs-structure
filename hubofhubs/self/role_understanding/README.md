@@ -27,7 +27,7 @@ Part of [The Self](../README.md)
     - **[measurement-harness](../integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/self/__init__.py`](../__init__.py), [`hubofhubs/self/assembler/__init__.py`](../assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](../assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](../assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](../assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](../assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](../assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](../assembler/resolution.py) and 36 more
+- Implemented by: [`hubofhubs/self/role_understanding/__init__.py`](__init__.py), [`hubofhubs/self/role_understanding/glossary.csv`](glossary.csv), [`hubofhubs/self/role_understanding/hub_description.py`](hub_description.py), [`hubofhubs/self/role_understanding/interface.py`](interface.py), [`hubofhubs/self/role_understanding/owners.py`](owners.py), [`hubofhubs/self/role_understanding/roles.py`](roles.py), [`hubofhubs/self/role_understanding/term_grounding.py`](term_grounding.py), [`hubofhubs/self/role_understanding/tests/test_roles.py`](tests/test_roles.py) and 36 more
 
 ### Top implementations of Define each part's role
 

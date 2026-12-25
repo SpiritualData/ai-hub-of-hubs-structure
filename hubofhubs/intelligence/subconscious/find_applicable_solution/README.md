@@ -42,10 +42,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of subconscious connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Find an applicable solution<br/>(find-applicable-solution)"]
     s1["Measure solution applicability<br/>(measure-solution-applicability)"]
     s1 --> s0
 ```
+
+The same in words:
+
+- Measure solution applicability gives its result to Find an applicable solution
 
 ## Implementations
 

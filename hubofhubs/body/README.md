@@ -26,10 +26,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Body connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Give the AI a system's internal context<br/>(give-the-ai-a-systems-internal-context)"]
     s1["Store and find cards<br/>(store-and-find-cards)"]
     s1 -->|"added_card_id, card, matching_cards, deleted, card_count"| s0
 ```
+
+The same in words:
+
+- Store and find cards gives added card id, card, matching cards, deleted, card count to Give the AI a system's internal context
 
 ## Code view
 
@@ -86,6 +92,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("match-requests-to-labeled-examples", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Vote of the Nearest Three](example_matching/SPECS.md#match-requests-to-labeled-examplesvoted_examples):** A label is ranked by the mean nearness of its three nearest labeled examples, through the same search.
+- **Latest result:** Nearest Example over Masked Requests (`masked_examples`), 96% (92 of 96 cases), 2026-12-15
 - **Metric:** **[Measure implementations on real cases](example_matching/SPECS.md#metric-for-match-requests-to-labeled-examples):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (reference-set-check, 0.25), (labelled-answer-check, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -116,6 +123,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("make-integrations-accessible-to-the-ai", '')`
 - **Selected implementation:** **[Declared and Used](hands/SPECS.md#make-integrations-accessible-to-the-aideclared_and_used):** Lists each declared integration of the system with ``reachable`` (it names a ``tool`` the AI can call and is not marked ``disabled``) and ``used`` (a recent run record lists it in ``used``), and marks the ones declared but never used so they are reported rather than forgotten.
+- **Latest result:** Declared and Used (`declared_and_used`), 100% (8 of 8 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](hands/SPECS.md#metric-for-make-integrations-accessible-to-the-ai):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -141,6 +149,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Take in requests once](../consciousness/request_intake/README.md), [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("declare-and-read-request-sources", {'source': '', 'limit': 10})`
 - **Selected implementation:** **[Folder of Queued Requests](intake_sources/SPECS.md#declare-and-read-request-sourcesfolder_queue):** Requests queued as JSON files in one folder, taken oldest first and removed once taken so each is handed over once.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](intake_sources/SPECS.md#metric-for-declare-and-read-request-sources):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -165,6 +174,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Surface useful information unasked](../intelligence/subconscious/intuition/README.md), [Fit the hub to a system](../README.md), [Prepare information for the Mind](../intelligence/SPECS.md#prepare-information-for-the-mind)
 - **Entry call:** `hubofhubs.run("give-the-ai-a-systems-internal-context", 'rust release')`
 - **Selected implementation:** **[Declared Sources, Cards Kept and Built from Files](internal_context/SPECS.md#give-the-ai-a-systems-internal-contextcomposition):** Reads a system's declared data through the Card Store and proposes cards through Cards From Files.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](internal_context/SPECS.md#metric-for-give-the-ai-a-systems-internal-context):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -188,6 +198,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Select knowledge for a slot](../world/model_plumbing/solution_prompts/README.md), [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("answer-requests-with-practiced-operations", {'request': 'what is on my schedule tomorrow?'})`
 - **Selected implementation:** **[Declared Operations by Wording](muscle_memory/SPECS.md#answer-requests-with-practiced-operationsdeclared_operations):** The consumer declares its operations with the requests each serves; a request is ranked against each operation's `when` and `examples` text by TF-IDF cosine, and the operations above a floor are returned, best first, within the limit. An operation also declares its documentation as named documents (some always handed, the rest ranked against the request by the same cosine and cut to a limit, never the whole set) and its variables, so what a reader needs to use the operation well travels with it instead of in a prompt.
+- **Latest result:** Declared Operations by Wording (`declared_operations`), score 1.00 (20 of 20 cases), 2026-12-08
 - **Metric:** **[Measure implementations on real cases](muscle_memory/SPECS.md#metric-for-answer-requests-with-practiced-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (outcome-observation, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -213,6 +224,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("carry-out-a-systems-operations", {'request': 'add a note to my trip'})`
 - **Selected implementation:** None selected
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](hands/system_operations/SPECS.md#metric-for-carry-out-a-systems-operations):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -239,6 +251,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Give the AI a system's internal context](internal_context/README.md), [Remember across requests](../intelligence/higher_mind/long_term_memory/README.md), [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("store-and-find-cards", 'rust release')`
 - **Selected implementation:** **[Local Card Store](internal_context/card_store/SPECS.md#store-and-find-cardslocal_card_store):** Keeps the hub's cards in SQLite, in memory or in one file; search matches every word of the query as a substring.
+- **Latest result:** Local Card Store (`local_card_store`), 100% (35 of 35 cases), 2026-10-31
 - **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-store-and-find-cards):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -265,6 +278,7 @@ search_hits, counts, deleted_count = index_by_meaning(search_input, upsert_input
 - **Used by:** [Fit the hub to a system](../README.md)
 - **Entry call:** `hubofhubs.run("index-by-meaning", 'rust release')`
 - **Selected implementation:** **[Qdrant Vector Store](internal_context/card_store/SPECS.md#index-by-meaningqdrant):** Embeds each item and keeps it as a point of one Qdrant collection (embedded on disk or on a server) with the scope as a payload filter; sync re-embeds only the items whose fingerprint changed, and a search embeds the query and ranks by cosine closeness. Settings (collection prefix, default folder, seeded-card scope, embed batch size and length cap) come in as a VectorStoreSettings value.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](internal_context/card_store/SPECS.md#metric-for-index-by-meaning):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**

@@ -27,7 +27,7 @@ Part of [The Subconscious](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/local_file_context/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/__init__.py`](cards_from_files/__init__.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_dataset.py`](cards_from_files/cards_dataset.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_files.py`](cards_from_files/cards_from_files.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_graphify.py`](cards_from_files/cards_from_graphify.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/cards_from_topics.py`](cards_from_files/cards_from_topics.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/context_card_dedup.py`](cards_from_files/context_card_dedup.py), [`hubofhubs/intelligence/subconscious/local_file_context/cards_from_files/conversation_card_builder.py`](cards_from_files/conversation_card_builder.py) and 411 more
 
 ### Top implementations of Provide local file context
 
@@ -52,12 +52,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of subconscious connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Provide local file context<br/>(provide-local-file-context)"]
     s1["Propose cards from files<br/>(propose-cards-from-files)"]
     s2["Choose folder files to show first<br/>(choose-folder-files-to-show-first)"]
     s1 -->|"cards, changed_card_ids"| s0
     s2 -->|"picks, left_out, pass_over_counts"| s0
 ```
+
+The same in words:
+
+- Propose cards from files gives cards, changed card ids to Provide local file context
+- Choose folder files to show first gives picks, left out, pass over counts to Provide local file context
 
 ## Implementations
 

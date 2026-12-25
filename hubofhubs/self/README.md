@@ -74,6 +74,7 @@ role, contradictions = define_each_parts_role(part_id)
 - **Used by:** [Run the parts as one whole](../README.md)
 - **Entry call:** `hubofhubs.run("assemble-the-whole-hub", {})`
 - **Selected implementation:** **[One-Call Assembly of the Whole Hub](assembler/SPECS.md#assemble-the-whole-hubzero_config):** Answers a question from what is remembered and from the web, holds the answer to its sources, acts on a goal only when the risk watch lets the step through, and audits the hub for consumer wording; each part comes from its selected arm.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](assembler/SPECS.md#metric-for-assemble-the-whole-hub):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -100,6 +101,7 @@ role, contradictions = define_each_parts_role(part_id)
 - **Used by:** [Run the parts as one whole](../README.md)
 - **Entry call:** `hubofhubs.run("verify-system-integrity", ['examplevendor'])`
 - **Selected implementation:** **[Audit of Vendor Wording, Staleness and Configuration](integrity/SPECS.md#verify-system-integrityprompts_as_data):** Scans the hub for vendor-name branches and reports how stale its research is and how much of it connects by configuration.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](integrity/SPECS.md#metric-for-verify-system-integrity-system-integrity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -133,6 +135,7 @@ role, contradictions = define_each_parts_role(part_id)
 - **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Run the parts as one whole](../README.md)
 - **Entry call:** `hubofhubs.run("define-each-parts-role", 'assemble-the-whole-hub')`
 - **Selected implementation:** **[Role Checked against the Part's Calls](role_understanding/SPECS.md#define-each-parts-rolechecked_role):** States the recorded role and adds the contradictions it has with the part's records and code: an owner that names no solution, a part that names itself as owner, and a call its code makes to a solution it neither uses nor delegates to.
+- **Latest result:** Role as the Record States It (`recorded_role`), score 0.78 (9 of 13 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](role_understanding/SPECS.md#metric-for-define-each-parts-role):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

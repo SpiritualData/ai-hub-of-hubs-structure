@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Consciousness connect
+    accDescr: 4 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Confirm or proceed on an AI answer<br/>(confirm-or-proceed-on-an-ai-answer)"]
     s1["Understand next focus<br/>(understand-next-focus)"]
     s2["Ask the question that matters most<br/>(ask-the-question-that-matters-most)"]
@@ -33,6 +35,11 @@ flowchart LR
     s0 -->|"decision, holds, chance_wrong, loss, reason"| s3
     s2 -->|"question, why, worth, others, quiet, next_at"| s1
 ```
+
+The same in words:
+
+- Confirm or proceed on an AI answer gives decision, holds, chance wrong, loss, reason to Limit confirmations along a path
+- Ask the question that matters most gives question, why, worth, others, quiet, next at to Understand next focus
 
 ## Code view
 
@@ -103,6 +110,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("work-with-the-ai-during-a-session", ...)`
 - **Selected implementation:** **[AI Session Experience](ai_session_experience/README.md):** Working with the AI while it works. Takes the session's events once and gives Structure In View first, then Frontend Interface (the run and that structure as plain data) and Terminal Experience (the structure as lines), and hands the interactive terminal entry through.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-work-with-the-ai-during-a-session):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
@@ -125,6 +133,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("carry-an-ask-to-a-person-and-the-answer-back", {'person': 'person-1'})`
 - **Selected implementation:** **[ESOI Queue](asks_and_answers/SPECS.md#carry-an-ask-to-a-person-and-the-answer-backesoi_queue):** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+- **Latest result:** ESOI Queue (`esoi_queue`), score 0.99 (26 of 26 cases), 2026-12-20
 - **Metric:** **[Measure implementations on real cases](asks_and_answers/SPECS.md#metric-for-carry-an-ask-to-a-person-and-the-answer-back):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -152,6 +161,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("learn-from-feedback", {'person': '', 'feedback': {}})`
 - **Selected implementation:** **[Scoped Record Edit](feedback_learning/SPECS.md#learn-from-feedbackscoped_record_edit):** A correction that names what it concerns (``about``: a record id; ``field``; ``to``: the new value) becomes one edit to that record, scoped to the person who gave it. Feedback that names no target or no new value is returned unresolved with what is missing, because guessing an edit would change behaviour for someone on a misreading. A turn reported as handled badly (structured signals: unmet goal, error, empty reply, work pushed back to the person, unhappy follow-up) becomes one proposed new case for a dataset of badly handled inputs, for a person to prioritise.
+- **Latest result:** Scoped Record Edit (`scoped_record_edit`), 100% (19 of 19 cases), 2026-11-06
 - **Metric:** **[Measure implementations on real cases](feedback_learning/SPECS.md#metric-for-learn-from-feedback):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -177,6 +187,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Gate a piece before it is handed on](../intelligence/mind/delegation/README.md), [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("decide-when-to-ask-a-person", {'signal': {'signal': 'proceed'}, 'person': ''})`
 - **Selected implementation:** **[Per-Person Severity Policy](judgment_calls/SPECS.md#decide-when-to-ask-a-personseverity_policy):** Proceeds up to the severity a person set, declines from the severity they set and asks in between, to whom they named, with the timing the severity calls for (a medium risk waits and is batched while safe work continues, a high one blocks).
+- **Latest result:** Per-Person Severity Policy (`severity_policy`), 100% (72 of 72 cases), 2026-11-04
 - **Metric:** **[Measure implementations on real cases](judgment_calls/SPECS.md#metric-for-decide-when-to-ask-a-person):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -206,6 +217,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md), [Turn a request into a response](../README.md), [Keep working toward what matters beyond the request](../intelligence/SPECS.md#keep-working-toward-what-matters-beyond-the-request)
 - **Entry call:** `hubofhubs.run("prioritize-what-competes-for-attention", ...)`
 - **Selected implementation:** **[Stated and Carried Fields](prioritization/SPECS.md#prioritize-what-competes-for-attentionstated_fields):** Orders the candidates by what the person stated and the fields the data carries: what the person pinned first and deferred last, what their feedback implies, the kind in the order the person gave, a blocked item after the unblocked, the person's own rank (ranked first, unranked after), the earlier deadline, the older ask, the more people waiting and the longer since a nudge. Each place has a reason in words and a weighted milestone.
+- **Latest result:** As Given (`as_given`), score 0.32 (1 of 34 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](prioritization/SPECS.md#metric-for-prioritize-what-competes-for-attention):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -236,6 +248,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("act-as-a-representative", '')`
 - **Selected implementation:** **[Declared Authority](representatives/SPECS.md#act-as-a-representativedeclared_authority):** Each representative is what was declared for it, a person's or a character's; one with no declaration gets the least authority over the asker's own data only, and its data scope never reaches past what the asker may open.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](representatives/SPECS.md#metric-for-act-as-a-representative):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -260,6 +273,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("take-in-requests-once", {'person': ''})`
 - **Selected implementation:** **[Every Declared Source](request_intake/SPECS.md#take-in-requests-onceevery_declared_source):** Pulls from each declared source (or the ones named), drops a request with no text, a duplicate and a request from another person, and keeps arrival order.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](request_intake/SPECS.md#metric-for-take-in-requests-once):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -286,6 +300,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("simulate-people-for-measurement", ...)`
 - **Selected implementation:** **[Cast Spread over Stated Differences](simulated_people/SPECS.md#simulate-people-for-measurementattribute_grid_cast):** Lays the stated differences of the population out as a grid, gives each person a cell of their own, and has a model write that person's background, intent and way of deciding from the cell and the real examples given.
+- **Latest result:** Cast Spread over Stated Differences (`attribute_grid_cast`), score 0.99 (20 of 20 cases), 2026-12-14
 - **Metric:** **[Measure implementations on real cases](simulated_people/SPECS.md#metric-for-simulate-people-for-measurement):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -311,6 +326,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Limit confirmations along a path](judgment_calls/path_confirmations/README.md), [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", ...)`
 - **Selected implementation:** **[Expected Loss Against One Interruption](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answerexpected_loss):** Corrects the stated certainty with the measured table, multiplies the chance of being wrong by the harm of each step that uses the answer, and holds the steps where that is more than one interruption, plus every step that cannot be undone. What is worth a line is listed for later; the rest goes on.
+- **Latest result:** Expected Loss Against One Interruption (`expected_loss`), score 0.99 (480 of 480 cases), 2026-12-22
 - **Metric:** **[Measure implementations on real cases](judgment_calls/confirm_answer/SPECS.md#metric-for-confirm-or-proceed-on-an-ai-answer):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -324,6 +340,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("understand-next-focus", ...)`
 - **Selected implementation:** **[Rules Then Judgement](judgment_calls/next_focus/SPECS.md#understand-next-focusrules_then_judgement):** ESOI finds what could come next and orders it. This adds the two judgements its rules leave open. Whether something is worth interrupting this person for is weighed for one candidate at a time, in ESOI's order, by Ask the question that matters most, so it can keep quiet but never reorder. When several stand first together, one model call says which means most for what the person works toward; with no model given, ESOI's first stands.
+- **Latest result:** not measured yet
 
 ### [Ask the question that matters most](judgment_calls/next_question/README.md) ([`ask-the-question-that-matters-most`](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most))
 
@@ -335,6 +352,8 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
+**Inherited:** parameters from decide-when-to-ask-a-person
+
 - **Problems:**
   - **[The question that matters goes unasked](SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and most AI assistants leave them unraised, ask them all at once in a form, or ask whichever came first, so the one answer that would settle the most stays missing.
 - **Ideals:**
@@ -343,6 +362,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Understand next focus](judgment_calls/next_focus/README.md), [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("ask-the-question-that-matters-most", ...)`
 - **Selected implementation:** **[Worth Less the Interruption](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-mostworth_less_the_interruption):** One formula of written assumptions: the doubt an answer removes times what waits on it, the person's own order and a milestone, times how likely this person answers that kind of question, less the minutes and the chance of an unwanted interruption; at most one a day and two passed over a week.
+- **Latest result:** Worth Less the Interruption (`worth_less_the_interruption`), score 0.65 (40 of 40 cases), 2026-12-22
 - **Metric:** **[Measure implementations on real cases](judgment_calls/next_question/SPECS.md#metric-for-ask-the-question-that-matters-most):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -369,6 +389,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 - **Used by:** [Continue a path from kept outputs](../intelligence/mind/kept_path/README.md), [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("limit-confirmations-along-a-path", ...)`
 - **Selected implementation:** **[One Batch and a Record of Each Person](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-pathbatched_and_learned):** Judges every answer with Confirm or proceed on an AI answer, corrected by this person's own record on its topic, asks at most three in one batch and at most two batches, and lists the rest for the end; a step that cannot be undone, or only with real work, waits for the next batch instead.
+- **Latest result:** One Batch and a Record of Each Person (`batched_and_learned`), score 0.65 (40 of 40 cases), 2026-12-22
 - **Metric:** **[Measure implementations on real cases](judgment_calls/path_confirmations/SPECS.md#metric-for-limit-confirmations-along-a-path):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**

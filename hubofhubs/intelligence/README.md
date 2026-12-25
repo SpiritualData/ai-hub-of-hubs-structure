@@ -26,12 +26,19 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Intelligence connect
+    accDescr: 3 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Prepare information for the Mind<br/>(prepare-information-for-the-mind)"]
     s1["Plan and respond to a request<br/>(plan-and-respond-to-a-request)"]
     s2["Signal risks before risky steps<br/>(signal-risks-before-risky-steps)"]
     s0 -->|"cards, file_pieces, intuition_offers, part_steps"| s1
     s2 -->|"risk_report"| s1
 ```
+
+The same in words:
+
+- Prepare information for the Mind gives cards, file pieces, intuition offers, part steps to Plan and respond to a request
+- Signal risks before risky steps gives risk report to Plan and respond to a request
 
 ## Code view
 
@@ -104,6 +111,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("think-critically-about-a-request", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Critical Thinking](critical_thinking/README.md):** Holding a request to a measure by reasoned judgement. Translates the request into a target, weighs each judgement made for it before acting on it, checks the goal, keeps working while it is unmet, judges the response against the resolved quality profile, and reports every step.
+- **Latest result:** Critical Thinking (`critical_thinking`), score 1.00 (18 of 18 cases), 2026-11-06
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-think-critically-about-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2), (outcome-observation, 0.2)]
   - **Measured by:**
@@ -135,6 +143,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request), [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("prepare-information-for-the-mind", 'rust release')`
 - **Selected implementation:** **[The Subconscious](subconscious/README.md):** Finding and preparing information for the Mind. Recalls the cards the context assembler names for a query, then the cards the store finds by its words, and fills the store from a folder's files through the card builder, and, given a working folder, the files of it to show first and the folders to leave out (Folder View).
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-prepare-information-for-the-mind):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (reference-set-check, 0.5)]
   - **Measured by:**
@@ -166,6 +175,8 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("plan-and-respond-to-a-request", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[The Mind](mind/README.md):** What the Mind sees and does for one request. Runs Context Intake, the Planner, Delegation and the Response Writer in order, gates each piece through the Nervous System and Judgment Calls before it is handed on, replans only what failed, and reports every step, including the ones that have no arm yet.
+- **Latest result:** not measured yet
+- **Declared, but not returned by the entry call yet:** `written_output`, `part_steps`. The call returns a report on the parts of the solution
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-plan-and-respond-to-a-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
@@ -190,6 +201,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("keep-working-toward-what-matters-beyond-the-request", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[The Higher Mind](higher_mind/README.md):** The long view across requests. Reads the objectives, the memory and the guidance for a request and reports every step.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-keep-working-toward-what-matters-beyond-the-request):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 1)]
   - **Measured by:**
@@ -220,6 +232,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Gate a piece before it is handed on](mind/delegation/README.md), [Turn a request into a response](../README.md), [Plan and respond to a request](SPECS.md#plan-and-respond-to-a-request)
 - **Entry call:** `hubofhubs.run("signal-risks-before-risky-steps", 'delete the old backup folder')`
 - **Selected implementation:** **[Consent Gate](nervous_system/SPECS.md#signal-risks-before-risky-stepsconsent_gate):** Reads a step by rule, with no model call, and sends one risk signal: high for a step that pays, sends outward, deletes, publishes or uses a credential, medium for a step the rules cannot classify, none for plain reading.
+- **Latest result:** Consent Gate (`consent_gate`), score 0.74 (38 of 60 cases), 2026-11-17
 - **Metric:** **[Measure implementations on real cases](nervous_system/SPECS.md#metric-for-signal-risks-before-risky-steps-nervous-system):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (labelled-answer-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**
@@ -257,6 +270,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("start-standing-work-when-due", {'schedules': [], 'now': '2026-07-12T09:00:00Z'})`
 - **Selected implementation:** **[Calendar Periods and Events](proactivity/SPECS.md#start-standing-work-when-duecalendar_and_events):** Due by calendar period in the schedule's own zone, on the days and at the time of day of its window (once per occasion, within its grace), by a run requested after the last run, or by an event after the last run for a reactive schedule; an unreadable time fails open to due.
+- **Latest result:** Calendar Periods and Events (`calendar_and_events`), 100% (43 of 43 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](proactivity/SPECS.md#metric-for-start-standing-work-when-due-proactivity):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -293,6 +307,7 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 - **Used by:** [Turn a request into a response](../README.md)
 - **Entry call:** `hubofhubs.run("watch-the-structure", ...)`
 - **Selected implementation:** **[Best Tier Call](nervous_system/structure_watch/SPECS.md#watch-the-structurebest_tier_call):** One call on the best tier over the code-built digest, none when the digest is unchanged, the run is at its ceiling or the watch is off; a reply that is not the JSON asked for falls back to the code's findings. Items are routed through Judgment Calls.
+- **Latest result:** Best Tier Call (`best_tier_call`), score 1.00 (18 of 18 cases), 2026-11-10
 - **Metric:** **[Measure implementations on real cases](nervous_system/structure_watch/SPECS.md#metric-for-watch-the-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.25), (scripted-check, 0.25), (when-metrics-are-run, 0.25), (resource-metering, 0.25)]
   - **Measured by:**

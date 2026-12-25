@@ -14,6 +14,8 @@ Part of [Decide when to ask a person](../README.md)
 
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
+**Inherited:** parameters from decide-when-to-ask-a-person
+
 - **Problems:**
   - **[The question that matters goes unasked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and most AI assistants leave them unraised, ask them all at once in a form, or ask whichever came first, so the one answer that would settle the most stays missing.
 - **Ideals:**

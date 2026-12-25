@@ -68,7 +68,7 @@ Part of [The Tools](../README.md)
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 281 more
+- Implemented by: [`hubofhubs/world/tools/delegated_agent_sessions/__init__.py`](__init__.py), [`hubofhubs/world/tools/delegated_agent_sessions/acp_config.py`](acp_config.py), [`hubofhubs/world/tools/delegated_agent_sessions/acp_protocol.py`](acp_protocol.py), [`hubofhubs/world/tools/delegated_agent_sessions/acp_runner.py`](acp_runner.py), [`hubofhubs/world/tools/delegated_agent_sessions/acp_session.py`](acp_session.py), [`hubofhubs/world/tools/delegated_agent_sessions/adaptive_native_runner.py`](adaptive_native_runner.py), [`hubofhubs/world/tools/delegated_agent_sessions/agent_channel.py`](agent_channel.py), [`hubofhubs/world/tools/delegated_agent_sessions/answer_check.py`](answer_check.py) and 281 more
 
 ### Top implementations of Delegate work to agent sessions
 

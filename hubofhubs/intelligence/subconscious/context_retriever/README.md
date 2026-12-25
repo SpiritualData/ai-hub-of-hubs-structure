@@ -29,7 +29,7 @@ Part of [The Subconscious](../README.md)
     - **[reference-set-check](../../../self/integrity/measuring_methods/SPECS.md#reference-set-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
     - **[when-metrics-are-run](../../../self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Retrieve context within a token budget
 
@@ -54,6 +54,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -69,7 +71,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Write search queries for a task
 
@@ -90,6 +92,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -105,7 +109,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Write keyword queries for a task
 
@@ -126,6 +130,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -141,7 +147,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Choose relevant candidates for a task
 
@@ -162,6 +168,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -177,7 +185,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Describe what a task touches
 
@@ -198,6 +206,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -213,7 +223,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/subconscious/context_retriever/__init__.py`](__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/abstain.py`](abstain.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/__init__.py`](assemblers/__init__.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/bm25_store.py`](assemblers/bm25_store.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/composite_assembler.py`](assemblers/composite_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/digest_by_need.py`](assemblers/digest_by_need.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/file_retrieval_assembler.py`](assemblers/file_retrieval_assembler.py), [`hubofhubs/intelligence/subconscious/context_retriever/assemblers/hybrid_assembler.py`](assemblers/hybrid_assembler.py) and 411 more
 
 ### Top implementations of Find what records say about a need
 
@@ -230,6 +240,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of subconscious connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Retrieve context within a token budget<br/>(retrieve-context-within-a-token-budget)"]
     s1["Write search queries for a task<br/>(write-search-queries-for-a-task)"]
     s2["Write keyword queries for a task<br/>(write-keyword-queries-for-a-task)"]
@@ -240,6 +252,13 @@ flowchart LR
     s3 -->|"kept"| s0
     s4 -->|"association"| s0
 ```
+
+The same in words:
+
+- Write search queries for a task gives hits to Retrieve context within a token budget
+- Write keyword queries for a task gives hits to Retrieve context within a token budget
+- Choose relevant candidates for a task gives kept to Retrieve context within a token budget
+- Describe what a task touches gives association to Retrieve context within a token budget
 
 ## Implementations
 

@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Critical Thinking connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
     s1["Judge a claim against evidence<br/>(judge-a-claim-against-evidence)"]
     s2["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
@@ -18,3 +20,10 @@ flowchart LR
     s1 -->|"failing"| s0
     s2 -->|"change_made, pending_approval, refusal_reason"| s3
 ```
+
+The same in words:
+
+- Check a decision with independent views gives outcome, result, calls used, agreement, findings to Keep milestones measurable
+- Check a decision with independent views gives outcome, result, calls used, agreement, findings to Judge response quality
+- Judge a claim against evidence gives failing to Check a decision with independent views
+- Apply changes to ESOI specifications gives change made, pending approval, refusal reason to Keep milestones measurable

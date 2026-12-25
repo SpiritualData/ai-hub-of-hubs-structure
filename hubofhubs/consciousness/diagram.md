@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Consciousness connect
+    accDescr: 4 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Confirm or proceed on an AI answer<br/>(confirm-or-proceed-on-an-ai-answer)"]
     s1["Understand next focus<br/>(understand-next-focus)"]
     s2["Ask the question that matters most<br/>(ask-the-question-that-matters-most)"]
@@ -15,3 +17,8 @@ flowchart LR
     s0 -->|"decision, holds, chance_wrong, loss, reason"| s3
     s2 -->|"question, why, worth, others, quiet, next_at"| s1
 ```
+
+The same in words:
+
+- Confirm or proceed on an AI answer gives decision, holds, chance wrong, loss, reason to Limit confirmations along a path
+- Ask the question that matters most gives question, why, worth, others, quiet, next at to Understand next focus

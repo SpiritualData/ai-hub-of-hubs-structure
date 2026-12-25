@@ -12,6 +12,8 @@
 
 > Chosen now: [Worth Less the Interruption](#ask-the-question-that-matters-mostworth_less_the_interruption) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
+> Inherited, and not written here: parameters from decide-when-to-ask-a-person.
+
 **Name:** Ask the question that matters most
 
 **Approach:** Weigh what an answer would settle against what asking costs this person, and put one question in front of them only when something is left.

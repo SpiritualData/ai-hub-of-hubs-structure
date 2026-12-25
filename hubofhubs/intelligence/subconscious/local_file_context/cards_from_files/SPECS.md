@@ -115,6 +115,8 @@
 
 > Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Group overlapping topic cards
 
 **Approach:** Give the model the numbered cards of one candidate cluster as data and have it fill one input: the groups of card numbers that describe the same concept, each card in exactly one group.

@@ -131,6 +131,8 @@
 
 > Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Write search queries for a task
 
 **Approach:** Give the model the task as data and the number of queries, and have it fill one input: the queries, each short and different from the others.
@@ -193,6 +195,8 @@
 <!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=2a64eb31 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 specializes=2b58f6fd -->
 
 > Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
+
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Write keyword queries for a task
 
@@ -257,6 +261,8 @@
 
 > Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Choose relevant candidates for a task
 
 **Approach:** Give the model the task and the numbered candidates as data, and have it fill one input: the numbers of the candidates that are genuinely relevant, or none.
@@ -320,6 +326,8 @@
 
 > Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+
 **Name:** Describe what a task touches
 
 **Approach:** Give the model the task and the region it touched (files and symbols) as data, and have it fill one input: one short sentence.
@@ -382,6 +390,8 @@
 <!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=ed5cdb53 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 specializes=2b58f6fd -->
 
 > Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
+
+> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Find what records say about a need
 

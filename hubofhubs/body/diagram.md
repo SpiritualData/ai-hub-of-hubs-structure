@@ -8,7 +8,13 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Body connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Give the AI a system's internal context<br/>(give-the-ai-a-systems-internal-context)"]
     s1["Store and find cards<br/>(store-and-find-cards)"]
     s1 -->|"added_card_id, card, matching_cards, deleted, card_count"| s0
 ```
+
+The same in words:
+
+- Store and find cards gives added card id, card, matching cards, deleted, card count to Give the AI a system's internal context

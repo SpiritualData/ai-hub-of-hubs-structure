@@ -27,7 +27,7 @@ Part of [The Body](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/body/__init__.py`](../__init__.py), [`hubofhubs/body/example_matching/__init__.py`](../example_matching/__init__.py), [`hubofhubs/body/example_matching/embedded_search.py`](../example_matching/embedded_search.py), [`hubofhubs/body/example_matching/example_set.py`](../example_matching/example_set.py), [`hubofhubs/body/example_matching/improve_examples.py`](../example_matching/improve_examples.py), [`hubofhubs/body/example_matching/interface.py`](../example_matching/interface.py), [`hubofhubs/body/example_matching/masked_examples.py`](../example_matching/masked_examples.py), [`hubofhubs/body/example_matching/masking.py`](../example_matching/masking.py) and 109 more
+- Implemented by: [`hubofhubs/body/internal_context/__init__.py`](__init__.py), [`hubofhubs/body/internal_context/card_store/__init__.py`](card_store/__init__.py), [`hubofhubs/body/internal_context/card_store/background_pacing.py`](card_store/background_pacing.py), [`hubofhubs/body/internal_context/card_store/card.py`](card_store/card.py), [`hubofhubs/body/internal_context/card_store/card_limit.py`](card_store/card_limit.py), [`hubofhubs/body/internal_context/card_store/card_limit_report.py`](card_store/card_limit_report.py), [`hubofhubs/body/internal_context/card_store/card_origin.py`](card_store/card_origin.py), [`hubofhubs/body/internal_context/card_store/card_repository.py`](card_store/card_repository.py) and 109 more
 
 ### Top implementations of Give the AI a system's internal context
 
@@ -51,10 +51,16 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of body connect
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Give the AI a system's internal context<br/>(give-the-ai-a-systems-internal-context)"]
     s1["Store and find cards<br/>(store-and-find-cards)"]
     s1 -->|"added_card_id, card, matching_cards, deleted, card_count"| s0
 ```
+
+The same in words:
+
+- Store and find cards gives added card id, card, matching cards, deleted, card count to Give the AI a system's internal context
 
 ## Implementations
 

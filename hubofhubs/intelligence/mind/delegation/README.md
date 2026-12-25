@@ -27,7 +27,7 @@ Part of [The Mind](../README.md)
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 411 more
 
 ### Top implementations of Delegate work with its authority
 
@@ -64,7 +64,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Measured by:**
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 386 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 413 more
 
 ### Top implementations of Gate a piece before it is handed on
 
@@ -87,6 +87,8 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
+**Inherited:** knowledge from delegate-work-with-its-authority
+
 - **Problems:**
   - **[Coder not told the rules](SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
 - **Ideals:**
@@ -99,7 +101,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **Formula:** [(scripted-check, 1)]
   - **Measured by:**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
-- Implemented by: [`hubofhubs/intelligence/__init__.py`](../../__init__.py), [`hubofhubs/intelligence/critical_thinking/__init__.py`](../../critical_thinking/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/__init__.py`](../../critical_thinking/approach_choice/__init__.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/design_choice_scale.csv`](../../critical_thinking/approach_choice/design_choice_scale.csv), [`hubofhubs/intelligence/critical_thinking/approach_choice/forecast_choice.py`](../../critical_thinking/approach_choice/forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/interface.py`](../../critical_thinking/approach_choice/interface.py), [`hubofhubs/intelligence/critical_thinking/approach_choice/tests/test_forecast_choice.py`](../../critical_thinking/approach_choice/tests/test_forecast_choice.py), [`hubofhubs/intelligence/critical_thinking/context_sufficiency/__init__.py`](../../critical_thinking/context_sufficiency/__init__.py) and 384 more
+- Implemented by: [`hubofhubs/intelligence/mind/delegation/__init__.py`](__init__.py), [`hubofhubs/intelligence/mind/delegation/coding.py`](coding.py), [`hubofhubs/intelligence/mind/delegation/delegation.py`](delegation.py), [`hubofhubs/intelligence/mind/delegation/gate.py`](gate.py), [`hubofhubs/intelligence/mind/delegation/interface.py`](interface.py), [`hubofhubs/intelligence/mind/delegation/limits.py`](limits.py), [`hubofhubs/intelligence/mind/delegation/overseer/__init__.py`](overseer/__init__.py), [`hubofhubs/intelligence/mind/delegation/overseer/oversee.py`](overseer/oversee.py) and 411 more
 
 ### Top implementations of Change a project's code
 

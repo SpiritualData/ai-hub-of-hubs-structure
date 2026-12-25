@@ -76,6 +76,8 @@
 
 > Chosen now: [Plan Again What Failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (it is the one selected).
 
+> Inherited, and not written here: knowledge from plan-a-request-into-pieces.
+
 **Name:** Replan the pieces that did not deliver
 
 **Approach:** Read from the last attempt's results which pieces were refused, failed or fell short of their sub-goal, tell the Planner those and why, and plan only them again.

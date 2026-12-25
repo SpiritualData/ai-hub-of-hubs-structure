@@ -27,7 +27,7 @@ Part of [The Tools](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 281 more
+- Implemented by: [`hubofhubs/world/tools/agent_action_format/__init__.py`](__init__.py), [`hubofhubs/world/tools/agent_action_format/arms.py`](arms.py), [`hubofhubs/world/tools/agent_action_format/interface.py`](interface.py), [`hubofhubs/world/tools/agent_action_format/tests/test_agent_action_format.py`](tests/test_agent_action_format.py), [`hubofhubs/world/tools/agent_action_format/tests/test_v4a.py`](tests/test_v4a.py), [`hubofhubs/world/tools/agent_action_format/v4a.py`](v4a.py), [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py) and 281 more
 
 ### Top implementations of Execute actions in the model's format
 

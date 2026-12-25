@@ -26,6 +26,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of Critical Thinking connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Check a decision with independent views<br/>(check-a-decision-with-independent-views)"]
     s1["Judge a claim against evidence<br/>(judge-a-claim-against-evidence)"]
     s2["Apply changes to ESOI specifications<br/>(apply-changes-to-esoi-specifications)"]
@@ -36,6 +38,13 @@ flowchart LR
     s1 -->|"failing"| s0
     s2 -->|"change_made, pending_approval, refusal_reason"| s3
 ```
+
+The same in words:
+
+- Check a decision with independent views gives outcome, result, calls used, agreement, findings to Keep milestones measurable
+- Check a decision with independent views gives outcome, result, calls used, agreement, findings to Judge response quality
+- Judge a claim against evidence gives failing to Check a decision with independent views
+- Apply changes to ESOI specifications gives change made, pending approval, refusal reason to Keep milestones measurable
 
 ## Code view
 
@@ -94,6 +103,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("choose-approaches-by-likelihood", ...)`
 - **Selected implementation:** **[Forecast Choice](approach_choice/SPECS.md#choose-approaches-by-likelihoodforecast_choice):** A candidate that breaks a settled rule is out, on its own quoted words and a second call asked only that. Each rater then reads one candidate at a time and gives three parts (effectiveness for the decision's ideals, the perspectives it answers, and whether what would carry it works here) a level with a reason. ESOI's forecast turns the levels into a likelihood, updated on recorded outcomes. Candidates are compared only on parts all of them could be rated on. The highest is chosen; when others reach the same level the best few are put head to head, an ideal counting only when every rater agrees in both orders, and otherwise the answer is a tie.
+- **Latest result:** Forecast Choice (`forecast_choice`), score 1.00 (11 of 11 cases), 2026-12-21
 - **Metric:** **[Check answers against labels](approach_choice/SPECS.md#metric-for-choose-approaches-by-likelihood):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 0.5), (second-reading, 0.25), (measure-likelihood-calibration, 0.25)]
   - **Measured by:**
@@ -118,6 +128,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-whether-context-is-sufficient", ...)`
 - **Selected implementation:** **[Scored Against a Line](context_sufficiency/SPECS.md#judge-whether-context-is-sufficientscored_against_a_line):** Takes the consumer's scorer for each item (a value in, a score from 0 to 100 out), calls a value sufficient at or above a line, and returns the score as a number from 0 to 1 to order what to ask first. The line is fixed from labelled cases by `line_from_cases`; a scorer that states its own verdict is believed over a line; with neither the arm raises.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](context_sufficiency/SPECS.md#metric-for-judge-whether-context-is-sufficient):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (labelled-answer-check, 0.5)]
   - **Measured by:**
@@ -144,6 +155,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Judge response quality](response_quality/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
 - **Entry call:** `hubofhubs.run("check-a-decision-with-independent-views")`
 - **Selected implementation:** **[Independent Views, Adjudicated on Disagreement](decision_check/SPECS.md#check-a-decision-with-independent-viewsagreement_check):** Runs one short structured call per view in parallel, each shown only its slice of evidence, counts the draft and any vote the consumer holds, and reconciles by agreement; a disagreement goes to one call that sees only the disagreeing views and must quote evidence that code finds in them. For a reply, each span a view lists is confirmed by an independent call and only a confirmed span is rewritten or removed.
+- **Latest result:** Independent Views, Adjudicated on Disagreement (`agreement_check`), 89% (33 of 37 cases), 2026-12-21
 - **Metric:** **[Measure implementations on real cases](decision_check/SPECS.md#metric-for-check-a-decision-with-independent-views):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -161,6 +173,8 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 
+**Inherited:** knowledge from form-a-prompt-from-its-solution
+
 - **Problems:**
   - **[Cheap model decisions are unreliable](decision_check/SPECS.md#hprob-cheap-model-decisions-unreliable):** A cheap model asked for a decision in one prompt that mixes every kind of evidence (rules, past examples, descriptions, tool records) often picks wrongly, and the pick is seldom checked against the evidence it should rest on.
   - **[Prompts written by hand at each call site](../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -171,6 +185,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Check a decision with independent views](decision_check/README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("judge-a-claim-against-evidence", ...)`
 - **Selected implementation:** **[Formed Prompt](decision_check/SPECS.md#judge-a-claim-against-evidenceformed_prompt):** The prompt is formed from this solution's own row and knowledge by the core, with the task, claims and evidence given, the standards supplied from ESOI records when the caller names an intent, and the verdicts asked.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (30 of 30 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](decision_check/SPECS.md#metric-for-judge-a-claim-against-evidence):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -196,6 +211,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Keep milestones measurable](metric_upkeep/README.md), [Align with the people served](../../README.md), [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("apply-changes-to-esoi-specifications", {'change': {}})`
 - **Selected implementation:** **[Record Field Edit](esoi_application/SPECS.md#apply-changes-to-esoi-specificationsrecord_field_edit):** Sets the one field a change names on the one record it names, or adds one record or milestone once (ensure-one), in the table its kind belongs to (problems, ideals, solutions, implementations, metrics, quality profiles), at the records location it is given. It refuses a change whose target, field or kind does not exist, whose value is empty or carries an em dash, and says why; a refused change leaves every record as it was, and a change the location holds for a person's approval is reported as proposed, never as applied. Text an AI writes into a specification is first rated for structure fit by the cheapest model tier; a refused write has the part the refusal names mended once, else it is not made, and the rating is kept with the implementation it describes.
+- **Latest result:** Record Field Edit (`record_field_edit`), 100% (10 of 10 cases), 2026-11-05
 - **Metric:** **[Measure implementations on real cases](esoi_application/SPECS.md#metric-for-apply-changes-to-esoi-specifications-esoi-application):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -228,6 +244,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("read-how-sure-a-person-is-from-their-words", {'words': 'probably Lisbon'})`
 - **Selected implementation:** **[Formed Prompt](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-wordsformed_prompt):** The prompt is formed from this solution's own row by the core, with the words given and the level asked.
+- **Latest result:** Formed Prompt (`formed_prompt`), score 1.00 (7 of 7 cases), 2026-12-21
 - **Metric:** **[Check promises with scripts](esoi_application/SPECS.md#metric-for-read-how-sure-a-person-is-from-their-words):** Give builders and reviewers trustworthy evidence on whether each written promise (a contract, or the proof a task requires) holds in the situations where people rely on it.
   - **Formula:** [(scripted-check, 0.5), (measurement-harness, 0.5)]
   - **Measured by:**
@@ -252,6 +269,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("check-goal-completion", ...)`
 - **Selected implementation:** **[Independent Review, Then the Stop Rule](goal_completion/SPECS.md#check-goal-completionindependent_review):** A second pass that reads only the last outcome, never the worker's claim nor the verdict it was handed, re-derives whether the goal is met, and then applies the pragmatic stop rule on that reading. It is an arm and not a stage so that the metric can rank it against the rule that trusts the check.
+- **Latest result:** Evidence Standard (`evidence_standard`), score 0.71 (54 of 92 cases), 2026-11-13
 - **Metric:** **[Measure implementations on real cases](goal_completion/SPECS.md#metric-for-check-goal-completion):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (scripted-check, 0.2), (labelled-answer-check, 0.2), (when-metrics-are-run, 0.2), (resource-metering, 0.2)]
   - **Measured by:**
@@ -281,6 +299,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("translate-success-into-metrics", {'request': 'what is the latest Rust version?'})`
 - **Selected implementation:** **[Goal Record with Default Budget](metric_translation/SPECS.md#translate-success-into-metricsgoal_record):** Turns a request into a goal record: met when the response addresses the request, within the default budget or what its parent has left.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](metric_translation/SPECS.md#metric-for-translate-success-into-metrics):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -305,6 +324,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("keep-milestones-measurable", ...)`
 - **Selected implementation:** **[Record Fields](metric_upkeep/SPECS.md#keep-milestones-measurablerecord_fields):** Decides each metric's state from its record fields by code, reads a stale or unmeasured metric through the reader its source names, and adds one intermediate metric for a milestone whose metric moves only through a person, written through ESOI Application after Decision Check agrees the child tracks the parent's done test.
+- **Latest result:** not measured yet
 - **Metric:** **[Measure implementations on real cases](metric_upkeep/SPECS.md#metric-for-keep-milestones-measurable):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.5), (scripted-check, 0.5)]
   - **Measured by:**
@@ -328,6 +348,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("gather-context-for-problems", ...)`
 - **Selected implementation:** **[Signals First](problem_context/SPECS.md#gather-context-for-problemssignals_first):** Leaves out what the person may not see and what they already decided on, takes the ranked items one source at a time up to a limit, and reads them in one call beside the named problems. Each item ends on a named problem, on a problem proposed for it, or nowhere.
+- **Latest result:** Signals First (`signals_first`), score 1.00 (20 of 20 cases), 2026-12-22
 - **Metric:** **[Check answers against labels](problem_context/SPECS.md#metric-for-gather-context-for-problems):** Show the people who rely on an implementation's answers how well it does on cases it has not seen.
   - **Formula:** [(labelled-answer-check, 0.5), (outcome-observation, 0.5)]
   - **Measured by:**
@@ -356,6 +377,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Plan and respond to a request](../SPECS.md#plan-and-respond-to-a-request), [Think critically about a request](../SPECS.md#think-critically-about-a-request), [Verify system integrity](../../self/integrity/README.md)
 - **Entry call:** `hubofhubs.run("judge-response-quality", ...)`
 - **Selected implementation:** **[Links Held to Their Evidence](response_quality/SPECS.md#judge-response-qualityevidence_check):** Finds every link in an answer and reports each one the evidence text does not contain.
+- **Latest result:** Links Held to Their Evidence (`evidence_check`), score 1.00 (15 of 15 cases), 2026-11-07
 - **Metric:** **[Measure implementations on real cases](response_quality/SPECS.md#metric-for-judge-response-quality):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (labelled-answer-check, 0.3333), (resource-metering, 0.3333)]
   - **Measured by:**
@@ -381,6 +403,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("pass-requests-through-every-relevant-solution", ...)`
 - **Selected implementation:** **[Network Passes](solution_passes/SPECS.md#pass-requests-through-every-relevant-solutionnetwork_passes):** One cheap pass per relevant solution in parallel on its generated prompt, then parent passes one level at a time that stop at the first scope with no effect on its children's combination, and one narrow pass per dependent; a consumer's own pass replaces the model pass for a solution it names.
+- **Latest result:** Network Passes (`network_passes`), 91% (10 of 11 cases), 2026-11-08
 - **Metric:** **[Measure implementations on real cases](solution_passes/SPECS.md#metric-for-pass-requests-through-every-relevant-solution-solution-passes):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.3333), (reference-set-check, 0.3333), (when-metrics-are-run, 0.3333)]
   - **Measured by:**
@@ -413,6 +436,7 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 - **Used by:** [Think critically about a request](../SPECS.md#think-critically-about-a-request)
 - **Entry call:** `hubofhubs.run("ground-conversations-in-structure", {'turn': {'move': 'none'}})`
 - **Selected implementation:** **[Structure Move](structure_in_conversation/SPECS.md#ground-conversations-in-structurestructure_move):** Builds the block the move calls for from the records first and the caller's draft for what is missing, and at most one offer that keeps the missing pieces as ensure-one additions; a plain move leaves the reply plain.
+- **Latest result:** No Structure (`none`), 17% (6 of 36 cases), 2026-11-11
 - **Metric:** **[Measure implementations on real cases](structure_in_conversation/SPECS.md#metric-for-ground-conversations-in-structure):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
   - **Formula:** [(measurement-harness, 0.2), (labelled-answer-check, 0.2), (judge-response-quality, 0.2), (real-use-replay, 0.2), (resource-metering, 0.2)]
   - **Measured by:**

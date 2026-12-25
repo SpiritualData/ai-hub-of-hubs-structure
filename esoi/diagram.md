@@ -8,6 +8,8 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 
 ```mermaid
 flowchart LR
+    accTitle: How the solutions of The Best Parts for AI Intelligence, Assembled and Proven connect
+    accDescr: 5 solutions and 4 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Bring in the outside world<br/>(bring-in-the-outside-world)"]
     s1["Run the parts as one whole<br/>(run-the-parts-as-one-whole)"]
     s2["Fit the hub to a system<br/>(fit-the-hub-to-a-system)"]
@@ -18,3 +20,10 @@ flowchart LR
     s3 -->|"response"| s1
     s4 -->|"acting_for, order, whether_to_ask, feedback_changes"| s1
 ```
+
+The same in words:
+
+- Bring in the outside world gives outside result to Run the parts as one whole
+- Fit the hub to a system gives data location, request arrival, allowed tools, practiced operations to Run the parts as one whole
+- Turn a request into a response gives response to Run the parts as one whole
+- Align with the people served gives acting for, order, whether to ask, feedback changes to Run the parts as one whole

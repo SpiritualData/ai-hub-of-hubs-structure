@@ -90,7 +90,7 @@ Part of [Model Plumbing](../README.md)
     - **[public-evidence](../../../self/integrity/measuring_methods/SPECS.md#public-evidence)**
     - **[scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](../../__init__.py), [`hubofhubs/world/flow.py`](../../flow.py), [`hubofhubs/world/interface.py`](../../interface.py), [`hubofhubs/world/learning/__init__.py`](../../learning/__init__.py), [`hubofhubs/world/learning/interface.py`](../../learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](../../learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](../../learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](../../learning/recorded_research.py) and 281 more
+- Implemented by: [`hubofhubs/world/model_plumbing/model_tier_chooser/__init__.py`](__init__.py), [`hubofhubs/world/model_plumbing/model_tier_chooser/interface.py`](interface.py), [`hubofhubs/world/model_plumbing/model_tier_chooser/model_registry.py`](model_registry.py), [`hubofhubs/world/model_plumbing/model_tier_chooser/public_metric.py`](public_metric.py), [`hubofhubs/world/model_plumbing/model_tier_chooser/role_tier_metrics.csv`](role_tier_metrics.csv), [`hubofhubs/world/model_plumbing/model_tier_chooser/role_tiers.csv`](role_tiers.csv), [`hubofhubs/world/model_plumbing/model_tier_chooser/role_tiers.py`](role_tiers.py), [`hubofhubs/world/model_plumbing/model_tier_chooser/tier_metrics.csv`](tier_metrics.csv) and 281 more
 
 ### Top implementations of Choose a model for each tier
 
