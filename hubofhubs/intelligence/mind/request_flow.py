@@ -5,13 +5,13 @@ handing work to another worker. So there is one kind of step and one door every 
 from __future__ import annotations
 
 import time
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
 from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
 GO_ON = "go on with this request"
@@ -165,7 +165,7 @@ def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence
     reads = [step for step in now if step.operation in known and known[step.operation].effect == READS]
     before = len(record.receipts)
     if reads:
-        with ThreadPoolExecutor(max_workers=len(reads)) as pool:
+        with ScopedThreadPoolExecutor(max_workers=len(reads)) as pool:
             record = record.received(tuple(pool.map(lambda step: through_the_door(step, record, known, system), reads)))
     changes = [step for step in now if step not in reads]
     releases = [step for step in changes if step.operation in known and known[step.operation].ends_only_talk]

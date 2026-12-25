@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import re
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set
 
@@ -17,6 +16,7 @@ from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize
 from hubofhubs.intelligence.mind.one_worker.tools import closed_list, meaning_of
 from hubofhubs.intelligence.mind.request_record import FORM, REQUEST, TRUTH, Finding, RequestRecord
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 
@@ -149,7 +149,7 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
     sentences = [sentence for sentence in sentences if sentence not in passed]
     task, evidence = brief_text("one_worker_check_task"), evidence_for(record, operations)
     whole = [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ScopedThreadPoolExecutor(max_workers=2) as pool:
         of_sentences = pool.submit(verdicts_for, sentences, task, evidence, judge, ask)
         of_whole = pool.submit(verdicts_for, whole, task, f"{evidence}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
         verdicts = {**of_sentences.result(), **{len(sentences) + place: verdict for place, verdict in of_whole.result().items()}}

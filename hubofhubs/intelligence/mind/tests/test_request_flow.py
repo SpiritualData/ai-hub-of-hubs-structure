@@ -1,4 +1,6 @@
 """The flow of one request: what is asked is carried out once, only when asked for, and the reply says what became of it."""
+import contextvars
+
 from hubofhubs.api import Asked, Finding, Operation, Passage, Receipt
 from hubofhubs.intelligence.mind.request_flow import OUT_OF_ROUNDS, STOPPED_BY_PERSON, Decision, Limits, Parts, QuietHost, Step, respond_to_request
 
@@ -264,3 +266,15 @@ def test_only_what_ends_only_talk_passes_while_they_talk_it_through_and_what_fol
 def test_what_was_done_before_a_request_stopped_is_not_done_again():
     response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)], already_done=(("add_item", {"title": "Oil"}),))
     assert shop.calls == [] and "done before the request stopped" in wrote[0]
+
+
+def test_reads_made_together_still_know_for_whom_they_are_made():
+    payer, seen = contextvars.ContextVar("payer", default="nobody"), []
+
+    class Billed(Shop):
+        def carry_out(self, name, inputs, person="", subject=""):
+            seen.append(payer.get())
+            return super().carry_out(name, inputs, person, subject)
+    payer.set("sam")
+    run("what is on my list and what is due?", [Decision((Step("read_plan", {}), Step("read_notes", {})))], shop=Billed())
+    assert seen == ["sam", "sam"]

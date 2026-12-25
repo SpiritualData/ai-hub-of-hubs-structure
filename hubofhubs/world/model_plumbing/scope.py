@@ -5,6 +5,7 @@ Split out of ``adapters.py`` by definition; that module re-exports every name he
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import threading
 import weakref
 from typing import Any, Callable, Dict, Optional
@@ -62,7 +63,8 @@ class ScopedThreadPoolExecutor(ThreadPoolExecutor):
     An orchestrator spawns these inside a turn (parallel subquestion answers, the overseer
     consult, context/guidance calls). Those are the turn's own model calls, so their tokens must
     show up in the turn's reported total; with a plain pool they would be counted against each
-    anonymous worker thread and silently dropped from the number the user sees.
+    anonymous worker thread and silently dropped from the number the user sees. What the caller holds in
+    context variables (who pays, which job a call is for) goes with each piece of work the same way.
     """
 
     def __init__(self, *args: Any, **kwargs: Any):
@@ -76,7 +78,7 @@ class ScopedThreadPoolExecutor(ThreadPoolExecutor):
             with bound_usage_scope(scope):
                 return fn(*inner_args, **inner_kwargs)
 
-        return super().submit(scoped, *args, **kwargs)
+        return super().submit(contextvars.copy_context().run, scoped, *args, **kwargs)
 
 
 class ScopedCounter:
