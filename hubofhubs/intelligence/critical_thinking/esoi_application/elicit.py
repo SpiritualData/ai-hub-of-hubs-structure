@@ -158,6 +158,26 @@ def text_of(value: Any) -> str:
     return "" if value is None or isinstance(value, (dict, list)) else str(value).replace(EM_DASH, ",").strip()
 
 
+def lines_in(text: Any) -> List[str]:
+    return [line.strip() for line in str(text or "").split("\n") if line.strip()]
+
+
+#: Two lines say the same when this share of the shorter one's words is in the other.
+SAME_LINE = 0.75
+
+
+def says_the_same(one: str, other: str) -> bool:
+    a, b = words_of(one), words_of(other)
+    return bool(a and b) and len(a & b) >= SAME_LINE * min(len(a), len(b))
+
+
+def with_what_was_said(held: Sequence[str], value: str, request: str) -> List[str]:
+    """The lines of the records with the person's own added; where both say the same, the person's words stand. The reader of the request is not shown what the records hold,
+    since it would give that back as said by the person."""
+    said = [line for line in lines_in(value) if supported(line, request)]
+    return [line for line in held if not any(says_the_same(line, new) for new in said)] + said
+
+
 def prompt_for(request: str, interface: Mapping[str, Any], asked: Sequence[Mapping[str, Any]], clauses: Sequence[str]) -> str:
     wanted = "\n".join(f"- {a['name']}: {a['what']}" for a in asked)
     numbered = "\n".join(f"{n}. {c}" for n, c in enumerate(clauses, 1))
@@ -216,13 +236,13 @@ def plan(interface: Mapping[str, Any], known: Optional[Mapping[str, Any]], prefi
     parameters = [p for p in interface.get("parameters") or [] if isinstance(p, Mapping) and p.get("name")]
     inputs = [i for i in interface.get("inputs") or [] if isinstance(i, Mapping) and i.get("name") and person_supplies(i, prompted)]
     items = [{"name": str(p["name"]), "what": str(p.get("what") or p["name"]), "default": text_of(p.get("default")), "optional": False, "prompt": prompt_text(p),
-              "ask": person_supplies(p, prompted), "key": prefix + str(p["name"])} for p in parameters] \
+              "ask": person_supplies(p, prompted), "key": prefix + str(p["name"]), "many": p.get("many") is True} for p in parameters] \
         + [{"name": str(i["name"]), "what": str(i.get("what") or i["name"]), "default": "", "optional": bool(i.get("optional")), "prompt": prompt_text(i), "ask": True,
-            "key": prefix + str(i["name"])} for i in inputs]
+            "key": prefix + str(i["name"]), "many": i.get("many") is True} for i in inputs]
     held = {str(k): text_of(v) for k, v in dict(known or {}).items() if text_of(v)}
     values = {a["name"]: {"value": held[a["name"]], "source": "known"} for a in items if a["name"] in held}
     question = " ".join(str(interface.get("application_question") or "").split())
-    return {"sid": sid, "interface": interface, "prompted": prompted, "items": items, "values": values, "open": [a for a in items if a["name"] not in values],
+    return {"sid": sid, "interface": interface, "prompted": prompted, "items": items, "values": values, "open": [dict(a, held=held.get(a["name"], "")) for a in items if a["name"] not in values or (a["many"] and a["ask"])],
             "question": question, "clauses": clauses_of(question), "no_interface": not parameters and not (interface.get("inputs") or [])}
 
 
@@ -234,13 +254,18 @@ def settle(p: Mapping[str, Any], said: Mapping[str, Any], request: str, sufficie
     findings: List[Dict[str, str]] = []
     for a in p["open"]:
         got = said.get(a["key"])
-        value = text_of(got.get("value") if isinstance(got, Mapping) else got)
+        given = got.get("value") if isinstance(got, Mapping) else got
+        value = "\n".join(filter(None, map(text_of, given))) if a["many"] and isinstance(given, list) else text_of(given)
         if value.lower() in ABSENT or re.search(r"\b(not (?:stated|given|said)|default)\b", value, re.I):
             continue
         how = str(got.get("how") if isinstance(got, Mapping) else "stated").lower()
         sure = got.get("sure") if isinstance(got, Mapping) else None
         doubted = isinstance(sure, (int, float)) and not isinstance(sure, bool) and sure < STATED_SURE
         source = "stated" if how == "stated" and not doubted and supported(value, request) else "inferred"
+        if a["held"]:      # what the records hold stays, and what the person says is added to it; a guess adds nothing
+            if source == "stated":
+                values[a["name"]] = {"value": "\n".join(with_what_was_said(lines_in(a["held"]), value, request)), "source": source}
+            continue
         values[a["name"]] = {"value": value, "source": source}
         if source == "inferred":
             drafts.append(a["name"])
@@ -284,7 +309,8 @@ def elicit(request: str, interface: Mapping[str, Any], ask: Callable[[str], str]
     ``interface``: ``{"solution_id", "parameters": [{"name", "what", "default" (optional), "prompt" (optional)}], "inputs": [{"name", "what", "prompt" (optional),
     "user_can_supply": bool (optional), "optional": bool (optional)}], "application_question"}`` (``interface_of`` builds it from a specification; an operation may pass its own).
     ``ask`` is the one model call, a prompt in and text out; at most one call is made, none when ``known`` covers every value the person could give. ``known`` maps a name to a
-    value the system already holds for this use.
+    value the system already holds for this use. An item marked ``"many": True`` holds several values, one per line: the request is read for it also when some are known, and what the
+    person says is added to them (without this, a limit in the records hid the limit the person had just stated).
 
     Who supplies an item (``person_supplies``): an item with a ``prompt`` is asked of the person when missing and is asked in that prompt; an interface in which some item has a prompt
     asks only the items that have one; an interface with no prompt at all (legacy) asks every input unless its ``user_can_supply`` is false, as before.

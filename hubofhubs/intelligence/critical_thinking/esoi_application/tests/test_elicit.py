@@ -41,6 +41,19 @@ def test_a_default_is_not_missing_and_the_question_is_trimmed_to_the_missing_cla
     assert out["missing"] == ["place"] and out["question"] == "Where do you want to go?"
 
 
+def test_what_a_person_says_is_added_to_a_list_that_the_records_fill_in_part():
+    calls, face = [], {"solution_id": "s", "parameters": [], "inputs": [{"name": "limits", "what": "hard limits", "prompt": "Any limits?", "optional": True, "many": True}]}
+    held = {"limits": "Done by 10 January"}
+    out = elicit("no more than 6,000 dollars", face, scripted({"values": {"limits": {"value": "No more than 6,000 dollars", "how": "stated"}}}, calls), known=held)
+    assert out["values"]["limits"] == {"value": "Done by 10 January\nNo more than 6,000 dollars", "source": "stated"} and "10 January" not in calls[0]
+    same = elicit("all done by 10 January", face, scripted({"values": {"limits": {"value": "All done by 10 January", "how": "stated"}}}), known=held)
+    assert same["values"]["limits"]["value"] == "All done by 10 January"
+    listed = elicit("no more than 6,000 dollars", face, scripted({"values": {"limits": {"value": ["No more than 6,000 dollars"], "how": "stated"}}}), known=held)
+    assert listed["values"]["limits"]["value"].endswith("6,000 dollars")
+    for said in ({}, {"limits": {"value": "Nothing noisy", "how": "inferred"}}):
+        assert elicit("paint it", face, scripted({"values": said}), known=held)["values"]["limits"] == {"value": "Done by 10 January", "source": "known"}
+
+
 def test_inputs_the_person_cannot_supply_and_optional_inputs_are_never_asked_for():
     calls = []
     out = elicit("go to Lisbon", INTERFACE, scripted({"values": {"place": {"value": "Lisbon", "how": "stated"}}}, calls))
