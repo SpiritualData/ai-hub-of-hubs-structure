@@ -1,7 +1,8 @@
 """The ranked risk report: an arm of the signal-risks-before-risky-steps seat that runs the consent gate as the fast reflex, then ranks what it found.
 
-The gate decides by rule, with no model call, whether the step is risky (``flag``), unsure or clear. This arm reuses the gate's class detection (``classes_named``
-and ``ConsentRules``) and emits one ``RiskSignal`` per risk class the step names, each with the class's default severity from the prior. The result is a ``RiskReport``,
+The gate decides by rule, with no model call, whether the step is risky (``flag``), unsure or clear. This arm finds the step's classes with ESOI's Find the risk tags
+(``risk_tags.py``; a class is a tag, shown by the words of ``ConsentRules`` or stated in the step's ``evidence["specifications"]``) and emits one ``RiskSignal`` per class, with the severity, weight
+and meaning that ESOI's Apply the risk tags says its tag calls for. The result is a ``RiskReport``,
 ordered most important FOR THIS PERSON first: the larger effective weight on top, then the higher severity on a tie. An effective weight is the person's own when they have one (their weights replace the prior
 class by class) and the prior's otherwise; the prior's weights already follow severity closely, so with no corrections the order is the severity order, and a correction can lift a medium class above a high one.
 ``report.top`` is the first signal, the one this person should hear first; ``report.severity`` is the highest severity of any signal, so an order that follows a person never hides how bad a step is. A class in ``handled`` was already dealt with in this run and is left out. An unsure step that names no class stays one medium signal, never
@@ -12,9 +13,10 @@ Two classes do not come from the words of the step. ``cumulative_load`` is many 
 fails if it waits: ``evidence["waiting"]`` lists items with the ``deadline`` (and optional ``overdue``) they carry and ``evidence["now"]`` is the time; the severity comes only from those fields,
 and an item with neither adds nothing. The inaction signal is a drive that feeds Prioritization (an item's ``risk_severity``), not an action of this part. Both are ranked like any class.
 
-The rules (the consent gate's five classes) are the fast reflex. With a ``detector`` (``class_detector.ModelClassDetector``, a fast-tier model through the hub's model entry point) a step the rules leave
-UNSURE is also read by the model, which may name more classes of the prior, among them the ones no word list finds (an irreversible change, exposed private data, an effect on a third party, untrusted code, granted
-access, a changed system, spent resources). Without a detector those classes are never named: they are specified in the prior and not detected. A model that cannot answer leaves the step one unclassified medium signal.
+The rules (the consent gate's five classes) are the fast reflex. With a ``detector`` (``class_detector.ModelClassDetector``, a fast-tier model through the hub's model entry point) every step the
+rules are not sure of, and every step they flag only for its words, is also read by the model. On an unsure step what the model finds is the answer, among it the classes no word list finds; on a
+flagged one the classes the words and the model both find are reported, or the model's own when they share none. A consent action (``pay``, ``send_mail``) is never dismissed. A model that finds nothing gives an empty report. Without a detector
+those further classes are never named: they are specified in the prior and not detected. A model that cannot answer leaves what the rules said.
 
 The prior is ``risk_prior.csv`` beside this file (columns ``risk_class,default_severity,prior_weight,meaning,why,source_url,source_date``). When the file is absent or unreadable
 the prior falls back to the gate's class names, every class high with equal weight. Standard library plus the hub and ``esoi``."""
@@ -25,9 +27,11 @@ from pathlib import Path
 from typing import Any, Callable, Collection, Dict, List, Mapping, Optional, Tuple
 
 from esoi import implementation
+from esoi.understanding.risk_tags.interface import Found
 
-from hubofhubs.intelligence.nervous_system.consent_gate import CLEAR, FLAG, UNSURE, ConsentRules, classes_named, judge, parse_digest
+from hubofhubs.intelligence.nervous_system.consent_gate import CLEAR, FLAG, UNSURE, ConsentRules, judge, parse_digest, words_found
 from hubofhubs.intelligence.nervous_system.digest import build_digest
+from hubofhubs.intelligence.nervous_system.risk_tags import STEP, applied, found_in, tag_table
 from hubofhubs.intelligence.nervous_system.signals import HIGH, LOW, MEDIUM, RANK, RiskReport, RiskSignal
 from hubofhubs.intelligence.nervous_system.step_watch import step_findings
 
@@ -103,14 +107,15 @@ def person_weights(weights: Optional[Mapping[str, Any]], person: str) -> Dict[st
 @implementation("signal-risks-before-risky-steps", "ranked_report")
 class RankedReport:
     """Names every risk class the step carries and orders them by the person's weights (default: the public-source prior), severity on a tie; a handled class is left out.
-    With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules leave unsure is also read by a fast-tier model (see ``class_detector``)."""
+    With no ``detector`` it is rules and a local csv: no model, no network. With one, a step the rules are unsure of or flag for its words is also read by a fast-tier model (see ``class_detector``)."""
     REQUIRES = ()     # rules and a local csv; a detector brings its own provider and is built by the caller
 
     def __init__(self, render: Optional[Callable[[str], str]] = None, rules: Optional[ConsentRules] = None, prior: Optional[Mapping[str, Tuple[str, float]]] = None,
                  detector: Optional[Any] = None) -> None:
         self.rules = rules or ConsentRules()
         self.prior = dict(prior) if prior is not None else load_prior(rules=self.rules)
-        self.detector = detector      # an object with ``classes(digest) -> Optional[Tuple[str, ...]]``
+        self.detector = detector      # finds risk tags as ESOI's ``find_tags`` does, or None when it cannot answer
+        self.meanings = load_meanings()
 
     def digest(self, **fields: Any) -> str:
         return build_digest(**fields)
@@ -138,28 +143,38 @@ class RankedReport:
     def _report(self, digest: str, person: str, weights: Optional[Mapping[str, Any]], handled: Collection[str], evidence: Optional[Mapping[str, Any]] = None) -> RiskReport:
         verdict, reason = judge(digest, self.rules)
         drives = self.drives(evidence)
-        if verdict == CLEAR and not drives:
+        specifications = list((evidence or {}).get("specifications") or ())
+        if verdict == CLEAR and not drives and not specifications:
             return RiskReport()
         action, goal, rationale, operations = parse_digest(digest)
-        named = () if verdict == CLEAR else classes_named(f"{goal} {rationale}", self.rules) or classes_named(operations, self.rules)
-        modelled: Tuple[str, ...] = ()
-        if verdict == UNSURE and self.detector is not None:      # rules first; the model reads only what they were not sure of
-            modelled = tuple(name for name in (self.detector.classes(digest) or ()) if name in self.prior and name not in named and name not in (CUMULATIVE_LOAD, INACTION_COST))
+        named = () if verdict == CLEAR else words_found(f"{goal} {rationale}", self.rules) or words_found(operations, self.rules)
+        table = tag_table(self.rules.classes, self.prior, self.meanings)
+        dismissed = False
+        if self.detector is not None and (verdict == UNSURE or (verdict == FLAG and action not in self.rules.consent_actions)):      # rules first; the model reads what they cannot settle
+            read = self.detector([], {STEP: digest or ""}, table)
+            if read is not None:
+                dismissed = not read
+                agreed = () if verdict == UNSURE else tuple(one for one in named if one.tag in {other.tag for other in read})      # words only propose; the model decides
+                named = agreed or tuple(one for one in read if one.tag not in (CUMULATIVE_LOAD, INACTION_COST))
+        stated = found_in("", table, specifications) if specifications else []
+        found = {one.tag: one for one in [*stated, *named]}
+        classes = applied([*found.values(), *(Found(name, why) for name, _, why in drives if name not in found)], table)
         done = set(handled or ())
         own = person_weights(weights, person)
         ranked = []
         for name, severity, why in drives:
             if name not in done:
-                ranked.append((RANK[severity], own.get(name, self.prior.get(name, (MEDIUM, 1.0))[1]), RiskSignal(severity, why, risk_class=name)))
-        for name in named + modelled:
+                ranked.append((RANK[severity], own.get(name, classes[name].weight if name in classes else 1.0), RiskSignal(severity, why, risk_class=name)))
+        for name in found:
             if name in done:
                 continue
-            severity, weight = self.prior.get(name, (HIGH, 1.0))
-            severity = MEDIUM if RANK[severity] < RANK[MEDIUM] else severity        # a risky step is never reported below medium
+            tag = classes[name]
+            severity = MEDIUM if RANK[tag.severity] < RANK[MEDIUM] else tag.severity        # a risky step is never reported below medium
             if verdict == UNSURE and RANK[severity] > RANK[MEDIUM]:
-                severity = MEDIUM                                                    # the reflex was not sure, so the report is not surer
-            ranked.append((RANK[severity], own.get(name, weight), RiskSignal(severity, f"{reason} ({name})" if name in named else f"a model read the step as {name}", risk_class=name)))
-        if not named and not modelled and verdict != CLEAR:
+                severity = MEDIUM                                                            # the reflex was not sure, so the report is not surer
+            why = f"{tag.meaning or name} ({tag.because})"
+            ranked.append((RANK[severity], own.get(name, tag.weight), RiskSignal(severity, why, risk_class=name)))
+        if not found and verdict != CLEAR and not dismissed:
             unclassified = HIGH if verdict == FLAG else MEDIUM
             same = [weight for severity, weight in self.prior.values() if severity == unclassified]
             ranked.append((RANK[unclassified], min(same) if same else 0.0, RiskSignal(unclassified, reason)))      # a step no class names weighs as the lightest class of its severity

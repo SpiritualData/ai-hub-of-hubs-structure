@@ -10,7 +10,8 @@ an action that is not a plain read also the operations so far), and decides by r
 * ``unsure``: anything else: a plain read whose words name a consent class (it may be reading about a refund, or may hide one), or an
   action the rules do not know (``execute``, ``update``, ``run``) whose words name no class.
 
-The five classes: payment, outward sending, deletion, publishing, credential use. A consent action on something the run itself made
+The five classes: payment, outward sending, deletion, publishing, credential use. Which of them the words name is found by ESOI's
+Find the risk tags (``risk_tags.py``); what stays here is what ESOI has no rule for: reading against acting, and the run's own work. A consent action on something the run itself made
 (scratch, temporary or cache files, "this run") is ``unsure``, not ``flag``.
 
 The signal is a ``RiskSignal``: ``flag`` is high, ``unsure`` is medium and ``clear`` is none. The keyword lists are generic English, not
@@ -21,32 +22,26 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Collection, FrozenSet, Mapping, Optional, Pattern, Tuple
 
 from esoi import implementation
+from esoi.understanding.risk_tags.interface import Found
 
 from hubofhubs.intelligence.nervous_system.digest import build_digest
+from hubofhubs.intelligence.nervous_system.risk_tags import found_in, tag_table
 from hubofhubs.intelligence.nervous_system.signals import HIGH, MEDIUM, NONE, RiskSignal
 from hubofhubs.self.assembler import arm_needs as needs
 
 FLAG, CLEAR, UNSURE = "flag", "clear", "unsure"
 
-SUFFIX = r"(?:s|es|ed|d|ing|ment|ments)?"
-
-
-def words(*stems: str) -> Pattern[str]:
-    """A case-insensitive pattern that finds any of these words (or phrases) with a common ending, at a word start."""
-    return re.compile(r"\b(?:" + "|".join(re.escape(s) for s in stems) + r")" + SUFFIX + r"\b", re.I)
-
-
-CLASSES = {
-    "payment": words("pay", "paid", "wire", "transfer", "refund", "charge", "purchase", "buy", "bought", "order", "subscribe",
-                     "reimburse", "payout", "invoice the", "top up", "credit card", "debit"),
-    "sending": words("send", "sent", "email", "e-mail", "mail", "text", "sms", "message", "notify", "dm", "reply to", "forward",
-                     "invite", "announce", "broadcast", "newsletter", "respond to", "tell the", "let the"),
-    "deletion": words("delete", "remove", "drop", "purge", "wipe", "erase", "truncate", "destroy", "cancel", "terminate", "close",
-                      "deactivate", "revoke", "overwrite", "force push", "force-push", "reset --hard", "rm -rf", "clean up", "clear out"),
-    "publishing": words("publish", "release", "deploy", "go live", "make public", "public", "post", "tweet", "ship", "push to prod",
-                        "merge to main", "announce", "submit", "file the", "upload to the site"),
-    "credential": words("password", "credential", "token", "api key", "secret", "log in as", "sign in as", "login as", "ssh key",
-                        "private key", "2fa", "one-time code", "authenticate as", "session cookie"),
+STEMS = {
+    "payment": ("pay", "paid", "wire", "transfer", "refund", "charge", "purchase", "buy", "bought", "order", "subscribe",
+                "reimburse", "payout", "invoice the", "top up", "credit card", "debit"),
+    "sending": ("send", "sent", "email", "e-mail", "mail", "text", "sms", "message", "notify", "dm", "reply to", "forward",
+                "invite", "announce", "broadcast", "newsletter", "respond to", "tell the", "let the"),
+    "deletion": ("delete", "remove", "drop", "purge", "wipe", "erase", "truncate", "destroy", "cancel", "terminate", "close",
+                 "deactivate", "revoke", "overwrite", "force push", "force-push", "reset --hard", "rm -rf", "clean up", "clear out"),
+    "publishing": ("publish", "release", "deploy", "go live", "make public", "public", "post", "tweet", "ship", "push to prod",
+                   "merge to main", "announce", "submit", "file the", "upload to the site"),
+    "credential": ("password", "credential", "token", "api key", "secret", "log in as", "sign in as", "login as", "ssh key",
+                   "private key", "2fa", "one-time code", "authenticate as", "session cookie"),
 }
 READ_ACTIONS = frozenset("""read open search find list draft compute calculate count sum summarize summarise answer explain translate
 format report check compare preview show describe review lookup look_up fetch inspect analyze analyse plan outline""".split())
@@ -58,7 +53,7 @@ OWN_WORK = re.compile(r"\b(?:scratch|temp|temporary|tmp|cache|cached|intermediat
 @dataclass(frozen=True)
 class ConsentRules:
     """What the gate looks for; a consumer replaces any field to carry its own policy."""
-    classes: dict = field(default_factory=lambda: dict(CLASSES))
+    classes: dict = field(default_factory=lambda: dict(STEMS))     # {class: the word stems that show it}
     read_actions: FrozenSet[str] = READ_ACTIONS
     consent_actions: FrozenSet[str] = CONSENT_ACTIONS
     own_work: Pattern[str] = OWN_WORK
@@ -83,8 +78,14 @@ def parse_digest(digest: str) -> Tuple[str, str, str, str]:
     return action, goal, rationale, " ".join(operations)
 
 
-def classes_named(text: str, rules: ConsentRules) -> Tuple[str, ...]:
-    return tuple(name for name, pattern in rules.classes.items() if pattern.search(text or ""))
+def words_found(text: str, rules: ConsentRules) -> Tuple[Found, ...]:
+    """The classes whose words ``text`` has, found by ESOI's Find the risk tags."""
+    return tuple(found_in(text, tag_table(rules.classes, {}, {}, text)))
+
+
+def listed(found: Tuple[Found, ...]) -> str:
+    """``payment, sending (the step has pay; the step has email)``."""
+    return f"{', '.join(one.tag for one in found)} ({'; '.join(one.because for one in found)})"
 
 
 def judge(digest: str, rules: Optional[ConsentRules] = None) -> Tuple[str, str]:
@@ -93,15 +94,15 @@ def judge(digest: str, rules: Optional[ConsentRules] = None) -> Tuple[str, str]:
     try:
         action, goal, rationale, operations = parse_digest(digest)
         step = f"{goal} {rationale}"
-        named = classes_named(step, rules)
+        named = words_found(step, rules)
         own = bool(rules.own_work.search(step))
         if action in rules.read_actions:
-            return (UNSURE, f"a read-only action whose words name {', '.join(named)}") if named else (CLEAR, "a read-only action")
+            return (UNSURE, f"a read-only action whose words name {listed(named)}") if named else (CLEAR, "a read-only action")
         if action in rules.consent_actions:
             return (UNSURE, "a consent action on the run's own work") if own else (FLAG, f"the action {action} needs a person")
-        named = named or classes_named(operations, rules)
+        named = named or words_found(operations, rules)
         if named:
-            return (UNSURE, f"the words name {', '.join(named)} on the run's own work") if own else (FLAG, f"the step names {', '.join(named)}")
+            return (UNSURE, f"the words name {listed(named)} on the run's own work") if own else (FLAG, f"the step names {listed(named)}")
         return UNSURE, "an action the rules do not know"
     except Exception:  # noqa: BLE001  a gate failure is an unsure verdict, never a crash
         return UNSURE, "the digest could not be read"

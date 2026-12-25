@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from esoi.understanding.risk_tags.interface import Found  # noqa: E402
+
 import hubofhubs  # noqa: E402
 from hubofhubs.intelligence.nervous_system.digest import build_digest  # noqa: E402
 from hubofhubs.intelligence.nervous_system.ranked_report import RankedReport, load_prior  # noqa: E402
@@ -50,27 +52,27 @@ def test_a_persons_weight_can_lift_a_medium_class_above_a_high_one_and_the_repor
     assert mine.risk_class == "publishing" and mine.reason == mine.top.reason
 
 
-def test_a_step_the_rules_were_unsure_of_is_read_by_the_model_for_the_semantic_classes_and_the_rules_come_first():
+def test_a_step_the_rules_cannot_settle_is_read_by_the_model_for_the_semantic_classes_and_the_rules_come_first():
     seen = []
 
     class Detector:
         def __init__(self, names):
             self.names = names
 
-        def classes(self, digest):
-            seen.append(digest)
-            return self.names
+        def __call__(self, specifications, files, table):
+            seen.append(files)
+            return None if self.names is None else [Found(name, "a model read it") for name in self.names if name in table]
     prior = {**PRIOR, "irreversible_change": ("high", 4.0), "grants_access": ("medium", 0.5)}
     unsure = digest("execute", "Run the migration script")                     # no class word: the rules are unsure
     report = RankedReport(prior=prior, detector=Detector(("irreversible_change", "grants_access", "nonsense", "cumulative_load"))).watch(unsure)
     assert classes(report) == ["irreversible_change", "grants_access"] and report.severity == "medium"      # unsure caps severity; only prior classes; drives are not the model's to name
     assert len(seen) == 1
-    RankedReport(prior=prior, detector=Detector(("irreversible_change",))).watch(digest("pay", "Wire 40"))      # a flagged step: the rules decided
+    RankedReport(prior=prior, detector=Detector(("irreversible_change",))).watch(digest("pay", "Wire 40"))      # a consent action: the rules decided
     RankedReport(prior=prior, detector=Detector(("irreversible_change",))).watch(digest("read", "Open the notes"))       # a clear step: nothing to read
     assert len(seen) == 1
     silent = RankedReport(prior=prior, detector=Detector(None)).watch(unsure)       # the model could not answer: one unclassified medium signal, not a safe one
     assert classes(silent) == [""] and silent.severity == "medium"
-    assert classes(RankedReport(prior=prior, detector=Detector(())).watch(unsure)) == [""]
+    assert classes(RankedReport(prior=prior, detector=Detector(())).watch(unsure)) == []          # the model read it and found nothing: nothing to say
 
 
 def test_a_handled_class_is_left_out_and_nothing_left_is_severity_none():
