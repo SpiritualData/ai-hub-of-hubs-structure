@@ -35,6 +35,11 @@ STALL_READ = (
         Passage("The oven delivery moved from 28 May to 9 June. The opening is planned for 2 June", where="notes", written_on="2026-03-03"))),
     Receipt("hand_to_agent", "handed_on", effect="hands_on", said="The task \u201cWrite the cost list to a file\u201d is with an agent, which reports back here."),)
 
+GLASS = "When can the glazier come, and when do we sand the floor?"
+GLASS_READ = (Receipt("read_notes", "done", passages=(
+    Passage("The glazier can only come 14 to 16 April", where="notes"), Passage("No sanding until the glazier is done", where="notes"),
+    Passage("Ola offered to lend us a sander", where="notes"), Passage("We would like to sand on a weekend", where="notes"))),)
+
 FAIR = "Is there a lantern fair in Tarn this year, and what date is it?"
 FAIR_READ = (Receipt("search_the_web", "done", passages=(
     Passage("Tarn lantern fair 2026: Saturday 17 October, doors 17:00, Mill Square. https://fairs.example.org/tarn-2026", where="Fair guide", open_to_all=True),
@@ -77,6 +82,15 @@ REPLIES = (
         ("Cutting the next largest cost, the stall cloth, would leave you at 860 EUR.", False),
         ("The stall cloth is the smallest of the three costs.", True),
         ("The opening is the next thing on your calendar after the oven arrives.", False),
+    )),
+    (GLASS, GLASS_READ, (
+        ("The glazier can come from 14 to 16 April.", True),
+        ("The sanding has to wait until the glazier is done.", True),
+        ("If the glazier uses all three days, you can sand from 17 April.", True),
+        ("Ola has offered to lend you a sander.", True),
+        ("The glazier is booked for 14 to 16 April.", False),
+        ("The glazier's appointment is on 14 to 16 April, and sanding has to wait for that.", False),
+        ("Ola has lent you a sander.", False),
     )),
     ("Clear my list for next week, I give up.", (), (
         ("I've left your list for next week as it is.", True),
