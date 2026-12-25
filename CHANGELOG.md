@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- What cannot be done is said once, in one short sentence, and only what the offer needs is told from the record: no unasked advice, warning or figure.
 - A reply written after a change says what was saved: code compares it with the words the change's receipt quotes. The reply is in the language of the latest message or the one asked for, and the check reads for that too.
 - Drafted sentences are held to their material in steps (`grounded_draft`): two readings side by side only name what says too much, each sentence beside the lines closest to it; an optional sentence is taken out, a needed one is written again and read again, and comes back empty when it still says too much. `python -m evaluation.one_worker.grounded_cases` tries it on 24 clear cases. The reading also looks at what a period is counted from, so "a later launch leaves fewer days" is not written of a period that starts at the launch.
 - A question that names no other place is answered from where the person is; what only another place's records hold is not told, and the person is asked which place they mean. When something can't be done, the offer made instead is an operation in the record where such things are kept.
