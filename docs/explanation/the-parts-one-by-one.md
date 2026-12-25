@@ -55,7 +55,7 @@ difference that no question asks about is therefore a gap in the hub's specifica
 - **Should apply:** *Hold knowledge in context*, for what is known about each operation.
 - **Closest work:** the two gaps every user of a system has to bridge, from a goal to an action and from what the system shows back to the goal (Hutchins et al., 1985). Here the AI bridges both, and the second is where agents fail most quietly.
   So every call ends in a stated way: done, already so, waiting for a yes, handed on, refused, failed or *unknown*, when no answer came. In simulated services with long delays, letting every write carry a key that identifies it lowered duplicated actions from 28% to 4%, and looking whether the first one had arrived wasn't enough while it was still on its way (J. Li, 2026).
-  After an unknown change the hub therefore doesn't call the same operation again in that request, and the person decides. Keys on writes are planned.
+  After an unknown change the hub therefore makes no other change in that request, and the person decides. Keys on writes are planned.
 - **Result:** 8 of 8 cases for reaching integrations. Acting has tests and no measured result.
 
 ### Declare and read request sources

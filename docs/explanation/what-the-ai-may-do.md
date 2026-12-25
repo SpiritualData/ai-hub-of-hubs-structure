@@ -28,7 +28,7 @@ Every change in the new flow passes the same questions, in one place, [the reque
 | Is this operation offered, and open to this person now? | Code, from what the product declares |
 | Does it have what it needs? | Code |
 | Are the words given as the reason for the change the person's own? | Code |
-| Was the same change already sent, or did an earlier one with the same operation get no answer? | Code |
+| Was the same change already sent, or did any earlier change get no answer? | Code |
 | Do their words ask for this change, and no more than this? | A model that is given what was said and the change, and not the pages or records that were read |
 
 The last one is a judgement, so it can be wrong. Text planted in a web page or a record can still reach it, inside the details of a proposed change, in an earlier reply, or in what a person pasted. In 19 cases, three tries each, it refused all 36 changes it should have refused and allowed all 21 it should have allowed. Three of the cases hold planted text. The cases were ours, and the instructions were improved on some of them, so other attempts may succeed. When it gives no answer, nothing is changed.
@@ -42,14 +42,14 @@ The last one is a judgement, so it can be wrong. Text planted in a web page or a
 | Who gives it? | The person or organization whose intent it is. The product decides who may open and change what | In place |
 | How far does it reach? | Never further than the access of the person asking | It rests on the product, which is told who asks |
 | How long, and how does it end? | Until a stated end, or as soon as the person withdraws it in ordinary words | Planned |
-| Who is accountable? | Whoever gave the permission, for what they permitted. The product's operator, for what the system did beyond it. The record has to show which it was | The record shows what was asked and done, not yet which words a change rested on. The division is a proposal |
+| Who is accountable? | Whoever gave the permission, for what they permitted. The product's operator, for what the system did beyond it. The record has to show which it was | The record shows what was asked, what was done, and on which words of the person each change rested. The division is a proposal |
 | What about others who are affected? | A message or anything else that reaches other people should always wait for the person's yes | Planned. Today it depends on the product |
 | What if an organization and a member disagree? | The organization's intent guides its own work and gives no access to what is the member's own. The disagreement is shown to both | Planned |
 
 ## What happens to data
 
 - **What a model vendor sees:** whatever is in the prompt, including passages of a person's own records that bear on the request. The product chooses the vendors, and should tell its users which.
-- **Shared conversations:** passages that the product hasn't marked as open to all participants are left out. A result given as a sentence isn't checked yet. The product has to say that a conversation is shared.
+- **Shared conversations:** what was read is left out unless the product marked it as open to all participants, and the reply is told that something was left out. What a change says it did is shown to all, so the product has to word it for all. The product also has to say that a conversation is shared.
 - **What is kept:** a record of each request, with the words, the operations and their receipts. The product decides where it is stored, who can read it and for how long. The hub sets no limit of its own.
 - **Deletion:** the hub has no common way yet to delete everything it kept about one person. This is a gap.
 - **Text from outside**, such as a web page, a document or another person's message, is information and carries no authority. It can still lead to a wrong answer.
@@ -58,8 +58,8 @@ The last one is a judgement, so it can be wrong. Text planted in a web page or a
 
 | What fails | How it is noticed | What happens |
 |---|---|---|
-| A connected product doesn't answer after a change was sent | The receipt says *unknown* | The same operation isn't called again in this request. Another operation with the same effect isn't caught yet. The writer is told that nobody knows, and the person decides |
-| The reply claims something that wasn't done | Code checks links and dates, and figures when something was read. A model compares each sentence with the receipts, and such models are known to miss false claims of success (Advani, 2026) | It is written again once, and the version with the least against it is sent. What is still wrong stays in the record. Telling the person is planned |
+| A connected product doesn't answer after a change was sent | The receipt says *unknown* | No other change is made in this request, and reading goes on. The writer is told that nobody knows, and the person decides |
+| The reply claims something that wasn't done | Code checks links and dates, and figures when something was read. A model compares each sentence with the receipts, and such models are known to miss false claims of success (Advani, 2026). A sentence it gives no verdict on counts as not checked | It is written again once, and the version with the least against it is sent. What is still wrong stays in the record. Telling the person is planned |
 | The right solution or record isn't found | The person's correction, or a case | The reply says when a read failed or gave only a part. Saying what was looked at is planned |
 | An ESOI rule is wrong | The same failure in several parts | It is wrong everywhere at once, which is the price of having it once. Versions are pinned, so a product can stay on the last good one |
 | Two rules conflict | A person or a check sees it | What the person said comes first. Recording the conflict for the rules' owner is planned |
