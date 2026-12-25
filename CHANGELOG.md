@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A day someone asks to have planned is laid out by code from the writer's blocks: in order, with an hour or more of open time between two of its things, and without what a limit forbids.
+- A value read from a request that the reader itself doubts counts as a draft, so the person is asked for it instead of a made-up one being used.
+- The writer's private line is never shown when it lacks its last field.
 - A time the person stated is kept when a step is filled, even when the calendar shows something then; a filling that replaced it is made once more, then asked about.
 - A form of reply asked for earlier in a conversation (only the number, no lists) is read beside the turn's other judgments and held in the replies after it.
 - A reply that lays out options ends with the one it would take, the fact that makes it better, and one question asking which they want.

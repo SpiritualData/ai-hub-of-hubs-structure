@@ -433,3 +433,25 @@ def test_a_form_asked_for_earlier_is_held_only_in_their_own_words():
     provider = Provider('{"enough": true}\n14')
     answer_from_material(provider, message="and in May?", material="May: 14", rules="", model=None, today="2030-06-02", asked_form="just the number, nothing else")
     assert '"just the number, nothing else"' in provider.calls[0][0]
+
+
+def day_reply(blocks, text="A plan.\n\n[DAY]\n\nNothing is saved.", **head):
+    return parse_material_answer(json.dumps({"limits": [], "day": [dict(zip(("time", "what", "kind", "stopped_by"), block)) for block in blocks], "enough": True, **head}) + "\n" + text).text
+
+
+def test_a_planned_day_always_has_an_open_hour_between_its_things():
+    fixed = [("09:00-10:00", "Call", "fixed"), ("12:30-13:30", "Lunch", "fixed")]
+    said = day_reply([*fixed, ("10:00-12:30", "Write", "work"), ("13:30-17:00", "Read", "work"), ("17:00-18:00", "Concert", "fixed")])
+    assert said == "A plan.\n\n- 09:00-10:00: Call\n- 10:00-12:30: Write\n- 12:30-13:30: Lunch\n- 13:30-16:00: Read\n- 16:00-17:00: Open time\n- 17:00-18:00: Concert\n\nNothing is saved."
+    assert "4:00 PM-5:00 PM: Open time" in day_reply([("9:00 AM-1:00 PM", "Call", "fixed"), ("1:00 PM-5:00 PM", "Read", "work"), ("5:00 PM-6:00 PM", "Concert", "fixed")])
+    kept = day_reply([*fixed, ("10:00-12:30", "Tempo libero", "open"), ("00:00-09:00", "Tempo libero", "open"), ("13:30-24:00", "Tempo libero", "open"), ("14:00-15:00", "Run", "work", "no running")])
+    assert "- 10:00-12:30: Tempo libero" in kept and "00:00" not in kept and "Run" not in kept
+    assert "16:00-17:00" not in day_reply([*fixed, ("14:30-17:00", "Read", "work")])      # an hour with nothing in it is open already
+    assert day_reply([("09:00-10:00", "Call", "fixed")], "A plan.\n\nNothing is saved.") == "A plan.\n\n- 09:00-10:00: Call\n\nNothing is saved."
+    assert day_reply([], "Two things are due.") == "Two things are due."
+
+
+def test_a_private_line_without_its_last_field_is_not_shown():
+    answer = parse_material_answer('{"limits": ["x"], "found": "y"}\nTwo things.')
+    assert answer.enough and answer.text == "Two things."
+    assert not parse_material_answer('{"limits": ["x"], "found": "y"}').enough

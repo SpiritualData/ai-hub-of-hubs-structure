@@ -226,3 +226,10 @@ def test_a_setting_no_parameter_takes_becomes_a_proposed_parameter_once():
     assert change["field"] == "parameters" and change["value"].startswith("limit (how many options, default 3)\nearliest_hour (") and "nothing before 10am" in change["value"]
     assert parameter_change(dict(row, parameters=change["value"]), said, "earliest hour") is None and parameter_change(row, " ") is None
     assert parameter_change(dict(row, parameters="None."), said)["value"].startswith("nothing_before_10am (")
+
+
+def test_a_value_called_stated_that_the_reader_doubts_is_a_draft():
+    def read(sure):
+        return elicit("can you plan a trip for me", INTERFACE, scripted({"values": {"place": {"value": "a trip", "how": "stated", "sure": sure}}}))
+    assert read(0.5)["drafts"] == ["place"] and read(0.5)["values"]["place"]["source"] == "inferred"
+    assert read(0.75)["values"]["place"]["source"] == "stated" and read(None)["values"]["place"]["source"] == "stated"

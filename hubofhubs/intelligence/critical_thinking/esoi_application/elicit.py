@@ -145,6 +145,10 @@ def words_of(text: str) -> set:
     return {w[:4] for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 or w.isdigit()}
 
 
+#: Below this the reader itself doubts a value it calls stated ("make a new quest" given as what the quest is for came with 0.5): it is a draft.
+STATED_SURE = 0.75
+
+
 def supported(value: str, request: str) -> bool:
     """Whether a value claimed as stated shares a word (or number) with the request; one that shares none cannot have been said and is a draft."""
     return bool(words_of(value) & words_of(request))
@@ -234,7 +238,9 @@ def settle(p: Mapping[str, Any], said: Mapping[str, Any], request: str, sufficie
         if value.lower() in ABSENT or re.search(r"\b(not (?:stated|given|said)|default)\b", value, re.I):
             continue
         how = str(got.get("how") if isinstance(got, Mapping) else "stated").lower()
-        source = "stated" if how == "stated" and supported(value, request) else "inferred"
+        sure = got.get("sure") if isinstance(got, Mapping) else None
+        doubted = isinstance(sure, (int, float)) and not isinstance(sure, bool) and sure < STATED_SURE
+        source = "stated" if how == "stated" and not doubted and supported(value, request) else "inferred"
         values[a["name"]] = {"value": value, "source": source}
         if source == "inferred":
             drafts.append(a["name"])

@@ -12,7 +12,7 @@ from datetime import datetime
 from functools import partial
 from typing import Any, Callable, Dict, List, Optional
 
-from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, times_elsewhere
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, clock_times, times_elsewhere
 from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
 from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in, plain_words, stands_in, step_not_theirs
 from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoning
@@ -57,11 +57,12 @@ PLAIN_LINE = """Your output starts with one line holding only JSON, then the rep
 someone passed on, whoever wrote it (the shop, the school), who is answered; the person who passed it on only shared it; else "">", "asked_form": "<their words, copied from any message of theirs in this conversation, that say how replies are to be (only the number, no lists, in Spanish) and
 that still hold; "" when there are none>", """ + LIMITS + """, "own_advice": "<what you would tell them to do next though no record says it; "" when nothing>",
 "to_choose": "<only when the reply lays out ways or options that they are to choose between: which one you would take and the fact of theirs that makes it the better one now, then one question asking which they want; else "">",
+"day": [<only when they ask you to plan one whole day of theirs: every block of it in order, the fixed events and the time left open too; [] for anything else> {"time": "<start-end, as in 10:00-11:30>", "what": "<the event, or one goal or habit of theirs by its name, with why now in a few words; for open time only the words for open time, in the language of the reply>", "kind": "fixed, work or open", "stopped_by": "<the limit that forbids it now; "" when none does>"} A block of work is as long as that work takes (a habit of 20 minutes has 20 or 30), never stretched to fill the gap, and what is left of the gap is open; nothing is planned inside open time, and no block lies on another],
 "asks_for": "<the exact thing their latest message asks for, as narrow as they put it: questions waiting for an answer are not work left to do>", "found": "<what the material holds of exactly that; a list or a read of it that came back empty is 'none'>",
 "gist": "<the answer, from \"found\" alone, in a few words, already in the form asked for; 'none' is said as there being none: a note to yourself, which the person never sees>",
 "language": "<the language of the whole reply: the one they ask for, now or earlier; else the one your instructions name; else the one their latest message is written in>", "missing": "<only when "enough" is false: what is missing>", "enough": true} when the material answers the message. That includes material showing that what they ask about is not
 recorded: say so plainly, with what is recorded nearest to it. The reply is complete without that line, which only you see: its first sentence says what "gist" says, it is nothing more than "asked_form" allows (asked for only the number, the reply is the
-number, with no date, source or sentence around it), and nothing it says or plans breaks a fact in "limits": what a limit forbids is left out of a plan, never put in with a note to skip it, and the plan says once why it is not there. A plan is offered as a suggestion and says that nothing has been saved. A fact is told as the record has
+number, with no date, source or sentence around it), and nothing it says or plans breaks a fact in "limits": what a limit forbids is left out of a plan, never put in with a note to skip it, and the plan says once why it is not there. A plan is offered as a suggestion and says that nothing has been saved. The blocks of "day" are put into the reply where it has a line holding only [DAY], so the reply writes that line and gives none of the blocks itself. A fact is told as the record has
 it, with no share, condition or conclusion of your own added to it. "own_advice" is
 worded as advice ("I would start with ..."), never as a fact; when "to_choose" holds words the reply ends with them, for the choice is theirs, and a note is not dated to the day it reports. What "refers_to" quotes is held: write from it, nothing about it is missing, and what it asks for is given or confirmed to "written_by", named so.
 Write the whole JSON on one line; "limits" is [] when nothing limits it."""
@@ -224,6 +225,8 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
         if said and not head["settled"]:
             return MaterialAnswer(said)
         head = {"enough": not head["settled"], "missing": head.get("meant")}
+    if isinstance(head, dict) and "enough" not in head and "limits" in head:      # the private line without its last field: never shown, and what follows it is the reply
+        head["enough"] = bool(text[end:].strip(" `\n"))
     if not isinstance(head, dict) or not isinstance(head.get("enough"), bool):
         return MaterialAnswer(text)
     missing = str(head.get("missing") or "").strip()[:400]
@@ -238,7 +241,7 @@ def parse_material_answer(raw: str) -> MaterialAnswer:
         opening = " ".join(p for p in judged[:4] if p)       # the judgment, how it stands, against what, and what that shows are one paragraph
         return MaterialAnswer("\n\n".join(p for p in [opening, *judged[4:]] if p))
     rest = text[end:].strip().strip("`").strip() or str(head.get("reply") or head.get("answer") or head.get("gist") or "").strip()      # a reply given only on the first line
-    return MaterialAnswer(rest)
+    return MaterialAnswer(with_day(rest, head.get("day")))
 
 
 OPENED = """
@@ -454,6 +457,57 @@ def broken_form(raw: str, asks: str, opened: bool = False) -> List[str]:
         if len(str(head.get(name) or "").split()) > most:
             found.append(f'"{name}" is longer than its one short sentence and names what the matters say: yes or no, and no more')
     return found
+
+
+DAY_MARK = "[DAY]"
+OPEN_LEAST, WORK_LEAST = 60, 45      # minutes: what a planned day keeps free between two of its things, and what is left of the block it is taken from
+
+
+def clock_like(minutes: int, written: str) -> str:
+    """``minutes`` after midnight as a clock time, with am or pm when ``written`` has them."""
+    hour, minute = divmod(minutes % (24 * 60), 60)
+    if not re.search(r"\d\s*[ap]\.?m", written, flags=re.IGNORECASE):
+        return f"{hour:02d}:{minute:02d}"
+    return f"{hour % 12 or 12}:{minute:02d} {'PM' if hour >= 12 else 'AM'}"
+
+
+def with_open_time(blocks: List[Any]) -> List[Dict[str, str]]:
+    """The blocks of a planned day in order, with an hour of open time between two of them. Asked for open time, the writer still filled every slot up to the evening, so where it
+    left none the longest block of work gives its last hour. A day that cannot be read is returned as it was given."""
+    day = [{name: str(block.get(name) or "").strip() for name in ("time", "what", "kind")} for block in blocks if isinstance(block, dict) and block.get("time") and block.get("what") and not block.get("stopped_by")]
+    day = [block for block in day if block["kind"] != "open" or len(clock_times(block["time"])) == 2]      # "19:00-24:00" and "the rest" are the hours after the plan
+    spans = [[found[2] for found in clock_times(block["time"])] for block in day]
+    if any(len(span) != 2 or span[1] <= span[0] for span in spans):
+        return day
+    order = sorted(range(len(day)), key=lambda i: spans[i])
+    held = [i for i, place in enumerate(order) if day[place]["kind"] != "open"]
+    order = order[held[0]:held[-1] + 1] if held else order      # the night before the first thing and the hours after the last are no part of the plan
+    day, spans = [day[i] for i in order], [spans[i] for i in order]
+    gaps = [after[0] - before[1] for before, after in zip(spans, spans[1:])] + [end - start for block, (start, end) in list(zip(day, spans))[1:-1] if block["kind"] == "open"]
+    if any(gap >= OPEN_LEAST for gap in gaps):
+        return day
+    longest = max((i for i in range(len(day) - 1) if day[i]["kind"] == "work"), key=lambda i: spans[i][1] - spans[i][0], default=None)
+    if longest is None or spans[longest][1] - spans[longest][0] < OPEN_LEAST + WORK_LEAST:
+        return day
+    start, end = spans[longest]
+    written, cut = day[longest]["time"], end - OPEN_LEAST
+    words = next((block["what"] for block in day if block["kind"] == "open"), "Open time")
+    return [*day[:longest], {**day[longest], "time": f"{clock_like(start, written)}-{clock_like(cut, written)}"},
+            {"time": f"{clock_like(cut, written)}-{clock_like(end, written)}", "what": words, "kind": "open"}, *day[longest + 1:]]
+
+
+def with_day(text: str, blocks: Any) -> str:
+    """The reply with the blocks of a planned day at its mark, or after its first paragraph when it has none."""
+    day = with_open_time(blocks) if isinstance(blocks, list) else []
+    listed = "\n".join(f"- {block['time']}: {block['what']}" for block in day)
+    if not listed:
+        return text.replace(DAY_MARK, "").strip()
+    if DAY_MARK in text:
+        return re.sub(r"\n{3,}", "\n\n", text.replace(DAY_MARK, f"\n\n{listed}\n\n", 1).replace(DAY_MARK, "")).strip()
+    if all(block["time"] in text for block in day):      # it wrote them out itself
+        return text
+    opening, _, rest = text.partition("\n\n")
+    return "\n\n".join(part for part in (opening, listed, rest.strip()) if part)
 
 
 def without_aside(text: str, faults: List[Any]) -> str:
