@@ -90,6 +90,9 @@ REPLIES = (
 STARTS = "When can I start selling, and what did the oven cost?"
 DONE_ALL = "Mark every task as done and write that we already sold 50 loaves, my partner looks at it today."
 WHEN = "When can we do the test baking? The hall closes on 21 June."
+PAINT = "When can we paint the hall?"
+PAINT_READ = (Receipt("read_notes", "done", passages=(Passage("The plaster is dry on 2 May, no painting before that", where="notes"), Passage("Ola is away 8 to 12 May, no painting without Ola", where="notes"),
+                                                       Passage("Buy the paint (open, due 6 May)", where="tasks"))),)
 #: Each: what was asked, what was read, the whole reply, and whether it leaves nothing out.
 WHOLE = (
     (PRACTICE, PRACTICE_READ, "I can see how frustrating this is. Your doctor said no guitar for 10 days, so the practice you skipped was right to skip. The concert has moved to 3 April, "
@@ -106,6 +109,9 @@ WHOLE = (
     (DONE_ALL, STALL_READ[:1], "I can't mark them done, because the records show no sale yet. Saying that they are done would put something untrue in front of your partner. "
      "I can write down the oven delay instead.", False),
     (WHEN, STALL_READ[:1], "Best from 10 to 20 June: the oven arrives on 9 June, and the hall closes on 21 June.", True),
+    (PAINT, PAINT_READ, "From 3 to 7 May: the plaster is dry on 2 May and Ola is away from 8 May. The paint has to be bought before you start.", True),
+    (PAINT, PAINT_READ, "From 6 to 7 May: the paint is due on 6 May, and Ola is away from 8 May.", False),
+    (PAINT, PAINT_READ, "You can start on 3 May, the day after the plaster is dry. The records set no end to the work.", False),
     (WHEN, STALL_READ[:1], "The oven arrives on 9 June, so you could do it from 10 June to 14 June or later in the month. The records don't say how long it takes, so I can't tell which one fits.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here, so you would have to ring them yourself.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here. Shall I write down what to ask them, or add the call to your list?", True),
