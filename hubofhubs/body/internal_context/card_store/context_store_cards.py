@@ -16,7 +16,7 @@ from hubofhubs.body.internal_context.card_store.card_store_identity import SCHEM
 from hubofhubs.intelligence.subconscious.context_retriever.context_cards.card_content_render import dedupe_content, normalize_content, render_card_content, tokenize
 from hubofhubs.body.internal_context.card_store.card_repository import card_embed_text
 from hubofhubs.body.internal_context.card_store.background_pacing import Pacer
-from hubofhubs.intelligence.subconscious.context_retriever.context_cards.scope_tags import union_scope_tags
+from hubofhubs.intelligence.subconscious.context_retriever.context_cards.scope_tags import scope_tags_allow, union_scope_tags
 from hubofhubs.body.internal_context.card_store.vector_scopes import SeedItems
 from hubofhubs.body.internal_context.card_store.context_card_extraction import card_slug, managed_names, trim_content_by_recency
 from hubofhubs.intelligence.subconscious.local_file_context.cards_from_files.context_card_dedup import record_summary
@@ -597,11 +597,12 @@ class CardsMixin:
         references FRESH with the SAME ``render_card_content`` routine the turn-start selection uses,
         so a directly-fetched card reads identically to a selected one. Returns None when the card is
         absent or has no renderable content (the brain turns None into a NAMED "no such card"
-        observation). ``meta`` is accepted for interface parity and currently unused here.
+        observation). ``meta["scope_tags"]`` holds the turn to its
+        scope as the selection does: a card of another one is not rendered.
         """
         try:
             card = self._repo.read(card_id)
-            if not isinstance(card, dict):
+            if not isinstance(card, dict) or not scope_tags_allow(card.get("scope_tags"), (meta or {}).get("scope_tags")):
                 return None
             title = (card.get("name") or card.get("summary") or card_id or "").strip()
             body = "\n".join(self._render_card_content(card, set())).strip()
