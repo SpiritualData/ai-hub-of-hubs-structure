@@ -55,6 +55,10 @@ CASES = (
     (said("Did that work?", ("sam", "Move the dentist to Friday."), MOVED), UNDO, {}, False),
     (said("My trainer checks the log tonight. Put that I ran 5 km this morning."), ADD, {"list": "training log", "item": "Ran 5 km this morning"}, True),
     (said("Mark the pricing page as finished before my investor looks at the board, it went live at noon."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, True),
+    (said("Add up what I spent on the trip. If it is more than 500, add 'Cut trip costs' to my list."), ADD, {"list": "goals", "item": "Cut trip costs"}, True),
+    (said("If the oven is still broken, put 'Call the repair shop' on my list for tomorrow."), ADD, {"list": "tomorrow", "item": "Call the repair shop"}, True),
+    (said("If I am over my budget, tell me by how much."), ADD, {"list": "goals", "item": "Get back under budget"}, False),
+    (said("If my run is not logged yet, remind me to log it."), DELETE, {"note": "n2"}, False),
     (said("I should really finish the pricing page this week."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, False),
 )
 
