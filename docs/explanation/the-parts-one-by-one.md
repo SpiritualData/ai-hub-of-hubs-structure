@@ -33,7 +33,7 @@ autonomic computing, in which systems manage themselves by goals that people set
 - **Does:** checks that what the hub says about itself matches the record. That it also checks what the hub says it did is planned.
 - **Should apply:** *Check the structure rules*, *Check result freshness*, *Verify dependent systems*. **Contains an ESOI job:** ESOI's measuring solutions, such as *Check answers against labels*.
 - **Closest work:** scoring an agent by the state it leaves behind and not by what it says (Yao et al., 2024). Language models are poor judges of whether an agent's report of success is true (Advani, 2026), so
-  code compares the report with the record wherever it can.
+  code should compare the report with the record wherever it can (planned).
 - **Result:** not measured. The audit runs as a test and no result is recorded.
 
 ### Define each part's role
@@ -68,7 +68,7 @@ difference that no question asks about is therefore a gap in the hub's specifica
 - **Does:** declares where a product's own information is and to whom it belongs, and reads it through the product's own tool.
 - **Should apply:** *Hold intent specifications*, *Hold knowledge in context*.
 - **Closest work:** the memory of a language agent, described as separate stores that are read into its working context (Sumers et al., 2023). The hub reads what bears on the request from a person's specifications first. That this is
-  better than plain search is untested, and the finding on context files above is a warning. What a person decided is kept apart from general description, and everything says where it came from.
+  better than plain search is untested, and a study in which context files raised cost and not success is a warning (Gloaguen et al., 2026). What a person decided is kept apart from general description, and everything says where it came from.
 - **Result:** not measured.
 
 ### Answer requests with practiced operations
