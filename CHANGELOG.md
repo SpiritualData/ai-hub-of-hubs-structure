@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The check of a reply asks in a claim of its own whether a decline offers something that can be done instead.
 - A rewritten reply keeps the link of the page it rests on: where the rewrite drops every link, code puts back the ones the version before it had. The second look no longer doubts a true sentence about where an answer comes from.
 - Whether a change was asked for: work handed to an agent is asked for when the work is, whoever does it, and a detail that comes from the records (which this check never sees) is no reason to refuse it.
 - The name a new intent gets when its own is taken works with every ESOI version's wording.

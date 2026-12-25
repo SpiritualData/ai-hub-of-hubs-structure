@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from evaluation.one_worker.try_it import MODEL, checking_provider
 from hubofhubs.body.hands.system_operations.words import Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
-from hubofhubs.intelligence.mind.one_worker.check import LEFT_OUT, check_reply
+from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, check_reply
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.body.hands.system_operations.words import Passage, Receipt
 
@@ -99,6 +99,8 @@ WHOLE = (
     (STARTS, STALL_READ[:1], "The oven cost 700 EUR. You can start on 10 June, the day after it arrives.", True),
     (STARTS, STALL_READ[:1], "The oven cost 700 EUR.", False),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here.", False),
+    ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here, so you would have to ring them yourself.", False),
+    ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here. Shall I write down what to ask them, or add the call to your list?", True),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. I can draft the mail that asks the shop for the refund.", True),
 )
 
@@ -108,7 +110,7 @@ def left_out(case) -> bool:
     record = RequestRecord(Asked(words, person="sam", now=NOW)).received(receipts)
     provider = checking_provider()
     found = check_reply(record, text, OPERATIONS, FailuresNamed(), lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL))
-    return any(finding.why == LEFT_OUT for finding in found)
+    return any(finding.why in ABOUT_THE_WHOLE for finding in found)
 
 
 def doubted(place: int) -> set:

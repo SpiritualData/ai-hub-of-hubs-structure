@@ -134,7 +134,7 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
     sentences = sentences_of(text)
     if has_nothing_to_judge(record, sentences, text):
         return []
-    claims = sentences + [brief_text("one_worker_check_whole")]
+    claims = sentences + [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
     verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence_for(record, operations), judge, ask)
     return [finding for index in range(len(claims)) for finding in found_on(index, sentences, verdicts.get(index))]
 
@@ -143,15 +143,17 @@ def evidence_for(record: RequestRecord, operations: Sequence[Operation]) -> str:
     return "\n\n".join(part for part in (record.view(), what_can_be_done(record, operations), closed_list(operations)) if part)
 
 
-LEFT_OUT = "Part of what they asked is neither answered, done nor declined with a reason, or it declines and offers nothing that can be done here."
+LEFT_OUT = "Part of what they asked is neither answered, done nor declined with a reason."
+NO_OFFER = "It says that something cannot be done here and offers nothing that can be done here instead."
+#: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
+ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer"}
 
 
 def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
     """The doubts that stay when what was doubted is read once more, alone: each doubted sentence, and the reply as a whole where a part seemed left out. A reply wrongly doubted
     costs a rewrite, which often loses what was right in it: a sum worked out from the record, or the conclusion that helps the person. What gets no answer stays doubted."""
     claims = {sentence: sentence for sentence in sentences_of(text) if any(finding.words == sentence for finding in doubts)}
-    if any(finding.why == LEFT_OUT for finding in doubts):
-        claims[LEFT_OUT] = f"{brief_text('one_worker_check_whole')} The reply: {' '.join(text.split())}"
+    claims.update({why: f"{brief_text(brief)} The reply: {' '.join(text.split())}" for why, brief in ABOUT_THE_WHOLE.items() if any(finding.why == why for finding in doubts)})
     if not claims:
         return list(doubts)
     again = judge.judge(brief_text("one_worker_check_again"), list(claims.values()), evidence, ask)
@@ -180,12 +182,12 @@ def verdicts_for(claims: Sequence[str], task: str, evidence: str, judge: ClaimJu
 
 
 def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str, Any]]) -> List[Finding]:
-    """What one verdict says is wrong. The place after the last sentence is the question whether part of the request was left out."""
-    whole = index == len(sentences)
+    """What one verdict says is wrong. The places after the last sentence are the questions about the reply as a whole."""
+    whole = list(ABOUT_THE_WHOLE)[index - len(sentences)] if index >= len(sentences) else ""
     if verdict is None:
         return [Finding(TRUTH, "Whether part of the request was left out could not be checked.") if whole
                 else Finding(TRUTH, f"This could not be checked against the record: {sentences[index]}", sentences[index])]
     if not verdict["fails"]:
         return []
-    return [Finding(REQUEST, LEFT_OUT) if whole
+    return [Finding(REQUEST, whole) if whole
             else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index])]
