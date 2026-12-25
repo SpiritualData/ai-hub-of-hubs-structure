@@ -133,27 +133,11 @@ acting_for, order, whether_to_ask, feedback_changes = align_with_the_people_serv
 - **Uses:** [Fit the hub to a system](../hubofhubs/README.md), [Align with the people served](../hubofhubs/README.md), [Turn a request into a response](../hubofhubs/README.md), [Bring in the outside world](../hubofhubs/README.md), [Assemble the whole hub](../hubofhubs/self/assembler/README.md), [Verify system integrity](../hubofhubs/self/integrity/README.md), [Define each part's role](../hubofhubs/self/role_understanding/README.md)
 - **Entry call:** `hubofhubs.run("run-the-parts-as-one-whole", ...)`
 - **Selected implementation:** **[The Self](../hubofhubs/self/README.md):** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
-- **Latest result:** `front_door`, 100% (10 of 10 cases), 2026-11-10
-- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (scripted-check, 0.25), (judge-response-quality, 0.25)]
+- **Latest result:** not measured yet
+- **Metric:** **[Would they use it](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-would-they-use-it):** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way.
+  - **Formula:** [(skeptics-try-the-hub, 1)]
   - **Measured by:**
-    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[Build a world for a request to act on](../hubofhubs/self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-    - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
-    - **[Judge response quality](../hubofhubs/intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
-- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
-  - **Measured by:**
-    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[Build a world for a request to act on](../hubofhubs/self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-    - **[resource-metering](../hubofhubs/self/integrity/measuring_methods/SPECS.md#resource-metering)**
-    - **[when-metrics-are-run](../hubofhubs/self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
-  - **Measured by:**
-    - **[measurement-harness](../hubofhubs/self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[scripted-check](../hubofhubs/self/integrity/measuring_methods/SPECS.md#scripted-check)**
-    - **[when-metrics-are-run](../hubofhubs/self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **`skeptics-try-the-hub`**
 
 ### [Fit the hub to a system](../hubofhubs/README.md) ([`fit-the-hub-to-a-system`](../hubofhubs/SPECS.md#fit-the-hub-to-a-system))
 
@@ -241,6 +225,12 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Intelligence](../hubofhubs/intelligence/README.md)** (sub-intent): AI requests are handled in the best way possible, given all relevant information.
 - **[The Self](../hubofhubs/self/README.md)** (sub-intent): The parts of the AI system work together as one whole.
 - **[The World](../hubofhubs/world/README.md)** (sub-intent): The AI system optimally learns and interacts with the world outside of it.
+
+## Metrics
+
+- **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `whole_hub`, 0 of 6 cases)
+- **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `whole_hub`, 0 of 6 cases)
+- **[Measure implementations on real cases](../hubofhubs/SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `front_door`, 10 of 10 cases)
 
 ## Specification files
 

@@ -614,7 +614,7 @@
 
 ### run-the-parts-as-one-whole
 
-<!-- esoi-base: name=8f60a75f approach=fa45aace purpose=a79273be description=d1a87e77 out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=47838b35 outputs=e9877423 effects=0e4101d6 usage_notes=205aeb36 application_question=d5dfe458 problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=ad8554be implementations=0cc75cae interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f milestones_sentence=b893b95e -->
+<!-- esoi-base: name=8f60a75f approach=fa45aace purpose=a79273be description=d1a87e77 out_of_scope=3eefdd3a measures_of_success=32cacea3 milestones=12187438 parameters=903ea500 inputs=47838b35 outputs=e9877423 effects=0e4101d6 usage_notes=205aeb36 application_question=d5dfe458 problem_ids=c9c93fe1 ideal_ids=09e63247 metric_ids=a33617ee implementations=0cc75cae interface_name=252b3d9c selected=06c604b3 authoritative_metric_id=3614375f milestones_sentence=b893b95e -->
 
 > Chosen now: [The Self](self/SPECS.md#self) (it is the one selected).
 
@@ -668,6 +668,7 @@
 - [metric-the-self](#metric-for-run-the-parts-as-one-whole-the-self)
 - [metric-integrated-efficiency](#metric-for-run-the-parts-as-one-whole-integrated-efficiency)
 - [metric-plain-install](#metric-for-run-the-parts-as-one-whole-plain-install)
+- [metric-would-they-use-it](#metric-for-run-the-parts-as-one-whole-would-they-use-it) (Would they use it)
 
 **Implementations:**
 - [self](self/SPECS.md#self) (The Self)
@@ -1199,3 +1200,73 @@
 > Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
 
 > Not filled in (add a line such as `**Name:** text` to fill one): Name, Expiration, Parameters.
+
+### Metric for Run the parts as one whole (would-they-use-it)
+
+<!-- esoi-base: name=ef506382 purpose=105e546a limitations=1ddbcf8a cascading_conditionals=1e0e3a37 formula=7bad5e56 expiration=fb9f3f3d cascading_conditionals_instruction=fed09576 cascading_conditionals_rating=514c3819 cascading_conditionals_pass=32e7f9dd cascading_conditionals_when=ddafc6b8 solution_ids=f62440eb measuring_solution_ids=14007850 parameters=11f9283d command=de2b1150 -->
+
+**Metric id:** metric-would-they-use-it · **Measures:** [run-the-parts-as-one-whole](#run-the-parts-as-one-whole)
+
+**Formula:** [(skeptics-try-the-hub, 1)]
+
+> **Measured by:**
+>
+> - **skeptics-try-the-hub** (skeptics-try-the-hub)
+
+**Name:** Would they use it
+
+**Purpose:** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way.
+
+**Limitations:** The reviewers are AI taking a perspective, of one model family, so they share blind spots and are not thirty independent people. They spend minutes and decide what they would do, not what they did. Some perspectives have no use for such a structure at all, and count as not passing. What is found in a round is solved before the next, so later results are of a repository improved with their help: the perspectives not asked before are the fairer test. Where the reviewers cannot reach a model, what needs one is not tried.
+
+**Cascading conditionals:**
+- idea [kind=idea | scale=default | tier=1]
+  - **Instruction:** Before it is built, the intent owner, or an AI acting as them, reads the specification and answers how likely it would lead someone to use it well, and how likely it would resolve each connected problem and bring about each connected ideal.
+  - **Pass:** Every answer is Sound or Full.
+  - **When:** Before an implementation is built.
+- whole [sample=only:A-* | real=no | gate=all-pass | tier=2]
+  - **Instruction:** A check with no cost that the run in hand is whole (the one skeptic, or all thirty, every review complete) and on one version of the repository.
+  - **Pass:** It is whole and on one version.
+  - **When:** With every run.
+- one-perspective [sample=sample:1 | real=yes | gate=all-pass | tier=3]
+  - **Instruction:** A person with a case of their own, and with an AI that can read files and run commands, looks at a copy of the repository, doubts it, tests it in the way that suits them, reports what they found with where and how, and decides whether to use it.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried works; I can replace a part or stop without effort or risk; its claims are backed and its limits said; it costs little beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** The likelihood is at least 0.75.
+  - **When:** After what earlier reviewers found and what fits the intent is solved.
+- thirty-perspectives [sample=sample:30 | real=yes | min-pass-rate=0.9 | tier=4]
+  - **Instruction:** Thirty perspectives do the same, each apart from the others: engineers with agents of their own, maintainers of competing tools, people in retrieval, security, law, statistics, support, product and money, founders without engineers, people to whom all of this is new, and the author.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried works; I can replace a part or stop without effort or risk; its claims are backed and its limits said; it costs little beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** At least 27 of 30 reach 0.75, in one run on one version.
+  - **When:** After a round with about a dozen of the later seventy finds nothing that stops many of them. Between two rounds what they found is checked, and solved where it serves what AHOHS is for.
+- hundred-perspectives [sample=only:P-* | real=yes | min-pass-rate=0.9 | tier=5]
+  - **Instruction:** A hundred perspectives of thirteen kinds, the thirty among them, on the same version as the thirty.
+  - **Rating:** Half for the purpose: I would use it for my case and be better off than with my usual way. Half shared equally: I can tell what it is and what to do first; what I tried works; I can replace a part or stop without effort or risk; its claims are backed and its limits said; it costs little beside what it gives. Each is a likelihood of 0, 0.25, 0.5, 0.75 or 1. The person's usual way, with the same AI, is rated on the same statements.
+  - **Pass:** At least 90 of 100 reach 0.75.
+  - **When:** After thirty pass.
+- people [sample=only:H-* | real=yes | tier=final | by=human]
+  - **Instruction:** Thirty or more real people, chosen as the perspectives were, get the link and a case of their own to use it on for twelve weeks. The value is the share who still use it at the end.
+  - **Pass:** More than half still use it.
+  - **When:** After a hundred pass.
+
+**Expiration:** Results expire when what a person meets in the repository changes in a way that could change their decision; a tier's result otherwise stands.
+
+**Solution ids:**
+- [run-the-parts-as-one-whole](#run-the-parts-as-one-whole) (Run the parts as one whole)
+
+**Measuring solution ids:**
+- skeptics-try-the-hub
+
+**Parameters:**
+
+- **skeptics-try-the-hub** (skeptics-try-the-hub)
+  - **Question:** What do you measure, and what counts as success?
+  - **Answer:** 
+- **ask-skeptics-to-try-it** (ask-skeptics-to-try-it)
+  - **Question:** What do you measure, and what counts as success?
+  - **Answer:** Containing solution: AHOHS. Perspectives: the thirty, then the hundred, kept with the cases. Statements: half for using it and being better off than with the usual way, half shared by the five connected statements. Bar: 0.75, reached by 27 of 30 and by 90 of 100.
+
+**Command:** esoi run would_they_use_it --impl ahohs_as_published; esoi run would_they_use_it --impl their_usual_way
+
+> Edge fields (optional): under an item of Cascading conditionals (instruction, rating, pass, when) write a nested bullet such as `  - **Instruction:** text`.
+
+> Not filled in (add a line such as `**Ideal ids:** text` to fill one): Ideal ids, Parent metric ids.

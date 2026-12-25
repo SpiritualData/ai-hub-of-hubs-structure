@@ -65,37 +65,22 @@ Result is the share of the metric's cases an implementation passes (its balanced
 - **Uses:** [Fit the hub to a system](README.md), [Align with the people served](README.md), [Turn a request into a response](README.md), [Bring in the outside world](README.md), [Assemble the whole hub](self/assembler/README.md), [Verify system integrity](self/integrity/README.md), [Define each part's role](self/role_understanding/README.md)
 - **Entry call:** `hubofhubs.run("run-the-parts-as-one-whole", ...)`
 - **Selected implementation:** **[The Self](self/README.md):** The parts working as one whole. Responds to a request through Consciousness, Intelligence and the Body and reaches the outside through World.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (scripted-check, 0.25), (judge-response-quality, 0.25)]
+- **Metric:** **[Would they use it](SPECS.md#metric-for-run-the-parts-as-one-whole-would-they-use-it):** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way.
+  - **Formula:** [(skeptics-try-the-hub, 1)]
   - **Measured by:**
-    - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[Build a world for a request to act on](self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-    - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
-    - **[Judge response quality](intelligence/critical_thinking/response_quality/README.md):** Judge a piece of work against the criteria that apply to it.
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.25), (build-a-world-for-a-request-to-act-on, 0.25), (resource-metering, 0.25), (when-metrics-are-run, 0.25)]
-  - **Measured by:**
-    - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[Build a world for a request to act on](self/integrity/measuring_methods/SPECS.md#build-a-world-for-a-request-to-act-on):** Build the accounts, records and outside services a request acts on and run the request end to end in them.
-    - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
-    - **[when-metrics-are-run](self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
-- **Metric:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
-  - **Formula:** [(measurement-harness, 0.3333), (scripted-check, 0.3333), (when-metrics-are-run, 0.3333)]
-  - **Measured by:**
-    - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
-    - **[scripted-check](self/integrity/measuring_methods/SPECS.md#scripted-check)**
-    - **[when-metrics-are-run](self/integrity/measuring_methods/SPECS.md#when-metrics-are-run)**
+    - **`skeptics-try-the-hub`**
 - Implemented by: [`hubofhubs/self/__init__.py`](self/__init__.py), [`hubofhubs/self/assembler/__init__.py`](self/assembler/__init__.py), [`hubofhubs/self/assembler/arm_needs.py`](self/assembler/arm_needs.py), [`hubofhubs/self/assembler/availability.py`](self/assembler/availability.py), [`hubofhubs/self/assembler/cli.py`](self/assembler/cli.py), [`hubofhubs/self/assembler/interface.py`](self/assembler/interface.py), [`hubofhubs/self/assembler/oneline.py`](self/assembler/oneline.py), [`hubofhubs/self/assembler/resolution.py`](self/assembler/resolution.py) and 36 more
 
 ### Top implementations of Run the parts as one whole
 
-| # | Implementation | Result | Cost per pass | In use |
-|---|---|---|---|---|
-| 1 | `whole_hub` | 0% (0 of 6 cases) | n/a |  |
+| Implementation | Result | In use |
+|---|---|---|
+| The Self (`self`) | not measured | selected |
+| Hand-Wired General Agent Framework (`hand_wired_agent_framework`) | not measured |  |
 
-The one in use is chosen at the deciding stage of the cascade (see the leaderboard), which can differ from the latest run ranked here.
+*No implementation has a recorded result yet, so the choice is not backed by a measurement.*
 
-**How it is scored:** **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-the-self)**. Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
+**How it is scored:** **[Would they use it](SPECS.md#metric-for-run-the-parts-as-one-whole-would-they-use-it)**. How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way.
 Result is the share of the metric's cases an implementation passes (its balanced score when it has one); cost per pass is dollars per passing case.
 
 ## [Fit the hub to a system](README.md) ([`fit-the-hub-to-a-system`](SPECS.md#fit-the-hub-to-a-system))
@@ -339,6 +324,7 @@ The same in words:
 - **[Measure implementations on real cases](SPECS.md#metric-for-align-with-the-people-served):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use.
 - **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-integrated-efficiency):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `whole_hub`, 0 of 6 cases)
 - **[Measure implementations on real cases](SPECS.md#metric-for-run-the-parts-as-one-whole-plain-install):** Let people who choose between implementations of a solution rely on results that match how each implementation performs in real use. (leader `front_door`, 10 of 10 cases)
+- **[Would they use it](SPECS.md#metric-for-run-the-parts-as-one-whole-would-they-use-it):** How likely it is that people of very different kinds, who doubt it and have looked with their own AI for reasons not to, would use AHOHS for a case of their own and be better off than with their usual way. (no result recorded)
 
 ## Problems
 
