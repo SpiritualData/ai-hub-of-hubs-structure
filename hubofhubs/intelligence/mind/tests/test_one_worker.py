@@ -5,7 +5,8 @@ import json
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
-from hubofhubs.intelligence.mind.request_record import Asked
+from hubofhubs.intelligence.mind.one_worker.check import untold_changes
+from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
 
@@ -294,3 +295,10 @@ def test_a_reply_that_rests_on_public_pages_links_one_of_them():
     assert "https://example.org/race" in unlinked_pages(read, "It is on 4 October.")[0].why
     assert not unlinked_pages(read, "It is on [4 October](https://example.org/race).") and not unlinked_pages(read, "Which race do you mean?")
     assert not unlinked_pages(private, "It is on 4 October.")
+
+
+def test_a_written_reply_says_what_a_change_saved():
+    saved = Receipt("add_item", "done", "adds", said="Your note \u201cthe wicks ship with the wax on 20 May\u201d is on Plan.")
+    record = RequestRecord(Asked("Add a note")).received((saved,))
+    assert "the wicks ship" in untold_changes(record, "I added your note to Plan.")[0].why
+    assert untold_changes(record, "Saved on Plan: the wicks ship with the wax on 20 May.") == []

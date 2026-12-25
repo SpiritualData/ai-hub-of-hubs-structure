@@ -28,7 +28,7 @@ def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
-    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text)
+    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
     return found + judged(record, text, operations, judge, ask)
 
 
@@ -47,6 +47,21 @@ def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
     if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
         return []
     return [Finding(FORM, "It gives no link to the page it rests on. Where one of these pages says it, link that page as [its title](its address): " + " ".join(pages[:PAGES_NAMED]))]
+
+
+QUOTED = re.compile("\u201c([^\u201d]+)\u201d")
+TOLD_SHARE = 0.5
+
+
+def untold_changes(record: RequestRecord, text: str) -> List[Finding]:
+    """Changes of which the reply does not tell what was saved: under half of the words its receipt quotes first are in the reply. A person has to see what was written to notice a mistake in it."""
+    held, found = set(re.findall(r"\w+", text.lower())), []
+    for receipt in record.receipts:
+        quoted = QUOTED.search(receipt.said) if receipt.effect != READS and receipt.state == DONE else None
+        words = set(re.findall(r"\w+", quoted.group(1).lower())) if quoted else set()
+        if words and len(words & held) < TOLD_SHARE * len(words):
+            found.append(Finding(REQUEST, f"It does not say what was saved. This is so now: {receipt.said}"))
+    return found
 
 
 def wrong_figures(record: RequestRecord, text: str, evidence: str) -> List[Finding]:
@@ -76,21 +91,6 @@ def wrong_form(text: str, private_roots: Sequence[str]) -> List[Finding]:
     """What a reader is never shown, in a reply that no worker's text was cleaned for."""
     found = [Finding(FORM, "It holds an em dash.")] if remove_em_dashes(text) != text else []
     return found + ([Finding(FORM, "It shows a folder of the machine.")] if relativize(text, private_roots) != text else [])
-
-
-class FailuresNamed:
-    """The reply check's judge: the answer names only the claims that fail and says how many were read, so what is written grows with what is wrong and not with the reply.
-    Fewer read than asked means none of them counts as checked."""
-
-    def judge(self, task: str, claims: Sequence[str], evidence: str, ask: Callable[[str], str], standards: Any = None) -> Dict[int, Dict[str, Any]]:
-        numbered = "\n".join(f"{place}. {claim}" for place, claim in enumerate(claims, 1))
-        from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json
-        found = parse_json(ask(f"{task}\n\n<claims>\n{numbered}\n</claims>\n\n<evidence>\n{evidence}\n</evidence>\n\n{brief_text('one_worker_check_form')}"))
-        failing, judged = (found.get("failing"), found.get("judged")) if isinstance(found, Mapping) else (None, None)
-        if not isinstance(failing, list) or not isinstance(judged, int) or judged < len(claims):
-            return {}
-        named = {int(n) - 1 for n in failing if str(n).isdigit()}
-        return {index: {"fails": index in named} for index in range(len(claims))}
 
 
 # ---- the one model check ---------------------------------------------------------------------------------------------------------------------------------------------------

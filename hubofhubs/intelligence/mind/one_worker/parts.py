@@ -7,8 +7,9 @@ from functools import partial
 from typing import Any, Callable, Optional, Tuple
 
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
+from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
-from hubofhubs.intelligence.mind.one_worker.check import FailuresNamed, check_reply
+from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor

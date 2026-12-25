@@ -11,7 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from evaluation.one_worker.try_it import MODEL, NOW, checking_provider
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
-from hubofhubs.intelligence.mind.one_worker.check import FailuresNamed, check_reply
+from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
+from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 
 OPERATIONS = (
