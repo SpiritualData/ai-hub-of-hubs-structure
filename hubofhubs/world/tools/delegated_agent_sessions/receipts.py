@@ -51,8 +51,8 @@ def tool_records(working_dir: Optional[str], session_id: Optional[str], config_d
                             continue
                         if block.get("type") == "tool_use" and block.get("id"):
                             name = str(block.get("name") or "").lower()
-                            records[str(block["id"])] = {"name": name, "error": None,
-                                                         "bytes": written_bytes(name, block.get("input"))}
+                            # a session record can repeat a tool use after its result; the finished one is kept
+                            records.setdefault(str(block["id"]), {"name": name, "error": None, "bytes": written_bytes(name, block.get("input"))})
                         elif block.get("type") == "tool_result":
                             record = records.get(str(block.get("tool_use_id") or ""))
                             if record is not None:

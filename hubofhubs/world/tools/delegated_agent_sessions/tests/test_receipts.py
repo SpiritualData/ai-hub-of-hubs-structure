@@ -75,3 +75,8 @@ def test_a_file_written_by_a_shell_command_leaves_no_write_receipt_but_the_run_s
     rows = [use("a", "Bash", command="printf x > out.txt"), result("a")]
     lines = rr.receipt_lines(records_of(monkeypatch, session(tmp_path, rows)))
     assert lines == ["Made 1 other tool call (reading files, running commands)"]
+
+
+def test_a_tool_use_repeated_after_its_result_keeps_the_result(tmp_path, monkeypatch):
+    rows = [use("a", "Edit", file_path="/x/out.md", new_string="abc"), result("a"), use("a", "Edit", file_path="/x/out.md", new_string="abc")]
+    assert rr.receipt_lines(records_of(monkeypatch, session(tmp_path, rows))) == ["Wrote or changed 1 file, 3 bytes of new text"]
