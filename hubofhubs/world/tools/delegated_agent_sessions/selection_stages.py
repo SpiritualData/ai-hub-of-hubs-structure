@@ -60,8 +60,8 @@ def lead_shown(ahead: Tuple[int, int], behind: Tuple[int, int]) -> bool:
     """Whether the pooled pass counts ``(passed, cases)`` of ``ahead`` show a lead over ``behind`` at ``ALPHA``: esoi's decision, the same one the
     cascade of ``metric-delegated-agent-sessions-hard`` declares (``lead=significant:<alpha>``, ``esoi.optimization.leaderboard.lead_requirement``)."""
     from esoi.optimization.leaderboard import lead_requirement
-    row = lambda counts: {"passed": str(counts[0]), "cases": str(counts[1])}
-    return lead_requirement.lead_over(lead_requirement.Lead(lead_requirement.SIGNIFICANT, ALPHA), row(ahead), row(behind))[0]
+    row = lambda name, counts: {"impl": name, "cases_sha": "the hard cases, which every arm here ran", "passed": str(counts[0]), "cases": str(counts[1])}
+    return lead_requirement.lead_over(lead_requirement.Lead(lead_requirement.SIGNIFICANT, ALPHA), row("ahead", ahead), row("behind", behind))[0]
 
 
 @dataclass
