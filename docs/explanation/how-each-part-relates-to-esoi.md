@@ -1,139 +1,164 @@
 # How each part of the hub relates to ESOI
 
-This page says how each part **should** relate to ESOI. It is the target the hub is being changed toward, so a line that the code doesn't
-meet yet is work to do, not a mistake on this page. [How to tell that it is true](#how-to-tell-that-it-is-true) says what to look at.
+This page says how the parts of the hub should relate to ESOI, why, and how to tell whether they do. It describes the target. Where the code isn't there yet the page says so, as of 24 December 2026.
 
-It covers the five top solutions and every solution one level below them. Deeper solutions follow the one they sit in.
+Two pages go with it: [the parts, one by one](the-parts-one-by-one.md), with the closest earlier work for each and all references, and [what the AI may do](what-the-ai-may-do.md), with who decides, what happens to data, and what happens when something fails.
 
-## In short
+## The claim
 
-**ESOI is the instruction manual. The hub is who carries it out with AI.**
+ESOI (Evolvable Structure that Optimizes Intent) is a method and a library for writing down what somebody wants, the ways to reach it, and how to tell which way works. The hub is an AI system that handles requests.
 
-- ESOI says what a step is for, what it takes and gives, in which order steps come, what may not be skipped, and how anyone can tell
-  that it went well. It calls no model and never interprets a person's words.
-- The hub reads, judges, compares, writes and acts. It decides which model, prompt or tool does the work.
-- A product connects its own data, operations and permissions. It handles no request itself.
+> **We claim** that an AI system is easier to change, and what it does easier to trace to a reason, when
+>
+> - general rules for serving an intent are held once, in ESOI;
+> - rules about acting in a connected product are held once, in the hub's request flow;
+> - judgement is supplied by parts, each of which can be compared with other ways of doing its job.
+>
+> **The alternatives** are that every part carries its own rules in its own prompt or code, and, harder to beat, that the parts share their rules in an ordinary module or text file without ESOI.
+>
+> **It would be wrong if**, on cases that nobody used while building,
+>
+> - it handled requests worse than the better alternative by more than 5 cases in 100;
+> - changing a rule took edits in as many places as with the better alternative; or
+> - a person given a faulty reply found the rule behind it no more often.
 
-So the test for each part is: *if ESOI already says how this is done, the hub follows it and writes no second version. If it takes
-judgement, the hub does it and ESOI holds what it must achieve.*
+Each of the three counts alone, so easier editing can't make up for worse replies.
 
-## Four ways a part can relate to ESOI
+The rules about acting are the hub's and not ESOI's because they have to run at the moment of the act, on facts that only the connected product knows. ESOI says whose choice something is. The flow makes sure of it.
 
-| Relation | What it means | Who holds the rules | Who does the work |
+The reason to expect the claim to hold is old. Separating what should happen from what makes it happen gave an operating system much of its flexibility (Levin et al., 1975). Knowledge systems were later built from tasks and reusable methods that are described apart from each other and joined by adapters (Fensel et al., 1999). A recent system for language models goes further than the hub: there the model never chooses the path through the work, while here it chooses each step within rules in code (Qiu et al., 2025).
+
+**The claim hasn't been tested, and the nearest result speaks against ESOI.** In ESOI's [study of 24 December 2026](https://github.com/JoshuaMathias/evolvable-structure/blob/main/research/open-ended-progress/report.md), AI agents told to use ESOI beat agents with a good one-page instruction file on 38% of the test cases of programming contest problems (interval 28% to 49%). 50% is equal, and the bar set beforehand was 55%. It also cost about 20% more, and the authors took their claim back for such work. The agents had mostly read ESOI and hardly applied it, and there it was advice, while here it would be the place where a running system's rules are kept. So the study doesn't test this page's claim. It is a good reason not to assume the answer.
+
+## The words used
+
+| Word | What it means here |
+|---|---|
+| **Intent** | What somebody wants to be so, from a stated point of view: one person's, several people's together, an organization's, or something abstract but specific |
+| **Solution** | A job worth doing for an intent, such as *Decide when to ask a person*. It says what is to be achieved, not how |
+| **Implementation** | One way to do a solution's job. Several can exist and be compared |
+| **Specification** | What is written about a solution: its purpose, what it leaves to others, the problems it addresses, its ideals and how it is measured |
+| **Metric** | How implementations of one solution are compared, on the same cases |
+| **Part** | One of the hub's solutions on this page |
+| **Product** | The application people use, connected to the hub |
+| **Rule** | Something that comes out the same for anyone who applies it to the same input |
+| **Judgement** | Something two competent people could decide differently from the same input. Understanding what a sentence asks for is judgement |
+| **Receipt** | What the product answered when the hub asked it to do something: what is now so, or why it didn't happen |
+
+More terms are in the hub's [glossary](glossary.md).
+
+## One request, from start to finish
+
+Somebody writes: *"Move my dentist appointment to Thursday afternoon. Is my week too full?"* The example is made up, to show who does what.
+
+| What happens | ESOI supplies | The hub does |
+|---|---|---|
+| The message arrives | That exact words are kept, apart from what was worked out from them | Records it once, so that a repeat of the same message isn't acted on twice |
+| It is understood | What has to be known before a solution can be applied | Decides what is asked for: one change and one question |
+| Facts are read | Where this person's intents and choices are held | Reads the calendar through the product, and what this person has said a full week is |
+| The change is made | Whose choice it is. They made this one | Judges whether their words ask for this change, and only then sends it. The calendar's answer, *moved*, is kept as a receipt |
+| The question is answered | That a judgement names what it rests on | Compares the week with what the person said, and says which facts led to the answer |
+| The reply is checked | How to tell that it went well | Code checks links, figures and dates. A model reads each sentence against the receipts, which is an opinion and can be wrong |
+| Later | Where a correction belongs | "That isn't a full week for me" is remembered with that choice |
+
+If the calendar hadn't answered, the receipt would say *unknown*. The hub would tell the person that it doesn't know whether the appointment moved, and would not send another move by itself.
+
+## How a part relates to ESOI
+
+Every part on this page is the hub's **own** solution, in [ESOI's sense](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/adopting-solutions-from-a-library.md): ESOI doesn't define these jobs, because they are about AI or about a connected product. A part can relate to ESOI in two ways, and each can be looked up.
+
+| Relation | What it means | Where to see it |
+|---|---|---|
+| **It applies an ESOI solution** | It uses ESOI's solution for a step of its own job, instead of having its own version | The ESOI solution is among the implementation's `uses_solution_ids`, and the code calls it |
+| **It contains an ESOI job** | A job inside it is defined by ESOI, and the hub offers ways to do it | `adopts` in that solution's specification |
+
+ESOI isn't only a description. Its library also runs what needs no judgement, such as checking a structure or choosing an implementation from recorded results. It calls no model unless the caller supplies one. The hub runs the order of a request, in [one function](../../hubofhubs/intelligence/mind/request_flow.py), which no product uses yet. A product runs neither: it offers its operations, data and permissions.
+
+ESOI publishes [six steps](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/how-a-solution-is-applied-from-start-to-finish.md) from what somebody says to somebody doing it. Comparing several solutions before one is chosen is planned there and not published, so nothing here rests on it. The steps are the usual path and not a fixed line: studies of real decisions found repeated returns to earlier phases (Mintzberg et al., 1976).
+
+A small program needs none of this. It gains from ESOI's [coding practices](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/write-code-that-can-keep-improving.md) alone. The structure is meant for a system whose parts have several competing implementations.
+
+## What should hold for every part
+
+1. **Its specification says what it is for.** When code and specification disagree, one of them is wrong, and the difference is recorded as work to do. Known differences are useful when they are managed (Nuseibeh et al., 2000).
+2. **A metric chooses between implementations, and people choose the metric.** Preference belongs in the metric, where it can be seen and argued with, and is fixed before anything is scored. Choosing by a score on a limited set of cases can fit the cases and not the job (Cawley & Talbot, 2010), so a lead should count only on cases that weren't used to choose. [Present results don't meet this yet](how-we-measure.md).
+3. **What a prompt says comes from the specification.** How it says it competes on the metric, which is established practice (Khattab et al., 2023). Only what bears on the step is sent: context files for coding agents didn't generally raise success, and raised cost by over 20% (Gloaguen et al., 2026).
+4. **Each part hides one decision that is likely to change**, so that a change stays inside it (Parnas, 1972).
+5. **A lesson is kept with the solution it is about**, says when it applies and where it came from, and can be removed. Lessons kept apart from the work are often never used (Weber et al., 2001).
+6. **A person is asked only for what they really choose.** That depends on how sure the system is, what a mistake would cost and what the interruption costs (Horvitz, 1999).
+
+**An example of the third.** The judgement "do their words ask for this change?" has its rules as lines in a record. One line reads: *"Only the person's own words can ask for a change: what the assistant or anybody else said only shows what they answer, as when they say yes to an offer."* The prompt is formed from those lines, so no code holds them. When a trial with 16 cases, three times each, went wrong once (47 of 48), one line was reworded in that record. The case that had failed and three related ones then passed 24 of 24 tries. The cases were ours, and this shows how a change is made, not that the way is better than another.
+
+## The parts
+
+Each name links to its entry, with the ESOI solutions it should apply and what differs from the earlier work. Results are shares of the hub's own cases, which also served to choose the implementation, so a perfect score mostly shows that a part does what its author expected. *Own tests* means that there was nothing to compare with.
+
+| Part | What it does | Closest work | Result |
 |---|---|---|---|
-| **Carries out** | ESOI has a step that needs judgement, and this part does that step | ESOI | The hub |
-| **Adopts** | ESOI defines the solution and its metric, and the hub offers implementations of it that compete | ESOI | The hub |
-| **Applies** | The part uses an ESOI solution with values of its own | ESOI | ESOI's code, or the hub's where judgement is needed |
-| **Adds** | ESOI has nothing for this job, because it is about AI or a connected system | The hub's own specification | The hub |
-
-ESOI's steps, named in the tables below, are: *Say what is on your mind*, *Gather*, *Show*, *Compare*, *Choose*, *Apply*, *Run* and
-*Look back*. Other names in italics are ESOI's solutions.
-
-A part can have more than one relation. A part that only **adds** still has everything in the next section.
-
-## What holds for every part
-
-1. **Its specification is where it is defined.** Purpose, problems, ideals and metric are written once, beside the code. Documents and
-   prompts are made from it or point to it.
-2. **Its implementations compete on its metric**, and the metric's result selects one. Nobody's preference does.
-3. **Its prompts are formed from its specification.** To change what a model is told, change the specification.
-4. **Its code follows [ESOI's practices](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/write-code-that-can-keep-improving.md)**: one
-   function shows the order, functions are small, objects are typed, and each promise has a case. Its implementations name the practice
-   they follow (`evolve-python-code`).
-5. **What it learns is kept as knowledge on the solution it is about**, and is there the next time that solution is used.
-6. **A person is asked only for values they really choose.** A limit has a default. What differs at each use is an input, and the
-   operator finds it out.
-
-## The Self: Run the parts as one whole
-
-`run-the-parts-as-one-whole` **applies** ESOI's *Run a solution flow*: what the flow shows, what it does and what it records are one
-and the same. Handling a request is one function that reads as its steps, and every step is a solution. A request is itself served by
-applying solutions, never by a path outside them.
-
-| Solution | Relation | What ESOI gives | What the hub does |
-|---|---|---|---|
-| Assemble the whole hub | Applies *Assemble systems by interface*, *Select implementations by context*, *Promote the best implementation* | How parts are found by name, chosen by result and put together, and why a start fails | Names its parts and their options. It has no assembly or selection logic of its own |
-| Verify system integrity | Applies *Check the structure rules*, *Measure implementations on real cases*, *Verify dependent systems* and the measuring solutions | The rules, the way to measure, and which results still describe the code | Adds what only an AI system needs: a world for a request to act on, and a comparison of what the system said it did with what it did |
-| Define each part's role | Applies *Write specifications*, *Map parts to purposes*, *Assess how a structure divides work* | Purpose and what is out of scope, and how well the division works | Nothing beside it. A part's role is its specification, and the hub reads it from there |
-
-## Body: Fit the hub to a system
-
-`fit-the-hub-to-a-system` **applies** ESOI's *Apply a solution to an intent*. Connecting a system means applying the hub's solutions to
-it: each thing the system declares is the answer to an application question, kept as an applied solution. It needs no other kind of
-configuration for what a person decides, and a second system changes answers, not code.
-
-| Solution | Relation | What ESOI gives | What the hub does |
-|---|---|---|---|
-| Match requests to labeled examples | Applies *Label cases*, *Check answers against labels* | What a case and its label are, who may set a label, and how answers are checked on unseen cases | Finds the examples most like a request. The examples are the same kind of case a metric uses, kept apart from the ones that measure |
-| Make integrations accessible to the AI | Carries out ESOI's step *Run* | A line with its values, its operator and what to know | Does the operation when the operator is AI or an automation, finds out the inputs, and reports what the connected system said happened |
-| Declare and read request sources | Adds. Applied like any solution | The questions a system answers once, when it is connected | Listens to each source and hands every request on in the person's exact words |
-| Give the AI a system's internal context | Applies *Hold intent specifications*, *Hold knowledge in context* | One place that holds what a person or system wants, does and has learned | Reads those specifications first, as the main context. Cards and search cover what no specification holds |
-| Answer requests with practiced operations | Carries out *Run*, again and again, for one choice | A choice that stands until something it rests on changes | Repeats what was already chosen and answered, without planning or asking again, and stops when the reason for it is gone |
-
-## Intelligence: Turn a request into a response
-
-`turn-a-request-into-a-response` **carries out** ESOI's steps for a request: gather the options, show, compare, choose, apply, run, look
-back. Few requests need all seven. When there is one option, or the person has said what they want done, it goes straight to applying.
-A question that needs no solution gets an answer and nothing more.
-
-| Solution | Relation | What ESOI gives | What the hub does |
-|---|---|---|---|
-| Think critically about a request | Carries out *Compare* and *Look back*. Adopts *Choose approaches by likelihood*. Applies *Ground problems in context*, *Judge context sufficiency* | The question "is this better than the best other thing you could do now?", what counts as enough evidence, and what success is measured by | Judges each option against the strongest others, says what success means before the work and checks it after, resting each verdict on quoted evidence |
-| Prepare information for the Mind | Carries out *Gather*. Adopts *Find an applicable solution*, *Measure solution applicability*. Applies *Identify relevant solutions*, *Consider existing solutions*, *Search specifications* | What counts as an option, and what must be considered before anything new is made | Finds the solutions, knowledge and records that bear on a request by meaning, thinks of options nobody wrote down, and shows how much was left out |
-| Plan and respond to a request | Carries out *Apply* and *Run*. Applies *Reuse unchanged outputs* | What a line of work holds: the solution, its values, its operator, what to know and how to tell that it worked | Makes a plan whose pieces are applied solutions, gives each to its operator, does what is AI's, and writes the reply. It redoes only what changed |
-| Keep working toward what matters beyond the request | Applies *Work toward the next milestone*, *Plan toward a milestone in periods* | The intent, its milestones, how far its metric is, and what comes next | Reads objectives from the intent, keeps no second list of goals, and moves the next milestone with work AI can do now |
-| Signal risks before risky steps | Applies *Find the risk tags*, *Apply the risk tags*, *Check the structure rules* | The known risks of a solution or a change, and what is known about each | Recognizes in a live request which risks are present, and says the most important ones before a step that can't be undone |
-| Start standing work when due | Carries out *Run* for choices that repeat | Which choices stand, how often they run, and what reopens them | Notices that something is due and starts it. It chooses nothing new. When a choice no longer holds, it says why and has it chosen again |
-
-## World: Bring in the outside world
-
-`bring-in-the-outside-world` **applies** ESOI's *Import existing material*: what comes from outside is material with a source. It becomes
-a specification, knowledge or a value only through the same steps as anything else.
-
-| Solution | Relation | What ESOI gives | What the hub does |
-|---|---|---|---|
-| Send model calls through one path | Adds. Applies *Compare implementations by metric*, *Reuse unchanged outputs* | The specification every prompt is made from, and results to choose a model by | Forms the prompt, picks the model for its tier, makes the call and records its cost. This is the only place where a model is called. ESOI has none |
-| Bring in public science | Applies *Grade public evidence*, *Settle what counts as evidence*, *Evolve research* | How strong a source is, and how a finding is found again when what it rests on changes | Searches, reads and cites, and says what is known, unknown and disputed |
-| Use the best tool of each category | Applies *Select implementations by context*, and *Distribute guidance* when work goes to an agent | How the best tool for a context is chosen, and the guidance a worker needs | Runs tools within the authority given. A worker gets the specifications that bear on its task, not an instruction to go and read ESOI |
-| Keep recommendations current | Applies *Explore alternatives*, *Check result freshness* | When a result no longer describes what it measured, and whether exploring paid off | Looks outside for better implementations and adds them to be compared. It never replaces a selection by itself |
-
-## Consciousness: Align with the people served
-
-`align-with-the-people-served` **carries out** ESOI's *Communicate intent* and *Start where the owner is*. ESOI says whose perspective an
-intent holds (one person, several together, an organization, or something abstract but specific), and that what a person said, what was
-worked out from it and what was only suggested stay apart. The hub does the listening.
-
-| Solution | Relation | What ESOI gives | What the hub does |
-|---|---|---|---|
-| Work with the AI during a session | Applies *Display specifications readably*, *Follow application steps* | What each solution is called, what it is for, and which step comes next | Shows which solution is being worked on and why, and lets the person stop or change it at any point |
-| Carry an ask to a person and the answer back | Carries out *Show*, *Choose* and the confirming part of *Apply* | The items to show with their exact field, who may answer, and what an answer may change | Shows one screen, takes one reply in the person's own words, and saves only what those words say. Never answers in their place |
-| Learn from feedback | Carries out *Look back*. Applies *Correct specifications in place*, *Refine metrics toward owner value*, *Hold knowledge in context* | Where a lesson belongs: a value, knowledge on a solution, a metric or a specification | Recognizes feedback in ordinary words, finds which of those it is about, and proposes or makes the change there. It keeps no separate memory of lessons |
-| Decide when to ask a person | Adopts *Understand next focus*. Applies *Judge context sufficiency* | What is still open, whose choice each thing is, and that nothing is recommended without its reason and the strongest other option | Judges which question is worth the interruption, goes ahead on the rest and says so, and offers the next focus with its reason |
-| Prioritize what competes for attention | Applies the same comparison as *Understand next focus*, to many things at once | Milestones, and how options are compared | Puts waiting work, asks and goals in the order the person would. *Understand next focus* recommends one step, and this orders what is already waiting |
-| Act as a representative | Applies *Interpret philosophy*, *Instruct as the author* | Whose perspective it is, how to judge as that person would, and what they said that nothing may override | Speaks and decides from that perspective, within the authority given. An operator carries out. It never becomes the person whose intent it is |
-| Take in requests once | Carries out ESOI's first step, *Say what is on your mind*. Applies *Interpret a request*, *Record the latest interaction* | A place for the exact words, and what was last offered and what became of it | Takes words of any length from any surface, once, and works out which solutions, answers or acts they mean |
-| Simulate people for measurement | Applies *Measure from a perspective*, *Measure by an agent trial*, *Measure perspective coverage*, *Ask skeptics to try it* | Which perspectives a measurement needs, what each is asked, and the form of the result | Plays each perspective, and marks every result as simulated. It is never counted as a real person's answer |
-
-## What the hub never does
-
-- **Repeat an ESOI rule in its own words or code.** If the rule is missing or wrong, it is changed in ESOI, for everyone.
-- **Keep a second home** for goals, preferences, lessons or roles that a specification already holds.
-- **Decide what is a person's to decide.** AI, a deadline or a program never answers for them unless they handed that choice over.
-- **Recommend without comparing.** A recommendation carries its reason, the strongest other option and how many it was compared with.
-
-ESOI in turn never calls a model, and never names an AI hub or a connected product. See
-[what belongs where](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/what-belongs-where.md).
+| **[Self: Run the parts as one whole](the-parts-one-by-one.md#the-self-run-the-parts-as-one-whole)** | Carries one request through all the parts | Kephart & Chess, 2003 | **0 of 6** whole tasks, on a run without keys |
+| [Assemble the whole hub](the-parts-one-by-one.md#assemble-the-whole-hub) | Builds the hub and reports what is missing | Kramer & Magee, 2007 | 68 of 68, own tests |
+| [Verify system integrity](the-parts-one-by-one.md#verify-system-integrity) | Checks what the hub says about itself | Yao et al., 2024 | Not measured |
+| [Define each part's role](the-parts-one-by-one.md#define-each-parts-role) | Finds where code contradicts a part's role | Parnas, 1972 | 13 of 13, no clear lead |
+| **[Body: Fit the hub to a system](the-parts-one-by-one.md#body-fit-the-hub-to-a-system)** | Connects a product by its answers to set questions | Parnas, 1976 | Not measured |
+| [Make integrations accessible to the AI](the-parts-one-by-one.md#make-integrations-accessible-to-the-ai) | Knows a product's operations and carries them out | Hutchins et al., 1985 | 8 of 8 for reaching them. Carrying out: not measured |
+| [Declare and read request sources](the-parts-one-by-one.md#declare-and-read-request-sources) | Reads requests from where they arrive | Hohpe & Woolf, 2003 | Not measured |
+| [Give the AI a system's internal context](the-parts-one-by-one.md#give-the-ai-a-systems-internal-context) | Reads a product's own information | Sumers et al., 2023 | Not measured |
+| [Answer requests with practiced operations](the-parts-one-by-one.md#answer-requests-with-practiced-operations) | Answers common requests without planning again | Laird et al., 1986 | 20 of 20, own tests |
+| **[Intelligence: Turn a request into a response](the-parts-one-by-one.md#intelligence-turn-a-request-into-a-response)** | Understands, decides, acts through the Body and answers | Aamodt & Plaza, 1994 | Not measured |
+| [Think critically about a request](the-parts-one-by-one.md#think-critically-about-a-request) | Says what success means, and checks for it | Kamoi et al., 2024 | 18 of 18, own tests |
+| [Prepare information for the Mind](the-parts-one-by-one.md#prepare-information-for-the-mind) | Finds what bears on a request | Pirolli, 2005 | One piece of it: 235 of 395 |
+| [Plan and respond to a request](the-parts-one-by-one.md#plan-and-respond-to-a-request) | Decides each next step and writes the reply | Nau et al., 2003 | Not measured. New version not in use yet |
+| [Keep working toward what matters beyond the request](the-parts-one-by-one.md#keep-working-toward-what-matters-beyond-the-request) | Finds what the AI can do for a person's longer aims | Aha, 2018 | Not measured |
+| [Signal risks before risky steps](the-parts-one-by-one.md#signal-risks-before-risky-steps) | Warns of known risks | Ruan et al., 2023 | **Not useful yet:** 38 of 60, warns too often |
+| [Start standing work when due](the-parts-one-by-one.md#start-standing-work-when-due) | Says which repeating work is due | Kinny & Georgeff, 1991 | 43 of 43, clear lead |
+| **[World: Bring in the outside world](the-parts-one-by-one.md#world-bring-in-the-outside-world)** | Brings in outside material with its source | Wiederhold, 1992 | Not measured |
+| [Send model calls through one path](the-parts-one-by-one.md#send-model-calls-through-one-path) | Chooses and calls models, and records the cost | Chen et al., 2023 | 30 of 30 for taking over when a vendor fails, own tests |
+| [Bring in public science](the-parts-one-by-one.md#bring-in-public-science) | Finds research and says how certain it is | Guyatt et al., 2008 | **Weak:** finds the right paper in 12 of 40 |
+| [Use the best tool of each category](the-parts-one-by-one.md#use-the-best-tool-of-each-category) | Offers one tool for each kind of outside work | Kerschke et al., 2019 | 33 of 33 for connecting tools, own tests |
+| [Keep recommendations current](the-parts-one-by-one.md#keep-recommendations-current) | Looks for better implementations | Elliott et al., 2017 | 30 of 30, clear lead |
+| **[Consciousness: Align with the people served](the-parts-one-by-one.md#consciousness-align-with-the-people-served)** | Brings in what people want and allow | Gabriel, 2020 | Not measured |
+| [Work with the AI during a session](the-parts-one-by-one.md#work-with-the-ai-during-a-session) | Shows the work, and lets people steer and stop it | Amershi et al., 2019 | Not measured |
+| [Choose who answers a pending input](the-parts-one-by-one.md#choose-who-answers-a-pending-input) | Decides whether a person or the AI answers | Parasuraman et al., 2000 | 40 of 40, clear lead |
+| [Carry an ask to a person and the answer back](the-parts-one-by-one.md#carry-an-ask-to-a-person-and-the-answer-back) | Asks, and saves what the reply says | Clark & Brennan, 1991 | 26 of 26 for buttons, clear lead |
+| [Learn from feedback](the-parts-one-by-one.md#learn-from-feedback) | Finds the rule behind a mistake and proposes a change | Mays et al., 1990 | 19 of 19, clear lead. Later behaviour: not measured |
+| [Decide when to ask a person](the-parts-one-by-one.md#decide-when-to-ask-a-person) | Weighs a question against the interruption | Howard, 1966 | 72 of 72. Always asking does nearly as well, so the cases can't show judgement |
+| [Prioritize what competes for attention](the-parts-one-by-one.md#prioritize-what-competes-for-attention) | Orders waiting work by what the person said matters | Horvitz et al., 1999 | 34 of 34, clear lead |
+| [Act as a representative](the-parts-one-by-one.md#act-as-a-representative) | Knows for whom the AI acts, and with what authority | Shalowitz et al., 2006 | Not measured |
+| [Take in requests once](the-parts-one-by-one.md#take-in-requests-once) | Records who asked, in their exact words | Helland, 2012 | Not measured |
+| [Simulate people for measurement](the-parts-one-by-one.md#simulate-people-for-measurement) | Plays people for tests, marked as simulated | Argyle et al., 2023 | 20 of 20 for variety, own tests |
 
 ## How to tell that it is true
 
-| Statement | What to look at |
-|---|---|
-| A part applies, adopts or carries out an ESOI solution | The implementation names it in `uses_solution_ids`, and its code calls it. A name without a call isn't enough |
-| ESOI's rule has one version | No function in the part would read the same with the words about AI taken out |
-| Every request goes through solutions | The record of any request names the solution of each step, and there is one function where the order can be read |
-| Prompts come from specifications | No prompt text stands in the code |
-| A lesson reaches the next use | Give feedback once, make a similar request, and see the knowledge in what the model was given |
-| Only the person's words settle their answers | Every kept answer points to the words it came from |
-| The parts are better this way | Their metrics, on the same cases as before. This page proves nothing by itself |
+Comparing a stated design with the code, and reporting where they differ, is an established technique (Murphy et al., 2001). Each line below can fail.
 
-When a solution at these two levels is added, renamed or removed, its row changes here in the same commit.
+| Statement | The check | On 24 December 2026 |
+|---|---|---|
+| Parts apply the ESOI solutions named | Each is in `uses_solution_ids`, and a run shows the call | **Fails.** Of 288 implementations, 1 names an ESOI solution, and that one is a coding practice |
+| What a prompt says comes from specifications | No instruction to a model is written in the code | **Fails.** At least 78 prompt texts in 43 files |
+| Every change in a connected product passes the same rules | Nothing else changes anything there | **Fails.** An older path for common requests and two tools for outside systems still act by themselves |
+| ESOI's rules have one version | Somebody compares each part with the ESOI solutions it applies. This is a review, not an automatic check | Not done |
+| One function shows the order of a request | Every step of a recorded request comes from it | Built and tested. No product uses it yet |
+| A change that the person's words don't ask for is refused | Cases that forbid it, only ask about it, take it back or go further than they asked | Built today, after this page's reviewers showed that any quoted word was enough. All 27 tries of 9 such cases were refused. Not in use yet |
+| A lost answer never leads to a second change | A case in which the answer to a change is lost | Holds in the new flow within one request, and since today in the older path for common requests |
+| A person's answers come from their words | Every saved answer points to words in their reply | Holds in code, for replies in words |
+| A lesson changes what happens | A similar request later goes better | Not measured |
+| **The claim** | See below | **Not run** |
+
+**The test of the claim.** The same model, cases and budget in four versions: a part uses ESOI's rule, the parts share the rule in a plain text file, the rule is written into each part's prompt, and there is no rule. Then the rule is changed, and the places that need an edit are counted. Last, people who don't know the versions get faulty replies and look for the rule behind each. The cases are written by somebody who didn't build the parts and stay unread until the test. How many are needed for a difference of 5 in 100 is computed from a small first run and written down, with the analysis, before the real one.
+
+## What is new here, and what isn't
+
+Almost every part has a well-known relative, and we claim none of them as new. [Compared with other projects](compared.md) covers current AI frameworks, though not yet how each of them keeps its rules. What we haven't found elsewhere, in a search that wasn't exhaustive, is this combination:
+
+- one form of specification for a person's intent, for the AI's own parts and for how both are measured;
+- parts of an AI system chosen by recorded comparison, each knowing the solution it serves;
+- answers saved only from words the person said, with those words kept.
+
+Whether the combination is worth its cost is the open question of [the claim](#the-claim).
+
+## Limits
+
+- **Results are the hub's own.** Many sets of cases are small. In 19 of 45 compared solutions, the implementation in use is significantly ahead of every rival. In the other 26 it is a best guess, and in 2 of those a rival has the higher result.
+- **The whole is hardly measured.** Of the five groups only the Self has a recorded result, 0 of 6.
+- **How this page was reviewed.** An AI played four committee members and six skeptical readers, twice, and the page was rewritten from their objections. They are one model's roles. Their agreement isn't evidence, and no human expert has reviewed the page. Their objections could be checked, and two of them were faults in the program.
+- **How the earlier work was read.** Mostly as abstracts, marked in the [references](the-parts-one-by-one.md#references). "Closest" is a judgement after a limited search, and a specialist may know something closer. Several sources from 2025 and 2026 are preprints that nobody has reviewed yet.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The page on how each part relates to ESOI states a claim that can be wrong, gives the closest earlier work and the recorded result of every part, and is three pages: the argument, the parts one by one with 69 references, and what the AI may do.
 - The request flow makes a change only when what the person said asks for it. It used to check only that the quoted words were theirs, so "move the dentist", cut from "do not move the dentist", passed. A separate call that sees what was said and nothing that was read now judges each change, and a change nobody could judge is not made. After a change that got no answer, no other change of that kind is made in the same request. A reply is told when the work ran out of time.
 - An answer that never came is its own outcome (`unknown`) for an operation of a connected system, and a practiced operation that changed something, or may have, ends there and says so instead of being handed on and made again.
 - The status page counts the implementations that are significantly ahead of every rival (19 of 45). It printed the number of those a rival beats (0) in their place. A solution with a recorded run is no longer listed as unmeasured.
