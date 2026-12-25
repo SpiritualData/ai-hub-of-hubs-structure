@@ -704,13 +704,6 @@ NAMES = {
     "hubofhubs.intelligence.mind.request_record": (
         "Asked", "Finding", "RequestRecord", "Version",
     ),
-    "hubofhubs.intelligence.mind.phases": (
-        "run_phases",
-    ),
-    "hubofhubs.intelligence.mind.planner.cascade": (
-        "CONFIDENCE_LEVELS", "ESCALATABLE_ACTIONS", "apply_review", "escalation_spec", "should_escalate", "truncate_keep_both_ends",
-        "user_goal_fallback",
-    ),
     "hubofhubs.intelligence.mind.delegation.coding": (
         "RulesThenRating",
     ),
@@ -742,17 +735,9 @@ NAMES = {
         "PATHS", "PATH_ROUTE", "ROUTES", "RequestRouting",
     ),
     "hubofhubs.intelligence.mind.request_router.routing": (
-        "ExamplesClassifier", "LabelledPaths", "MajorityFloor", "NearestVote", "PATH_PROMPT", "PATH_TABLE", "PlanDerived", "RouteError", "SingleClassifier",
-        "parse_path", "parse_route", "path_card", "route_from_report",
+        "MajorityFloor", "PlanDerived", "RouteError", "SingleClassifier",
+        "parse_route", "route_from_report",
     ),
-    "hubofhubs.intelligence.mind.response_writer.answer": (
-        "AnswerKit", "AnsweringMixin",
-    ),
-    "hubofhubs.intelligence.mind.response_writer.out_of_reach": ("say_out_of_reach",),
-    "hubofhubs.intelligence.mind.short_turn": ("HandOver", "OwnRead", "ShortReply", "ShortTurn", "Turn", "TurnSystem"),
-    "hubofhubs.intelligence.mind.response_writer.reply_from_reads": ("reply_from_reads",),
-    "hubofhubs.intelligence.mind.response_writer.short_reply": ("ACCOUNT_READ", "ASK_FIRST", "DECLINE", "MaterialAnswer", "acknowledge", "answer_from_material", "short_path_of"),
-    "hubofhubs.intelligence.subconscious.focus_context.choose_reads": ("ReadsChosen", "choose_reads"),
     "hubofhubs.intelligence.subconscious.focus_context.logged_days": ("logged_days_line",),
     "hubofhubs.intelligence.mind.response_writer.interface": (
         "ResponseWriting",

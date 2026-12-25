@@ -171,8 +171,11 @@
  ],
  "plan-a-request-into-pieces": [
   "cue_router",
-  "one_piece",
-  "model_planner"
+  "one_piece"
+ ],
+ "plan-and-respond-to-a-request": [
+  "mind",
+  "one_record"
  ],
  "prioritize-what-competes-for-attention": [
   "stated_fields",
@@ -262,9 +265,7 @@
  "route-a-request": [
   "single_classifier",
   "majority_floor",
-  "plan_derived",
-  "examples_classifier",
-  "nearest_vote"
+  "plan_derived"
  ],
  "run-an-ai-session-in-a-terminal": [
   "opencode_client_session",

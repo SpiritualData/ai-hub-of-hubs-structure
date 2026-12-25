@@ -312,3 +312,6 @@ world,intent,name,Awareness of the Outside and Interaction with It,The World,202
 tools,intent,name,Using the Tools of the Outside World,The Tools,2026-12-20,ai,ai,solution ids carry purpose; implementation names carry the analogy,
 model_plumbing,intent,name,Asking a Model Through One Measured Path,Model Plumbing,2026-12-20,ai,ai,solution ids carry purpose; implementation names carry the analogy,
 body,intent,name,The Form and Internal Context of a System,The Body,2026-12-20,ai,ai,solution ids carry purpose; implementation names carry the analogy,
+plan-a-request-into-pieces:model_planner,implementation,(retired),,,2026-12-25,ai,,retire,
+route-a-request:examples_classifier,implementation,(retired),,,2026-12-25,ai,,retire,
+route-a-request:nearest_vote,implementation,(retired),,,2026-12-25,ai,,retire,

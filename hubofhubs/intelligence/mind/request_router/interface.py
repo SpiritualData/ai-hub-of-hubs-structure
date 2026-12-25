@@ -11,7 +11,6 @@ class RequestRouting(typing.Protocol):
     """Decides, once and in one place, what a request asks of the system: a mapping with ``route`` (one of ``ROUTES``) and ``reason``.
     ``information`` asks to be told something (a question, a status, a count, a lookup), ``act`` asks for something to be done or changed,
     ``draft`` asks for text written and handed back in the reply, and ``clarify`` is a request that cannot be acted on yet. The optional
-    ``context`` carries ``view``, the text the Mind can already see, and for the arms that choose the path also ``facts`` (where the message came from) and ``before`` (the message before it); those arms
-    add ``path`` (one of ``PATHS``) to the answer. An arm that cannot decide raises and never guesses."""
+    ``context`` carries ``view``, the text the Mind can already see. An arm that cannot decide raises and never guesses."""
 
     def route(self, request: str, context: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]: ...
