@@ -1,5 +1,9 @@
 """Representatives: each AI representative is one identity, whether it stands for a person or is a character with no person behind it.
 
+A declaration may also ask for the representative to be judged by a stated philosophy (``judged_by``: ``philosophy`` in its holder's words and its ``assumptions``). ESOI's Interpret philosophy makes the
+interpretive framework from it, and the representation then carries it as ``framework``; it is the stated assumptions in place of ESOI's author's, so no model is asked. With nothing stated there is no
+``framework`` and nothing is interpreted.
+
 The authority is what every handoff carries: ``allow`` (the worker categories the representative may use; none declared means the read-only
 ones), ``data_scope`` (whose data it may read: the person it stands for unless declared otherwise, enforced by Body's adapters and by Tools,
 and never wider than what the asker may open) and ``ask`` (the asking policy, read by Judgment Calls). A representative that declared nothing
@@ -11,7 +15,8 @@ the quality profile is: a declaration may carry them, and when the representativ
 ``risk-weights-<person>`` of its ``risk_weights`` table is read as well and wins, so a correction applied to the records is what the next request carries. No weights is an empty mapping: the public-source prior applies."""
 from typing import Any, Dict, List, Mapping, Optional
 
-from esoi import implementation
+from esoi import implementation, resolve
+from esoi.standards.interpret_philosophy import interface as interpreting  # noqa: F401  (declares ESOI's Interpret philosophy and its arms)
 
 READ_ONLY = ("search-the-web", "bring-in-public-science")
 DEFAULT_REPRESENTATIVE = "general-assistant"      # who answers when a request names no representative: a character with no person, so it holds the least authority
@@ -69,6 +74,14 @@ class DeclaredAuthority:
                 continue
         return weights
 
+    def judged_by(self, declared: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
+        """``{"framework": ...}`` for a representative that asks to be judged by a stated philosophy, else nothing."""
+        stated = (declared or {}).get("judged_by")
+        if not stated:
+            return {}
+        interpreter = resolve("interpret-philosophy", scope="esoi")()
+        return {"framework": interpreter.interpret(None, stated.get("philosophy"), list(stated.get("assumptions") or ()))}
+
     def represent(self, representative: str = "", person: str = "") -> Mapping[str, Any]:
         if not representative:
             declared_default = self.declarations.get(DEFAULT_REPRESENTATIVE)
@@ -90,4 +103,4 @@ class DeclaredAuthority:
         return {"representative": representative, "name": str((declared or {}).get("name") or representative), "default": False, "person": stands_for, "authority": authority,
                 "preferences": dict((declared or {}).get("preferences") or {}), "quality_profile": (declared or {}).get("quality_profile"),
                 "risk_weights": self.risk_weights(declared, stands_for),
-                "background": self.background_of(declared, representative), "feedback": self.feedback_of(declared, representative)}
+                "background": self.background_of(declared, representative), "feedback": self.feedback_of(declared, representative), **self.judged_by(declared)}
