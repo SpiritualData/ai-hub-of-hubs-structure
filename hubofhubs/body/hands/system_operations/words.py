@@ -67,6 +67,8 @@ class Receipt:
     missing: Tuple[str, ...] = ()               # inputs the call lacked
     reference: str = ""                         # what opens the changed record, the ask or the handed-on work
     inputs: Mapping[str, Any] = field(default_factory=dict)      # what the call was given, so the same change is recognized
+    words: str = ""                             # the person's words a change rested on
+    open_to_all: bool = False                   # whether everybody who reads the conversation may see ``said`` of a read; the system says so, and silence means no
 
     def __post_init__(self) -> None:
         if self.state not in STATES:

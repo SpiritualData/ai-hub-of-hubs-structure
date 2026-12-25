@@ -92,7 +92,7 @@ def test_a_change_their_words_forbid_is_not_made_and_what_was_read_is_not_shown_
 
 
 def test_a_change_nobody_could_judge_is_not_made():
-    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil"})), says("Nothing was added."))
+    model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil"})), says("Nothing was added."), says("Nothing was added."))
     model.ask = lambda prompt: "no verdicts here"
     assert run("add oil", model)[1].calls == []
 
@@ -172,6 +172,22 @@ def test_one_model_check_reads_the_reply_against_the_record():
     assert response.record.versions[0].findings[0].about == "truth"
 
 
+def test_a_sentence_the_check_passed_over_is_asked_once_more_and_then_counts_as_not_checked():
+    model = Model(says("Oil is a lubricant. Wax is a solid."), says("Oil is a lubricant."))
+    asked, whole = [], {"n": 1, "fails": False}
+
+    def ask(prompt):
+        asked.append(prompt)
+        rows = [whole] if len(asked) == 1 else [] if len(asked) == 2 else [whole, {"n": 2, "fails": False}]
+        return json.dumps({"verdicts": rows})
+
+    model.ask = ask
+    response, shop = run("what are oil and wax?", model)
+    assert "Wax is a solid." in asked[1] and response.text == "Oil is a lubricant."
+    finding = response.record.versions[0].findings[0]
+    assert finding.about == "truth" and "could not be checked" in finding.why
+
+
 def test_a_part_of_the_request_left_out_is_a_finding():
     model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), fails=[(2,)])
     response, shop = run("what are oil and wax?", model)
@@ -227,7 +243,7 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
 
         def answer(self, messages, *, model, system=None):
             self.used.append(model)
-            return json.dumps({"verdicts": []})
+            return json.dumps({"verdicts": [{"n": 1, "fails": False}, {"n": 2, "fails": False}]})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
     assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small"]

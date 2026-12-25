@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Callable, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from hubofhubs.body.hands.system_operations.words import Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
@@ -83,7 +83,28 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
         return []
     can = "\n".join(f"- {op.name}: {op.does}" for op in operations if op.open)
     evidence = "\n\n".join(part for part in (record.view(), "CAN BE DONE HERE\n" + can if can else "", closed_list(operations)) if part)
-    verdicts = judge.judge(brief_text("one_worker_check_task"), sentences + [brief_text("one_worker_check_whole")], evidence, ask)
-    failing = [index for index, verdict in sorted(verdicts.items()) if verdict["fails"]]
-    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason.") if index == len(sentences)
-            else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index]) for index in failing]
+    claims = sentences + [brief_text("one_worker_check_whole")]
+    verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence, judge, ask)
+    return [finding for index in range(len(claims)) for finding in found_on(index, sentences, verdicts.get(index))]
+
+
+def verdicts_for(claims: Sequence[str], task: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> Dict[int, Mapping[str, Any]]:
+    """A verdict for each claim by its place. The claims the first answer passed over are asked once more, alone."""
+    verdicts = dict(judge.judge(task, claims, evidence, ask))
+    missing = [index for index in range(len(claims)) if index not in verdicts]
+    if missing:
+        again = judge.judge(task, [claims[index] for index in missing], evidence, ask)
+        verdicts.update({missing[place]: verdict for place, verdict in again.items()})
+    return verdicts
+
+
+def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str, Any]]) -> List[Finding]:
+    """What one verdict says is wrong. The place after the last sentence is the question whether part of the request was left out."""
+    whole = index == len(sentences)
+    if verdict is None:
+        return [Finding(TRUTH, "Whether part of the request was left out could not be checked.") if whole
+                else Finding(TRUTH, f"This could not be checked against the record: {sentences[index]}", sentences[index])]
+    if not verdict["fails"]:
+        return []
+    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason.") if whole
+            else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index])]

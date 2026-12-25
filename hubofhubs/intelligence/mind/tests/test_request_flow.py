@@ -6,6 +6,7 @@ OPERATIONS = (
     Operation("read_plan", "The plan is read."),
     Operation("read_notes", "The notes are read."),
     Operation("add_item", "The item is on the list.", inputs={"required": ["title"]}, effect="adds"),
+    Operation("remove_item", "The item is off the list.", effect="removes"),
     Operation("send_mail", "The mail is sent.", effect="sends", open=False, closed_because="no mail account is connected"),
 )
 
@@ -77,12 +78,33 @@ def test_nothing_changes_while_they_only_want_to_talk():
 
 def test_a_change_is_sent_once_also_when_nobody_knows_whether_it_happened():
     response, shop, wrote = run("add oil", [Decision((ADD,)), Decision((ADD,))], Shop(add_item=TimeoutError()))
-    assert len(shop.calls) == 1 and "nobody knows whether it happened" in wrote[0] and "they decide whether to send another" in wrote[0]
+    assert len(shop.calls) == 1 and "nobody knows whether it happened" in wrote[0] and "they decide what to send next" in wrote[0]
 
 
 def test_after_a_lost_answer_the_same_change_in_other_words_is_not_sent_either():
     again = Step("add_item", {"title": "oil, 1 bottle"}, "add oil")
     assert len(run("add oil", [Decision((ADD,)), Decision((Step("read_plan"),)), Decision((again,))], Shop(add_item=TimeoutError()))[1].calls) == 2
+
+
+def test_after_a_lost_answer_no_other_change_is_made_either_and_reads_go_on():
+    lost = Receipt("add_item", "unknown", "adds", why="it was sent and not answered")
+    other = Step("remove_item", {"title": "Wax"}, "remove wax")
+    response, shop, wrote = run("add oil and remove wax, then read the notes", [Decision((ADD,), settled=False), Decision((other, Step("read_notes")), settled=False)],
+                                Shop(add_item=lost))
+    assert [name for name, inputs in shop.calls] == ["add_item", "read_notes"] and "they decide what to send next" in wrote[0]
+
+
+def test_the_record_shows_on_what_words_a_change_rested():
+    response, shop, wrote = run("add oil", [Decision((ADD,), settled=False)])
+    assert response.record.receipts[0].words == "add oil" and 'They asked for it with: "add oil"' in wrote[0]
+
+
+def test_a_sentence_a_read_gives_is_held_back_from_others_unless_the_system_says_all_may_see_it():
+    private = Receipt("read_notes", "done", said="The only note is about your diagnosis.")
+    response, shop, wrote = run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=private), shared=True)
+    assert "diagnosis" not in repr(response.record) and "left out" in wrote[0] and "nothing found" not in wrote[0]
+    public = Receipt("read_notes", "done", said="Nothing was found.", open_to_all=True)
+    assert "Nothing was found." in run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=public), shared=True)[2][0]
 
 
 def test_the_reply_is_told_that_the_work_ran_out_of_time():
@@ -114,6 +136,13 @@ def test_nothing_private_enters_the_record_when_others_read_the_conversation():
     response, shop, wrote = run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=notes), shared=True)
     assert "in May" in wrote[0] and "diagnosis" not in repr(response.record) and "1 left out" in repr(response.record)
     assert "diagnosis" in run("what do the notes say?", [Decision((Step("read_notes"),))], Shop(read_notes=notes))[2][0]
+
+
+def test_a_change_in_a_shared_conversation_says_what_it_did_and_keeps_private_passages_out():
+    """``said`` of a change is read by everyone there, so the system words it for them; a report it carries is a passage and stays out unless it is open to all."""
+    added = Receipt("add_item", "done", "adds", said="Oil is on your list.", passages=(Passage("saved", open_to_all=True), Passage("they also owe the clinic")))
+    response, shop, wrote = run("add oil", [Decision((ADD,), settled=False)], Shop(add_item=added), shared=True)
+    assert "Oil is on your list." in wrote[0] and "saved" in wrote[0] and "clinic" not in repr(response.record) and "1 left out" in wrote[0]
 
 
 def test_a_reply_with_a_fault_is_written_again_and_the_better_one_is_sent():

@@ -104,9 +104,9 @@ class RequestRecord:
         """Whether this change was already sent."""
         return any(r.operation == operation and r.effect != READS and dict(r.inputs) == dict(inputs) and r.state not in (REFUSED, FAILED) for r in self.receipts)
 
-    def unanswered(self, operation: str) -> bool:
-        """Whether a change of this kind was sent and nobody knows whether it happened."""
-        return any(r.operation == operation and r.state == UNKNOWN for r in self.receipts)
+    def unanswered(self) -> bool:
+        """Whether a change was sent and nobody knows whether it happened."""
+        return any(r.effect != READS and r.state == UNKNOWN for r in self.receipts)
 
     def changed(self) -> List[Receipt]:
         """What the reply has to account for: every change made, already true, waiting for a yes or handed on."""
@@ -176,11 +176,13 @@ def told(receipt: Receipt) -> str:
         head = f"READ {receipt.operation}: {receipt.state}"
         if receipt.partial:
             head += f", {len(receipt.passages)} of {receipt.total}. The rest was not read"
-        elif receipt.state == DONE and not receipt.passages and not receipt.said:
+        elif receipt.state == DONE and not (receipt.passages or receipt.said or receipt.why):
             head += ", nothing found"
-    lines = [head] + [text for text in (receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "") if text]
+    asked = f'They asked for it with: "{receipt.words}"' if receipt.words else ""
+    lines = [head] + [text for text in (asked, receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "") if text]
     for passage in receipt.passages:
         source = [passage.where, f"written by {passage.written_by}" if passage.written_by else "writer not recorded",
-                  f"about {passage.about}" if passage.about else "", f"written on {passage.written_on}" if passage.written_on else ""]
+                  f"about {passage.about}" if passage.about else "", f"written on {passage.written_on}" if passage.written_on else "",
+                  f"reference {passage.reference}" if passage.reference else ""]
         lines.append("- [" + "; ".join(s for s in source if s) + "] " + passage.text)
     return "\n".join(lines)

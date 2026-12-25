@@ -176,7 +176,7 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
     except Exception as error:      # noqa: BLE001  the system promises a receipt; without one nobody knows what happened, and the reply has to say so
         state, why = (FAILED, "it could not be read") if effect == READS else (UNKNOWN, "it was sent, and nobody knows whether it happened")
         receipt = Receipt(step.operation, state, effect, why=f"{why} ({type(error).__name__})")
-    return open_to_readers(replace(receipt, inputs=dict(step.inputs)), record.asked)
+    return open_to_readers(replace(receipt, inputs=dict(step.inputs), words="" if effect == READS else step.words), record.asked)
 
 
 def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts) -> Sequence[str]:
@@ -189,13 +189,22 @@ def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[s
 
 
 def open_to_readers(receipt: Receipt, asked: Asked) -> Receipt:
-    """The receipt without what other readers of the conversation may not see, so that nothing after this step holds it. What was left out is said, not what it was."""
-    if not asked.shared or receipt.effect != READS:
+    """The receipt without what other readers of the conversation may not see, so that nothing after this step holds it. What was left out is said, not what it was.
+
+    A passage not open to all is left out of every receipt, also of a change (a worker's report is one). A read keeps a sentence of its own only when the system marks it open to
+    all, since that sentence may be all it found. What a change says it did stays: the system words it so that everyone who reads the conversation may see it.
+    """
+    if not asked.shared:
         return receipt
     shown = tuple(passage for passage in receipt.passages if passage.open_to_all)
     left_out = len(receipt.passages) - len(shown)
-    said = "" if left_out else receipt.said
-    return replace(receipt, passages=shown, said=said, why=f"{left_out} left out: they are private and others read this conversation" if left_out else receipt.why)
+    notes = [f"{left_out} left out: they are private and others read this conversation"] if left_out else []
+    if receipt.effect != READS:
+        return replace(receipt, passages=shown, why="; ".join(text for text in (receipt.why, *notes) if text)) if notes else receipt
+    said = receipt.said if receipt.open_to_all and not left_out else ""
+    if receipt.said and not said and not notes:
+        notes = ["what it said is left out: it is private and others read this conversation"]
+    return replace(receipt, passages=shown, said=said, why="; ".join(notes) or receipt.why)
 
 
 def effect_of(step: Step, known: Mapping[str, Operation]) -> str:
@@ -230,13 +239,13 @@ def quotes_the_person(step: Step, record: RequestRecord, known: Mapping[str, Ope
 
 
 def is_new(step: Step, record: RequestRecord, known: Mapping[str, Operation]) -> Optional[Receipt]:
-    """The same change is not made twice for one request. After one that got no answer, no further change of that kind is made either: the first may still arrive, looking can't
-    tell while it is on its way, and other words for the same thing ("3 pm", "15:00") would pass as another change."""
+    """The same change is not made twice for one request. After a change that got no answer no further change is made, whatever the operation: the first may still arrive,
+    looking can't tell while it is on its way, and another operation or other words for the same thing ("3 pm", "15:00") would pass as another change. Reads go on."""
     effect = effect_of(step, known)
     if effect == READS:
         return None
-    if record.unanswered(step.operation):
-        return Receipt(step.operation, REFUSED, effect, why="an earlier change of this kind got no answer and may still happen; they decide whether to send another")
+    if record.unanswered():
+        return Receipt(step.operation, REFUSED, effect, why="an earlier change got no answer and may still happen; they decide what to send next")
     return Receipt(step.operation, REFUSED, effect, why="this change was already sent for this request") if record.settled_change(step.operation, step.inputs) else None
 
 
