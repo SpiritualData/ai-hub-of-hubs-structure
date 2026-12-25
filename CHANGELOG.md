@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The check of a reply reads what it doubts once more, alone, before a rewrite: on known sentences it now lets every one that follows from the record stand (74 of 90 before) and still finds every one that does not. `evaluation/one_worker/reply_cases.py` measures it.
+- The one worker's rules: to somebody who is upset it says outright where they are not to blame and names a thing to do, not to log; to *when* it recommends a stretch of days with what sets each end; a person is they unless the records say otherwise.
 - A reply written again because of a fault keeps the rest of what it said, above all its offers.
 - Measure solution applicability: a judge that answers with the hub's own JSON object alone, without the object of Apply philosophy around it, is read (7 of 20 live replies did, and two in a row failed the whole match).
 - A reply that says something cannot be done here is checked to offer something that can.

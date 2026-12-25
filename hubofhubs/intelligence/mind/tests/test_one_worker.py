@@ -173,11 +173,19 @@ def test_a_weekday_that_the_calendar_denies_is_a_finding():
 
 
 def test_one_model_check_reads_the_reply_against_the_record():
-    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam owns it."), says("The launch is on 3 May."), fails=[(2,)])
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. Sam owns it."), says("The launch is on 3 May."), fails=[(2,), (1,)])
     response, shop = run("when is the launch?", model)
-    assert response.text == "The launch is on 3 May." and len(model.judged) == 2
+    assert response.text == "The launch is on 3 May." and len(model.judged) == 3
     assert "Sam owns it." in model.given[2][-1]["text"] and "The launch is on 3 May." in model.judged[0] and "send_mail" in model.judged[0]
     assert response.record.versions[0].findings[0].about == "truth"
+
+
+def test_a_doubted_sentence_is_read_once_more_alone_and_stands_when_it_follows_from_the_record():
+    model = Model(calls(("read_notes", {})), says("The launch is on 3 May. That leaves 17 days."), fails=[(2,), ()])
+    response, _ = run("when is the launch?", model)
+    assert response.text == "The launch is on 3 May. That leaves 17 days." and len(response.record.versions) == 1
+    again = model.judged[1]
+    assert "1. That leaves 17 days." in again and "1. The launch is on 3 May." not in again and "worked out right" in again
 
 
 def test_a_sentence_the_check_passed_over_is_asked_once_more_and_then_counts_as_not_checked():
@@ -197,7 +205,7 @@ def test_a_sentence_the_check_passed_over_is_asked_once_more_and_then_counts_as_
 
 
 def test_a_part_of_the_request_left_out_is_a_finding():
-    model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), fails=[(2,)])
+    model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), fails=[(2,), (1,)])
     response, shop = run("what are oil and wax?", model)
     assert response.text.endswith("solid.") and response.record.versions[0].findings[0].about == "request"
 

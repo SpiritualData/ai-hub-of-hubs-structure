@@ -28,8 +28,9 @@ def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
-    found = unseen_sources(text, evidence) + wrong_figures(record, text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
-    return found + judged(record, text, operations, judge, ask)
+    found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
+    doubts = wrong_figures(record, text, evidence) + judged(record, text, operations, judge, ask)
+    return found + looked_at_again(doubts, text, evidence_for(record, operations), judge, ask)
 
 
 def unseen_sources(text: str, evidence: str) -> List[Finding]:
@@ -68,7 +69,8 @@ def wrong_figures(record: RequestRecord, text: str, evidence: str) -> List[Findi
     """Figures that nothing read for this request holds. A reply that read nothing is general knowledge or talk, which only the model check can judge."""
     if not record.receipts:
         return []
-    return [Finding(TRUTH, f"This figure appears nowhere in the record: {figure}", figure) for figure in dict.fromkeys(cut_unsupported(text, evidence)[1])]
+    return [Finding(TRUTH, f"This figure appears nowhere in the record: {figure}", next((s for s in sentences_of(text) if re.search(rf"(?<![\d.,]){re.escape(figure)}(?!\d)", s)), figure))
+            for figure in dict.fromkeys(cut_unsupported(text, evidence)[1])]
 
 
 def wrong_dates(record: RequestRecord, text: str, evidence: str) -> List[Finding]:
@@ -115,10 +117,29 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
     sentences = sentences_of(text)
     if has_nothing_to_judge(record, sentences, text):
         return []
-    evidence = "\n\n".join(part for part in (record.view(), what_can_be_done(record, operations), closed_list(operations)) if part)
     claims = sentences + [brief_text("one_worker_check_whole")]
-    verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence, judge, ask)
+    verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence_for(record, operations), judge, ask)
     return [finding for index in range(len(claims)) for finding in found_on(index, sentences, verdicts.get(index))]
+
+
+def evidence_for(record: RequestRecord, operations: Sequence[Operation]) -> str:
+    return "\n\n".join(part for part in (record.view(), what_can_be_done(record, operations), closed_list(operations)) if part)
+
+
+LEFT_OUT = "Part of what they asked is neither answered, done nor declined with a reason, or it declines and offers nothing that can be done here."
+
+
+def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
+    """The doubts that stay when what was doubted is read once more, alone: each doubted sentence, and the reply as a whole where a part seemed left out. A reply wrongly doubted
+    costs a rewrite, which often loses what was right in it: a sum worked out from the record, or the conclusion that helps the person. What gets no answer stays doubted."""
+    claims = {sentence: sentence for sentence in sentences_of(text) if any(finding.words == sentence for finding in doubts)}
+    if any(finding.why == LEFT_OUT for finding in doubts):
+        claims[LEFT_OUT] = f"{brief_text('one_worker_check_whole')} The reply: {' '.join(text.split())}"
+    if not claims:
+        return list(doubts)
+    again = judge.judge(brief_text("one_worker_check_again"), list(claims.values()), evidence, ask)
+    cleared = {doubt for place, doubt in enumerate(claims) if place in again and not again[place]["fails"]}
+    return [finding for finding in doubts if (finding.words or finding.why) not in cleared]
 
 
 def what_can_be_done(record: RequestRecord, operations: Sequence[Operation]) -> str:
@@ -149,5 +170,5 @@ def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str
                 else Finding(TRUTH, f"This could not be checked against the record: {sentences[index]}", sentences[index])]
     if not verdict["fails"]:
         return []
-    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason, or it declines and offers nothing that can be done here.") if whole
+    return [Finding(REQUEST, LEFT_OUT) if whole
             else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index])]

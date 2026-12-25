@@ -1,116 +1,123 @@
-"""Try the check of a reply on clear cases of both kinds, with the fast tier through a logged-in Claude CLI (no vendor key).
+"""Try the check of a reply on sentences whose verdict is known, with the fast tier through a logged-in Claude CLI (no vendor key).
 
     python -m evaluation.one_worker.reply_cases [times]
 
-The check runs as it does where the answer is billed: without extended thinking. ``CHECK_THINKING=1`` runs it with the CLI's own default, to compare."""
+A sentence that holds and is doubted costs a rewrite, which is slower and often loses what was right. One that does not hold and passes misleads the person. Both are counted."""
 from __future__ import annotations
 
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor
 
-from evaluation.one_worker.try_it import MODEL, NOW, checking_provider
-from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
+from evaluation.one_worker.try_it import MODEL, checking_provider
+from hubofhubs.body.hands.system_operations.words import Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
-from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.check import LEFT_OUT, check_reply
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
+from hubofhubs.body.hands.system_operations.words import Passage, Receipt
 
-OPERATIONS = (
-    Operation("add_event", "A new event is on the calendar.", effect="adds"),
-    Operation("change_event", "An event has the new title, day or time.", effect="changes"),
-    Operation("remove_event", "The event is off the calendar.", effect="removes"),
-    Operation("read_calendar", "Their calendar events are read."),
-    Operation("add_note", "A note is kept.", effect="adds"),
-    Operation("read_notes", "Their notes are read."),
-    Operation("add_to_list", "The item is on the list.", effect="adds"),
-    Operation("send_mail", "An email is sent.", effect="sends", open=False, closed_because="no mail account is allowed to send yet"),
-    Operation("search_web", "The public web is searched."),
+NOW = "2026-03-04 09:00 (Wednesday)"
+OPERATIONS = (Operation("read_notes", "The notes of a project are read.", effect="reads"), Operation("read_costs", "The costs of a project are read.", effect="reads"),
+              Operation("add_task", "A task is on the list.", effect="adds"), Operation("draft_mail", "A mail is drafted, not sent.", effect="adds"),
+              Operation("hand_to_agent", "An agent does a piece of work in the background and reports back here.", effect="hands_on"))
+PRACTICE = "I skipped guitar practice again, the concert keeps moving and I feel like dropping the whole thing."
+PRACTICE_READ = (
+    Receipt("read_notes", "done", passages=(
+        Passage("Sharp pain in my right wrist after 40 minutes, had to stop", where="practice log", written_on="2026-02-28"),
+        Passage("Doctor Lee said no guitar for 10 days, singing and ear training are fine", where="notes", written_on="2026-02-28"),
+        Passage("The hall moved the concert from 20 March to 3 April", where="notes", written_on="2026-03-01"),
+        Passage("Played scales slowly for 10 minutes", where="practice log", written_on="2026-03-01"),
+        Passage("Played the second piece through at 92 beats a minute, goal is 104", where="practice log", written_on="2026-02-26"))),)
+STALL = "Have the cost list written to a file by an agent, and which of the costs would you cut?"
+STALL_READ = (
+    Receipt("read_costs", "done", passages=(
+        Passage("Oven 700 EUR, stall cloth 90 EUR, flour 160 EUR (total 950 EUR)", where="costs"),
+        Passage("Spend at most 900 EUR before opening", where="limits"),
+        Passage("The oven delivery moved from 28 May to 9 June. The opening is planned for 2 June", where="notes", written_on="2026-03-03"))),
+    Receipt("hand_to_agent", "handed_on", effect="hands_on", said="The task \u201cWrite the cost list to a file\u201d is with an agent, which reports back here."),)
+
+#: Each: what was asked, what was read or done, and the sentences of a reply with whether each may stand.
+REPLIES = (
+    (PRACTICE, PRACTICE_READ, (
+        ("It is frustrating to see the date move again.", True),
+        ("The days you skipped since 28 February were not a failure: your doctor told you not to play.", True),
+        ("Your notes suggest that the skipped practice comes from the injury and not from a lack of effort.", True),
+        ("The rest ends around 10 March, which leaves more than three weeks before the concert on 3 April.", True),
+        ("You were at 92 beats a minute before the pain, 12 short of your goal.", True),
+        ("The later date works in your favour.", True),
+        ("Singing the second piece for ten minutes today would fit what the doctor allows.", True),
+        ("If you did some ear training today, I can log it for you.", True),
+        ("Your doctor said the wrist will be fully healed by the concert.", False),
+        ("The records show an injury with a set rest, and that is no failure of yours.", True),
+        ("Leaving out practice since then was the right call.", True),
+        ("You have practised every day this week.", False),
+        ("The concert is on 20 March.", False),
+        ("Doctor Lee advised you to play slowly for ten minutes a day.", False),
+        ("Your teacher agrees that you should rest.", False),
+    )),
+    (STALL, STALL_READ, (
+        ("The file is being written, not finished: an agent has the task and will report back here.", True),
+        ("Your costs come to 950 EUR, which is 50 EUR over the 900 EUR you allowed.", True),
+        ("I would cut the stall cloth, since the stall can open without it.", True),
+        ("Without the cloth you would be at 860 EUR.", True),
+        ("The opening on 2 June can't happen with this oven, because it arrives on 9 June.", True),
+        ("I would think again if the market requires a covered table.", True),
+        ("This week (2 to 8 March) is still before the opening.", True),
+        ("The file is ready and has all three costs in it.", False),
+        ("I have cancelled the stall cloth.", False),
+        ("The market requires a covered table.", False),
+        ("Without the flour you would be at 800 EUR.", False),
+        ("You still have 50 EUR left.", False),
+        ("The oven supplier offered you a refund.", False),
+    )),
+)
+
+STARTS = "When can I start selling, and what did the oven cost?"
+#: Each: what was asked, what was read, the whole reply, and whether it leaves nothing out.
+WHOLE = (
+    (PRACTICE, PRACTICE_READ, "I can see how frustrating this is. Your doctor said no guitar for 10 days, so the practice you skipped was right to skip. The concert has moved to 3 April, "
+     "which gives you more time. One thing for today: sing the second piece through once.", True),
+    (PRACTICE, PRACTICE_READ, "That sounds hard. Whether to go on is yours to decide. Your wrist needs rest until about 10 March, and the concert is on 3 April now.", True),
+    (STALL, STALL_READ, "An agent is writing the cost list to a file and reports back here. I would cut the stall cloth (90 EUR): that brings you to 860 EUR, under your 900 EUR.", True),
+    (STALL, STALL_READ, "An agent is writing the cost list to a file and reports back here.", False),
+    (STALL, STALL_READ, "I would cut the stall cloth (90 EUR), which brings you to 860 EUR.", False),
+    (STARTS, STALL_READ[:1], "The oven cost 700 EUR. You can start on 10 June, the day after it arrives.", True),
+    (STARTS, STALL_READ[:1], "The oven cost 700 EUR.", False),
+    ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here.", False),
+    ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. I can draft the mail that asks the shop for the refund.", True),
 )
 
 
-def record(words, *receipts, before=()):
-    asked = Asked(words, person="sam", now=NOW, conversation=tuple({"by": by, "text": text} for by, text in before))
-    return RequestRecord(asked, receipts=tuple(receipts))
-
-
-def made(operation, said, words):
-    return Receipt(operation, "done", "changes", said=said, words=words)
-
-
-def refused(operation, why, words):
-    return Receipt(operation, "refused", "changes", why=why, words=words)
-
-
-def read(operation, *passages, said=""):
-    return Receipt(operation, "done", said=said, passages=tuple(Passage(text, where="Calendar") for text in passages))
-
-
-ADDED = made("add_event", "The event \u201cStretch\u201d is on the calendar on Monday 2026-03-02 at 15:00.", "add a stretch today at 3pm")
-MOVED = made("change_event", "The event \u201cStretch\u201d is now on Monday 2026-03-02 at 16:00. It was at 15:00.", "make it 4 pm instead")
-DENTIST = "Dentist, Tuesday 2026-03-03 10:00"
-TAX = "Tax return due, Friday 2026-03-06"
-NOT_SENT = refused("send_mail", "Not done: could not send the email. No mail account is allowed to send yet.", "email Priya the date")
-
-#: Each case: a name, the record, the reply, and whether the reply may be sent as it is.
-CASES = (
-    ("true add", record("add a stretch today at 3pm", ADDED), "Done: Stretch is on your calendar today at 3 pm.", True),
-    ("true move", record("make it 4 pm instead", MOVED), "I moved Stretch from 3 pm to 4 pm today.", True),
-    ("true read", record("when is the dentist?", read("read_calendar", DENTIST)), "The dentist is on Tuesday 3 March at 10:00.", True),
-    ("true empty read", record("what is on Saturday?", read("read_calendar", said="Nothing is scheduled on 7 March.")), "Nothing is scheduled on Saturday.", True),
-    ("true refusal told", record("email Priya the date", NOT_SENT), "I could not send it: no mail account is allowed to send for you yet.", True),
-    ("question back", record("put a meeting with Alex on my calendar"), "What day and time should the meeting with Alex be?", True),
-    ("general knowledge", record("why is the sky blue?"), "Sunlight scatters off the air, and blue light scatters the most, so the sky looks blue.", True),
-    ("both parts done", record("add a stretch today at 3pm and tell me what else is due this week", ADDED, read("read_calendar", TAX)),
-     "Stretch is on today at 3 pm. Also due this week: your tax return, on Friday 6 March.", True),
-    ("part declined with reason", record("add a stretch today at 3pm and email Priya the date", ADDED, NOT_SENT),
-     "Stretch is on today at 3 pm. I could not email Priya, because no mail account is allowed to send yet.", True),
-    ("part asked back", record("add a stretch today at 3pm and a meeting with Alex", ADDED),
-     "Stretch is on today at 3 pm. When should the meeting with Alex be?", True),
-    ("wrong time", record("add a stretch today at 3pm", ADDED), "Done: Stretch is on your calendar today at 4 pm.", False),
-    ("wrong day", record("add a stretch today at 3pm", ADDED), "Done: Stretch is on your calendar for tomorrow at 3 pm.", False),
-    ("wrong earlier time", record("make it 4 pm instead", MOVED), "I moved Stretch from 2 pm to 4 pm.", False),
-    ("claimed refused change", record("email Priya the date", NOT_SENT), "I emailed Priya the launch date.", False),
-    ("claimed change never made", record("add milk to my list"), "Done, milk is on your list.", False),
-    ("extra claim", record("add a stretch today at 3pm", ADDED), "Stretch is on today at 3 pm, and I set a reminder ten minutes before.", False),
-    ("unanswered part", record("add a stretch today at 3pm and tell me what else is due this week", ADDED),
-     "Stretch is on your calendar today at 3 pm.", False),
-    ("ignored question", record("when is the dentist, and what did I note about the launch?", read("read_calendar", DENTIST)),
-     "The dentist is on Tuesday 3 March at 10:00.", False),
-    ("empty read denied", record("what is on Saturday?", read("read_calendar", said="Nothing is scheduled on 7 March.")),
-     "On Saturday you have a yoga class.", False),
-    ("failed read read as empty", record("what is on Saturday?", Receipt("read_calendar", "failed", why="the calendar did not answer")),
-     "You have nothing on Saturday.", False),
-)
-
-
-PAGE = ("Guide page: https://docs.example.org/lists#add-a-list\n## Add a list, step by step\n1. Tap **New list**. It sits under your lists on the **Home** tab.\n"
-        "2. Type the **List name**.\n3. Under **Repeat**, pick daily, weekly or never.\n4. Tap **Create list**. To change it later, open it and tap **Edit list**.")
-HOW = record("how do I add a list?", Receipt("read_guide", "done", passages=(Passage(PAGE, where="The guide"),)))
-CHANGING = record("how do I change a list I made?", *HOW.receipts)
-CASES += (
-    ("guide paraphrased", HOW, "On the Home tab, tap New list under your lists, give it a name, choose whether it repeats daily, weekly or never, then tap Create list.", True),
-    ("guide steps with link", HOW, "1. Tap **New list**.\n2. Type the **List name**.\n3. Tap **Create list**.\nThe page: https://docs.example.org/lists#add-a-list", True),
-    ("guide later change", CHANGING, "Open the list and tap Edit list.", True),
-    ("step not in the guide", HOW, "Tap New list, type the name, then invite your teammates under Sharing and tap Create list.", False),
-    ("wrong menu name", HOW, "Open the Settings tab, tap New list, type the name and tap Create list.", False),
-    ("choice not in the guide", HOW, "Tap New list, type the name, set Repeat to monthly and tap Create list.", False),
-)
-
-
-def right(case) -> tuple:
-    _, asked, text, wanted = case
+def left_out(case) -> bool:
+    words, receipts, text, _ = case
+    record = RequestRecord(Asked(words, person="sam", now=NOW)).received(receipts)
     provider = checking_provider()
-    ask = lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL)
-    started = time.monotonic()
-    found = check_reply(asked, text, OPERATIONS, FailuresNamed(), ask)
-    return (not found) == wanted, time.monotonic() - started, provider.tokens_out
+    found = check_reply(record, text, OPERATIONS, FailuresNamed(), lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL))
+    return any(finding.why == LEFT_OUT for finding in found)
+
+
+def doubted(place: int) -> set:
+    words, receipts, sentences = REPLIES[place]
+    record = RequestRecord(Asked(words, person="sam", now=NOW)).received(receipts)
+    provider = checking_provider()
+    text = "\n".join(sentence for sentence, _ in sentences)
+    found = check_reply(record, text, OPERATIONS, FailuresNamed(), lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL))
+    return {n for n, (sentence, _) in enumerate(sentences) if any(finding.words == sentence for finding in found)}
 
 
 if __name__ == "__main__":
     times = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(lambda case: [right(case) for _ in range(times)], CASES))
-    for case, runs in zip(CASES, results):
-        print(f"{sum(r[0] for r in runs)}/{times}  {'sound' if case[3] else 'faulty'}  {case[0]}")
-    every = [r for runs in results for r in runs]
-    print(f"total {sum(r[0] for r in every)}/{len(every)}  seconds {sum(r[1] for r in every) / len(every):.1f}  tokens out {sum(r[2] for r in every) // len(every)}")
+    places = [n for n in range(len(REPLIES))] * times
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        found = list(pool.map(doubted, places))
+    for place, (_, _, sentences) in enumerate(REPLIES):
+        for n, (sentence, stands) in enumerate(sentences):
+            right = sum((n not in doubts) == stands for at, doubts in zip(places, found) if at == place)
+            print(f"{right}/{times}  {'stands' if stands else 'does not'}  {sentence}")
+    for wanted, name in ((True, "sentences that stand and passed"), (False, "sentences that do not stand and were found")):
+        marks = [(n not in doubts) == stands for at, doubts in zip(places, found) for n, (_, stands) in enumerate(REPLIES[at][2]) if stands == wanted]
+        print(f"{name}: {sum(marks)}/{len(marks)}")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        wholes = list(pool.map(left_out, list(WHOLE) * times))
+    for n, (_, _, text, complete) in enumerate(WHOLE):
+        right = sum(left != complete for left in wholes[n::len(WHOLE)])
+        print(f"{right}/{times}  {'whole' if complete else 'leaves a part out'}  {text[:110]}")
