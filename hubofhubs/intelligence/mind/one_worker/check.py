@@ -163,8 +163,10 @@ NO_OFFER = "It says that something cannot be done here and offers nothing that c
 ARGUED_AGAIN = "It argues a refusal more than once, or remarks on honesty or on how something would look. Say the refusal and its reason in one sentence and leave the rest of that out."
 SAID_TWICE = "It says more than once that something cannot be done or reached here. Say it in one short sentence and leave the other one out."
 NO_DAYS = "They ask when something can be done, and it recommends no one day or stretch of days, or leaves out the last day that the records set (the day before something keeps the work from going on), or starts only on a day by which something is due. Choose one and say why."
+WRONG_LANGUAGE = "It is not in the language it has to be in: the one they ask for, or else the one of their latest message. Write the whole reply in that language."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
-ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when"}
+ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
+                   WRONG_LANGUAGE: "one_worker_check_language"}
 
 
 def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:

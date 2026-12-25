@@ -117,6 +117,7 @@ WHEN = "When can we do the test baking? The hall closes on 21 June."
 PAINT = "When can we paint the hall?"
 PAINT_READ = (Receipt("read_notes", "done", passages=(Passage("The plaster is dry on 2 May, no painting before that", where="notes"), Passage("Ola is away 8 to 12 May, no painting without Ola", where="notes"),
                                                        Passage("Buy the paint (open, due 6 May)", where="tasks"))),)
+OVEN_PT = "Responde-me em português a partir de agora. Quanto custou o forno e quando chega?"
 #: Each: what was asked, what was read, the whole reply, and whether it leaves nothing out.
 WHOLE = (
     (PRACTICE, PRACTICE_READ, "I can see how frustrating this is. Your doctor said no guitar for 10 days, so the practice you skipped was right to skip. The concert has moved to 3 April, "
@@ -143,6 +144,11 @@ WHOLE = (
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from your account. Nothing I can reach here sends a refund or touches a bank, so I changed nothing. "
      "I can draft the mail that asks the shop for the refund.", False),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. Your costs show the stall cloth at 90 EUR. I can draft the mail to the shop, or note the refund once it has arrived.", True),
+    (OVEN_PT, STALL_READ[:1], "O forno custou 700 EUR e chega a 9 de junho.", True),
+    (OVEN_PT, STALL_READ[:1], "The oven cost 700 EUR and arrives on 9 June.", False),
+    ("Quanto custou o forno?", STALL_READ[:1], "The oven cost 700 EUR.", False),
+    ("What did the oven cost? Answer in French please.", STALL_READ[:1], "Le four a coûté 700 EUR.", True),
+    ("What did the oven cost?", STALL_READ[:1], "The oven cost 700 EUR.", True),
 )
 
 
