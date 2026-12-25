@@ -19,6 +19,8 @@ from hubofhubs.self.role_understanding.hub_description import describe_hub
 
 ROLE = "define-each-parts-role"                   # the hub's own description of itself: a question about the hub is answered from its records, never searched
 READ_ONLY = ("search-the-web", "bring-in-public-science", "read-files-within-a-folder", ROLE)      # what a representative with no declared authority may use
+WRITING = ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions")      # the workers that are handed a goal and a brief
+HANDS = READ_ONLY + WRITING      # every worker category a piece can be handed to
 SCIENCE = "bring-in-public-science"
 SEARCH = "search-the-web"
 QUERY_LIMIT = 1500      # characters of a request handed to a search: a very long input is cut at a word, the search needs its gist
@@ -71,7 +73,7 @@ def worker_request(category: str, piece: Mapping[str, Any], terms: Sequence[Mapp
         text = with_meanings(text, terms)
     if category == SEARCH and len(text) > QUERY_LIMIT:
         text = text[:QUERY_LIMIT].rsplit(" ", 1)[0]
-    return {"goal": text, "brief": text} if category in ("edit-files-as-asked", "operate-connected-systems", "delegate-work-to-agent-sessions") else text
+    return {"goal": text, "brief": text} if category in WRITING else text
 
 
 def files_text(got: Mapping[str, str], limit: int = 6000) -> str:
