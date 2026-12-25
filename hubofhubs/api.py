@@ -265,6 +265,9 @@ NAMES = {
     "hubofhubs.consciousness.asks_and_answers.acts": (
         "CONTRACT_VERSION", "route_reply", "to_ask",
     ),
+    "hubofhubs.consciousness.asks_and_answers.doable": (
+        "lines_an_ai_can_do",
+    ),
     "hubofhubs.consciousness.asks_and_answers.screens": (
         "screen_text",
     ),

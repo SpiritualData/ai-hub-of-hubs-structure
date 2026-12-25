@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, Mapping, Optional, Sequence
 from esoi import implementation
 
 from hubofhubs.consciousness.asks_and_answers.acts import (
-    CONTRACT_VERSION, DIFFERENT_TOPIC, WORD_KINDS, check_next, check_pending, choices_of, for_a_machine, plain, rebuild, route_reply, to_ask, valid_person)
+    CONTRACT_VERSION, DIFFERENT_TOPIC, WORD_KINDS, check_next, check_pending, choices_of, for_a_machine, asks_of, plain, rebuild, route_reply, valid_person)
 from hubofhubs.consciousness.asks_and_answers.answers import FileAnswers, MemoryAnswers
 from hubofhubs.consciousness.asks_and_answers.interface import AnswersStore, Classifier, Runner
 from hubofhubs.consciousness.asks_and_answers.take_reply import take_reply
@@ -87,7 +87,8 @@ class EsoiQueue:
             return {"error": "esoi did not return JSON"}
 
     def offer(self, person: str, focus: str = "") -> Dict[str, Any]:
-        """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. A line handed over that is AI's or an automation's is not among the asks:
+        """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. Every line that is ready to be carried out is its own ask, with its
+        holder and how. A line handed over that is AI's or an automation's is not among the asks:
         it is under ``handed``, for the caller to have done. Never raises."""
         if not valid_person(person):
             return {"ok": False, "error": "No person key was supplied, so nothing was asked of ESOI.", "asks": []}
@@ -95,10 +96,10 @@ class EsoiQueue:
         problem = check_next(payload)
         if problem:
             return {"ok": False, "error": plain(problem), "asks": []}
-        ask = to_ask(payload["act"], self.may_decide) if payload.get("act") else None
-        if ask and for_a_machine(ask):
-            return {"ok": True, "asks": [], "handed": [ask], "contract": CONTRACT_VERSION}
-        return {"ok": True, "asks": [ask] if ask else [], "contract": CONTRACT_VERSION}
+        asks = asks_of(payload["act"], self.may_decide) if payload.get("act") else []
+        handed = [a for a in asks if for_a_machine(a)]
+        out = {"ok": True, "asks": [a for a in asks if not for_a_machine(a)], "contract": CONTRACT_VERSION}
+        return {**out, "handed": handed} if handed else out
 
     def answer(self, person: str, ask_id: str, choice_id: str) -> Dict[str, Any]:
         """What a button does. ``person`` is the authenticated person's key from the caller; it is never read from the act or from request text. Never raises."""
@@ -155,16 +156,17 @@ class EsoiQueue:
             self.answers.write(book)
             return result
 
-    def reply_in_words(self, person: str, words: str, ask: Callable[[str], str], intent: str = "", new: bool = False) -> Dict[str, Any]:
+    def reply_in_words(self, person: str, words: str, ask: Callable[[str], str], intent: str = "", new: bool = False, reply_to: str = "") -> Dict[str, Any]:
         """Take what a person said, in any words, as answers: everything open of an intent, or the screen they were shown. ``ask`` is the caller's model call (prompt to text), ``intent`` the
-        one meant (the ask's ``intent``; empty for the only one, or a first one) and ``new`` says that these words begin another. See ``take_reply``. Never raises."""
+        one meant (the ask's ``intent``; empty for the only one, or a first one) ``new`` says that these words begin another, and ``reply_to`` which ask or line they reply to (an ask id or an ``applied_id``;
+        empty: the first one open). See ``take_reply``. Never raises."""
         if not valid_person(person):
             return refuse("No person key was supplied, so nothing was applied.")
         if not str(words or "").strip():
             return refuse("There are no words to read, so nothing was applied.")
         with LOCK:
             try:
-                return take_reply(self, person, str(words).strip(), ask, intent, new)
+                return take_reply(self, person, str(words).strip(), ask, intent, new, reply_to)
             except Exception as error:  # noqa: BLE001 -- the promise of this call is a plain result, never a traceback
                 return refuse(f"The reply could not be taken in, so nothing more was applied ({type(error).__name__}: {error}).")
 

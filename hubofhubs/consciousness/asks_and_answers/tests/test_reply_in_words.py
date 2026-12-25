@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 import esoi
-from hubofhubs.api import EsoiQueue, screen_text, to_ask
+from hubofhubs.api import EsoiQueue, lines_an_ai_can_do, screen_text, to_ask
+from hubofhubs.consciousness.asks_and_answers import open_words
 from hubofhubs.consciousness.asks_and_answers.as_text import AsText
 
 ESOI_PATH = str(Path(esoi.__file__).resolve().parent.parent)
@@ -97,33 +98,35 @@ def test_a_line_that_is_a_machines_is_never_put_to_a_person(kind, how, handed):
 SAID = "I'm wiped after work because I'm on my phone till 1. I'd love to be asleep by 11 on work nights, and maybe walk home."
 BED = {"name": "Keep a set bedtime", "purpose": "Ensures a person sleeps enough.", "application_question": "When do you want to be asleep?", "parameters": ["asleep_by (When will you sleep?)"]}
 LINE = "Asleep by 11 on work nights"
-FIRST = {"answers": [
-    {"about": "intent", "field": "name", "answer": "Energy after work", "origin": "implied", "words": "I'm wiped after work"},
-    {"about": "intent", "field": "vision_statement", "answer": "I have energy after work", "origin": "implied", "words": "I'm wiped after work", "certainty": "Decided"},
-    {"about": "problem", "answer": "I'm on my phone till 1", "origin": "stated", "words": "I'm on my phone till 1"},
-    {"about": "solution", "answer": LINE, "origin": "stated", "words": "I'd love to be asleep by 11 on work nights", "certainty": "Decided", "certainty_words": "I'd love to", "new": BED,
-     "values": {"asleep_by": "11 pm"}, "problems": ["something never said"]},
-    {"about": "measure", "for": LINE, "answer": "Nights asleep by 11 pm"},
-    {"about": "way", "for": LINE, "answer": "Charge the phone in the kitchen", "origin": "stated", "words": "I will charge it elsewhere"},
-    {"about": "weather", "answer": "sunny"}]}
+def action(line, **more):
+    return {"action": line, **more}
+
+
+FOUND = {"problems": ["I'm on my phone till 1", "I never said this"], "actions": [action("asleep by 11 on work nights", sure="would like to", sure_words="I'd love to")]}
+FORM = {"name": "Energy after work", "vision": "I have energy after work",
+        "lines": [{"n": 1, "use": "", "name": BED["name"], "purpose": BED["purpose"], "values": [{"name": "asleep_by", "question": "When will you sleep?", "value": "11"}, {"name": "place", "value": "a hotel"}]}]}
 
 
 class Model:
-    """Stands in for the caller's model: the readings of replies are given in order; the reading of how sure somebody is answers from the words."""
+    """Stands in for the caller's model. ``found`` and ``form`` answer the two questions of open words; the readings of later replies are given in order; the reading of how sure somebody is
+    answers from the words."""
 
-    def __init__(self, *replies, changed=()):
+    def __init__(self, *replies, changed=(), found=FOUND, form=FORM, agrees=False):
         self.replies, self.prompts, self.changed = list(replies), [], list(changed)
-        self.reuse, self.asked_for_reuse = "", ""
+        self.found, self.form, self.agrees = found, form, agrees
 
     def __call__(self, prompt):
-        if "SOLUTIONS HERE:" in prompt:
-            self.asked_for_reuse = prompt
-            return json.dumps({"same": [{"n": 1, "solution": self.reuse, "values": {"asleep_by": "10 pm", "invented": "x"}}]} if self.reuse else {"same": []})
+        if "Do they say that they agree" in prompt:
+            return json.dumps({"agrees": self.agrees})
         if "SETTLED ANSWERS" in prompt:
             return json.dumps({"changed": self.changed})
-        if "WHAT THEY SAY NOW" not in prompt:
+        if "Question: How sure" in prompt:
             return json.dumps({"level": "Leaning", "sureness": {"level": "Decided"}})
         self.prompts.append(prompt)
+        if "Copy out of their words" in prompt:
+            return self.found if isinstance(self.found, str) else json.dumps(self.found)
+        if "THE NUMBERED THINGS" in prompt:
+            return json.dumps(self.form)
         reply = self.replies.pop(0)
         return reply if isinstance(reply, str) else json.dumps(reply)
 
@@ -141,26 +144,75 @@ def specs(queue):
 
 
 def first(queue):
-    done = queue.reply_in_words("pat", SAID, Model(FIRST))
+    done = queue.reply_in_words("pat", SAID, Model())
     assert done["ok"], done
     return done
 
 
 def test_open_words_are_written_and_code_holds_the_model_to_them(queue):
-    done = first(queue)
-    why = " | ".join(d["why"] for d in done["dropped"])
-    assert "not in what was said" in why and "nothing that is open" in why
+    model = Model()
+    done = queue.reply_in_words("pat", SAID, model)
+    assert done["ok"] and len(model.prompts) == 2, done
+    assert "not in what was said" in " | ".join(d["why"] for d in done["dropped"])
     ask = done["asks"][0]
     assert ask["kind"] == "keep-applied" and ask["takes"] == "words" and ask["intent"] == done["intent"] == "energy-after-work"
     shown = {e["question"]: e for e in ask["screen"] if e["question"]}
     name = shown["What should we call this?"]
-    assert name["field"] == {"type": "Intent", "id": "energy-after-work", "field": "Name", "part": ""} and name["number"] == "1" and name["origin"] == "implied" and name["words"] == "I'm wiped after work"
-    assert shown["What is it like once this goes well?"]["certainty"] == ""      # they have not seen it
-    way = shown["What is one way to do it?"]
-    assert way["origin"] == "suggested" and way["words"] == "" and way["field"]["type"] == "Implementation"
-    assert any(e["field"] and e["field"]["field"] == "Certainty" for e in ask["screen"]) and "Leaning" in ask["text"] and "TO REPLY, TYPE" not in ask["text"]
-    assert all(e["field"] for e in ask["screen"] if e["question"])
-    assert "{" not in next(e["group"] for e in ask["screen"] if e["group"].startswith("About A"))
+    assert name["field"] == {"type": "Intent", "id": "energy-after-work", "field": "Name", "part": ""} and name["number"] == "1" and name["origin"] == "implied"
+    line = shown["What will you do?"]      # in their words, so it is theirs and not to be checked
+    assert line["answer"] == LINE and line["origin"] == "stated" and not line["number"] and line["certainty"] and line["applied_id"] == "asleep-by-11-on-work-nights"
+    assert shown["What gets in the way?"]["origin"] == "stated" and len({e["number"] for e in ask["screen"] if e["number"]}) == 2      # the name and the vision
+    assert "hotel" not in "".join(specs(queue).values())
+
+
+def test_a_reply_that_names_nothing_that_is_here_is_dropped(queue):
+    done = first(queue)
+    reply = {"answers": [{"about": "weather", "answer": "sunny"}, {"about": "way", "for": "the line about being asleep on work nights", "answer": "Lamp off", "origin": "stated", "words": "lamp off"}]}
+    later = queue.reply_in_words("pat", "lamp off", Model(reply), intent=done["intent"])
+    assert later["ok"] and any("nothing that is open" in d["why"] for d in later["dropped"]) and any(w.startswith("a way") for w in later["written"]), later
+
+
+def test_stated_follows_from_their_words_and_not_from_the_label(queue):
+    done = first(queue)
+    reply = {"answers": [{"about": "problem", "answer": "Too many late meetings", "origin": "stated", "words": "it is the evenings"}]}
+    later = queue.reply_in_words("pat", "it is the evenings", Model(reply), intent=done["intent"])
+    assert later["ok"], later
+    shown = {e["answer"]: e for e in later["asks"][0]["screen"]}
+    assert shown["Too many late meetings"]["origin"] == "implied"
+
+
+def test_a_question_alone_writes_nothing(queue):
+    before = specs(queue)
+    model = Model(found={"problems": [], "actions": [action("stay focused")]})
+    done = queue.reply_in_words("pat", "How do I stay focused?", model)
+    assert done["status"] == "nothing_said" and not done["ok"] and specs(queue) == before and len(model.prompts) == 1
+
+
+@pytest.mark.parametrize("words,reason,kept", [
+    ("I will be asleep by 11 because I get up at 7.", "I get up at 7", "I get up at 7"),
+    ("I will be asleep by 11. Since I moved I have a new lamp.", "I have a new lamp", ""),
+    ("I will be asleep by 11 and I get up at 7.", "I get up at 7", ""),
+    ("I will be asleep by 11.", "it helps me rest", ""),
+])
+def test_a_reason_is_kept_only_when_their_words_give_one(queue, words, reason, kept):
+    found = {"actions": [action("asleep by 11", reason=reason)]}
+    done = queue.reply_in_words("pat", words, Model(found=found, form={"name": "Sleep", "vision": "Rested", "lines": []}))
+    assert done["ok"] or "which solution" in done["message"], done
+    assert [r["reason"] for r in done.get("reasons", [])] == ([kept] if kept else [])
+
+
+@pytest.mark.parametrize("words,line,level", [
+    ("I could walk home.", "walk home", "Guessing"),
+    ("Maybe walk home, not sure.", "walk home", "Guessing"),
+    ("I'd love to walk home.", "walk home", "Leaning"),
+    ("I'll walk home.", "walk home", "Decided"),
+    ("I walk home on Fridays.", "walk home", ""),
+    ("We've decided: dinner at 6, and phones in a basket.", "phones in a basket", "Decided"),
+    ("I will read, and maybe walk home.", "walk home", "Guessing"),
+])
+def test_how_sure_they_are_is_read_from_their_own_words(words, line, level):
+    others = ["dinner at 6", "read"]
+    assert open_words.action_of({"action": line}, words, [o for o in others if o in words]).certainty == level
 
 
 def test_keep_and_cut_need_their_own_words_and_what_is_not_mentioned_stays_a_draft(queue):
@@ -168,8 +220,11 @@ def test_keep_and_cut_need_their_own_words_and_what_is_not_mentioned_stays_a_dra
     model = Model({"answers": [], "keep": "all"}, {"answers": [], "keep": "all", "keep_words": "yes to everything"})
     second = queue.reply_in_words("pat", "hmm let me think", model, intent=done["intent"])
     assert second["ok"] and len(model.prompts) == 2 and "keep_words" in model.prompts[1]
+    weak = Model({"answers": [], "keep": "all", "keep_words": "that helps"}, {"answers": [], "keep": "all", "keep_words": "that helps"})
+    third = queue.reply_in_words("pat", "that helps", weak, intent=done["intent"])
+    assert third["ok"] and not any(w.startswith("kept") for w in third["written"]), third
     assert not any(w.startswith(("kept", "cut")) for w in second["written"]) and any("their own words" in d["why"] for d in second["dropped"])
-    third = queue.reply_in_words("pat", "all good", Model({"answers": [], "keep": "all", "keep_words": "all good"}), intent=done["intent"])
+    third = queue.reply_in_words("pat", "all good", Model(), intent=done["intent"])      # a plain yes is read by code
     assert any(w.startswith("kept") for w in third["written"]), third
     again = queue.reply_in_words("pat", "all good", Model(), intent=done["intent"])
     assert again["repeat"] is True      # the same words delivered twice run nothing
@@ -197,19 +252,17 @@ def test_a_second_reading_catches_a_new_value_that_was_taken_for_a_report(queue)
     report = {"answers": [{"about": "knowledge", "for": LINE, "answer": "Midnight is the earliest", "origin": "stated", "words": "not before midnight"}]}
     two = queue.reply_in_words("pat", "I can't be asleep, not before midnight", Model(report, changed=[{"n": 3, "now": "midnight", "words": "not before midnight"}]), intent=intent)
     assert two["status"] == "contradiction" and specs(queue) == before, two
-    assert [(c["field"], c["before"], c["now"]) for c in two["contradictions"]] == [("asleep_by", "11 pm", "midnight")]
+    assert [(c["field"], c["before"], c["now"]) for c in two["contradictions"]] == [("asleep_by", "11", "midnight")]
 
 
 def test_a_line_described_as_new_uses_the_solution_that_is_here(queue):
     done = first(queue)
     assert queue.reply_in_words("pat", "yes, all good", Model({"answers": [], "keep": "all", "keep_words": "all good"}), intent=done["intent"])["ok"]
-    other = {"answers": [{"about": "intent", "field": "name", "answer": "Clear mornings"}, {"about": "intent", "field": "vision_statement", "answer": "My head is clear"},
-                         {"about": "solution", "answer": "Asleep by 10 pm before an exam", "origin": "stated", "words": "asleep by 10 pm before an exam",
-                          "new": {"name": "Exam bedtime", "purpose": "Rest before an exam.", "parameters": ["asleep_by (When?)"]}, "values": {"asleep_by": "10 pm"}}]}
-    model = Model(other)
-    model.reuse = "@intent:energy-after-work/keep-a-set-bedtime"
+    use = "@intent:energy-after-work/keep-a-set-bedtime"
+    model = Model(found={"actions": [action("asleep by 10 pm before an exam")]},
+                  form={"name": "Clear mornings", "vision": "My head is clear", "lines": [{"n": 1, "use": use, "values": [{"name": "asleep_by", "value": "10 pm"}, {"name": "invented", "value": "x"}]}]})
     second = queue.reply_in_words("pat", "I want to be asleep by 10 pm before an exam", model, new=True)
-    assert second["ok"] and second["intent"] == "clear-mornings" and model.reuse in model.asked_for_reuse, second
+    assert second["ok"] and second["intent"] == "clear-mornings" and use in model.prompts[1], second
     rows = "".join(specs(queue).values())
     assert "exam-bedtime" not in rows and "@intent:energy-after-work/keep-a-set-bedtime" in rows and "invented" not in rows
 
@@ -224,13 +277,13 @@ def test_after_a_failure_what_they_chose_stays_unless_both_readings_say_it_chang
     misread = {"answers": [{"about": line, "field": "asleep_by", "answer": "lend the phone", "origin": "stated", "words": "lend the phone"}]}
     after = queue.reply_in_words("pat", "next time lend the phone", Model(misread), intent=intent)
     rows = "".join(specs(queue).values())
-    assert after["ok"] and "Lend the phone" in rows and '""asleep_by"": ""11 pm""' in rows, after
+    assert after["ok"] and "Lend the phone" in rows and '""asleep_by"": ""11""' in rows, after
 
 
 def test_a_new_intent_whose_suggested_name_is_taken_gets_a_number(queue):
     first(queue)
-    again = {"answers": [{"about": "intent", "field": "name", "answer": "Energy after work"}, {"about": "intent", "field": "vision_statement", "answer": "Something else"}]}
-    done = queue.reply_in_words("pat", "something else entirely", Model(again), new=True)
+    model = Model(found={"wishes": ["something else entirely"], "actions": []}, form={"name": "Energy after work", "lines": []})
+    done = queue.reply_in_words("pat", "something else entirely", model, new=True)
     assert done["ok"] and done["intent"] == "energy-after-work-2", done
 
 
@@ -250,11 +303,27 @@ def test_where_the_host_says_who_may_decide_the_owner_is_only_whose_perspective_
 
 def test_an_unusable_reply_is_asked_for_once_more_and_then_nothing_is_written(queue):
     before = specs(queue)
-    model = Model("I would say yes", "{\"answers\": 3}")
+    model = Model(found="I would say yes")
     failed = queue.reply_in_words("pat", SAID, model)
     assert failed["ok"] is False and failed["status"] == "not_understood" and len(model.prompts) == 2 and specs(queue) == before and "nothing was changed" in failed["message"]
-    model = Model("no", FIRST)
-    assert queue.reply_in_words("pat", SAID, model)["ok"] and len(model.prompts) == 2
+
+
+def test_every_ready_line_is_offered_and_a_reply_can_name_its_line(queue):
+    found = {"actions": [action("walk the dog at 7"), action("water the plants")]}
+    form = {"name": "Home", "vision": "A calm home", "lines": [{"n": 1, "name": "Walk a pet", "purpose": "A pet gets out."}, {"n": 2, "name": "Water plants", "purpose": "Plants live."}]}
+    done = queue.reply_in_words("pat", "I will walk the dog at 7. I will water the plants.", Model(found=found, form=form))
+    kept = queue.reply_in_words("pat", "all good", Model(), intent=done["intent"])
+    lines = [a for a in [*kept["asks"], *kept["handed"]] if a["kind"] == "carry-out"]
+    assert [a["applied_id"] for a in lines] == ["walk-the-dog-at-7", "water-the-plants"] and all(a["holder"]["name"] and a["how"] for a in lines), kept
+    assert all(e["applied_id"] == "water-the-plants" for e in lines[1]["screen"])
+    went = queue.reply_in_words("pat", "done it", Model({"answers": [{"about": "outcome", "answer": "pass", "origin": "stated", "words": "done it"}]}), intent=done["intent"], reply_to=lines[1]["id"])
+    assert went["ok"] and any(w.startswith("how ") for w in went["written"]), went
+    assert [a["applied_id"] for a in went["asks"] if a["kind"] == "carry-out"][0] == "walk-the-dog-at-7"
+
+
+@pytest.mark.parametrize("reply,found", [('{"ai": [2, 9, true]}', (1,)), ("no", ()), ('{"ai": 1}', ())])
+def test_which_lines_an_ai_can_do(reply, found):
+    assert lines_an_ai_can_do(["Call the bank", "Find three recipes"], lambda prompt: reply) == found
 
 
 def test_a_person_key_and_words_are_needed_and_the_text_arm_applies_nothing(queue):

@@ -26,7 +26,7 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[scripted-check](../../self/integrity/measuring_methods/SPECS.md#scripted-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/asks_and_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/asks_and_answers/acts.py`](acts.py), [`hubofhubs/consciousness/asks_and_answers/answers.py`](answers.py), [`hubofhubs/consciousness/asks_and_answers/as_text.py`](as_text.py), [`hubofhubs/consciousness/asks_and_answers/esoi_queue.py`](esoi_queue.py), [`hubofhubs/consciousness/asks_and_answers/interface.py`](interface.py), [`hubofhubs/consciousness/asks_and_answers/screens.py`](screens.py), [`hubofhubs/consciousness/asks_and_answers/take_reply.py`](take_reply.py) and 229 more
+- Implemented by: [`hubofhubs/consciousness/asks_and_answers/__init__.py`](__init__.py), [`hubofhubs/consciousness/asks_and_answers/acts.py`](acts.py), [`hubofhubs/consciousness/asks_and_answers/answers.py`](answers.py), [`hubofhubs/consciousness/asks_and_answers/as_text.py`](as_text.py), [`hubofhubs/consciousness/asks_and_answers/doable.py`](doable.py), [`hubofhubs/consciousness/asks_and_answers/esoi_queue.py`](esoi_queue.py), [`hubofhubs/consciousness/asks_and_answers/held.py`](held.py), [`hubofhubs/consciousness/asks_and_answers/interface.py`](interface.py) and 241 more
 
 ### Top implementations of Carry an ask to a person and the answer back
 

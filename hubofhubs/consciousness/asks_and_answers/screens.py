@@ -7,7 +7,8 @@ from typing import Any, Dict, List, Mapping, Sequence
 WIDEST_ALIGNED = 100      # a longer line does not push the fields of its whole part further out: its own field follows it
 GAP = 3
 PARTS = ("answer", "before", "before_words", "words", "note")
-ENTRY = ("heading", "group", "question", "answer", "before", "before_words", "words", "note", "origin", "certainty", "number", "letter", "field")
+ENTRY = ("heading", "group", "question", "answer", "before", "before_words", "words", "note", "origin", "certainty", "number", "letter", "field", "applied_id")
+OF_ONE_LINE = ("answer-application-question", "carry-out", "look-back")      # acts about one line, named by the act
 
 
 def screen_text(pieces: Sequence[Mapping[str, Any]]) -> str:
@@ -49,8 +50,10 @@ def item_for(entry: Mapping[str, Any], shown_as: str, items: Sequence[Mapping[st
 
 
 def entries(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """The screen as data, in its order: ``{heading, group, question, answer, before, before_words, words, note, origin, certainty, number, letter, field}``,
+    """The screen as data, in its order: ``{heading, group, question, answer, before, before_words, words, note, origin, certainty, number, letter, field, applied_id}``,
     ``field`` being ``{type, id, field, part}`` of ESOI (None where a piece fills no field, such as the line that says how to reply)."""
+    from esoi.structure.library_adoption.exact_fields import exact
+    sure = exact("solution", "certainty")["field"]      # ESOI's name of it, as its screen prints it
     items = items_of(act)
     heading = group = asked = ""
     out: List[Dict[str, Any]] = []
@@ -72,8 +75,8 @@ def entries(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
             add(note=text)
         elif kind == "question":
             add(shown_as, question=text, number=number if number.isdigit() else "", letter=letter.group(1) if letter else "")
-        elif kind == "suggestion" and text.startswith("Certainty:") and out:
-            add(shown_as, question="Certainty", answer=text.partition(":")[2].strip(), letter=out[-1]["letter"])
+        elif kind == "suggestion" and text.startswith(f"{sure}:") and out:
+            add(shown_as, question=sure, answer=text.partition(":")[2].strip(), letter=out[-1]["letter"])
         elif piece.get("column") == 8 and out and label in ("Answer", "Before", "Now", "From", "Needs", "Options"):      # beneath its question
             entry = out[-1]
             key = {"Answer": "answer", "Now": "answer", "Before": "before", "Needs": "note", "Options": "note"}.get(label)
@@ -86,13 +89,18 @@ def entries(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
     for n, (entry, shown_as) in enumerate(zip(out, printed)):
         if not shown_as:
             continue
-        if entry["question"] == "Certainty" and n and out[n - 1]["field"]:
+        if entry["question"] == sure and n and out[n - 1]["field"]:
             line = out[n - 1]["field"]
-            entry["field"] = {"type": line["type"], "id": line["id"], "field": "Certainty", "part": ""}
+            entry["field"] = {"type": line["type"], "id": line["id"], "field": sure, "part": ""}
             continue
         item = item_for(entry, shown_as, items)
         if item:
             entry["field"] = dict(item["field"])
             entry["origin"], entry["certainty"] = item.get("origin") or "", item.get("certainty") or ""
             entry["letter"] = entry["letter"] or item.get("letter") or ""
+    lines = {i["letter"]: i["applied_as"] for i in items if i.get("letter") and i.get("applied_as")}
+    of_act = str(act.get("applied_id") or "") if act.get("kind") in OF_ONE_LINE else ""
+    for entry, shown_as in zip(out, printed):
+        item = item_for(entry, shown_as, items) if shown_as else {}
+        entry["applied_id"] = str(item.get("applied_as") or "") or lines.get(entry["letter"]) or of_act
     return out

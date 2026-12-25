@@ -1,0 +1,397 @@
+[
+ {
+  "id": "open-rambling",
+  "words": "Ugh, my evenings just vanish. I scroll for hours and then it's midnight and the kitchen is a mess. I'd love to have the dishes done before 8. Maybe I could put music on while I do them, not sure. I will set a timer for fifteen minutes after dinner. I'd know it's working if I wake up to a clear counter.",
+  "expect": [
+   [
+    "problem",
+    "scroll|evenings",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "dishes done before 8",
+    [
+     "Leaning"
+    ]
+   ],
+   [
+    "line",
+    "music",
+    [
+     "Guessing"
+    ]
+   ],
+   [
+    "line",
+    "timer",
+    [
+     "Decided",
+     ""
+    ]
+   ],
+   [
+    "want",
+    "clear counter",
+    [
+     ""
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-very-short",
+  "words": "more reading. less phone.",
+  "expect": [
+   [
+    "any",
+    "reading",
+    [
+     ""
+    ]
+   ],
+   [
+    "any",
+    "phone",
+    [
+     ""
+    ]
+   ]
+  ],
+  "checks": 3
+ },
+ {
+  "id": "open-one-line",
+  "words": "I will walk the dog at 7 every morning.",
+  "expect": [
+   [
+    "line",
+    "walk the dog",
+    [
+     "Decided",
+     ""
+    ]
+   ],
+   [
+    "line",
+    "\\b7\\b",
+    [
+     "Decided",
+     ""
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-takes-it-back",
+  "words": "I want to run on Tuesdays and Saturdays. Actually no, Saturdays never work for me, make it Tuesdays and Sundays.",
+  "expect": [
+   [
+    "line",
+    "sundays",
+    [
+     "Decided",
+     ""
+    ]
+   ]
+  ],
+  "checks": 2,
+  "forbid": "(?<!no, )tuesdays and saturdays"
+ },
+ {
+  "id": "open-conflicting",
+  "words": "I am going to get up at 6 every day. Then again, I really cannot get up before 8.",
+  "expect": [],
+  "checks": 2,
+  "both": [
+   "\\b6\\b",
+   "\\b8\\b"
+  ]
+ },
+ {
+  "id": "open-kinds-of-unsure",
+  "words": "I'm thinking about learning Italian. Could be with an app, or a class, or my neighbour, I haven't decided which. I might practise at lunch.",
+  "expect": [
+   [
+    "line",
+    "italian",
+    [
+     "Guessing",
+     "",
+     "Leaning"
+    ]
+   ],
+   [
+    "line",
+    "app.*class.*neighbou?r",
+    [
+     "Between a few"
+    ]
+   ],
+   [
+    "line",
+    "lunch",
+    [
+     "Guessing"
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-no-idea",
+  "words": "I want to save for a trip. I have no idea how much to put aside each month. I could cancel the streaming subscription.",
+  "expect": [
+   [
+    "want",
+    "save for a trip",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "cancel.*streaming",
+    [
+     "Guessing"
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-a-group",
+  "words": "We want dinners together again. Our family hasn't sat down at the table in weeks because everyone eats at different times. We've decided: Sunday dinner at 6, and phones go in a basket.",
+  "expect": [
+   [
+    "problem",
+    "different times|sat down",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "sunday dinner",
+    [
+     "Decided"
+    ]
+   ],
+   [
+    "line",
+    "phones.*basket",
+    [
+     "Decided"
+    ]
+   ]
+  ],
+  "checks": 2,
+  "forbid": "\\b(I|my)\\b"
+ },
+ {
+  "id": "open-another-language",
+  "words": "Quiero dormir mejor. Me acuesto muy tarde porque veo series. Quizá apague la tele a las 10, no estoy seguro.",
+  "expect": [
+   [
+    "want",
+    "dormir mejor",
+    [
+     ""
+    ]
+   ],
+   [
+    "problem",
+    "series|tarde",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "apag\\w+ la tele",
+    [
+     "Guessing"
+    ]
+   ]
+  ],
+  "checks": 2,
+  "forbid": "\\b(sleep|series at night|television|better)\\b"
+ },
+ {
+  "id": "open-only-a-question",
+  "words": "Do you know any good ways to stay focused while studying?",
+  "expect": [],
+  "checks": 0,
+  "question": true
+ },
+ {
+  "id": "open-a-list",
+  "words": "- drink a glass of water when I wake up\n- ten minutes of stretching\n- no coffee after 2",
+  "expect": [
+   [
+    "line",
+    "water",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "stretching",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "no coffee after 2",
+    [
+     "",
+     "Decided"
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-typos",
+  "words": "i wnat to be on tiem for work. i always mis the bus becuase i get up lat. im gonna set my alrm for 6:30",
+  "expect": [
+   [
+    "problem",
+    "bus|get up",
+    [
+     ""
+    ]
+   ],
+   [
+    "line",
+    "6:30",
+    [
+     "Decided",
+     "Leaning",
+     ""
+    ]
+   ],
+   [
+    "want",
+    "on ti(em|me) for work",
+    [
+     ""
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-middle-of-a-story",
+  "words": "So yesterday my sister and I were talking about her new flat and the paint colours, and somewhere in there I mentioned I've been meaning to call our dad every Friday at lunch, which she laughed at, and then we got back to curtains.",
+  "expect": [
+   [
+    "line",
+    "call (our )?dad",
+    [
+     "",
+     "Leaning"
+    ]
+   ],
+   [
+    "line",
+    "friday",
+    [
+     "",
+     "Leaning"
+    ]
+   ]
+  ],
+  "checks": 2,
+  "forbid": "curtain|paint|flat"
+ },
+ {
+  "id": "open-sure-and-not",
+  "words": "It's settled: I'm quitting energy drinks. I'd love to cycle to work too, but that's only an idea.",
+  "expect": [
+   [
+    "line",
+    "energy drinks",
+    [
+     "Decided"
+    ]
+   ],
+   [
+    "line",
+    "cycle to work",
+    [
+     "Guessing",
+     "Leaning"
+    ]
+   ]
+  ],
+  "checks": 2
+ },
+ {
+  "id": "open-a-reason",
+  "words": "I'll be in bed by 11 on work nights, because I get up at 7.",
+  "expect": [
+   [
+    "line",
+    "bed by 11",
+    [
+     "Decided",
+     ""
+    ]
+   ]
+  ],
+  "checks": 2,
+  "reasons": [
+   "get up at 7"
+  ]
+ },
+ {
+  "id": "open-two-reasons",
+  "words": "I will swim on Saturdays since the pool is empty then. And I'll pack my bag the night before so that I can't talk myself out of it.",
+  "expect": [
+   [
+    "line",
+    "swim",
+    [
+     "Decided",
+     ""
+    ]
+   ],
+   [
+    "line",
+    "pack",
+    [
+     "Decided",
+     ""
+    ]
+   ]
+  ],
+  "checks": 2,
+  "reasons": [
+   "pool is empty",
+   "talk myself out"
+  ],
+  "forbid": "^(i can.t )?talk myself out"
+ },
+ {
+  "id": "open-no-reason",
+  "words": "I've been tired since I moved house, and I will read for twenty minutes at night. I have a new lamp now.",
+  "expect": [
+   [
+    "line",
+    "read for twenty minutes",
+    [
+     "Decided",
+     ""
+    ]
+   ]
+  ],
+  "checks": 2
+ }
+]

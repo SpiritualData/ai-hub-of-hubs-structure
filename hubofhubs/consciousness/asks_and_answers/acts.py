@@ -121,6 +121,24 @@ def words_ask(act: Mapping[str, Any], may_decide: bool = False) -> Dict[str, Any
             "how": str(((uses[0] if uses else {}).get("operator") or {}).get("how") or ""), "intent": str(act.get("intent") or ""), "applied_id": str(act.get("applied_id") or "")}
 
 
+def line_act(act: Mapping[str, Any], use: Mapping[str, Any]) -> Dict[str, Any]:
+    """The carry-out act of one further line that is ready, as ESOI would hand it out alone."""
+    from esoi.structure.library_adoption.carry_out import screen_of
+    from esoi.structure.library_adoption.screen import as_data
+    operator = use.get("operator") or {}
+    return {"kind": "carry-out", "act_id": f"{act['act_id']}:{use['applied_as']}", "choice_ids": [], "intent": act.get("intent"), "applied_id": use["applied_as"],
+            "holder": {"type": operator.get("type"), "name": operator.get("names") or "whoever does it"}, "uses": [use], "items": use.get("items"), "screen": as_data(screen_of(dict(use)))}
+
+
+def asks_of(act: Mapping[str, Any], may_decide: bool = False) -> List[Dict[str, Any]]:
+    """The asks of an act: one, but for a carry-out with several ready lines, which is one for each, the act's own first."""
+    first = to_ask(act, may_decide)
+    if first is None:
+        return []
+    more = [u for u in (act.get("uses") or [])[1:] if isinstance(u, Mapping) and u.get("applied_as") and u.get("items")] if act.get("kind") == "carry-out" else []
+    return [first, *(words_ask(line_act(act, u), may_decide) for u in more)]
+
+
 def for_a_machine(ask: Mapping[str, Any]) -> bool:
     """Whether a line handed over is AI's or an automation's to do: it is never put to a person."""
     return ask.get("kind") == "carry-out" and (ask.get("how") == "run" or str((ask.get("holder") or {}).get("type") or "").lower() in MACHINES)
