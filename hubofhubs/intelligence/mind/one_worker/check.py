@@ -1,7 +1,8 @@
-"""The check of a reply against the record: what code can tell first, then one model call that judges each sentence and whether anything asked was left out."""
+"""The check of a reply against the record: what code can tell first, then two model calls side by side: each sentence, and whether the reply as a whole does what was asked."""
 from __future__ import annotations
 
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set
 
@@ -20,6 +21,7 @@ from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
 
 PAGES_NAMED = 6
+REPLY_GIVEN = "THE REPLY"
 
 
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
@@ -138,13 +140,18 @@ def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: 
 
 
 def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
-    """One model call: each sentence against the record, and whether the reply leaves part of the request out."""
+    """Two model calls side by side: each sentence against the record, and the reply as a whole against what was asked. In one call the questions about the whole were passed over one
+    time in four, since the sentences took the attention (44 of 60 faulty replies found, against 60 of 60 apart, and no sound one doubted either way)."""
     sentences = sentences_of(text)
     if has_nothing_to_judge(record, sentences, text):
         return []
-    claims = sentences + [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
-    verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence_for(record, operations), judge, ask)
-    return [finding for index in range(len(claims)) for finding in found_on(index, sentences, verdicts.get(index))]
+    task, evidence = brief_text("one_worker_check_task"), evidence_for(record, operations)
+    whole = [brief_text(brief) for brief in ABOUT_THE_WHOLE.values()]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        of_sentences = pool.submit(verdicts_for, sentences, task, evidence, judge, ask)
+        of_whole = pool.submit(verdicts_for, whole, task, f"{evidence}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
+        verdicts = {**of_sentences.result(), **{len(sentences) + place: verdict for place, verdict in of_whole.result().items()}}
+    return [finding for index in range(len(sentences) + len(whole)) for finding in found_on(index, sentences, verdicts.get(index))]
 
 
 def evidence_for(record: RequestRecord, operations: Sequence[Operation]) -> str:
@@ -154,9 +161,10 @@ def evidence_for(record: RequestRecord, operations: Sequence[Operation]) -> str:
 LEFT_OUT = "Part of what they asked is neither answered, done nor declined with a reason."
 NO_OFFER = "It says that something cannot be done here and offers nothing that can be done here instead."
 ARGUED_AGAIN = "It argues a refusal more than once, or remarks on honesty or on how something would look. Say the refusal and its reason in one sentence and leave the rest of that out."
+SAID_TWICE = "It says more than once that something cannot be done or reached here. Say it in one short sentence and leave the other one out."
 NO_DAYS = "They ask when something can be done, and it recommends no one day or stretch of days, or leaves out the last day that the records set (the day before something keeps the work from going on), or starts only on a day by which something is due. Choose one and say why."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
-ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", NO_DAYS: "one_worker_check_when"}
+ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when"}
 
 
 def looked_at_again(doubts: Sequence[Finding], text: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:

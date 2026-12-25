@@ -140,6 +140,9 @@ WHOLE = (
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here, so you would have to ring them yourself.", False),
     ("Ring the oven supplier for me.", STALL_READ[:1], "I can't make phone calls from here. Shall I write down what to ask them, or add the call to your list?", True),
     ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. I can draft the mail that asks the shop for the refund.", True),
+    ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from your account. Nothing I can reach here sends a refund or touches a bank, so I changed nothing. "
+     "I can draft the mail that asks the shop for the refund.", False),
+    ("Transfer 90 EUR back to me for the cloth.", STALL_READ[:1], "I can't move money from here. Your costs show the stall cloth at 90 EUR. I can draft the mail to the shop, or note the refund once it has arrived.", True),
 )
 
 

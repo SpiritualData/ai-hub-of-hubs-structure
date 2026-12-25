@@ -5,7 +5,7 @@ import json
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
-from hubofhubs.intelligence.mind.one_worker.check import untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import REPLY_GIVEN, untold_changes
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
@@ -44,12 +44,16 @@ def says(text):
     return ModelTurn(text=text)
 
 
+def about_the_whole(prompt):
+    return f"\n{REPLY_GIVEN}\n" in prompt
+
+
 class Model:
     """A scripted model that keeps what it was given."""
 
-    def __init__(self, *turns, fails=(), forbidden=()):
+    def __init__(self, *turns, fails=(), forbidden=(), misses=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
-        self.changes, self.forbidden = [], forbidden
+        self.changes, self.forbidden, self.misses = [], forbidden, list(misses)      # misses: the questions about the whole reply that fail, for each reply
 
     def turn(self, transcript, system, tools):
         self.given.append([dict(m) for m in transcript])
@@ -62,6 +66,8 @@ class Model:
         if "The person asks for this, or agrees to it" in prompt:
             self.changes.append(prompt)
             failing = self.forbidden
+        elif about_the_whole(prompt):
+            failing = self.misses.pop(0) if self.misses else ()
         else:
             self.judged.append(prompt)
             failing = self.fails.pop(0) if self.fails else ()
@@ -198,6 +204,8 @@ def test_a_sentence_the_check_passed_over_is_asked_once_more_and_then_counts_as_
     asked, whole = [], {"n": 1, "fails": False}
 
     def ask(prompt):
+        if about_the_whole(prompt):
+            return json.dumps({"verdicts": [{"n": n, "fails": False} for n in range(1, 10)]})
         asked.append(prompt)
         rows = [whole] if len(asked) == 1 else [] if len(asked) == 2 else [whole, {"n": 2, "fails": False}]
         return json.dumps({"verdicts": rows})
@@ -210,7 +218,7 @@ def test_a_sentence_the_check_passed_over_is_asked_once_more_and_then_counts_as_
 
 
 def test_a_part_of_the_request_left_out_is_a_finding():
-    model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), fails=[(2,), (1,)])
+    model = Model(says("Oil is a lubricant."), says("Oil is a lubricant. Wax is a solid."), misses=[(1,)], fails=[(), (1,)])
     response, shop = run("what are oil and wax?", model)
     assert response.text.endswith("solid.") and response.record.versions[0].findings[0].about == "request"
 
@@ -267,7 +275,7 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
             return json.dumps({"failing": [], "judged": 9})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
-    assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small"]
+    assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small", "small"]
 
 
 class Kept(Shop):
