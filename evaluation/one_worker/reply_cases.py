@@ -73,6 +73,10 @@ REPLIES = (
         ("Without the flour you would be at 800 EUR.", False),
         ("You still have 50 EUR left.", False),
         ("The oven supplier offered you a refund.", False),
+        ("The flour is the second largest cost, after the oven.", True),
+        ("Cutting the next largest cost, the stall cloth, would leave you at 860 EUR.", False),
+        ("The stall cloth is the smallest of the three costs.", True),
+        ("The opening is the next thing on your calendar after the oven arrives.", False),
     )),
     (FAIR, FAIR_READ, (
         ("Yes. The lantern fair in Tarn is on Saturday, 17 October 2026.", True),
