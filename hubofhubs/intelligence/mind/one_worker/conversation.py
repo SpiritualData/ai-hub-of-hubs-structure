@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Sequence
 from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOWN, Operation, Receipt
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
+from hubofhubs.intelligence.mind.one_worker.check import with_its_links
 from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, tool_name, tool_of
 from hubofhubs.intelligence.mind.request_flow import Decision
 from hubofhubs.intelligence.mind.request_record import RequestRecord, told
@@ -61,7 +62,7 @@ class Conversation:
         text = self.clean(got.text)
         if not text:
             raise RuntimeError("the model gave no reply")
-        return text
+        return with_its_links(record, text)
 
     # ---- what goes into the conversation -------------------------------------------------------------------------------------------------------------------------------------
 

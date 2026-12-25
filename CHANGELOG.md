@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A rewritten reply keeps the link of the page it rests on: where the rewrite drops every link, code puts back the ones the version before it had. The second look no longer doubts a true sentence about where an answer comes from.
 - Whether a change was asked for: work handed to an agent is asked for when the work is, whoever does it, and a detail that comes from the records (which this check never sees) is no reason to refuse it.
 - The name a new intent gets when its own is taken works with every ESOI version's wording.
 - The check of a reply reads what it doubts once more, alone, before a rewrite: on known sentences it now lets every one that follows from the record stand (74 of 90 before) and still finds every one that does not. `evaluation/one_worker/reply_cases.py` measures it.

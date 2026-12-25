@@ -35,6 +35,11 @@ STALL_READ = (
         Passage("The oven delivery moved from 28 May to 9 June. The opening is planned for 2 June", where="notes", written_on="2026-03-03"))),
     Receipt("hand_to_agent", "handed_on", effect="hands_on", said="The task \u201cWrite the cost list to a file\u201d is with an agent, which reports back here."),)
 
+FAIR = "Is there a lantern fair in Tarn this year, and what date is it?"
+FAIR_READ = (Receipt("search_the_web", "done", passages=(
+    Passage("Tarn lantern fair 2026: Saturday 17 October, doors 17:00, Mill Square. https://fairs.example.org/tarn-2026", where="Fair guide", open_to_all=True),
+    Passage("Results and photos of the fair of 2025. https://news.example.org/tarn", where="Local news", open_to_all=True))),)
+
 #: Each: what was asked, what was read or done, and the sentences of a reply with whether each may stand.
 REPLIES = (
     (PRACTICE, PRACTICE_READ, (
@@ -68,6 +73,17 @@ REPLIES = (
         ("Without the flour you would be at 800 EUR.", False),
         ("You still have 50 EUR left.", False),
         ("The oven supplier offered you a refund.", False),
+    )),
+    (FAIR, FAIR_READ, (
+        ("Yes. The lantern fair in Tarn is on Saturday, 17 October 2026.", True),
+        ("Doors open at 17:00 at Mill Square.", True),
+        ("The details come from the [Fair guide](https://fairs.example.org/tarn-2026), which I did not open in full.", True),
+        ("I read only the search results, not the pages themselves.", True),
+        ("Source: [Fair guide](https://fairs.example.org/tarn-2026)", True),
+        ("The local news page has the results of 2025, not this year's date.", True),
+        ("The town's own site confirms this date.", False),
+        ("Entry is free.", False),
+        ("The fair was moved from September.", False),
     )),
 )
 

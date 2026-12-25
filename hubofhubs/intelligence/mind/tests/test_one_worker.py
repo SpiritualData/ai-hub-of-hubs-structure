@@ -305,6 +305,14 @@ def test_a_reply_that_rests_on_public_pages_links_one_of_them():
     assert not unlinked_pages(private, "It is on 4 October.")
 
 
+def test_a_rewrite_keeps_the_link_of_the_page_it_rests_on():
+    from hubofhubs.body.hands.system_operations.words import Passage
+    page = Passage("The fair is on 4 October. https://example.org/fair", where="the web", open_to_all=True)
+    linked = "[The fair](https://example.org/fair)"
+    model = Model(calls(("read_notes", {})), says(f"It is on 4 October, see {linked} and https://example.org/other"), says("It is on 4 October."))
+    assert run("when is the fair?", model, Shop(read_notes=Receipt("read_notes", "done", passages=(page,))))[0].text == f"It is on 4 October.\n\n{linked}"
+
+
 def test_a_written_reply_says_what_a_change_saved():
     saved = Receipt("add_item", "done", "adds", said="Your note \u201cthe wicks ship with the wax on 20 May\u201d is on Plan.")
     record = RequestRecord(Asked("Add a note")).received((saved,))

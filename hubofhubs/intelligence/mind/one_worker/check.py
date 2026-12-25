@@ -40,14 +40,31 @@ def unseen_sources(text: str, evidence: str) -> List[Finding]:
     return [Finding(TRUTH, f"This link or DOI appears nowhere in the record: {source}", source) for source in links + unlisted_dois(text, dois_in(evidence))]
 
 
+def pages_read(record: RequestRecord) -> List[str]:
+    """The addresses of the public pages that were read for this request."""
+    return list(dict.fromkeys(trim_url(url) for r in record.receipts if r.effect == READS and r.state == DONE for p in r.passages if p.open_to_all
+                              for url in extract_urls(f"{p.reference} {p.text}")))
+
+
 def unlinked_pages(record: RequestRecord, text: str) -> List[Finding]:
     """A reply that public pages were read for and that links none of them: the reader can't look up what it rests on. A reply that only asks rests on nothing yet."""
-    pages = list(dict.fromkeys(trim_url(url) for r in record.receipts if r.effect == READS and r.state == DONE for p in r.passages if p.open_to_all
-                               for url in extract_urls(f"{p.reference} {p.text}")))
+    pages = pages_read(record)
     linked = {normalize_url_for_match(trim_url(url)) for url in extract_urls(text)}
     if not pages or linked & {normalize_url_for_match(url) for url in pages} or all(s.endswith("?") for s in sentences_of(text)):
         return []
     return [Finding(FORM, "It gives no link to the page it rests on. Where one of these pages says it, link that page as [its title](its address): " + " ".join(pages[:PAGES_NAMED]))]
+
+
+PAGE_LINK = re.compile(r"\[[^\]\n]+\]\((https?://[^\s)]+)\)")
+
+
+def with_its_links(record: RequestRecord, text: str) -> str:
+    """A rewritten reply with the links of the version before it, where the rewrite lost every link to a page it rests on: what was wrong was a sentence, not the page."""
+    if not record.versions or not unlinked_pages(record, text):
+        return text
+    read = {normalize_url_for_match(url) for url in pages_read(record)}
+    lost = [found.group(0) for found in PAGE_LINK.finditer(record.versions[-1].text) if normalize_url_for_match(trim_url(found.group(1))) in read]
+    return f"{text}\n\n{', '.join(dict.fromkeys(lost))}" if lost else text
 
 
 QUOTED = re.compile("\u201c([^\u201d]+)\u201d")
