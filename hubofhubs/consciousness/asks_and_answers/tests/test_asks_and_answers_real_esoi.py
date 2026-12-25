@@ -22,9 +22,14 @@ def project(tmp_path_factory):
     made = subprocess.run(["env", f"PYTHONPATH={ESOI_PATH}", sys.executable, "-m", "esoi", "init", str(root), "--package", "fixture"], capture_output=True, text=True, timeout=120)
     if made.returncode != 0:
         pytest.skip("esoi init is not available here: " + made.stderr[-200:])
+    top = esoi_run(root, "intent", "add", "Whole project", "--vision", "A whole project exists to hold the other.", "--owner", "alice", "--apply")      # the first intent is the top one, so it is placed nowhere
+    assert top.returncode == 0, top.stdout + top.stderr
+    held = root / "esoi" / "solutions.csv"      # one solution of the top intent, for the sub project to be placed under
+    columns = held.read_text().splitlines()[0].split(",")
+    held.write_text(",".join(columns) + "\n" + ",".join({"solution_id": "try-the-parts", "name": "Try the parts"}.get(c, "") for c in columns) + "\n")
     (root / "esoi" / "sub").mkdir()
     added = esoi_run(root, "intent", "add", "Sub project", "--vision", "A sub project exists to test placing.", "--owner", "alice", "--under", "esoi/sub", "--apply")
-    assert added.returncode == 0, added.stderr
+    assert added.returncode == 0, added.stdout + added.stderr
     return root
 
 

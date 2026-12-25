@@ -138,7 +138,7 @@ def written_under_a_free_name(queue: Any, person: str, file: Mapping[str, Any], 
     written = apply(queue, person, file, intent, new)
     for number in (2, 3):
         name = next((a for a in file["answers"] if a.get("about") == "intent" and a.get("field") == "name"), None)
-        if not name or not re.search(r"an intent '[^']+' already exists", str(written.get("error") or "")):
+        if not name or not re.search(r"\ban intent '[^']+' already exists", str(written.get("error") or ""), re.IGNORECASE):
             break
         named = {**name, "answer": f"{str(name['answer']).rstrip(' 23')} {number}"}
         file = {**file, "answers": [named if a is name else a for a in file["answers"]]}

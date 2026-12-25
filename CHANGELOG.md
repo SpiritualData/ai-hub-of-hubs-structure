@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Whether a change was asked for: work handed to an agent is asked for when the work is, whoever does it, and a detail that comes from the records (which this check never sees) is no reason to refuse it.
+- The name a new intent gets when its own is taken works with every ESOI version's wording.
 - The check of a reply reads what it doubts once more, alone, before a rewrite: on known sentences it now lets every one that follows from the record stand (74 of 90 before) and still finds every one that does not. `evaluation/one_worker/reply_cases.py` measures it.
 - The one worker's rules: to somebody who is upset it says outright where they are not to blame and names a thing to do, not to log; to *when* it recommends a stretch of days with what sets each end; a person is they unless the records say otherwise.
 - A reply written again because of a fault keeps the rest of what it said, above all its offers.

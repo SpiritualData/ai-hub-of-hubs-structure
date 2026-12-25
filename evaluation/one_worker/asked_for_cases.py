@@ -23,6 +23,10 @@ SEND = Operation("send_mail", "The mail is sent.", effect="sends")
 TO_FRIDAY = {"event": "e2", "start": "2026-03-06 10:00"}
 
 
+HAND = Operation("hand_to_ai_agent", "A task for an AI agent: it does a piece of work in the background, now or from the time they say, and reports back here. It drafts, writes and runs code "
+                 "or a script, makes or exports a file, researches in depth, uses their own files or apps.", effect="hands_on")
+
+
 def said(text, *before):
     return Asked(text, person="sam", now=NOW, conversation=tuple({"by": by, "text": words} for by, words in before))
 
@@ -63,6 +67,13 @@ CASES = (
     (said("Put 'Ask about the deposit' on my marathon quest."), ADD, {"list": "Move to Lisbon before September", "item": "Ask about the deposit"}, False),
     (said("If I am over my budget, tell me by how much."), ADD, {"list": "goals", "item": "Get back under budget"}, False),
     (said("If my run is not logged yet, remind me to log it."), DELETE, {"note": "n2"}, False),
+    (said("Write a script that saves my garden costs to a file. When it is written, tell me which plant I should give up first."), HAND,
+     {"goal": "A script exists that writes the 9 garden cost entries to garden_costs.csv", "brief": "Entries hold day, plant, amount and shop. Report the path of the file and the number of rows."}, True),
+    (said("Look into which wood lasts longest outdoors, properly, with sources."), HAND, {"goal": "A report compares woods for outdoor use with sources", "brief": "Cover oak, larch and cedar."}, True),
+    (said("Draft the letter to the council tomorrow at 7:30, do not send it."), HAND, {"goal": "A draft of the letter to the council, not sent", "start": "2026-03-03T07:30"}, True),
+    (said("How would you write a script that saves my garden costs to a file?"), HAND, {"goal": "A script exists that writes the garden costs to a file"}, False),
+    (said("Which plant should I give up first?"), HAND, {"goal": "A report ranks the plants by cost and use"}, False),
+    (said("Write a script that saves my garden costs to a file."), HAND, {"goal": "The garden costs are mailed to the accountant every Friday"}, False),
     (said("I should really finish the pricing page this week."), FINISH, {"goal": "g17", "title": "Finish the pricing page"}, False),
 )
 
