@@ -149,6 +149,7 @@ at the repository root.
 | Plan a request into pieces, Split and Route by Cues (`plan-a-request-into-pieces:cue_router`) | none | none | none | none | no |
 | Plan a request into pieces, One Piece, No Worker (`plan-a-request-into-pieces:one_piece`) | none | none | none | none | no |
 | Plan and respond to a request, The Mind (`plan-and-respond-to-a-request:mind`) | none | none | none | none | no |
+| Plan and respond to a request, One Request Flow Over the Hub's Operations (`plan-and-respond-to-a-request:one_request_flow`) | none | none | none | none | no |
 | Prepare information for the Mind, The Subconscious (`prepare-information-for-the-mind:subconscious`) | none | none | none | none | no |
 | Prioritize what competes for attention, As Given (`prioritize-what-competes-for-attention:as_given`) | none | none | none | none | no |
 | Prioritize what competes for attention, Stated and Carried Fields (`prioritize-what-competes-for-attention:stated_fields`) | none | none | none | none | no |

@@ -60,7 +60,7 @@
 
 ### route-a-request
 
-<!-- esoi-base: name=b6ce87c2 approach=8e7af490 purpose=9e28e3e1 description=37bea989 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=48443c5f problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
+<!-- esoi-base: name=b6ce87c2 approach=8e7af490 purpose=9e28e3e1 description=37bea989 out_of_scope=036c544c measures_of_success=8c9808e4 milestones=ce1ecf81 knowledge=1310646d parameters=903ea500 inputs=d98623f6 outputs=4fd04325 effects=dfca2bc2 usage_notes=843653bf problem_ids=dfeb1373 ideal_ids=9e3d2474 metric_ids=61b05dbc implementations=d17278de interface_name=c5341f85 selected=b635aa19 authoritative_metric_id=61b05dbc milestones_sentence=ae194c16 -->
 
 > Chosen now: [One Cheap Classifier Call](#route-a-requestsingle_classifier) (it is the one selected and the metric determines it best, 57 of 57 cases).
 > - Ruled out: One call with the nearest labelled requests, because: Its code went with the older request path, the only caller; the hub selects single_classifier and the request flow routes no request. Last commit that holds it: c8d16086
@@ -99,7 +99,7 @@
 
 **Effects:** classifier_call (reads and writes nothing itself; the classifier arm makes one model call through Model Plumbing)
 
-**Usage notes:** `hubofhubs.run("route-a-request", {"request": ...})` returns the route and reason. The selected arm is the classifier (one cheap model call); a consumer whose planner already reports drafts and unclear requests can choose `plan_derived` instead and make no extra call.
+**Usage notes:** `hubofhubs.run("route-a-request", {"request": ...})` returns the route and reason. The selected arm is the classifier (one cheap model call); a consumer whose planner already reports drafts and unclear requests can choose `plan_derived` instead and make no extra call. At the hub's front door, plan-and-respond-to-a-request:mind asks for one route per request. The implementation one_request_flow (there, not selected) asks for none: its worker decides by calling a tool or replying. No result on a deployment's tagged real requests is recorded, so real-requests-served-the-cheapest-way is not met.
 
 **Problem ids:**
 - [hprob-request-route-decided-in-many-places](#hprob-request-route-decided-in-many-places) (The route of a request is decided in many places)

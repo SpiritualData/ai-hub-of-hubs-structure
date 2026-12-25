@@ -477,7 +477,7 @@
 
 ### plan-and-respond-to-a-request
 
-<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=8977722d interface_name=49c951e5 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
+<!-- esoi-base: name=2cdd3b21 approach=1543b2f8 purpose=431b0cfe description=2933cc9f out_of_scope=123173bf measures_of_success=272c1eb0 milestones=09376c93 knowledge=5a159a5d parameters=bb2d7d63 inputs=658ae4c8 outputs=cd11bf8f effects=d06650bd usage_notes=02cbec5b application_question=8666f105 problem_ids=4e64a39c ideal_ids=ab4fa1b5 metric_ids=1660c6b4 implementations=ee8684df interface_name=49c951e5 selected=1c48f631 authoritative_metric_id=1660c6b4 milestones_sentence=5c524a3b -->
 
 > Chosen now: [The Mind](mind/SPECS.md#mind) (it is the one selected).
 
@@ -541,6 +541,7 @@
 **Implementations:**
 - [mind](mind/SPECS.md#mind) (The Mind)
 - [one_record](#plan-and-respond-to-a-requestone_record) (One Record, Read and Written by One Worker)
+- [one_request_flow](#plan-and-respond-to-a-requestone_request_flow) (One Request Flow Over the Hub's Operations)
 
 **Interface name:** Reasoning;Host
 
@@ -642,6 +643,36 @@
 - [brief-a-worker-session](../world/model_plumbing/solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
 - [judge-a-claim-against-evidence](critical_thinking/decision_check/SPECS.md#judge-a-claim-against-evidence) (Judge a claim against evidence)
 - [judge-response-quality](critical_thinking/response_quality/SPECS.md#judge-response-quality) (Judge response quality)
+
+> Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
+
+### plan-and-respond-to-a-request:one_request_flow
+
+<!-- esoi-base: name=f8dc602c description=6a1db97c advantages=b004b64b disadvantages=8d4ba987 artifacts=73d7367d solution_id=1796ac8f uses_solution_ids=42832533 -->
+
+**Name:** One Request Flow Over the Hub's Operations
+
+**Description:** The front door's answer where the model takes native tool calls. One record of the request goes to one worker on the fast tier, whose tools are what Delegation can hand on: searching, reading the folder, what was prepared, and work another worker carries out. A change passes Gate a Piece first and is refused with its reason when it may not be made. The reply is checked against the record.
+
+**Advantages:** The same request flow a consuming product uses, so a fix to it reaches both. A plain question costs no tool call. What was read reaches the reply because one worker holds both.
+
+**Disadvantages:** Needs a model with native tool calls; without one plan-and-respond-to-a-request:mind answers. No change can be kept for a later yes. Intelligence's standard to meet, guidance and what fell short on an earlier attempt do not reach the worker, since the record of a request has no field for them. Not measured on the metric yet.
+
+**Artifacts:**
+- [hubofhubs/intelligence/mind/one_request_flow.py](mind/one_request_flow.py)
+- [hubofhubs/body/hands/system_operations/hub_operations.py](../body/hands/system_operations/hub_operations.py)
+
+**Solution id:** [plan-and-respond-to-a-request](#plan-and-respond-to-a-request) (Plan and respond to a request)
+
+**Uses solution ids:**
+- [carry-out-a-systems-operations](../body/hands/system_operations/SPECS.md#carry-out-a-systems-operations) (Carry out a system's operations)
+- [call-a-vendors-model](../world/model_plumbing/vendor_model_caller/SPECS.md#call-a-vendors-model) (Call a vendor's model)
+- [choose-a-model-for-each-tier](../world/model_plumbing/model_tier_chooser/SPECS.md#choose-a-model-for-each-tier) (Choose a model for each tier)
+- [delegate-work-with-its-authority](mind/delegation/SPECS.md#delegate-work-with-its-authority) (Delegate work with its authority)
+- [use-the-best-tool-of-each-category](../world/SPECS.md#use-the-best-tool-of-each-category) (Use the best tool of each category)
+- [gate-a-piece-before-it-is-handed-on](mind/delegation/SPECS.md#gate-a-piece-before-it-is-handed-on) (Gate a piece before it is handed on)
+- [merge-context-into-one-view](mind/context_intake/SPECS.md#merge-context-into-one-view) (Merge context into one view)
+- [brief-a-worker-session](../world/model_plumbing/solution_prompts/SPECS.md#brief-a-worker-session) (Brief a worker session)
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent.
 

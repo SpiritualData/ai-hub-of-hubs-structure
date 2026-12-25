@@ -842,7 +842,8 @@
   "default": "mind",
   "modules": {
    "mind": "hubofhubs.intelligence.mind.flow",
-   "one_record": "hubofhubs.intelligence.mind.one_worker.parts"
+   "one_record": "hubofhubs.intelligence.mind.one_worker.parts",
+   "one_request_flow": "hubofhubs.intelligence.mind.one_request_flow"
   }
  },
  "prepare-information-for-the-mind": {

@@ -167,7 +167,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
   - **[The best tool for each kind of task](SPECS.md#hideal-tools-chosen-by-category):** For every kind of task, the AI uses the best tool available to it, and a person says where their data lives only once.
   - **[The best of the outside is in use](SPECS.md#hideal-the-outside-is-adopted-by-measurement):** A better model or tool outside the system is adopted because it measured better, with no part rewritten.
 - **Uses:** [Execute actions in the model's format](tools/agent_action_format/README.md), [Run commands safely](tools/command_execution/README.md), [Operate connected systems](tools/connected_system_operations/README.md), [Read from a connected source](tools/connected_system_operations/README.md), [Write through MCP](tools/connected_system_operations/README.md), [Delegate work to agent sessions](tools/delegated_agent_sessions/README.md), [Edit files as asked](tools/file_editing/README.md), [Read files within a folder](tools/file_reading/README.md), [Search the web](tools/web_search/README.md)
-- **Used by:** [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
+- **Used by:** [Plan and respond to a request](../intelligence/SPECS.md#plan-and-respond-to-a-request), [Delegate work with its authority](../intelligence/mind/delegation/README.md), [Bring in the outside world](../README.md)
 - **Entry call:** `hubofhubs.run("use-the-best-tool-of-each-category", ...)`
 - **Selected implementation:** **[The Tools](tools/README.md):** Using the tools of the outside world. Uses a tool by its category and calls the category's entry point.
 - **Latest result:** not measured yet
