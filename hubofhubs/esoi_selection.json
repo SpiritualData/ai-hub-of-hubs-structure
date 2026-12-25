@@ -1261,7 +1261,8 @@
   "default": "compare_then_recommend",
   "modules": {
    "compare_then_recommend": "hubofhubs.consciousness.judgment_calls.next_focus.choosing"
-  }
+  },
+  "applies": "@esoi/evolve-python-code"
  },
  "use-the-best-tool-of-each-category": {
   "default": "tools",

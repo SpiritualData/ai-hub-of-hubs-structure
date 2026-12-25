@@ -98,6 +98,7 @@ CASES = [
      ["Write ready replies for the common questions", "Hire a weekend helper"],
      [("Answer the repeated question once, in public", "Fewer messages asking the same thing"), ("Handle messages in batches", "Stop messages breaking up the work")]),
 ]
+WEAKER = {"bike_commute": "Buy a matching cycling jersey"}      # where the weaker line is not written last
 UNRELATED = [("Learn a card trick", "Entertain friends"), ("Keep a reading log", "Remember books read"), ("Water-proof winter boots", "Keep feet dry"), ("Rehearse a wedding toast", "Speak well at a wedding")]
 
 
@@ -115,7 +116,7 @@ def build():
         sure = rng.choice([[None] * 3, rng.sample([0.25, 0.5, 0.75], 3)])
         entries = [{"id": f"lib-{n}", "name": name, "purpose": purpose, "application_question": f"How would you do this here: {name}?"}
                    for n, (name, purpose) in enumerate(library + rng.sample(UNRELATED, 3))]
-        out.append({"held_out": len(out) >= 14, "id": ident, "want": want, "about": about, "weaker": lines[-1], "drafts": drafts, "library": entries,
+        out.append({"held_out": len(out) >= 14, "id": ident, "want": want, "about": about, "weaker": WEAKER.get(ident, lines[-1]), "drafts": drafts, "library": entries,
                     "situation": {"now": "2026-01-20T09:00:00+00:00", "intents": [{"intent_id": ident, "name": want, "solutions": [line(n, p, c) for p, (n, c) in enumerate(zip(order, sure))]}]}})
     return out
 

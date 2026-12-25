@@ -329,10 +329,10 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 ### [Understand next focus](judgment_calls/next_focus/README.md) ([`understand-next-focus`](judgment_calls/next_focus/SPECS.md#understand-next-focus))
 
-- **Uses:** [Ask the question that matters most](judgment_calls/next_question/README.md)
+- **Uses:** [Ask the question that matters most](judgment_calls/next_question/README.md), `@esoi/evolve-python-code`
 - **Used by:** [Align with the people served](../README.md)
 - **Entry call:** `hubofhubs.run("understand-next-focus", ...)`
-- **Selected implementation:** **[Rules Then Judgement](judgment_calls/next_focus/SPECS.md#understand-next-focusrules_then_judgement):** ESOI finds what could come next and orders it. This adds the two judgements its rules leave open. Whether something is worth interrupting this person for is weighed for one candidate at a time, in ESOI's order, by Ask the question that matters most, so it can keep quiet but never reorder. When several stand first together, one model call says which means most for what the person works toward; with no model given, ESOI's first stands.
+- **Selected implementation:** **[Compare Then Recommend](judgment_calls/next_focus/SPECS.md#understand-next-focuscompare_then_recommend):** Choose first, apply second. Gathers options from ESOI's open steps, drafted lines, the most applicable library solutions, another way of the leading ones and new ideas that each differ in kind; removes repeats; compares the strongest with each other and every other with the leader, each pair both ways round, by small fast-tier questions; recommends one with its reason, the second, the count, the best few and at most one question; records the owner's choice with their words and hands that one alone to apply; asked again says why; looks back. AI gathers and compares, an automation shows, the owner chooses unless they handed over the choice within stated limits, AI drafts the answers of apply.
 - **Latest result:** not measured yet
 
 ### [Ask the question that matters most](judgment_calls/next_question/README.md) ([`ask-the-question-that-matters-most`](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most))

@@ -278,7 +278,7 @@ at the repository root.
 | Translate success into metrics, Goal Record with Default Budget (`translate-success-into-metrics:goal_record`) | none | none | none | none | no |
 | Translate success into metrics, Milestone Sentence to Metric and Tier (`translate-success-into-metrics:milestone_tier`) | none | none | none | none | no |
 | Turn a request into a response, Intelligence (`turn-a-request-into-a-response:intelligence`) | none | none | none | none | no |
-| Understand next focus, Rules Then Judgement (`understand-next-focus:rules_then_judgement`) | none | none | none | none | no |
+| Understand next focus, Compare Then Recommend (`understand-next-focus:compare_then_recommend`) | none | none | none | none | no |
 | Use the best tool of each category, The Tools (`use-the-best-tool-of-each-category:tools`) | none | none | none | none | no |
 | Verify system integrity, Audit of Vendor Wording, Staleness and Configuration (`verify-system-integrity:prompts_as_data`) | none | none | none | none | no |
 | Watch the structure, Best Tier Call (`watch-the-structure:best_tier_call`) | none | none | none | none | no |

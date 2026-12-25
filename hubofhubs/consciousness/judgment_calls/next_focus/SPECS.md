@@ -8,9 +8,9 @@
 
 ### understand-next-focus
 
-<!-- esoi-base: name=ac3abcb3 implementations=b07c8f56 interface_name=c59127f1 selected=b07c8f56 adopts=fa06dc63 -->
+<!-- esoi-base: name=ac3abcb3 implementations=dbd7acbd interface_name=c59127f1 selected=dbd7acbd adopts=fa06dc63 -->
 
-> Chosen now: [Rules Then Judgement](#understand-next-focusrules_then_judgement) (it is the one selected).
+> Chosen now: [Compare Then Recommend](#understand-next-focuscompare_then_recommend) (it is the one selected).
 
 **Name:** Understand next focus
 
@@ -25,11 +25,11 @@
 **Milestones:**
 
 **Implementations:**
-- [rules_then_judgement](#understand-next-focusrules_then_judgement) (Rules Then Judgement)
+- [compare_then_recommend](#understand-next-focuscompare_then_recommend) (Compare Then Recommend)
 
 **Interface name:** FocusJudging
 
-**Selected:** [rules_then_judgement](#understand-next-focusrules_then_judgement) (Rules Then Judgement)
+**Selected:** [compare_then_recommend](#understand-next-focuscompare_then_recommend) (Compare Then Recommend)
 
 **Adopts:** @esoi/understand-next-focus
 
@@ -39,24 +39,25 @@
 
 ## Implementations
 
-### understand-next-focus:rules_then_judgement
+### understand-next-focus:compare_then_recommend
 
-<!-- esoi-base: name=20294108 description=b3fd8e33 advantages=91c67a08 disadvantages=afbcf185 artifacts=c924fd21 solution_id=5bb54ed3 uses_solution_ids=5136b5b3 -->
+<!-- esoi-base: name=eb230aae description=32d84eb2 advantages=aac0f9b6 disadvantages=80f18a76 artifacts=fa29e094 solution_id=5bb54ed3 uses_solution_ids=8e83ac33 -->
 
-**Name:** Rules Then Judgement
+**Name:** Compare Then Recommend
 
-**Description:** ESOI finds what could come next and orders it. This adds the two judgements its rules leave open. Whether something is worth interrupting this person for is weighed for one candidate at a time, in ESOI's order, by Ask the question that matters most, so it can keep quiet but never reorder. When several stand first together, one model call says which means most for what the person works toward; with no model given, ESOI's first stands.
+**Description:** Choose first, apply second. Gathers options from ESOI's open steps, drafted lines, the most applicable library solutions, another way of the leading ones and new ideas that each differ in kind; removes repeats; compares the strongest with each other and every other with the leader, each pair both ways round, by small fast-tier questions; recommends one with its reason, the second, the count, the best few and at most one question; records the owner's choice with their words and hands that one alone to apply; asked again says why; looks back. AI gathers and compares, an automation shows, the owner chooses unless they handed over the choice within stated limits, AI drafts the answers of apply.
 
-**Advantages:** The order is the same for every product, since it is written once, in ESOI. No model is called unless there is a tie and the caller gives one. A person who passes one kind over is still asked the others.
+**Advantages:** The order options arrive in does not decide. A new option alone never reopens a choice. Without a model call ESOI's order stands and the result says it was not compared.
 
-**Disadvantages:** It takes the first worth asking and not the one worth most, so a less valuable need of the next priority comes before a more valuable one elsewhere. How well a model settles a tie isn't measured yet.
+**Disadvantages:** Many small calls for one recommendation (about sixty for fifteen options). Its comparing rests on what is written about the person.
 
 **Artifacts:**
-- [hubofhubs/consciousness/judgment_calls/next_focus/judging.py::RulesThenJudgement](judging.py)
+- [hubofhubs/consciousness/judgment_calls/next_focus/choosing.py::CompareThenRecommend](choosing.py)
 
 **Solution id:** [understand-next-focus](#understand-next-focus) (Understand next focus)
 
 **Uses solution ids:**
 - [ask-the-question-that-matters-most](../next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
+- @esoi/evolve-python-code
 
 > Not filled in (add a line such as `**Sub intent:** text` to fill one): Sub intent, Baseline.
