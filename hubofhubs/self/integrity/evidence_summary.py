@@ -371,7 +371,8 @@ def unmeasured_block(config: Config, registry: Registry, root: Path) -> str:
     history = leaderboard.all_results(config.results_path)
     reasons = {x["key"]: x["reason"] for x in labels(root) if x["kind"] == "gap"}
     waived = {w["path"]: w["reason"] for w in registry.waivers if w.get("rule") == "S24"}   # a waiver already says why an arm has no run
-    measured_seats = {x["seat"] for x in labels(root) if x["kind"] == "check" and x["key"] in history}
+    owner = component_solutions(config, registry)       # a recorded run counts for its solution, whether or not the check has plain words yet
+    measured_seats = {x["seat"] for x in labels(root) if x["kind"] == "check" and x["key"] in history} | {owner[c] for c in history if c in owner}
     lines = []
     seats = {sol["solution_id"]: sol for sol in registry.every_solution()}
     empty = []
@@ -459,8 +460,9 @@ def seat_sentence(config: Config, registry: Registry, root: Path) -> str:
         text += (f" On the {fraction:.0%} of cases held out from the choice, {len(behind)} of {len(seats)} selected arms have a rival ahead and "
                  f"{len(significant)} of those leads {'is' if len(significant) == 1 else 'are'} significant (two-sided).")
     else:
-        text += (f" The claims are in-sample (the same cases chose the arm and report it): {len(significant)} of {len(seats)} selected arms are significantly "
-                 "ahead of every rival, two-sided.")
+        ahead = [r for r in seats if all(d.outcome == "incumbent" and d.significant for d in r["decisions"])]
+        text += (f" The claims are in-sample (the same cases chose the arm and report it): {len(ahead)} of {len(seats)} selected arms are significantly "
+                 f"ahead of every rival, and {len(significant)} have a rival significantly ahead of them, two-sided.")
     return text
 
 

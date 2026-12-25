@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- An answer that never came is its own outcome (`unknown`) for an operation of a connected system, and a practiced operation that changed something, or may have, ends there and says so instead of being handed on and made again.
+- The status page counts the implementations that are significantly ahead of every rival (19 of 45). It printed the number of those a rival beats (0) in their place. A solution with a recorded run is no longer listed as unmeasured.
+- A person's open words are read by two small questions and code: what they said is held as theirs and needs no checking, how sure they are comes from their own words, a reason is kept only when their words give one, a question alone writes nothing (`nothing_said`), and a plain yes costs no model call. Every ready line of a carry-out is its own ask, `reply_in_words` takes `reply_to`, screen entries carry `applied_id`, and `lines_an_ai_can_do` says which unnamed lines an AI can do.
 - Understand next focus chooses first and applies second (`compare_then_recommend`, in place of `rules_then_judgement`): it gathers ESOI's open steps, drafted lines, library solutions, other ways and new ideas, removes repeats, compares them both ways round, recommends one with its reason, the second, the count and at most one question, records the owner's choice and reason, hands that one alone to apply, says why when asked again, and looks back.
 - Asks and Answers carries the acts that are answered in words (the check screen, an open question, a line handed over, what follows from a failure): the whole screen as text and as data with each exact field, and `reply_in_words`, which reads any reply into answers through `esoi answer`, holds the model to the person's words and writes nothing when two sayings differ.
 - Advice on a practice someone keeps skipping keeps it as often as it is to be done, and names no weekday its own measure does not.

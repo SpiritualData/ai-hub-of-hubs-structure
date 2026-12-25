@@ -65,7 +65,7 @@ def test_a_lead_is_labelled_significant_or_not_and_a_floor_is_shown_as_pending()
 def test_unmeasured_seats_and_arms_are_listed_with_a_reason():
     config, registry = status.records()
     text = evidence_summary.unmeasured_block(config, registry, ROOT)
-    for seat in ("think-critically-about-a-request", "verify-system-integrity"):
+    for seat in ("act-as-a-representative", "verify-system-integrity"):
         assert f"`{seat}`" in text
     assert all(len(line) > 40 for line in text.splitlines())
 
@@ -93,3 +93,20 @@ def test_the_leaderboard_links_resolve_from_its_own_folder():
     config, registry = status.records()
     board = evidence_summary.leaderboard_block(config, registry, ROOT)
     assert "](docs/" not in board and "](../explanation/" in board
+
+
+def test_the_headline_counts_the_arms_that_beat_every_rival_and_those_a_rival_beats():
+    """Promise: the two counts are what the evidence table shows, and neither is printed in the other's place."""
+    config, registry = status.records()
+    seats = [r for r in evidence_summary.claims(config, registry, ROOT) if r["deciding"] and not r["apart"] and not r["conformance"] and r["decisions"]]
+    ahead = sum(all(d.outcome == "incumbent" and d.significant for d in r["decisions"]) for r in seats)
+    beaten = sum(any(d.outcome == "rival" and d.significant for d in r["decisions"]) for r in seats)
+    said = evidence_summary.seat_sentence(config, registry, ROOT)
+    assert f"{ahead} of {len(seats)} selected arms are significantly ahead of every rival, and {beaten} have a rival significantly ahead" in said
+
+
+def test_a_solution_with_a_recorded_run_is_not_listed_as_unmeasured():
+    config, registry = status.records()
+    listed = evidence_summary.unmeasured_block(config, registry, ROOT)
+    for solution in {r["solution"] for r in evidence_summary.claims(config, registry, ROOT)}:
+        assert f"(`{solution}`): not measured." not in listed, solution

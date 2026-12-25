@@ -176,11 +176,12 @@ class MCPWriteAdapter(OperationWriterBase):
                 )
 
             result = self._client.call_tool(tool_name, args, timeout=self._timeout_s)
-            detail = {"tool": tool_name, "args": args, "executed": True, "content": result.content}
+            detail = {"tool": tool_name, "args": args, "executed": True, "content": result.content, **({"unknown": True} if result.unknown else {})}
             if not result.ok:
                 return WriteResult(
                     ok=False, rel_path=target,
-                    error=result.error or f"MCP tool call failed: {tool_name!r}",
+                    error=(result.error or f"MCP tool call failed: {tool_name!r}")
+                    + (". Nobody knows whether it happened: read the system before sending it again." if result.unknown else ""),
                     detail=detail,
                 )
             return WriteResult(ok=True, rel_path=target, detail=detail)

@@ -131,13 +131,13 @@ class MCPDiscovery:
 
 @dataclass
 class MCPToolResult:
-    """The outcome of ONE ``tools/call``. ``ok=False`` covers both a wire/timeout failure and a
-    server-reported tool execution error (``isError=true``) -- either way nothing ran cleanly, so a
-    caller checking only ``ok`` never has to separately handle a "successful call, failed tool"
-    case."""
+    """The outcome of ONE ``tools/call``. ``ok=False`` covers a server-reported tool error (``isError=true``), a server that was
+    never reached, and an answer that never came. Only the last has ``unknown=True``: the call was sent, so what it does may have
+    happened, and a caller that changes something must look before it sends the call again."""
     ok: bool
     content: str = ""
     error: Optional[str] = None
+    unknown: bool = False
 
 
 @dataclass
@@ -540,7 +540,7 @@ class MCPClient:
             return MCPToolResult(ok=False, error=self._connect_error or f"could not connect to {self._spec.alias!r}")
         ok, result, error = self._run(self._session.call_tool(name, args or {}), timeout=timeout)
         if not ok:
-            return MCPToolResult(ok=False, error=error)
+            return MCPToolResult(ok=False, error=error, unknown=True)
         content = _extract_text(field_of(result, "content", default=[]))
         is_error = bool(field_of(result, "is_error", "isError", default=False))
         if is_error:

@@ -499,7 +499,8 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
     through ``run_step`` (the consumer's own governed tool path: its consent gates, guards and receipts apply).
     Returns ``{"direct": True, "operation", "steps", "reply", "model_calls", "state", "record"}`` on success, or ``{"direct": False,
     "why", ...}`` to fall back to the normal path; a step that already ran before a later one fails is reported
-    in ``"done"`` so the caller never claims work that did not happen. ``now`` is passed through to ``ask`` only
+    in ``"done"`` so the caller never claims work that did not happen. Once something was changed, or may have been (a step that changes something raised, or its result says ``unknown``),
+    the request is never handed back: the result is ``state`` ``unfinished`` with what was done and what nobody knows, so no change is made twice. ``now`` is passed through to ``ask`` only
     via the prompts above if a caller composes it into ``context``; this function makes no time-of-day decision
     of its own. Never runs a step when confirmation is unavailable or the request is not carried out. ``conversation`` is what was said before this message, when
     there was anything: a missing value that nothing can word a question for then leaves the turn to the normal path, which can read it. ``context`` alone (the date,
@@ -691,8 +692,10 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
                 fills, problem, unsure = [], f" ({type(error).__name__}: {str(error)[:120]})", isinstance(error, UnsureOfArguments)
             model_calls += 1
             if not fills:
-                wrote = any(entry["call"] in writers for entry in done)      # the right operation, and what was read leaves open how: the person is asked, unless something was already written
-                return {"direct": False, "why": f"step {call_name} could not be filled from results{problem}", "done": done, "candidate": name, **({"unsure": True} if unsure and not wrote else {})}
+                changed = [entry for entry in done if entry["call"] in writers]
+                if changed:
+                    return unfinished_result(name, declared, request, done, None, changed, False, model_calls)
+                return {"direct": False, "why": f"step {call_name} could not be filled from results{problem}", "done": done, "candidate": name, **({"unsure": True} if unsure else {})}
             for fill in fills:
                 inferred |= set(fill.get("inferred") or (fill.get("arguments") or {}))
             if not operation.get("repeat"):
@@ -721,12 +724,15 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
             try:
                 result = run_step(call_name, arguments)
             except Exception as error:  # noqa: BLE001 -- a step that raises stops the direct path honestly
-                return {"direct": False, "why": f"step {call_name} raised: {error}", "done": done}
-            ok = bool((result or {}).get("ok"))
-            text = str((result or {}).get("text", ""))
-            done.append({"call": call_name, "arguments": arguments, "ok": ok, "text": text, "data": (result or {}).get("data")})
-            if not ok:
-                return {"direct": False, "why": f"step {call_name} did not succeed", "done": done}
+                result = {"ok": False, "unknown": True, "text": f"it raised: {error}"}
+            entry = {"call": call_name, "arguments": arguments, "ok": bool((result or {}).get("ok")), "text": str((result or {}).get("text", "")), "data": (result or {}).get("data")}
+            if not entry["ok"]:
+                changed = [step for step in done if step["call"] in writers]
+                unknown = call_name in writers and bool((result or {}).get("unknown"))
+                if changed or unknown:
+                    return unfinished_result(name, declared, request, done, entry, changed, unknown, model_calls)
+                return {"direct": False, "why": f"step {call_name} did not succeed: {entry['text']}", "done": [*done, entry]}
+            done.append(entry)
 
     reply, extra = compose_reply(operation, request, done, ask, show, plain, unfit, decision["narrow"], conversation)
     model_calls += extra
@@ -735,6 +741,19 @@ def carry_out(request: str, candidates_arm: Any, ask: Optional[Callable[[str], s
            "arguments": arguments, "reply_mode": reply_mode_of(operation, decision["narrow"])}
     out["record"] = records.operation_record(out, capture)
     return out
+
+
+def unfinished_result(name: str, declared: Mapping[str, Any], request: str, done: Sequence[Mapping[str, Any]], stopped_at: Optional[Mapping[str, Any]],
+                      changed: Sequence[Mapping[str, Any]], unknown: bool, model_calls: int) -> Dict[str, Any]:
+    """The end of an operation that changed something, or may have, and could not be finished. It is never handed to the normal path, which would make the change a second time.
+    ``stopped_at`` is the step that ended it, None when the next step could not be filled; ``unknown`` says that nobody knows whether that step happened."""
+    said = [f"This was done: {'; '.join(str(step['text']) for step in changed)}"] if changed else []
+    if unknown:
+        said.append("I sent the change, but got no answer, so I don't know whether it was made. I haven't sent it again. Please check it first, then tell me if it still has to be done.")
+    else:
+        said.append("The rest wasn't done" + (f": {stopped_at['text']}" if stopped_at and stopped_at["text"] else ".") + " Tell me if I should continue.")
+    return {"direct": True, "state": "unfinished", "unknown": unknown, "operation": name, "steps": [*done, *([stopped_at] if stopped_at else [])], "reply": "\n\n".join(said),
+            "model_calls": model_calls, "declared": declared, "request": request, "arguments": []}
 
 
 def declared_step_args(declared: Mapping[str, Any], call: Any) -> Mapping[str, Any]:

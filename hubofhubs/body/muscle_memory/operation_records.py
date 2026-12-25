@@ -339,7 +339,8 @@ def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_
     """Run what waited (an operation held for approval, or one that asked for a missing value) with the person's possibly edited ``arguments``
     (``{name: value}``; a name sets that argument in every step that has it). ``proposal`` is the ``carry_out`` result or the record built from it. Returns what
     ``carry_out`` returns for a finished operation (``state`` ``done``, ``steps``, ``reply``, ``record``), or, with ``approve`` still requiring approval, the same
-    held proposal again; ``{"direct": False, "why", "done"}`` when a value is still missing or a step fails (steps that ran are in ``done``)."""
+    held proposal again; ``state`` ``unfinished`` when a step failed after something was changed, or nobody knows whether it was; ``{"direct": False, "why", "done"}`` when a
+    value is still missing or a step fails with nothing changed (steps that ran are in ``done``)."""
     from hubofhubs.body.muscle_memory import carried_out as core
     declared = dict(proposal.get("declared") or {})
     request = str(proposal.get("request", ""))
@@ -371,6 +372,9 @@ def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_
                 fills = []
             model_calls += 1
             if not fills:
+                changed = [earlier for earlier in done if earlier["call"] in writers]
+                if changed:
+                    return core.unfinished_result(str(declared.get("name", "")), declared, request, done, None, changed, False, model_calls)
                 return {"direct": False, "why": f"step {call} could not be filled", "done": done}
             step["arguments"] = dict(fills[0].get("arguments") or {})
         if approve != "never" and call in writers and not (approve == "writes" and declared.get("read_only")):
@@ -379,11 +383,15 @@ def run_proposed(proposal: Mapping[str, Any], arguments: Mapping[str, Any], run_
         try:
             result = run_step(call, dict(step.get("arguments") or {}))
         except Exception as error:  # noqa: BLE001
-            return {"direct": False, "why": f"step {call} raised: {error}", "done": done}
-        ok = bool((result or {}).get("ok"))
-        done.append({"call": call, "arguments": dict(step.get("arguments") or {}), "ok": ok, "text": str((result or {}).get("text", "")), "data": (result or {}).get("data")})
-        if not ok:
-            return {"direct": False, "why": f"step {call} did not succeed", "done": done}
+            result = {"ok": False, "unknown": True, "text": f"it raised: {error}"}
+        entry = {"call": call, "arguments": dict(step.get("arguments") or {}), "ok": bool((result or {}).get("ok")), "text": str((result or {}).get("text", "")), "data": (result or {}).get("data")}
+        if not entry["ok"]:
+            changed = [earlier for earlier in done if earlier["call"] in writers]
+            unknown = call in writers and bool((result or {}).get("unknown"))
+            if changed or unknown:
+                return core.unfinished_result(str(declared.get("name", "")), declared, request, done, entry, changed, unknown, model_calls)
+            return {"direct": False, "why": f"step {call} did not succeed: {entry['text']}", "done": [*done, entry]}
+        done.append(entry)
     reply, extra = core.compose_reply(declared, request, done, ask, show, plain, unfit, narrow=False)
     flat = flat_arguments(done, names)
     shaped = sources_for(declared, flat, previous, stated=list(clean))

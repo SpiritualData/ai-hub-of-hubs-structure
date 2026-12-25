@@ -346,6 +346,7 @@ def test_call_tool_timeout_returns_error_never_hangs(monkeypatch, _close_clients
     elapsed = time.time() - start
     assert result.ok is False
     assert "timed out" in result.error
+    assert result.unknown       # it was sent, so what it does may have happened
     assert elapsed < 1.5  # returned promptly, not after the full 2s delay
 
 

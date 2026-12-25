@@ -206,8 +206,58 @@ def test_a_step_that_raises_stops_and_reports_what_already_ran():
             return {"ok": True, "text": "2 items"}
         raise RuntimeError("down")
     out = carry_out("add a task", Candidates([ADD_ITEM]), ask, run_step)
-    assert out["direct"] is False
-    assert [entry["call"] for entry in out["done"]] == ["list_items"]
+    assert [(entry["call"], entry["ok"]) for entry in out["steps"]] == [("list_items", True), ("create_item", False)]
+    assert out["state"] == "unfinished" and out["unknown"]
+
+
+TWO_CHANGES = {"name": "add_and_tell", "when": "add an item and tell the team", "examples": [], "reply": "say", "read_only": False,
+               "steps": [{"call": "create_item", "arguments": {"title": "the title"}, "from": "request", "writes": True},
+                         {"call": "send_note", "arguments": {"text": "the text"}, "from": "request", "writes": True}]}
+BOTH = ('{"operation": "add_and_tell", "confidence": 0.95, "whole_request": true, "calls": [{"call": "create_item", "arguments": {"title": "Milk"}}, '
+        '{"call": "send_note", "arguments": {"text": "Milk is on the list"}}]}')
+
+
+def two_changes(second):
+    """Carry both changes out, the second ending as ``second`` says (a result, or an error to raise)."""
+    def run_step(call, arguments):
+        if call == "create_item":
+            return {"ok": True, "text": "Milk was added."}
+        if isinstance(second, Exception):
+            raise second
+        return second
+    ask, _ = scripted_ask([BOTH])
+    return carry_out("add milk and tell the team", Candidates([TWO_CHANGES]), ask, run_step)
+
+
+def test_a_change_that_got_no_answer_is_never_handed_on_to_be_made_again():
+    """Promise: when nobody knows whether a change was made, the request ends there, and the person is told that nobody knows."""
+    for second in (TimeoutError("no answer"), {"ok": False, "unknown": True, "text": "timed out"}):
+        out = two_changes(second)
+        assert out["direct"] and out["state"] == "unfinished" and out["unknown"]
+        assert "Milk was added." in out["reply"] and "don't know whether it was made" in out["reply"]
+
+
+def test_a_change_made_before_a_refused_step_is_told_and_not_made_again():
+    out = two_changes({"ok": False, "text": "you are not in that team"})
+    assert out["direct"] and out["state"] == "unfinished" and not out["unknown"]
+    assert "Milk was added." in out["reply"] and "you are not in that team" in out["reply"]
+
+
+def test_a_refusal_with_nothing_changed_still_goes_to_the_normal_path():
+    ask, _ = scripted_ask([BOTH])
+    out = carry_out("add milk and tell the team", Candidates([TWO_CHANGES]), ask, lambda call, arguments: {"ok": False, "text": "the list is closed"})
+    assert out["direct"] is False and "the list is closed" in out["why"]
+
+
+def test_an_approved_change_that_got_no_answer_is_not_handed_on_either():
+    from hubofhubs.body.muscle_memory.operation_records import run_proposed
+    held = {"declared": TWO_CHANGES, "request": "add milk and tell the team", "arguments": {},
+            "proposed_steps": [{"call": "create_item", "from": "request", "arguments": {"title": "Milk"}}]}
+
+    def run_step(call, arguments):
+        raise TimeoutError("no answer")
+    out = run_proposed(held, {}, run_step)
+    assert out["direct"] and out["state"] == "unfinished" and out["unknown"]
 
 
 def test_learned_example_and_unlearned_are_the_consumers_to_write():
