@@ -13,7 +13,7 @@ from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding 
 from hubofhubs.intelligence.critical_thinking.response_quality.link_detect import extract_urls
 from hubofhubs.intelligence.critical_thinking.response_quality.link_guard import evidence_urls, normalize_url_for_match, trim_url
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize
-from hubofhubs.intelligence.mind.one_worker.tools import closed_list
+from hubofhubs.intelligence.mind.one_worker.tools import closed_list, meaning_of
 from hubofhubs.intelligence.mind.request_record import FORM, REQUEST, TRUTH, Finding, RequestRecord
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
@@ -81,11 +81,20 @@ def judged(record: RequestRecord, text: str, operations: Sequence[Operation], ju
     sentences = sentences_of(text)
     if has_nothing_to_judge(record, sentences, text):
         return []
-    can = "\n".join(f"- {op.name}: {op.does}" for op in operations if op.open)
-    evidence = "\n\n".join(part for part in (record.view(), "CAN BE DONE HERE\n" + can if can else "", closed_list(operations)) if part)
+    evidence = "\n\n".join(part for part in (record.view(), what_can_be_done(record, operations), closed_list(operations)) if part)
     claims = sentences + [brief_text("one_worker_check_whole")]
     verdicts = verdicts_for(claims, brief_text("one_worker_check_task"), evidence, judge, ask)
     return [finding for index in range(len(claims)) for finding in found_on(index, sentences, verdicts.get(index))]
+
+
+def what_can_be_done(record: RequestRecord, operations: Sequence[Operation]) -> str:
+    """The operations a claim of this reply can be about: those the request called, each with its one-line meaning, and only the names of the others,
+    which is enough to tell that something can or cannot be done here. Their full descriptions are the worker's, not the check's."""
+    called = {r.operation for r in record.receipts}
+    lines = [f"- {op.name}: {meaning_of(op)}" for op in operations if op.open and op.name in called]
+    others = ", ".join(op.name for op in operations if op.open and op.name not in called)
+    lines += [f"Also open: {others}"] if others else []
+    return "CAN BE DONE HERE\n" + "\n".join(lines) if lines else ""
 
 
 def verdicts_for(claims: Sequence[str], task: str, evidence: str, judge: ClaimJudging, ask: Callable[[str], str]) -> Dict[int, Mapping[str, Any]]:

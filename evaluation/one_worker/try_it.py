@@ -46,6 +46,13 @@ def clean_environment() -> dict:
     return {name: value for name, value in os.environ.items() if not name.startswith(("CLAUDE", "ANTHROPIC"))}
 
 
+def checking_provider() -> ClaudeCliProvider:
+    """The model of the checks: no extended thinking, as where it is billed, unless ``CHECK_THINKING=1``."""
+    if os.environ.get("CHECK_THINKING") == "1":
+        return ClaudeCliProvider(environment=clean_environment(), timeout_seconds=90)
+    return ClaudeCliProvider(environment=clean_environment(), haiku_thinking_tokens=0, effort="low", timeout_seconds=90)
+
+
 def run(name: str, provider: ClaudeCliProvider) -> None:
     calls = {"worker": 0, "check": 0}
     turn = partial(provider.tool_turn, model=MODEL)

@@ -5,14 +5,15 @@ import re
 from typing import Mapping, Sequence
 
 from hubofhubs.body.hands.system_operations.words import READS, Operation
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END
 from hubofhubs.intelligence.mind.request_flow import Step
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ToolCall, ToolSpec
 
 #: The two inputs every change tool has beside its own.
 THEIR_WORDS, SETTLES = "their_words", "settles"
 CHANGE_INPUTS = {
-    THEIR_WORDS: {"type": "string", "description": "The person's own words that ask for this change, copied exactly from what they wrote."},
-    SETTLES: {"type": "boolean", "description": "True when the changes of this message are all they asked for, so that the system's account of them is the whole reply. False when anything is left to do or to answer."},
+    THEIR_WORDS: {"type": "string", "description": "Their words that ask for this, copied exactly."},
+    SETTLES: {"type": "boolean", "description": "True when this message's changes are all they asked, with nothing left to answer."},
 }
 
 
@@ -33,9 +34,14 @@ def tool_of(operation: Operation) -> ToolSpec:
     return ToolSpec(tool_name(operation.name), " ".join(part for part in described if part), schema)
 
 
+def meaning_of(operation: Operation) -> str:
+    """What an operation is, in one line: the first sentence of what it says is so."""
+    return SENTENCE_END.split(operation.does.strip())[0]
+
+
 def closed_list(operations: Sequence[Operation]) -> str:
     """The operations that cannot be carried out now, each with why, empty when all are open."""
-    closed = [f"- {op.name} ({op.does}): {op.closed_because}" for op in operations if not op.open]
+    closed = [f"- {op.name} ({meaning_of(op)}): {op.closed_because}" for op in operations if not op.open]
     return "NOT OPEN NOW\n" + "\n".join(closed) if closed else ""
 
 

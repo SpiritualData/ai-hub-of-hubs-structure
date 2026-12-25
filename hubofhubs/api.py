@@ -691,6 +691,7 @@ NAMES = {
     "hubofhubs.intelligence.mind.interface": (
         "Reasoning",
     ),
+    "hubofhubs.intelligence.mind.one_worker.tools": ("tool_of",),
     "hubofhubs.intelligence.mind.one_worker.parts": (
         "Reader", "one_worker_parts", "parts_for_tiers",
     ),

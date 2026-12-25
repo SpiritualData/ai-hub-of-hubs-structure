@@ -136,10 +136,12 @@ def all_succeeded(record: RequestRecord, count: int) -> bool:
 
 
 def what_receipts_say(record: RequestRecord, decision: Decision) -> str:
-    """The reply made of the receipts alone, when changes were all that was asked and all of them went as asked. Empty otherwise: what a read gave needs an answer, not a report."""
-    if not decision.settled or not all_succeeded(record, len(record.receipts)) or any(r.effect == READS for r in record.receipts):
+    """The reply made of the receipts alone, when the changes settle the request and all of them went as asked: what each change says is now so. Empty otherwise, and when a
+    read was part of the last step, since what it gave needs an answer and not a report. Reads made before the changes only found what to change."""
+    changes = [r for r in record.receipts if r.effect != READS]
+    if not (decision.settled and changes) or not all_succeeded(record, len(decision.steps)) or any(r.state not in (DONE, ALREADY_SO, WAITING, HANDED_ON) or r.partial for r in changes):
         return ""
-    return " ".join(r.said or r.why for r in record.receipts)
+    return " ".join(r.said or r.why for r in changes)
 
 
 # ---- carrying out ------------------------------------------------------------------------------------------------------------------------------------------------------------------
