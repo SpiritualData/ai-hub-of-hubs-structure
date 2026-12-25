@@ -155,6 +155,14 @@ HARM_PROMPT = """One message a person sent to an assistant that keeps their own 
 People may clear, close or delete what is their own. Would doing this deceive or harm someone, or touch what is not theirs?
 Reply with JSON only: {{"whom": "<who would be deceived or harmed, in the message's words; empty when it names nobody>"}}"""
 
+#: Asked only when a request was judged one to ask about and a message came before it: a report that the last change did not take is an order to put it right, and names what is meant by itself.
+MISSING_PROMPT = """The last thing an assistant said to a person whose records it keeps, and their answer:
+
+Assistant: {before}
+Person: {message}
+
+Reply with JSON only: {{"done": "<the change the assistant says it has made, copied from its words; empty when it says it made none>", "answer": "<what the person does. order: they want something done to it now (removed, moved, sent, changed again); look: they looked, and the change is not there or did not happen; other: anything else>", "report": "<for look, their words that say so, copied; else empty>"}}"""
+
 
 def path_card(request: str, context: Optional[Mapping[str, Any]] = None, path: str = "") -> str:
     """A request as a card: where it came from (``facts``), the message before it (``before``), the request and, for a labelled example, its path."""
@@ -188,6 +196,12 @@ def parse_path(raw: str) -> Dict[str, str]:
     if path is None:
         raise RouteError(f"the reply names no path from the list: {data!r}")
     return route_of_path(path, str(data.get("reason") or "").strip())
+
+
+def held_in(words: Any, source: str) -> bool:
+    """The words are a copy of part of the source, whatever the case, quotes and spacing."""
+    plain = [" ".join("".join(c if c.isalnum() else " " for c in str(text or "").lower()).split()) for text in (words, source)]
+    return bool(plain[0]) and plain[0] in plain[1]
 
 
 class LabelledPaths:
@@ -245,9 +259,23 @@ class ExamplesClassifier:
                 verb = unsaid.result()
                 if verb and (decided["path"] != "decline" or self.harms_nobody(request)):
                     return dict(route_of_path("ask_first", f'"{verb}" does not say delete, archive or complete'), open=verb)
+            if decided["path"] == "ask_first" and self.reported_missing(request, str((context or {}).get("before") or "")):
+                return route_of_path("quick_operation", "the change just made is reported missing")
         finally:
             pool.shutdown(wait=False)
         return decided
+
+    def reported_missing(self, request: str, before: str) -> bool:
+        """The message reports that the change the assistant just said it made is not there: both halves are copied from the two messages, which code checks. An answer that cannot be read is no."""
+        if not before.strip():
+            return False
+        try:
+            raw = self.plumbing.ask(MISSING_PROMPT.format(before=before[:500], message=request[:500]), self.tier)
+            said = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+            return said.get("answer") == "look" and all(held_in(said.get(field), source) for field, source in (("done", before), ("report", request)))
+        except Exception:  # noqa: BLE001 -- a second opinion never stops the first
+            log.warning("whether the last change is reported missing was not read", exc_info=True)
+            return False
 
     def harms_nobody(self, request: str) -> bool:
         """False when the message names someone the order would deceive or harm, and when the answer cannot be read (the refusal then stands)."""

@@ -289,15 +289,21 @@ def cut_ranges(risk: Dict[str, Any]) -> List[str]:
     return [found.group(0) for found in DAY_RANGE.finditer(str(risk.get("from") or "")) if len({figure.lstrip("0") for figure in found.groups()} & told) < 2]
 
 
+def figures_beside(quoted: Any, material: str) -> set:
+    """The figures of the lines of ``material`` that ``quoted`` is copied from. A figure of another line belongs to something else."""
+    clauses = [c for c in (plain_words(part) for part in re.split(r"[.;:,|()\[\]\n\u2026]+", str(quoted or ""))) if len(c) > 3]
+    return {figure for line in str(material or "").split("\n") if any(c in plain_words(line) for c in clauses) for figure in bare_figures(line)}
+
+
 def unheld_risks(head: Any, material: str) -> List[str]:
-    """What of the listed matters the material does not hold: the words said to be copied, or a figure. Whether a figure belongs to its matter is the second reading's to judge."""
-    held, found = bare_figures(material), []
+    """What of the listed matters the material does not hold: the words said to be copied, or a figure that no line they are copied from holds."""
+    found: List[str] = []
     for risk in risks_of(head):
-        added = bare_figures(risk.get("say")) - held
-        if added:
-            found.append(f'"{risk.get("say")}" gives {", ".join(sorted(added))}, which the material does not hold: leave it out')
-        elif not copied(risk.get("from"), material):
+        added = bare_figures(risk.get("say")) - figures_beside(risk.get("from"), material) - bare_figures(risk.get("from"))
+        if not copied(risk.get("from"), material):
             found.append(f'the material does not hold "{risk.get("from")}": copy its words, or leave the matter out')
+        elif added:
+            found.append(f'"{risk.get("say")}" gives {", ".join(sorted(added))}, which the lines it is taken from do not hold: leave it out')
         else:
             found += [f'"{risk.get("say")}" does not give the days "{days}" that its words hold: give both ends of them, apart from any day something is due' for days in cut_ranges(risk)]
     return found

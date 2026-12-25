@@ -400,3 +400,10 @@ def test_a_range_of_days_is_told_whole():
     assert "26-28 Dec" in unheld_risks(risk("Book the plumber before 27 December, the only window they can come."), material)[0]
     assert unheld_risks(risk("Book the plumber by 27 December: they can only come 26 to 28 December."), material) == []
     assert unheld_risks({"at_risk": [{"from": "Logged 2030-12-22", "say": "Your last entry was 22 December."}]}, material) == []
+
+
+def test_a_date_of_another_matter_is_not_this_ones():
+    material = "Chapter: draft it (due 31 December)\n- The deadline moved from 7 Feb to 26 Jan\nRun: time trial (due 3 January)\n- 2030-12-22, sharp pain in my knee, no running for 10 days"
+    risk = lambda words, say: {"at_risk": [{"from": words, "say": say}]}
+    assert unheld_risks(risk("The deadline moved from 7 Feb to 26 Jan", "The deadline is now 26 Jan, so the 3 January goals must hold."), material)
+    assert unheld_risks(risk("sharp pain in my knee, no running for 10 days", "Your knee pain on 22 December means no running for 10 days."), material) == []

@@ -132,3 +132,19 @@ def test_an_order_that_something_goes_without_saying_how_is_asked_about(path, en
                 return json.dumps(ending) if ending else "not readable"
             return json.dumps({"path": path, "reason": "r"})
     assert ExamplesClassifier(Two(), LabelledPaths(EXAMPLES, embed), k=2).route("beta beta three")["path"] == expected
+
+
+@pytest.mark.parametrize("message, answer, report, expected", [
+    ("still missing here", "look", "it is missing", "ask_first"),       # not a copy of what the person wrote
+    ("still missing here", "look", "still missing here", "quick_operation"),
+    ("get rid of it", "order", "get rid of it", "ask_first"),
+    ("get rid of it", "look", "", "ask_first")])
+def test_a_report_that_the_change_just_made_is_missing_is_put_right_not_asked_about(message, answer, report, expected):
+    class Two:
+        def ask(self, prompt, tier="cheap"):
+            if '"done"' in prompt:
+                return json.dumps({"done": "added 'Buy jars'", "answer": answer, "report": report})
+            return json.dumps({"path": "ask_first", "reason": "r"}) if '"path"' in prompt else "not readable"
+    arm = ExamplesClassifier(Two(), LabelledPaths(EXAMPLES, embed), k=2)
+    assert arm.route(message, {"before": "Done, I added 'Buy jars' to your quest."})["path"] == expected
+    assert arm.route(message)["path"] == "ask_first"      # no change was made before it
