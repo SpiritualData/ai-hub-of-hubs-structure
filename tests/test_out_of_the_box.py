@@ -26,10 +26,10 @@ def door(tmp_path, monkeypatch):
     monkeypatch.chdir(work)
     monkeypatch.setenv("PATH", str(bindir))
 
-    def ask(text, files=None, path=None):
+    def ask(text, files=None, path=None, arms=None):
         for name, body in (files or {}).items():
             (work / name).write_text(body)
-        return hubofhubs.run("run-the-parts-as-one-whole", {"request": text, "person": ""}, environ={"PATH": str(bindir) if path is None else path})
+        return hubofhubs.run("run-the-parts-as-one-whole", {"request": text, "person": ""}, environ={"PATH": str(bindir) if path is None else path}, arms=arms)
 
     ask.calls = lambda: len((bindir / "claude.calls").read_text().splitlines()) if (bindir / "claude.calls").is_file() else 0
     return ask
@@ -92,3 +92,24 @@ def test_a_needed_step_that_breaks_is_a_message_never_a_traceback(door, monkeypa
     monkeypatch.setitem(arm.respond.__globals__, "take", broken)      # the module the hub itself loaded
     result = door("What can you do?")
     assert result.stopped == "unavailable" and "could not finish" in result.answer and "Traceback" not in result.answer
+
+
+FLOW = {"plan-and-respond-to-a-request": "one_request_flow"}      # the request flow as the front door, named since it is not the selected implementation
+
+
+@pytest.mark.parametrize("request_text,files,holds,stopped", [
+    ("What can you do?", {}, "hub of hubs", ""),
+    ("What is the latest stable version of Python?", {}, "3.15", ""),
+    ("What does notes.txt say about the budget?", {"notes.txt": "Budget: 12000 dollars\n"}, "12000", ""),
+    ("Fix the bug in calc.py so add returns the sum", {"calc.py": "def add(a, b):\n    return a - b\n"}, "ahohs work", "asked"),
+], ids=["about-the-hub", "web", "file", "change"])
+def test_the_request_flow_answers_on_a_plain_install_through_the_login(door, request_text, files, holds, stopped):
+    result = door(request_text, files, arms=FLOW)
+    assert holds in result.answer and result.stopped == stopped and result.note == ""
+    assert not [w for w in RAW if w in result.answer], result.answer[:200]
+    assert not files.get("calc.py") or Path("calc.py").read_text() == files["calc.py"]
+
+
+def test_the_request_flow_says_so_plainly_when_its_model_cannot_run(door):
+    result = door("What is a tree?", path="", arms=FLOW)
+    assert result.stopped == "unavailable" and "Traceback" not in result.answer and result.answer.strip()

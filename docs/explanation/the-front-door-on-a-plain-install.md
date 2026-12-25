@@ -43,12 +43,20 @@ saying.
 
 ## 5. A question about the hub is not searched
 
-"What can you do?" is answered from the hub's own specifications (Role Understanding, through the Delegation arm), with no web search and no model call.
+"What can you do?" is answered from the hub's own specifications (Role Understanding, through the Delegation arm), with no web search; the one model call routes the request.
 A file named in the request is read in the folder the work runs in; a change to it asks for a go-ahead and says how to give one (`ahohs work`).
+
+## 6. The request flow can be the front door
+
+`plan-and-respond-to-a-request:one_request_flow` answers through the same request flow a consuming product uses: one worker on the fast tier, whose
+tools are what Delegation can hand on, and a check of its reply. It is not the selected implementation, so a caller names it
+(`ahohs run "question" --arm plan-and-respond-to-a-request=one_request_flow`). The logged-in CLI takes tool calls, so it runs on a plain install;
+with no model that takes tool calls, `mind` answers. A question costs more model calls than with `mind`: the worker's turns, then the checks of the
+reply. A change stays refused with how to allow it.
 
 ## The measure
 
 `esoi run plain_install --impl front_door --max-calls 60` scores ten scripted ordinary inputs on a machine with only a program named `claude` (a replay
-of the CLI's JSON reply envelope; nothing else is replaced): each must end with a real answer or an honest, actionable message, no raw error text and
+of the CLI's replies, one prompt at a time or a conversation with tools; nothing else is replaced): each must end with a real answer or an honest, actionable message, no raw error text and
 zero warnings. `--impl real_login` runs the same cases on the real login (it spends the allowance, so a person authorizes it). `tests/test_out_of_the_box.py`
 runs the same cases in the test suite.
