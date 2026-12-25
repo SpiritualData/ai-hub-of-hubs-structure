@@ -42,7 +42,7 @@
   {
    "unit": 6,
    "home": "spec_field",
-   "target": "application_question",
+   "target": "purpose",
    "reason": "the one home of this instruction"
   },
   {
@@ -70,7 +70,7 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "31f2f2107254",
+ "digest": "eec3ca34f988",
  "cases": [],
  "comparison": {
   "cases": 31,
@@ -242,5 +242,6 @@
     "new": 1.0
    }
   ]
- }
+ },
+ "digest_note": "25 December 2026: the first line is the task from the purpose instead of a question. Measured again where it is used, on the reply cases and the grounded cases (evaluation/one_worker, three to four runs of each wording): 155 to 156 of 156 replies judged right either way, 68 to 69 of 72 grounded sentences against 69 with the question."
 }

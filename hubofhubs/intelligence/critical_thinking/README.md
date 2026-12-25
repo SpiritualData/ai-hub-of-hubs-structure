@@ -56,7 +56,7 @@ verdict = judge_whether_context_is_sufficient(item, value, scorers, line=line)
 outcome, result, calls_used, agreement, findings = check_a_decision_with_independent_views(draft, draft_kind, options, views, call_cap=call_cap, parallelism=parallelism, mistake_tokens=mistake_tokens, model_call=model_call)
 failing = judge_a_claim_against_evidence(task, claims, evidence, verdicts, standards=standards)
 change_made, pending_approval, refusal_reason = apply_changes_to_esoi_specifications(proposed_change, subject)
-level_number = read_how_sure_a_person_is_from_their_words(words, level)
+level_number = read_how_sure_a_person_is_from_their_words(words, levels, level)
 goal_met, stop_decision, facts_used, what_is_left = check_goal_completion(goal, done_standard, outcome, iteration_history)
 metric = translate_success_into_metrics(request, parent_target)
 metric_actions = keep_milestones_measurable(milestone, metric_records, readers, model_call, today=today)
@@ -165,11 +165,9 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 ### [Judge a claim against evidence](decision_check/README.md) ([`judge-a-claim-against-evidence`](decision_check/SPECS.md#judge-a-claim-against-evidence))
 
-**Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+**Purpose:** Decide, for each claim, whether it fails the task on this evidence, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 
 **Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.
-
-**Application question:** Does each claim fail the task on this evidence?
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 
@@ -222,11 +220,9 @@ move, structure_block, offer = ground_conversations_in_structure(move, records, 
 
 ### [Read how sure a person is from their words](esoi_application/README.md) ([`read-how-sure-a-person-is-from-their-words`](esoi_application/SPECS.md#read-how-sure-a-person-is-from-their-words))
 
-**Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
+**Purpose:** Decide how sure the person sounds about their answer.
 
 **Approach:** Give the model the person's words as data and ESOI's certainty levels, and have it fill one input: the level that fits, or none when the words say nothing about sureness.
-
-**Application question:** How sure does the person sound about their answer?
 
 **Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
 
@@ -437,9 +433,9 @@ This intent is implemented by the sub-intents and solutions below it; each shows
 - **[Choose approaches by likelihood](approach_choice/README.md)** (solution with implementations)
 - **[Judge whether context is sufficient](context_sufficiency/README.md)** (solution with implementations): Say whether a value is enough to act on, so a value that is present but too thin is asked about again and one that is enough is not.
 - **[Check a decision with independent views](decision_check/README.md)** (solution with implementations): Give a draft decision to small independent checks that check each other's work, within a declared number of calls.
-- **[Judge a claim against evidence](decision_check/README.md)** (solution with implementations): Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+- **[Judge a claim against evidence](decision_check/README.md)** (solution with implementations): Decide, for each claim, whether it fails the task on this evidence, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 - **[Apply changes to ESOI specifications](esoi_application/README.md)** (solution with implementations): Carry a proposed change into the system's own specifications exactly as proposed.
-- **[Read how sure a person is from their words](esoi_application/README.md)** (solution with implementations): Turn how a person words an answer into a level of ESOI's certainty scale.
+- **[Read how sure a person is from their words](esoi_application/README.md)** (solution with implementations): Decide how sure the person sounds about their answer.
 - **[Check goal completion](goal_completion/README.md)** (solution with implementations): Check that the goal was met, and that unasked iteration stops when it should.
 - **[Translate success into metrics](metric_translation/README.md)** (solution with implementations): Make what success means explicit and measurable, for a request or for a milestone.
 - **[Keep milestones measurable](metric_upkeep/README.md)** (solution with implementations): Keep every milestone measurable by the AI's own work, so a turn asked to make progress never has the excuse of waiting on a person.

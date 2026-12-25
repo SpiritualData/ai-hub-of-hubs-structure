@@ -9,11 +9,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
 
-QUESTIONS = {"queries": "Question: Which short, diverse search queries would help retrieve the context this task needs?",
-             "keywords": "Question: Which keyword or phrase queries would a full-text search over source files need",
-             "choose": "Question: Which of these candidates are genuinely relevant to the task?",
-             "describe": "Question: What does this task do, and which region does it touch?",
-             "find": "Question: What in this group of records bears on the need?"}
+QUESTIONS = {"queries": "Task: Turn a task into a few short, different search queries",
+             "keywords": "Task: Turn a task into a few keyword or phrase queries",
+             "choose": "Task: Keep only the candidate context items that genuinely bear on a task",
+             "describe": "Task: Write one short sentence saying what a finished task did and which region it touched",
+             "find": "Task: Read one group of a person's records for one need and report only what bears on it"}
 
 
 def adapt(implementation, meter):

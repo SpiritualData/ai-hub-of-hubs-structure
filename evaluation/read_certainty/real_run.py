@@ -25,7 +25,7 @@ def old_prompt(case):
 
 def make_new(records):
     def new_prompt(case):
-        return render(records, SID, {"words": case["words"]}).text
+        return render(records, SID, {"words": case["words"], "levels": certainty.phrases()}, certainty=False).text
     return new_prompt
 
 

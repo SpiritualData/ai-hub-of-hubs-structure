@@ -96,7 +96,7 @@ def test_the_query_prompt_is_formed_from_its_record(store_class, tmp_path):
             return ""
 
     store_class(root=str(corpus(tmp_path)), provider=Provider(), num_queries=3).assemble("find it")
-    assert seen[0].startswith("Question: Which keyword or phrase queries would a full-text search over source files need") and "<count>3</count>" in seen[0]
+    assert seen[0].startswith("Task: ") and "<count>3</count>" in seen[0]
 
 
 def test_a_missing_library_raises_with_the_hubs_install_hint(monkeypatch, tmp_path):

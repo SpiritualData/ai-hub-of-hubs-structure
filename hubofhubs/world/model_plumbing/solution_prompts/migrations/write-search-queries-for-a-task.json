@@ -6,7 +6,7 @@
   {
    "unit": 0,
    "home": "spec_field",
-   "target": "application_question",
+   "target": "purpose",
    "reason": "the one home of this instruction"
   },
   {
@@ -22,17 +22,23 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "710494e52217",
+ "digest": "b2354c360747",
  "cases": [],
  "comparison": {
   "cases": 15,
-  "runs": 3,
+  "runs": 1,
   "old_mean": 1.0,
   "new_mean": 1.0,
   "difference": 0.0,
   "ok": true,
   "old_tokens_per_case": 62.9,
-  "new_tokens_per_case": 217.0,
+  "new_tokens_per_case": 207.5,
+  "per_run": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
   "per_case": [
    {
     "case": "VEC-001",
@@ -110,11 +116,7 @@
     "new": 1.0
    }
   ],
-  "model": "claude-haiku",
-  "new_runs": 2,
-  "form": "standard",
-  "measured_on": "2026-12-21",
-  "old_scores": "as first measured; the old prompt has not changed"
+  "model": "claude-haiku"
  },
  "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
 }

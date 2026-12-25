@@ -47,11 +47,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## [Judge a claim against evidence](README.md) ([`judge-a-claim-against-evidence`](SPECS.md#judge-a-claim-against-evidence))
 
-**Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+**Purpose:** Decide, for each claim, whether it fails the task on this evidence, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 
 **Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.
-
-**Application question:** Does each claim fail the task on this evidence?
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 

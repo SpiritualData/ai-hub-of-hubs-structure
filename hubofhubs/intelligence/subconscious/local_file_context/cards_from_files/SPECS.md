@@ -109,7 +109,7 @@
 
 ### group-overlapping-topic-cards
 
-<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=c08fc206 out_of_scope=a8eb20c4 measures_of_success=29c8120d milestones=90f978b2 parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=77d759bb implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=77d759bb milestones_sentence=07b6b8bd -->
+<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=c08fc206 out_of_scope=a8eb20c4 measures_of_success=29c8120d milestones=90f978b2 parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=77d759bb implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=77d759bb milestones_sentence=07b6b8bd -->
 
 > Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
@@ -141,8 +141,6 @@
 
 **Usage notes:** `dedup_topic_cards` calls it once per candidate cluster; an unreadable reply or groups that do not cover every card exactly once leave the cluster unchanged.
 
-**Application question:** Which of these topic cards describe the same concept?
-
 **Problem ids:**
 - [hprob-files-without-cards](#hprob-files-without-cards) (Files without cards)
 - [hprob-prompts-written-by-hand](../../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -164,7 +162,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Specializes.
 
 ## Implementations
 

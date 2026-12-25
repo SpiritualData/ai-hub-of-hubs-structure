@@ -109,7 +109,7 @@ def reply_binding(**more):
     return CheckBinding(kind="reply", views=[View("claims", "Every claim is supported by the evidence read.", READS)], **more)
 
 
-CONFIRMING = "Question: Does each claim fail the task on this evidence?"
+CONFIRMING = "Task: Decide, for each claim, whether it fails the task on this evidence"
 
 
 def verdicts(prompt, fails, quote=""):

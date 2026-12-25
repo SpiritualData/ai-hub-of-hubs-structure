@@ -78,8 +78,7 @@ def check_one_render(records: Any, spec: Any, mode: str, budget: int) -> Tuple[L
     schema_slots = sorted(set(shown.schema.get("properties", {})) - {forming.SURENESS})
     checks = [
         Check(tag + "renders", True),
-        Check(tag + "question_first", bool(spec.application_question) and text.startswith(f"Question: {spec.application_question}"),
-              "the application question is the first line" if spec.application_question else "the spec has no application question"),
+        Check(tag + "task_first", text.startswith(forming.first_line(spec, shown.fields)), "the first line is the application question, or the task where nothing is asked"),
         Check(tag + "spec_coverage", not missing and not absent, f"left out: {missing + absent}" if missing or absent else ""),
         Check(tag + "schema_covers_slots", schema_slots == sorted(shown.slots) and bool(shown.slots), f"schema {schema_slots}, asked {sorted(shown.slots)}"),
         Check(tag + "certainty_levels", all(n in text for n in levels) and all(set(shown.schema["properties"][forming.SURENESS]["properties"][s]["enum"]) == set(levels)

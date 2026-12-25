@@ -48,8 +48,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Give the model the numbered cards of one candidate cluster as data and have it fill one input: the groups of card numbers that describe the same concept, each card in exactly one group.
 
-**Application question:** Which of these topic cards describe the same concept?
-
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 
 - **Problems:**

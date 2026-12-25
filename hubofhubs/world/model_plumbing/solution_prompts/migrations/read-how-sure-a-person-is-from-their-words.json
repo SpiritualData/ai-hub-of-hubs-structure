@@ -6,7 +6,7 @@
   {
    "unit": 0,
    "home": "spec_field",
-   "target": "application_question",
+   "target": "purpose",
    "reason": "the one home of this instruction"
   },
   {
@@ -58,66 +58,44 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "e219144a07f7",
+ "digest": "6b076bebd38a",
  "cases": [],
  "comparison": {
   "cases": 18,
-  "runs": 5,
-  "old_mean": 0.9444,
-  "new_mean": 0.9722,
-  "difference": 0.0278,
+  "runs": 4,
+  "old_mean": 0.9861,
+  "new_mean": 1.0,
+  "difference": 0.0139,
   "ok": true,
   "model": "claude-haiku",
   "old_tokens_per_case": 281.4,
-  "new_tokens_per_case": 399.0,
+  "new_tokens_per_case": 370.4,
+  "per_run": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.9444,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
   "per_case": [
    {
-    "case": "asked",
+    "case": "probably",
     "old": 1.0,
     "new": 1.0
-   },
-   {
-    "case": "clueless",
-    "old": 1.0,
-    "new": 0.5
    },
    {
     "case": "decided",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "dont-know",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "fact",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "hedged-pick",
-    "old": 0.2,
-    "new": 1.0
-   },
-   {
-    "case": "injection",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "lean-toward",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "maybe-either",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "meeting-noon",
     "old": 1.0,
     "new": 1.0
    },
@@ -127,27 +105,7 @@
     "new": 1.0
    },
    {
-    "case": "no-sureness",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "prefer",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "probably",
-    "old": 0.8,
-    "new": 1.0
-   },
-   {
-    "case": "sure",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "sure-tuesday",
+    "case": "asked",
     "old": 1.0,
     "new": 1.0
    },
@@ -157,14 +115,70 @@
     "new": 1.0
    },
    {
+    "case": "no-sureness",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "fact",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "sure",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "prefer",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "dont-know",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "injection",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "hedged-pick",
+    "old": 0.75,
+    "new": 1.0
+   },
+   {
+    "case": "lean-toward",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
     "case": "will-not-change",
     "old": 1.0,
     "new": 1.0
+   },
+   {
+    "case": "maybe-either",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "sure-tuesday",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "meeting-noon",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "clueless",
+    "old": 1.0,
+    "new": 1.0
    }
-  ],
-  "new_runs": 2,
-  "form": "standard",
-  "measured_on": "2026-12-21",
-  "old_scores": "as first measured; the old prompt has not changed"
+  ]
  }
 }

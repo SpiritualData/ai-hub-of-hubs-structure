@@ -191,7 +191,7 @@
 
 ### judge-a-claim-against-evidence
 
-<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=be2ca1e0 out_of_scope=e3eaa409 measures_of_success=5d8a3692 milestones=b69a69c9 knowledge=e2315934 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=f209743e application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 -->
+<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=e00c617b description=be2ca1e0 out_of_scope=e3eaa409 measures_of_success=5d8a3692 milestones=b69a69c9 knowledge=e2315934 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=f209743e problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 -->
 
 > Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -199,7 +199,7 @@
 
 **Approach:** Give the model the task a claim is judged for, the numbered claims and the only evidence it may use as data, with the standards the claim is held to when the caller's intent has any (selected from ESOI records for the claim, never the whole set), and have it fill one input: a verdict per claim with the words of the evidence that show it.
 
-**Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
+**Purpose:** Decide, for each claim, whether it fails the task on this evidence, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 
 **Description:** A prompt solution that uses the core, the one judge the checks of decisions, replies, goals and work build on (C1 of the prompt consolidation). The standards slot is a parameter supplied by Select knowledge for a slot from the ESOI records of the caller's intent (its ideals and its assumption, perspective, theory and lesson items), ranked for the claims and cut; a call site with no intent gives none, and a call site's own criteria are added to the task, never in place of the ESOI ones.
 
@@ -231,8 +231,6 @@
 
 **Usage notes:** `confirm_prompt(task, claims, evidence, standards)` in checks.py forms it for the agreement check; `read_verdicts` reads the standard reply. A caller that serves a recorded intent hands the check `CheckBinding(standards=standards_of(records))`, with the records of that intent; each confirmation ranks the lines for its claims and cuts them.
 
-**Application question:** Does each claim fail the task on this evidence?
-
 **Problem ids:**
 - [hprob-cheap-model-decisions-unreliable](#hprob-cheap-model-decisions-unreliable) (Cheap model decisions are unreliable)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -255,7 +253,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ## Implementations
 

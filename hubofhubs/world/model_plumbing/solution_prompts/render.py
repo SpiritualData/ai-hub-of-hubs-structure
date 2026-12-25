@@ -254,6 +254,15 @@ def tag_lines(spec: PromptSolution, records: Any) -> List[str]:
     return lines
 
 
+def first_line(spec: Any, fields: Sequence[str]) -> str:
+    """What the prompt is for, first: the question that leads to a parameter's value where the solution has one, else its purpose as the task: without the reason
+    (", so ..."), which the forms that leave the purpose out leave out too, and by name where the purpose follows anyway."""
+    if spec.application_question:
+        return f"Question: {spec.application_question}"
+    task = spec.name if "purpose" in fields else spec.purpose.split(", so ")[0].rstrip(".") + "." if spec.purpose else spec.name
+    return f"Task: {task}"
+
+
 def render(records: Any, solution_id: str, values: Optional[Mapping[str, Any]] = None, *, fills: str = EXISTING, fields: Optional[Sequence[str]] = None,
            tags: Optional[bool] = None, limitations: bool = False, certainty: bool = True, request: str = "",
            knowledge: Optional[knowledge_module.DirectThenRanked] = None, scale: Any = None, suppliers: Optional[Mapping[str, Supplier]] = None,
@@ -303,7 +312,7 @@ def render(records: Any, solution_id: str, values: Optional[Mapping[str, Any]] =
             used.append(over[name][1])
             return [over[name][0]]
         return lines
-    out: List[str] = [f"Question: {spec.application_question}" if spec.application_question else f"Task: {spec.name}", ""]
+    out: List[str] = [first_line(spec, fields), ""]
     if {"purpose", "approach"} & set(fields):
         out.append(f"You are applying the solution \"{spec.name}\".")
     for name, label in (("purpose", "Purpose"), ("approach", "Approach")):

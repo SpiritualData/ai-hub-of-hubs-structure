@@ -110,8 +110,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with the mark that says the core forms its prompt.
 
-**Application question:** What should the new prompt do, and what should change in the spec you have?
-
 **Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
 
 - **Problems:**
@@ -182,8 +180,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Capture the old prompt's score and tokens on real cases, account for every instruction of the old text in exactly one home (a spec field, a knowledge item, the standard reply, or a written drop), render the new prompt from the spec through the one path, run the same cases and migrate only when the new score is at least the old one, then guard the prompt when its spec or knowledge changes.
 
-**Application question:** Which old prompt do you want to move into a solution, and which cases show how well it works?
-
 **Out of scope:** Choosing which prompts to migrate first (the prompt inventory does that) and writing the new spec (Write a prompt solution spec does that).
 
 - **Problems:**
@@ -216,7 +212,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so it does not use the core; as with a prompt, the wording is a record, never code.
 
-**Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
+**Application question:** What part of a worker's brief do you need, and for what situation?
 
 **Out of scope:** Choosing which worker runs or when (Delegate work to agent sessions and Proactivity do that) and judging a worker's result (the judge solutions do that).
 
@@ -249,11 +245,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Approach:** Form the prompt as the core does with fewer fields: the application question and the slots with their phrases, without the one-liners of the connected problems and ideals and without the measures of success. A solution takes it only through its parameter:form row, written by form_choice.choose_form from its own paired measurement.
 
-**Application question:** Which form should this call's prompt take: the standard one with its context, or the compact one?
+**Application question (inherited from form-a-prompt-from-its-solution):** What should the prompt tell the model, and what should the model fill in?
 
 **Out of scope:** Deciding which form a solution takes (its measurement and form_choice do) and the slots and knowledge themselves (the core).
 
-**Inherited:** knowledge from form-a-prompt-from-its-solution
+**Inherited:** application question, knowledge from form-a-prompt-from-its-solution
 
 - **Problems:**
   - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.

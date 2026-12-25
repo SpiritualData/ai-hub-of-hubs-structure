@@ -135,8 +135,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Give the model the task as data and the number of queries, and have it fill one input: the queries, each short and different from the others.
 
-**Application question:** Which short, diverse search queries would help retrieve the context this task needs?
-
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
 - **Problems:**
@@ -161,8 +159,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
 
 **Approach:** Give the model the task as data and the number of queries, and have it fill one input: keyword or phrase queries for a full-text search over source files.
-
-**Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
 
@@ -189,8 +185,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Give the model the task and the numbered candidates as data, and have it fill one input: the numbers of the candidates that are genuinely relevant, or none.
 
-**Application question:** Which of these candidates are genuinely relevant to the task?
-
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
 - **Problems:**
@@ -216,8 +210,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 
 **Approach:** Give the model the task and the region it touched (files and symbols) as data, and have it fill one input: one short sentence.
 
-**Application question:** What does this task do, and which region does it touch?
-
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
 - **Problems:**
@@ -242,8 +234,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
 
 **Approach:** Give the model one need, the background it is asked in and one group of a person's records under their source ids as data, and have it fill the findings that bear on the need, each citing the ids it rests on.
-
-**Application question:** What in this group of records bears on the need?
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
 
@@ -462,8 +452,6 @@ picks, left_out, pass_over_counts = choose_folder_files_to_show_first(goal, cont
 **Purpose:** Decide which topic cards of a candidate cluster describe one concept, so they can be merged into one card.
 
 **Approach:** Give the model the numbered cards of one candidate cluster as data and have it fill one input: the groups of card numbers that describe the same concept, each card in exactly one group.
-
-**Application question:** Which of these topic cards describe the same concept?
 
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 

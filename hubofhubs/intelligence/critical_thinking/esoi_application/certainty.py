@@ -84,7 +84,7 @@ def certainty_from_words(text: str, ask: Callable[[str], str], scale: Any = None
         from hubofhubs.world.model_plumbing.solution_prompts.records import own_records
         from hubofhubs.world.model_plumbing.solution_prompts.render import run_prompt
         held = scale_of(scale)
-        read = run_prompt(own_records(Path(__file__).parent), READ_CERTAINTY, {"words": str(text)}, ask, scale=held)
+        read = run_prompt(own_records(Path(__file__).parent), READ_CERTAINTY, {"words": str(text), "levels": phrases(held)}, ask, certainty=False)      # the level is the value: a second sureness beside it is taken for it
         level = read.values.get("level")
         number = number_of(level, held) if level else None
         return name_of(number, held)

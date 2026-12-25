@@ -28,21 +28,32 @@
    "reason": "the one home of this instruction"
   }
  ],
- "digest": "a9c7c8f49920",
+ "digest": "b662beb8b51f",
  "cases": [],
  "comparison": {
   "cases": 8,
-  "runs": 3,
-  "old_mean": 0.875,
+  "runs": 1,
+  "old_mean": 0.625,
   "new_mean": 1.0,
-  "difference": 0.125,
+  "difference": 0.375,
   "ok": true,
   "old_tokens_per_case": 72.8,
-  "new_tokens_per_case": 220.0,
+  "new_tokens_per_case": 227.5,
+  "per_run": [
+   [
+    0.625,
+    1.0
+   ]
+  ],
   "per_case": [
    {
-    "case": "cache-ttl",
+    "case": "retry-delay",
     "old": 1.0,
+    "new": 1.0
+   },
+   {
+    "case": "login-form",
+    "old": 0.0,
     "new": 1.0
    },
    {
@@ -51,12 +62,7 @@
     "new": 1.0
    },
    {
-    "case": "docs-typo",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
-    "case": "login-form",
+    "case": "cache-ttl",
     "old": 1.0,
     "new": 1.0
    },
@@ -66,26 +72,22 @@
     "new": 1.0
    },
    {
+    "case": "docs-typo",
+    "old": 1.0,
+    "new": 1.0
+   },
+   {
     "case": "rate-limit",
     "old": 0.0,
     "new": 1.0
    },
    {
-    "case": "retry-delay",
-    "old": 1.0,
-    "new": 1.0
-   },
-   {
     "case": "test-flake",
-    "old": 1.0,
+    "old": 0.0,
     "new": 1.0
    }
   ],
-  "model": "claude-haiku",
-  "new_runs": 2,
-  "form": "standard",
-  "measured_on": "2026-12-21",
-  "old_scores": "as first measured; the old prompt has not changed"
+  "model": "claude-haiku"
  },
  "digest_note": "re-digested after problem_ids and description changed; neither field is in the lean prompt, so the measured text is unchanged"
 }

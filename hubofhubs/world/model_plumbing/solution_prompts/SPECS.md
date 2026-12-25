@@ -209,7 +209,7 @@
 
 ### write-a-prompt-solution-spec
 
-<!-- esoi-base: name=2222b1e5 approach=123e353a purpose=dbb24013 description=352215c9 out_of_scope=62ff5f6a measures_of_success=9382c3a0 milestones=470b30a7 knowledge=1468ea51 parameters=903ea500 inputs=84418899 outputs=d8fa9559 effects=903ea500 usage_notes=0202d0b2 application_question=6e87879e problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=c85d185c implementations=1f4b9c8f interface_name=87ac13f7 selected=1f4b9c8f authoritative_metric_id=c85d185c milestones_sentence=a0ea478f -->
+<!-- esoi-base: name=2222b1e5 approach=123e353a purpose=dbb24013 description=352215c9 out_of_scope=62ff5f6a measures_of_success=9382c3a0 milestones=470b30a7 knowledge=1468ea51 parameters=903ea500 inputs=84418899 outputs=d8fa9559 effects=903ea500 usage_notes=0202d0b2 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=c85d185c implementations=1f4b9c8f interface_name=87ac13f7 selected=1f4b9c8f authoritative_metric_id=c85d185c milestones_sentence=a0ea478f -->
 
 > Chosen now: [Formed Prompt](#write-a-prompt-solution-specformed_prompt) (it is the one selected and it leads the metric, 4 of 4 cases).
 
@@ -255,8 +255,6 @@
 
 **Usage notes:** `hubofhubs.api.SpecWriting.draft(request, ask, existing, feedback)` returns the row; the knowledge of ESOI's specification-writing solution (by its id) reaches each field, and `esoi specs check` closes the loop on the result.
 
-**Application question:** What should the new prompt do, and what should change in the spec you have?
-
 **Problem ids:**
 - [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
 
@@ -277,7 +275,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes, Adopts.
 
 ### specification-writing
 
@@ -368,7 +366,7 @@
 
 ### migrate-a-prompt-to-a-solution
 
-<!-- esoi-base: name=4f9db076 approach=09aad062 purpose=bb205009 description=fea98e97 out_of_scope=4e7ba5ec measures_of_success=70fd6246 milestones=6a104e16 knowledge=72051789 parameters=903ea500 inputs=35e9edfc outputs=09feaada effects=903ea500 usage_notes=223ee6d7 application_question=22c90fd5 problem_ids=5395782c ideal_ids=f25d56d7 metric_ids=b91c3e1e implementations=4b8019b8 interface_name=bdd76be1 selected=4b8019b8 authoritative_metric_id=b91c3e1e milestones_sentence=ac285067 -->
+<!-- esoi-base: name=4f9db076 approach=09aad062 purpose=bb205009 description=fea98e97 out_of_scope=4e7ba5ec measures_of_success=70fd6246 milestones=6a104e16 knowledge=72051789 parameters=903ea500 inputs=35e9edfc outputs=09feaada effects=903ea500 usage_notes=223ee6d7 problem_ids=5395782c ideal_ids=f25d56d7 metric_ids=b91c3e1e implementations=4b8019b8 interface_name=bdd76be1 selected=4b8019b8 authoritative_metric_id=b91c3e1e milestones_sentence=ac285067 -->
 
 > Chosen now: [Accounted Gate](#migrate-a-prompt-to-a-solutionaccounted_gate) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -408,8 +406,6 @@
 
 **Usage notes:** Per prompt, the stored accounting is `migrations/<solution id>.json`. Hard rules and standards go to knowledge items, per-call instructions to spec fields, format rules to the standard reply.
 
-**Application question:** Which old prompt do you want to move into a solution, and which cases show how well it works?
-
 **Problem ids:**
 - [hprob-migration-loses-instructions](../SPECS.md#hprob-migration-loses-instructions) (Migration loses instructions)
 
@@ -430,11 +426,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes, Adopts.
 
 ### brief-a-worker-session
 
-<!-- esoi-base: name=7efd3ced approach=30bf0a97 purpose=7a90959f description=f90e7d38 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e -->
+<!-- esoi-base: name=7efd3ced approach=30bf0a97 purpose=7a90959f description=f90e7d38 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=8e869147 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e -->
 
 > Chosen now: [Recorded Lines](#brief-a-worker-sessionrecorded_lines) (it is the one selected and the metric determines it best, 34 of 34 cases).
 
@@ -483,7 +479,7 @@
 
 **Usage notes:** `render_brief(None, "brief-a-worker-session", part, values, options)` forms the brief and `brief_text(part, values, options)` returns its text. A missing, undeclared or unused value, an unknown part or an unknown option fails loudly. A consumer adds its own lines with a folder of its own records.
 
-**Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
+**Application question:** What part of a worker's brief do you need, and for what situation?
 
 **Problem ids:**
 - [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -509,11 +505,11 @@
 
 ### form-a-compact-prompt-from-its-solution
 
-<!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=4685b0b0 milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 application_question=c1d529bd problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
+<!-- esoi-base: name=58ae3a8c approach=4f050f12 purpose=e009c0ae description=0a62efd0 out_of_scope=08b43b36 measures_of_success=4685b0b0 milestones=b830042d parameters=903ea500 inputs=a874d992 outputs=c133251e effects=903ea500 usage_notes=09d5a0b7 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=50372b59 implementations=a0c0e89e interface_name=d66e5883 selected=a0c0e89e authoritative_metric_id=50372b59 milestones_sentence=f4b476ca specializes=2b58f6fd -->
 
 > Chosen now: [Compact Fields](#form-a-compact-prompt-from-its-solutioncompact_fields) (it is the one selected).
 
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+> Inherited, and not written here: application question, knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Form a compact prompt from its solution
 
@@ -543,8 +539,6 @@
 
 **Usage notes:** `render(..., form="compact")`, or the solution's own parameter:form row (claim compact); `CompactRender` is the arm.
 
-**Application question:** Which form should this call's prompt take: the standard one with its context, or the compact one?
-
 **Problem ids:**
 - [hprob-prompts-written-by-hand](../SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
 
@@ -567,7 +561,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Adopts.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Application question, Adopts.
 
 ## Implementations
 

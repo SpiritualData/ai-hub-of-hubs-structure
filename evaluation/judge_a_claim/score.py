@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from offline import judge  # noqa: E402
 
-QUESTION = "Question: Does each claim fail the task on this evidence?"
+QUESTION = "Task: Decide, for each claim, whether it fails the task on this evidence."
 
 
 def adapt(implementation, meter):

@@ -144,7 +144,7 @@ class Model:
             return json.dumps({"agrees": self.agrees})
         if "SETTLED ANSWERS" in prompt:
             return json.dumps({"changed": self.changed})
-        if "Question: How sure" in prompt:
+        if "Task: Decide how sure the person sounds" in prompt:
             return json.dumps({"level": "Leaning", "sureness": {"level": "Decided"}})
         if judged := self.judging(prompt):
             self.judged.append(prompt)

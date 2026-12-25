@@ -153,7 +153,15 @@ def test_the_checks_pass_for_a_formed_prompt_and_fail_closed_otherwise():
     unfilled = deterministic_checks(r, SID, [{"values": {"budget": "5"}, "reply": json.dumps({"sureness": {}})}])
     assert not unfilled.gate and unfilled.checks[-1].name == "case_1_reply_fills_every_slot"
     mute = deterministic_checks(records(trip={"parameters": "season", "application_question": ""}), SID)
-    assert not mute.gate and {"slot_phrases", "[parameters] question_first"} & {c.name for c in mute.checks if not c.ok}
+    assert not mute.gate and "slot_phrases" in {c.name for c in mute.checks if not c.ok}
+
+
+def test_a_prompt_that_asks_a_person_nothing_starts_with_its_task():
+    """An application question leads to a parameter's value. A solution with nothing to choose has none, and its prompt says what to do instead."""
+    r = records(trip={"application_question": ""})
+    purpose = render(r, SID, form="compact").text.split("\n")[0]
+    assert purpose.startswith("Task: ") and len(purpose) > len("Task: ")
+    assert any(c.name.endswith("task_first") and c.ok for c in deterministic_checks(r, SID).checks)
 
 
 def test_a_slot_a_used_solution_declares_is_supplied_once_by_name_and_never_asked():

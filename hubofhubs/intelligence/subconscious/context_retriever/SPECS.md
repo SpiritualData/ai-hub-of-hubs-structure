@@ -125,7 +125,7 @@
 
 ### write-search-queries-for-a-task
 
-<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=dcaf4c6f out_of_scope=c2ea4555 measures_of_success=1b72e8ce milestones=580933c5 knowledge=2f0648ca parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 -->
+<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=dcaf4c6f out_of_scope=c2ea4555 measures_of_success=1b72e8ce milestones=580933c5 knowledge=2f0648ca parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 -->
 
 > Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -163,8 +163,6 @@
 
 **Usage notes:** `VectorContextAssembler._generate_queries` calls it once per new task text (repeats are served by the selection memo).
 
-**Application question:** Which short, diverse search queries would help retrieve the context this task needs?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -187,11 +185,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### write-keyword-queries-for-a-task
 
-<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=eeb671c5 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f knowledge=94564733 parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 -->
+<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=eeb671c5 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f knowledge=94564733 parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 -->
 
 > Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -228,8 +226,6 @@
 
 **Usage notes:** `BM25ContentStore._generate_queries` calls it when a model is given.
 
-**Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -252,11 +248,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### choose-relevant-candidates-for-a-task
 
-<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=7b0304bd out_of_scope=919fd2ab measures_of_success=fc03b8eb milestones=360be80f knowledge=668b1cd3 parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc -->
+<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=7b0304bd out_of_scope=919fd2ab measures_of_success=fc03b8eb milestones=360be80f knowledge=668b1cd3 parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc -->
 
 > Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -293,8 +289,6 @@
 
 **Usage notes:** `VectorContextAssembler._llm_review` calls it once per new task and candidate set (repeats are served by the selection memo).
 
-**Application question:** Which of these candidates are genuinely relevant to the task?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -317,11 +311,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### describe-what-a-task-touches
 
-<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=b9719097 out_of_scope=9d74303b measures_of_success=fe7f4ecc milestones=5e661c4f knowledge=6d5248b7 parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 -->
+<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=b9719097 out_of_scope=9d74303b measures_of_success=fe7f4ecc milestones=5e661c4f knowledge=6d5248b7 parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 -->
 
 > Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -358,8 +352,6 @@
 
 **Usage notes:** `VectorContextAssembler.record` calls it when a model is given and the outcome names files or symbols.
 
-**Application question:** What does this task do, and which region does it touch?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -382,11 +374,11 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ### find-what-records-say-about-a-need
 
-<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=fab78619 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 knowledge=5ec52501 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 -->
+<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=fab78619 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 knowledge=5ec52501 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 -->
 
 > Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
 
@@ -431,8 +423,6 @@
 
 **Usage notes:** `Digester.read_window` calls it once per window that is not cached.
 
-**Application question:** What in this group of records bears on the need?
-
 **Problem ids:**
 - [hprob-context-too-broad-or-missing](../SPECS.md#hprob-context-too-broad-or-missing) (Context too broad or missing)
 - [hprob-prompts-written-by-hand](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)
@@ -455,7 +445,7 @@
 
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Application question, Specializes.
 
 ## Implementations
 

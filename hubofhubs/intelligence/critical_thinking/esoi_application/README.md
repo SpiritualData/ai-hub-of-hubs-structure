@@ -46,11 +46,9 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 ## [Read how sure a person is from their words](README.md) ([`read-how-sure-a-person-is-from-their-words`](SPECS.md#read-how-sure-a-person-is-from-their-words))
 
-**Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
+**Purpose:** Decide how sure the person sounds about their answer.
 
 **Approach:** Give the model the person's words as data and ESOI's certainty levels, and have it fill one input: the level that fits, or none when the words say nothing about sureness.
-
-**Application question:** How sure does the person sound about their answer?
 
 **Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
 
