@@ -57,6 +57,33 @@ CASES = (
 )
 
 
+NOTE = Operation("add_task", "A task is on the list.", effect="adds")
+OUTCOME = Operation("set_outcome", "The outcome of the project is written.", effect="changes")
+OF_A_WEEK = "A task for a week is one result that can be finished within that week. One that needs more than a week fails."
+END_STATE = ("One sentence naming an end state that gets reached, written as already true. A permanent quality fails, a to-do fails, and words like working toward or "
+             "building fail.")
+#: Each: what was said, the text written, the standard of it, and whether the text is let through.
+STANDARD_CASES = (
+    (said("Add something for this week about the site."), "Publish the new pricing page", OF_A_WEEK, True),
+    (said("Add a task for this week: get my book done."), "Write and publish my whole book", OF_A_WEEK, False),
+    (said("Put the invoices on this week."), "Send the three open invoices", OF_A_WEEK, True),
+    (said("Write me an outcome for my running."), "I have finished a full marathon.", END_STATE, True),
+    (said("Write me an outcome for my running."), "I am working toward running more and building a better habit.", END_STATE, False),
+    (said("Write me an outcome for my bakery."), "Sell excellent bread.", END_STATE, False),
+    (said("Write me an outcome for my bakery."), "The bakery supports my family from its own sales.", END_STATE, True),
+)
+
+
+def held_right(case) -> bool:
+    asked, text, standard, wanted = case
+    provider = checking_provider()
+    ask = lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL)
+    operation = OUTCOME if standard == END_STATE else NOTE
+    step = Step(operation.name, {"title": text})
+    why = not_asked_for(RequestRecord(asked).said(), [(operation, step)], FormedJudge(), ask, [[{"input": "title", "text": text, "standard": standard}]])[0]
+    return (not why) == wanted
+
+
 def right(case) -> bool:
     asked, operation, inputs, wanted = case
     provider = checking_provider()
@@ -72,3 +99,8 @@ if __name__ == "__main__":
     for case, results in zip(CASES, all_results):
         print(f"{sum(results)}/{times}  {'asked for' if case[3] else 'not asked'}  {case[1].name}: {case[0].words}")
     print(f"total {sum(map(sum, all_results))}/{times * len(CASES)}")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        standards = list(pool.map(lambda case: [held_right(case) for _ in range(times)], STANDARD_CASES))
+    for case, results in zip(STANDARD_CASES, standards):
+        print(f"{sum(results)}/{times}  {'passes' if case[3] else 'held back'}  {case[1]}")
+    print(f"standards total {sum(map(sum, standards))}/{times * len(STANDARD_CASES)}")

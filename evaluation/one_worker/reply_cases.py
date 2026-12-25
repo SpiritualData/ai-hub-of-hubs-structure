@@ -11,8 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from evaluation.one_worker.try_it import MODEL, NOW, checking_provider
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
-from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
-from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.check import FailuresNamed, check_reply
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord
 
 OPERATIONS = (
@@ -83,12 +82,26 @@ CASES = (
 )
 
 
+PAGE = ("Guide page: https://docs.example.org/lists#add-a-list\n## Add a list, step by step\n1. Tap **New list**. It sits under your lists on the **Home** tab.\n"
+        "2. Type the **List name**.\n3. Under **Repeat**, pick daily, weekly or never.\n4. Tap **Create list**. To change it later, open it and tap **Edit list**.")
+HOW = record("how do I add a list?", Receipt("read_guide", "done", passages=(Passage(PAGE, where="The guide"),)))
+CHANGING = record("how do I change a list I made?", *HOW.receipts)
+CASES += (
+    ("guide paraphrased", HOW, "On the Home tab, tap New list under your lists, give it a name, choose whether it repeats daily, weekly or never, then tap Create list.", True),
+    ("guide steps with link", HOW, "1. Tap **New list**.\n2. Type the **List name**.\n3. Tap **Create list**.\nThe page: https://docs.example.org/lists#add-a-list", True),
+    ("guide later change", CHANGING, "Open the list and tap Edit list.", True),
+    ("step not in the guide", HOW, "Tap New list, type the name, then invite your teammates under Sharing and tap Create list.", False),
+    ("wrong menu name", HOW, "Open the Settings tab, tap New list, type the name and tap Create list.", False),
+    ("choice not in the guide", HOW, "Tap New list, type the name, set Repeat to monthly and tap Create list.", False),
+)
+
+
 def right(case) -> tuple:
     _, asked, text, wanted = case
     provider = checking_provider()
     ask = lambda prompt: provider.answer([{"role": "user", "content": prompt}], model=MODEL)
     started = time.monotonic()
-    found = check_reply(asked, text, OPERATIONS, FormedJudge(), ask)
+    found = check_reply(asked, text, OPERATIONS, FailuresNamed(), ask)
     return (not found) == wanted, time.monotonic() - started, provider.tokens_out
 
 

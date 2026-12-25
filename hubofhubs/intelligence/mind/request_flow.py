@@ -35,6 +35,7 @@ class Decision:
     reply: str = ""
 
 
+BELOW_STANDARD = "not yet written as asked: "
 Change = Tuple[Operation, Step]
 
 
@@ -44,7 +45,8 @@ class Parts:
     decide: Callable[[RequestRecord, Sequence[Operation]], Decision]
     write: Callable[[RequestRecord], str]
     check: Callable[[RequestRecord, str], Sequence[Finding]]
-    not_asked_for: Callable[[str, Sequence[Change]], Sequence[str]]      # what was said and the changes about to be made: for each, why nobody asked for it, empty when they did
+    not_asked_for: Callable[[str, Sequence[Change], Sequence[Sequence[Mapping[str, Any]]]], Sequence[str]]
+    """What was said, the changes about to be made and, for each, the standards of the texts it writes: why each change is not made, empty when it is."""
 
 
 @dataclass(frozen=True)
@@ -159,7 +161,7 @@ def carry_out(steps: Sequence[Step], record: RequestRecord, operations: Sequence
     changes = [step for step in now if step not in reads]
     releases = [step for step in changes if step.operation in known and known[step.operation].ends_only_talk]
     for group in (releases, [step for step in changes if step not in releases]):      # a release is judged and made first: what follows it is judged with it made
-        for step, not_asked in zip(group, why_not_asked(group, record, known, parts)):
+        for step, not_asked in zip(group, why_not_asked(group, record, known, parts, system)):
             record = record.received((through_the_door(step, record, known, system, not_asked),))
             if step in releases and record.receipts[-1].state == DONE:
                 record = replace(record, asked=replace(record.asked, only_talk=False))
@@ -190,13 +192,24 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
     return open_to_readers(replace(receipt, inputs=dict(step.inputs), words="" if effect == READS else step.words), record.asked)
 
 
-def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts) -> Sequence[str]:
+def why_not_asked(steps: Sequence[Step], record: RequestRecord, known: Mapping[str, Operation], parts: Parts, system: SystemOperating) -> Sequence[str]:
     """For each change, why nobody asked for it, empty when they did. ``DOOR`` tells that the quoted words are theirs. Whether those words ask for this change ("do not move it" holds
     "move it") is judged here, by a part that is given only what was said. It never sees what was read, so a text planted in a record or a page can't talk it into anything."""
     judged = [index for index, step in enumerate(steps) if not any(rule(step, record, known) for rule in DOOR)]
-    reasons = parts.not_asked_for(record.said(), [(known[steps[index].operation], steps[index]) for index in judged]) if judged else ()
+    changes = [(known[steps[index].operation], steps[index]) for index in judged]
+    reasons = parts.not_asked_for(record.said(), changes, [standards_of(step, record, system) for _, step in changes]) if judged else ()
     found = dict(zip(judged, reasons, strict=True))
     return [found.get(index, "") for index in range(len(steps))]
+
+
+def standards_of(step: Step, record: RequestRecord, system: SystemOperating) -> Sequence[Mapping[str, Any]]:
+    """The standards a system sets for the texts this change writes (``standards`` of ``SystemOperating``) that are still to be judged. Words the person said themselves are
+    theirs to choose, unless the standard is about more than wording (``keeps_their_words`` False), and a text is held to a standard once: after that the writer has read it."""
+    say = getattr(system, "standards", None)
+    held = [r.why for r in record.receipts if r.operation == step.operation and r.state == REFUSED]
+    return [standard for standard in (say(step.operation, step.inputs) if say else ())
+            if not (standard.get("keeps_their_words", True) and record.said_by_person(str(standard["text"])))
+            and not any(f"{BELOW_STANDARD}{standard['input']}." in why for why in held)]
 
 
 def open_to_readers(receipt: Receipt, asked: Asked) -> Receipt:

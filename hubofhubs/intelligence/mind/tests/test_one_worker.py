@@ -63,7 +63,7 @@ class Model:
         else:
             self.judged.append(prompt)
             failing = self.fails.pop(0) if self.fails else ()
-        return json.dumps({"verdicts": [{"n": n, "fails": n in failing, "quote": ""} for n in range(1, 41)]})
+        return json.dumps({"verdicts": [{"n": n, "fails": n in failing, "quote": ""} for n in range(1, 41)], "failing": list(failing), "judged": 40})
 
 
 def run(words, model, shop=None, reader=Reader(), limits=Limits(), host=QuietHost(), **asked):
@@ -249,7 +249,35 @@ def test_a_vendors_model_caller_serves_both_calls_with_the_model_of_each_tier():
 
         def answer(self, messages, *, model, system=None):
             self.used.append(model)
-            return json.dumps({"verdicts": [{"n": 1, "fails": False}, {"n": 2, "fails": False}]})
+            return json.dumps({"failing": [], "judged": 3})
 
     parts = parts_for_tiers(Vendor(), {"fast": "small", "balanced": "middle"}.get, worker="balanced")
     assert respond_to_request(Asked("what is oil?"), Shop(), parts).text == "Oil is a lubricant." and Vendor.used == ["middle", "small"]
+
+
+class Kept(Shop):
+    """A system with a standard for what an item is called."""
+
+    def standards(self, name, inputs):
+        return [{"input": "title", "text": inputs["title"], "standard": "An item names one thing to buy."}] if name == "add_item" else []
+
+
+def test_a_text_below_its_standard_is_refused_with_it_once_and_the_next_one_is_made():
+    model = Model(calls(("add_item", {"title": "stuff", "their_words": "put what the car needs on the list"})),
+                  calls(("add_item", {"title": "things", "their_words": "put what the car needs on the list"})), says("Added."), forbidden=(2,))
+    _, shop = run("Please put what the car needs on the list", model, Kept())
+    assert shop.calls == [("add_item", {"title": "things"})] and "An item names one thing to buy." in shown(model) and len(model.changes) == 2
+    assert "THE STANDARD OF TEXT 1" in model.changes[0] and "THE STANDARD OF TEXT" not in model.changes[1]
+
+
+def test_words_the_person_gave_are_not_held_to_a_standard():
+    model = Model(calls(("add_item", {"title": "winter stuff", "their_words": "add winter stuff", "settles": True})))
+    _, shop = run("Please add winter stuff", model, Kept())
+    assert shop.calls == [("add_item", {"title": "winter stuff"})] and "THE STANDARD OF TEXT" not in model.changes[0]
+
+
+def test_a_reply_check_that_read_fewer_claims_than_it_was_given_checked_none():
+    model = Model(says("The launch is in June."), says("The launch is in June."))
+    model.ask = lambda prompt: json.dumps({"failing": [], "judged": 1})
+    response, _ = run("When is the launch?", model)
+    assert any("could not be checked" in finding.why for version in response.record.versions for finding in version.findings)

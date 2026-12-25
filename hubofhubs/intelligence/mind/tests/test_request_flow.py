@@ -37,7 +37,7 @@ def run(words, decisions, shop=None, written=("the reply",), findings=(), host=N
         wrote.append(record.view())
         return written[min(len(wrote), len(written)) - 1]
     parts = Parts(lambda record, operations: decisions.pop(0) if decisions else Decision(), write, lambda record, text: found.pop(0) if found else (),
-                  not_asked_for or (lambda said, changes: [""] * len(changes)))
+                  not_asked_for or (lambda said, changes, standards: [""] * len(changes)))
     return respond_to_request(Asked(words, person="p1", **asked), shop, parts, limits, host or QuietHost()), shop, wrote
 
 
@@ -57,7 +57,7 @@ def test_a_change_nobody_asked_for_is_not_made_and_the_writer_knows():
 def test_words_that_are_theirs_and_do_not_ask_for_it_change_nothing():
     judged = []
 
-    def forbids(said, changes):
+    def forbids(said, changes, standards):
         judged.append((said, [step.operation for _, step in changes]))
         return ["they said not to"]
     decisions = [Decision((Step("read_notes"),)), Decision((ADD, Step("add_item", {"title": "Wax"}, "please add wax")))]

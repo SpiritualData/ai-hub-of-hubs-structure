@@ -1,6 +1,7 @@
 """The check of a reply against the record: what code can tell first, then one model call that judges each sentence and whether anything asked was left out."""
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
@@ -64,10 +65,29 @@ def wrong_form(text: str, private_roots: Sequence[str]) -> List[Finding]:
     return found + ([Finding(FORM, "It shows a folder of the machine.")] if relativize(text, private_roots) != text else [])
 
 
+class FailuresNamed:
+    """The reply check's judge: the answer names only the claims that fail and says how many were read, so what is written grows with what is wrong and not with the reply.
+    Fewer read than asked means none of them counts as checked."""
+
+    def judge(self, task: str, claims: Sequence[str], evidence: str, ask: Callable[[str], str], standards: Any = None) -> Dict[int, Dict[str, Any]]:
+        numbered = "\n".join(f"{place}. {claim}" for place, claim in enumerate(claims, 1))
+        from hubofhubs.intelligence.critical_thinking.decision_check.checks import parse_json
+        found = parse_json(ask(f"{task}\n\n<claims>\n{numbered}\n</claims>\n\n<evidence>\n{evidence}\n</evidence>\n\n{brief_text('one_worker_check_form')}"))
+        failing, judged = (found.get("failing"), found.get("judged")) if isinstance(found, Mapping) else (None, None)
+        if not isinstance(failing, list) or not isinstance(judged, int) or judged < len(claims):
+            return {}
+        named = {int(n) - 1 for n in failing if str(n).isdigit()}
+        return {index: {"fails": index in named} for index in range(len(claims))}
+
+
 # ---- the one model check ---------------------------------------------------------------------------------------------------------------------------------------------------
 
+LIST_MARKER = re.compile(r"\d{1,3}[.)]")
+
+
 def sentences_of(text: str) -> List[str]:
-    return [piece.strip() for line in text.split("\n") for piece in SENTENCE_END.split(line) if any(c.isalnum() for c in piece)]
+    pieces = (piece.strip() for line in text.split("\n") for piece in SENTENCE_END.split(line))
+    return [piece for piece in pieces if any(c.isalnum() for c in piece) and not LIST_MARKER.fullmatch(piece)]
 
 
 def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: str) -> bool:

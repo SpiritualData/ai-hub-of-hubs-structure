@@ -8,7 +8,7 @@ from typing import Any, Callable, Optional, Tuple
 
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
-from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.check import FailuresNamed, check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import Conversation, Turn
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
@@ -25,13 +25,14 @@ class Reader:
 def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Reader(), judge: Optional[ClaimJudging] = None) -> Parts:
     """The parts for ONE request: ``turn`` is the worker's model with native tool calls, ``ask`` the model of the check. Make new ones for every request,
     since they hold its conversation."""
+    reading = FailuresNamed() if judge is None else judge
     if judge is None:
         from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
         judge = FormedJudge()
     conversation = Conversation(turn, reader)
     return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, judge, ask, reader.private_roots),
-                 lambda said, changes: not_asked_for(said, changes, judge, ask))
+                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots),
+                 lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 
 def parts_for_tiers(vendor: Any, resolve_tier: Callable[[str], str], reader: Reader = Reader(), worker: str = "fast", checker: str = "fast") -> Parts:

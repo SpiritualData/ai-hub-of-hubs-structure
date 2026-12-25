@@ -33,6 +33,7 @@ class Asked:
     words: str
     person: str = ""
     subject: str = ""                                        # what it is about in the system's own terms, when that is known
+    about: str = ""                                          # the same as a person names it
     conversation: Tuple[Mapping[str, Any], ...] = ()
     attachments: Tuple[Mapping[str, Any], ...] = ()
     now: str = ""
@@ -157,7 +158,7 @@ class RequestRecord:
         if self.meaning:
             parts.append("WHAT IT SEEMS TO MEAN (a reading of the person's words, which decide)\n" + self.meaning)
         if self.asked.subject:
-            parts.append("WHERE THEY ARE (context, which may not be what they mean)\n" + self.asked.subject)
+            parts.append("WHERE THEY ARE (context, which may not be what they mean)\n" + (self.asked.about or self.asked.subject))
         parts.append("ATTACHED\n" + ("\n".join(str(a.get("name") or a) for a in self.asked.attachments) if self.asked.attachments else "Nothing arrived with this message."))
         parts += [told(receipt) for receipt in self.receipts]
         if self.asked.now:

@@ -15,7 +15,11 @@ class SystemOperating(typing.Protocol):
     check of its own and reads the answer from the receipt.
 
     A system that can keep a change for a person's yes also has ``hold``, with the arguments of ``carry_out``. It is called instead of ``carry_out`` for a change when the person's
-    standing permission is that changes wait. It answers ``waiting`` with nothing changed, or says why it can't; what already waits for a yes it may simply carry out."""
+    standing permission is that changes wait. It answers ``waiting`` with nothing changed, or says why it can't; what already waits for a yes it may simply carry out.
+
+    A system whose written texts have a standard also has ``standards(name, inputs)``: for each text the call writes, ``input``, ``text``, ``standard`` in words and
+    ``keeps_their_words`` (False where the standard holds also for words the person gave). The flow judges them in the same call that judges the asking, and refuses a text
+    below its standard once, with the standard in the receipt."""
 
     def offered(self, request: str = "", person: str = "", subject: str = "") -> Sequence[Operation]: ...
     def carry_out(self, name: str, inputs: Mapping[str, Any], person: str = "", subject: str = "") -> Receipt: ...
