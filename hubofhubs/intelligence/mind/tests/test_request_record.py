@@ -38,3 +38,8 @@ def test_of_two_equal_versions_the_first_stands():
     record = record.version("a", [])
     record = record.version("b", [])
     assert record.reply().text == "a" and RequestRecord(Asked("x")).reply() is None
+
+
+def test_what_is_known_of_their_context_is_shown_also_where_the_conversation_is_on_no_subject():
+    assert "It rains here." in RequestRecord(Asked("Shall I go out?", about="It rains here.")).view()
+    assert "WHERE THEY ARE" not in RequestRecord(Asked("Shall I go out?")).view()

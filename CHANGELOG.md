@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The context a caller gives of where the person is reaches the request flow also when the conversation is on no subject.
 - The older request path is gone: `ShortTurn` and its parts (the read choice, the short reply and its second reading, the reply when work is out of reach), the answering mixin, the planner's review cascade and `run_phases`, the model planner, and the two path-choosing router arms with their labelled requests. The names left the public API. The request flow with its one worker answers a request.
 - When a life or somebody's safety may be at stake, the reply comes at once, with whom to call in its first sentence, and nothing else is changed first.
 - A difference worked out in a reply is recognised however many figures the reply states.
