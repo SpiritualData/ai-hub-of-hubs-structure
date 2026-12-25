@@ -54,8 +54,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 
-**Inherited:** knowledge from form-a-prompt-from-its-solution
-
 - **Problems:**
   - **[Files without cards](SPECS.md#hprob-files-without-cards):** A consumer whose knowledge lives in files has no cards for it until something writes them, and cards written once go stale as the files change.
   - **[Prompts written by hand at each call site](../../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.

@@ -8,7 +8,7 @@
 
 ### confirm-or-proceed-on-an-ai-answer
 
-<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=7a8d99ec out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a parameters=4fdaef7d inputs=d323fabc outputs=7b3ab990 effects=3128e51e usage_notes=8456ff95 application_question=51270faf problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 specializes=f8f0b8ba -->
+<!-- esoi-base: name=0a43ea84 approach=de243a55 purpose=03b0789a description=7a8d99ec out_of_scope=d003e895 measures_of_success=d18351b6 milestones=25c5c68a knowledge=208a4725 parameters=4fdaef7d inputs=d323fabc outputs=7b3ab990 effects=3128e51e usage_notes=8456ff95 application_question=51270faf operator=207acaf8 problem_ids=4a1b1ed9 ideal_ids=3ae861cb metric_ids=c3a65957 implementations=b8076aea interface_name=599060ae selected=657f9571 authoritative_metric_id=c3a65957 milestones_sentence=186ed874 -->
 
 > Chosen now: [Expected Loss Against One Interruption](#confirm-or-proceed-on-an-ai-answerexpected_loss) (it is the one selected and the metric determines it best, 480 of 480 cases).
 
@@ -28,6 +28,11 @@
 - weighs-what-is-at-stake [metric=metric-confirm-or-proceed@tier-4]
   - **Sentence:** The mean burden on a person over 480 uses of answers with a known outcome is lower than asking about every answer and than one certainty line, and no wrong answer reaches a step that cannot be undone (metric-confirm-or-proceed).
 
+**Knowledge:**
+- A certainty a fast-tier model states orders its answers but is not a chance. Over 60 written cases an answer that was kept had been stated surer than one that was not 79% of the time, and over 60 real decisions 72%. At the bottom the number is far too low: of answers stated at 0, 44% were kept. At 0.75, 83% were kept, and at 1, 95%. *(evidence; result:confirm_answer live run, claude-haiku-5-5, 2026-12-22)* <!-- k-confirm-answer-1 -->
+- The correction made on one set holds on the other. The table from the written cases took the Brier score on the real decisions from 0.272 to 0.189, and the table from the real decisions took it on the written cases from 0.215 to 0.166; guessing the average gives 0.228 and 0.223. *(evidence; result:confirm_answer live run, claude-haiku-5-5, 2026-12-22)* <!-- k-confirm-answer-2 -->
+- What a wrong answer costs, in interruptions: 0.5 when a step is only run again, 3 when the person meets it and puts it right, 10 when it takes real work to put right. A step that cannot be undone is not on the scale and always waits. *(assumption; drafted by an AI, 2026-12-22, for the owner to confirm)* <!-- k-confirm-answer-3 -->
+
 **Parameters:** calibration_table (how often answers stated at each certainty were kept, by default the measured table beside the code)
 
 **Inputs:**
@@ -46,6 +51,8 @@
 **Usage notes:** `hubofhubs.run("confirm-or-proceed-on-an-ai-answer", {"answer": {"value": "weekly", "sure": 0.75}, "dependents": [{"id": "send", "harm": "lasting"}]})`. A prompt that asks for a certainty uses the one wording in `stated.py` (SURE_RULE), because the table holds for that wording. The harm levels are stated in `judging.py`.
 
 **Application question:** What would a wrong answer do through each step that uses it: nothing, a rerun, something you notice, something lasting, or something nobody can undo?
+
+**Operator:** judgment calls (automation)
 
 **Problem ids:**
 - [hprob-ai-asks-on-one-fixed-rule](../../SPECS.md#hprob-ai-asks-on-one-fixed-rule) (Asking by one fixed rule)
@@ -67,11 +74,9 @@
 
 **Authoritative metric id:** [metric-confirm-or-proceed](#metric-for-confirm-or-proceed-on-an-ai-answer)
 
-**Specializes:** decide-when-to-ask-a-person
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ## Implementations
 

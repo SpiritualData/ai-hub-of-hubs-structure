@@ -37,7 +37,7 @@
 
 ### report-research-freshness
 
-<!-- esoi-base: name=c24f9051 approach=7a139a88 purpose=42e0408b description=64323689 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=910e48d0 parameters=ac816fde inputs=c3f1d4dd outputs=edbcd683 effects=903ea500 usage_notes=7894080d application_question=08deb39c problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
+<!-- esoi-base: name=c24f9051 approach=7a139a88 purpose=42e0408b description=64323689 out_of_scope=9f264dbc measures_of_success=d8dcacaf milestones=910e48d0 parameters=ac816fde inputs=c3f1d4dd outputs=edbcd683 effects=903ea500 usage_notes=7894080d application_question=08deb39c operator=2ce0f271 problem_ids=cebe1797 ideal_ids=6faded02 metric_ids=dc18afbb implementations=8917e386 interface_name=19580f87 selected=8917e386 authoritative_metric_id=dc18afbb milestones_sentence=eacf94bc -->
 
 > Chosen now: [Registry Date Scan](#report-research-freshnessregistry_scan) (it is the one selected and the metric determines it best, 41 of 41 cases).
 
@@ -73,6 +73,8 @@
 **Usage notes:** The default arm needs nothing from the consumer.
 
 **Application question:** What connections does your system use, and from what date should their research be judged?
+
+**Operator:** registry scan (automation)
 
 **Problem ids:**
 - [HP3](../../../SPECS.md#hp3) (Picks go out of date)

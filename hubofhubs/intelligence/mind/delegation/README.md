@@ -87,8 +87,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
-**Inherited:** knowledge from delegate-work-with-its-authority
-
 - **Problems:**
   - **[Coder not told the rules](SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
 - **Ideals:**

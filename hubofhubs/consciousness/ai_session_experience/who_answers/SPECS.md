@@ -60,7 +60,7 @@
 
 ### choose-who-answers-a-pending-input
 
-<!-- esoi-base: name=4ba19b64 approach=1e552999 purpose=839cac15 description=5a2b4cbc out_of_scope=3bd57838 measures_of_success=c6239f64 milestones=465ba3e7 parameters=903ea500 inputs=fd0df6aa outputs=d2a6b8e9 effects=b71d2d9e usage_notes=17e36ce4 application_question=665e6b73 problem_ids=e9a3a624 ideal_ids=550ce523 metric_ids=b61c65c2 implementations=444e810e interface_name=fbb2d84c selected=3514e222 authoritative_metric_id=b61c65c2 milestones_sentence=c824a3ce specializes=f8f0b8ba -->
+<!-- esoi-base: name=4ba19b64 approach=1e552999 purpose=839cac15 description=c7ed2ada out_of_scope=3bd57838 measures_of_success=c6239f64 milestones=465ba3e7 parameters=903ea500 inputs=fd0df6aa outputs=d2a6b8e9 effects=b71d2d9e usage_notes=17e36ce4 application_question=665e6b73 problem_ids=e9a3a624 ideal_ids=550ce523 metric_ids=b61c65c2 implementations=444e810e interface_name=fbb2d84c selected=3514e222 authoritative_metric_id=b61c65c2 milestones_sentence=c824a3ce -->
 
 > Chosen now: [By What Only a Person Holds](#choose-who-answers-a-pending-inputby_what_only_a_person_holds) (it is the one selected and the metric determines it best, 40 of 40 cases).
 
@@ -70,7 +70,7 @@
 
 **Purpose:** Keep a person's attention for what only that person can answer, and let an AI representative answer the rest in the person's name.
 
-**Description:** Decides, for one pending input of a solution (a parameter or an input nobody has supplied yet), whether a person or an AI representative answers it and in what form. What only a person holds (money, a credential, a calibration verdict, an open reflection, a policy preference) is put to the person, as an open question or, when the solution names alternatives, as buttons with a pass that lets the AI default stand. An AI default is confirmed, quietly by the representative when the change is reversible, free and touches nothing the person owns or sees, else by one tap of the person. What is already on record, can be read from what the AI holds, is covered by a standing answer of the person's Representative, has a default the solution declares, is not asked of an end user or cannot be answered by any person is applied by the representative with a note and never asked. A specialization of Decide when to ask a person: it decides on a pending input where that decides on a risk signal, and it also returns the form of the ask. It states what to put to a person; the order and the batch are Prioritization's, carrying the ask is Carry an ask to a person and the answer back.
+**Description:** Decides, for one pending input of a solution (a parameter or an input nobody has supplied yet), whether a person or an AI representative answers it and in what form. What only a person holds (money, a credential, a calibration verdict, an open reflection, a policy preference) is put to the person, as an open question or, when the solution names alternatives, as buttons with a pass that lets the AI default stand. An AI default is confirmed, quietly by the representative when the change is reversible, free and touches nothing the person owns or sees, else by one tap of the person. What is already on record, can be read from what the AI holds, is covered by a standing answer of the person's Representative, has a default the solution declares, is not asked of an end user or cannot be answered by any person is applied by the representative with a note and never asked. Where Decide when to ask a person decides on a risk signal, it decides on a pending input, and it also returns the form of the ask. It states what to put to a person; the order and the batch are Prioritization's, carrying the ask is Carry an ask to a person and the answer back.
 
 **Out of scope:** Whether a risky step needs a person (Decide when to ask a person does that), the order and batch of the asks (Prioritization), carrying an ask to a person and the answer back, and wording the question.
 
@@ -121,11 +121,9 @@
 
 **Authoritative metric id:** [metric-who-answers](#metric-for-choose-who-answers-a-pending-input)
 
-**Specializes:** decide-when-to-ask-a-person
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
 
 ## Implementations
 

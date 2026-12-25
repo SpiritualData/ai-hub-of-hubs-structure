@@ -191,11 +191,9 @@
 
 ### judge-a-claim-against-evidence
 
-<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=84062cfb out_of_scope=e3eaa409 measures_of_success=5d8a3692 milestones=b69a69c9 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=f209743e application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 specializes=2b58f6fd -->
+<!-- esoi-base: name=fbf90d6f approach=c3e34100 purpose=daed09b2 description=be2ca1e0 out_of_scope=e3eaa409 measures_of_success=5d8a3692 milestones=b69a69c9 knowledge=e2315934 parameters=2d04e6f8 inputs=47c52a49 outputs=5477fc5e effects=903ea500 usage_notes=f209743e application_question=e896ab03 problem_ids=631406e9 ideal_ids=d3d58ad2 metric_ids=484b133d implementations=1f4b9c8f interface_name=048b24b9 selected=1f4b9c8f authoritative_metric_id=484b133d milestones_sentence=bd9fe1f6 -->
 
 > Chosen now: [Formed Prompt](#judge-a-claim-against-evidenceformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Judge a claim against evidence
 
@@ -203,7 +201,7 @@
 
 **Purpose:** Decide, for each claim, whether it fails a task on the evidence given, with the words of the evidence that show it, so a check of a decision, a reply or a piece of work rests on quoted proof and on the standards of the intent it serves.
 
-**Description:** A prompt solution that specializes the core, the one judge the checks of decisions, replies, goals and work build on (C1 of the prompt consolidation). The standards slot is a parameter supplied by Select knowledge for a slot from the ESOI records of the caller's intent (its ideals and its assumption, perspective, theory and lesson items), ranked for the claims and cut; a call site with no intent gives none, and a call site's own criteria are added to the task, never in place of the ESOI ones.
+**Description:** A prompt solution that uses the core, the one judge the checks of decisions, replies, goals and work build on (C1 of the prompt consolidation). The standards slot is a parameter supplied by Select knowledge for a slot from the ESOI records of the caller's intent (its ideals and its assumption, perspective, theory and lesson items), ranked for the claims and cut; a call site with no intent gives none, and a call site's own criteria are added to the task, never in place of the ESOI ones.
 
 **Out of scope:** Finding which claims to judge (the findings step of a check does that), repairing a claim that fails (the repair step does that) and deciding among options (Choose among options).
 
@@ -212,6 +210,12 @@
 **Milestones:**
 - claims-judged-from-the-record [metric=metric-judge-a-claim@tier-2]
   - **Sentence:** One verdict per claim is read from the formed prompt in the standard shape, and the agreement check built on it decides its reply cases (metric-judge-a-claim; real cases in its migration accounting).
+
+**Knowledge:**
+- A claim fails only if it is of the kind the task is about and the evidence does not support it or contradicts it; a claim of any other kind does not fail. *(lesson; the hand-written confirmation prompt it replaced (CONFIRM_PROMPT, wave 4 migration, 2026-12-21))* [context: slot:verdicts] <!-- k-judge-claim-kind -->
+- What the evidence does not say does not support a claim. *(lesson; the hand-written confirmation prompt it replaced (CONFIRM_PROMPT: Use ONLY the evidence below), wave 4 migration 2026-12-21; without it a claim that work was read passed once in 24 runs)* [context: slot:verdicts] <!-- k-judge-silence-is-not-support -->
+- standard *(evidence; form_choice.choose_form on standard 0.967 at 475 tokens, compact 0.967 at 284 tokens on 30 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-judge-form -->
+- No difference between the forms was found (standard 0.967 at 475 tokens, compact 0.967 at 284 tokens on 30 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-judge-form-why -->
 
 **Parameters:** standards (the ideals, assumptions and philosophy of the intent the claim serves that bear on it, selected from ESOI records; supplied, never asked)
 
@@ -249,11 +253,9 @@
 
 **Authoritative metric id:** [metric-judge-a-claim](#metric-for-judge-a-claim-against-evidence) (Claims are judged from the record)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ## Implementations
 

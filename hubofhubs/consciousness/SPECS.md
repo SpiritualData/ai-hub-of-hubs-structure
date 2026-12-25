@@ -216,7 +216,7 @@
 
 ### hideal-asked-only-when-the-person-would-want-it
 
-<!-- esoi-base: name=35a2fe48 principle=f1918cd1 state_description=456dfc02 hints_of_measurement=30825b56 problem_ids=02bf2e9a solution_ids=21bcc66e parent_ideal_ids=1293bc8f -->
+<!-- esoi-base: name=35a2fe48 principle=f1918cd1 state_description=456dfc02 hints_of_measurement=30825b56 problem_ids=02bf2e9a solution_ids=add8e332 parent_ideal_ids=1293bc8f -->
 
 **Name:** Asked only when wanted
 
@@ -238,6 +238,7 @@
 - [choose-who-answers-a-pending-input](ai_session_experience/who_answers/SPECS.md#choose-who-answers-a-pending-input) (Choose who answers a pending input)
 - [confirm-or-proceed-on-an-ai-answer](judgment_calls/confirm_answer/SPECS.md#confirm-or-proceed-on-an-ai-answer) (Confirm or proceed on an AI answer)
 - [limit-confirmations-along-a-path](judgment_calls/path_confirmations/SPECS.md#limit-confirmations-along-a-path) (Limit confirmations along a path)
+- [ask-the-question-that-matters-most](judgment_calls/next_question/SPECS.md#ask-the-question-that-matters-most) (Ask the question that matters most)
 
 **Parent ideal ids:**
 - [HI5](../SPECS.md#hi5) (Every part earns its place in the whole)

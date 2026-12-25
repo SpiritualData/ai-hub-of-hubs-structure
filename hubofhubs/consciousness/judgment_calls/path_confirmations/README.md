@@ -14,6 +14,8 @@ Part of [Decide when to ask a person](../README.md)
 
 **Out of scope:** What one answer is worth asking about, carrying the question to the person, and the order of asks from different work.
 
+**Normally carried out by:** judgment calls (automation)
+
 - **Problems:**
   - **[Asking by one fixed rule](../../SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
   - **[Every person treated alike](../../../SPECS.md#hprob-ai-treats-every-person-alike):** Most AI assistants use the same rule for every person, so they ask a person who wanted them to go ahead and act without asking a person who wanted to be asked.
@@ -29,7 +31,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/path_confirmations/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/limiting.py`](limiting.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/tests/test_path_confirmations.py`](tests/test_path_confirmations.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 226 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/path_confirmations/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/limiting.py`](limiting.py), [`hubofhubs/consciousness/judgment_calls/path_confirmations/tests/test_path_confirmations.py`](tests/test_path_confirmations.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 229 more
 
 ### Top implementations of Limit confirmations along a path
 

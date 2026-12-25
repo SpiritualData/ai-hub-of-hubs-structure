@@ -214,15 +214,15 @@
 
 ### hideal-every-prompt-is-a-solution
 
-<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8eb99ed9 hints_of_measurement=ba93cdba problem_ids=f1d33b65 solution_ids=3c4a1be5 parent_ideal_ids=f52f1be1 -->
+<!-- esoi-base: name=02805c29 principle=ad103764 state_description=8f0ac446 hints_of_measurement=583b1c7f problem_ids=f1d33b65 solution_ids=3c4a1be5 parent_ideal_ids=f52f1be1 -->
 
 **Name:** Every prompt is a solution
 
 **Principle:** A prompt is the application of a solution, so it has the solution's purpose, interface, risks and metric, and nothing about it is written twice.
 
-**State description:** You open any prompt of the system and find a solution record: its question, its slots with what each means, its risks and its rating. Changing how the system asks changes one record, and every prompt that specializes the core asks better.
+**State description:** You open any prompt of the system and find a solution record: its question, its slots with what each means, its risks and its rating. Changing how the system asks changes one record, and every prompt the core forms asks better.
 
-**Hints of measurement:** Every model call site names a prompt solution that specializes the core, and the share of prompt text written by hand is zero.
+**Hints of measurement:** Every model call site names a prompt solution whose prompt the core forms, and the share of prompt text written by hand is zero.
 
 **Problem ids:**
 - [hprob-prompts-written-by-hand](#hprob-prompts-written-by-hand) (Prompts written by hand at each call site)

@@ -167,8 +167,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
-**Inherited:** knowledge from delegate-work-with-its-authority
-
 - **Problems:**
   - **[Coder not told the rules](delegation/SPECS.md#hprob-coder-not-told-the-projects-rules):** Whoever changes a project's code is not told whose solution it is or which of the project's rules apply, and reports the work done before anyone has judged it by them.
 - **Ideals:**
@@ -243,8 +241,6 @@ written_output = write_the_response(piece_results, reader, quality_profile)
 **Application question:** When a first try falls short, should the AI plan again only what failed, or start the whole request over?
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
-
-**Inherited:** knowledge from plan-a-request-into-pieces
 
 - **Problems:**
   - **[A retry forgets what already worked](SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.

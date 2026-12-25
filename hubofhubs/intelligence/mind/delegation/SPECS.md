@@ -151,7 +151,7 @@
 
 ### gate-a-piece-before-it-is-handed-on
 
-<!-- esoi-base: name=a16371d2 approach=5ba0138e purpose=cfc45d6f description=f8857314 out_of_scope=53e318eb measures_of_success=12f93522 milestones=daa68a26 parameters=903ea500 inputs=a45f361b outputs=76818003 effects=a05c2e34 usage_notes=0da5c148 application_question=5aa8df90 problem_ids=330bf956 ideal_ids=9ed0b5f0 metric_ids=16d55ff0 implementations=c9ab1fb6 interface_name=5fb785a5 selected=c9ab1fb6 authoritative_metric_id=16d55ff0 milestones_sentence=8f2469d1 specializes=f8f0b8ba -->
+<!-- esoi-base: name=a16371d2 approach=5ba0138e purpose=cfc45d6f description=14d38650 out_of_scope=53e318eb measures_of_success=12f93522 milestones=daa68a26 parameters=903ea500 inputs=a45f361b outputs=76818003 effects=a05c2e34 usage_notes=0da5c148 application_question=5aa8df90 problem_ids=330bf956 ideal_ids=9ed0b5f0 metric_ids=16d55ff0 implementations=c9ab1fb6 interface_name=5fb785a5 selected=c9ab1fb6 authoritative_metric_id=16d55ff0 milestones_sentence=8f2469d1 -->
 
 > Chosen now: [Risk Report Then Judgment](#gate-a-piece-before-it-is-handed-onrisk_then_judgment) (it is the one selected).
 
@@ -161,7 +161,7 @@
 
 **Purpose:** Hand a piece of work to a worker only when the person it is done for would want it done without asking.
 
-**Description:** Applies Signal risks before risky steps and Decide when to ask a person to one planned piece, in that order, for one person: the kind of step comes from the declared action of the solution that does the piece (answering when the piece names no worker), the risk report is ranked by the risk weights the person's Representative holds and by the risk classes the person already answered in this run, and the decision is Judgment Calls' on the whole report. A specialization of Decide when to ask a person: it narrows the signal to one piece of the plan and returns the decision with the risk class to remember once the person answers, and it makes no judgment of its own. A piece whose risk cannot be checked, or that nobody decided on, is refused; no decision is not a yes.
+**Description:** Applies Signal risks before risky steps and Decide when to ask a person to one planned piece, in that order, for one person: the kind of step comes from the declared action of the solution that does the piece (answering when the piece names no worker), the risk report is ranked by the risk weights the person's Representative holds and by the risk classes the person already answered in this run, and the decision is Judgment Calls' on the whole report. It uses Decide when to ask a person: it narrows the signal to one piece of the plan and returns the decision with the risk class to remember once the person answers, and it makes no judgment of its own. A piece whose risk cannot be checked, or that nobody decided on, is refused; no decision is not a yes.
 
 **Out of scope:** Raising the risk signal (the Nervous System does that), the decision itself and what the person's thresholds are (Judgment Calls and Feedback Learning), handing the piece on (Delegation does that) and waiting for the person's answer.
 
@@ -212,19 +212,15 @@
 
 **Authoritative metric id:** [metric-gate-a-piece](#metric-for-gate-a-piece-before-it-is-handed-on)
 
-**Specializes:** decide-when-to-ask-a-person
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
 
 ### change-a-projects-code
 
-<!-- esoi-base: name=1ebbb865 approach=7eb228dd purpose=2830c210 description=edf954a6 out_of_scope=827fc6c5 measures_of_success=80b9e667 milestones=10a6a57b parameters=bb1618b0 inputs=66e743ea outputs=2d0babe2 effects=ac7bf889 usage_notes=d32456d6 application_question=d2c5a6f8 problem_ids=874cf298 ideal_ids=b6c47b21 metric_ids=dbb3d182 implementations=056d760e interface_name=fde6a995 selected=056d760e authoritative_metric_id=dbb3d182 milestones_sentence=b0b4c964 specializes=cbffd54f -->
+<!-- esoi-base: name=1ebbb865 approach=7eb228dd purpose=2830c210 description=77fa029a out_of_scope=827fc6c5 measures_of_success=80b9e667 milestones=10a6a57b knowledge=813bc6ed parameters=bb1618b0 inputs=66e743ea outputs=2d0babe2 effects=ac7bf889 usage_notes=d32456d6 application_question=d2c5a6f8 problem_ids=874cf298 ideal_ids=b6c47b21 metric_ids=dbb3d182 implementations=056d760e interface_name=fde6a995 selected=056d760e authoritative_metric_id=dbb3d182 milestones_sentence=b0b4c964 -->
 
 > Chosen now: [Rules, Then Rating](#change-a-projects-coderules_then_rating) (it is the one selected).
-
-> Inherited, and not written here: knowledge from delegate-work-with-its-authority.
 
 **Name:** Change a project's code
 
@@ -232,7 +228,7 @@
 
 **Purpose:** Let any worker change a project's code as someone who knows the project would.
 
-**Description:** The done-standard of a piece that changes code is what applies to it in that project: the solution its files belong to, the rules routed to the lines written, and the measures their tags call for. ESOI finds that with no model; this hands it over, makes the measures and repeats while something is missing, within a limit. A specialization of Delegate work with its authority: it supplies the done-standard and the check for one kind of piece. A project specializes it only through its own records, so a project that differs in nothing writes nothing.
+**Description:** The done-standard of a piece that changes code is what applies to it in that project: the solution its files belong to, the rules routed to the lines written, and the measures their tags call for. ESOI finds that with no model; this hands it over, makes the measures and repeats while something is missing, within a limit. For one kind of piece it supplies the done-standard and the check. A project adapts it only through its own records, so a project that differs in nothing writes nothing.
 
 **Out of scope:** Using a project's solution (that goes through its own interface), deciding what to change (the Planner does that), carrying out the change (Delegated Agent Sessions does that) and checking that the goal was met (Goal Completion does that).
 
@@ -243,6 +239,9 @@
   - **Sentence:** The brief before and the verdict after come from one finding, a measure not made is owed, and work is sent back with the reason.
 - ten-real-changes [metric=metric-change-a-projects-code@tier-4]
   - **Sentence:** Ten real changes by a delegated session, in two projects: their owner agrees with at least nine verdicts.
+
+**Knowledge:**
+- Structure fit cannot stop code changes on a brief made by code: it refused 10 of 11 real changes, and 13 of 24 had no recorded owner to judge them by. *(evidence; person:the author, 2026-12-22 (24 past changes of one consumer))* <!-- k-delegation-coding-1 -->
 
 **Parameters:**
 - deciding (the rules whose breach, as a model judges it, stops the work)
@@ -284,11 +283,9 @@
 
 **Authoritative metric id:** [metric-change-a-projects-code](#metric-for-change-a-projects-code)
 
-**Specializes:** delegate-work-with-its-authority
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ## Implementations
 

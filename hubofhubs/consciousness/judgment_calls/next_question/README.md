@@ -14,7 +14,7 @@ Part of [Decide when to ask a person](../README.md)
 
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
-**Inherited:** parameters from decide-when-to-ask-a-person
+**Normally carried out by:** judgment calls (automation)
 
 - **Problems:**
   - **[The question that matters goes unasked](../../SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and most AI assistants leave them unraised, ask them all at once in a form, or ask whichever came first, so the one answer that would settle the most stays missing.
@@ -30,7 +30,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py)
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/next_question/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/next_question/choosing.py`](choosing.py), [`hubofhubs/consciousness/judgment_calls/next_question/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/next_question/tests/test_next_question.py`](tests/test_next_question.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py), [`hubofhubs/consciousness/ai_session_experience/__init__.py`](../../ai_session_experience/__init__.py), [`hubofhubs/consciousness/ai_session_experience/acp_agent/__init__.py`](../../ai_session_experience/acp_agent/__init__.py) and 229 more
 
 ### Top implementations of Ask the question that matters most
 

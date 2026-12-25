@@ -92,6 +92,8 @@ hits, direct_answer, queries_issued, search_backend_error = search_the_web(query
 
 **Out of scope:** Deciding which command to run (the loop that drives the model does that), asking a person before a risky step (Judgment Calls does that) and calling one operation of a connected system (Connected System Operations does that).
 
+**Normally carried out by:** sandbox (automation), who can't be replaced
+
 - **Problems:**
   - **[A run changes what it should not or leaks a secret into a prompt](SPECS.md#hprob-run-changes-what-it-should-not):** A deep run, left unattended, writes or deletes outside the files its goal named, or reads a key or private file and carries it into a prompt, a reply or a file.
   - **[An agent's commands hang, flood its prompt or lose their files](SPECS.md#hprob-commands-hang-flood-or-lose-files):** A command an agent runs never ends, prints more than the prompt can hold, is refused for a harmless reason, or leaves files in a temporary folder that the next command no longer sees.

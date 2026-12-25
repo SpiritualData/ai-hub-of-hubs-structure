@@ -14,6 +14,8 @@ Part of [Decide when to ask a person](../README.md)
 
 **Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
 
+**Normally carried out by:** judgment calls (automation)
+
 - **Problems:**
   - **[Asking by one fixed rule](../../SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
 - **Ideals:**
@@ -27,7 +29,7 @@ Part of [Decide when to ask a person](../README.md)
     - **[measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](tests/test_confirm_answer.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py) and 226 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](tests/test_confirm_answer.py), [`docs/reference/work-trace-event.schema.json`](../../../../docs/reference/work-trace-event.schema.json), [`hubofhubs/consciousness/__init__.py`](../../__init__.py) and 229 more
 
 ### Top implementations of Confirm or proceed on an AI answer
 

@@ -110,13 +110,11 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Purpose:** Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
 
-**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with its specialization of the core set.
+**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with the mark that says the core forms its prompt.
 
 **Application question:** What should the new prompt do, and what should change in the spec you have?
 
 **Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
-
-**Inherited:** knowledge from form-a-prompt-from-its-solution
 
 - **Problems:**
   - **[Prompts written by hand at each call site](../SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -220,7 +218,7 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 
-**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so the core's question and reply sections are not used; every other rule of the core holds: the wording is a record, never code.
+**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so it does not use the core; as with a prompt, the wording is a record, never code.
 
 **Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
 

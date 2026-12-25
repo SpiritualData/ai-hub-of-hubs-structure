@@ -91,6 +91,8 @@ role, contradictions = define_each_parts_role(part_id)
 
 **Out of scope:** Judging whether an answer to a person is good (Response Quality does that), fixing what it finds, and choosing which arm is best.
 
+**Normally carried out by:** integrity check (automation)
+
 - **Problems:**
   - **[Parts re-glued by every team](../SPECS.md#hp1):** Many teams research and wire up the same open-source AI parts on their own, and their private versions drift apart.
   - **[One product leaks into shared code](integrity/SPECS.md#hp6):** One product's prompts and settings creep into shared code, so others have to find and strip them out before they can reuse it.

@@ -79,7 +79,7 @@
 
 ### read-how-sure-a-person-is-from-their-words
 
-<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=4f2c8ada out_of_scope=ccb4d1a8 measures_of_success=6d79f50a milestones=6d9b4142 knowledge=639db427 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e specializes=2b58f6fd -->
+<!-- esoi-base: name=97fb2aff approach=b01df349 purpose=e887b716 description=d4a9ad5d out_of_scope=ccb4d1a8 measures_of_success=6d79f50a milestones=6d9b4142 knowledge=639db427 parameters=903ea500 inputs=a0ab6e96 outputs=42a32e9a effects=903ea500 usage_notes=2b020fbf application_question=fe8d8dde problem_ids=9d66a153 ideal_ids=b8becaf7 metric_ids=0668b35e implementations=1f4b9c8f interface_name=02530897 selected=1f4b9c8f authoritative_metric_id=0668b35e milestones_sentence=c188c48e -->
 
 > Chosen now: [Formed Prompt](#read-how-sure-a-person-is-from-their-wordsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
 
@@ -89,7 +89,7 @@
 
 **Purpose:** Turn how a person words an answer into a level of ESOI's certainty scale.
 
-**Description:** A prompt solution that specializes the core. The words are given, the level is supplied by the model with its own certainty, and the code turns the phrase into the scale's number; an unreadable or unknown level reads as no level.
+**Description:** A prompt solution that uses the core. The words are given, the level is supplied by the model with its own certainty, and the code turns the phrase into the scale's number; an unreadable or unknown level reads as no level.
 
 **Out of scope:** Deciding what the person's answer is (Elicit does that) and acting on a low certainty (the Application Question rules do that).
 
@@ -137,11 +137,9 @@
 
 **Authoritative metric id:** [metric-read-certainty](#metric-for-read-how-sure-a-person-is-from-their-words)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ## Implementations
 

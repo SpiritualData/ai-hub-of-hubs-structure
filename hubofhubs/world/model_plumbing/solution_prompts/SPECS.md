@@ -8,7 +8,7 @@
 
 ### form-a-prompt-from-its-solution
 
-<!-- esoi-base: name=1795d5d1 approach=4fce574c purpose=9d2eb615 description=53200b13 out_of_scope=92524d24 measures_of_success=f9dfe0a6 milestones=a71caf4a knowledge=3a0d14f6 parameters=3efa8817 inputs=29a71ec9 outputs=f77999b5 effects=903ea500 usage_notes=3d6cf3ca application_question=0b94141b problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=60c77db8 implementations=4bf136ee interface_name=7061deae selected=4bf136ee authoritative_metric_id=60c77db8 milestones_sentence=eae7c916 -->
+<!-- esoi-base: name=1795d5d1 approach=4fce574c purpose=9d2eb615 description=39880da4 out_of_scope=92524d24 measures_of_success=f9dfe0a6 milestones=a71caf4a knowledge=3a0d14f6 parameters=3efa8817 inputs=29a71ec9 outputs=f77999b5 effects=903ea500 usage_notes=8d46aacc application_question=0b94141b problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=60c77db8 implementations=4bf136ee interface_name=7061deae selected=4bf136ee authoritative_metric_id=60c77db8 milestones_sentence=eae7c916 -->
 
 > Chosen now: [Records Render](#form-a-prompt-from-its-solutionrecords_render) (it is the one selected and the metric determines it best, 13 of 13 cases).
 
@@ -18,7 +18,7 @@
 
 **Purpose:** Make every model prompt the application of a solution, formed the same way from its record.
 
-**Description:** The core every prompt solution specializes. It forms the prompt from the specification (no hand-written prompt text), asks through the model path the caller passes, and reads the reply in one shape whose slots are the parameters (when a solution is newly integrated into a structure) or the inputs (when the structure exists), each with a certainty on ESOI's certainty scale. A consumer may customize a prompt by its solution's fields or add specialized prompt solutions in its own records.
+**Description:** The core that forms the prompt of every prompt solution. It forms the prompt from the specification (no hand-written prompt text), asks through the model path the caller passes, and reads the reply in one shape whose slots are the parameters (when a solution is newly integrated into a structure) or the inputs (when the structure exists), each with a certainty on ESOI's certainty scale. A consumer may customize a prompt by its solution's fields or add specialized prompt solutions in its own records.
 
 **Out of scope:** Choosing the model or tier (Model Tier Chooser), calling the vendor (Vendor Model Caller), choosing which knowledge bears on a slot (Select knowledge for a slot) and rating a prompt (Rate a prompt solution).
 
@@ -52,7 +52,7 @@
 
 **Effects:** None.
 
-**Usage notes:** `hubofhubs.run_prompt(records, solution_id, values, ask)` forms, asks and reads in one call; `render` and `parse` are the two halves. A solution is a prompt solution when its `specializes` chain ends at this solution. A consumer specializes it in its own records. A section of the scaffold is replaced only by an `override` knowledge row of the solution (context `section:<name>`), so every departure from the scaffold is a recorded row. `template_of` shows the code-rendered template with a placeholder per slot.
+**Usage notes:** `hubofhubs.run_prompt(records, solution_id, values, ask)` forms, asks and reads in one call; `render` and `parse` are the two halves. A solution is a prompt solution when a knowledge row marks it as using this one (context `parameter:values`, the claim naming the slots it hands over), with this one among its implementation's dependencies, or when it specializes this one. A consumer records its own prompt solutions the same way. A section of the scaffold is replaced only by an `override` knowledge row of the solution (context `section:<name>`), so every departure from the scaffold is a recorded row. `template_of` shows the code-rendered template with a placeholder per slot.
 
 **Application question:** What do you want the model to work out, and which of the solution's parameters or inputs should it supply?
 
@@ -148,7 +148,7 @@
 
 <!-- esoi-base: name=67905538 approach=4558fe34 purpose=249a20dc description=1679c634 out_of_scope=7d801788 measures_of_success=2f159124 milestones=2217c4cf knowledge=79341ab9 parameters=7dff109c inputs=30c24439 outputs=8a8a0a10 effects=903ea500 usage_notes=e30df525 application_question=de7eda1a problem_ids=5870ed1c ideal_ids=1d0a6cfe metric_ids=9c6cd5df implementations=4bf31517 interface_name=94458ecd selected=4bf31517 authoritative_metric_id=9c6cd5df milestones_sentence=e638fb21 -->
 
-> Chosen now: [Checks Then Tier One](#rate-a-prompt-solutionchecks_then_tier_one) (it is the one selected and the metric determines it best, 20 of 20 cases).
+> Chosen now: [Checks Then Tier One](#rate-a-prompt-solutionchecks_then_tier_one) (it is the one selected and it leads the metric, 20 of 20 cases).
 
 **Name:** Rate a prompt solution
 
@@ -211,19 +211,17 @@
 
 ### write-a-prompt-solution-spec
 
-<!-- esoi-base: name=2222b1e5 approach=b6e3b404 purpose=dbb24013 description=30d08ef9 out_of_scope=62ff5f6a measures_of_success=9382c3a0 milestones=470b30a7 parameters=903ea500 inputs=84418899 outputs=90c14972 effects=903ea500 usage_notes=0202d0b2 application_question=6e87879e problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=c85d185c implementations=1f4b9c8f interface_name=87ac13f7 selected=1f4b9c8f authoritative_metric_id=c85d185c milestones_sentence=76f519cc specializes=2b58f6fd -->
+<!-- esoi-base: name=2222b1e5 approach=123e353a purpose=dbb24013 description=352215c9 out_of_scope=62ff5f6a measures_of_success=9382c3a0 milestones=470b30a7 knowledge=1468ea51 parameters=903ea500 inputs=84418899 outputs=d8fa9559 effects=903ea500 usage_notes=0202d0b2 application_question=6e87879e problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=c85d185c implementations=1f4b9c8f interface_name=87ac13f7 selected=1f4b9c8f authoritative_metric_id=c85d185c milestones_sentence=a0ea478f -->
 
-> Chosen now: [Formed Prompt](#write-a-prompt-solution-specformed_prompt) (it is the one selected and the metric determines it best, 4 of 4 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
+> Chosen now: [Formed Prompt](#write-a-prompt-solution-specformed_prompt) (it is the one selected and it leads the metric, 4 of 4 cases).
 
 **Name:** Write a prompt solution spec
 
-**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with its specialization of the core set.
+**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with the mark that says the core forms its prompt.
 
 **Purpose:** Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
 
-**Description:** A prompt solution that specializes the core. Its inputs are the parts of a new spec structure, so creating a spec and updating one from feedback are the same call: given values stay, and the model fills only what is missing or named by the feedback.
+**Description:** A prompt solution that uses the core. Its inputs are the parts of a new spec structure, so creating a spec and updating one from feedback are the same call: given values stay, and the model fills only what is missing or named by the feedback.
 
 **Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
 
@@ -231,7 +229,10 @@
 
 **Milestones:**
 - spec-drafted-through-the-core [metric=metric-write-a-prompt-solution-spec@tier-2]
-  - **Sentence:** A spec row drafted from a request specializes the core and its prompt passes every deterministic check (metric-write-a-prompt-solution-spec).
+  - **Sentence:** A spec row drafted from a request uses the core and its prompt passes every deterministic check (metric-write-a-prompt-solution-spec).
+
+**Knowledge:**
+- application_question, slots, solution_knowledge *(override; chosen by the author of this solution, 2026-12-21: the shortest prompt that keeps the measured score)* [context: parameter:fields] <!-- k-fields-spec-writer -->
 
 **Parameters:** None.
 
@@ -247,7 +248,9 @@
 - spec_outputs (the new spec's outputs, each a name and an explanatory phrase)
 
 **Outputs:**
-- row (the spec row for the records, with specializes set to the core)
+- row (the spec row for the records)
+- uses (the core, for the implementation's dependencies)
+- mark (the knowledge row that says the core forms its prompt, naming the slots handed to it)
 - certainty (how sure the model is of each field)
 
 **Effects:** None.
@@ -274,11 +277,9 @@
 
 **Authoritative metric id:** [metric-write-a-prompt-solution-spec](#metric-for-write-a-prompt-solution-spec)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
 
 ### specification-writing
 
@@ -371,7 +372,7 @@
 
 ### migrate-a-prompt-to-a-solution
 
-<!-- esoi-base: name=4f9db076 approach=09aad062 purpose=bb205009 description=1c195acf out_of_scope=4e7ba5ec measures_of_success=70fd6246 milestones=6a104e16 knowledge=9af8c02d parameters=903ea500 inputs=35e9edfc outputs=09feaada effects=903ea500 usage_notes=223ee6d7 application_question=22c90fd5 problem_ids=5395782c ideal_ids=f25d56d7 metric_ids=b91c3e1e implementations=4b8019b8 interface_name=bdd76be1 selected=4b8019b8 authoritative_metric_id=b91c3e1e milestones_sentence=ac285067 specializes=2b58f6fd -->
+<!-- esoi-base: name=4f9db076 approach=09aad062 purpose=bb205009 description=fea98e97 out_of_scope=4e7ba5ec measures_of_success=70fd6246 milestones=6a104e16 knowledge=72051789 parameters=903ea500 inputs=35e9edfc outputs=09feaada effects=903ea500 usage_notes=223ee6d7 application_question=22c90fd5 problem_ids=5395782c ideal_ids=f25d56d7 metric_ids=b91c3e1e implementations=4b8019b8 interface_name=bdd76be1 selected=4b8019b8 authoritative_metric_id=b91c3e1e milestones_sentence=ac285067 -->
 
 > Chosen now: [Accounted Gate](#migrate-a-prompt-to-a-solutionaccounted_gate) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -381,7 +382,7 @@
 
 **Purpose:** Move a hand-written prompt into a prompt solution without losing any instruction or quality.
 
-**Description:** A prompt solution that specializes the core. A model proposes the home of each numbered instruction of the old prompt as the one slot it fills, and code verifies the proposal: every unit has one real home or a written drop, and the new prompt scores at least the old on the same cases. The old prompt stays in place until then, and the accounting is kept as data so a later change to a field or item reruns the checks.
+**Description:** A prompt solution that uses the core. A model proposes the home of each numbered instruction of the old prompt as the one slot it fills, and code verifies the proposal: every unit has one real home or a written drop, and the new prompt scores at least the old on the same cases. The old prompt stays in place until then, and the accounting is kept as data so a later change to a field or item reruns the checks.
 
 **Out of scope:** Choosing which prompts to migrate first (the prompt inventory does that) and writing the new spec (Write a prompt solution spec does that).
 
@@ -393,6 +394,7 @@
 
 **Knowledge:**
 - A hand-written prompt carries rules nobody listed, so a migration is accepted only when each sentence of the old text is accounted for, whatever the new score. *(lesson; mistake:hprob-migration-loses-instructions)* <!-- k-migrate-1 -->
+- application_question, slots *(override; chosen by the author of this solution, 2026-12-21: the shortest prompt that keeps the measured score)* [context: parameter:fields] <!-- k-fields-migrate -->
 
 **Parameters:** None.
 
@@ -430,25 +432,23 @@
 
 **Authoritative metric id:** [metric-migrate-a-prompt](#metric-for-migrate-a-prompt-to-a-solution)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
 
 ### brief-a-worker-session
 
-<!-- esoi-base: name=7efd3ced approach=14c566b8 purpose=7a90959f description=e0cfc6f9 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e specializes=2b58f6fd -->
+<!-- esoi-base: name=7efd3ced approach=30bf0a97 purpose=7a90959f description=f90e7d38 out_of_scope=96ecdd27 measures_of_success=5d643dbe milestones=6c6da146 knowledge=9ca8c833 parameters=4e1872c1 inputs=e9399a6f outputs=d416ea68 effects=903ea500 usage_notes=354ba05d application_question=7d4e6200 problem_ids=f1d33b65 ideal_ids=d5456260 metric_ids=69b81358 implementations=1189a30a interface_name=6ba5f8c8 selected=1189a30a authoritative_metric_id=69b81358 milestones_sentence=ba147e4e -->
 
 > Chosen now: [Recorded Lines](#brief-a-worker-sessionrecorded_lines) (it is the one selected and the metric determines it best, 34 of 34 cases).
 
 **Name:** Brief a worker session
 
-**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so the core's question and reply sections are not used; every other rule of the core holds: the wording is a record, never code.
+**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so it does not use the core; as with a prompt, the wording is a record, never code.
 
 **Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 
-**Description:** A prompt solution that specializes the core. Each line of a brief is an override row of its knowledge (context part:<name>, optionally if:<option>, unless:<option>, gap); the render joins the lines of a part. The worker sessions, the standing work standards and the focus notes rule of the hub, and a consumer's own standing briefs, are parts of this one solution.
+**Description:** Not a prompt solution: it forms no prompt and does not call the core. Each line of a brief is an override row of its knowledge (context part:<name>, optionally if:<option>, unless:<option>, gap); the render joins the lines of a part. The worker sessions, the standing work standards and the focus notes rule of the hub, and a consumer's own standing briefs, are parts of this one solution.
 
 **Out of scope:** Choosing which worker runs or when (Delegate work to agent sessions and Proactivity do that) and judging a worker's result (the judge solutions do that).
 
@@ -507,11 +507,9 @@
 
 **Authoritative metric id:** [metric-brief-a-worker-session](#metric-for-brief-a-worker-session)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Adopts.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes, Adopts.
 
 ### form-a-compact-prompt-from-its-solution
 
@@ -760,7 +758,7 @@
 
 ### Metric for Form a prompt from its solution
 
-<!-- esoi-base: purpose=5c93b569 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=2b58f6fd measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=52c1910f -->
+<!-- esoi-base: purpose=ba34b030 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=2b58f6fd measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=52c1910f -->
 
 **Metric id:** metric-form-a-prompt · **Measures:** [form-a-prompt-from-its-solution](#form-a-prompt-from-its-solution)
 
@@ -771,7 +769,7 @@
 > - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
 > - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
 
-**Purpose:** Written cases (evaluation/form_a_prompt) over neutral prompt solutions: the prompt starts with the application question, includes every slot with its phrase, asks the parameters or the inputs as chosen, leaves given values out of the reply schema, adds tags and limitations only as chosen, refuses a solution that does not specialize the core, and reads a reply into values and certainty or says what is missing. One number: the share of cases whose result equals what is expected. Cannot see: whether a real model answers well.
+**Purpose:** Written cases (evaluation/form_a_prompt) over neutral prompt solutions: the prompt starts with the application question, includes every slot with its phrase, asks the parameters or the inputs as chosen, leaves given values out of the reply schema, adds tags and limitations only as chosen, refuses a solution that neither uses nor specializes the core, and reads a reply into values and certainty or says what is missing. One number: the share of cases whose result equals what is expected. Cannot see: whether a real model answers well.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 
@@ -883,7 +881,7 @@
 
 ### Metric for Write a prompt solution spec
 
-<!-- esoi-base: purpose=093aa355 limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=b5a7ee7d measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=b5c4d530 parent_metric_ids=60c77db8 -->
+<!-- esoi-base: purpose=f0a8d07b limitations=13fd8892 cascading_conditionals=b138bf67 formula=3c10e652 cascading_conditionals_when=ea760f39 solution_ids=b5a7ee7d measuring_solution_ids=bddbb7f3 ideal_ids=d5456260 command=b5c4d530 parent_metric_ids=60c77db8 -->
 
 **Metric id:** metric-write-a-prompt-solution-spec · **Measures:** [write-a-prompt-solution-spec](#write-a-prompt-solution-spec)
 
@@ -894,7 +892,7 @@
 > - **scripted-check** ([scripted-check](../../../self/integrity/measuring_methods/SPECS.md#scripted-check))
 > - **measurement-harness** ([measurement-harness](../../../self/integrity/measuring_methods/SPECS.md#measurement-harness))
 
-**Purpose:** A prompt solution's spec drafted from a request: its row specializes the core and its prompt passes the checks of Rate a prompt solution, measured on the same cases as every prompt solution.
+**Purpose:** A prompt solution's spec drafted from a request: it uses the core and its prompt passes the checks of Rate a prompt solution, measured on the same cases as every prompt solution.
 
 **Limitations:** Formula weights: equal shares among the measuring solutions this metric names (ESOI Weighing D2 and D3); its specification states no reason to favor one, so no D4 node.
 

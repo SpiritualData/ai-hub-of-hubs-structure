@@ -68,7 +68,7 @@ tier_choices = choose_a_model_for_each_tier(provider_accounts, credits_left, tie
 prompt, schema, filled = form_a_prompt_from_its_solution(solution_id, values, ask, request, fields=fields, fills=fills, tags=tags, limitations=limitations, certainty=certainty)
 selection, standards = select_knowledge_for_a_slot(solution_id, slots, request, threshold=threshold, limit=limit)
 checks, brief, rating = rate_a_prompt_solution(solution_id, cases, answers, token_budget=token_budget)
-row, certainty = write_a_prompt_solution_spec(request, feedback, spec_name, spec_purpose, spec_approach, spec_application_question, spec_parameters, spec_inputs, spec_outputs)
+row, uses, mark, certainty = write_a_prompt_solution_spec(request, feedback, spec_name, spec_purpose, spec_approach, spec_application_question, spec_parameters, spec_inputs, spec_outputs)
 specification_writing()
 data, selections, problems = get_the_data_for_named_slots(solution_id, slots, given, request, max_workers=max_workers, threshold=threshold)
 accounting, comparison, guard = migrate_a_prompt_to_a_solution(old_prompt_units, new_spec_places, homes)
@@ -269,13 +269,11 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 **Purpose:** Create or revise a prompt solution's spec from a request in words, by the same path as every prompt.
 
-**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with its specialization of the core set.
+**Approach:** Treat the new spec structure as the inputs of a prompt solution: the model fills its name, purpose, approach, application question and each parameter, input and output with an explanatory phrase, through the core path, and the row comes back ready for the records with the mark that says the core forms its prompt.
 
 **Application question:** What should the new prompt do, and what should change in the spec you have?
 
 **Out of scope:** Choosing whether a new prompt solution is needed (Extend before adding a solution does that) and writing problems, ideals and metrics.
-
-**Inherited:** knowledge from form-a-prompt-from-its-solution
 
 - **Problems:**
   - **[Prompts written by hand at each call site](SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -353,7 +351,7 @@ text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request
 
 **Purpose:** Hand a worker session the standing words it needs to start, continue, finish or wrap up its work, formed from records so each rule is written once and a change to a rule is a change to a record.
 
-**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so the core's question and reply sections are not used; every other rule of the core holds: the wording is a record, never code.
+**Approach:** Put into the brief, in the order the records give them, the recorded lines of the part asked for (the rules of work, a message to continue, finish or wrap up, a standards text, a note on agents) that fit the options given, with the named values filled in. A brief asks no question and reads no reply, so it does not use the core; as with a prompt, the wording is a record, never code.
 
 **Application question:** Which part of a worker session's brief do you need, for which variant, and with which values?
 

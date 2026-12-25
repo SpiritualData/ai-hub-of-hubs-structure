@@ -319,6 +319,8 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Out of scope:** Whether a risky step itself is allowed, however sure its values are; how many confirmations a person gets and in what order; and an answer nobody has yet.
 
+**Normally carried out by:** judgment calls (automation)
+
 - **Problems:**
   - **[Asking by one fixed rule](SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.
 - **Ideals:**
@@ -352,7 +354,7 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 
 **Out of scope:** Questions a piece of work is stopped on, approvals, and carrying the question to the person.
 
-**Inherited:** parameters from decide-when-to-ask-a-person
+**Normally carried out by:** judgment calls (automation)
 
 - **Problems:**
   - **[The question that matters goes unasked](SPECS.md#hprob-the-question-that-matters-is-not-asked):** A person carries open questions about what they want and how they will do it, and most AI assistants leave them unraised, ask them all at once in a form, or ask whichever came first, so the one answer that would settle the most stays missing.
@@ -379,6 +381,8 @@ ask, later, proceed, holds, waiting = limit_confirmations_along_a_path(pending, 
 **Application question:** How often may one piece of work stop you, and how many questions may it ask at once?
 
 **Out of scope:** What one answer is worth asking about, carrying the question to the person, and the order of asks from different work.
+
+**Normally carried out by:** judgment calls (automation)
 
 - **Problems:**
   - **[Asking by one fixed rule](SPECS.md#hprob-ai-asks-on-one-fixed-rule):** Most AI assistants decide when to ask by one fixed rule, so one person is interrupted for steps they would have allowed and another is surprised by steps they would have wanted to approve.

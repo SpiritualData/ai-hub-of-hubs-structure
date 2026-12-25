@@ -111,11 +111,9 @@
 
 ### group-overlapping-topic-cards
 
-<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=3518e773 out_of_scope=a8eb20c4 measures_of_success=29c8120d milestones=90f978b2 parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=77d759bb implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=77d759bb milestones_sentence=07b6b8bd specializes=2b58f6fd -->
+<!-- esoi-base: name=28d09669 approach=7eb4eab2 purpose=5aab9745 description=c08fc206 out_of_scope=a8eb20c4 measures_of_success=29c8120d milestones=90f978b2 parameters=903ea500 inputs=cc43840a outputs=cf4e4499 effects=903ea500 usage_notes=4ecb77dc application_question=46831bd4 problem_ids=63e466e2 ideal_ids=d5456260 metric_ids=77d759bb implementations=1f4b9c8f interface_name=632df56e selected=1f4b9c8f authoritative_metric_id=77d759bb milestones_sentence=07b6b8bd -->
 
 > Chosen now: [Formed Prompt](#group-overlapping-topic-cardsformed_prompt) (it is the one selected and the metric determines it best, 7 of 7 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Group overlapping topic cards
 
@@ -123,7 +121,7 @@
 
 **Purpose:** Decide which topic cards of a candidate cluster describe one concept, so they can be merged into one card.
 
-**Description:** A prompt solution that specializes the core. The cards are given as numbered lines; the model supplies the groups with its own certainty; the code checks that every card is in exactly one group and merges each group, and keeps the cluster unchanged when the reply is unreadable or invalid.
+**Description:** A prompt solution that uses the core. The cards are given as numbered lines; the model supplies the groups with its own certainty; the code checks that every card is in exactly one group and merges each group, and keeps the cluster unchanged when the reply is unreadable or invalid.
 
 **Out of scope:** Finding the candidate clusters (keyword overlap does that) and merging the cards of a group (the merge helper does that).
 
@@ -166,11 +164,9 @@
 
 **Authoritative metric id:** [metric-group-overlap](#metric-for-group-overlapping-topic-cards) (Overlapping cards are grouped)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
 
 ## Implementations
 

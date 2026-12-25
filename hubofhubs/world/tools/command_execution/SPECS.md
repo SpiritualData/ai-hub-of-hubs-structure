@@ -8,7 +8,7 @@
 
 ### run-commands-safely
 
-<!-- esoi-base: name=8b241171 approach=d7bbcd0e purpose=6d96ae57 description=e169ee67 out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=fc68dddd inputs=ad6bdae5 outputs=a289c3bf effects=e772dc3b usage_notes=0513dd14 application_question=40025caa problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=9c75ffc8 interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
+<!-- esoi-base: name=8b241171 approach=d7bbcd0e purpose=6d96ae57 description=e169ee67 out_of_scope=51be9739 measures_of_success=44ea9246 milestones=fcdeac93 knowledge=116a3ba9 tags=611b99f6 parameters=fc68dddd inputs=ad6bdae5 outputs=a289c3bf effects=e772dc3b usage_notes=0513dd14 application_question=40025caa operator=48e67b31 problem_ids=21796039 ideal_ids=38294d4e metric_ids=9eae6844 implementations=9c75ffc8 interface_name=2890655f selected=57cc0cb6 authoritative_metric_id=9eae6844 milestones_sentence=da080d5a -->
 
 > Chosen now: [Bubblewrap Wrapper](#run-commands-safelybubblewrap_wrapper) (it is the one selected and the metric determines it best, 11 of 11 cases).
 
@@ -51,6 +51,8 @@
 **Usage notes:** Call hubofhubs.run("run-commands-safely", {"command": ..., "working_dir": ...}). A harness with its own loop passes the session's scratch folder so files written by one command are there for the next.
 
 **Application question:** What command should run, in what folder, and for how long at most?
+
+**Operator:** sandbox (automation, required)
 
 **Problem ids:**
 - [hprob-run-changes-what-it-should-not](../SPECS.md#hprob-run-changes-what-it-should-not) (A run changes what it should not or leaks a secret into a prompt)

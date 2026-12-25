@@ -72,11 +72,9 @@
 
 ### replan-the-pieces-that-did-not-deliver
 
-<!-- esoi-base: name=ea93315d approach=7b02f080 purpose=74854f18 description=a2b0d3be out_of_scope=a4b4f47f measures_of_success=83e406c8 milestones=3fc8cc22 parameters=903ea500 inputs=3bb2142f outputs=12cc77ad effects=a05c2e34 usage_notes=a3ecbd0f application_question=800ba7c0 problem_ids=f99a83e7 ideal_ids=a53a5712 metric_ids=d46bf08b implementations=be5e189c interface_name=3055a89c selected=be5e189c authoritative_metric_id=d46bf08b milestones_sentence=ee2425ad specializes=52ff1c49 -->
+<!-- esoi-base: name=ea93315d approach=7b02f080 purpose=74854f18 description=9b20bb92 out_of_scope=a4b4f47f measures_of_success=83e406c8 milestones=3fc8cc22 parameters=903ea500 inputs=3bb2142f outputs=12cc77ad effects=a05c2e34 usage_notes=a3ecbd0f application_question=800ba7c0 problem_ids=f99a83e7 ideal_ids=a53a5712 metric_ids=d46bf08b implementations=be5e189c interface_name=3055a89c selected=be5e189c authoritative_metric_id=d46bf08b milestones_sentence=ee2425ad -->
 
 > Chosen now: [Plan Again What Failed](#replan-the-pieces-that-did-not-deliverplan_again_what_failed) (it is the one selected).
-
-> Inherited, and not written here: knowledge from plan-a-request-into-pieces.
 
 **Name:** Replan the pieces that did not deliver
 
@@ -84,7 +82,7 @@
 
 **Purpose:** Turn an attempt that fell short into a new plan for what is left, without redoing what worked.
 
-**Description:** A specialization of Plan a request into pieces for the second and later attempts at one request: it takes the last attempt's results, the pieces that delivered but fell short of their own solution's target and the reason the goal was unmet, names the pieces that did not deliver, and gives the Planner that list as what is unmet. A piece that met its sub-goal is not planned again. It decides nothing about whether to try again (the budget and the checks of the flow do) and it plans nothing itself: the pieces come from the Planner.
+**Description:** Uses Plan a request into pieces for the second and later attempts at one request: it takes the last attempt's results, the pieces that delivered but fell short of their own solution's target and the reason the goal was unmet, names the pieces that did not deliver, and gives the Planner that list as what is unmet. A piece that met its sub-goal is not planned again. It decides nothing about whether to try again (the budget and the checks of the flow do) and it plans nothing itself: the pieces come from the Planner.
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 
@@ -132,11 +130,9 @@
 
 **Authoritative metric id:** [metric-replan-failed-pieces](#metric-for-replan-the-pieces-that-did-not-deliver)
 
-**Specializes:** plan-a-request-into-pieces
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags, Specializes.
 
 ## Implementations
 

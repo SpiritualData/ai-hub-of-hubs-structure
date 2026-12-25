@@ -127,11 +127,9 @@
 
 ### write-search-queries-for-a-task
 
-<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=9239dcc2 out_of_scope=c2ea4555 measures_of_success=1b72e8ce milestones=580933c5 parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 specializes=2b58f6fd -->
+<!-- esoi-base: name=db6141b7 approach=4c7a4d44 purpose=a3000195 description=dcaf4c6f out_of_scope=c2ea4555 measures_of_success=1b72e8ce milestones=580933c5 knowledge=2f0648ca parameters=903ea500 inputs=be191575 outputs=738d1973 effects=903ea500 usage_notes=170bc29b application_question=f7e7d00f problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=ee4f2c05 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=934ec7d0 -->
 
 > Chosen now: [Formed Prompt](#write-search-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Write search queries for a task
 
@@ -139,7 +137,7 @@
 
 **Purpose:** Turn a task into a few short, different search queries, so a search by meaning reaches context the task's own words would miss.
 
-**Description:** A prompt solution that specializes the core. The vector assembler searches each query in parallel with the task text; a reply that is not the standard shape gives no queries, and the task text alone is searched.
+**Description:** A prompt solution that uses the core. The vector assembler searches each query in parallel with the task text; a reply that is not the standard shape gives no queries, and the task text alone is searched.
 
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
@@ -148,6 +146,11 @@
 **Milestones:**
 - queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
   - **Sentence:** The queries are read from a prompt formed from this record and searched in parallel (metric-context-prompts).
+
+**Knowledge:**
+- Vary the angle: besides other words for what the task asks, name the kind of document or section that would hold the answer. *(lesson; result:context_prompts real run@2026-12-21: the formed prompt's queries reworded the task three times and missed the card that held the answer (VEC-012, VEC-001))* [context: slot:queries] <!-- k-search-queries-angle -->
+- standard *(evidence; form_choice.choose_form on standard 1.000 at 217 tokens, compact 1.000 at 185 tokens on 47 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-search-queries-form -->
+- No difference between the forms was found (standard 1.000 at 217 tokens, compact 1.000 at 185 tokens on 47 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-search-queries-form-why -->
 
 **Parameters:** None.
 
@@ -184,19 +187,15 @@
 
 **Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ### write-keyword-queries-for-a-task
 
-<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=2a64eb31 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 specializes=2b58f6fd -->
+<!-- esoi-base: name=1c4d6206 approach=0bba5bb5 purpose=0ac305eb description=eeb671c5 out_of_scope=4112900d measures_of_success=14ecdd46 milestones=f87ace9f knowledge=94564733 parameters=903ea500 inputs=bfbce909 outputs=cb35fa2d effects=903ea500 usage_notes=703d1a6e application_question=6c871343 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=63b64c9a selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=f0236034 -->
 
 > Chosen now: [Formed Prompt](#write-keyword-queries-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Write keyword queries for a task
 
@@ -204,7 +203,7 @@
 
 **Purpose:** Turn a task into a few keyword or phrase queries, so a full-text search finds the files that hold the exact words the task needs.
 
-**Description:** A prompt solution that specializes the core, beside Write search queries for a task: the same slots, asked for words that occur in files rather than for meaning, so the meaning lessons of that solution (name the kind of document that would hold the answer) do not reach it. The BM25 content store searches each query in parallel.
+**Description:** A prompt solution that uses the core, beside Write search queries for a task: the same slots, asked for words that occur in files rather than for meaning, so the meaning lessons of that solution (name the kind of document that would hold the answer) do not reach it. The BM25 content store searches each query in parallel.
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
 
@@ -213,6 +212,10 @@
 **Milestones:**
 - keyword-queries-formed-from-the-record [metric=metric-context-prompts@tier-2]
   - **Sentence:** The keyword queries are read from a prompt formed from this record and searched in parallel (metric-context-prompts).
+
+**Knowledge:**
+- standard *(evidence; form_choice.choose_form on standard 0.979 at 193 tokens, compact 0.948 at 166 tokens on 48 cases x 2 runs; chance of a difference this large 0.50)* [context: parameter:form] <!-- k-keyword-queries-form -->
+- No difference between the forms was found (standard 0.979 at 193 tokens, compact 0.948 at 166 tokens on 48 cases x 2 runs; chance of a difference this large 0.50); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-keyword-queries-form-why -->
 
 **Parameters:** None.
 
@@ -249,19 +252,15 @@
 
 **Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ### choose-relevant-candidates-for-a-task
 
-<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=fc8c15fe out_of_scope=919fd2ab measures_of_success=fc03b8eb milestones=360be80f parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc specializes=2b58f6fd -->
+<!-- esoi-base: name=5d4528dc approach=1665a086 purpose=87325f96 description=7b0304bd out_of_scope=919fd2ab measures_of_success=fc03b8eb milestones=360be80f knowledge=668b1cd3 parameters=903ea500 inputs=fd6f2a87 outputs=9c98b089 effects=903ea500 usage_notes=af67d829 application_question=bacb0a96 problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=e2476812 selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=eea0fedc -->
 
 > Chosen now: [Formed Prompt](#choose-relevant-candidates-for-a-taskformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Choose relevant candidates for a task
 
@@ -269,7 +268,7 @@
 
 **Purpose:** Keep only the candidate context items that genuinely bear on a task, so irrelevant hits never reach the context view.
 
-**Description:** A prompt solution that specializes the core. Numbers outside the candidates are ignored; an empty list keeps none; a reply that is not the standard shape keeps every candidate (best effort, never memoized).
+**Description:** A prompt solution that uses the core. Numbers outside the candidates are ignored; an empty list keeps none; a reply that is not the standard shape keeps every candidate (best effort, never memoized).
 
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
@@ -278,6 +277,10 @@
 **Milestones:**
 - candidates-chosen-from-the-record [metric=metric-context-prompts@tier-2]
   - **Sentence:** The kept candidates are read from a prompt formed from this record (metric-context-prompts).
+
+**Knowledge:**
+- standard *(evidence; form_choice.choose_form on standard 0.938 at 703 tokens, compact 0.938 at 680 tokens on 16 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-choose-candidates-form -->
+- No difference between the forms was found (standard 0.938 at 703 tokens, compact 0.938 at 680 tokens on 16 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-choose-candidates-form-why -->
 
 **Parameters:** None.
 
@@ -314,19 +317,15 @@
 
 **Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ### describe-what-a-task-touches
 
-<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=648d0191 out_of_scope=9d74303b measures_of_success=fe7f4ecc milestones=5e661c4f parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 specializes=2b58f6fd -->
+<!-- esoi-base: name=5236a11b approach=b17b404e purpose=45c49da3 description=b9719097 out_of_scope=9d74303b measures_of_success=fe7f4ecc milestones=5e661c4f knowledge=6d5248b7 parameters=903ea500 inputs=f2533955 outputs=91457a7a effects=903ea500 usage_notes=4e19ef0e application_question=62811bff problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=54ef504f selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=9fe10d65 -->
 
 > Chosen now: [Formed Prompt](#describe-what-a-task-touchesformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Describe what a task touches
 
@@ -334,7 +333,7 @@
 
 **Purpose:** Write one short sentence saying what a finished task did and which region it touched, so the association recorded for it is found by meaning later.
 
-**Description:** A prompt solution that specializes the core. The sentence is embedded in place of the task and region text; an empty or unreadable reply keeps the structural description.
+**Description:** A prompt solution that uses the core. The sentence is embedded in place of the task and region text; an empty or unreadable reply keeps the structural description.
 
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
@@ -343,6 +342,10 @@
 **Milestones:**
 - description-formed-from-the-record [metric=metric-context-prompts@tier-2]
   - **Sentence:** The association sentence is read from a prompt formed from this record (metric-context-prompts).
+
+**Knowledge:**
+- standard *(evidence; form_choice.choose_form on standard 1.000 at 220 tokens, compact 1.000 at 184 tokens on 8 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-describe-task-form -->
+- No difference between the forms was found (standard 1.000 at 220 tokens, compact 1.000 at 184 tokens on 8 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-describe-task-form-why -->
 
 **Parameters:** None.
 
@@ -379,19 +382,15 @@
 
 **Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ### find-what-records-say-about-a-need
 
-<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=ed5cdb53 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 specializes=2b58f6fd -->
+<!-- esoi-base: name=30df78ce approach=e5184da4 purpose=d05f6967 description=fab78619 out_of_scope=9f42f1ea measures_of_success=a9085b32 milestones=cf287da0 knowledge=5ec52501 parameters=903ea500 inputs=9e7a245d outputs=0019ca17 effects=903ea500 usage_notes=3aec87dd application_question=0213b0de problem_ids=cbf4c59a ideal_ids=5f1256b2 metric_ids=1423f05f implementations=1f4b9c8f interface_name=b585bf9d selected=1f4b9c8f authoritative_metric_id=1423f05f milestones_sentence=73d49fc9 -->
 
 > Chosen now: [Formed Prompt](#find-what-records-say-about-a-needformed_prompt) (it is the one selected and the metric determines it best, 30 of 30 cases).
-
-> Inherited, and not written here: knowledge from form-a-prompt-from-its-solution.
 
 **Name:** Find what records say about a need
 
@@ -399,7 +398,7 @@
 
 **Purpose:** Read one group of a person's records for one need and report only what bears on it, with the record ids each finding rests on, so a large body reaches a prompt as a few cited lines.
 
-**Description:** A prompt solution that specializes the core. Digest by need calls it once per window of one group; code keeps only ids that were in the window, clips each finding and quote, and merges groups in a stable order.
+**Description:** A prompt solution that uses the core. Digest by need calls it once per window of one group; code keeps only ids that were in the window, clips each finding and quote, and merges groups in a stable order.
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
 
@@ -408,6 +407,13 @@
 **Milestones:**
 - findings-formed-from-the-record [metric=metric-context-prompts@tier-2]
   - **Sentence:** The findings are read from a prompt formed from this record and keep only ids shown in the window (metric-context-prompts).
+
+**Knowledge:**
+- Use only source ids shown in this group, exactly as written; never invent one, and every finding cites at least one. *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-ids -->
+- Report what the person wrote or did: no advice, no inference about their character, and nothing that is not in the records. *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-report-only -->
+- When you write in English, use American spelling (for example practice, color, organize). *(lesson; the hand-written prompt it replaced (wave 4 migration, 2026-12-21))* [context: slot:findings] <!-- k-find-need-us-spelling -->
+- standard *(evidence; form_choice.choose_form on standard 0.833 at 4713 tokens, compact 0.833 at 4645 tokens on 3 cases x 2 runs; chance of a difference this large 1.00)* [context: parameter:form] <!-- k-find-need-form -->
+- No difference between the forms was found (standard 0.833 at 4713 tokens, compact 0.833 at 4645 tokens on 3 cases x 2 runs; chance of a difference this large 1.00); the standard form is kept because it is the default, not because its context was shown to help. *(lesson; the same measurement (2026-12-21))* [context: parameter:form-why] <!-- k-find-need-form-why -->
 
 **Parameters:** None.
 
@@ -449,11 +455,9 @@
 
 **Authoritative metric id:** [metric-context-prompts](#metric-for-write-search-queries-for-a-task) (Context prompts read the same)
 
-**Specializes:** form-a-prompt-from-its-solution
-
 > Edge fields (optional): under an item of Metric ids (limitations) or Ideal ids (limitations) or Milestones (sentence, end condition) write a nested bullet such as `  - **Limitations:** text`.
 
-> Not filled in (add a line such as `**Knowledge:** text` to fill one): Knowledge, Tags.
+> Not filled in (add a line such as `**Tags:** text` to fill one): Tags, Specializes.
 
 ## Implementations
 

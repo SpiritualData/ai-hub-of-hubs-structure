@@ -204,7 +204,7 @@
 
 ### start-standing-work-when-due
 
-<!-- esoi-base: name=cb3ebf22 approach=e52c06ce purpose=bfc7d296 description=b72aee90 out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=fbe3843d knowledge=2b62c76b parameters=d3e38c71 inputs=91592d4d outputs=3229628f effects=28497c56 usage_notes=d0e19b86 application_question=3cb0a550 problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 milestones_sentence=e36ec83a -->
+<!-- esoi-base: name=cb3ebf22 approach=e52c06ce purpose=bfc7d296 description=b72aee90 out_of_scope=b27e3859 measures_of_success=bfc7d296 milestones=fbe3843d knowledge=2b62c76b parameters=d3e38c71 inputs=91592d4d outputs=3229628f effects=28497c56 usage_notes=d0e19b86 application_question=3cb0a550 operator=6ca025f8 problem_ids=1252ea5f ideal_ids=3333df14 metric_ids=72249bfa implementations=f0a2e771 interface_name=bc82f7f1 selected=c3c2249a authoritative_metric_id=546056f0 milestones_sentence=e36ec83a -->
 
 > Chosen now: [Calendar Periods and Events](#start-standing-work-when-duecalendar_and_events) (it is the one selected and the metric determines it best, 43 of 43 cases).
 
@@ -243,6 +243,8 @@
 **Usage notes:** `hubofhubs.run("start-standing-work-when-due", {"schedules": [...], "now": "2026-07-12T09:00:00Z"})` returns the due triggers; docs/how-to/build-an-autopilot-on-the-hub.md builds a whole autopilot on it. In a person's words it is asked for as: do it without being asked, remind me when it is due, run it on a schedule, check back later, keep a long-running job going in the background.
 
 **Application question:** What should your system start by itself, and when?
+
+**Operator:** scheduler (automation)
 
 **Problem ids:**
 - [hprob-system-waits-to-be-asked](#hprob-system-waits-to-be-asked) (The system only reacts)

@@ -257,6 +257,8 @@ items, repeats_left_out, tokens_and_tier, call_reason = watch_the_structure(stru
 
 **Out of scope:** Doing the work (the flow does that) and deciding whether it may be done unasked (Judgment Calls and the Nervous System do that).
 
+**Normally carried out by:** scheduler (automation)
+
 - **Problems:**
   - **[The system only reacts](proactivity/SPECS.md#hprob-system-waits-to-be-asked):** An AI that acts only when asked misses the standing work (a daily review, a weekly report) and the moment something changed, so people must remember to ask.
   - **[Recurring work falls on days and times](proactivity/SPECS.md#hprob-recurring-work-has-days-and-times):** Standing work for a person often falls on certain days of the week and a time of day in that person's own time zone (a review on weekday mornings, a report on Friday afternoons), and a late start is still worth doing for a while but not forever. A fixed interval or a calendar period cannot say that: 'every 24 hours' drifts off the time of day, and 'once a day' does not know weekends or whether the moment has come yet.

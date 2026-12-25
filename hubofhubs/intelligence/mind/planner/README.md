@@ -49,8 +49,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Deciding whether another attempt is worth making, setting the target of the request, and doing a piece.
 
-**Inherited:** knowledge from plan-a-request-into-pieces
-
 - **Problems:**
   - **[A retry forgets what already worked](../SPECS.md#hprob-a-retry-forgets-what-already-worked):** After an attempt that fell short, a plan is made again for the whole request, so work that succeeded is done twice or the failure is not told to the Planner.
 - **Ideals:**

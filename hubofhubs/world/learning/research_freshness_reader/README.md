@@ -14,6 +14,8 @@ Part of [Keep recommendations current](../README.md)
 
 **Out of scope:** Deciding which areas to research again (Learning does that) and doing the research.
 
+**Normally carried out by:** registry scan (automation)
+
 - **Problems:**
   - **[Picks go out of date](../../../SPECS.md#hp3):** A part that was best a few months ago can be overtaken by a newer one, and without a fresh comparison the team using it often does not notice.
   - **[Research dates read by hand](SPECS.md#hprob-research-dates-are-read-by-hand):** How old each area's research is has to be worked out by hand, so stale recommendations go unnoticed.

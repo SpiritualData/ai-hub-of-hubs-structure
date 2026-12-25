@@ -54,8 +54,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Searching (the vector store does that) and deciding which hits are kept (Choose relevant candidates for a task and the confidence gate do that).
 
-**Inherited:** knowledge from form-a-prompt-from-its-solution
-
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -91,8 +89,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Application question:** Which keyword or phrase queries would a full-text search over source files need to find the files relevant to this task?
 
 **Out of scope:** Indexing and searching files (the BM25 content store does that).
-
-**Inherited:** knowledge from form-a-prompt-from-its-solution
 
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
@@ -130,8 +126,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Finding the candidates (the searches do that) and the similarity floor (the confidence gate does that).
 
-**Inherited:** knowledge from form-a-prompt-from-its-solution
-
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -168,8 +162,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 
 **Out of scope:** Recording the association (the vector assembler's record does that).
 
-**Inherited:** knowledge from form-a-prompt-from-its-solution
-
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
   - **[Prompts written by hand at each call site](../../../world/model_plumbing/SPECS.md#hprob-prompts-written-by-hand):** When each call site writes its own prompt text, the same parts (the question, what each value means, how sure the model is, the reply shape) are written again in each, in different words, and none of them can be rated or improved with the others.
@@ -205,8 +197,6 @@ Result is the share of the metric's cases an implementation passes (its balanced
 **Application question:** What in this group of records bears on the need?
 
 **Out of scope:** Cutting the records into windows, caching digests and merging the findings of groups (Digest by need does that in code).
-
-**Inherited:** knowledge from form-a-prompt-from-its-solution
 
 - **Problems:**
   - **[Context too broad or missing](../SPECS.md#hprob-context-too-broad-or-missing):** A task is shown too much of a codebase, the wrong part of it, or context it never needed, so the model pays for noise or misses the file that matters.
