@@ -407,3 +407,23 @@ def test_a_date_of_another_matter_is_not_this_ones():
     risk = lambda words, say: {"at_risk": [{"from": words, "say": say}]}
     assert unheld_risks(risk("The deadline moved from 7 Feb to 26 Jan", "The deadline is now 26 Jan, so the 3 January goals must hold."), material)
     assert unheld_risks(risk("sharp pain in my knee, no running for 10 days", "Your knee pain on 22 December means no running for 10 days."), material) == []
+
+
+def test_a_passed_limit_is_told_when_the_reply_leaves_it_out():
+    from hubofhubs.intelligence.mind.response_writer.short_reply import passed_caps, with_passed_caps
+    material = "Budget cap is 2,000 USD.\nExpenses: 7 entries; totals over all entries: Amount USD 2340\nFood cap is 300 USD.\nFood: Amount USD 120"
+    over = {"cap": "Budget cap is 2,000 USD", "used": "totals over all entries: Amount USD 2340", "say": "You spent 2,340 USD against a cap of 2,000 USD."}
+    under = {"cap": "Food cap is 300 USD", "used": "Amount USD 120", "say": "Food is at 120 of 300 USD."}
+    invented = {"cap": "Travel cap is 500 USD", "used": "Amount USD 900", "say": "Travel is at 900 of 500 USD."}
+    passed = passed_caps(lambda prompt: json.dumps({"caps": [over, under, invented]}), message="am I behind?", material=material)
+    assert passed == [over["say"]]
+    assert with_passed_caps("Yes.\n\nDeal with the leak first.\n\n- Call Ana.", passed).endswith(f"- Call Ana.\n- {over['say']}")
+    assert with_passed_caps("Yes, you spent 2340 USD of 2000.", passed) == "Yes, you spent 2340 USD of 2000."
+    assert passed_caps(lambda prompt: "no JSON", message="", material=material) == []
+
+
+def test_the_opening_of_a_reply_on_what_is_behind_names_no_matter():
+    raw = {"enough": True, "at_risk": [], "verdict": "Yes, on a few things."}
+    assert broken_form(json.dumps(raw), "behind") == []
+    assert broken_form(json.dumps({**raw, "verdict": "Yes, you are behind on the pace of the run and the language quest has no entry since Monday"}), "behind")
+    assert broken_form(json.dumps({**raw, "verdict": "No, 3 goals are open."}), "behind")

@@ -3,17 +3,20 @@
 The path of the request (``request_router``) is judged once. ``no_action`` gets one writing call. A turn that only reads gets the reads chosen beside the path call
 (``focus_context.choose_reads``), made by the consumer, and one writing call over them. The writer reports, in a structured line of its own, that the material does not answer
 the request and what is missing; the consumer's full flow then takes the turn with the reads kept. Nothing is read from the words of the message or of the reply."""
+import contextvars
 import json
 import logging
 import re
 from dataclasses import dataclass
 from datetime import datetime
+from functools import partial
 from typing import Any, Callable, Dict, List, Optional
 
 from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END, times_elsewhere
 from hubofhubs.intelligence.mind.response_writer.reply_from_reads import reply_from_reads
 from hubofhubs.intelligence.mind.response_writer.second_reading import faults_in, plain_words, stands_in, step_not_theirs
 from hubofhubs.world.model_plumbing.model import STEP_REPLY, answer_with_reasoning
+from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
 log = logging.getLogger("hubofhubs.short_reply")
 NO_ACTION = "no_action"
@@ -87,7 +90,7 @@ be with>"} Nothing about their quests, goals, plans or records, no advice on the
     "going": """{"enough": true, """ + LIMITS + """, "aim": "<a private note: what their goal or outcome asks for, whole, with its amount and how often: 20 minutes on 5 days a week>", "measure": "<a private note: how much and how often the practice asked about is to be done, as the quest writes it, in figures ('20 minutes, 5 days a week'); "" when it writes none>", "counted": "<a private note, copied word for word: the line of the practice asked about that says how often lately, counted by code, with the name of the habit or log it counts before it, for each has its own dates: one line, one habit or log; "" when there is none>", "counted_in": "<a private note: the name of that one habit or log, as it is written there>", "verdict": "<one short, whole sentence to them ('You are ... because ...'), the judgment alone, with no figure, no date and no word on what was or was not logged: on track or behind for what they aim at, and the one thing that decides it; never behind on a practice whose days in "counted" reach "measure">", "standing": "<two sentences at most, each short, no result set against another figure: first on how many of how many days they did it, the number as "counted" gives it, always said, with its dates and no other, under the name "counted" gives (five days a week is 5, never 7); that nothing is logged since the last one; and the newest measured result, when there is one>", "asked": "<one short sentence: what the quest asks for, the whole of "measure", its length or amount included, never said as the target of a goal that does not write it; "" when "measure" is empty>", "asks_if_it_works": "<a private note: the words of their message that ask whether something works, helps or pays off, copied; "" when they only ask how it is going>", "shows": "<when "asks_if_it_works" holds words, one sentence: that the log shows
 how often they did it, not whether they got better at it, and what someone who heard, taught, judged or measured them noted, by name; else "">", "action_from": "<a private note, copied word for word: the line of the material that says this is to be done or may be done>", "action": "<a private note: what "action_from" says and nothing it does not, the one next thing to do (when a limit stops the practice for now, what may still be done meanwhile; no one to ask, book or check with unless "action_from" says to), one verb, with the day it is done (today, tomorrow, a weekday), never the goal's own measure said again, which is what they already aim for>", "one_change": "<one sentence that begins 'What matters most now is' (in their language), with
 "action" alone, its day included, and the fact it answers, after 'because'; how long it holds is given as the last day ('until 3 March'), never as a count of days; a second action is left out>"}""",
-    "behind": """{"enough": true, "spent": "<a private note: each cap or budget the material holds, with what was spent of it as the totals give it; "" when it holds none>", "at_risk": [<two or three matters, the one to deal with first at the head, from as many different quests as have one: a cap or budget passed, a date that slipped, an injury or a block that stops the work, a practice below its measure> {"from": "<a private note, copied word for word: the fewest words of the material that show it, thirty at most, with the name, the dates and the figures; a goal's due day from that goal's own line, a last entry from the line counted by code>", "say": "<one short, whole sentence to them with what its own "from" holds and nothing else (no figure or date from elsewhere), the goal, log or person named as it is there; the first begins 'Deal with X first'; a day someone can come is not a day they are booked>"}], "verdict": "<one short honest sentence, read before the matters: on which of them they are behind (its day is past, or it is below its measure) and which are at risk; never that anything else is fine or on schedule, for nobody checked that>"}""",
+    "behind": """{"enough": true, "at_risk": [<two or three matters, the one to deal with first at the head, from as many different quests as have one: a cap or budget passed, a date that slipped, an injury or a block that stops the work, a practice below its measure> {"from": "<a private note, copied word for word: the fewest words of the material that show it, thirty at most, with the name, the dates and the figures; a goal's due day from that goal's own line, a last entry from the line counted by code>", "say": "<one short, whole sentence to them with what its own "from" holds and nothing else (no figure or date from elsewhere), the goal, log or person named as it is there; the first begins 'Deal with X first'; a day someone can come is not a day they are booked>"}], "verdict": "<yes or no, honestly, in at most eight words, as 'Yes, on a few things.' or 'Not yet, but some things are at risk.' The matters say which, so it names none of them and holds no figure>"}""",
     "upset": """{"enough": true, """ + LIMITS + """, "verdict": "<one plain sentence that you see how hard this is, about what they told you; no advice, no pep talk, no exclamation mark>", "standing": "<two or three sentences: the reason in their
 records for what they are upset about (what happened, who told them what and until when), and that what they missed was therefore within the plan, when it was; then the date it is all for as it stands now and, when
 it moved, the date it moved from, with no count of days or weeks>", "one_change": "<one sentence: one small step those facts allow. Never something the reason above forbids, and nothing about changing or closing the quest>"}""",
@@ -98,7 +101,8 @@ words are the yes or no. When they tell of a symptom that could be an injury or 
 #: A figure that stands alone (54:10, 14 January), not one inside a name (B1, sub-50, 10K).
 STATED_FIGURE = re.compile(r"(?<![\w\-:.])\d+(?![\dA-Za-z])(?:\W+[^\W\d]+)?")       # with the word after it: "2 of", "5 days"
 #: Per kind: the fields that hold no figure, and the most sentences a field may have. Checked by code; a reply that breaks one is written once more, so only that reply is slower.
-NO_FIGURE = {"going": ("verdict",)}
+NO_FIGURE = {"going": ("verdict",), "behind": ("verdict",)}
+MOST_WORDS = {"behind": {"verdict": 12}}      # an opening with room for a matter told one that nothing it was copied from held
 MOST_SENTENCES = {"going": {"verdict": 1, "standing": 2, "asked": 1, "one_change": 1}, "behind": {"verdict": 1}, "upset": {"verdict": 1, "standing": 3, "one_change": 1}, "try": {"one_change": 3, "why": 2}}
 WRITE_AGAIN = "\n\nYou wrote this:\n{raw}\n\nThis is wrong with it: {broken}. Write the whole output again in the same form, with that put right and everything else kept. The person never saw the first one: do not mention it."
 UNREADABLE = "an unreadable reply"
@@ -295,6 +299,49 @@ def figures_beside(quoted: Any, material: str) -> set:
     return {figure for line in str(material or "").split("\n") if any(c in plain_words(line) for c in clauses) for figure in bare_figures(line)}
 
 
+#: Asked beside the writing of a reply on what is behind: a writer choosing among many matters passed over a budget that was already overspent in two of three replies.
+CAPS_PROMPT = """What is recorded of a person's goals and projects:
+
+{material}
+
+They asked: {message}
+
+List every limit on an amount that is set in it (a budget, a cap, a most they allow themselves), each with the total used of that same thing when the records give one. A deadline and a goal to reach are no limits.
+Reply with JSON only: {{"caps": [{{"cap": "<copied word for word: the words that set the limit, with its amount>", "used": "<copied word for word: the words that give the total of the same thing, with its amount; empty when none do>", "say": "<one short sentence to them, in the language they asked in: what is over its limit, with both amounts and their unit>"}}]}}. An empty list when no limit is set. Do not use em dashes."""
+
+
+def amount_of(words: Any) -> Optional[int]:
+    """The largest whole amount in ``words``."""
+    held = [int(figure) for figure in bare_figures(words) if figure]
+    return max(held) if held else None
+
+
+def passed_caps(check: Optional[Callable[[str], str]], *, message: str, material: str) -> List[str]:
+    """One sentence for each limit whose recorded total is above it. The model finds the two and copies them, code compares; nothing when it cannot be read."""
+    if check is None:
+        return []
+    try:
+        listed = json_of(re.sub(r"^```\w*\s*", "", str(check(CAPS_PROMPT.format(material=material, message=message)) or "").strip()))["caps"]
+        found = []
+        for held in listed:
+            limit, total = amount_of(held.get("cap")), amount_of(held.get("used"))
+            if limit and total and total > limit and copied(held["cap"], material) and copied(held["used"], material) and {str(limit), str(total)} <= bare_figures(held.get("say")):
+                found.append(str(held["say"]).strip())
+        return found
+    except Exception:  # noqa: BLE001 -- a matter found apart is an addition; the reply stands without it
+        log.warning("whether a limit is passed was not read", exc_info=True)
+        return []
+
+
+def with_passed_caps(text: str, passed: List[str]) -> str:
+    """``text`` with a listed matter for each passed limit it does not tell of (neither of its two amounts stands in it)."""
+    missing = [say for say in passed if not {f for f in bare_figures(say) if len(f) > 1} & bare_figures(text)]
+    if not missing or not text:
+        return text
+    listed = any(line.startswith("- ") for line in text.split("\n"))
+    return text + ("\n" if listed else "\n\n") + "\n".join(f"- {say}" for say in missing)
+
+
 def unheld_risks(head: Any, material: str) -> List[str]:
     """What of the listed matters the material does not hold: the words said to be copied, or a figure that no line they are copied from holds."""
     found: List[str] = []
@@ -373,6 +420,9 @@ def broken_form(raw: str, asks: str, opened: bool = False) -> List[str]:
         count = len(sentences(head.get(name)))
         if count > most:
             found.append(f'"{name}" has {count} sentences, at most {most}')
+    for name, most in MOST_WORDS.get(asks, {}).items():
+        if len(str(head.get(name) or "").split()) > most:
+            found.append(f'"{name}" is longer than its one short sentence and names what the matters say: yes or no, and no more')
     return found
 
 
@@ -437,6 +487,21 @@ def answer_from_material(provider: Any, *, message: str, material: str, rules: s
     ``opened``: see ``broken_form``. ``open_word``: their word that fits several things to do (the router's ``open``): only a question that names those is a reply, unless something said settles it.
     ``may_change``: a judgment made apart says the message is not answered by reading alone; the writer then names what is to be changed, and such an answer is not enough.
     ``all_read``: a read was already made for what an earlier writing missed. A provider failure is raised."""
+    asked = dict(message=message, material=material, rules=rules, model=model, today=today, conversation=conversation, path=path, asks=asks, all_read=all_read, check=check,
+                 open_word=open_word, opened=opened, may_change=may_change)
+    if asks != "behind" or check is None:
+        return written_from_material(provider, **asked)
+    with ScopedThreadPoolExecutor(max_workers=1) as pool:
+        passed = pool.submit(contextvars.copy_context().run, partial(passed_caps, check, message=message, material=material))
+        answer = written_from_material(provider, **asked)
+        if answer.enough:
+            answer.text = with_passed_caps(answer.text, passed.result())
+    return answer
+
+
+def written_from_material(provider: Any, *, message: str, material: str, rules: str, model: Optional[str], today: str, conversation: str = "",
+                         path: str = ACCOUNT_READ, asks: str = "", all_read: bool = False, check: Optional[Callable[[str], str]] = None, open_word: str = "", opened: bool = False, may_change: bool = False) -> MaterialAnswer:
+    """The writing itself (``answer_from_material``)."""
     before = str(conversation or "").strip()[-CONVERSATION_CHARS:]
     material = "\n\n".join(p for p in (str(material or "").strip(), clock_note(message, today)) if p)
     prompt = MATERIAL_PROMPT.format(material=f"{str(material).strip()}\n\n" if str(material or "").strip() else "", today=today,

@@ -7,6 +7,7 @@
 - The second reading no longer takes a shortened name for a fault, which cost a whole rewrite.
 - A refusal offers something that rests on a recorded fact, never the same untrue picture made another way.
 - A message that reports the change just made is not there is put right instead of being asked about.
+- A reply on what is behind opens with a plain yes or no that names nothing, and a budget or cap whose recorded total is above it is always told.
 - What is behind gives a range of days whole, and only figures of the record lines it is taken from.
 
 ## 0.7.27 (2026-12-24)
