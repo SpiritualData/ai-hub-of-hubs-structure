@@ -84,6 +84,12 @@ def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_
     assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
 
 
+def test_a_change_after_an_earlier_read_is_its_own_reply_and_is_not_judged():
+    model = Model(calls(("read_notes", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "settles": True})))
+    response, _ = run("Please add oil", model)
+    assert response.text == "Oil is on your list." and model.judged == []
+
+
 def test_a_change_their_words_forbid_is_not_made_and_what_was_read_is_not_shown_to_the_judge():
     model = Model(calls(("read_notes", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil"})), says("Nothing was added."), forbidden=(1,))
     response, shop = run("Read my notes. Do not add oil.", model)

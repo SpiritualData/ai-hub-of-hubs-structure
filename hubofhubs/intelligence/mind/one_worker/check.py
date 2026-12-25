@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
-from hubofhubs.body.hands.system_operations.words import Operation
+from hubofhubs.body.hands.system_operations.words import READS, Operation
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.response_quality.citations import dois_in, unlisted_dois
 from hubofhubs.intelligence.critical_thinking.response_quality.date_arithmetic import day_count_errors, event_offset_errors, right_weekdays
@@ -71,9 +71,10 @@ def sentences_of(text: str) -> List[str]:
 
 
 def has_nothing_to_judge(record: RequestRecord, sentences: Sequence[str], text: str) -> bool:
-    """A reply that only asks, or that is only what the receipts say."""
-    said = " ".join(r.said or r.why for r in record.receipts)
-    return all(s.endswith("?") for s in sentences) or (bool(said) and text.strip() == said.strip())
+    """A reply that only asks, or that is only what the receipts say: all of them, or those of the changes, whose reads before only found what to change."""
+    changes = [r for r in record.receipts if r.effect != READS]
+    said = (" ".join(r.said or r.why for r in receipts).strip() for receipts in (record.receipts, changes))
+    return all(s.endswith("?") for s in sentences) or (bool(text.strip()) and text.strip() in said)
 
 
 def judged(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str]) -> List[Finding]:
