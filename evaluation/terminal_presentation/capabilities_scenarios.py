@@ -16,7 +16,7 @@ in and out of helpers, a different presentation for each kind of update). Each c
 
 Limits, stated: the diff body and the plan are not part of the hub's event vocabulary yet (a step carries a label and a state, no diff text and no list of plan items), so they are not scored and
 the kind check reads the rows the hub does send; the marker is read from the screen's text, so colour and typeface differences are not seen (they are judged by the contrast check and layer 2);
-the thresholds are judgement fixed in advance with the weights (``[balance.terminal_presentation.check_weights]``), not fitted to any arm. Standard library and the hub only."""
+the thresholds are judgement fixed in advance with the weights (``[balance.terminal_presentation.own.check_weights]``), not fitted to any arm. Standard library and the hub only."""
 from __future__ import annotations
 
 import os

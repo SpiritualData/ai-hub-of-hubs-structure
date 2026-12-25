@@ -193,7 +193,7 @@ seconds_per_case = 30
 # The weight of each check inside a case, and why (integers; a case's share is the sum of the weights of its passed checks over the sum of those that applied). 3 where a miss loses
 # the person's work, hides a risk or repeats the problem the owner named (the same update shown twice); 2 where a miss makes the screen harder or slower to use; 1 where the bound
 # is a convention (repaint rate, first output). The control round trips weigh 2 each: a key that does nothing is as bad as a missing key, but each has its own scenario check.
-[balance.terminal_presentation.check_weights]
+[balance.terminal_presentation.own.check_weights]
 "each-update-once" = 3                      # X1, X13: the named problem hprob-the-same-update-is-shown-twice-while-the-ai-works
 "current-step-visible" = 3                  # X2: the first thing a person looks for while it works
 "stop-then-resume-keeps-work" = 3           # X4, X5, X21: losing finished work is the worst outcome

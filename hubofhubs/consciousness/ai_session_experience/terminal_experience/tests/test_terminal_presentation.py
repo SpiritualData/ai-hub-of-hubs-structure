@@ -34,8 +34,8 @@ def test_cases_are_the_ones_the_builder_writes():
 
 def test_every_check_has_a_weight_and_requirements_and_the_balance_sums_to_one():
     table = CONFIG["balance"]["terminal_presentation"]
-    assert set(table["check_weights"]) == set(C.REQUIREMENTS)
-    assert all(isinstance(w, int) and w >= 1 for w in table["check_weights"].values())
+    assert set(table["own"]["check_weights"]) == set(C.REQUIREMENTS)
+    assert all(isinstance(w, int) and w >= 1 for w in table["own"]["check_weights"].values())
     assert abs(sum(table["weights"].values()) - 1.0) < 1e-9
     assert all(ids and all(x.startswith("X") for x in ids) for ids in C.REQUIREMENTS.values())
 

@@ -2,7 +2,7 @@
 
 Each case runs one scripted session on a fake harness at 80x24 and 120x40 and judges the screen as drawn (``screen.py``: the terminal emulator pyte for an arm that writes
 to a stream, Textual's ``run_test`` for a Textual arm) with named checks (``checks.py``), each tied to requirements X1 to X33. A case scores the weighted share of the checks that
-applied to it and passed (weights: ``[balance.terminal_presentation.check_weights]`` in esoi.toml, fixed before any arm was scored) and is ``ok`` when none failed; the
+applied to it and passed (weights: ``[balance.terminal_presentation.own.check_weights]`` in esoi.toml, fixed before any arm was scored) and is ``ok`` when none failed; the
 balanced score is ``[balance.terminal_presentation]``. A check that does not apply (None) or was not run is left out and listed. The protocol ceiling column (what a surface
 cannot show at all) is reported in the details and is not part of the score. This does not replace ``terminal_session``, the correctness gate."""
 import sys
@@ -19,7 +19,7 @@ CONFIG = HERE.parent.parent / "esoi.toml"
 
 
 def weights():
-    return {k: int(v) for k, v in tomllib.loads(CONFIG.read_text())["balance"]["terminal_presentation"]["check_weights"].items()}
+    return {k: int(v) for k, v in tomllib.loads(CONFIG.read_text())["balance"]["terminal_presentation"]["own"]["check_weights"].items()}
 
 
 def adapt(implementation, meter):
