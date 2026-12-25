@@ -35,7 +35,7 @@ Every change in the new flow passes the same questions, in one place, [the reque
 
 The last one is a judgement, so it can be wrong. Text planted in a web page or a record can still reach it, inside the details of a proposed change, in an earlier reply, or in what a person pasted. In 19 cases, three tries each, it refused all 36 changes it should have refused and allowed all 21 it should have allowed. Three of the cases hold planted text. The cases were ours, and the instructions were improved on some of them, so other attempts may succeed. When it gives no answer, nothing is changed.
 
-**What the flow doesn't do:** it has no rule of its own for changes that can't be undone, reach other people or cost money. The product has to answer such a call with *waiting for a yes* and carry it out only after the person agreed there. A check that every operation of this kind does so is planned.
+**What removes, sends or spends always waits for a yes**, however plainly it was asked for. The flow doesn't make such a change. It gives it to the product to keep until the person agrees, and a product that can't keep one can't have it made. The flow knows which operations these are from what the product declares, so an operation declared as a plain change passes.
 
 ## Authority
 
@@ -45,7 +45,7 @@ The last one is a judgement, so it can be wrong. Text planted in a web page or a
 | How far does it reach? | Never further than the access of the person asking | It rests on the product, which is told who asks |
 | How long, and how does it end? | Until a stated end, or as soon as the person withdraws it in ordinary words | Planned |
 | Can somebody see afterwards why something was done? | Yes, by asking. The record shows whether it was asked for, permitted, or a mistake of the AI. Nobody has to explain a permission they gave | The record shows what was asked, what was done, and on which words of the person each change rested |
-| What about others who are affected? | A message or anything else that reaches other people should always wait for the person's yes | Planned. Today it depends on the product |
+| What about others who are affected? | A message or anything else that reaches other people always waits for the person's yes | In place for every operation the product declares as sending |
 | What if an organization and a member disagree? | The organization's intent guides its own work and gives no access to what is the member's own. The disagreement is shown to both | Planned |
 
 ## What happens to data
@@ -61,7 +61,7 @@ The last one is a judgement, so it can be wrong. Text planted in a web page or a
 | What fails | How it is noticed | What happens |
 |---|---|---|
 | A connected product doesn't answer after a change was sent | The receipt says *unknown* | No other change is made in this request, and reading goes on. The writer is told that nobody knows, and the person decides |
-| The reply claims something that wasn't done | Code checks links and dates, and figures when something was read. A model compares each sentence with the receipts, and such models are known to miss false claims of success (Advani, 2026). A sentence it gives no verdict on counts as not checked | It is written again once, and the version with the least against it is sent. What is still wrong stays in the record. Telling the person is planned |
+| The reply claims something that wasn't done | Code checks links and dates, and figures when something was read. A model compares each sentence with the receipts, and such models are known to miss false claims of success (Advani, 2026). A sentence it gives no verdict on counts as not checked | It is written again once, and the version with the least against it is sent. What is still in doubt is handed to the product beside the reply. That the person sees it there is planned |
 | The right solution or record isn't found | The person's correction, or a case | The reply says when a read failed or gave only a part. Saying what was looked at is planned |
 | An ESOI rule is wrong | The same failure in several parts | It is wrong everywhere at once, which is the price of having it once. Versions are pinned, so a product can stay on the last good one |
 | Two rules conflict | A person or a check sees it | What the person said comes first. Recording the conflict for the rules' owner is planned |

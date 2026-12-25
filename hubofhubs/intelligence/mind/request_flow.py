@@ -10,8 +10,8 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
-from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
-from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
+from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
+from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord
 
 STOPPED_BY_PERSON, OUT_OF_TIME, OUT_OF_ROUNDS = "stopped by the person", "out of time", "out of rounds"
 GO_ON = "go on with this request"
@@ -64,6 +64,12 @@ class Response:
     text: str
     record: RequestRecord
     stopped: str = ""
+
+    @property
+    def unsettled(self) -> Tuple[Finding, ...]:
+        """What the check still doubts in the reply that is sent, which a product shows beside it: nothing is written into a reply after it was checked."""
+        sent = self.record.reply()
+        return tuple(finding for finding in sent.findings if finding.about != FORM) if sent and self.text else ()
 
 
 class Host(Protocol):
@@ -183,10 +189,10 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
     if not_asked:
         return Receipt(step.operation, REFUSED, effect, why=not_asked, inputs=dict(step.inputs))
     act = system.carry_out
-    if record.asked.changes_wait and effect != READS:      # their standing permission: the system keeps the call for their yes
+    if effect in NEEDS_A_YES or (record.asked.changes_wait and effect != READS):      # it can't simply be taken back, or their standing permission is that changes wait
         act = getattr(system, "hold", None)
         if act is None:
-            return Receipt(step.operation, REFUSED, effect, why="their changes wait for a yes and this system can't keep one for it", inputs=dict(step.inputs))
+            return Receipt(step.operation, REFUSED, effect, why="this change waits for a yes and this system can't keep one for it", inputs=dict(step.inputs))
     try:
         receipt = act(step.operation, step.inputs, record.asked.person, record.asked.subject)
     except Exception as error:      # noqa: BLE001  the system promises a receipt; without one nobody knows what happened, and the reply has to say so

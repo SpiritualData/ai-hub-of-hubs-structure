@@ -9,6 +9,8 @@ from typing import Any, Mapping, Optional, Tuple
 #: What carrying out an operation does to the system or to the world, from the least to the most a person may want to be asked about.
 READS, ADDS, CHANGES, REMOVES, HANDS_ON, SENDS, SPENDS = "reads", "adds", "changes", "removes", "hands_on", "sends", "spends"
 EFFECTS = (READS, ADDS, CHANGES, REMOVES, HANDS_ON, SENDS, SPENDS)
+#: What can't simply be taken back, reaches other people or costs money: the system keeps such a change for the person's yes, however plainly it was asked for.
+NEEDS_A_YES = (REMOVES, SENDS, SPENDS)
 
 #: What became of one call. ``already_so``: it was asked for and was true before. ``waiting``: a person has to say yes first. ``handed_on``: another worker has it, and it is not finished.
 #: ``unknown``: a change was sent and nobody knows whether it happened, so it is neither reported as done nor sent again.

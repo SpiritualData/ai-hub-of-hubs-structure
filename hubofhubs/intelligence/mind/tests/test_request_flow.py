@@ -223,6 +223,27 @@ def test_a_system_that_cannot_keep_a_change_does_not_make_it_where_changes_wait(
     assert shop.calls == [] and "can't keep one" in wrote[0]
 
 
+def test_what_removes_sends_or_spends_waits_for_a_yes_however_plainly_it_was_asked_for():
+    remove = Decision((Step("remove_item", {"title": "Oil"}, "take oil off"),), settled=True)
+    held = []
+
+    class Holding(Shop):
+        def hold(self, name, inputs, person="", subject=""):
+            held.append(name)
+            return Receipt(name, "waiting", "removes", why="Take Oil off? Nothing changes until you say yes.")
+    response, shop, _ = run("Please take oil off!", [remove], shop=Holding())
+    assert shop.calls == [] and held == ["remove_item"] and response.text == "Take Oil off? Nothing changes until you say yes."
+    response, shop, wrote = run("Please take oil off!", [remove])      # a system that keeps nothing for a yes can't have it made
+    assert shop.calls == [] and "can't keep one" in wrote[0]
+
+
+def test_what_the_check_still_doubts_in_the_reply_that_is_sent_is_handed_out_beside_it():
+    fault, form = Finding("truth", "the record holds no such date", "in June"), Finding("form", "it is long")
+    response = run("when?", [], written=("in June", "in June"), findings=[(fault, form), (fault, form)])[0]
+    assert response.text == "in June" and response.unsettled == (fault,)
+    assert run("when?", [])[0].unsettled == ()
+
+
 def test_only_what_ends_only_talk_passes_while_they_talk_it_through_and_what_follows_it_is_made():
     release = Operation("back_to_doing", "Changes can be made again.", effect="changes", ends_only_talk=True)
 

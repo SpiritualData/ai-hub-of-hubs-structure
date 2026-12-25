@@ -15,7 +15,8 @@ class SystemOperating(typing.Protocol):
     check of its own and reads the answer from the receipt.
 
     A system that can keep a change for a person's yes also has ``hold``, with the arguments of ``carry_out``. It is called instead of ``carry_out`` for a change when the person's
-    standing permission is that changes wait. It answers ``waiting`` with nothing changed, or says why it can't; what already waits for a yes it may simply carry out.
+    standing permission is that changes wait, and always for one that removes, sends or spends (``NEEDS_A_YES``): a system without ``hold`` can't have those made for a request.
+    It answers ``waiting`` with nothing changed, or says why it can't. What already waits for a yes, or was given one, it may simply carry out.
 
     A system whose written texts have a standard also has ``standards(name, inputs)``: for each text the call writes, ``input``, ``text``, ``standard`` in
     words, and ``their_words_stand`` where a text found word for word in what the person said is taken as it is. The flow judges them in the same call that judges the asking, and refuses a text below its standard once, with the standard in the receipt."""

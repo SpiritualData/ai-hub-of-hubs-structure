@@ -34,10 +34,10 @@ This group puts the hub together, gives each part its role and checks that what 
 - **Result:** 68 of 68 tests, written by the author, with no rival. They show that it does what was intended.
 
 ### Verify system integrity
-- **Does:** checks that what the hub says about itself matches the record. That it also checks what the hub says it did is planned.
+- **Does:** checks that what the hub says about itself matches the record. What it says it did is checked too, when a request is answered: code tells whether each change that was made is told in the reply, and a model compares each sentence with the receipts.
 - **Should apply:** *Check the structure rules*, *Check result freshness*, *Verify dependent systems*. **Contains an ESOI job:** ESOI's measuring solutions, such as *Check answers against labels*.
 - **Closest work:** scoring an agent by the state it leaves behind and not by what it says (Yao et al., 2024). Language models are poor judges of whether an agent's report of success is true (Advani, 2026), so
-  code should compare the report with the record wherever it can (planned).
+  code compares wherever it can, and the model only what is left: whether a sentence claims a change that has no receipt.
 - **Result:** not measured. The audit runs as a test and no result is recorded.
 
 ### Define each part's role
@@ -132,7 +132,7 @@ This group understands a request, finds what bears on it, decides, acts through 
 - **Does:** reads what a person is working toward, and finds what the AI can do for it now.
 - **Should apply:** *Work toward the next milestone*, *Plan toward a milestone in periods*.
 - **Closest work:** goal reasoning, the study of agents that choose their own objectives (Aha, 2018). The hub is narrower on purpose: objectives come from the person's intent and it invents none. Narrow targets can crowd out what they don't mention (Ordóñez et al., 2009), so reaching a milestone never counts as success by itself. Agents drift from
-  their goals over long work (Arike et al., 2025), so the intent is to be read again at each step (planned).
+  their goals over long work (Arike et al., 2025), so every step of a request is given the person's own words again, beside what was found since.
 - **Result:** not measured as a whole.
 
 ### Signal risks before risky steps
