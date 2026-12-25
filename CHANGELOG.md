@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A reply written again because of a fault keeps the rest of what it said, above all its offers.
 - Measure solution applicability: a judge that answers with the hub's own JSON object alone, without the object of Apply philosophy around it, is read (7 of 20 live replies did, and two in a row failed the whole match).
 - A reply that says something cannot be done here is checked to offer something that can.
 - What cannot be done is said once, in one short sentence, and only what the offer needs is told from the record: no unasked advice, warning or figure.

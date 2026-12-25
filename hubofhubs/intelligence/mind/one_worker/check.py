@@ -149,5 +149,5 @@ def found_on(index: int, sentences: Sequence[str], verdict: Optional[Mapping[str
                 else Finding(TRUTH, f"This could not be checked against the record: {sentences[index]}", sentences[index])]
     if not verdict["fails"]:
         return []
-    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason.") if whole
+    return [Finding(REQUEST, "Part of what they asked is neither answered, done nor declined with a reason, or it declines and offers nothing that can be done here.") if whole
             else Finding(TRUTH, f"The record does not show this, or says otherwise: {sentences[index]}", sentences[index])]
