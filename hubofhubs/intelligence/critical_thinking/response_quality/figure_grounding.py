@@ -203,14 +203,15 @@ def worked_out(text: str, held: set, totals: Optional[set] = None) -> set:
     ("1,245 left of 2,000"). Arithmetic on stated, supported figures is checked here by doing it; a figure reached no such way stays unsupported."""
     stated = list(dict.fromkeys(figure_value(f) for f in figures_of(text)))
     known = [v for v in stated if v in held]
-    values = [n for n in (number_of(v) for v in known) if n is not None][:MAX_ADDENDS]
+    supported = [n for n in (number_of(v) for v in known) if n is not None]
+    values = supported[:MAX_ADDENDS]      # every sum of these is tried, which grows fast; a difference is of two only, so it is tried for all
     wanted = {v: number_of(v) for v in stated if v not in held and number_of(v) is not None}
     derived: set = set()
     sums = sums_of(values) | set(totals or ())      # of figures the reply states, or of figures one line of the evidence lists together
     for value, number in wanted.items():
         if round(number, 6) in sums:
             derived.add(value)
-    pool = values + [wanted[v] for v in derived]
+    pool = supported + [wanted[v] for v in derived]
     differences = {round(abs(a - b), 6) for a in pool for b in pool if a != b}
     for value, number in wanted.items():
         if value not in derived and round(number, 6) in differences:

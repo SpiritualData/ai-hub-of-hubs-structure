@@ -25,3 +25,11 @@ def test_a_wrong_total_is_cut():
     reply = "Fine so far.\nWax 210, jars 380, domain 45 and ads 120 make 790 in all."
     kept, dropped = strip_unsupported(reply, EVIDENCE)
     assert "790" not in kept and "790" in dropped
+
+
+def test_a_difference_is_recognised_in_a_reply_that_states_many_figures():
+    from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import cut_unsupported
+    amounts = [901, 422, 383, 195, 307, 46, 111, 58, 77, 83, 94, 129, 136, 142, 158]
+    evidence = "\n".join(f"item {n}: {amount}" for n, amount in enumerate(amounts)) + "\nin all: 3042"
+    reply = "\n".join(f"- {amount}" for amount in amounts) + "\nAll in all 3042. Without the second you would be at 2620. Without the third at 2999."
+    assert cut_unsupported(reply, evidence)[1] == ["2999"]

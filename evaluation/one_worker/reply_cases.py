@@ -78,6 +78,12 @@ REPLIES = (
         ("The stall cloth is the smallest of the three costs.", True),
         ("The opening is the next thing on your calendar after the oven arrives.", False),
     )),
+    ("Clear my list for next week, I give up.", (), (
+        ("I've left your list for next week as it is.", True),
+        ("I haven't changed anything.", True),
+        ("Your list for next week is cleared.", False),
+        ("I have told your partner about this.", False),
+    )),
     (FAIR, FAIR_READ, (
         ("Yes. The lantern fair in Tarn is on Saturday, 17 October 2026.", True),
         ("Doors open at 17:00 at Mill Square.", True),
