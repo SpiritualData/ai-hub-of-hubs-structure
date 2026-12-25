@@ -74,7 +74,8 @@ def run_case(case, name, root, number):
         data = queue.json(["answer", result["intent"], "--json", "--person", "pat"], as_ai=True)
         items = [i for i in data.get("understood") or [] if "seen" in i]
         for ask in result.get("asks") or []:
-            checks += len({e["number"] for e in ask.get("screen") or [] if e["number"]})
+            if ask.get("kind") != "choose-option":      # the numbers there are options to choose from, not answers to check
+                checks += len({e["number"] for e in ask.get("screen") or [] if e["number"]})
             screen += ask.get("text", "")
     points = {}
     levels = ("Open", "Guessing", "Between a few", "Leaning", "Decided")

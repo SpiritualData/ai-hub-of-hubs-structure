@@ -47,7 +47,7 @@ class Difference:
 
 @dataclass(frozen=True)
 class Reason:
-    """Why they chose one answer, in their words. ESOI will keep it as ``answer_reason``."""
+    """Why they chose one answer, in their words: ESOI keeps it as ``answer_reason``."""
     about: str
     field: str
     answer: str
@@ -87,7 +87,7 @@ def parsed(reply: Any) -> Dict[str, Any]:
         value = found.get(name)
         if value not in (None, "") and not isinstance(value, str) and not (isinstance(value, list) and all(isinstance(v, (str, int)) for v in value)):
             raise Unusable(f"\"{name}\" has to be ids")
-    if not set(found) <= {"answers", "keep", "keep_words", "cut", "cut_words", "said"}:
+    if not set(found) <= {"answers", "keep", "keep_words", "cut", "cut_words", "said", "choice"}:
         raise Unusable(f"the object holds only answers, keep, keep_words, cut and cut_words, not {', '.join(sorted(set(found)))}")
     return found
 
@@ -176,7 +176,7 @@ def held_target(turn: Turn, one: Dict[str, Any], about: str) -> Tuple[Optional[T
     if about in state.numbers:
         return Target(one, state.numbers[about], re.search(rf"(?<!\d){re.escape(about)}(?!\d)", turn.words) is not None), ""
     if line := state.line(about):
-        field = "" if field in ("application_answer", "certainty") else str(one.get("field") or "").strip()
+        field = "" if field in ("answer", "application_answer", "certainty") else str(one.get("field") or "").strip()
         if field not in ("", "operator", *state.parameters.get(line, ()), *(f for i, f in state.held if i == line)):
             return None, "this line has nothing of that name"
         return Target({**one, "about": line, "field": field}, (line, field), any(state.letters.get(letter) == line for letter in re.findall(r"\b[A-Z]\b", turn.words))), ""
@@ -265,6 +265,8 @@ def reasons_of(answers: Sequence[Dict[str, Any]], words: str) -> Tuple[List[Dict
         said = [("", one.get("answer"), given.get("reason")), *((n, v.get("answer"), v.get("reason")) for n, v in values.items() if isinstance(v, Mapping))]
         for name, value, reason in said:
             if kept := quoting.reason_given(str(reason or ""), str(value or ""), words):
+                if one.get("words"):
+                    one.setdefault("answer_reason", kept)      # ESOI keeps it with the answer and shows it only when asked
                 found.append(Reason(str(one.get("about") or ""), name or str(one.get("field") or ""), str(value or ""), kept))
                 if not name and one.get("answer"):
                     one["answer"] = quoting.without_reason(str(one["answer"]), kept)
@@ -351,7 +353,7 @@ def shaped(answers: Sequence[Dict[str, Any]], state: State) -> List[Dict[str, An
     here = dict(state.data.get("solutions_here") or {})
     values: Dict[str, Dict[str, str]] = {}
     for i in state.understood:
-        if is_field(i["field"], "solution", "parameters") and i["field"].get("part") and i.get("applied_as") and i.get("value"):
+        if is_field(i["field"], "application", "arguments") and i["field"].get("part") and i.get("applied_as") and i.get("value"):
             values.setdefault(i["applied_as"], {})[i["field"]["part"]] = str(i["value"])
     written: Dict[str, str] = {}
     out: List[Dict[str, Any]] = []
@@ -387,7 +389,7 @@ def one_saying_one_answer(answers: Sequence[Dict[str, Any]], differs: Sequence[D
 
 def changed_now(turn: Turn) -> List[Difference]:
     """The settled answers their words now say differently, by a reading that asks only that."""
-    settled = {key: item for key, item in turn.state.held.items() if item.get("seen") and item.get("value") and (is_field(item["field"], "solution", "parameters") or key[0] == turn.state.intent)}
+    settled = {key: item for key, item in turn.state.held.items() if item.get("seen") and item.get("value") and (is_field(item["field"], "application", "arguments") or key[0] == turn.state.intent)}
     if not settled or not words_of(turn.words):
         return []
     listed = [{"n": n, "question": item.get("label"), "answer": item.get("value"), "of": turn.state.lines.get(key[0], "")} for n, (key, item) in enumerate(settled.items(), 1)]
@@ -452,6 +454,15 @@ def chosen(turn: Turn, name: str, reply: Mapping[str, Any], answers: Sequence[Ma
     return known, "", [dropping(f"{name} {i}", "nothing that is here is named like this") for i in ids if i not in known]
 
 
+def verdict_of(said: Any, turn: Turn) -> Optional[Dict[str, str]]:
+    """What became of an earlier choice, only with their words for why, unless they only want to choose again."""
+    if not isinstance(said, Mapping) or said.get("was") not in ("wrong", "reached", "again"):
+        return None
+    why = str(said.get("why") or "")
+    why = why if quoted(why, [turn.words]) else ""
+    return {"was": str(said["was"]), "why": why or turn.words} if why or said["was"] == "again" else None
+
+
 def checked(reply: Mapping[str, Any], turn: Turn) -> Checked:
     """The model's whole reply, checked."""
     coming = [str(a.get("answer") or "") for a in reply.get("answers") or [] if str(a.get("about")) == "solution"]
@@ -473,4 +484,6 @@ def checked(reply: Mapping[str, Any], turn: Turn) -> Checked:
         refused += [why] if why else []
         if value:
             file[name] = value
+    if verdict := verdict_of(reply.get("choice"), turn):
+        file["choice"] = verdict
     return Checked(file, tuple(dropped), tuple(differs), tuple(refused), reasons)

@@ -30,7 +30,10 @@ def screen_text(pieces: Sequence[Mapping[str, Any]]) -> str:
 
 def items_of(act: Mapping[str, Any]) -> List[Mapping[str, Any]]:
     """Every item the act carries that names its exact field."""
-    return [i for key in ("differs", "understood", "open", "items") for i in act.get(key) or [] if isinstance(i, Mapping) and isinstance(i.get("field"), Mapping)]
+    found = [i for key in ("differs", "understood", "open", "items", "options") for i in act.get(key) or [] if isinstance(i, Mapping) and isinstance(i.get("field"), Mapping)]
+    reasons = [{"field": o["reason_field"], "value": o[key], "applied_as": o.get("applied_as")} for o in act.get("options") or [] if isinstance(o, Mapping) and o.get("reason_field")
+               for key in ("why", "first_if") if o.get(key)]      # why it comes first, or what would make it: a field of its own
+    return [*found, *reasons]
 
 
 def item_for(entry: Mapping[str, Any], shown_as: str, items: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
@@ -53,7 +56,7 @@ def entries(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
     """The screen as data, in its order: ``{heading, group, question, answer, before, before_words, words, note, origin, certainty, number, letter, field, applied_id}``,
     ``field`` being ``{type, id, field, part}`` of ESOI (None where a piece fills no field, such as the line that says how to reply)."""
     from esoi.structure.library_adoption.exact_fields import exact
-    sure = exact("solution", "certainty")["field"]      # ESOI's name of it, as its screen prints it
+    sure = exact("application", "certainty")["field"]      # ESOI's name of it, as its screen prints it
     items = items_of(act)
     heading = group = asked = ""
     out: List[Dict[str, Any]] = []
@@ -83,6 +86,9 @@ def entries(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
             if label == "From":
                 key = "before_words" if entry["before"] and not entry["answer"] else "words"
             entry[key] = text.strip('"') if label == "From" else text
+        elif kind == "answer" and number.isdigit() and not label:      # one numbered option
+            asked = ""
+            add(shown_as, answer=text, number=number)
         else:
             asked = label or asked
             add(shown_as, question=asked, answer=text, letter=number if number.isalpha() else (letter.group(1) if letter else ""))

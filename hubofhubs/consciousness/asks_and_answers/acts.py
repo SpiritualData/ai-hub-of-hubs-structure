@@ -19,8 +19,10 @@ A change to any of this raises ``CONTRACT_VERSION`` here and in the tests, never
 ALLOWED_COMMANDS = ("place", "specs", "intent", "reply", "defer", "accept", "override", "run-flow", "retire", "away")
 NO_APPLY_COMMANDS = ("defer",)     # these write when run and have no --apply flag
 SUPPORTED_KINDS = ("place-intent", "choose-intent", "owners-disagree", "waiting-for-person", "recover")
-#: The acts that show a screen and are answered in words: no button keeps, cuts or says how it went.
-WORD_KINDS = ("keep-applied", "answer-application-question", "carry-out", "look-back")
+#: The acts that show a screen and are answered in words: no button keeps, cuts, chooses or says how it went.
+WORD_KINDS = ("keep-applied", "answer-application-question", "gather-options", "compare-options", "choose-option", "apply-option", "carry-out", "look-back")
+#: Work for AI where nobody else was named for it: the other options and the comparison, the solution a chosen idea applies, and a choice that was handed to AI.
+AI_WORK = ("gather-options", "compare-options", "apply-option")
 MACHINES = ("ai", "automation")      # holders that are never put to a person
 OWNER_HOLDS = "the intent's owner"      # ESOI's holder of what is the owner's to decide
 MAY_DECIDE_HOLDS = "whoever may decide"
@@ -108,16 +110,31 @@ def to_ask(act: Mapping[str, Any], may_decide: bool = False) -> Optional[Dict[st
     return {"id": str(act["act_id"]), "kind": str(act["kind"]), "text": text, "buttons": buttons}
 
 
+def ai_does(act: Mapping[str, Any]) -> bool:
+    """Whether the act is for AI and never put to a person."""
+    holder = str((act.get("holder") or {}).get("type") or "").lower() if isinstance(act.get("holder"), Mapping) else ""
+    return (act.get("kind") in AI_WORK and holder in ("", "ai") and act.get("how") != "run") or (act.get("kind") == "choose-option" and holder == "ai")
+
+
+def options_of(act: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """The options of an act as ``{"id", "number", "text", "chosen"}``."""
+    return [{"id": str(i.get("id")), "number": i.get("number"), "text": str(i.get("value") or ""), "chosen": bool(i.get("chosen"))}
+            for i in act.get("options") or [] if isinstance(i, Mapping) and i.get("id")]
+
+
 def words_ask(act: Mapping[str, Any], may_decide: bool = False) -> Dict[str, Any]:
     """The ask of an act that is answered in words. Beside the keys of every ask: ``takes`` ("words"), ``screen`` (``screens.entries``), ``holder`` (``{"type", "name"}``, an empty type meaning
-    anyone), ``how`` (of a line handed over: ``wait``, ``run`` or ``anyone``; else empty), ``intent`` and ``applied_id``. ``text`` is the whole screen, never cut; its one button is "different topic"."""
+    anyone), ``how`` (of a line handed over: ``wait``, ``run`` or ``anyone``; else empty), ``intent`` and ``applied_id``, ``step`` (ESOI's ``{"number", "name"}``), ``options`` and ``still_right``.
+    ``text`` is the whole screen, never cut; its one button is "different topic". ``takes`` is "work" for what AI does (never put to a person) and "" for what somebody else does, which is
+    shown and not asked (``waiting``)."""
     holder = act.get("holder") if isinstance(act.get("holder"), Mapping) else {}
     if may_decide and holder.get("name") == OWNER_HOLDS:
         holder = {"type": holder.get("type"), "name": MAY_DECIDE_HOLDS}
     uses = act.get("uses") or []
     text = screen_text(act["screen"]) if act.get("screen") else str(act.get("question") or "")
+    takes = "work" if ai_does(act) else "" if act.get("question") == "" else "words"
     return {"id": str(act["act_id"]), "kind": str(act["kind"]), "text": text or "A reply is needed from you.", "buttons": [{"choice_id": DIFFERENT_TOPIC, "label": OTHER_LABEL}],
-            "takes": "words", "screen": entries(act), "holder": {"type": str(holder.get("type") or ""), "name": str(holder.get("name") or "")},
+            "takes": takes, **({"waiting": True} if not takes else {}), "step": dict(act.get("step") or {}), "options": options_of(act), "still_right": list(act.get("still_right") or []), "screen": entries(act), "holder": {"type": str(holder.get("type") or ""), "name": str(holder.get("name") or "")},
             "how": str(((uses[0] if uses else {}).get("operator") or {}).get("how") or ""), "intent": str(act.get("intent") or ""), "applied_id": str(act.get("applied_id") or "")}
 
 
@@ -140,8 +157,8 @@ def asks_of(act: Mapping[str, Any], may_decide: bool = False) -> List[Dict[str, 
 
 
 def for_a_machine(ask: Mapping[str, Any]) -> bool:
-    """Whether a line handed over is AI's or an automation's to do: it is never put to a person."""
-    return ask.get("kind") == "carry-out" and (ask.get("how") == "run" or str((ask.get("holder") or {}).get("type") or "").lower() in MACHINES)
+    """Whether this is AI's or an automation's to do: it is never put to a person."""
+    return ask.get("takes") == "work" or ask.get("kind") == "carry-out" and (ask.get("how") == "run" or str((ask.get("holder") or {}).get("type") or "").lower() in MACHINES)
 
 
 def rebuild(command: str, person: str) -> Dict[str, Any]:

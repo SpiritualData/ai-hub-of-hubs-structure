@@ -17,6 +17,7 @@ RULES = (
     "- \"change\": true only when their words say they changed their mind about an earlier answer or name its number, and then add \"change_words\": the words that say so. Two different sayings without that are both given as they are.",
     "- Something they say that differs from what is held (another time, place, amount or name) is the new value: give it about that line or id, with the parameter or field, never only as an outcome or as knowledge.",
     "- When their words say why they chose an answer (\"by 11, because I get up at 7\"), the answer is what they chose (\"by 11\") and add \"reason\": the words that say why, copied. Without such words leave \"reason\" out.",
+    "- Add \"choice\": {\"was\": \"wrong\", \"reached\" or \"again\", \"why\": their words} only when their words say that what was chosen was the wrong thing, is reached, or is to be chosen again.",
     "Reply with one JSON object only: {\"answers\": [...], \"keep\": ..., \"keep_words\": ..., \"cut\": [...], \"cut_words\": ...}. Leave out what does not apply.")
 
 

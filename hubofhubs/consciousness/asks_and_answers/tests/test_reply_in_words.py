@@ -1,5 +1,6 @@
 """Asks and Answers, the acts answered in words: the screen as text and data, and a reply taken apart by a scripted model and written by a real esoi."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import esoi
+from hubofhubs.consciousness.asks_and_answers.take_reply import apply
 from hubofhubs.api import EsoiQueue, lines_an_ai_can_do, screen_text, to_ask
 from hubofhubs.consciousness.asks_and_answers import open_words
 from hubofhubs.consciousness.asks_and_answers.as_text import AsText
@@ -111,9 +113,31 @@ class Model:
     """Stands in for the caller's model. ``found`` and ``form`` answer the two questions of open words; the readings of later replies are given in order; the reading of how sure somebody is
     answers from the words."""
 
-    def __init__(self, *replies, changed=(), found=FOUND, form=FORM, agrees=False):
+    def __init__(self, *replies, changed=(), found=FOUND, form=FORM, agrees=False, picked=None, within="yes", now=()):
+        self.picked, self.within, self.now, self.judged = picked, within, list(now), []
         self.replies, self.prompts, self.changed = list(replies), [], list(changed)
         self.found, self.form, self.agrees = found, form, agrees
+
+    def judging(self, prompt):
+        """The small questions of comparing, of a choice within limits and of running at once."""
+        if "Name ONE" in prompt:
+            return '{"option": ""}'
+        if "are the same action" in prompt:
+            return '{"same": []}'
+        if "can_do_now" in prompt:
+            return json.dumps({"can_do_now": True, "helps": 4 if "dog" in prompt.split("could do next:")[1].split("\n")[0] else 1})
+        if "A suggestion:" in prompt:
+            return '{"needs": ""}'
+        if 'Reply with JSON only, in this order' in prompt:
+            one = re.search(r"^1\. (.*)$", prompt, re.M).group(1)
+            return json.dumps({"better": 1 if "dog" in one else 2})
+        if "Recommended to do next" in prompt:
+            return '{"why": "It cannot wait.", "first_if": "it rains"}'
+        if "stay within that limit" in prompt:
+            return json.dumps({"within": self.within})
+        if "has the time the line itself names come" in prompt:
+            return json.dumps({"now": self.now})
+        return ""
 
     def __call__(self, prompt):
         if "Do they say that they agree" in prompt:
@@ -122,6 +146,9 @@ class Model:
             return json.dumps({"changed": self.changed})
         if "Question: How sure" in prompt:
             return json.dumps({"level": "Leaning", "sureness": {"level": "Decided"}})
+        if judged := self.judging(prompt):
+            self.judged.append(prompt)
+            return judged
         self.prompts.append(prompt)
         if "Copy out of their words" in prompt:
             return self.found if isinstance(self.found, str) else json.dumps(self.found)
@@ -329,3 +356,89 @@ def test_which_lines_an_ai_can_do(reply, found):
 def test_a_person_key_and_words_are_needed_and_the_text_arm_applies_nothing(queue):
     assert queue.reply_in_words("", "hello", Model())["ok"] is False and queue.reply_in_words("pat", " ", Model())["ok"] is False
     assert AsText().reply_in_words("pat", "hello", Model())["ok"] is False
+
+
+# ---- choosing first, held by ESOI ---------------------------------------------------------------------------------------------------------------------------------------------------
+
+MAYBE = "I'd love to walk the dog, and maybe water the plants."
+TWO = {"actions": [action("water the plants", sure="maybe", sure_words="maybe"), action("walk the dog", sure="would like to", sure_words="I'd love to")]}
+NAMED = {"name": "Home", "vision": "A calm home", "lines": [{"n": 1, "name": "Water plants", "purpose": "Plants live."}, {"n": 2, "name": "Walk a pet", "purpose": "A pet gets out."}]}
+
+
+def two_options(queue):
+    done = queue.reply_in_words("pat", MAYBE, Model(found=TWO, form=NAMED))
+    assert done["ok"], done
+    return done
+
+
+def rows_of(queue):
+    return "".join(specs(queue).values())
+
+
+def test_options_are_compared_by_ai_and_then_shown_to_be_chosen_from(queue):
+    done = two_options(queue)
+    ask = done["asks"][0]
+    assert done["done"] == ["compare-options"] and ask["kind"] == "choose-option" and ask["takes"] == "words" and ask["step"]["name"] == "Choose", done
+    assert [o["text"] for o in ask["options"]] == ["Walk the dog", "Water the plants"] and "NEXT, OUT OF 2 OPTIONS" in ask["text"] and "It cannot wait" in ask["text"]
+    shown = {(e["question"], e["number"]): e for e in ask["screen"]}
+    assert shown[("", "1")]["field"]["type"] == "Application" and any(e["question"] == "Why" and e["field"]["field"] == "Reason" for e in ask["screen"])
+
+
+@pytest.mark.parametrize("words", ["1", "number 1", "1."])
+def test_a_bare_number_is_read_by_code(queue, words):
+    done = two_options(queue)
+    model = Model()
+    chose = queue.reply_in_words("pat", words, model, intent=done["intent"])
+    assert chose["ok"] and not model.prompts and any(w.startswith("chosen: Walk the dog") for w in chose["written"]), chose
+
+
+def test_show_all_writes_nothing_and_asks_no_model(queue):
+    done = two_options(queue)
+    before, model = specs(queue), Model()
+    listed = queue.reply_in_words("pat", "show all", model, intent=done["intent"])
+    assert listed["status"] == "all_options" and "ALL 2 OPTIONS" in listed["message"] and not model.prompts and specs(queue) == before
+
+
+def test_a_choice_in_their_own_words_is_theirs_and_ai_finds_the_solution(queue):
+    done = two_options(queue)
+    words = "none of these, I'd rather sit in the garden"
+    model = Model({"choose": [], "own": "sit in the garden", "rest": "", "reason": ""}, {"number": 0, "name": "Rest outside", "purpose": "A person rests outdoors."})
+    chose = queue.reply_in_words("pat", words, model, intent=done["intent"])
+    assert chose["ok"] and "apply-option" in chose["done"] and "Sit in the garden" in rows_of(queue).replace("sit in", "Sit in"), chose
+
+
+def test_a_reason_for_a_choice_is_kept_only_in_their_words(queue):
+    done = two_options(queue)
+    words = "the first, since the dog is restless"
+    model = Model({"choose": [1], "own": "", "rest": "", "reason": "since the dog is restless"})
+    chose = queue.reply_in_words("pat", words, model, intent=done["intent"])
+    assert chose["ok"] and chose["reasons"][0]["reason"] == "since the dog is restless" and "since the dog is restless" in rows_of(queue), chose
+
+
+def test_a_choice_handed_over_is_made_within_its_limits_and_outside_them_the_owner_is_asked(queue):
+    done = two_options(queue)
+    hand = "An assistant chooses, as long as it costs nothing"
+    handed = {"answers": [{"about": "solution", "answer": hand, "origin": "stated", "words": hand, "solution": "@esoi/approach-choice", "operator": {"answer": "assistant (ai)", "origin": "stated", "words": hand}}]}
+    assert not apply(queue, "pat", {"said": hand, **handed}, done["intent"], False).get("error")
+    outside = queue.work("pat", Model(within="unsure"), done["intent"])
+    assert outside["ok"] and outside["asks"][0]["kind"] == "choose-option" and "outside what you handed over" in outside["asks"][0]["text"] and not outside["done"], outside
+    theirs = queue.reply_in_words("pat", "2", Model(), intent=done["intent"])
+    assert theirs["ok"] and any("Water the plants" in w for w in theirs["written"]), theirs
+
+
+def test_a_handed_choice_within_limits_is_made_without_asking(queue):
+    done = two_options(queue)
+    hand = "An assistant chooses, as long as it costs nothing"
+    handed = {"about": "solution", "answer": hand, "origin": "stated", "words": hand, "solution": "@esoi/approach-choice", "operator": {"answer": "assistant (ai)", "origin": "stated", "words": hand}}
+    assert not apply(queue, "pat", {"said": hand, "answers": [handed]}, done["intent"], False).get("error")
+    made = queue.work("pat", Model(within="yes"), done["intent"])
+    assert made["done"] == ["choose-option"] and all(a["kind"] != "choose-option" for a in made["asks"]), made
+
+
+@pytest.mark.parametrize("words,now,runs", [("I will water the plants.", [], 0), ("Water the plants now, I will.", [{"n": 1, "words": "now"}], 1)])
+def test_a_line_for_ai_runs_at_once_only_when_asked_for_now(queue, words, now, runs):
+    found = {"actions": [action("water the plants", by="assistant")]}
+    form = {"name": "Home", "vision": "A calm home", "lines": [{"n": 1, "name": "Water plants", "purpose": "Plants live."}]}
+    done = queue.reply_in_words("pat", words, Model(found=found, form=form, now=now))
+    lines = [a for a in [*done["handed"], *done["later"]]]
+    assert done["ok"] and len(done["handed"]) <= len(lines) and (not lines or len(done["handed"]) == runs), done

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Template 17, and choosing first is ESOI's: Asks and Answers carries `gather-options`, `compare-options`, `choose-option`, `apply-option` and `still_right`, does what is AI's (`EsoiQueue.work`), and reads a reply to the options in words. Understand next focus is now only the judgement on those acts (`focus(act, ask, about)`); its own record of options and choices, `choose`, `look_back`, `drop_way` and `show` are gone, since ESOI holds all of it.
 - A request can say that the person's changes wait for their yes (`Asked(changes_wait=True)`): the flow then asks the system to keep each change (`hold`) instead of carrying it out, after it has judged that the person asked for it.
 
 - The request flow and the one worker's parts are in the public API (`respond_to_request`, `Parts`, `Decision`, `request_flow_Step`, `Limits`, `Response`, `Host`, `QuietHost`, `Reader`, `one_worker_parts`, `parts_for_tiers`).

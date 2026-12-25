@@ -56,7 +56,7 @@ class Action:
     certainty: str = ""
     certainty_words: str = ""
     by: str = ""
-    reason: str = ""      # why they chose it, in their words; ESOI's answer_reason
+    reason: str = ""      # why this answer and no other, in their words: ESOI's answer_reason
     sides: Tuple[str, ...] = ()      # the two sayings this line is between, when they cannot both hold
 
 
@@ -265,7 +265,7 @@ def line_answer(action: Action, form: Mapping[str, Any], solutions: Mapping[str,
         name = unvalued(str(form.get("name") or ""), values, bare)
         which = {"new": {"name": name, "purpose": unvalued(str(form.get("purpose") or ""), values, name), "application_question": "How will you do it?",
                          "parameters": [f"{v['name']} ({v['question'] or v['name'].replace('_', ' ') + '?'})" for v in values]}}
-    return answer("solution", action.line, action.origin, action.words, certainty=action.certainty, certainty_words=action.certainty_words,
+    return answer("solution", action.line, action.origin, action.words, certainty=action.certainty, certainty_words=action.certainty_words, answer_reason=action.reason,
                   values={v["name"]: {"answer": v["value"], "origin": "stated", "words": v["value"]} for v in values},
                   operator={"answer": f"{action.by} (human)", "origin": "stated", "words": action.by} if action.by else None,
                   problems=list(found.problems[:1]) and [capital(found.problems[0])], ideals=list(found.signs[:1]) and [capital(found.signs[0])], **which)

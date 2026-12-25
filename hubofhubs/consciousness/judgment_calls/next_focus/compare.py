@@ -89,18 +89,16 @@ def proposed_repeats(options: Sequence[Option], map_ask: MapAsk) -> List[Tuple[s
 
 
 def deduplicated(options: Sequence[Option], map_ask: MapAsk) -> Tuple[Option, ...]:
-    """One of each action: each proposed pair is checked alone. The one kept is the first given, which puts what is planned or drafted before what was thought up."""
+    """One of each action: each proposed pair is checked alone. The one kept is the first given, which puts what is held before what was thought up; what is held is never left out."""
     if len(options) < 2:
         return tuple(options)
     pairs = proposed_repeats(options, map_ask)
     text = {o.id: o.text for o in options}
+    fresh = {o.id for o in options if o.new}
+    pairs = [p for p in pairs if p[1] in fresh]
     replies = map_ask([PAIR_SAME_PROMPT.format(a=text[min(p)], b=text[max(p)]) for p in pairs])
-    into: Dict[str, str] = {}
-    for (keep, drop), reply in zip(pairs, replies):
-        if parse_json(reply).get("same") is True and drop not in into:
-            into[drop] = into.get(keep, keep)
-    also = lambda keep: tuple(sorted(text[d] for d, k in into.items() if k == keep))      # noqa: E731
-    return tuple(dataclasses.replace(o, also=also(o.id)) for o in options if o.id not in into)
+    repeats = {drop for (_, drop), reply in zip(pairs, replies) if parse_json(reply).get("same") is True}
+    return tuple(o for o in options if o.id not in repeats)
 
 
 def judged(option: Option, reply: str) -> Option:
@@ -119,7 +117,7 @@ def appraised(context: str, options: Sequence[Option], map_ask: MapAsk) -> Tuple
 
 def assumptions(context: str, options: Sequence[Option], map_ask: MapAsk) -> Tuple[Option, ...]:
     """What each option AI thought of or found takes for granted, asked one at a time; what the person or their plan holds is theirs and is not questioned."""
-    doubted = [o for o in options if o.source in ("library", "another_way", "new")]
+    doubted = [o for o in options if o.new]
     replies = map_ask([ASSUMES_PROMPT.format(context=context, text=o.text) for o in doubted])
     needs = {o.id: str(parse_json(reply).get("needs") or "").strip() for o, reply in zip(doubted, replies)}
     return tuple(dataclasses.replace(o, assumes="" if needs.get(o.id, "").casefold() in ("none", "nothing", "empty") else needs.get(o.id, "")) for o in options)
@@ -154,9 +152,9 @@ def points(one: Option, among: Sequence[Option], results: Results) -> float:
 
 
 def in_order(among: Sequence[Option], results: Results) -> Tuple[Option, ...]:
-    """What can be done and takes nothing unsaid for granted first, then by comparisons won, then by its own judging."""
+    """What can be done and takes nothing unsaid for granted first, then by comparisons won; of two that won as many, what is held before what was thought up; then its own judging."""
     scored = [dataclasses.replace(o, points=points(o, among, results)) for o in among]
-    return tuple(sorted(scored, key=lambda o: (not o.can, bool(o.assumes), -o.points, strength(o))))
+    return tuple(sorted(scored, key=lambda o: (not o.can, bool(o.assumes), -o.points, o.new, strength(o))))
 
 
 def ranked(context: str, options: Sequence[Option], map_ask: MapAsk) -> Ranking:

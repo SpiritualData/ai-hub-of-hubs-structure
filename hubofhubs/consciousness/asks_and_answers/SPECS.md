@@ -137,15 +137,15 @@
 
 ### carry-an-ask-to-a-person-and-the-answer-back:esoi_queue
 
-<!-- esoi-base: name=a4e8b541 description=987a13cf advantages=f2035792 disadvantages=68c0b44a artifacts=6b75c40a solution_id=0d591a2e uses_solution_ids=81101c0a -->
+<!-- esoi-base: name=a4e8b541 description=bf5e3d7a advantages=f2035792 disadvantages=402760ec artifacts=4f8a3687 solution_id=0d591a2e uses_solution_ids=81101c0a -->
 
 **Name:** ESOI Queue
 
-**Description:** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. An act answered in words is laid out in the approved columns and given as data, one ask for each line that is ready. Open words about what is not yet held are read by two small questions (what is there, copied; then the form of each line), and code decides stated or worked out from whether the answer is in their words, how sure from their own words, and keeps a reason only where their words give one. A plain yes is read by code. Any other reply is read by one question and checked by code, with a second reading that looks only for a settled answer now said differently; then `esoi answer INTENT --from FILE --by ai --apply` writes it. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
+**Description:** Runs esoi to fetch the open acts of one person (after checking the pinned JSON contract), gives each as a neutral ask with one button per choice, and applies a pressed button once: it re-reads esoi pending, finds the choice by id, rebuilds the command from that record under an allowlist (esoi only, one plain command, no placeholder, the caller's person key, --apply once), runs it, and keeps the result in an answers store so a repeat runs nothing. An act answered in words is laid out in the approved columns and given as data, one ask for each line that is ready. Open words about what is not yet held are read by two small questions (what is there, copied; then the form of each line), and code decides stated or worked out from whether the answer is in their words, how sure from their own words, and keeps a reason only where their words give one. A plain yes is read by code. Any other reply is read by one question and checked by code, with a second reading that looks only for a settled answer now said differently; then `esoi answer INTENT --from FILE --by ai --apply` writes it. What is AI's is done before anything more is asked: the other options and the comparison, a choice handed to it within its limits (outside them the owner is asked), and the solution a chosen idea applies. A choice between options is answered in words, a bare number read by code. A line for AI runs at once only when it was asked for now. Routes a reply in the order button, focus, classified free text, else one question with two buttons.
 
 **Advantages:** A button carries no command, so nothing a message says is run; the same ask works in every surface; a repeat is harmless; no environment read and no model call of its own.
 
-**Disadvantages:** Tied to ESOI's act contract (a change to it raises the pinned version), and the free-text match is only as good as the classifier the caller gives. A reply in words costs the caller up to two model calls (more when something settled is held), and what a small model reads wrongly shows as a draft the person has to correct.
+**Disadvantages:** Tied to ESOI's act contract (a change to it raises the pinned version), and the free-text match is only as good as the classifier the caller gives. A reply in words costs the caller up to two model calls (more when something settled is held), and about fifty small ones when several things to do have to be compared, and what a small model reads wrongly shows as a draft the person has to correct.
 
 **Artifacts:**
 - [hubofhubs/consciousness/asks_and_answers/esoi_queue.py](esoi_queue.py)
@@ -159,6 +159,8 @@
 - [hubofhubs/consciousness/asks_and_answers/reply_checks.py](reply_checks.py)
 - [hubofhubs/consciousness/asks_and_answers/screen_reply.py](screen_reply.py)
 - [hubofhubs/consciousness/asks_and_answers/doable.py](doable.py)
+- [hubofhubs/consciousness/asks_and_answers/ai_work.py](ai_work.py)
+- [hubofhubs/consciousness/asks_and_answers/choice_reply.py](choice_reply.py)
 
 **Solution id:** [carry-an-ask-to-a-person-and-the-answer-back](#carry-an-ask-to-a-person-and-the-answer-back) (Carry an ask to a person and the answer back)
 

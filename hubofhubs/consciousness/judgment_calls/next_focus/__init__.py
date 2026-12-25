@@ -1,1 +1,1 @@
-"""Understand next focus: gather what a person could do next, compare it, recommend one and leave the choice to them."""
+"""Understand next focus: think of what else a person could do, compare it with what is there, and say why the first comes first. ESOI holds the options, the choice and what came of it."""

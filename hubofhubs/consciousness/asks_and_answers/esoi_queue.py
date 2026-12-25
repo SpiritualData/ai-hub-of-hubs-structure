@@ -18,6 +18,7 @@ from hubofhubs.consciousness.asks_and_answers.acts import (
 from hubofhubs.consciousness.asks_and_answers.answers import FileAnswers, MemoryAnswers
 from hubofhubs.consciousness.asks_and_answers.interface import AnswersStore, Classifier, Runner
 from hubofhubs.consciousness.asks_and_answers.take_reply import take_reply
+from hubofhubs.consciousness.asks_and_answers.ai_work import offered_after, whole_screen, work
 
 LOCK = threading.Lock()
 AS_AI = ("AI_AGENT", "asks-and-answers")      # ESOI reads who writes from this: what a program writes is marked as AI, and its screens say to reply in words
@@ -55,9 +56,10 @@ class EsoiQueue:
 
     def __init__(self, command: Sequence[str] = ("python3", "-m", "esoi"), pythonpath: str = "", folder: str = "", timeout: int = 60, runner: Optional[Runner] = None,
                  base_env: Optional[Mapping[str, str]] = None, answers: Optional[AnswersStore] = None, answers_path: str = "", classifier: Optional[Classifier] = None,
-                 finder: Any = None, may_decide: bool = False) -> None:
+                 finder: Any = None, may_decide: bool = False, judging: Any = None) -> None:
         self.command, self.pythonpath, self.folder, self.timeout = tuple(command), pythonpath, folder, int(timeout)
         self.runner, self.base_env, self.classifier, self.finder = runner or subprocess_runner, base_env, classifier, finder
+        self.judging = judging      # FocusJudging: what AI thinks of and compares; the hub's arm when none is given
         self.may_decide = bool(may_decide)      # the caller's own access rule says who may decide; an intent's owner only says whose perspective it is
         self.answers: AnswersStore = answers or (FileAnswers(answers_path) if answers_path else MemoryAnswers())
 
@@ -89,17 +91,22 @@ class EsoiQueue:
     def offer(self, person: str, focus: str = "") -> Dict[str, Any]:
         """The open asks of one person: ``{"ok": True, "asks": [...]}`` or ``{"ok": False, "error": plain text, "asks": []}``. Every line that is ready to be carried out is its own ask, with its
         holder and how. A line handed over that is AI's or an automation's is not among the asks:
-        it is under ``handed``, for the caller to have done. Never raises."""
+        it is under ``handed``, for the caller to have done, and so is what AI has to think over (``takes`` "work", see ``work``). What is somebody else's turn is under ``waiting``: shown, not
+        asked. Never raises."""
         if not valid_person(person):
             return {"ok": False, "error": "No person key was supplied, so nothing was asked of ESOI.", "asks": []}
         payload = self.json(["next", "--json", "--person", person] + (["--focus", focus] if focus else []), as_ai=True)
         problem = check_next(payload)
         if problem:
             return {"ok": False, "error": plain(problem), "asks": []}
-        asks = asks_of(payload["act"], self.may_decide) if payload.get("act") else []
+        act = payload.get("act")
+        if act and self.may_decide and act.get("how") == "wait" and act.get("kind") in ("keep-applied", "choose-option") and (act.get("holder") or {}).get("type") == "human":
+            act = whole_screen(self, person, act)      # ESOI only says who is waited for, and the caller says this person may answer
+        asks = asks_of(act, self.may_decide) if act else []
         handed = [a for a in asks if for_a_machine(a)]
-        out = {"ok": True, "asks": [a for a in asks if not for_a_machine(a)], "contract": CONTRACT_VERSION}
-        return {**out, "handed": handed} if handed else out
+        waiting = [a for a in asks if a.get("waiting") and not for_a_machine(a)]
+        out = {"ok": True, "asks": [a for a in asks if not for_a_machine(a) and not a.get("waiting")], "contract": CONTRACT_VERSION}
+        return {**out, **({"handed": handed} if handed else {}), **({"waiting": waiting} if waiting else {})}
 
     def answer(self, person: str, ask_id: str, choice_id: str) -> Dict[str, Any]:
         """What a button does. ``person`` is the authenticated person's key from the caller; it is never read from the act or from request text. Never raises."""
@@ -169,6 +176,17 @@ class EsoiQueue:
                 return take_reply(self, person, str(words).strip(), ask, intent, new, reply_to)
             except Exception as error:  # noqa: BLE001 -- the promise of this call is a plain result, never a traceback
                 return refuse(f"The reply could not be taken in, so nothing more was applied ({type(error).__name__}: {error}).")
+
+    def work(self, person: str, ask: Callable[[str], str], intent: str = "") -> Dict[str, Any]:
+        """Do what is AI's before anything more is asked of anyone, then offer what comes next: ``offer`` with ``done`` (the kinds worked). A choice that was handed to AI and falls outside
+        its limits comes back as an ask of the owner. Never raises."""
+        if not valid_person(person):
+            return {"ok": False, "error": "No person key was supplied, so nothing was asked of ESOI.", "asks": []}
+        with LOCK:
+            try:
+                return offered_after(self, person, work(self, person, ask, intent), intent)
+            except Exception as error:  # noqa: BLE001 -- the promise of this call is a plain result, never a traceback
+                return {"ok": False, "error": plain(f"{type(error).__name__}: {error}"), "asks": []}
 
     def route(self, text: str = "", *, choice_id: str = "", ask_id: str = "", focus: str = "", open_asks: Sequence[Mapping[str, Any]] = (),
               focus_candidates: Sequence[Mapping[str, str]] = ()) -> Dict[str, Any]:

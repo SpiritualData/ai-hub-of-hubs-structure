@@ -21,11 +21,11 @@ def key_of(item: Mapping[str, Any], lines: Sequence[str]) -> Key:
     field, line = item["field"], item.get("applied_as") or ""
     name = field["field"].lower().replace(" ", "_")
     if line in lines:
-        if is_field(field, "solution", "parameters"):
+        if is_field(field, "application", "arguments"):
             return line, field.get("part") or ""
         if is_field(field, "implementation", "name") or is_field(field, "implementation", "description"):
             return line, f"way {str(field.get('id') or '').partition(':')[2]}"
-        special = ((("solution", "application_answer"), ""), (("solution", "measures_of_success"), "works when"), (("metric", "purpose"), "works when"))
+        special = ((("application", "answer"), ""), (("solution", "measures_of_success"), "works when"), (("metric", "purpose"), "works when"))
         return line, next((said for place, said in special if is_field(field, *place)), name)
     return str(field.get("id") or ""), name
 
@@ -74,14 +74,14 @@ def state_of(data: Mapping[str, Any]) -> State:
     understood = tuple(i for i in data.get("understood") or [] if isinstance(i, Mapping))
     open_ = tuple(i for i in data.get("open") or [] if isinstance(i, Mapping))
     changes = [i for i in data.get("differs") or [] if isinstance(i, Mapping)]
-    lines = {i["applied_as"]: str(i["value"]) for i in understood if is_field(i["field"], "solution", "application_answer")}
+    lines = {i["applied_as"]: str(i["value"]) for i in understood if is_field(i["field"], "application", "answer")}
     held: Dict[Key, Mapping[str, Any]] = {}
     for item in understood:
         if "seen" in item:      # without it: what a solution is, not an answer of this intent
             held.setdefault(key_of(item, list(lines)), item)
     parameters: Dict[str, set] = {}
     for item in [*understood, *open_]:
-        if is_field(item["field"], "solution", "parameters") and item["field"].get("part") and item.get("applied_as"):
+        if is_field(item["field"], "application", "arguments") and item["field"].get("part") and item.get("applied_as"):
             parameters.setdefault(item["applied_as"], set()).add(item["field"]["part"])
     return State(data, str(data.get("intent") or ""), understood, open_, lines, {str(i["letter"]): i["applied_as"] for i in understood if i.get("letter") and i.get("applied_as")}, held,
                  {str(i["number"]): key_of(i, list(lines)) for i in [*understood, *changes, *open_] if i.get("number")}, {k: frozenset(v) for k, v in parameters.items()},

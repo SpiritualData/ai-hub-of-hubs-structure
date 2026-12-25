@@ -28,7 +28,7 @@ Part of [Consciousness](../README.md)
     - **[measurement-harness](../../self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[labelled-answer-check](../../self/integrity/measuring_methods/SPECS.md#labelled-answer-check)**
     - **[resource-metering](../../self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/consciousness/judgment_calls/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](confirm_answer/__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](confirm_answer/calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](confirm_answer/interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](confirm_answer/judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](confirm_answer/stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](confirm_answer/tests/test_confirm_answer.py), [`hubofhubs/consciousness/judgment_calls/finished_output.py`](finished_output.py) and 241 more
+- Implemented by: [`hubofhubs/consciousness/judgment_calls/__init__.py`](__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/__init__.py`](confirm_answer/__init__.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/calibration.csv`](confirm_answer/calibration.csv), [`hubofhubs/consciousness/judgment_calls/confirm_answer/interface.py`](confirm_answer/interface.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/judging.py`](confirm_answer/judging.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/stated.py`](confirm_answer/stated.py), [`hubofhubs/consciousness/judgment_calls/confirm_answer/tests/test_confirm_answer.py`](confirm_answer/tests/test_confirm_answer.py), [`hubofhubs/consciousness/judgment_calls/finished_output.py`](finished_output.py) and 242 more
 
 ### Top implementations of Decide when to ask a person
 
@@ -54,19 +54,15 @@ Each arrow points to a solution that uses the outputs of the one it comes from, 
 ```mermaid
 flowchart LR
     accTitle: How the solutions of consciousness connect
-    accDescr: 4 solutions and 2 arrows. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
+    accDescr: 2 solutions and 1 arrow. Each arrow runs from a solution to one that uses what it gives. The list below the diagram says the same in words.
     s0["Confirm or proceed on an AI answer<br/>(confirm-or-proceed-on-an-ai-answer)"]
-    s1["Understand next focus<br/>(understand-next-focus)"]
-    s2["Ask the question that matters most<br/>(ask-the-question-that-matters-most)"]
-    s3["Limit confirmations along a path<br/>(limit-confirmations-along-a-path)"]
-    s0 -->|"decision, holds, chance_wrong, loss, reason"| s3
-    s2 -->|"question, why, worth, others, quiet, next_at"| s1
+    s1["Limit confirmations along a path<br/>(limit-confirmations-along-a-path)"]
+    s0 -->|"decision, holds, chance_wrong, loss, reason"| s1
 ```
 
 The same in words:
 
 - Confirm or proceed on an AI answer gives decision, holds, chance wrong, loss, reason to Limit confirmations along a path
-- Ask the question that matters most gives question, why, worth, others, quiet, next at to Understand next focus
 
 ## Implementations
 
