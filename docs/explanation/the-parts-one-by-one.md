@@ -55,7 +55,7 @@ difference that no question asks about is therefore a gap in the hub's specifica
 - **Should apply:** *Hold knowledge in context*, for what is known about each operation.
 - **Closest work:** the two gaps every user of a system has to bridge, from a goal to an action and from what the system shows back to the goal (Hutchins et al., 1985). Here the AI bridges both, and the second is where agents fail most quietly.
   So every call ends in a stated way: done, already so, waiting for a yes, handed on, refused, failed or *unknown*, when no answer came. In simulated services with long delays, letting every write carry a key that identifies it lowered duplicated actions from 28% to 4%, and looking whether the first one had arrived wasn't enough while it was still on its way (J. Li, 2026).
-  After an unknown change the hub therefore makes no other change of that kind in the same request, and the person decides. Keys on writes are planned.
+  After an unknown change the hub therefore doesn't call the same operation again in that request, and the person decides. Keys on writes are planned.
 - **Result:** 8 of 8 cases for reaching integrations. Acting has tests and no measured result.
 
 ### Declare and read request sources
@@ -172,7 +172,7 @@ worked out about them, marked as such. All of it stays within the authority give
 - **Does:** decides whether a person or the AI answers an open question, by the [classes of decisions](what-the-ai-may-do.md#who-answers).
 - **Should apply:** *Record the latest interaction*, so that nothing is asked twice.
 - **Closest work:** a model of which functions to automate, and how far (Parasuraman et al., 2000). It weighs how reliable the automation is and what a wrong decision costs. The hub adds a question before those: whose choice is it?
-- **Result:** 40 of 40 cases, ahead of asking about everything. The cases were written for these rules, so they show that the rules are followed and not that the rules are right.
+- **Result:** 40 of 40 cases, ahead of asking about everything. The rules were shaped on these same cases, so they show that the rules are followed and not that they are right for others.
 
 ### Carry an ask to a person and the answer back
 - **Does:** shows one screen, takes one reply in the person's own words, and saves what the words say.

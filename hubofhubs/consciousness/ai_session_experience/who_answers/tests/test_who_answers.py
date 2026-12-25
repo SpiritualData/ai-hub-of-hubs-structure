@@ -75,3 +75,11 @@ def test_the_session_puts_an_input_to_the_person_only_when_the_chooser_says_a_pe
     session = AiSessionExperienceComposition(None, None, None, who=ByWhatOnlyAPersonHolds())
     assert session.put_to_person({"name": "dollar cap", "kind": "money"}, "p1")["answer"]["ask"] is True
     assert session.put_to_person({"name": "dollar cap", "kind": "money"}, "p1", standing=["dollar cap"])["answer"]["ask"] is False
+
+
+def test_a_default_that_cannot_be_undone_costs_something_or_reaches_others_is_never_applied_unseen():
+    for stated in ({"reversible": False}, {"free": False}, {"reaches_others": True}):
+        for settled in ({"declared_default": True}, {"kind": "setting", "default": True}, {"person_supplied": False, "default": True}):
+            got = ByWhatOnlyAPersonHolds().choose({"name": "recipients", **settled, **stated})
+            assert got["answerer"] == "human" and got["ask"] and got["mode"] == "confirm-card", (stated, settled, got)
+    assert not ByWhatOnlyAPersonHolds().choose({"name": "retries", "declared_default": True})["ask"]

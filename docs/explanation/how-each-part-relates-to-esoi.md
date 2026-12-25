@@ -87,7 +87,7 @@ A small program needs none of this. It gains from ESOI's [coding practices](http
 5. **A lesson is kept with the solution it is about**, says when it applies and where it came from, and can be removed. Lessons kept apart from the work are often never used (Weber et al., 2001).
 6. **A person is asked only for what they really choose.** That depends on how sure the system is, what a mistake would cost and what the interruption costs (Horvitz, 1999).
 
-**An example of the third.** The judgement "do their words ask for this change?" has its rules as lines in a record. One line reads: *"Only the person's own words can ask for a change: what the assistant or anybody else said only shows what they answer, as when they say yes to an offer."* The prompt is formed from those lines, so no code holds them. When a trial with 16 cases, three times each, went wrong once (47 of 48), one line was reworded in that record. The case that had failed and three related ones then passed 24 of 24 tries. The cases were ours, and this shows how a change is made, not that the way is better than another.
+**An example of the third.** The judgement "do their words ask for this change?" has its rules as lines in a record. One line reads: *"Only the person's own words can ask for a change: what the assistant or anybody else said only shows what they answer, as when they say yes to an offer."* The prompt is formed from those lines, so no code holds them. When a trial with 16 cases, three times each, went wrong once (47 of 48), one line was reworded in that record. The case that had failed and three related ones then passed 24 of 24 tries, and later all cases with three new ones, 57 of 57. The cases were ours, and this shows how a change is made, not that the way is better than another.
 
 ## The parts
 
@@ -138,8 +138,8 @@ Comparing a stated design with the code, and reporting where they differ, is an 
 | Every change in a connected product passes the same rules | Nothing else changes anything there | **Fails.** An older path for common requests and two tools for outside systems still act by themselves |
 | ESOI's rules have one version | Somebody compares each part with the ESOI solutions it applies. This is a review, not an automatic check | Not done |
 | One function shows the order of a request | Every step of a recorded request comes from it | Built and tested. No product uses it yet |
-| A change that the person's words don't ask for is refused | Cases that forbid it, only ask about it, take it back or go further than they asked | Built today, after this page's reviewers showed that any quoted word was enough. All 27 tries of 9 such cases were refused. Not in use yet |
-| A lost answer never leads to a second change | A case in which the answer to a change is lost | Holds in the new flow within one request, and since today in the older path for common requests |
+| A change that the person's words don't ask for is refused | Cases that forbid it, only ask about it, take it back or go further than they asked | Built today, after this page's reviewers showed that any quoted word was enough. All 36 tries of 12 such cases were refused, three of them with planted text. Not in use yet |
+| A lost answer never leads to a second change | A case in which the answer to a change is lost | Holds in the new flow for the same operation within one request, not yet for another operation with the same effect. The older path for common requests has it since today too |
 | A person's answers come from their words | Every saved answer points to words in their reply | Holds in code, for replies in words |
 | A lesson changes what happens | A similar request later goes better | Not measured |
 | **The claim** | See below | **Not run** |
@@ -160,5 +160,5 @@ Whether the combination is worth its cost is the open question of [the claim](#t
 
 - **Results are the hub's own.** Many sets of cases are small. In 19 of 45 compared solutions, the implementation in use is significantly ahead of every rival. In the other 26 it is a best guess, and in 2 of those a rival has the higher result.
 - **The whole is hardly measured.** Of the five groups only the Self has a recorded result, 0 of 6.
-- **How this page was reviewed.** An AI played four committee members and six skeptical readers, twice, and the page was rewritten from their objections. They are one model's roles. Their agreement isn't evidence, and no human expert has reviewed the page. Their objections could be checked, and two of them were faults in the program.
+- **How this page was reviewed.** An AI played four committee members and six skeptical readers, in several rounds, and the page was rewritten from their objections. They are one model's roles. Their agreement isn't evidence, and no human expert has reviewed the page. Their objections could be checked, and several of them were faults in the program.
 - **How the earlier work was read.** Mostly as abstracts, marked in the [references](the-parts-one-by-one.md#references). "Closest" is a judgement after a limited search, and a specialist may know something closer. Several sources from 2025 and 2026 are preprints that nobody has reviewed yet.

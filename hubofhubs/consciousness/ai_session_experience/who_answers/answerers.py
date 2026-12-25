@@ -2,7 +2,7 @@
 
 A pending input is settled in one of four ways, taken in this order:
   never-ask        the answer is already known (on record, derivable, a standing answer of the person covers it, a declared default, no person can answer, or the input is
-                   a technical setting, or one nobody asks an end user): an AI representative applies it and no one is asked
+                   a technical setting, or one nobody asks an end user) and, for a default or a setting, nobody states that it can't be undone, costs something or reaches others: an AI representative applies it and no one is asked
   only-a-person    what only a person holds (money, a credential, a calibration verdict, an open reflection, a policy preference) and the solution names no alternatives: the person answers
   offer-buttons    the solution names two or more alternatives (or a person-held kind comes with alternatives): the person is offered one button each, the AI default preselected, and a pass
   confirm-default  the AI can state a default: it is confirmed (by the AI representative when it is reversible, free and touches nothing the person owns or sees, else by one tap of the person)
@@ -40,6 +40,12 @@ def settled_without_asking(pending: Mapping[str, Any], context: Optional[Mapping
     return next((why for key, why in SETTLED_WITHOUT_ASKING if flag(pending, key)), "")
 
 
+def stated_risk(pending: Mapping[str, Any]) -> str:
+    """Why a default may not stand unseen, whoever declared it: what the caller states of it. Empty when nothing of the kind is stated."""
+    return next((why for stated, why in ((pending.get("reversible") is False, "can't be undone"), (pending.get("free") is False, "costs something"),
+                                         (flag(pending, "reaches_others"), "reaches other people")) if stated), "")
+
+
 def answer(way: str, answerer: str, mode: str, reason: str, pending: Mapping[str, Any], buttons: int = 0) -> Dict[str, Any]:
     return {"way": way, "answerer": answerer, "ask": way != NEVER_ASK and not (way == CONFIRM_DEFAULT and answerer == REPRESENTATIVE), "mode": mode, "buttons": buttons,
             "reason": reason, "default": bool(pending.get("default") or pending.get("declared_default"))}
@@ -60,12 +66,15 @@ class ByWhatOnlyAPersonHolds:
             if many >= 2:
                 return answer(OFFER_BUTTONS, HUMAN, "buttons", f"a {kind} the person holds, with {many} named alternatives", pending, many + (1 if flag(pending, "default") else 0))
             return answer(ONLY_A_PERSON, HUMAN, "open-question", f"a {kind} only the person holds", pending)
-        if kind == "setting":
+        risk = stated_risk(pending)
+        if kind == "setting" and not risk:
             return answer(NEVER_ASK, REPRESENTATIVE, "apply-and-note", "a technical setting nobody has to think about", pending)
-        if flag(pending, "declared_default") or pending.get("person_supplied") is False:
+        if not risk and (flag(pending, "declared_default") or pending.get("person_supplied") is False):
             return answer(NEVER_ASK, REPRESENTATIVE, "apply-and-note", "the solution declares a default or nobody asks an end user", pending)
         if many >= 2:
             return answer(OFFER_BUTTONS, HUMAN, "buttons", f"{many} alternatives the solution names", pending, many + (1 if flag(pending, "default") else 0))
+        if risk and (flag(pending, "default") or flag(pending, "declared_default")):
+            return answer(CONFIRM_DEFAULT, HUMAN, "confirm-card", f"a default can be stated, and it {risk}", pending, 2)
         if flag(pending, "default"):
             quiet = flag(pending, "reversible") and flag(pending, "free") and flag(pending, "internal")
             return answer(CONFIRM_DEFAULT, REPRESENTATIVE if quiet else HUMAN, "notice" if quiet else "confirm-card",
