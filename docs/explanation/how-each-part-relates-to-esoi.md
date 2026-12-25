@@ -28,7 +28,9 @@ The rules about acting are the hub's and not ESOI's because they have to run at 
 
 The reason to expect the claim to hold is old. Separating what should happen from what makes it happen gave an operating system much of its flexibility (Levin et al., 1975). Knowledge systems were later built from tasks and reusable methods that are described apart from each other and joined by adapters (Fensel et al., 1999). A recent system for language models goes further than the hub: there the model never chooses the path through the work, while here it chooses each step within rules in code (Qiu et al., 2025).
 
-**The claim hasn't been tested, and the nearest result speaks against ESOI.** In ESOI's [study of 24 December 2026](https://github.com/JoshuaMathias/evolvable-structure/blob/main/research/open-ended-progress/report.md), AI agents told to use ESOI beat agents with a good one-page instruction file on 38% of the test cases of programming contest problems (interval 28% to 49%). 50% is equal, and the bar set beforehand was 55%. It also cost about 20% more, and the authors took their claim back for such work. The agents had mostly read ESOI and hardly applied it, and there it was advice, while here it would be the place where a running system's rules are kept. So the study doesn't test this page's claim. It is a good reason not to assume the answer.
+**The claim hasn't been tested. The nearest result is about ESOI without the hub, and it was poor.** In ESOI's [study of 24 December 2026](https://github.com/JoshuaMathias/evolvable-structure/blob/main/research/open-ended-progress/report.md), AI agents told to use ESOI beat agents with a good one-page instruction file on 38% of the test cases of programming contest problems (interval 28% to 49%). 50% is equal, and the bar set beforehand was 55%. It also cost about 20% more, and the authors took their claim back for such work. The agents had mostly read ESOI and hardly applied it.
+
+That is the gap the hub is for: it carries ESOI out, so that an agent doesn't have to read, remember and apply it while doing the work. Whether the hub closes the gap is open. The direct test is the same study with a third group, agents that work through the hub, against the same one-page instruction file. It hasn't been run.
 
 ## The words used
 
@@ -77,6 +79,28 @@ ESOI isn't only a description. Its library also runs what needs no judgement, su
 ESOI publishes [seven steps](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/how-a-solution-is-applied-from-start-to-finish.md) from what somebody says to somebody doing it: gather what could be done, show the best few, compare them, choose, apply the chosen one, run it, and look back. ESOI defines what each step takes and gives and keeps the result, and calls no model. The hub supplies the judgement: it finds and thinks of options, compares them and recommends one with its reason. The person chooses, unless they handed that over. The steps are the usual path and not a fixed line. Studies of real decisions found repeated returns to earlier phases (Mintzberg et al., 1976), and in ESOI too a choice that turns out wrong brings the other options back. The comparing was added on 24 December, and the hub's version of it is being moved onto ESOI's. Whether choices are better for it hasn't been shown: the hub's own first try recommended well in 9 of 18 cases.
 
 A small program needs none of this. It gains from ESOI's [coding practices](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/write-code-that-can-keep-improving.md) alone. The structure is meant for a system whose parts have several competing implementations.
+
+## Applying a solution and operating it
+
+These are two different things, and most requests need only the second.
+
+| | Applying | Operating |
+|---|---|---|
+| **What it is** | Deciding that a solution serves an intent here, and answering what it asks | Carrying out a solution that was applied, with the inputs of this occasion |
+| **What it leaves** | Structure: one more line under the intent, which stays | A result |
+| **How often** | Once, and again only when something it rests on changes | Every time its occasion comes |
+| **ESOI's steps** | Gather, show, compare, choose, apply | Run, then look back |
+| **Example** | "I want to walk before dinner on workdays" | Today's walk |
+
+**When a solution is operated** isn't decided anew each time. A solution inside an intent is operated when the solution that contains the intent is. For a line of a person's own, its answers say when: every workday, when a message arrives, when they ask.
+
+So the hub does one of three things with a request:
+
+1. **Something applied already covers it:** it operates that, with the details of the request. Moving an appointment is this. No structure changes.
+2. **They want something once, and nothing applied covers it:** it operates a fitting solution for this request and saves no new line. If the same wish keeps coming back, it can offer to keep it.
+3. **They say what they want to be so from now on:** it applies a solution, with the steps above. It operates it at once only if they asked for the result now, or its time is now.
+
+**Applying is itself a solution that is operated**, ESOI's *Apply a solution to an intent*, and its result is structure. This doesn't go round in circles, because that solution is applied once, in the hub's own specifications. For a request it is only ever operated, like any other operation. That is why one flow is enough for both, and why neither the hub nor a product may have its own way of applying. Today the older flow still has one.
 
 ## What should hold for every part
 

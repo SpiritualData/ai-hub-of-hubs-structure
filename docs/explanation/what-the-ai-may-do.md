@@ -2,7 +2,7 @@
 
 What the hub may do for somebody, who decides it, what happens to their data, and what happens when something fails. It belongs to [How each part of the hub relates to ESOI](how-each-part-relates-to-esoi.md), which explains the words used here. State: 24 December 2026. **(planned)** marks what isn't true yet.
 
-Humans should stay in control of the decisions that matter, and responsible for them (Santoni de Sio & van den Hoven, 2018). For that it has to be clear who gives the AI authority, how far it reaches and how it ends.
+Humans should stay in control of the decisions that matter (Santoni de Sio & van den Hoven, 2018). For that it has to be clear who gives the AI authority, how far it reaches and how it ends.
 
 ## Who answers
 
@@ -14,6 +14,8 @@ When something has to be known or decided before the work can go on:
 | **The AI proposes, the person confirms with one tap** | The AI has a good answer, and it touches something the person owns or sees, costs something, or can't be undone | "I'd call this quest *Learn to sail*. OK?" |
 | **The AI answers, and it is noted** | The answer is on record, the person gave it for good earlier, or the solution declares a default or a technical setting. Or the AI's own answer can be undone, is free, and touches nothing the person owns or sees | How often to try again after a failure |
 | **The AI answers within a permission** (planned) | The person said so beforehand, in their own words | "Reschedule my gym sessions whenever you need the slot" |
+
+**A permission isn't a separate kind of thing.** It is a choice made beforehand: the person lets somebody else, here the AI, take ESOI's step *choose*, within limits they state. ESOI keeps who does a step and the limits, with that step. When the moment comes and no such choice was made, or the case is outside its limits, the AI asks. Most requests need neither, because asking for something is already the choice.
 
 In the third case the person isn't told at that moment. The product keeps the note, and the hub only says that there should be one. A default never passes this way when it is stated that it can't be undone, costs something or reaches other people. If the product doesn't state it, the hub doesn't know. The fourth stays off until a permission can also be withdrawn: a change now needs words from the same conversation.
 
@@ -42,7 +44,7 @@ The last one is a judgement, so it can be wrong. Text planted in a web page or a
 | Who gives it? | The person or organization whose intent it is. The product decides who may open and change what | In place |
 | How far does it reach? | Never further than the access of the person asking | It rests on the product, which is told who asks |
 | How long, and how does it end? | Until a stated end, or as soon as the person withdraws it in ordinary words | Planned |
-| Who is accountable? | Whoever gave the permission, for what they permitted. The product's operator, for what the system did beyond it. The record has to show which it was | The record shows what was asked, what was done, and on which words of the person each change rested. The division is a proposal |
+| Can somebody see afterwards why something was done? | Yes, by asking. The record shows whether it was asked for, permitted, or a mistake of the AI. Nobody has to explain a permission they gave | The record shows what was asked, what was done, and on which words of the person each change rested |
 | What about others who are affected? | A message or anything else that reaches other people should always wait for the person's yes | Planned. Today it depends on the product |
 | What if an organization and a member disagree? | The organization's intent guides its own work and gives no access to what is the member's own. The disagreement is shown to both | Planned |
 
