@@ -29,7 +29,7 @@ Part of [The Best Parts for AI Intelligence, Assembled and Proven](../esoi/READM
   - **Measured by:**
     - **[measurement-harness](self/integrity/measuring_methods/SPECS.md#measurement-harness)**
     - **[resource-metering](self/integrity/measuring_methods/SPECS.md#resource-metering)**
-- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 283 more
+- Implemented by: [`hubofhubs/world/__init__.py`](world/__init__.py), [`hubofhubs/world/flow.py`](world/flow.py), [`hubofhubs/world/interface.py`](world/interface.py), [`hubofhubs/world/learning/__init__.py`](world/learning/__init__.py), [`hubofhubs/world/learning/interface.py`](world/learning/interface.py), [`hubofhubs/world/learning/investigation_record.py`](world/learning/investigation_record.py), [`hubofhubs/world/learning/investigation_store.py`](world/learning/investigation_store.py), [`hubofhubs/world/learning/recorded_research.py`](world/learning/recorded_research.py) and 284 more
 
 ### Top implementations of Bring in the outside world
 

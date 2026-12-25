@@ -72,7 +72,7 @@ row, uses, mark, certainty = write_a_prompt_solution_spec(request, feedback, spe
 specification_writing()
 data, selections, problems = get_the_data_for_named_slots(solution_id, slots, given, request, max_workers=max_workers, threshold=threshold)
 accounting, comparison, guard = migrate_a_prompt_to_a_solution(old_prompt_units, new_spec_places, homes)
-brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, part=part, options=options)
+brief = brief_a_worker_session(agent, calls, children, delegate, left, name, notes, original, out_of_scope, purpose, report_chars, solution_id, tools, wait, working_dir, a, area, b, background, before, brief, call, candidate, classes, context, conversation, digest, drafted, facts, first, form, given, groups, held, idea, ideals, items, lens, levels, limit, line, lines, listed, material, message, most, needed, new_rule, one, open, operation, other, preferences, problem, problems, question, repeat_note, request, results, rules, said, scope, screen, sections, settled, shape, shown, solutions, text, today, two, value, vision, wanted, weakness, weekday, what, when, why, words, part=part, options=options)
 prompt = form_a_compact_prompt_from_its_solution(solution_id, values)
 text, plan, model_list = call_a_vendors_model(model_id, prompt, planning_request, vendor_settings=vendor_settings)
 ```
