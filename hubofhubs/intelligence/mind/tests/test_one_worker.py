@@ -114,7 +114,7 @@ def test_the_offered_operations_are_the_tools_and_a_closed_one_is_named_with_why
     model = Model(says("I can't send it: no mail account is connected."))
     run("mail Sam", model)
     names = {tool.name for tool in model.tools[0]}
-    assert names == {"read_notes", "add_item", "search_web"}
+    assert names == {"read_notes", "find_list", "add_item", "search_web"}
     assert "send_mail" in shown(model, 0) and "no mail account is connected" in shown(model, 0)
     add = next(tool for tool in model.tools[0] if tool.name == "add_item")
     read = next(tool for tool in model.tools[0] if tool.name == "read_notes")
