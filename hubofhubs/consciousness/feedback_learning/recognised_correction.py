@@ -1,12 +1,15 @@
 """Correction recognised and traced: a fast model call decides whether a person's message or edit corrects the work it answers, and, when it does and the
 specifications the work rested on are known, a balanced-tier call names the one that allowed the mistake, the field to improve and the improved wording,
 rates the specifications for the Trial tier, and gives a knowledge item. No keyword or regex reading of the message: only the model decides whether it is a
-correction, and an unreadable reply or a low-confidence one proposes nothing (fail closed). Standard library plus the hub and ``esoi``."""
+correction, and an unreadable reply or a low-confidence one proposes nothing (fail closed). The knowledge item is a lesson as ESOI's Hold knowledge in context
+holds one (``esoi knowledge``): whose it is, what it came from, what it applies to and whether it is still in use. Standard library plus the hub and ``esoi``."""
 import json
 import re
+from datetime import date
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from esoi import Lazy, implementation
+from esoi.understanding.solution_consideration import knowledge
 
 from hubofhubs.world.model_plumbing.interface import ModelPlumbing
 
@@ -53,6 +56,13 @@ def confidence_of(data: Mapping[str, Any]) -> float:
         return float(data.get("confidence"))
     except (TypeError, ValueError):
         return 0.0
+
+
+def lesson(claim: str, person: str, correction: str, solution_id: str) -> Dict[str, Any]:
+    """One lesson as ESOI holds knowledge in context: what is claimed, whose perspective it is, the correction it came from, what it applies to, and a status that takes it out of use."""
+    today = date.today()
+    return knowledge.item_of({"claim": claim, "kind": "lesson", "source": "mistake: a correction in the person's own words", "perspective": person,
+                              "context": correction, "solution_ids": solution_id, "recorded": today.isoformat()}, today)
 
 
 def unresolved(person: str) -> Dict[str, Any]:
@@ -122,8 +132,8 @@ class RecognisedCorrection:
         if spec_id not in ids or not field or not value:
             return {"edit": None, "knowledge": None, "ratings": ratings}
         edit = {"kind": "spec_edit", "target": spec_id, "field": field, "value": value, "scope": person, "reason": correction}
-        knowledge = str(data.get("knowledge") or "").strip()
-        item = ({"claim": knowledge, "kind": "correction", "source": person or "a person", "solution_ids": [spec_id]} if knowledge else None)     # kept on the one specification the mistake was traced to, never on every one that was read
+        learned = str(data.get("knowledge") or "").strip()
+        item = lesson(learned, person, correction, spec_id) if learned else None     # kept on the one specification the mistake was traced to, never on every one that was read
         return {"edit": edit, "knowledge": item, "ratings": ratings}
 
     def read_ratings(self, raw: Any, ids: Any, scale: Sequence[str]) -> List[Dict[str, str]]:

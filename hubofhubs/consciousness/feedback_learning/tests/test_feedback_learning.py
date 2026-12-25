@@ -116,7 +116,10 @@ def test_a_correction_with_specifications_names_the_one_that_allowed_the_mistake
                     {"specification_id": "sol-a", "field": "approach", "value": "Be concise.", "knowledge": "Readers want brevity."}])
     out = arm.recognise("too long", "a long answer", person="p1", specifications=SPECS, ask=reply)
     assert out["edit"] == {"kind": "spec_edit", "target": "sol-a", "field": "approach", "value": "Be concise.", "scope": "p1", "reason": "say less"}
-    assert out["knowledge"] == {"claim": "Readers want brevity.", "kind": "correction", "source": "p1", "solution_ids": ["sol-a"]}
+    held = out["knowledge"]
+    assert {k: held[k] for k in ("claim", "kind", "perspective", "context", "solution_ids", "status")} == {
+        "claim": "Readers want brevity.", "kind": "lesson", "perspective": "p1", "context": out["correction"], "solution_ids": ["sol-a"], "status": "active"}
+    assert held["source"].startswith("mistake: ")
     assert out["ratings"] == []
 
 
