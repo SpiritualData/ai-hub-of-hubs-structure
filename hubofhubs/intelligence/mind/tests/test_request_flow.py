@@ -184,3 +184,17 @@ def test_the_record_names_the_persons_own_turns_and_where_they_are():
     said = ({"by": "p1", "text": "add oil"}, {"by": "p2", "text": "why?"})
     view = run("yes", [], conversation=said, subject="the kitchen list")[0].record.view()
     assert "the person: add oil" in view and "p2: why?" in view and "the kitchen list" in view
+
+
+def test_where_changes_wait_for_a_yes_the_system_is_asked_to_keep_the_change_and_nothing_is_made():
+    class Holding(Shop):
+        def hold(self, name, inputs, person="", subject=""):
+            return Receipt(name, "waiting", "adds", why="Add Oil? Nothing changes until you say yes.")
+
+    response, shop, _ = run("Please add oil!", [Decision((ADD,), settled=True)], shop=Holding(), changes_wait=True)
+    assert shop.calls == [] and response.text == "Add Oil? Nothing changes until you say yes."
+
+
+def test_a_system_that_cannot_keep_a_change_does_not_make_it_where_changes_wait():
+    response, shop, wrote = run("Please add oil!", [Decision((ADD,), settled=True)], changes_wait=True)
+    assert shop.calls == [] and "can't keep one" in wrote[0]

@@ -27,7 +27,8 @@ FINDINGS = (TRUTH, REQUEST, FORM)
 @dataclass(frozen=True)
 class Asked:
     """A request as it came in. ``conversation`` is what was said before it, oldest first, each with ``by`` and ``text``. ``attachments`` are only the ones that arrived.
-    ``shared``: others read this conversation too. ``only_talk``: the person asked that nothing is changed for now."""
+    ``shared``: others read this conversation too. ``only_talk``: the person asked that nothing is changed for now.
+    ``changes_wait``: the person's standing permission is that a change waits for their yes; otherwise it may be made at once."""
     words: str
     person: str = ""
     subject: str = ""                                        # what it is about in the system's own terms, when that is known
@@ -37,6 +38,7 @@ class Asked:
     added: Tuple[Mapping[str, Any], ...] = ()                # what the person said while the work ran, each with ``by`` and ``text``
     shared: bool = False
     only_talk: bool = False
+    changes_wait: bool = False
 
 
 @dataclass(frozen=True)

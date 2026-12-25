@@ -171,8 +171,13 @@ def through_the_door(step: Step, record: RequestRecord, known: Mapping[str, Oper
     effect = effect_of(step, known)
     if not_asked:
         return Receipt(step.operation, REFUSED, effect, why=not_asked, inputs=dict(step.inputs))
+    act = system.carry_out
+    if record.asked.changes_wait and effect != READS:      # their standing permission: the system keeps the call for their yes
+        act = getattr(system, "hold", None)
+        if act is None:
+            return Receipt(step.operation, REFUSED, effect, why="their changes wait for a yes and this system can't keep one for it", inputs=dict(step.inputs))
     try:
-        receipt = system.carry_out(step.operation, step.inputs, record.asked.person, record.asked.subject)
+        receipt = act(step.operation, step.inputs, record.asked.person, record.asked.subject)
     except Exception as error:      # noqa: BLE001  the system promises a receipt; without one nobody knows what happened, and the reply has to say so
         state, why = (FAILED, "it could not be read") if effect == READS else (UNKNOWN, "it was sent, and nobody knows whether it happened")
         receipt = Receipt(step.operation, state, effect, why=f"{why} ({type(error).__name__})")

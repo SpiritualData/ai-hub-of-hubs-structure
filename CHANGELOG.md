@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A request can say that the person's changes wait for their yes (`Asked(changes_wait=True)`): the flow then asks the system to keep each change (`hold`) instead of carrying it out, after it has judged that the person asked for it.
+
 - The request flow and the one worker's parts are in the public API (`respond_to_request`, `Parts`, `Decision`, `request_flow_Step`, `Limits`, `Response`, `Host`, `QuietHost`, `Reader`, `one_worker_parts`, `parts_for_tiers`).
 - After any change that got no answer, no further change of any kind is made in the same request. A change's receipt keeps the words of the person it rested on. In a conversation others read, a private passage is left out of every receipt and a read's own sentence is held back unless the system marks it open to all. A sentence the reply check gives no verdict on is asked once more and then counts as not checked. A passage's reference is shown to the worker.
 - Choose who answers a pending input asks for a yes when a declared default or a setting is stated to be impossible to undo, to cost something or to reach other people. It was applied unseen.
