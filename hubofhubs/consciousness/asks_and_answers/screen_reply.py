@@ -18,7 +18,8 @@ RULES = (
     "- Something they say that differs from what is held (another time, place, amount or name) is the new value: give it about that line or id, with the parameter or field, never only as an outcome or as knowledge.",
     "- When their words say why they chose an answer (\"by 11, because I get up at 7\"), the answer is what they chose (\"by 11\") and add \"reason\": the words that say why, copied. Without such words leave \"reason\" out.",
     "- Add \"choice\": {\"was\": \"wrong\", \"reached\" or \"again\", \"why\": their words} only when their words say that what was chosen was the wrong thing, is reached, or is to be chosen again.",
-    "Reply with one JSON object only: {\"answers\": [...], \"keep\": ..., \"keep_words\": ..., \"cut\": [...], \"cut_words\": ...}. Leave out what does not apply.")
+    "- Another thing that could be done, beside what is held, goes in \"options\": [{\"answer\": the thing, \"words\": their words that name it}]. It changes no line that is held.",
+    "Reply with one JSON object only: {\"answers\": [...], \"options\": [...], \"keep\": ..., \"keep_words\": ..., \"cut\": [...], \"cut_words\": ...}. Leave out what does not apply.")
 
 
 def solutions_for(queue: Any, words: str, state: State) -> Dict[str, Any]:

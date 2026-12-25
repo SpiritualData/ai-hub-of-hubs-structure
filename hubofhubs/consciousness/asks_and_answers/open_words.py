@@ -25,10 +25,11 @@ Every part of what they say that tells what they want, have trouble with or woul
     "sure_words": the words that show how sure, or "".
     "options": when they have not decided between several ways, each of them, copied.
     "by": the words naming somebody else who does it, or "".
+    "by_ai": true when what "by" names is an AI or a program, else false.
     "reason": the words that say why they chose this, or this time or way, such as what follows "because". "" when they give no reason: never make one up.
 - "conflicting": two things they say that cannot both hold, where they do not say which holds.
 
-Reply with one JSON object only: {"problems": [], "wishes": [], "signs": [], "actions": [{"action": "", "sure": "", "sure_words": "", "options": [], "by": "", "reason": ""}], "conflicting": [{"first": "", "second": ""}]}
+Reply with one JSON object only: {"problems": [], "wishes": [], "signs": [], "actions": [{"action": "", "sure": "", "sure_words": "", "options": [], "by": "", "by_ai": false, "reason": ""}], "conflicting": [{"first": "", "second": ""}]}
 
 WHAT THEY SAY:
 "%s\""""
@@ -58,6 +59,7 @@ class Action:
     by: str = ""
     reason: str = ""      # why this answer and no other, in their words: ESOI's answer_reason
     sides: Tuple[str, ...] = ()      # the two sayings this line is between, when they cannot both hold
+    by_ai: bool = False      # whether who they named is an AI or a program
 
 
 @dataclass(frozen=True)
@@ -153,7 +155,8 @@ def action_of(item: Mapping[str, Any], words: str, others: Sequence[str] = ()) -
         line = f"{line}: {' or '.join(missing)}"
     by = str(item.get("by") or "").strip()
     return Action(capital(line), "stated" if stated else "implied", quote or (held if quoted(held, [words]) else words), level if stated else "", shown if stated else "",
-                  by if quoted(by, [words]) and words_of(by) not in ("i", "me", "we", "us", "yo", "nosotros") else "", reason)
+                  by if quoted(by, [words]) and words_of(by) not in ("i", "me", "we", "us", "yo", "nosotros") else "", reason,
+                  by_ai=item.get("by_ai") is True)
 
 
 def conflicts(value: Any, words: str) -> Tuple[Tuple[str, str], ...]:
@@ -267,7 +270,7 @@ def line_answer(action: Action, form: Mapping[str, Any], solutions: Mapping[str,
                          "parameters": [f"{v['name']} ({v['question'] or v['name'].replace('_', ' ') + '?'})" for v in values]}}
     return answer("solution", action.line, action.origin, action.words, certainty=action.certainty, certainty_words=action.certainty_words, answer_reason=action.reason,
                   values={v["name"]: {"answer": v["value"], "origin": "stated", "words": v["value"]} for v in values},
-                  operator={"answer": f"{action.by} (human)", "origin": "stated", "words": action.by} if action.by else None,
+                  operator={"answer": f"{action.by} ({'ai' if action.by_ai else 'human'})", "origin": "stated", "words": action.by} if action.by else None,
                   problems=list(found.problems[:1]) and [capital(found.problems[0])], ideals=list(found.signs[:1]) and [capital(found.signs[0])], **which)
 
 

@@ -268,6 +268,9 @@ NAMES = {
     "hubofhubs.consciousness.asks_and_answers.doable": (
         "lines_an_ai_can_do",
     ),
+    "hubofhubs.consciousness.asks_and_answers.ai_work": (
+        "asked_for_now",
+    ),
     "hubofhubs.consciousness.asks_and_answers.screens": (
         "screen_text",
     ),

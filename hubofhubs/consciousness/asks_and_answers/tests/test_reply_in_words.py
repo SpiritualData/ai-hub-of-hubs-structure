@@ -442,3 +442,11 @@ def test_a_line_for_ai_runs_at_once_only_when_asked_for_now(queue, words, now, r
     done = queue.reply_in_words("pat", words, Model(found=found, form=form, now=now))
     lines = [a for a in [*done["handed"], *done["later"]]]
     assert done["ok"] and len(done["handed"]) <= len(lines) and (not lines or len(done["handed"]) == runs), done
+
+
+def test_another_way_said_in_a_reply_becomes_an_option_and_one_not_said_is_dropped():
+    from hubofhubs.consciousness.asks_and_answers import reply_checks
+    from hubofhubs.consciousness.asks_and_answers.held import state_of
+    turn = reply_checks.Turn(state_of({}), "Another option is a swim at the pool.", lambda prompt: "", (), frozenset(), "", False, {})
+    kept, lost = reply_checks.brought([{"answer": "Swim at the pool", "words": "a swim at the pool"}, {"answer": "Lift weights"}], turn)
+    assert kept == [{"answer": "Swim at the pool", "origin": "stated", "words": "a swim at the pool"}] and len(lost) == 1

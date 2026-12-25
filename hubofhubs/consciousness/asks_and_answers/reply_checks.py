@@ -87,8 +87,8 @@ def parsed(reply: Any) -> Dict[str, Any]:
         value = found.get(name)
         if value not in (None, "") and not isinstance(value, str) and not (isinstance(value, list) and all(isinstance(v, (str, int)) for v in value)):
             raise Unusable(f"\"{name}\" has to be ids")
-    if not set(found) <= {"answers", "keep", "keep_words", "cut", "cut_words", "said", "choice"}:
-        raise Unusable(f"the object holds only answers, keep, keep_words, cut and cut_words, not {', '.join(sorted(set(found)))}")
+    if not set(found) <= {"answers", "keep", "keep_words", "cut", "cut_words", "said", "choice", "options"}:
+        raise Unusable(f"the object holds only answers, options, keep, keep_words, cut and cut_words, not {', '.join(sorted(set(found)))}")
     return found
 
 
@@ -463,6 +463,19 @@ def verdict_of(said: Any, turn: Turn) -> Optional[Dict[str, str]]:
     return {"was": str(said["was"]), "why": why or turn.words} if why or said["was"] == "again" else None
 
 
+def brought(value: Any, turn: Turn) -> Tuple[List[Dict[str, str]], List[Mapping[str, str]]]:
+    """Other things that could be done which their words add, as ``esoi answer`` takes options; one their words don't hold is dropped."""
+    kept: List[Dict[str, str]] = []
+    lost: List[Mapping[str, str]] = []
+    for one in value if isinstance(value, list) else []:
+        answer, words = (str(one.get(k) or "").strip() for k in ("answer", "words")) if isinstance(one, Mapping) else ("", "")
+        if answer and (quoted(words, [turn.words]) or quoting.in_their_words(answer, turn.words)):
+            kept.append({"answer": answer, "origin": "stated", "words": words if quoted(words, [turn.words]) else turn.words})
+        else:
+            lost.append(dropping(one, "their words don't name this"))
+    return kept, lost
+
+
 def checked(reply: Mapping[str, Any], turn: Turn) -> Checked:
     """The model's whole reply, checked."""
     coming = [str(a.get("answer") or "") for a in reply.get("answers") or [] if str(a.get("about")) == "solution"]
@@ -484,6 +497,10 @@ def checked(reply: Mapping[str, Any], turn: Turn) -> Checked:
         refused += [why] if why else []
         if value:
             file[name] = value
+    options, lost = brought(reply.get("options"), turn)
+    dropped += lost
+    if options:
+        file["options"] = options
     if verdict := verdict_of(reply.get("choice"), turn):
         file["choice"] = verdict
     return Checked(file, tuple(dropped), tuple(differs), tuple(refused), reasons)
