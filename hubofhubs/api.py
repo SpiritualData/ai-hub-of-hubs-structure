@@ -691,6 +691,12 @@ NAMES = {
     "hubofhubs.intelligence.mind.interface": (
         "Reasoning",
     ),
+    "hubofhubs.intelligence.mind.one_worker.parts": (
+        "Reader", "one_worker_parts", "parts_for_tiers",
+    ),
+    "hubofhubs.intelligence.mind.request_flow": (
+        "Decision", "Host", "Limits", "Parts", "QuietHost", "Response", "respond_to_request",
+    ),
     "hubofhubs.intelligence.mind.request_record": (
         "Asked", "Finding", "RequestRecord", "Version",
     ),
@@ -1331,6 +1337,7 @@ RENAMED = {
     "PRIORITY_SUBJECTS": "hubofhubs.consciousness.prioritization.types:SUBJECTS",
     "structure_watch_due": "hubofhubs.intelligence.proactivity.standing:due",
     "TRIGGER_KINDS": "hubofhubs.intelligence.proactivity.triggers:KINDS",
+    "request_flow_Step": "hubofhubs.intelligence.mind.request_flow:Step",     # session_events has a Step too
     "WINDOW_DAYS": "hubofhubs.intelligence.proactivity.window:DAYS",
     "acp_protocol_log": "hubofhubs.world.tools.delegated_agent_sessions.acp_protocol:log",
     "bm25_store_BOOTSTRAP_MAX_BYTES": "hubofhubs.intelligence.subconscious.context_retriever.assemblers.bm25_store:BOOTSTRAP_MAX_BYTES",
