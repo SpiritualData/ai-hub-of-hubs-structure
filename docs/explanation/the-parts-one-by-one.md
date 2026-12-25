@@ -5,7 +5,7 @@ checks are on [How each part of the hub relates to ESOI](how-each-part-relates-t
 
 **How to read an entry**
 
-- **Should apply** names ESOI solutions this part is meant to use instead of having its own version. Of the hub's 288 implementations, 1 names an ESOI solution today, so read these lines as the plan.
+- **Should apply** names ESOI solutions this part is meant to use instead of having its own version. Of the hub's 288 implementations, 4 call one today (in *Signal risks before risky steps*, *Learn from feedback* and *Act as a representative*, marked **applied**), so read the other lines as the plan.
 - **Contains an ESOI job** means that a job inside this part is defined by ESOI, and the hub offers ways to do it. This is so today.
 - **Closest work** is the nearest earlier work we found, and what the hub does differently. It isn't necessarily where the part came from.
 - **Result** is the share of cases passed by the implementation in use. The cases are the hub's own and also served to choose it. The [status page](../reference/status.md) has intervals and rivals, and calls an implementation an *arm*.
@@ -137,9 +137,9 @@ This group understands a request, finds what bears on it, decides, acts through 
 
 ### Signal risks before risky steps
 - **Does:** recognizes which known risks a step carries and reports the most important ones. It decides nothing. What may be done is decided by [the rules every change passes](what-the-ai-may-do.md#before-anything-is-changed).
-- **Should apply:** *Find the risk tags*, *Apply the risk tags*.
+- **Should apply:** *Find the risk tags* (**applied**) and *Apply the risk tags* (**applied** by the ranked report, which isn't the implementation in use).
 - **Closest work:** finding the risks of language model agents by letting them act in an emulated world (Ruan et al., 2023). Theirs is a test beforehand, and this is a report during the work. In medical records, the more often a reminder was repeated the less often it was accepted (Ancker et al., 2017), so repeats should be few.
-- **Result: not useful yet.** It warns about most ordinary steps too (22 of 30), so its warnings say little, though it missed none of the 30 risky ones. That makes 38 of 60 cases right, no better than having no such part.
+- **Result: not useful yet.** It warns about most ordinary steps too (22 of 30), so its warnings say little, though it missed none of the 30 risky ones. That makes 38 of 60 cases right, no better than having no such part. The implementation in use goes by words. Letting a fast model read the step instead got 57 of the same 60 right, with 3 false warnings and no risky step missed. It isn't in use yet.
 
 ### Start standing work when due
 - **Does:** says which repeating work is due and as what request. The normal flow then does it.
@@ -215,7 +215,7 @@ What it follows, in this order: what the person said, then the intent they state
 
 ### Learn from feedback
 - **Does:** recognizes a correction in ordinary words, finds the specification that allowed the mistake, and proposes the change. Another solution applies it.
-- **Should apply:** *Correct specifications in place*, *Refine metrics toward owner value*, *Hold knowledge in context*.
+- **Should apply:** *Hold knowledge in context* (**applied**, to keep whom a lesson applies to and where it came from), *Correct specifications in place*, *Refine metrics toward owner value*.
 - **Closest work:** defect prevention, in which each defect is traced to its cause, the process is changed, and data is kept on whether that helped (Mays et al., 1990). The hub shares the first two steps and still lacks the third. A lesson should say whom it applies to, and stay only if a later similar case goes better.
 - **Result:** 19 of 19 cases for proposing the right change. Whether behaviour improves afterwards isn't measured.
 
@@ -227,20 +227,20 @@ What it follows, in this order: what the person said, then the intent they state
 
 ### Prioritize what competes for attention
 - **Does:** orders waiting work, questions and goals by what the person said matters, shows why, and lets them change the order. *Understand next focus* recommends one step. This part orders what is already waiting.
-- **Should apply:** *Work toward the next milestone*.
+- **Should apply:** nothing ESOI offers in a usable form yet. *Work toward the next milestone* keeps the measurements around a piece of work, and ESOI's own ordering reads the files of a project. Ordering waiting items that a program hands over is missing there.
 - **Closest work:** attention-sensitive alerting, which weighs the cost of waiting against the cost of interrupting (Horvitz et al., 1999). The aim isn't to copy the order a person would pick on a busy day: people tend to choose what looks urgent over what matters more to them (Zhu et al., 2018).
 - **Result:** 34 of 34 cases, ahead of the order given.
 
 ### Act as a representative
 - **Does:** establishes for whom the AI acts, with what authority and access, and passes that to every other part.
-- **Should apply:** *Communicate intent*, *Interpret philosophy* when somebody asks to be judged by a stated philosophy.
+- **Should apply:** *Communicate intent*, and *Interpret philosophy* when somebody asks to be judged by a stated philosophy (**applied**: the framework is worked out and carried along, but nothing judges by it yet).
 - **Closest work:** surrogate decision makers, who are asked to decide as another person would. In a review of studies, relatives and chosen surrogates predicted patients' treatment wishes with 68% accuracy (Shalowitz et al., 2006), and AI models of real people did only a little better than a general model (Peng et al., 2025). So deciding as somebody would is a
   prediction. It is shown as one, and what the person said always comes before it. Several people don't add up to one perspective by a neutral formula (List & Pettit, 2002): when they disagree, the hub shows the disagreement and who may decide.
 - **Result:** not measured.
 
 ### Take in requests once
 - **Does:** takes requests from every declared source and records who each is from, in their exact words.
-- **Should apply:** *Interpret a request*, *Record the latest interaction*.
+- **Should apply:** *Interpret a request*, *Record the latest interaction*. Both need ESOI to accept a received message as data first.
 - **Closest work:** the idempotent receiver again (Helland, 2012). "Once" is about one message. The same wish in new words is a new message, linked to the first and not dropped.
 - **Result:** not measured.
 

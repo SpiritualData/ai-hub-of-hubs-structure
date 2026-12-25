@@ -133,7 +133,7 @@ Each name links to its entry, with the ESOI solutions it should apply and what d
 | [Prepare information for the Mind](the-parts-one-by-one.md#prepare-information-for-the-mind) | Finds what bears on a request | Pirolli, 2005 | One piece of it: 235 of 395 |
 | [Plan and respond to a request](the-parts-one-by-one.md#plan-and-respond-to-a-request) | Decides each next step and writes the reply | Nau et al., 2003 | Not measured. New version not in use yet |
 | [Keep working toward what matters beyond the request](the-parts-one-by-one.md#keep-working-toward-what-matters-beyond-the-request) | Finds what the AI can do for a person's longer aims | Aha, 2018 | Not measured |
-| [Signal risks before risky steps](the-parts-one-by-one.md#signal-risks-before-risky-steps) | Warns of known risks | Ruan et al., 2023 | **Not useful yet:** 38 of 60, warns too often |
+| [Signal risks before risky steps](the-parts-one-by-one.md#signal-risks-before-risky-steps) | Warns of known risks | Ruan et al., 2023 | **Not useful yet:** 38 of 60, warns too often (57 with a model, not in use yet) |
 | [Start standing work when due](the-parts-one-by-one.md#start-standing-work-when-due) | Says which repeating work is due | Kinny & Georgeff, 1991 | 43 of 43, clear lead |
 | **[World: Bring in the outside world](the-parts-one-by-one.md#world-bring-in-the-outside-world)** | Brings in outside material with its source | Wiederhold, 1992 | Not measured |
 | [Send model calls through one path](the-parts-one-by-one.md#send-model-calls-through-one-path) | Chooses and calls models, and records the cost | Chen et al., 2023 | 30 of 30 for taking over when a vendor fails, own tests |
@@ -157,7 +157,7 @@ Comparing a stated design with the code, and reporting where they differ, is an 
 
 | Statement | The check | On 24 December 2026 |
 |---|---|---|
-| Parts apply the ESOI solutions named | Each is in `uses_solution_ids`, and a run shows the call | **Fails.** Of 288 implementations, 1 names an ESOI solution, and that one is a coding practice |
+| Parts apply the ESOI solutions named | Each is in `uses_solution_ids`, and a run shows the call | **Fails.** Of 288 implementations, 4 call an ESOI solution, in three parts |
 | What a prompt says comes from specifications | No instruction to a model is written in the code | **Fails.** At least 78 prompt texts in 43 files |
 | Every change in a connected product passes the same rules | Nothing else changes anything there | **Fails.** An older path for common requests and two tools for outside systems still act by themselves |
 | ESOI's rules have one version | Somebody compares each part with the ESOI solutions it applies. This is a review, not an automatic check | Not done |
