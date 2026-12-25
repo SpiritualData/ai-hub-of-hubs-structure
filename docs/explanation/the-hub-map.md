@@ -37,7 +37,7 @@ solution states its role: what it is responsible for, what it is not, and which 
   reader can cite. Tools groups what the AI can use by category, and every implementation of a category does the same job: Web Search, File
   Reading, File Editing, Connected System Operations and Delegated Agent Sessions. Model Plumbing is the one way every part asks a model (the Model
   Tier Chooser picks the model, the Vendor Model Caller reaches the vendor), and Learning reports which of the hub's research is out of date.
-- **Consciousness** is the humans who interact with the system, and its metrics change with alignment to humans or policies. Representatives are
+- **Consciousness** is the awareness of the humans who interact with the system, and the place where the system meets it. Its metrics change with alignment to humans or policies. Representatives are
   AI personas that carry a person's authority and data scope. Request Intake takes in what people ask, from the sources Body declares. Judgment
   Calls decides, for each person, whether to ask, proceed or decline, and the decision may go to a human, another agent or a delegate. It also
   holds the consent the person has set: a step that needs the person never proceeds without a decision. Feedback Learning applies a person's

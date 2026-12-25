@@ -11,15 +11,19 @@ checks are on [How each part of the hub relates to ESOI](how-each-part-relates-t
 - **Result** is the share of cases passed by the implementation in use. The cases are the hub's own and also served to choose it. The [status page](../reference/status.md) has intervals and rivals, and calls an implementation an *arm*.
 - **(planned)** marks what isn't true yet.
 
-The five groups are named after a being. The names sort jobs by what makes their results better: a group called World gets better when outside services do, a group called Body when the connected product does
-([the hub map](the-hub-map.md)). They claim nothing about awareness or selfhood. Naming a program after an ability it is hoped to have misleads readers, and its author first of all (McDermott, 1976), so each group is also called by what it does, and that name is the one that counts.
+The hub is pictured as a living being, and its five groups are named after what a being has: a Self, a Body, an Intelligence, a World around it, and a Consciousness, which is that of the people it serves. Each section starts with what its name is intended to mean and the closest definition we found elsewhere. After the
+name comes what the group does. The groups sort jobs by what makes their results better: World gets better when outside services do, Body when the connected product does ([the hub map](the-hub-map.md)).
 
 [Self](#the-self-run-the-parts-as-one-whole) · [Body](#body-fit-the-hub-to-a-system) · [Intelligence](#intelligence-turn-a-request-into-a-response) · [World](#world-bring-in-the-outside-world) · [Consciousness](#consciousness-align-with-the-people-served) · [References](#references)
 
 ## The Self: Run the parts as one whole
 
-One flow handles a request, and people see the same steps that the program runs and records. It should apply ESOI's *Run a solution flow*. The closest earlier work is
-autonomic computing, in which systems manage themselves by goals that people set (Kephart & Chess, 2003). The hub manages less by itself: it doesn't change its own goals or rebuild itself while it runs.
+The intended meaning of **Self** is all the parts of an AI system working together as one whole. The closest outside definition is psychology's: the totality of an individual, with everything that characterizes it, conscious or not, mental or physical (American Psychological Association [APA], n.d.-e).
+Both mean the whole, and not one more part beside the others.
+
+This group puts the hub together, gives each part its role and checks that what the parts say and do agrees. It also holds the one flow that takes a request through the other four groups, which should apply ESOI's *Run a solution flow*.
+
+**Closest work:** autonomic computing, in which systems manage themselves by goals that people set (Kephart & Chess, 2003). The hub manages less by itself: it doesn't change its own goals or rebuild itself while it runs.
 
 **Result of the whole: 0 of 6** whole tasks completed, on an offline run without keys. Its reports of what it had done matched the record in all 6. No run with a model is recorded yet, so this says little about its ability and shows that nothing good has been shown.
 
@@ -44,11 +48,20 @@ autonomic computing, in which systems manage themselves by goals that people set
 
 ## Body: Fit the hub to a system
 
-A product declares where its data is, where requests come from and which operations it offers. The hub asks a fixed set of questions, the product answers them, and the hub works from the answers. That should be ESOI's *Apply a solution to an intent*. The closest earlier work is program families, where what programs share is studied before what sets them apart
-(Parnas, 1976).
+The intended meaning of **Body** is the form of the particular system the AI lives in: where its data is, where its requests come from, and what the AI can do in it. The closest outside definition is the entire physical structure of an organism (APA, n.d.-a). The hub's Body is made of software and data instead,
+and like a living body it differs from one system to the next.
 
-That a second product needs new answers and no new code is a hypothesis. Reuse often fails because of assumptions nobody wrote down (Garlan et al., 1995). A
-difference that no question asks about is therefore a gap in the hub's specifications, and connecting a second, unlike product is the test. It hasn't been run.
+This group asks every system the same questions. The product answers them, and the hub works from the answers. That should be ESOI's *Apply a solution to an intent*.
+
+Two names inside it continue the picture:
+
+- **Hands** means the connections through which the AI acts in the system ([Make integrations accessible to the AI](#make-integrations-accessible-to-the-ai)).
+- **Muscle Memory** means carrying out a familiar request without planning it again ([Answer requests with practiced operations](#answer-requests-with-practiced-operations)). The closest outside definition is that of a habit: well-learned behavior that runs with little or no conscious intent (APA, n.d.-c). The hub's operations are written down beforehand and not
+  learned by repetition ([full comparison](muscle-memory-and-its-analogy.md)).
+
+**Closest work:** program families, where what programs share is studied before what sets them apart (Parnas, 1976).
+
+**Not shown yet:** that a second product needs new answers and no new code. Reuse often fails because of assumptions nobody wrote down (Garlan et al., 1995), so a difference that no question asks about is a gap in the hub's specifications. Connecting a second, unlike product is the test. It hasn't been run.
 
 ### Make integrations accessible to the AI
 - **Does:** knows what each operation of a connected product takes and does, and whether it can be reached. Inside it, *Carry out a system's operations* is to become **the only way a request changes something in a connected product**. Today others act too: an older path for common requests, and the tools *Operate connected systems* and *Write through MCP*.
@@ -80,8 +93,20 @@ difference that no question asks about is therefore a gap in the hub's specifica
 
 ## Intelligence: Turn a request into a response
 
-This group understands a request, finds what bears on it, decides, acts through the Body and answers. The closest earlier work is case-based reasoning: find similar cases,
-reuse them, check the solution and keep what was learned (Aamodt & Plaza, 1994). The hub keeps specified and measured solutions instead of past cases, and the person takes part in the choice.
+The intended meaning of **Intelligence** is how the AI system processes information to turn a request into the best response it can, given everything relevant. The closest outside definition says that intelligence "measures an agent's ability to achieve goals in a wide range of environments" (Legg & Hutter, 2007, p. 402). Theirs is an amount
+that an agent has. Here it is the processing itself, and each part's metric says how well it is done.
+
+This group understands a request, finds what bears on it, decides, acts through the Body and answers. Five names inside it say which kind of processing is meant:
+
+| Name | Intended meaning | Closest outside definition |
+|---|---|---|
+| **The Mind** ([Plan and respond to a request](#plan-and-respond-to-a-request)) | What the AI sees, decides and writes for one request | All the mental activity of an organism, or more narrowly its thinking (APA, n.d.-d). The hub means the narrow sense. |
+| **The Higher Mind** ([Keep working toward what matters beyond the request](#keep-working-toward-what-matters-beyond-the-request)) | The long view across requests: what is remembered and what is being worked toward | We found no standard one. |
+| **The Subconscious** ([Prepare information for the Mind](#prepare-information-for-the-mind)) | Finding and preparing information before the Mind asks for it | The preconscious: what isn't in awareness now and can readily be called into it (APA, n.d.-f). The hub's part also does the calling. |
+| **Critical Thinking** ([Think critically about a request](#think-critically-about-a-request)) | Holding the work on a request to a stated measure, by reasoned judgement | Careful thinking directed to a goal (Hitchcock, 2022). |
+| **The Nervous System** ([Signal risks before risky steps](#signal-risks-before-risky-steps)) | Signals that warn of the risks of a step before it is taken | Cells specialized to carry signals from the senses to where the body responds (Lentz, n.d.). The hub means only the warning signals ([full comparison](the-nervous-system-and-its-analogy.md)). |
+
+**Closest work:** case-based reasoning, which finds similar cases, reuses them, checks the solution and keeps what was learned (Aamodt & Plaza, 1994). The hub keeps specified and measured solutions instead of past cases, and the person takes part in the choice.
 
 ### Think critically about a request
 - **Does:** says what success means before the work, and checks it afterwards.
@@ -124,8 +149,12 @@ reuse them, check the solution and keep what was learned (Aamodt & Plaza, 1994).
 
 ## World: Bring in the outside world
 
-What comes from outside is material with a source, never an instruction. It should apply ESOI's *Import existing material*. The closest earlier work is the mediator, a layer between applications and sources that turns data into information (Wiederhold, 1992). The reason for the
-rule is recent: text planted in a web page or document can steer an AI that reads it (Greshake et al., 2023).
+The intended meaning of **World** is everything outside the AI system, together with how the system becomes aware of it and acts on it. The closest outside definition is that of the *environment* in reinforcement learning: whatever an agent interacts with, which is everything that isn't the agent (Sutton & Barto, 1998). The hub sets two things
+apart from it: the system the AI lives in is its Body, and the people it serves are met in Consciousness.
+
+This group brings in models, tools and published research. What comes from outside is material with a source, never an instruction, because text planted in a web page or document can steer an AI that reads it (Greshake et al., 2023). It should apply ESOI's *Import existing material*.
+
+**Closest work:** the mediator, a layer between applications and sources that turns data into information (Wiederhold, 1992).
 
 ### Send model calls through one path
 - **Does:** chooses a model for the kind of work, calls it, and records what it cost. No other part should call a model.
@@ -156,11 +185,14 @@ rule is recent: text planted in a web page or document can steer an AI that read
 
 ## Consciousness: Align with the people served
 
-**What the name means.** What matters is decided by the people the hub serves, and this group brings it to the other four. The hub has no awareness, and a stored preference isn't anyone's awareness either. The name can mislead, and using a mental word for a machine asks for more than a disclaimer: a need that
-other words don't meet, and evidence (Queloz, 2026). We can offer only the weaker reason that one word for "whoever decides what matters" helps builders keep that apart from the machinery. A reader can ignore the name and use *Align with the people served*.
+The intended meaning of **Consciousness** is the awareness of the people the AI system serves, and the place where the system meets it: what they notice, want, decide and learn. The closest outside definition is an organism's awareness of something inside or outside itself (APA, n.d.-b). The organism here is a person, and the hub is one of the things they
+are aware of and direct.
 
-The group should apply ESOI's *Communicate intent* and *Start where the owner is*. The closest earlier work asks what an AI should be aligned to: instructions, intentions, preferences, interests and values are different targets (Gabriel, 2020). The hub's target, in this order: what the person said, then the intent they stated, and only then what was
-worked out about them, marked as such. All of it stays within the authority given.
+This group is the interface with that awareness. It takes in what people ask, brings them the questions that are theirs to decide and carries their answers back, lets them watch and steer the work, and learns from what they say about it. The other four groups work from what it brings. It should apply ESOI's *Communicate intent* and *Start where the owner is*.
+
+What it follows, in this order: what the person said, then the intent they stated, and only then what was worked out about them, marked as such. All of it stays within the authority given.
+
+**Closest work:** the question of what an AI should be aligned to, where instructions, intentions, preferences, interests and values are different targets (Gabriel, 2020). The order above is the hub's answer.
 
 ### Work with the AI during a session
 - **Does:** shows what is being done and why, and lets the person steer, stop and resume.
@@ -228,6 +260,12 @@ Titles, authors and years were checked against Crossref, arXiv or the publisher'
 - Aamodt, A., & Plaza, E. (1994). Case-based reasoning: Foundational issues, methodological variations, and system approaches. *AI Communications*, *7*(1), 39-59. https://doi.org/10.3233/AIC-1994-7104
 - Advani, L. (2026). *From confident closing to silent failure: Characterizing false success in LLM agents* (arXiv:2606.09863). arXiv. https://arxiv.org/abs/2606.09863
 - Aha, D. W. (2018). Goal reasoning: Foundations, emerging applications, and prospects. *AI Magazine*, *39*(2), 3-24. https://doi.org/10.1609/aimag.v39i2.2800
+- American Psychological Association. (n.d.-a). Body. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/body †
+- American Psychological Association. (n.d.-b). Consciousness. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/consciousness †
+- American Psychological Association. (n.d.-c). Habit. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/habit †
+- American Psychological Association. (n.d.-d). Mind. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/mind †
+- American Psychological Association. (n.d.-e). Self. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/self †
+- American Psychological Association. (n.d.-f). Preconscious. In *APA dictionary of psychology*. Retrieved December 24, 2026, from https://dictionary.apa.org/preconscious †
 - Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for human-AI interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (pp. 1-13). https://doi.org/10.1145/3290605.3300233 †
 - Ancker, J. S., Edwards, A., Nosal, S., Hauser, D., Mauer, E., & Kaushal, R. (2017). Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system. *BMC Medical Informatics and Decision Making*, *17*(1), Article 36. https://doi.org/10.1186/s12911-017-0430-8
 - Anderson, B. B., Kirwan, C. B., Jenkins, J. L., Eargle, D., Howard, S., & Vance, A. (2015). How polymorphic warnings reduce habituation in the brain: Insights from an fMRI study. In *Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems* (pp. 2883-2892). https://doi.org/10.1145/2702123.2702322
@@ -250,6 +288,7 @@ Titles, authors and years were checked against Crossref, arXiv or the publisher'
 - Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. In *Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security* (pp. 79-90). https://doi.org/10.1145/3605764.3623985
 - Guyatt, G. H., Oxman, A. D., Vist, G. E., Kunz, R., Falck-Ytter, Y., Alonso-Coello, P., & Schünemann, H. J. (2008). GRADE: An emerging consensus on rating quality of evidence and strength of recommendations. *BMJ*, *336*(7650), 924-926. https://doi.org/10.1136/bmj.39489.470347.AD
 - Helland, P. (2012). Idempotence is not a medical condition. *Communications of the ACM*, *55*(5), 56-65. https://doi.org/10.1145/2160718.2160734
+- Hitchcock, D. (2022). Critical thinking. In E. N. Zalta & U. Nodelman (Eds.), *The Stanford encyclopedia of philosophy*. https://plato.stanford.edu/entries/critical-thinking/ †
 - Hohpe, G., & Woolf, B. (2003). *Enterprise integration patterns*. Addison-Wesley. https://www.enterpriseintegrationpatterns.com/ †
 - Horvitz, E. (1999). Principles of mixed-initiative user interfaces. In *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems* (pp. 159-166). https://doi.org/10.1145/302979.303030 †
 - Horvitz, E. J., Jacobs, A., & Hovel, D. (1999). Attention-sensitive alerting. In *Proceedings of the Fifteenth Conference on Uncertainty in Artificial Intelligence* (pp. 305-313). https://arxiv.org/abs/1301.6707
@@ -263,6 +302,8 @@ Titles, authors and years were checked against Crossref, arXiv or the publisher'
 - Kramer, J., & Magee, J. (2007). Self-managed systems: An architectural challenge. In *Future of Software Engineering (FOSE '07)* (pp. 259-268). https://doi.org/10.1109/FOSE.2007.19
 - Laird, J. E., Rosenbloom, P. S., & Newell, A. (1986). Chunking in Soar: The anatomy of a general learning mechanism. *Machine Learning*, *1*(1), 11-46. https://doi.org/10.1007/BF00116249
 - Larson, S., Mahendran, A., Peper, J. J., Clarke, C., Lee, A., Hill, P., Kummerfeld, J. K., Leach, K., Laurenzano, M. A., Tang, L., & Mars, J. (2019). An evaluation dataset for intent classification and out-of-scope prediction. In *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)* (pp. 1311-1316). https://doi.org/10.18653/v1/D19-1131
+- Legg, S., & Hutter, M. (2007). Universal intelligence: A definition of machine intelligence. *Minds and Machines*, *17*(4), 391-444. https://doi.org/10.1007/s11023-007-9079-x †
+- Lentz, T. L. (n.d.). Nervous system. In *Encyclopaedia Britannica*. Retrieved December 24, 2026, from https://www.britannica.com/science/nervous-system (opening sentence only)
 - Levin, R., Cohen, E., Corwin, W., Pollack, F., & Wulf, W. (1975). Policy/mechanism separation in Hydra. In *Proceedings of the Fifth ACM Symposium on Operating Systems Principles* (pp. 132-140). https://doi.org/10.1145/800213.806531
 - Li, H., Zhang, Y., Guo, Z., Wang, C., Tang, S., Zhang, Q., Chen, Y., Qi, B., Ye, P., Bai, L., Wang, Z., & Hu, S. (2026). *LLMRouterBench: A massive benchmark and unified framework for LLM routing* (arXiv:2601.07206). arXiv. https://arxiv.org/abs/2601.07206
 - Li, J. (2026). *Where does exactly-once live? Model, harness, and tool-contract effects on duplicate side effects in LLM agents* (arXiv:2609.29095). arXiv. https://arxiv.org/abs/2609.29095
@@ -270,7 +311,6 @@ Titles, authors and years were checked against Crossref, arXiv or the publisher'
 - List, C., & Pettit, P. (2002). Aggregating sets of judgments: An impossibility result. *Economics and Philosophy*, *18*(1), 89-110. https://doi.org/10.1017/S0266267102001098
 - Liu, N., Zhang, T., & Liang, P. (2023). Evaluating verifiability in generative search engines. In *Findings of the Association for Computational Linguistics: EMNLP 2023* (pp. 7001-7025). https://doi.org/10.18653/v1/2023.findings-emnlp.467
 - Mays, R. G., Jones, C. L., Holloway, G. J., & Studinski, D. P. (1990). Experiences with defect prevention. *IBM Systems Journal*, *29*(1), 4-32. https://doi.org/10.1147/sj.291.0004 †
-- McDermott, D. (1976). Artificial intelligence meets natural stupidity. *ACM SIGART Bulletin*, (57), 4-9. https://doi.org/10.1145/1045339.1045340 †
 - Minton, S. (1988). Quantitative results concerning the utility of explanation-based learning. In *Proceedings of the Seventh National Conference on Artificial Intelligence* (pp. 564-569). https://cdn.aaai.org/AAAI/1988/AAAI88-100.pdf †
 - Mintzberg, H., Raisinghani, D., & Theoret, A. (1976). The structure of "unstructured" decision processes. *Administrative Science Quarterly*, *21*(2), 246-275. https://doi.org/10.2307/2392045 †
 - Murphy, G. C., Notkin, D., & Sullivan, K. J. (2001). Software reflexion models: Bridging the gap between design and implementation. *IEEE Transactions on Software Engineering*, *27*(4), 364-380. https://doi.org/10.1109/32.917525
@@ -283,11 +323,11 @@ Titles, authors and years were checked against Crossref, arXiv or the publisher'
 - Peng, T., Gui, G., Brucks, M., Merlau, D. J., Fan, G. J., Sliman, M. B., Johnson, E. J., Althenayyan, A., Bellezza, S., Donati, D., Fong, H., Friedman, E., Guevara, A., Hussein, M., Jerath, K., Kogut, B., Kumar, A., Lane, K., Li, H., . . . Toubia, O. (2025). *Digital twins as funhouse mirrors: Five key distortions* (arXiv:2509.19088). arXiv. https://arxiv.org/abs/2509.19088
 - Pirolli, P. (2005). Rational analyses of information foraging on the web. *Cognitive Science*, *29*(3), 343-373. https://doi.org/10.1207/s15516709cog0000_20
 - Qiu, L., Ye, Y., Gao, Z., Zou, X., Chen, J., Gui, Z., Huang, W., Xue, X., Qiu, W., & Zhao, K. (2025). *Blueprint first, model second: A framework for deterministic LLM workflow* (arXiv:2508.02721). arXiv. https://arxiv.org/abs/2508.02721
-- Queloz, M. (2026). *Disciplined anthropomorphism: How to extend cognitive language to artificial intelligence* (arXiv:2611.34090). arXiv. https://arxiv.org/abs/2611.34090
 - Ruan, Y., Dong, H., Wang, A., Pitis, S., Zhou, Y., Ba, J., Dubois, Y., Maddison, C. J., & Hashimoto, T. (2023). *Identifying the risks of LM agents with an LM-emulated sandbox* (arXiv:2309.15817). arXiv. https://arxiv.org/abs/2309.15817
 - Santoni de Sio, F., & van den Hoven, J. (2018). Meaningful human control over autonomous systems: A philosophical account. *Frontiers in Robotics and AI*, *5*, Article 15. https://doi.org/10.3389/frobt.2018.00015
 - Shalowitz, D. I., Garrett-Mayer, E., & Wendler, D. (2006). The accuracy of surrogate decision makers: A systematic review. *Archives of Internal Medicine*, *166*(5), 493. https://doi.org/10.1001/archinte.166.5.493
 - Sumers, T. R., Yao, S., Narasimhan, K., & Griffiths, T. L. (2023). *Cognitive architectures for language agents* (arXiv:2309.02427). arXiv. https://arxiv.org/abs/2309.02427
+- Sutton, R. S., & Barto, A. G. (1998). *Reinforcement learning: An introduction*. MIT Press. http://incompleteideas.net/book/ebook/node28.html †
 - Wang, A., Morgenstern, J., & Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. *Nature Machine Intelligence*, *7*(3), 400-411. https://doi.org/10.1038/s42256-025-00986-z
 - Weber, R., Aha, D. W., & Becerra-Fernandez, I. (2001). Intelligent lessons learned systems. *Expert Systems with Applications*, *20*(1), 17-34. https://doi.org/10.1016/S0957-4174(00)00046-4 †
 - Wiederhold, G. (1992). Mediators in the architecture of future information systems. *Computer*, *25*(3), 38-49. https://doi.org/10.1109/2.121508
