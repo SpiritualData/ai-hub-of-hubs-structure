@@ -131,7 +131,16 @@ class AskProvider:
 
     def answer(self, messages: Sequence[Mapping[str, str]], model: Optional[str] = None, system: Optional[str] = None) -> str:
         user = "\n\n".join(m["content"] for m in messages if m.get("role") == "user")
-        return self.ask((f"{system}\n\n---\n\n" if system else "") + user)
+        return in_its_place(self.ask((f"{system}\n\n---\n\n" if system else "") + user))
+
+
+def in_its_place(reply: Any) -> Any:
+    """The decision asks for a JSON object of its own inside the object Apply philosophy asks for, and a model at times gives the inner one alone. It is the judgement, with no
+    assumption named, so it is put where the judgement belongs; every other reply is left as it is."""
+    found = parse_json(reply)
+    if not isinstance(found, Mapping) or found.get("judgement") or not isinstance(found.get("judgements"), list):
+        return reply
+    return json.dumps({"judgement": {"judgements": found["judgements"]}, "assumptions_applied": found.get("assumptions_applied") or []}, ensure_ascii=False)
 
 
 def apply_philosophy(ask: Callable[[str], str], decision: str) -> Dict[str, Any]:

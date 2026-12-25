@@ -109,3 +109,13 @@ def test_a_failed_call_the_next_one_makes_good_does_not_fail_the_judge(tmp_path,
     replies = iter(["no judgement here", applied(reply(**{"search-specifications": (1.0, "")}))])
     got = applicability.judge_once(lambda prompt: next(replies), "seed", "one that fails once", one, {e["id"]: e for e in ENTRIES})
     assert "__error__" not in got and got["search-specifications"]["likelihood"] == 1.0
+
+
+def test_the_hubs_own_form_given_alone_is_the_judgement(tmp_path, monkeypatch):
+    """The model at times answers with the inner object only, which was thrown away as a failed call."""
+    monkeypatch.setenv("ESOI_REUSE_DIR", str(tmp_path))
+    one = [next(e for e in ENTRIES if e["id"] == "search-specifications")]
+    alone = "```json\n" + reply(**{"search-specifications": (0.75, "")}) + "\n```"
+    got = applicability.judge_once(lambda prompt: alone, "seed", "one that answers with the inner form", one, {e["id"]: e for e in ENTRIES}, attempts=1)
+    assert "__error__" not in got and got["search-specifications"]["likelihood"] == 0.75
+    assert applicability.in_its_place("no object") == "no object" and applicability.in_its_place(applied("x")) == applied("x")
