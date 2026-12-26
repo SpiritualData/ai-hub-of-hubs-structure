@@ -4,6 +4,7 @@ One model call reads what stands around the person now and how they took the ear
 model is given are recorded lines of the hub's own brief (part ``one_thing_unasked``); what it answers is held to its form here, and an answer that does not keep it is quiet, never a guess."""
 from __future__ import annotations
 
+import logging
 from typing import Any, Callable, Dict, Mapping, Optional, Sequence
 
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
@@ -12,9 +13,11 @@ from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import extrac
 
 from esoi import implementation
 
+logger = logging.getLogger("hubofhubs.consciousness.judgment_calls.one_thing_unasked")
+
 TOOK, PASSED, SHOWN = "took", "passed", "shown"
 QUIET: Dict[str, Any] = {"noticed": [], "say": "", "why": "", "offer": "", "ask": "", "quiet": "nothing is worth raising now"}
-LONGEST = {"say": 160, "why": 200, "offer": 40, "ask": 300}
+LONGEST = {"say": 240, "why": 360, "offer": 40, "ask": 300}      # well above what the brief asks for: a good offer is never lost for a few words
 EARLIER_READ = 12
 NOTICED, NOTICED_CHARS = 8, 900
 
@@ -35,7 +38,10 @@ class OneCallOverTheirDays:
         given = {name: text for name, text in (("taken", earlier_lines(earlier)), ("language", language)) if text}
         around_them = brief_text("one_thing_unasked_data", {"now": now, "around": around, **given}, tuple(given))
         prompt = "\n\n".join((brief_text("one_thing_unasked"), brief_text("one_thing_unasked_look"), around_them, brief_text("one_thing_unasked_form")))
-        got = extract_json_object(ask(prompt) or "") or {}
+        got = extract_json_object(ask(prompt) or "")
+        if not got:      # most often a quotation mark inside a text: without a second try both the offer and all that was noticed would be lost, and nobody would know
+            logger.warning("offer-one-thing-unasked: the answer was not readable JSON and is asked for once more")
+            got = extract_json_object(ask(f"{prompt}\n\n{brief_text('one_thing_unasked_unreadable')}") or "") or {}
         listed = got.get("noticed") if isinstance(got.get("noticed"), list) else []
         noticed = [text for one in listed if (text := remove_em_dashes(" ".join(str(one or "").split()))) and len(text) <= NOTICED_CHARS][:NOTICED]
         said = {key: remove_em_dashes(" ".join(str(got.get(key) or "").split())) for key in LONGEST}

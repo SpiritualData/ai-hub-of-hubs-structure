@@ -36,3 +36,9 @@ def test_what_they_did_with_earlier_offers_is_told():
 def test_what_was_noticed_is_given_also_when_nothing_is_offered():
     said, _ = offered(json.dumps({"noticed": ["You sold more each month.", "x" * 901, 3], "quiet": "a free day"}))
     assert said["noticed"] == ["You sold more each month.", "3"] and said["quiet"]
+
+
+def test_an_answer_that_cannot_be_read_is_asked_for_once_more():
+    replies, asked = ['{"noticed": ["Ask: "How much?""]}', json.dumps({**WHOLE, "noticed": ["You sold more."]})], []
+    said = OneCallOverTheirDays().offer("Mon", "Monday, 08:10", lambda prompt: asked.append(prompt) or replies[len(asked) - 1])
+    assert said["say"] == WHOLE["say"] and said["noticed"] == ["You sold more."] and len(asked) == 2 and "could not be read" in asked[1]
