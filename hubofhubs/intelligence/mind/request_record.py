@@ -16,6 +16,7 @@ import re
 from dataclasses import dataclass, replace
 from typing import Any, List, Mapping, Optional, Sequence, Tuple
 
+from hubofhubs.intelligence.critical_thinking.response_quality.figure_grounding import SENTENCE_END
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, READS, REFUSED, UNKNOWN, WAITING, Receipt
 
 #: What a finding is about. ``truth``: it says something the record does not hold, or that contradicts it. ``request``: something asked for, or said by the person, is not honoured.
@@ -180,15 +181,27 @@ def plain_quotes(text: str) -> str:
     return text.translate({0x201c: '"', 0x201d: '"', 0x2018: "'", 0x2019: "'"})
 
 
+#: What a receipt quotes: what was saved, and where.
+QUOTED_PART = re.compile("\u201c([^\u201d]+)\u201d")
+RETOLD_FROM = 2
+
+
 def without_shown(receipts: Sequence[Receipt], text: str) -> str:
-    """A reply without the sentences the person sees beside it already. One that says nothing else is those sentences, exactly as the receipts say them."""
+    """A reply without the sentences the person sees beside it already: the receipt's own, and one in other words, which names two or more of the parts a receipt quotes. One that says nothing else is
+    those sentences, exactly as the receipts say them."""
     said = [r.said for r in receipts if r.shown and r.state == DONE and r.said]
     left = text
     for sentence in said:
         at = plain_quotes(left).find(plain_quotes(sentence))
         if at >= 0:
             left = left[:at].rstrip() + "\n\n" + left[at + len(sentence):].lstrip()
-    return left.strip() or " ".join(said) if left != text else text
+    for parts in ({plain_words(part) for part in QUOTED_PART.findall(sentence)} for sentence in said):
+        retold = [one for line in left.split("\n") for one in SENTENCE_END.split(line) if one.strip() and sum(f" {part} " in f" {plain_words(one)} " for part in parts if part) >= RETOLD_FROM]
+        for one in retold:
+            left = left.replace(one, "", 1)
+    if left == text:
+        return text
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(line.rstrip() for line in left.split("\n"))).strip() or " ".join(said)
 
 
 def told(receipt: Receipt) -> str:

@@ -2,6 +2,7 @@
 
 The model is scripted and nothing leaves the machine. Each case is a promise of the request flow that rests on the worker."""
 import json
+from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
@@ -341,4 +342,8 @@ def test_a_change_shown_beside_the_reply_is_not_repeated_in_it():
     copied = saved.said.replace("\u201c", '"').replace("\u201d", '"')
     assert without_shown((saved,), f"{copied}\n\nIt is on 4 October.") == "It is on 4 October."
     assert without_shown((saved,), copied) == saved.said and without_shown((saved,), "It is on 4 October.") == "It is on 4 October."
+    retold = 'I have put "the wicks ship with the wax" on your quest Plan.'
+    both = replace(saved, said="Saved to \u201cBuy early\u201d on \u201cPlan\u201d: \u201cthe wicks ship with the wax\u201d.")
+    assert without_shown((both,), f"It is on 4 October. {retold}\n\nBring a coat.") == "It is on 4 October.\n\nBring a coat."
+    assert without_shown((both,), "The Plan has room for it.") == "The Plan has room for it."
     assert told(saved).endswith(f"reply with exactly this sentence: {saved.said}") and "beside your reply" not in told(Receipt("add_item", "done", "adds", said=saved.said))

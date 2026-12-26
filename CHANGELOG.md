@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A change whose receipt the person sees beside the reply (`Receipt.shown`) is not repeated in the reply: copied sentences are taken out, and the rest of the message is still answered.
+- A change whose receipt the person sees beside the reply (`Receipt.shown`) is not repeated in the reply: copied or retold sentences are taken out, and the rest of the message is still answered.
 - The context a caller gives of where the person is reaches the request flow also when the conversation is on no subject.
 - The request flow can be the front door: `plan-and-respond-to-a-request:one_request_flow` answers over what Delegation can hand on (`HubOperations`). It is not selected; a caller names it.
 - The older request path is gone: `ShortTurn` and its parts (the read choice, the short reply and its second reading, the reply when work is out of reach), the answering mixin, the planner's review cascade and `run_phases`, the model planner, and the two path-choosing router arms with their labelled requests. The names left the public API. The request flow with its one worker answers a request.
