@@ -201,19 +201,22 @@ def doubted(record: RequestRecord, text: str, operations: Sequence[Operation], j
     unjudged = has_nothing_to_judge(record, sentences, text)
     sentences = [] if unjudged else [sentence for sentence in sentences if sentence not in passed]
     questions = [] if unjudged else list(asked_of_whole)
-    task, shown = brief_text("one_worker_check_task"), f"{evidence}\n\n{REPLY_GIVEN}\n{text}"
+    task, by_words = brief_text("one_worker_check_task"), "\n\n".join(record.said_parts())
 
     def of_sentences() -> List[Finding]:
         verdicts = verdicts_for(sentences, task, evidence, judge, ask)
         doubts = [*figures, *(finding for at, sentence in enumerate(sentences) for finding in found_on(sentence, verdicts.get(at)))]
         return looked_at_again([doubt for doubt in doubts if doubt.words not in passed], text, evidence, judge, ask, {})
 
-    def of_whole(group: Sequence[str]) -> List[Finding]:
-        verdicts = verdicts_for([asked_of_whole[why] for why in group], task, shown, judge, ask)
-        return looked_at_again([finding for at, why in enumerate(group) for finding in found_on_whole(why, verdicts.get(at))], text, evidence, judge, ask, asked_of_whole)
+    def of_whole(group: Sequence[str], seen: str) -> List[Finding]:
+        verdicts = verdicts_for([asked_of_whole[why] for why in group], task, f"{seen}\n\n{REPLY_GIVEN}\n{text}", judge, ask)
+        return looked_at_again([finding for at, why in enumerate(group) for finding in found_on_whole(why, verdicts.get(at))], text, seen, judge, ask, asked_of_whole)
 
-    groups = -(-len(questions) // ASKED_TOGETHER)
-    jobs = [of_sentences, *(partial(of_whole, questions[at::groups]) for at in range(groups))]
+    of_records = [why for why in questions if why != WRONG_LANGUAGE]
+    groups = -(-len(of_records) // ASKED_TOGETHER)
+    jobs = [of_sentences, *(partial(of_whole, of_records[at::groups], evidence) for at in range(groups))]
+    if WRONG_LANGUAGE in questions:      # what was said decides it, and records in another language must not: an English reply to an English question was sent back twice, since the quest was about learning Portuguese
+        jobs.append(partial(of_whole, [WRONG_LANGUAGE], by_words))
     with ScopedThreadPoolExecutor(max_workers=len(jobs)) as pool:
         return [finding for job in [pool.submit(job) for job in jobs] for finding in job.result()]
 
