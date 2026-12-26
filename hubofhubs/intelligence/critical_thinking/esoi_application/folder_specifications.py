@@ -96,9 +96,10 @@ class FolderSpecifications(RepoRecords):
         tables["intents"] = {found.intent_id: dict(found.row) for found in intents.discover(config) if found.intent_id}
         for name, key in (("problems", "problem_id"), ("ideals", "ideal_id"), ("metrics", "metric_id")):
             tables[name] = {row[key]: dict(row) for _, folder in intents.folders(config) for row in read_csv(folder / f"{name}.csv") if row.get(key)}
+        written = {row["solution_id"]: str(row.get("selected") or "") for _, folder in intents.folders(config) for row in read_csv(folder / "solutions.csv") if row.get("solution_id")}
         for ident, row in tables["solutions"].items():
             row["milestones"] = milestones_told(row)
-            chosen = str(row.get("selected") or "")
+            chosen = written.get(ident, "")      # what somebody chose: ESOI also takes the only way that is written for the chosen one, and that may be the one they turned down
             for alternative in (f"{ident}:{chosen}", chosen):
                 if chosen and alternative in tables["implementations"]:
                     tables["implementations"][alternative]["in_use"] = True

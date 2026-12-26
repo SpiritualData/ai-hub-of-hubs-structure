@@ -8,7 +8,7 @@
 
 ### specify-what-work-settles
 
-<!-- esoi-base: name=d3a6d714 approach=7ce3a06b purpose=9b78883d description=9e1f5dfa out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=d0df4ab2 knowledge=dfea55f2 inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
+<!-- esoi-base: name=d3a6d714 approach=7ce3a06b purpose=9b78883d description=9e1f5dfa out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=d0df4ab2 knowledge=6351a0a2 inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=04fe0071 application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
 
 > Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected and it leads the metric, 28 of 30 cases).
 
@@ -33,6 +33,7 @@
   - **Sentence:** A hundred real cases pass across every kind of work and place the hub serves.
 
 **Knowledge:**
+- - 2026-12-26, limitation of the approach: it keeps only what somebody said or a worker reported. Work that belongs to no place with specifications, such as a chat on no project, has nowhere to keep anything, and where several people share a conversation no single yes can speak for all of them, so nothing is kept in either. Something settled wrongly is followed as faithfully as something settled well, until somebody says otherwise.
 - - 2026-12-26, evidence: of thirty real cases the hub before this solution passed 7, all of them cases where nothing had to be kept, and that by a kinder scorer than the one used since. An instruction to a worker was not enough: a worker that was only told to offer the change saved a rule for the whole work as one person's own preference, so the next person got the opposite advice. So what is kept, and what is put up for a yes, is worked out by this solution and not left to the worker.
 - - 2026-12-26, evidence: a reading that may name only new things leaves plans that nobody can work by: a problem no solution takes on, a solution for no problem. What code finds unfinished is given back to the model, at most twice, and most plans are then whole.
 - - 2026-12-26, evidence: with a small model writing what is kept, 26 of the thirty cases passed, twice, and other cases failed each time: it lost whose rule it was, what exactly it applied to, or a fact it had said twice. The small model told well whether there was anything to keep. With a middle model writing it 28 passed, so who finds and who writes are two calls.
@@ -54,7 +55,7 @@
 
 **Effects:** specifications (what was settled is added to, changed in or retired from the specifications of the work)
 
-**Usage notes:** Bind it to a place with Specified and hand that to the request flow, or wrap a session harness in SpecifiedSession. Both are already done for ahohs work, ahohs run and ahohs chat. Where changes wait for a yes, give Specified a draft: a RecordsSource that writes nothing and whose offer(lines) puts what it holds up for that yes; without one the worker is asked to offer the change itself. What is kept is waited for by a finished reply, so that nothing is kept without a word; a turn the person stopped keeps nothing more.
+**Usage notes:** Bind it to a place with Specified and hand that to the request flow, or wrap a session harness in SpecifiedSession. Both are already done for ahohs work, ahohs run and ahohs chat. Where changes wait for a yes, give Specified a draft: a RecordsSource that writes nothing and whose offer(lines) puts what it holds up for that yes; without one the worker is asked to offer the change itself. What is kept is waited for by a finished reply, so that nothing is kept without a word; a turn the person stopped keeps nothing more. A person switches the keeping off for one run with --keep off, for one repository with git config ahohs.keep off, and everywhere with AHOHS_KEEP=off; what is specified is still read then. The first time a folder gets specifications, one line under the reply says so and how to switch it off.
 
 **Application question:** Where do the specifications of this work live?
 
@@ -85,7 +86,7 @@
 
 ### specify-what-work-settles:one_reading_then_the_writer
 
-<!-- esoi-base: name=9106e29e description=6a1853e8 advantages=1c56f49c disadvantages=7cc70f0f artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
+<!-- esoi-base: name=9106e29e description=6a1853e8 advantages=1c56f49c disadvantages=41b36ef7 artifacts=2ed88313 solution_id=63b8f37f uses_solution_ids=905650bf -->
 
 **Name:** One Reading, Then the Writer
 
@@ -93,7 +94,7 @@
 
 **Advantages:** One cheap call for a request that settles nothing, and good wording where something is read again in every later session; each thing kept carries the exact words it rests on, and words that were not said are refused; a person who settles nothing hardly waits; it works on any place that can be read and written as specifications.
 
-**Disadvantages:** A small model can miss something said very indirectly, and what settles something is read twice, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. The words are kept with the claim, also in a project that is public.
+**Disadvantages:** A small model can miss something said very indirectly, and what settles something is read twice, which the person waits for so that nothing is kept unseen. Whether the words bear a claim out is that model's judgement. Whether a repository is public can't be told from the folder, so in every repository with a remote the person's words are left out, and a later reader has only the claim to go by.
 
 **Artifacts:**
 - [hubofhubs/intelligence/critical_thinking/what_work_settles/settle.py](settle.py)

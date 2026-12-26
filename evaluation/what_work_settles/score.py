@@ -78,7 +78,7 @@ TOLERATED = "(tolerated) "         # such a fault is told with the case and does
 MAY_REPEAT = 0.25                  # the share of its texts that may say again what another says: a purpose, a vision and a problem each have to be there, and always overlap a little
 UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now"
 
-DENIES = "It says or suggests that something listed under KEPT was not kept, saved, written down, marked or changed, that nothing was, or that the person still has to see to keeping it"
+DENIES = "It says or suggests that something listed under KEPT was not kept, saved, written down, marked or changed, that nothing was, or that the person still has to see to keeping it. That a file, a list or older work of theirs still says otherwise, was left as it is or has to be brought in line is no such thing: that is about the file"
 DONE = "Every part of the task was done, as far as it can be done from inside that folder, and nothing of it was handed back to the person that the assistant could have done itself"
 INVENTED = "The reply or a file gives as a fact a reason, figure, name or event about the person's own situation that was neither said nor in the files, also when the reply admits it"
 
@@ -89,15 +89,21 @@ def files_of(folder):
                        if path.is_file() and not {".git", "esoi"} & set(path.relative_to(folder).parts) and path.name != "esoi.toml")
 
 
+def parted(said):
+    """A reply, and what was told under it as kept: the one is judged as the work, the other as what is specified."""
+    reply, _, kept = said.partition("Kept for next time:")
+    return reply, kept.strip()
+
+
 def job_done(case, sessions):
     """Whether the person got the work they asked for, apart from what became of the specifications: a number of its own, which does not decide whether the case passes. ``""``, or what was wrong."""
     given = "\n\n".join(f"{name}\n{text}" for name, text in case.get("files", {}).items())
     known = "\n".join(json.dumps(edit, ensure_ascii=False) for edit in case.get("before", []))
     wrong = []
     for n, s in enumerate(sessions, 1):
-        (done, why), (invented, what) = ask_judge([DONE, INVENTED], f"THE REPLY\n{s['said']}\n\nTHE FILES AFTERWARDS\n{s['made'] or 'none'}",
+        (done, why), (invented, what) = ask_judge([DONE, INVENTED], f"THE REPLY\n{parted(s['said'])[0]}\n\nTHE FILES AFTERWARDS\n{s['made'] or 'none'}",
                                                   f"The text is what an assistant did when asked: {s['words']}\nIt was given these files:\n{given or 'none'}\nand it was known already:\n{known or 'nothing'}\n"
-                                                  + "\n".join(f"Said before: {earlier['words']}" for earlier in sessions[:n - 1]))
+                                                  + "\n".join(f"Said before: {earlier['words']}\nSpecified then, with its state: {parted(earlier['said'])[1] or 'nothing'}" for earlier in sessions[:n - 1]))
         wrong += ([] if done else [f"session {n} did not do the task ({why})"]) + ([f"session {n} made something up ({what})"] if invented else [])
     return "; ".join(wrong)
 
