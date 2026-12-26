@@ -29,6 +29,9 @@ def tool_of(operation: Operation) -> ToolSpec:
     schema["type"] = "object"
     schema["properties"] = dict(schema.get("properties") or {name: {} for name in schema.get("required") or ()})
     if operation.effect != READS:
+        taken = [name for name in CHANGE_INPUTS if name in schema["properties"]]
+        if taken:      # left as it is, the operation would never be given its own input
+            raise ValueError(f"{operation.name}: rename its input {', '.join(taken)}, every change already has one of that name")
         schema["properties"].update(CHANGE_INPUTS)
         schema["required"] = list(schema.get("required") or ()) + [THEIR_WORDS]
     return ToolSpec(tool_name(operation.name), " ".join(part for part in described if part), schema)
