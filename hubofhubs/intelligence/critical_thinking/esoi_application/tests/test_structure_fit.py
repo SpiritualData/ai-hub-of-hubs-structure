@@ -68,10 +68,10 @@ def test_a_write_still_refused_after_mending_is_not_made_and_a_person_is_not_rat
 
 
 def test_the_unrated_contenders_of_a_near_tie_are_rated_once(tmp_path, monkeypatch):
-    from esoi.optimization.leaderboard import structure_tie
     from hubofhubs.intelligence.critical_thinking.esoi_application import structure_fit
     source, target = project(tmp_path)
-    monkeypatch.setattr(structure_tie, "unrated", lambda config: [target])
+    assert structure_fit.unrated_ties(source.config()) == []      # nothing is measured here yet
+    monkeypatch.setattr(structure_fit, "unrated_ties", lambda config: [target])
     model = Model()
     assert structure_fit.rate_ties(source.config(), model.ask) == {target: "rated"}
     assert structure_fit.rate_ties(source.config(), model.ask) == {target: "already rated"} and len(model.tiers) == 1

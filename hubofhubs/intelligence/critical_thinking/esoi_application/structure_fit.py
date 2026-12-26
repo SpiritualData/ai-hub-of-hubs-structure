@@ -5,7 +5,7 @@ implementations that have no rating and keeps the ratings (``rate_ties``: those 
 no model, an unreadable reply, an esoi without the measure) is reported and never stops the write."""
 import json
 from dataclasses import asdict, replace
-from typing import Any, Callable, Dict, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Sequence, Tuple
 
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 
@@ -74,5 +74,25 @@ def rate_missing(config: Any, implementation_ids: Sequence[str], ask: Callable[[
 
 def rate_ties(config: Any, ask: Callable[[str], str]) -> Dict[str, str]:
     """Rate every contender of every metric's near tie that lacks a rating (``rate_missing``): the next selection then settles those ties by structure fit."""
-    from esoi.optimization.leaderboard import structure_tie
-    return rate_missing(config, structure_tie.unrated(config), ask)
+    return rate_missing(config, unrated_ties(config), ask)
+
+
+def unrated_ties(config: Any) -> List[str]:
+    """The implementations whose rating could settle a near tie of some metric, as ESOI's own decision names them."""
+    from esoi.optimization.leaderboard import arm_selection, cascade_stages, results_log, stage_standings, switching_policy
+    from esoi.optimization.when_metrics_are_run.know_what_a_result_measures.interface import stale_reason
+    from esoi.structure.intent_registry import registry
+    from esoi.structure.intent_registry.tables import ids
+    loaded, history, found = registry.load(config), results_log.all_results(config.results_path), []
+    for metric in loaded.metrics:
+        stages, errors = cascade_stages.load_stages(config, metric)
+        owners = ids(metric.get("solution_ids", ""))
+        owner = next((row for row in loaded.solutions if row.get("solution_id") in owners), None)
+        component = registry.first_arm(config, metric.get("command", ""))[0]
+        if errors or not stages or not history.get(component):
+            continue
+        incumbent = arm_selection.selected_arm(config, owner, component, loaded)[1] if owner else ""
+        decision = stage_standings.decision_for(config, component, stages, history[component], lambda row, of=component: stale_reason(config, of, row, False), None, incumbent,
+                                                sufficient=switching_policy.sufficient_tier_for(config, owners))[1]
+        found += decision.unrated
+    return list(dict.fromkeys(found))

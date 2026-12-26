@@ -1,10 +1,20 @@
 """ESOI Application edits exactly the field named and a refused change leaves the records as they were."""
+import pytest
 from esoi.standards.the_standard.scaffold import init as scaffold_init
+from esoi.structure.intent_registry.who_writes import AGENT_VARIABLES
 
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit, TableRecords
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 
 SOLUTION = "greet-a-person"
+
+
+@pytest.fixture(autouse=True)
+def nobody_but_the_test(monkeypatch):
+    """Whether an AI agent started the tests changes nothing: ESOI refuses a person's words from inside an agent's session, and these tests stand for the person's own app."""
+    for name in AGENT_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
+
 
 RECORDS = {"solutions": {"s": {"purpose": "old", "description": "d"}}}
 
