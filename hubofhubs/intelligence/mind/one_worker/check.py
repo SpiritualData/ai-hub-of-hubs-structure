@@ -26,15 +26,15 @@ REPLY_GIVEN = "THE REPLY"
 
 
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
-                private_roots: Sequence[str] = (), liked: str = "", brief: bool = False, situations: Sequence[str] = (), plain: bool = False,
+                private_roots: Sequence[str] = (), liked: str = "", brief: bool = False, kind: Sequence[str] = (), plain: bool = False,
                 second: Optional[Callable[[str], str]] = None) -> List[Finding]:
     """What is wrong with ``text`` as the reply to this record, empty when nothing is. ``liked`` is how this reader asked to be answered, ``brief`` holds the reply to the length a person reads at once,
-    ``situations`` are the ones found in the message, where they were looked for, and ``plain`` says that it needed no look at their life. ``second`` is the model of a second reader, who says once, of the first version, what would help this person more."""
+    ``kind`` is the kind of message it was found to be, and ``plain`` says that it needed no look at their life. ``second`` is the model of a second reader, who says once, of the first version, what would help this person more."""
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
-    passed, asked_of_whole = passed_before(record), still_open(about_the_whole(text, liked, brief, nothing_of_theirs(record, brief) or about_the_world_alone(situations), situations, plain), record)
+    passed, asked_of_whole = passed_before(record), still_open(about_the_whole(text, liked, brief, nothing_of_theirs(record, brief), kind, plain), record)
     if second is None or record.versions:
         return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence))
     with ScopedThreadPoolExecutor(max_workers=1) as pool:      # beside the check, so that it costs little time of its own
@@ -88,11 +88,6 @@ def nothing_of_theirs(record: RequestRecord, brief: bool = False) -> bool:
     def public(receipt: Receipt) -> bool:
         return receipt.effect == READS and (receipt.open_to_all or not receipt.said) and all(p.open_to_all and extract_urls(f"{p.reference} {p.text}") for p in receipt.passages)
     return not (brief or record.asked.specified or record.asked.attachments) and all(public(receipt) for receipt in record.receipts)
-
-
-def about_the_world_alone(situations: Sequence[str]) -> bool:
-    """Whether the message was found to hold nothing but a question about what is known or how a tool works."""
-    return bool(situations) and set(situations) <= WORLD_ALONE
 
 
 def unseen_sources(text: str, evidence: str) -> List[Finding]:
@@ -245,10 +240,6 @@ NOT_ENOUGH = "It says that they have done enough or that nothing more is needed,
 TOO_LONG = "It is too long to be taken in at once. Cut it to 100 words at most, beside a message for somebody else: keep what answers them, what meets how they feel, and the one act. Leave out second advice, side figures, warnings and whatever the card already shows."
 NOT_AS_LIKED = "It does not keep to how they asked to be answered. Cut it down to that: keep the one idea that answers them, and leave out every other."
 MANY_QUESTIONS = "It asks them more than one question. Keep the one whose answer changes the most, and leave the others out or decide them yourself and say so."
-HANGS_ON_ONE = "What it recommends holds only if something nobody has confirmed turns out well (an age, a passport, a yes, an offer), and there is no second way that is as concrete. Give the way that holds without it too, with its figure or its day, in half a sentence."
-RISK_UNTOLD = "It tells them not to go on, or to wait, and does not say in plain words what going on too early could cost the very aim they do it for. Say that in one sentence right after the no."
-OTHERS_UNTOLD = "The record tells what several others here with the same aim have kept up, and it says nothing of that. Say it in one sentence with their number, as it stands there, as courage and not as proof, and let the step rest on it."
-AIM_UNWEIGHED = "They weigh a larger change, and it says nothing of what the money or the time would do for another aim of theirs that it plainly touches, such as a debt they are paying off. Say that with its figure, in half a sentence."
 OUT_OF_ORDER = "Something in it, or in what it proposes, stands on a day before the thing that has to come first, or does not fit what the reply says or what they were told before. Put what comes first on its day, let the rest wait for it, and say the same in both places."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
 ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
@@ -264,15 +255,6 @@ OF_A_PLAIN_ONE = (LEFT_OUT, NO_OFFER, WRONG_LANGUAGE, ONLY_OFFERED)
 #: What an answer to how things stand can break besides: it is wrong when it passes over what stands today.
 HOW_IT_STANDS = "how_it_stands"
 
-#: Situations of a message whose answer rests on the world and not on their days.
-WORLD_ALONE = frozenset(("knowledge", "tool"))
-
-
-#: The questions that only a reply to such a message can break: the finding, the situations of the message it is asked in, and the brief of its claim.
-IN_A_SITUATION = {HANGS_ON_ONE: (("money", "outside"), "one_worker_check_second_way"), RISK_UNTOLD: (("body",), "one_worker_check_risk"),
-                  OTHERS_UNTOLD: (("keeping_up", "others", "doubt"), "one_worker_check_others"), AIM_UNWEIGHED: (("money",), "one_worker_check_every_aim")}
-
-
 FOR_SOMEBODY_ELSE = re.compile("\u201c[^\u201d]{25,}\u201d|\"[^\"\\n]{25,}\"")
 WORDS_READ_AT_ONCE = 130      # up to here about eight in ten replies served the person well, beyond it four in ten (90 talks rated on 2026-12-26)
 
@@ -282,12 +264,11 @@ def words_in(text: str) -> int:
     return len(re.findall(r"[^ \n]*[^\W_][^ \n]*", PAGE_LINK.sub(lambda found: found.group(0)[:found.start(1) - found.start() - 2], text)))
 
 
-def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_known: bool = False, situations: Sequence[str] = (), plain: bool = False) -> Dict[str, str]:
+def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_known: bool = False, kind: Sequence[str] = (), plain: bool = False) -> Dict[str, str]:
     """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
     since a model counts them badly. Where ``nothing_known`` of their life is in the request, what could only be wrong about it is not asked:
     every question more makes the check slower and doubts a sound reply now and then."""
-    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and HOW_IT_STANDS in situations))}
-    claims.update({why: brief_text(claim) for why, (held, claim) in IN_A_SITUATION.items() if brief and set(held) & set(situations)})
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and HOW_IT_STANDS in kind))}
     if brief and sum(sentence.endswith("?") for sentence in sentences_of(FOR_SOMEBODY_ELSE.sub("", text))) > 1:
         claims[MANY_QUESTIONS] = brief_text("one_worker_check_questions")
     if liked.strip():

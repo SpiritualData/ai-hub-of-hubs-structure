@@ -6,14 +6,12 @@ from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
 from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, all_succeeded, respond_to_request
-from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, HANGS_ON_ONE, MANY_QUESTIONS, NOT_AS_LIKED, REPLY_GIVEN, RISK_UNTOLD, TOO_LONG, untold_changes
+from hubofhubs.intelligence.mind.one_worker.check import ABOUT_THE_WHOLE, MANY_QUESTIONS, NOT_AS_LIKED, REPLY_GIVEN, TOO_LONG, untold_changes
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_text
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn, ToolCall
-
-FIRST_LOOK = brief_text("one_worker_first_look")
 
 OPERATIONS = (
     Operation("read_notes", "The notes that match are read."),
@@ -58,14 +56,10 @@ class Model:
 
     def __init__(self, *turns, fails=(), forbidden=(), misses=()):
         self.turns, self.given, self.systems, self.tools, self.judged, self.fails = list(turns), [], [], [], [], list(fails)
-        self.looked, self.looks = [], ModelTurn(text="ready")      # looks: what it reads before it is told how to answer
-        self.situated, self.holds = [], "[]"      # holds: what the message is found to hold
+        self.situated, self.holds = [], "[]"      # holds: the kind the message is found to be
         self.changes, self.forbidden, self.misses = [], forbidden, list(misses)      # misses: the questions about the whole reply that fail, for each reply
 
     def turn(self, transcript, system, tools):
-        if FIRST_LOOK in str(transcript[-1].get("text")):
-            self.looked.append(transcript[-1]["text"])
-            return self.looks
         self.given.append([dict(m) for m in transcript])
         self.systems.append(system)
         self.tools.append(tools)
@@ -134,27 +128,27 @@ def test_their_message_is_the_last_thing_read_before_a_reply_that_weighs_the_who
     assert "once more" not in shown(plain, 0)
 
 
-def test_a_reply_is_asked_what_only_such_a_message_can_break_and_its_questions_are_counted_by_code():
-    asked = lambda text, *held, brief=True: set(asked_of_the_whole(text, brief=brief, situations=held)) - set(ABOUT_THE_WHOLE)
-    assert asked("Rest until May.") == set() and asked("Rest until May.", "body") == {RISK_UNTOLD} and asked("Go there.", "outside", "grief") == {HANGS_ON_ONE}
+def test_the_questions_of_a_reply_are_counted_by_code():
+    asked = lambda text, brief=True: set(asked_of_the_whole(text, brief=brief)) - set(ABOUT_THE_WHOLE)
+    assert asked("Rest until May.") == set()
     assert asked("When? And where?") == {MANY_QUESTIONS} and asked("When? And where?", brief=False) == set()
     assert asked("Ask her: \u201cShall we walk on Sunday? Or on Monday?\u201d Is she home?") == set()
 
 
-def test_a_reply_is_told_how_to_help_in_the_situations_the_message_holds_and_in_all_when_that_is_not_known():
-    body, grief = "When a body hurts", "When they grieve"
-    for holds, wanted in (('["body"]', (True, False)), ("[]", (False, False)), ("I can't say", (True, True)), ('["body", "weather"]', (True, False))):
-        model = Model(says("Rest today."))
+def test_a_message_of_no_known_kind_gets_the_same_brief_whatever_it_is_about_and_its_kind_is_read_once():
+    brief = brief_text("one_worker_whole_life")
+    for holds in ("[]", "I can't say", '["weather"]'):
+        model = Model(says("Rest today."), says("Nothing."))
         model.holds = holds
         run("My knee hurts", model, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I ran yesterday"},))
-        assert (body in shown(model, 0), grief in shown(model, 0)) == wanted and "I ran yesterday" in model.situated[0]
+        assert brief in model.given[0][0]["text"] and len(model.situated) == 1 and "I ran yesterday" in model.situated[0]
     plain = Model(says("Oil."))
     run("What do I buy today?", plain)
-    assert plain.situated == []
+    assert plain.situated == [] and brief not in shown(plain, 0)
 
 
 def test_a_plain_thanks_gets_the_short_brief_and_never_the_look_at_their_whole_life():
-    friendly, days = "They only thank you", "Go through today, tomorrow"
+    friendly, days = "They only thank you", "Answer as a wise friend would"
     for holds, wanted in (('["only_thanks"]', (True, False)), ('["only_thanks", "body"]', (False, True)), ("[]", (False, True)), ("I can't say", (False, True))):
         model = Model(says("You're welcome!"))
         model.holds = holds

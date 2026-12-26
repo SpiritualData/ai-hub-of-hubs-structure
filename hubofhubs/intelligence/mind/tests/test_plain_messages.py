@@ -1,11 +1,7 @@
 """A message that needs no look at somebody's whole life: a word of thanks, a plain order, a plain question."""
-from threading import Event
-from time import monotonic
-
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts
 from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
-from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Limits, respond_to_request
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
 from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
@@ -17,7 +13,7 @@ def test_a_plain_order_or_question_gets_its_short_brief_and_only_the_checks_it_c
     order = Model(ModelTurn(text="Oil is on your list.", calls=calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})).calls))
     order.holds = '["plain_order"]'
     response, _ = run("Please add oil", order, reader=Reader(whole_life=True), conversation=({"by": "assistant", "text": "Anything else?"},))
-    assert response.text == "Oil is on your list." and "a plain order" in shown(order, 0) and "Go through today, tomorrow" not in shown(order, 0)
+    assert response.text == "Oil is on your list." and "a plain order" in shown(order, 0) and "Answer as a wise friend would" not in shown(order, 0)
     question = Model(calls(("find_list", {})), says("There are 3."))
     question.holds = '["plain_question"]'
     run("How many things are on my list?", question, reader=Reader(whole_life=True))
@@ -29,8 +25,8 @@ def test_a_question_how_things_stand_gets_its_own_short_brief_and_is_asked_what_
     model = Model(calls(("find_list", {})), says("You are on course: 3 of 5 are done."))
     model.holds = '["how_it_stands"]'
     run("How is it going?", model, reader=Reader(whole_life=True))
-    assert "how things of theirs stand" in shown(model, 0) and "Go through today, tomorrow" not in shown(model, 0)
-    assert set(asked_of_the_whole("On course.", brief=True, plain=True, situations=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
+    assert "how things of theirs stand" in shown(model, 0) and "Answer as a wise friend would" not in shown(model, 0)
+    assert set(asked_of_the_whole("On course.", brief=True, plain=True, kind=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
 
 
 def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
@@ -56,44 +52,10 @@ def test_only_a_plain_order_asks_its_tools_for_a_word_beside_the_receipt():
         assert ("Empty as a rule" in tools[0].schema["properties"]["told_when_done"]["description"]) is asked
 
 
-def test_the_kind_of_a_message_is_read_from_the_talk_alone_and_what_it_holds_of_their_life_with_what_is_known():
-    model = Model(says("There are 3."))
+def test_the_kind_of_a_message_is_read_from_the_talk_alone():
+    model = Model(says("There are 3."), says("Nothing."))
     run("How many?", model, reader=Reader(whole_life=True), conversation=({"by": "p1", "text": "I keep a list"},))
-    kind, life = sorted(model.situated, key=lambda prompt: "<known>" in prompt)
-    assert len(model.situated) == 2 and "<known>" not in kind and "I keep a list" in kind and "<known>" in life
-
-
-def test_a_message_whose_kind_is_found_does_not_wait_for_what_it_holds_of_their_life():
-    slow, record = Event(), RequestRecord(Asked("How many?", person="p1", now="2026-12-26 10:00"))
-
-    def ask(prompt):
-        if "<known>" in prompt:
-            slow.wait(5)
-        return '["plain_question"]'
-    began = monotonic()
-    found, _ = situations(record, ask, "one_worker_whole_life", "one_worker_instead")
-    waited = monotonic() - began
-    slow.set()
-    assert found == ("plain_question",) and waited < 2
-
-
-def test_the_worker_looks_things_up_while_what_the_message_holds_of_their_life_is_read_and_gets_its_brief_with_the_results():
-    model = Model(says("Rest today."), says("Nothing."))      # the second answer is the second reader's
-    model.holds, model.looks = '["body"]', calls(("find_list", {}))
-    response, shop = run("My knee hurts", model, reader=Reader(whole_life=True))
-    assert response.text == "Rest today." and [name for name, _ in shop.calls] == ["find_list"] and len(model.looked) == 1
-    assert "Go through today, tomorrow" in str(model.given[0]) and "Go through today, tomorrow" not in model.looked[0]
-    plain = Model(says("There are 3."))
-    plain.holds = '["plain_question"]'
-    run("How many?", plain, reader=Reader(whole_life=True))
-    assert plain.looked == []
-
-
-def test_a_change_waits_until_the_worker_has_its_brief():
-    model = Model(says("Shall I add oil?"), says("Nothing."))
-    model.holds, model.looks = '["body"]', calls(("add_item", {"title": "Oil", "their_words": "add oil"}))
-    _, shop = run("My knee hurts, add oil", model, reader=Reader(whole_life=True))
-    assert model.looked and shop.calls == []
+    assert len(model.situated) == 1 and "I keep a list" in model.situated[0] and "ATTACHED" not in model.situated[0]
 
 
 def test_the_kind_of_a_message_can_be_asked_before_the_rest_of_the_request_is_there_and_is_asked_once():
@@ -104,7 +66,7 @@ def test_the_kind_of_a_message_can_be_asked_before_the_rest_of_the_request_is_th
     parts.expects(asked)
     model.turns = [says("There are 3.")]
     assert respond_to_request(asked, Shop(), parts).text == "There are 3."
-    assert sum("<known>" not in prompt for prompt in model.situated) == 1
+    assert len(model.situated) == 1
     silent = Model()
     one_worker_parts(silent.turn, silent.ask).expects(asked)
     assert silent.situated == []

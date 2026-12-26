@@ -9,9 +9,9 @@ from typing import Any, Callable, List, Optional, Tuple
 from hubofhubs.intelligence.critical_thinking.decision_check.interface import ClaimJudging
 from hubofhubs.intelligence.critical_thinking.decision_check.failures_named import FailuresNamed
 from hubofhubs.intelligence.mind.one_worker.asked_for import not_asked_for
-from hubofhubs.intelligence.mind.one_worker.check import about_the_world_alone, check_reply
-from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Found, Conversation, Turn, needs_no_look
-from hubofhubs.intelligence.mind.one_worker.situations import kind_of, situations
+from hubofhubs.intelligence.mind.one_worker.check import check_reply
+from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Conversation, Turn, needs_no_look
+from hubofhubs.intelligence.mind.one_worker.kind import kind_of
 from hubofhubs.intelligence.mind.request_flow import Parts
 from hubofhubs.intelligence.mind.request_record import Asked, Finding, RequestRecord
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
@@ -40,7 +40,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     if judge is None:
         from hubofhubs.intelligence.critical_thinking.decision_check.checks import FormedJudge
         judge = FormedJudge()
-    held: List[str] = []      # the situations found in the message, which also tell the check what it can ask
+    held: List[str] = []      # the kind found, which also tells the check what it can ask
 
     began: List[Callable[[], Tuple[str, ...]]] = []
 
@@ -50,14 +50,9 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
             began[:] = [pool.submit(kind_of, RequestRecord(asked), ask, INSTEAD).result]
             pool.shutdown(wait=False)
 
-    def found(record: RequestRecord, part: str) -> Found:
-        kind, life = situations(record, ask, part, INSTEAD, began.pop() if began else None)
-        held[:] = kind
-
-        def in_life() -> Tuple[str, ...]:
-            held[:] = life()
-            return tuple(held)
-        return kind, in_life
+    def found(record: RequestRecord) -> Tuple[str, ...]:
+        held[:] = began.pop()() if began else kind_of(record, ask, INSTEAD)
+        return tuple(held)
     conversation = Conversation(turn, reader, found)
 
     def second(prompt: str) -> str:      # the worker's own model, in a conversation of its own: it has not written the reply it reads
@@ -66,7 +61,7 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
     def check(record: RequestRecord, text: str) -> List[Finding]:
         plain = needs_no_look(held)
         weighs = reader.whole_life and not plain
-        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and not about_the_world_alone(held) and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs and conversation.waited() < TIME_FOR_A_SECOND_READER else None)      # a second reader knows their life, and such an answer holds none of it
     return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards), expects)
 

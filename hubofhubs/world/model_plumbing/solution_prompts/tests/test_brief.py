@@ -57,3 +57,12 @@ def test_a_consumer_adds_lines_beside_the_hubs(tmp_path):
                                           "k-x-1,Own line one.,override,test,,part:own,brief-a-worker-session,active\n"
                                           "k-x-2,Own line two.,override,test,,part:own;gap,brief-a-worker-session,active\n", encoding="utf-8")
     assert briefing.brief_text("own", records=folder) == "Own line one.\n\nOwn line two."
+
+
+def test_no_row_of_the_briefs_has_more_cells_than_the_header():
+    """A comma outside quotes ends a sentence of a brief there, and the rest of it is lost without a word."""
+    import csv
+    from hubofhubs.world.model_plumbing.solution_prompts.records import CORE_FOLDER
+    with open(CORE_FOLDER / "knowledge.csv", newline="", encoding="utf-8") as rows:
+        header, *others = csv.reader(rows)
+    assert [row[0] for row in others if len(row) != len(header)] == []
