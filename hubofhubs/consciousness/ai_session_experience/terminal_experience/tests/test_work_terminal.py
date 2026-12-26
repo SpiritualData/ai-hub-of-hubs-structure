@@ -81,6 +81,11 @@ def test_ceilings_show_against_spend_and_time_and_only_when_there_are_some():
     assert " of " not in frame(bare.view, 100)[0].replace("Hub of Hubs", "")
 
 
+def test_that_nothing_is_left_to_fix_is_not_said():
+    from hubofhubs.consciousness.ai_session_experience.terminal_experience.hub_lines import MET_STOPS, decision_line
+    assert [decision_line("stop", code) for code in MET_STOPS] == [""] * len(MET_STOPS) and decision_line("stop", "resume_limit") and decision_line("continue", "code_finding")
+
+
 def test_soft_limit_decision_and_the_end_of_the_run_are_one_line_each():
     kit = stream_kit(folder(), [turn(edit("one.txt")), turn(soft_limit(), decide("code_finding")), turn(refuse_round("resume_limit"), outside("wrote x elsewhere"), report("Done."))],
                      limits=(0.01, 1800.0))

@@ -103,6 +103,8 @@ def decision_line(decision: str, reason: str) -> str:
     "Critical Thinking: not going round again, it reached the most rounds it may start by itself"."""
     code = (reason or "").strip()
     goes = decision == "continue"
+    if not goes and code in MET_STOPS:
+        return ""      # that nothing is left to do is what the end of the run says
     if " " in code and code not in REASONS and not code.startswith("decision_failed"):
         return f"Critical Thinking: {code.rstrip('.')}. {'Going round again to fix it' if goes else 'Not going round again'}"
     return f"Critical Thinking: {'going round again' if goes else 'not going round again'}, {reason_words(reason)}"

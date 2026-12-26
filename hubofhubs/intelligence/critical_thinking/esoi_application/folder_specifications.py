@@ -9,7 +9,6 @@ import contextlib
 import hashlib
 import re
 import shutil
-import subprocess
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -23,6 +22,10 @@ from hubofhubs.world.tools.file_reading.read_files import names_in
 
 READMES, README_READ = ("README.md", "README.txt", "README"), 1500
 KINDS = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
+#: A reason is worth keeping, the private life of whoever it names is not: "the neighbour below needs quiet at night" holds the rule without her illness.
+PRIVATE = (" Leave out private facts about a person, such as their health, family, money, address or contact details, and the name of whoever they are about; keep a reason without them, in general words. "
+           "Only where the work itself is about that person is what it needs kept.")
+OTHERS_READ = " Others may read what is specified here, so even then no health, money, address or contact details."
 LEAD = {"problems": "description", "ideals": "principle", "solutions": "approach"}
 
 
@@ -48,12 +51,9 @@ def place_for(folder: Path) -> Path:
     return next((place for place in (folder, *folder.parents) if (place / ".git").exists()), folder)
 
 
-def has_remote(root: Any) -> bool:
-    """Whether the folder's repository is connected to another copy, which others may read. Whether that copy is public can't be told from here, so each counts."""
-    try:
-        return bool(subprocess.run(["git", "-C", str(root), "remote"], capture_output=True, text=True, timeout=10, check=False).stdout.strip())
-    except (OSError, subprocess.SubprocessError):
-        return False
+def in_repository(root: Path) -> bool:
+    """Whether what is written at ``root`` becomes part of a repository. Others may read that one day, also when it is connected to no other copy yet, and it can't be taken back then."""
+    return any((place / ".git").exists() for place in (root, *root.parents))
 
 
 def may_start(folder: Path) -> bool:
@@ -82,7 +82,7 @@ class FolderSpecifications(RepoRecords):
         found = project_of(self.folder)
         super().__init__(found or place_for(self.folder))
         self.exists = found is not None
-        self.quotes = not has_remote(self.root)      # what is pushed can be read by others and can't be taken back, so nobody's words are copied into it
+        self.quotes = not in_repository(Path(self.root))      # nobody's words are copied into what others may read one day
         self.started = ""                             # said once, where this work began the specifications of a place
 
     def about(self) -> str:
@@ -90,7 +90,7 @@ class FolderSpecifications(RepoRecords):
         root = Path(self.root)
         found = next((path for name in READMES if (path := root / name).is_file()), None)
         text = found.read_text(encoding="utf-8", errors="replace")[:README_READ] if found is not None else ""
-        others = "" if self.quotes else " Others may read what is specified here: leave out private facts about a person, such as their health, family, money, address or contact details."
+        others = PRIVATE + ("" if self.quotes else OTHERS_READ)
         names = names_in(str(root))
         return f"The folder \"{root.name}\"." + (f" It holds: {names}." if names else "") + others + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
 

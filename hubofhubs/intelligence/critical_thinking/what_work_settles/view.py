@@ -53,7 +53,9 @@ def told(table: str, ident: str, row: Mapping[str, Any]) -> str:
         status = one_line(row.get("status"))
         about = ", ".join(sorted(linked(row, "solution_ids")))
         held = f"NO LONGER HOLDS, replaced by {one_line(row.get('status_by')) or 'a later one'}: " if status in RETIRED else ""
-        return f"- [{ident}] {held}{one_line(row.get('claim'))} ({one_line(row.get('kind')) or 'knowledge'}, about {about or 'everything'}; from {one_line(row.get('source')) or 'no source'})"
+        source = one_line(row.get("source"))
+        kind = "said by them" if source.startswith("person:") else one_line(row.get("kind")) or "knowledge"      # what a person laid down is a rule to whoever works on, whatever ESOI's word for it: "assumption" reads as a doubt
+        return f"- [{ident}] {held}{one_line(row.get('claim'))} ({kind}, about {about or 'everything'}; from {source or 'no source'})"
     parts = [f"{label}: {one_line(row.get(column))}" if label else one_line(row.get(column)) for column, label in SHOWN[table] if one_line(row.get(column))]
     of = one_line(row.get("solution_id")) if table == "implementations" else ""
     name = one_line(row.get("name"))

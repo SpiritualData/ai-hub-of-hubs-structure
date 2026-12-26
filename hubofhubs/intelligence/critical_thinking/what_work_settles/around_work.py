@@ -19,6 +19,7 @@ log = logging.getLogger("hubofhubs.what_work_settles")
 WAIT_SECONDS = 45.0               # how long something that is being kept is waited for, so that nothing is kept without a word
 STEP_ID = "specify-what-work-settles"
 KEPT, OFFERED = "settled_now", "settled_offered"      # what becomes of what this work settles, by the brief part that tells the worker: kept beside it, or offered for their yes; empty where nothing is
+NOT_KEPT = "settled_off"                                # nothing is kept here: the worker then offers no such thing either
 APART = "settled_apart"                                 # the same for the check of the answer, which would otherwise ask the session to see to it
 OFF = "off"                                            # keeping is switched off by AHOHS_KEEP=off for one run, or by `git config ahohs.keep off` for a repository (with --global, everywhere)
 OFFERED_BESIDE = "settled_offered_beside"               # the same where the offer is made beside the work and the worker need not see to it
@@ -36,12 +37,19 @@ class Specified:
 
     def bearing(self, request: str, settles: str = KEPT) -> str:
         """What is specified that bears on the request and, by ``settles``, whether the worker has to see to what this work settles."""
-        told = brief_text(OFFERED_BESIDE if settles == OFFERED and self.draft is not None else settles) if settles and not self.reads_only else ""
+        return "\n\n".join(text for text in (self.found(request), self.told(settles)) if text)
+
+    def told(self, settles: str) -> str:
+        """What the worker is told of whether this work's settling is theirs to see to."""
+        return brief_text(NOT_KEPT if self.reads_only else OFFERED_BESIDE if settles == OFFERED and self.draft is not None else settles) if settles else ""
+
+    def found(self, request: str) -> str:
+        """What is specified that bears on the request, empty where nothing is."""
         try:
-            return "\n\n".join(text for text in (str(self.specifying.bearing(self.source, request)), told) if text)
+            return str(self.specifying.bearing(self.source, request))
         except Exception:      # noqa: BLE001  what can't be read is not known, and the work goes on
             log.warning("the specifications could not be read", exc_info=True)
-            return told
+            return ""
 
     def settle(self, said: Mapping[str, Any], settles: str = KEPT) -> Tuple[str, ...]:
         """One plain line for each thing specified, or for each thing put up for their yes."""
@@ -153,7 +161,8 @@ class SpecifiedSession:
         runner = runner_of(self.harness)
         given = getattr(runner, "run_context", None)
         words = ((given.original or given.now) if given is not None else "") or goal      # a wrapper outside this one may have added to the goal
-        bearing = self.specified.bearing(words)
+        found = self.specified.found(words)
+        bearing = "\n\n".join(text for text in (found, self.specified.told(KEPT)) if text)
         notes = "\n\n".join(text for text in (given.notes if given is not None else "", bearing) if text)
         attach(self.harness, RunContext(original="" if resume_session_id else words, now=words, notes=notes, apart="" if self.specified.reads_only else brief_text(APART), holds=bearing))
         ended = []
@@ -163,8 +172,8 @@ class SpecifiedSession:
                 ended.append(event)
                 return
             sink(replace(event, goal=goal) if isinstance(event, RunStarted) else event)
-            if isinstance(event, RunStarted) and bearing:
-                sink(Step(step_id=STEP_ID, kind="read", label="Read what is already specified here", state="done"))
+            if isinstance(event, RunStarted) and found:
+                sink(Step(step_id=STEP_ID, kind="read", label="what is already specified here", state="done"))
 
         result = self.harness.start(goal + ("\n\n" + bearing if bearing else ""), shown, resume_session_id)
         attach(self.harness, RunContext())      # the next turn has words of its own

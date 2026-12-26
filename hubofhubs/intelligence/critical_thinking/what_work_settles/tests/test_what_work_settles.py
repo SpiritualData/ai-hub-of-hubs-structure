@@ -127,13 +127,19 @@ def git(folder, *words):
 
 
 def test_where_others_may_read_it_nobodys_words_are_copied(folder):
-    git(folder, "init", "-q")
-    git(folder, "remote", "add", "origin", "https://example.org/bakery.git")
+    git(folder, "init", "-q")      # connected to nothing yet: once it is, what was written can't be taken back
     only, model = specified(folder, [INTENT, RULE])
     only.settle({"words": WORDS, "person": "sam"})
     row = next(iter(FolderSpecifications(folder).read("")["knowledge"].values()))
     assert row["claim"] == RULE["claim"] and row["source"].startswith("person:sam, ") and "exclamation" not in row["source"]
-    assert "Others may read what is specified here" in model.asked[0]
+    assert "Others may read what is specified here" in model.asked[0] and "Leave out private facts about a person" in model.asked[0]
+
+
+def test_a_rule_of_theirs_is_shown_as_said_by_them_and_a_finding_as_what_it_is(folder):
+    only, _ = specified(folder, [INTENT, {**RULE, "kind": "assumption"}])
+    only.settle({"words": WORDS})
+    shown = view_of(FolderSpecifications(folder).read(""), "Write it.")
+    assert "(said by them, about" in shown and "assumption" not in shown
 
 
 def test_switched_off_nothing_is_written_and_what_is_there_is_still_read(folder, monkeypatch):
@@ -323,7 +329,7 @@ def test_neither_moment_can_stop_the_work():
         settle = bearing
     broken = Specified(Broken(), None)
     assert "kept for them by itself" in broken.bearing("x") and broken.settle({"words": "x"}) == () and broken.beside({"words": "x"})() == ()
-    assert Specified(Broken(), None, reads_only=True).bearing("x") == ""
+    assert "do not write it down, offer to remember it" in Specified(Broken(), None, reads_only=True).bearing("x")
 
 
 class Harness:
