@@ -36,6 +36,7 @@ class Decision:
     meaning: str = ""
     settled: bool = False
     reply: str = ""
+    by_itself: bool = False      # the message is an order, a question or a word of thanks and nothing more: what it changes says it all, and nothing of it is specified for later
 
 
 BELOW_STANDARD = "not yet written as asked: "
@@ -135,6 +136,9 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
         host.busy(ANSWERING if record.receipts else THINKING)
         decision = parts.decide(record, operations)
         record = record.meant(decision.meaning)
+        if decision.by_itself and settles:
+            kept.drop()      # it is not waited for either: reading a bare "yes, do it" for what holds later kept one person 34 seconds for a change made in 6
+            settles, kept = "", tuple
         if not decision.steps:
             break
         record = carry_out(decision.steps, record, operations, system, parts, limits, host)

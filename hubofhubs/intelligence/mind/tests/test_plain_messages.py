@@ -128,3 +128,27 @@ def test_a_reply_written_with_several_proposals_is_the_reply_and_whoever_waited_
         run("Plan my day", model, reader=Reader(whole_life=True))
         asked.append(len(model.given))
     assert asked[0] == asked[1] + 1
+
+
+def test_an_order_or_a_question_and_nothing_more_leaves_nothing_to_specify_and_is_not_kept_waiting_for_it():
+    class Specifications:
+        def __init__(self):
+            self.dropped = 0
+
+        def bearing(self, request, settles=""):
+            return ""
+
+        def beside(self, said, settles=""):
+            def lines():
+                return ("What is wrong today: no oil.",)
+            lines.drop = lambda: setattr(self, "dropped", self.dropped + 1)
+            return lines
+
+        def fitting(self, reply, kept):
+            return reply
+
+    for holds, kept in (('["plain_order"]', ()), ("[]", ("What is wrong today: no oil.",))):
+        model, held = Model(says("Yes."), says("Nothing."), says("Yes.")), Specifications()
+        model.holds = holds
+        parts = one_worker_parts(model.turn, model.ask, Reader(whole_life=True))
+        assert respond_to_request(Asked("yes, add it", person="p1"), Shop(), parts, specified=held).kept == kept and held.dropped == (not kept)
