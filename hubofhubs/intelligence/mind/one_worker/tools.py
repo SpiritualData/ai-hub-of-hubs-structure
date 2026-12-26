@@ -15,7 +15,7 @@ CHANGE_INPUTS = {
     THEIR_WORDS: {"type": "string", "description": "Their words that ask for this, copied exactly."},
     ELSE_SAID: {"type": "string", "description": "Everything their message holds besides the words that ask for its changes, copied exactly: a question, how they or somebody else feels, what somebody said to them, a reason that weighs on them. Empty only when it holds nothing else."},
 }
-PROPOSAL = {PROPOSED: {"type": "boolean", "description": "True when they did not ask for this change and you recommend it. It is shown with your reply, each value open to them, and happens only when they say yes. Then leave their_words empty and give only what a person would write in a diary (what, day, hour, length)."}}
+PROPOSAL = {PROPOSED: {"type": "boolean", "description": "True when they did not ask for this change and you recommend it. It is shown with your reply, each value open to them, and happens only when they say yes. Then leave their_words empty and give only what a person would write in a diary (what, day, hour, length), worded in the language of their latest message."}}
 
 #: Words of a message that may stand beside the ones that ask for a change and still say nothing (please, thank you so).
 SMALL_TALK = 3

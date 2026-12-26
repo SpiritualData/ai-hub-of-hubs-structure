@@ -177,8 +177,9 @@ def all_succeeded(record: RequestRecord, count: int) -> bool:
 
 
 def is_a_plan(record: RequestRecord, count: int) -> bool:
-    """Whether the last ``count`` steps put several changes before the person at once: what they make together is said in words, which no receipt of one of them does."""
-    return sum(r.state == WAITING for r in record.receipts[-count:]) > 1
+    """Whether the last ``count`` steps put a change before the person beside another one, waiting or made: what they make together is said in words, which no receipt of one of them does."""
+    changes = [r for r in record.receipts[-count:] if r.effect != READS] if count else []
+    return len(changes) > 1 and any(r.state == WAITING for r in changes)
 
 
 def reply_beside(record: RequestRecord, decision: Decision) -> str:

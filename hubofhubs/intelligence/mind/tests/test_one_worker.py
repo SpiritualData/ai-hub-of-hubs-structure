@@ -93,6 +93,26 @@ def test_a_plain_change_costs_one_turn_and_one_judgement_and_its_receipt_is_the_
     assert len(model.given) == 1 and model.judged == [] and len(model.changes) == 1
 
 
+def test_words_written_beside_a_change_are_the_reply_only_where_the_whole_life_is_weighed_and_the_change_went_through():
+    def turn():
+        return ModelTurn(text="Oil is on your list. Get it before the drive on Friday.", calls=calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})).calls)
+    whole, _ = run("Please add oil", Model(turn()), reader=Reader(whole_life=True))
+    plain, _ = run("Please add oil", Model(turn()))
+    assert whole.text == "Oil is on your list. Get it before the drive on Friday." and plain.text == "Oil is on your list."
+    failed, _ = run("Please add oil", Model(turn(), says("I could not add oil.")), shop=Shop(add_item=Receipt("add_item", "failed", "adds", why="The list is closed.")), reader=Reader(whole_life=True))
+    assert "Friday" not in failed.text
+
+
+def test_their_message_is_the_last_thing_read_before_a_reply_that_weighs_the_whole_life():
+    whole = Model(calls(("find_list", {})), says("Aceite, hoy mismo."))
+    run("¿Qué compro hoy?", whole, reader=Reader(whole_life=True))
+    ends = [json.dumps(given[-1], ensure_ascii=False, default=str) for given in whole.given[:2]]
+    assert all(end.rindex("¿Qué compro hoy?") > end.rindex("Their newest message once more") for end in ends)
+    plain = Model(says("Oil."))
+    run("What do I buy today?", plain)
+    assert "once more" not in shown(plain, 0)
+
+
 def test_a_change_after_a_read_that_only_found_its_place_is_its_own_reply_and_is_not_judged():
     model = Model(calls(("find_list", {})), calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})))
     response, _ = run("Please add oil", model)

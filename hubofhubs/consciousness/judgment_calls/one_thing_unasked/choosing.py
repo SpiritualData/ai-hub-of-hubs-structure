@@ -16,7 +16,7 @@ TOOK, PASSED, SHOWN = "took", "passed", "shown"
 QUIET: Dict[str, Any] = {"noticed": [], "say": "", "why": "", "offer": "", "ask": "", "quiet": "nothing is worth raising now"}
 LONGEST = {"say": 160, "why": 200, "offer": 40, "ask": 300}
 EARLIER_READ = 12
-NOTICED, NOTICED_CHARS = 7, 420
+NOTICED, NOTICED_CHARS = 8, 900
 
 
 def earlier_lines(earlier: Sequence[Mapping[str, Any]]) -> str:

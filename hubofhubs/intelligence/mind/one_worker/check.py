@@ -167,6 +167,7 @@ ARGUED_AGAIN = "It argues a refusal more than once, or remarks on honesty or on 
 SAID_TWICE = "It says more than once that something cannot be done or reached here. Say it in one short sentence and leave the other one out."
 NO_DAYS = "They ask when something can be done, and it recommends no one day or stretch of days, or leaves out the last day that the records set (the day before something keeps the work from going on), or starts only on a day by which something is due. Choose one and say why."
 NOT_READY = "It says when the work can start and does not say that something still to be bought or prepared for it has to be ready before then. Say so."
+OVERLOOKED = "It passes over something that stands today or in the next two days, or in how things are for them, and that changes this advice. Find it in the record, let it change the advice, and say it in half a sentence without making the reply longer."
 WRONG_LANGUAGE = "It is not in the language it has to be in: the one they ask for, or else the one of their latest message. Write the whole reply in that language."
 PASSED_OVER = "It passes over what they said about how they or somebody close to them feels, or what somebody said to them. Take that up first, in a warm sentence of your own, and let it shape the rest."
 ONLY_OFFERED = "It offers to write something short instead of giving it. Write it out in the reply, ready to send, and drop the offer."
@@ -177,7 +178,7 @@ NOT_MADE_SMALL = "It leaves somebody who is overwhelmed, ill or worn out with a 
 NOT_ENOUGH = "It says that they have done enough or that nothing more is needed, and then still offers or suggests something more. Leave that out, say what they did and what the rest is good for, and end there."
 #: What is asked about the reply as a whole, after its sentences: the finding and the brief of its claim. Each is a claim of its own, since one buried in another is often passed over.
 ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_check_offer", ARGUED_AGAIN: "one_worker_check_once", SAID_TWICE: "one_worker_check_said_once", NO_DAYS: "one_worker_check_when",
-                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", PASSED_OVER: "one_worker_check_felt", ONLY_OFFERED: "one_worker_check_written_out",
+                   NOT_READY: "one_worker_check_ready", WRONG_LANGUAGE: "one_worker_check_language", OVERLOOKED: "one_worker_check_overlooked", PASSED_OVER: "one_worker_check_felt", ONLY_OFFERED: "one_worker_check_written_out",
                    CLASH_UNTOLD: "one_worker_check_clash", USUAL_AS_TARGET: "one_worker_check_usual", UNAGREED_HOUR: "one_worker_check_unagreed", NOT_MADE_SMALL: "one_worker_check_small",
                    NOT_ENOUGH: "one_worker_check_enough"}
 

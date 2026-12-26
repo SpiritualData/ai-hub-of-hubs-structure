@@ -34,5 +34,5 @@ def test_what_they_did_with_earlier_offers_is_told():
 
 
 def test_what_was_noticed_is_given_also_when_nothing_is_offered():
-    said, _ = offered(json.dumps({"noticed": ["You sold more each month.", "x" * 900, 3], "quiet": "a free day"}))
+    said, _ = offered(json.dumps({"noticed": ["You sold more each month.", "x" * 901, 3], "quiet": "a free day"}))
     assert said["noticed"] == ["You sold more each month.", "3"] and said["quiet"]

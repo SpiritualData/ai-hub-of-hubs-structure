@@ -24,6 +24,10 @@ CALLS_AFTER_THE_LAST_STEP = 2
 CALL_AS_TEXT = re.compile(r"<(?:antml:)?(function_calls|invoke)\b.*?(?:</(?:antml:)?\1>|\Z)", re.DOTALL | re.IGNORECASE)
 
 
+#: Characters of a message that is said again; a longer one was read with care at the top.
+WORDS_AGAIN = 1500
+
+
 class Conversation:
     """What stays open between the steps of one request: the transcript, which only grows, so the model's prompt cache holds."""
 
@@ -75,8 +79,13 @@ class Conversation:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
         self.tools = [tool_of(op) for op in self.by_tool.values()]
-        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole_life_text("one_worker_whole_life", self.reader)) if part)))
+        self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole_life_text("one_worker_whole_life", self.reader), self.their_words(record)) if part)))
         self.receipts_sent, self.added_sent = len(record.receipts), len(record.asked.added)
+
+    def their_words(self, record: RequestRecord) -> str:
+        """Their message again after a long brief, since the language of what is read last is the one a reply slips into. Empty where the brief is short."""
+        words = record.asked.words.strip()
+        return f"{brief_text('one_worker_their_words')}\n\u201c{words}\u201d" if self.reader.whole_life and 0 < len(words) <= WORDS_AGAIN else ""
 
     def deliver(self, record: RequestRecord, note: str = "") -> None:
         """Add what the record holds that the model has not seen: results of its calls first, then what the person added, then ``note``."""
@@ -87,7 +96,7 @@ class Conversation:
         if self.waiting:
             results = results_of(self.waiting, fresh, self.by_tool)
             whole = whole_life_text("one_worker_whole_reply", self.reader)      # what it said beside a call is not kept, and it wrote only what was left to say
-            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra) if part)
+            results[-1]["text"] = "\n\n".join(part for part in (results[-1]["text"], whole, extra, self.their_words(record)) if part)
             self.transcript.append(tool_message(results))
             self.waiting = []
             return
