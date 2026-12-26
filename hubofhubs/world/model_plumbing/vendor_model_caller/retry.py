@@ -64,19 +64,20 @@ def is_transient_error(exc: Exception) -> bool:
 
 def retry_transient(max_retries: int = 3, base_delay: float = 1.0) -> Callable:
     """Decorator: retry a provider method on transient errors with exponential backoff and jitter (``max_retries`` retries after
-    the first try). A give-up records an outage (``outage.note``) so the caller can wait for the provider instead of failing."""
+    the first try, none once an object's own ``retry_within_seconds`` has passed). A give-up records an outage (``outage.note``) so the caller can wait for the provider instead of failing."""
     def decorator(func: Callable) -> Callable:
         @wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
+            began, within = time.monotonic(), getattr(args[0], "retry_within_seconds", None) if args else None
             for attempt in range(max_retries + 1):
                 try:
                     return func(*args, **kwargs)
                 except Exception as exc:
                     if not is_transient_error(exc):
                         raise
-                    if attempt >= max_retries:
+                    if attempt >= max_retries or (within is not None and time.monotonic() - began >= within):
                         outage.note(exc)
-                        log.error("%s failed after %d attempts: %s: %s", func.__name__, max_retries + 1, type(exc).__name__, exc)
+                        log.error("%s failed after %d attempts: %s: %s", func.__name__, attempt + 1, type(exc).__name__, exc)
                         raise
                     delay = base_delay * (2 ** attempt)
                     log.debug("%s attempt %d failed (%s); retrying", func.__name__, attempt + 1, type(exc).__name__)

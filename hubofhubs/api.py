@@ -980,6 +980,7 @@ NAMES = {
     "hubofhubs.world.model_plumbing.solution_prompts.call_sites": (
         "scan_model_calls", "ratchet",
     ),
+    "hubofhubs.world.model_plumbing.answers_for_esoi": ("NoModelAnswer",),
     "hubofhubs.world.model_plumbing.via_vendor": ("ViaVendor",),
     "hubofhubs.world.model_plumbing.interface": (
         "ModelPlumbing",

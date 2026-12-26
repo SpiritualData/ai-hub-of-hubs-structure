@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- ESOI calls no model itself any more; the hub answers for it: `ESOI_ASK_MODEL=hubofhubs.world.model_plumbing.answers_for_esoi:ask` for the `ask_model` steps of a flow, and `ESOI_CLASSIFIER=hubofhubs.world.model_plumbing.answers_for_esoi:classify` for a person's own words. Both run on a Claude Code subscription, answer within 120 seconds or say why not in one line, and take only an id from the list.
+- What is kept can be named in any script: with names in Japanese, Russian, Arabic or Greek a second problem or ideal was taken for the first, and a solution refused. Words quoted from a language without spaces are found again too.
 - A second reader is left out only for somebody who has waited 30 seconds, no longer 8: without one, 9 of 13 whole lives were served well, with one 11 to 13. What has its last day today is kept, made small or let go with what it costs.
 - The brief of a reply to somebody whose whole life is in view is a few principles of about 520 words, in place of 2,000 words of rules for one situation or another, and no longer waits for a reading of which situations a message holds. A second reader, who did not write the reply, says what would help this person more, and what would tell them of a feeling or a failing they never spoke of.
 - Digest by need keeps a finding when the model wrote a wrong phrase for how sure it is, and when it cited an id in the brackets it was shown in. Both threw a true finding away before.
