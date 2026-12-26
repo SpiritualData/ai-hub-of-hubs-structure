@@ -139,8 +139,8 @@ def why_stop(host: Host, until: float, settled: bool) -> str:
 
 
 def all_succeeded(record: RequestRecord, count: int) -> bool:
-    """Whether the last ``count`` steps all did what they were for, wholly."""
-    return all(r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in record.receipts[-count:])
+    """Whether the last ``count`` steps all did what they were for, wholly, and left nothing for the reply to raise."""
+    return all(not r.raises and r.state in (DONE, ALREADY_SO, WAITING, HANDED_ON) and not r.partial for r in record.receipts[-count:])
 
 
 def what_receipts_say(record: RequestRecord, decision: Decision, operations: Sequence[Operation]) -> str:

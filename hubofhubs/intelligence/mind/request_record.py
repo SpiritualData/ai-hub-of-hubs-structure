@@ -177,6 +177,11 @@ SHOWN_BESIDE = ("They see this beside your reply, and what is asked next, so rep
                 "your reply is the answer to that, in full, and nothing about this. Only when it holds nothing else, reply with exactly this sentence: {}")
 
 
+#: What a change may leave out of step: it is looked at, and only what does not fit any more is offered.
+RAISES = ("Look at this before you reply: {} Name each one that no longer fits, say what it would become, and offer to change it. Change none of them yourself. If all of them still fit, say nothing about "
+          "them.")
+
+
 def plain_quotes(text: str) -> str:
     return text.translate({0x201c: '"', 0x201d: '"', 0x2018: "'", 0x2019: "'"})
 
@@ -218,7 +223,8 @@ def told(receipt: Receipt) -> str:
             head += ", nothing found"
     asked = f'They asked for it with: "{receipt.words}"' if receipt.words else ""
     lines = [head] + [text for text in (asked, receipt.said, receipt.why, "missing: " + ", ".join(receipt.missing) if receipt.missing else "",
-                                       SHOWN_BESIDE.format(receipt.said) if receipt.shown and receipt.state == DONE else "") if text]
+                                       SHOWN_BESIDE.format(receipt.said) if receipt.shown and receipt.state == DONE else "",
+                                       RAISES.format(receipt.raises) if receipt.raises else "") if text]
     for passage in receipt.passages:
         source = [passage.where, f"written by {passage.written_by}" if passage.written_by else "writer not recorded",
                   f"about {passage.about}" if passage.about else "", f"written on {passage.written_on}" if passage.written_on else "",

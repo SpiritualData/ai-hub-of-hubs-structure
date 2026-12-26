@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A change can name what it may leave out of step (`Receipt.raises`): the request is not settled by it, and the reply offers to change what no longer fits.
 - A change whose receipt the person sees beside the reply (`Receipt.shown`) is not repeated in the reply: copied or retold sentences are taken out, and the rest of the message is still answered.
 - The context a caller gives of where the person is reaches the request flow also when the conversation is on no subject.
 - The request flow can be the front door: `plan-and-respond-to-a-request:one_request_flow` answers over what Delegation can hand on (`HubOperations`). It is not selected; a caller names it.

@@ -5,7 +5,7 @@ import json
 from dataclasses import replace
 
 from hubofhubs.intelligence.mind.one_worker import Reader, one_worker_parts, parts_for_tiers
-from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, respond_to_request
+from hubofhubs.intelligence.mind.request_flow import Limits, QuietHost, all_succeeded, respond_to_request
 from hubofhubs.intelligence.mind.one_worker.check import REPLY_GIVEN, untold_changes
 from hubofhubs.intelligence.mind.request_record import Asked, RequestRecord, told, without_shown
 from hubofhubs.body.hands.system_operations.words import Operation, Passage, Receipt
@@ -334,6 +334,12 @@ def test_a_written_reply_says_what_a_change_saved():
     record = RequestRecord(Asked("Add a note")).received((saved,))
     assert "the wicks ship" in untold_changes(record, "I added your note to Plan.")[0].why
     assert untold_changes(record, "Saved on Plan: the wicks ship with the wax on 20 May.") == []
+
+
+def test_what_a_change_leaves_out_of_step_is_looked_at_before_the_reply():
+    moved = Receipt("move_visit", "done", "changes", said="The visit is on Saturday.", shown=True, raises="Still planned here: \u201cBuy flowers on Sunday\u201d.")
+    assert "Buy flowers on Sunday" in told(moved) and "Look at this" not in told(replace(moved, raises=""))
+    assert not all_succeeded(RequestRecord(Asked("Saturday then.")).received((moved,)), 1), "the worker sees it, so the request isn't settled by the change alone"
 
 
 def test_a_change_shown_beside_the_reply_is_not_repeated_in_it():
