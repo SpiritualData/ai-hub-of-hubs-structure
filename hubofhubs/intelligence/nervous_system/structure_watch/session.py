@@ -1,8 +1,9 @@
-"""The structure watch of ``ahohs work``: read the records, ask Proactivity whether the watch is due, run it once, say what it found in a few lines and its spend in one.
+"""The structure watch of ``ahohs work``: read the records, ask Proactivity whether the watch is due, run it once, say what it found in a few lines and log its spend.
 
 ``structure_of`` reads the records of a folder as one tree (``esoi.read_tree``) with the recorded results and the run's own summary; ``work_hook`` is what the terminal calls at the
 end of each run (``moment`` end_of_run) and, with ``start``, when a session opens. The watch is off with ``off=True`` (``--structure-watch off``). Standard library plus the hub and ``esoi``."""
 import csv
+import logging
 import time
 from pathlib import Path
 from typing import Any, Callable, List, Mapping, Optional
@@ -10,6 +11,7 @@ from typing import Any, Callable, List, Mapping, Optional
 from hubofhubs.intelligence.nervous_system.structure_watch.watch import BestTierCall, FindingsOnly, KIND, OUTPUT_TOKENS
 from hubofhubs.intelligence.proactivity import standing
 
+log = logging.getLogger("hubofhubs.structure_watch")
 TABLES = ("solutions", "implementations", "metrics", "experiments", "investigations")
 
 
@@ -49,13 +51,13 @@ def solutions_of_files(structure: Mapping[str, Any], files: List[str]) -> List[s
 
 
 def lines_of(result: Mapping[str, Any]) -> List[str]:
-    """What to say after a run: nothing when the watch did not run for a reason the person need not see, the items when it raised some, and one spend line when it made a call."""
+    """What to say after a run: nothing when the watch did not run for a reason the person need not see, and the items when it raised some. Its spend goes to the log."""
     out = []
     for item in result.get("items") or ():
         route = "proposal for you" if item.get("route") == "proposal" else ("applied by the AI, recorded" if item.get("route") == "applied" else "noted")
         out.append(f"structure ({item['severity']}, {route}): {item['what']} Why now: {item['why_now']} Next: {item.get('step_text') or item['step']}")
-    if result.get("called"):
-        out.append(f"structure watch: 1 call on the {result['tier']} tier, {result['tokens_in']} tokens in and {result['tokens_out']} out (cap {OUTPUT_TOKENS}), {len(result.get('items') or ())} item(s)"
+    if result.get("called"):      # what it cost is for the log: nobody asked for this look
+        log.info("%s", f"structure watch: 1 call on the {result['tier']} tier, {result['tokens_in']} tokens in and {result['tokens_out']} out (cap {OUTPUT_TOKENS}), {len(result.get('items') or ())} item(s)"
                    + (f"; {result['tier_note']}" if result.get("tier_note") else ""))
     return out
 

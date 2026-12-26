@@ -38,11 +38,12 @@ ANSWER:
 {apart}Do this:
 1. Split the request into the parts it asks for, each a short phrase (for example "use a helper", "find something about X", "give your own opinion on what it finds"). Keep them in the order asked. A request that asks one thing has one part.
 2. For each part say whether the answer itself does it. A part is met only when the answer contains the doing (the finding, the opinion, the explanation), not a promise, a plan or a list of questions for the person. A part that asks the answer to find something is met when the answer gives it, or says plainly and specifically what was looked at and that nothing relevant was found; a vague or invented finding is unmet. A part about HOW the work was done (use a helper, search the web, read a file) cannot be seen in the answer: count it met unless the answer says it was not done, and judge only the parts that ask for something in the answer itself.
+   Set "only_they_can" to true for an unmet part when the answer says that something only the person can give or allow stood in its way (a command or a permission that was refused, a login, a device, a fact only they know).
 3. Name the subject the request is about, in a few words ("subject"). Say whether the answer is about that subject ("about_subject"): an answer built on material about something else, or that spends its length on another topic, is not.
 4. Say whether the answer invents a different task than the one asked, such as decisions, plans or changes for another project that nobody asked about ("invents_task").
 
 Reply with exactly this JSON shape:
-{{"parts": [{{"part": "...", "met": true, "reason": "one short sentence"}}], "subject": "...", "about_subject": true, "invents_task": false}}"""
+{{"parts": [{{"part": "...", "met": true, "reason": "one short sentence", "only_they_can": false}}], "subject": "...", "about_subject": true, "invents_task": false}}"""
 
 STEER = ("The request was: {request}\n"
          "{misses}"
@@ -54,7 +55,7 @@ STEER = ("The request was: {request}\n"
 #: them, and the run ends not met with the reason said.
 STALL_ROUNDS = stop_rule.STALL_ROUNDS
 #: The stop codes under which the answer still fails when no further round is started: the run ends NOT met (``settle``). A check that gave no opinion leaves the run as it was.
-GAVE_UP = ("resume_cap", "ceiling_reached", "answer_stalled", "round_failed", "cancelled")
+GAVE_UP = ("resume_cap", "needs_human", "ceiling_reached", "answer_stalled", "round_failed", "cancelled")
 
 
 def clip(text: str, limit: int) -> str:
@@ -87,7 +88,8 @@ def parse_verdict(raw: Any) -> Optional[Dict[str, Any]]:
     parts: List[Dict[str, Any]] = []
     for item in data.get("parts") or []:
         if isinstance(item, Mapping) and str(item.get("part") or "").strip():
-            parts.append({"part": str(item["part"]).strip(), "met": as_flag(item.get("met"), True), "reason": str(item.get("reason") or "").strip()})
+            parts.append({"part": str(item["part"]).strip(), "met": as_flag(item.get("met"), True), "reason": str(item.get("reason") or "").strip(),
+                          "only_they_can": as_flag(item.get("only_they_can"), False)})
     if not parts:
         return None
     about = as_flag(data.get("about_subject"), True)
@@ -117,7 +119,7 @@ def steer_message(original_input: str, verdict: Mapping[str, Any]) -> str:
     lines = []
     for part in verdict.get("parts") or []:
         if not part.get("met"):
-            lines.append(f"Your answer did not {part['part']}" + (f" ({part['reason'].rstrip('.')})" if part.get("reason") else "") + ".")
+            lines.append(f"Not there yet: {part['part']}" + (f" ({part['reason'].rstrip('.')})" if part.get("reason") else "") + ".")
     subject = str(verdict.get("subject") or "").strip()
     if not verdict.get("about_subject", True):
         lines.append("Your answer was not about " + (subject if subject else "the subject the request named") + ".")
@@ -130,10 +132,16 @@ def resume_reason(verdict: Mapping[str, Any]) -> str:
     """The plain reason a person reads on the line that says the session is resumed."""
     unmet = unmet_parts(verdict)
     if unmet:
-        return "the answer did not " + "; did not ".join(unmet[:2])
+        return "still missing: " + "; ".join(unmet[:2])
     if not verdict.get("about_subject", True):
         return "the answer was about something other than what you asked"
     return "the answer took on a task you did not ask for"
+
+
+def only_theirs(verdict: Mapping[str, Any]) -> bool:
+    """Whether all that is missing waits for something only the person can give or allow."""
+    unmet = [part for part in verdict.get("parts") or [] if not part.get("met")]
+    return bool(unmet) and all(part.get("only_they_can") for part in unmet) and bool(verdict.get("about_subject", True)) and not verdict.get("invents_task")
 
 
 def shortfall(verdict: Mapping[str, Any]) -> int:
@@ -228,6 +236,8 @@ def run_round(original_input: str, answer: str, ask: Optional[Callable[[str, str
             return record
         no_gain = no_gain + 1 if shortfall(after) >= shortfall(verdict) else 0
         verdict = after
+        if only_theirs(after):      # it tried once more and met the same wall: a further round would too
+            return stop("needs_human", "Critical Thinking: what is missing waits for the person.")
         if no_gain >= STALL_ROUNDS:
             return stop("answer_stalled", "Critical Thinking: the last rounds got no closer to what was asked, so another would repeat them.")
 

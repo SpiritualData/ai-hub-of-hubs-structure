@@ -159,7 +159,8 @@ class SessionView:
             elif event.kind == "hard-limit":
                 self.hard_limit = event.reason or "ceiling"
             elif event.kind == "decision":
-                self.decisions.append(hub_lines.decision_line(event.decision, event.reason))
+                if event.decision == "continue" or event.reason not in hub_lines.MET_STOPS:
+                    self.decisions.append(hub_lines.decision_line(event.decision, event.reason))
             elif event.kind == "outside-folder":
                 self.outside = [item for item in event.items if item not in self.outside] + self.outside
         elif isinstance(event, Review):

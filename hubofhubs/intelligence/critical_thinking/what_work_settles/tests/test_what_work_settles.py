@@ -1,5 +1,6 @@
 """Specify what work settles, with a scripted model over real folders: what is written, what code refuses, what a later session is shown, and that nothing here can stop the work."""
 import json
+import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -15,6 +16,9 @@ from hubofhubs.intelligence.critical_thinking.what_work_settles.view import view
 WORDS = "Which subject line is best? And from now on, no exclamation marks, my father hated them."
 INTENT = {"type": "intent", "as": "news", "name": "Bakery newsletter", "vision_statement": "Customers read our newsletter every second Friday.", "words": "Customers read our newsletter"}
 RULE = {"type": "knowledge", "about": ["news"], "claim": "The newsletter has no exclamation marks, because the owner's father hated them.", "kind": "assumption", "words": "from now on, no exclamation marks"}
+
+VISION = "What this is for: Customers read our newsletter every second Friday."
+STARTED = "These are the first notes here, so they started the folder esoi/ (and esoi.toml). To keep none in this repository: git config ahohs.keep off"
 
 
 class Model:
@@ -51,7 +55,7 @@ def specified(folder, *lists):
 def test_a_rule_in_passing_starts_the_specifications_and_the_next_session_is_shown_it(folder):
     first, model = specified(folder, [RULE, INTENT])      # in any order: the intent is written first
     kept = first.settle({"words": WORDS})
-    assert kept == ("Bakery newsletter (a new intent)", RULE["claim"])
+    assert kept == (VISION, RULE["claim"], STARTED)
     assert "Customers read our newsletter every second Friday" in model.asked[0]      # the reading knows what the folder is for
     later, silent = specified(folder)
     shown = later.bearing("Write the next newsletter.")
@@ -61,7 +65,7 @@ def test_a_rule_in_passing_starts_the_specifications_and_the_next_session_is_sho
 def test_words_nobody_said_are_not_written_and_are_given_back_once(folder):
     made_up = {**RULE, "words": "never use the colour red"}
     only, model = specified(folder, [INTENT, made_up], [])
-    assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)",)
+    assert only.settle({"words": WORDS}) == (VISION, STARTED)
     assert len(model.asked) == 2 and "are not in what was said" in model.asked[1]
     assert "colour red" not in written(FolderSpecifications(folder).read(""))
 
@@ -88,6 +92,56 @@ def test_a_changed_rule_takes_the_place_of_the_old_one(folder):
     second.settle({"words": "Actually one is fine at Christmas."})
     shown = view_of(FolderSpecifications(folder).read(""), "Write it.")
     assert "One exclamation mark is fine at Christmas" in shown and f"[{old}] NO LONGER HOLDS" in shown
+
+
+def git(folder, *words):
+    subprocess.run(["git", "-C", str(folder), *words], check=True, capture_output=True)
+
+
+def test_where_others_may_read_it_nobodys_words_are_copied(folder):
+    git(folder, "init", "-q")
+    git(folder, "remote", "add", "origin", "https://example.org/bakery.git")
+    only, model = specified(folder, [INTENT, RULE])
+    only.settle({"words": WORDS, "person": "sam"})
+    row = next(iter(FolderSpecifications(folder).read("")["knowledge"].values()))
+    assert row["claim"] == RULE["claim"] and row["source"].startswith("person:sam, ") and "exclamation" not in row["source"]
+    assert "Others may read what is specified here" in model.asked[0]
+
+
+def test_switched_off_nothing_is_written_and_what_is_there_is_still_read(folder, monkeypatch):
+    first, _ = specified(folder, [INTENT, RULE])
+    first.settle({"words": WORDS})
+    later = {**RULE, "about": ["bakery-newsletter"], "claim": "The newsletter is green.", "words": "it is always green"}
+    monkeypatch.setenv("AHOHS_KEEP", "off")
+    off, silent = specified(folder, [later])
+    assert off.settle({"words": "And it is always green."}) == () and not silent.asked and RULE["claim"] in off.bearing("Write it.")
+    monkeypatch.delenv("AHOHS_KEEP")
+    git(folder, "init", "-q")
+    git(folder, "config", "ahohs.keep", "off")
+    assert specified(folder, [later])[0].settle({"words": "And it is always green."}) == ()
+    git(folder, "config", "ahohs.keep", "on")
+    assert specified(folder, [later])[0].settle({"words": "And it is always green."}) == ("The newsletter is green.",)
+
+
+def test_a_task_an_ai_wrote_is_nobodys_word_and_what_was_found_in_it_is_kept(folder):
+    finding = {"type": "knowledge", "about": ["news"], "claim": "The mail program cuts subject lines at 40 characters.", "words": "cuts subject lines at 40 characters"}
+    first, _ = specified(folder, [INTENT])
+    first.settle({"words": "Customers read our newsletter."})
+    only, model = specified(folder, [{**RULE, "about": ["bakery-newsletter"]}, {**finding, "about": ["bakery-newsletter"]}], [])
+    assert only.settle({"words": WORDS, "by": "ai", "report": "The mail program cuts subject lines at 40 characters."}) == (finding["claim"],)
+    assert "WRITTEN BY AN AI" in model.asked[0]
+
+
+def test_a_reply_loses_the_sentences_that_deny_what_was_kept_and_no_others(folder):
+    reply = "Here is the line.\n\nI did not change flyer.md. Nothing was written into your notes."
+    ask = lambda prompt, tier: json.dumps({"denied": [{"sentence": 3 if "flyer" in prompt else 1, "line": 1}, {"sentence": 9, "line": 1}, {"sentence": 1, "line": 7 if "flyer" in prompt else 1}]})
+    here = specified_in(str(folder), OneReadingThenTheWriter(ask=ask))
+    assert here.fitting(reply, ("A rule.",)) == "Here is the line.\n\nI did not change flyer.md."
+    assert here.fitting(reply, ()) == reply and here.fitting("Nothing was written into your notes.", ("A rule.",)) == "Nothing was written into your notes."
+
+    def failing(prompt, tier):
+        raise TimeoutError("no model")
+    assert specified_in(str(folder), OneReadingThenTheWriter(ask=failing)).fitting(reply, ("A rule.",)) == reply
 
 
 def test_a_message_that_settles_nothing_leaves_no_trace(folder):
@@ -126,7 +180,7 @@ def test_a_milestone_that_is_reached_is_marked_with_its_day(folder):
                                   {"type": "milestone", "about": "s", "sentence": "There are ten guests.", "words": "ten guests first"}, {"type": "milestone", "about": "s", "sentence": "There is a second evening.", "words": "a second evening"}])
     first.settle({"words": words})
     later, _ = specified(folder, [{"type": "milestone", "about": "grow", "sentence": "There are ten guests.", "met": "2027-01-05", "words": "we have ten guests"}])
-    assert later.settle({"words": "Since yesterday we have ten guests!"}) == ("There are ten guests. (a milestone, reached on 2027-01-05)",)
+    assert later.settle({"words": "Since yesterday we have ten guests!"}) == ("Reached on 2027-01-05: There are ten guests.",)
     assert FolderSpecifications(folder).read("")["solutions"]["grow"]["milestones"] == "1. There are ten guests. (met 2027-01-05) 2. There is a second evening. (not met yet)"
 
 
@@ -176,7 +230,7 @@ def test_what_is_kept_is_written_by_a_stronger_model_and_by_the_small_one_where_
     other = folder.parent / "other"
     other.mkdir()
     (other / "README.md").write_text("# Bakery\nCustomers read our newsletter every second Friday.\n", encoding="utf-8")
-    assert specified_in(str(other), OneReadingThenTheWriter(ask=Alone([INTENT, RULE]))).settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
+    assert specified_in(str(other), OneReadingThenTheWriter(ask=Alone([INTENT, RULE]))).settle({"words": WORDS}) == (VISION, RULE["claim"], STARTED)
 
 
 def test_the_model_that_writes_may_find_that_nothing_is_to_be_kept(folder):
@@ -301,7 +355,7 @@ def test_what_was_written_is_told_when_a_later_reading_fails(folder):
                 raise TimeoutError("no model")
             return super().__call__(prompt, tier)
     only = specified_in(str(folder), OneReadingThenTheWriter(ask=Failing([INTENT, RULE, {**RULE, "words": "never said by anyone"}])))
-    assert only.settle({"words": WORDS}) == ("Bakery newsletter (a new intent)", RULE["claim"])
+    assert only.settle({"words": WORDS}) == (VISION, RULE["claim"], STARTED)
 
 
 def slow(folder, seconds, waits, *lists):

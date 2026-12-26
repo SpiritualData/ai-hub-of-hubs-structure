@@ -50,7 +50,7 @@ def test_nothing_to_judge_or_a_failing_call_is_no_opinion():
 def test_the_steer_is_built_from_the_original_words_and_the_unmet_parts():
     steer = check.steer_message(ASKED, check.parse_verdict(DRIFT))
     assert steer.startswith("The request was: " + ASKED)
-    assert "Your answer did not find something about the garden notes" in steer and "Your answer did not give an opinion" in steer
+    assert "Not there yet: find something about the garden notes" in steer and "Not there yet: give an opinion" in steer
     assert "was not about the garden notes" in steer and "carry out the work itself" in steer and "say so and look again" in steer
     assert "—" not in steer
 
@@ -151,7 +151,7 @@ def test_the_resume_limit_applies_to_the_answer_check(tmp_path, monkeypatch):
     monkeypatch.setattr(native_runner, "MAX_RESUMES", 0)
     got = runner.run_goal(goal=ASKED, brief="")
     assert len([r for r in records(log) if "argv" in r]) == 1 and got.answer_check["skipped"] == "resume_cap" and not got.answer_check["resumed"]
-    assert got.met is False and got.end_reason == "unmet_stopped:resume_cap" and got.error.startswith("the answer did not")      # giving up is not a met goal
+    assert got.met is False and got.end_reason == "unmet_stopped:resume_cap" and got.error.startswith("still missing: ")      # giving up is not a met goal
 
 
 def test_the_answer_check_is_off_when_asked(tmp_path, monkeypatch):

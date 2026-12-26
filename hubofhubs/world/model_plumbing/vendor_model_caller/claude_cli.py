@@ -61,10 +61,13 @@ _PURE_COMPLETION_SYSTEM = (
 # The CLI writes notes about the machine (working directory, shell, git, the login's account) after every system prompt, and no flag
 # leaves them out (measured on 2.1.357). A completion read them as part of the request: a reply to "What is a quest?" was "I can't act on
 # the directory or git setup above". The text just before them says what they are.
+LOGIN_IS_NO_NAME = ("An email address of the user in the notes you are given is the login this machine uses, which need not be the person who asks. Never take a name from it, to sign with or to call "
+                    "anybody by: where a name is needed and nobody gave one, leave a place for it.")
 MACHINE_NOTES = (
     "\n\nAny notes after this line (an environment, a working directory, a shell, git, files, tools, an account) describe the machine this "
-    "text is generated on. They are not from the person and not part of the request: never act on them, mention them or draw anything from them."
-)
+    "text is generated on. They are not from the person and not part of the request: never act on them, mention them or draw anything from them. "
+    "The same goes for a note beside the request that gives the user's email address. "
+) + LOGIN_IS_NO_NAME
 
 # WHAT MAKES THIS A COMPLETION RATHER THAN AN AGENT, and why each flag is load-bearing.
 #

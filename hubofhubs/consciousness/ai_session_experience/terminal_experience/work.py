@@ -20,6 +20,7 @@ from hubofhubs.consciousness.ai_session_experience.session_harnesses import Brie
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.live import LiveSession
 from hubofhubs.consciousness.ai_session_experience.terminal_experience.session_view import SessionReport, SessionView
 from hubofhubs.intelligence.critical_thinking.what_work_settles.around_work import SpecifiedSession, specified_in
+from hubofhubs.world.model_plumbing.vendor_model_caller.claude_cli import LOGIN_IS_NO_NAME
 
 #: the names a person types, and the harness of Delegated Agent Sessions each one is
 HARNESSES = {"native": "native_tool_loop_runner", "stream": "stream_json_goal_runner", "loop": "solution_loop_runner",
@@ -137,6 +138,7 @@ def harness_builder(*, folder: str, tier: str = "balanced", ceiling_usd: Any = N
         # the runners of the Claude CLI forward every raw stream line as a progress event, so no file is tailed for the steps
         harness: Any = Limited(inner, ceiling_usd=shown_usd, ceiling_seconds=shown_seconds,
                                spend_now=None if name == "loop" else (lambda since: runner.spend_estimate()))       # the run's own session by id, never the newest file of a folder other sessions share
+        harness = Briefed(harness, LOGIN_IS_NO_NAME)
         if solution:
             harness = Framed(harness, solution=solution, milestone=milestone)
             harness = Briefed(harness, HELPER_NOTE.format(solution=solution))

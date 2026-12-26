@@ -157,7 +157,7 @@ class IntelligenceComposition:
         else:      # an answer exists but part of it could not be looked up: one line, with how to enable it
             notes = [f"{r['unavailable']} could not run here, so this answer is weaker. To enable it, {r.get('how', 'see `ahohs --help`')}." for r in missing]
         lines = kept.drop() if stopped == "cancelled" and specified is not None else kept()
-        text = "\n\n".join(part for part in (text, kept_line(lines)) if part.strip())
+        text = "\n\n".join(part for part in (specified.fitting(text, lines) if lines else text, kept_line(lines)) if part.strip())
         return {"answer": text, "kept": list(lines), "results": results, "attempts": attempt, "stopped": stopped, "escalation": escalation, "steps": listing(log),
                 "reason": reason, "notes": list(dict.fromkeys(notes)),
                 **({"considered": considered} if with_solutions else {})}

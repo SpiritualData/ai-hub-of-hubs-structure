@@ -139,6 +139,10 @@ def task_kind_choices() -> tuple:
     return tuple(sorted(task_kinds()))
 
 
+#: What ``--keep`` does, for every command that works in a folder.
+KEEP_HELP = "on (default): what a request settles for later is written into esoi/ in this folder; off: this run writes nothing there. For good: git config ahohs.keep off (one repository), or with --global"
+
+
 def working_folder_options(folder: str = ".") -> dict:
     """The folder the person works in, handed to the Subconscious so a name in the request is looked up in the files around it (``term_grounding``), and to Critical Thinking so the
     request is answered from the specifications of that folder and adds to them what it settles."""
@@ -171,6 +175,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     work.add_argument("--structure-watch", default="on", choices=("on", "off"), help="on (default): one small best-tier look at the records after a run that changed something, when there are records; off: never")
     work.add_argument("--context", default="", metavar="FILE", help="the file of your own context sources (default: $AHOHS_CONTEXT, else ~/.config/ahohs/context.toml when it exists; none means no saved context)")
     work.add_argument("--focus", default="", help="the focus whose saved notes are used first (default: the one in the context file)")
+    work.add_argument("--keep", default="on", choices=("on", "off"), help=KEEP_HELP)
     work.add_argument("--plain", action="store_true", help="plain lines even on a terminal")
     work.add_argument("--opencode-mode", default="", choices=("", "full", "inline"), help="with --terminal opencode_client_session: full (the client's full-screen interface, default) or inline (opencode mini, into the terminal's own scrollback)")
     from hubofhubs.consciousness.ai_session_experience.opencode_server.command import add_arguments as add_opencode_server
@@ -192,9 +197,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     one.add_argument("--id", default="hub-of-hubs", help="the solution or intent to run (default: the whole hub)")
     one.add_argument("--arm", action="append", default=[], metavar="ID=ARM", help="override one solution's arm")
     one.add_argument("--lock", default=None, help="an esoi.lock.json to keep the locked arms")
+    one.add_argument("--keep", default="on", choices=("on", "off"), help=KEEP_HELP)
     one.add_argument("--json", action="store_true", help="print the result as one JSON object")
     talk = sub.add_parser("chat", help="talk to the whole hub line by line (/help inside lists the commands)")
     talk.add_argument("--arm", action="append", default=[], metavar="ID=ARM", help="override one solution's arm")
+    talk.add_argument("--keep", default="on", choices=("on", "off"), help=KEEP_HELP)
     talk.add_argument("--lock", default=None, help="an esoi.lock.json to keep the locked arms")
     record = sub.add_parser("investigation", help="write an investigation (research that informs a solution, arm, metric or registry finding) from a JSON file: `ahohs investigation record FILE`")
     record.add_argument("action", choices=("record",), help="record: check the file against the knowledge search standard and write its rows into investigations.csv and investigation_items.csv")
@@ -218,6 +225,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         for gap in done["gaps"]:
             print(f"gap: {gap}", file=sys.stderr)
         return 0
+    if getattr(args, "keep", "on") == "off":
+        from hubofhubs.self.assembler.resolution import process_environment
+        process_environment()["AHOHS_KEEP"] = "off"
     if args.command is None:
         if not (sys.stdin.isatty() and sys.stdout.isatty()):
             parser.print_help()

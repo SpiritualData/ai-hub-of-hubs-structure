@@ -8,6 +8,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import re
+import subprocess
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -38,6 +39,14 @@ def place_for(folder: Path) -> Path:
     return next((place for place in (folder, *folder.parents) if (place / ".git").exists()), folder)
 
 
+def has_remote(root: Any) -> bool:
+    """Whether the folder's repository is connected to another copy, which others may read. Whether that copy is public can't be told from here, so each counts."""
+    try:
+        return bool(subprocess.run(["git", "-C", str(root), "remote"], capture_output=True, text=True, timeout=10, check=False).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def may_start(folder: Path) -> bool:
     """A project is not started in a home folder or at the root of a disk: no one piece of work is what those are about."""
     return folder != Path.home().resolve() and folder.parent != folder
@@ -64,13 +73,16 @@ class FolderSpecifications(RepoRecords):
         found = project_of(self.folder)
         super().__init__(found or place_for(self.folder))
         self.exists = found is not None
+        self.quotes = not has_remote(self.root)      # what is pushed can be read by others and can't be taken back, so nobody's words are copied into it
+        self.started = ""                             # said once, where this work began the specifications of a place
 
     def about(self) -> str:
         """What the folder says it is: its name and the start of its README."""
         root = Path(self.root)
         found = next((path for name in READMES if (path := root / name).is_file()), None)
         text = found.read_text(encoding="utf-8", errors="replace")[:README_READ] if found is not None else ""
-        return f"The folder \"{root.name}\"." + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
+        others = "" if self.quotes else " Others may read what is specified here: leave out private facts about a person, such as their health, family, money, address or contact details."
+        return f"The folder \"{root.name}\"." + others + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
 
     def read(self, subject: str = "") -> Mapping[str, Mapping[str, Mapping[str, Any]]]:
         self.exists = self.exists or (Path(self.root) / MARK).is_file()
@@ -142,6 +154,7 @@ class FolderSpecifications(RepoRecords):
         from esoi.standards.the_standard.scaffold import init_bare
         init_bare(Path(self.root), say=lambda _: None)
         self.exists = True
+        self.started = "These are the first notes here, so they started the folder esoi/ (and esoi.toml). To keep none in this repository: git config ahohs.keep off"
 
     def add_intent(self, fields: Dict[str, Any]) -> Mapping[str, Any]:
         from esoi.structure.intent_registry import add_intent

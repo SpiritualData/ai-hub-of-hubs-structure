@@ -94,7 +94,7 @@ class CheckingRunner(FakeRunner):
 def test_the_verdict_question_is_a_plain_turn(monkeypatch):
     """The work passes its answer check; the closing verdict question is asked after it and must not be judged against the request as if it were the work."""
     from hubofhubs.world.tools.delegated_agent_sessions import answer_check
-    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask: {"passed": answer == "out", "parts": [{"part": "install the app", "met": answer == "out", "reason": "r"}]})
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, apart="": {"passed": answer == "out", "parts": [{"part": "install the app", "met": answer == "out", "reason": "r"}]})
     runner = CheckingRunner([(True, 0.1, ["a"])], verdicts=["GOAL: MET"])
     done = StreamHarness(runner).start("install the app", [].append)
     assert [goal.startswith("Before this is reported") for goal, _ in runner.calls] == [False, True]
@@ -103,7 +103,7 @@ def test_the_verdict_question_is_a_plain_turn(monkeypatch):
 
 def test_a_check_that_gave_up_is_not_met_and_its_stop_is_said_once(monkeypatch):
     from hubofhubs.world.tools.delegated_agent_sessions import answer_check
-    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask: {"passed": False, "parts": [{"part": "install the app on the phone", "met": False, "reason": "no"}]})
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, apart="": {"passed": False, "parts": [{"part": "install the app on the phone", "met": False, "reason": "no"}]})
     runner = CheckingRunner([(True, 0.1, ["a"])], verdicts=["GOAL: MET"])
     events = []
     done = StreamHarness(runner).start("install the app", events.append)

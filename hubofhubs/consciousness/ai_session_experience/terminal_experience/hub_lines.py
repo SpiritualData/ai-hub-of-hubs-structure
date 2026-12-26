@@ -36,6 +36,8 @@ REASONS = {
     "authority": "the authority for this is used up",
     "ceiling_rounds": "the round limit is reached",
 }
+#: The reasons to stop that say the work is finished, so nothing is left to tell.
+MET_STOPS = ("no_code_finding", "stop_met", "stop_good_enough")
 CEILING_WORDS = {"spend": "spend", "time": "time"}
 
 
@@ -116,7 +118,7 @@ def left_line(outcome: str, error: str, end_reason: str, unseen: int) -> str:
     if end_reason.startswith("unmet_stopped:"):          # a goal not met is shown with why it stopped: the budget or a justified blocker, never nothing
         code = end_reason.split(":", 1)[1]
         parts.append(("the budget ran out: " if code.startswith("ceiling") else "blocked: ") + reason_words(code))
-    if end_reason.startswith("resume_stopped:"):
+    if end_reason.startswith("resume_stopped:") and end_reason.split(":", 1)[1] not in MET_STOPS:      # that it stopped because it was finished leaves nothing
         parts.append("Critical Thinking did not go round again because " + reason_words(end_reason.split(":", 1)[1]))
     elif end_reason.startswith("stopped_at_hard_limit"):
         pass            # said once by the closing's stop lines

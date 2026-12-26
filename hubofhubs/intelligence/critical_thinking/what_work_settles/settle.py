@@ -41,7 +41,11 @@ SAID_ALREADY = 0.8                # the share of its telling words that one othe
 LINKS = {"problem_ids": "problems", "ideal_ids": "ideals"}
 KNOWLEDGE_KINDS = ("assumption", "best guess", "evidence", "theory", "perspective", "lesson")
 #: The order things are written in, so that what others name is there first.
+#: How each new specification is told to the person it was kept for: the sentence that was kept, in words that need no knowledge of how specifications are built.
+TOLD = {"intent": "What this is for", "problem": "What is wrong today", "ideal": "What good looks like", "solution": "How to get there", "alternative": "A way to do it"}
+SAYS = {"intent": "vision_statement", "problem": "description", "ideal": "principle", "solution": "approach", "alternative": "description"}
 FIRST = ("intent", "problem", "ideal", "solution", "alternative", "milestone", "knowledge", "change", "retire")
+SENTENCE = re.compile(r"((?<=[.!?])[ \t]+|\s*\n\s*)")      # where one sentence ends and the next begins
 EM_DASH = re.compile(r"\s*—\s*")
 
 
@@ -167,7 +171,7 @@ class Writing:
         self.ids.setdefault(fields["name"], str(answer["target"]))
         if answer.get("created"):
             self.new.append(str(answer["target"]))
-        return f"{fields['name']} ({'a new ' + kind})" if answer.get("created") else ""
+        return told(kind, fields) if answer.get("created") else ""
 
     def without_repeats(self, kind: str, fields: Mapping[str, str]) -> Dict[str, str]:
         """The fields without an optional one that says nothing which the item's other fields, or one specification that is there, do not say already: each text is read again in every session."""
@@ -186,8 +190,9 @@ class Writing:
         fields = {name: one_line(item[name]) for name in ("target", "met") if one_line(item.get(name))}
         target = self.place(item.get("about"), "solutions")
         answer = self.carry_out({"kind": "milestone_add", "target": target, "key": sentence, "fields": fields}, words)
-        when = [text for name, text in (("met", "reached on "), ("target", "due ")) if fields.get(name) for text in (text + fields[name],)]
-        return f"{sentence} ({', '.join(['a milestone', *when])})" if answer.get("created") else ""
+        if not answer.get("created"):
+            return ""
+        return f"Reached on {fields['met']}: {sentence}" if fields.get("met") else f"To reach{' by ' + fields['target'] if fields.get('target') else ''}: {sentence}"
 
     def write_knowledge(self, item: Mapping[str, Any], words: str, whose: str) -> str:
         claim, kind = tidy(item.get("claim")), one_line(item.get("kind")).lower() or "lesson"
@@ -198,7 +203,8 @@ class Writing:
             raise Refused("it needs what it is about: the id of a solution or of the intent")
         replaces = [self.place(name, "knowledge") for name in (item["replaces"] if isinstance(item.get("replaces"), list) else [item.get("replaces")]) if one_line(name)]
         who = one_line(self.said.get("person")) or "the person"
-        source = f'person:{who}, {self.today}: "{words}"' if whose == "person" else f'found while working, {self.today}: "{words}"'
+        said = f': "{words}"' if getattr(self.writer.source, "quotes", True) else ""      # where others may read it, only who and when
+        source = f"person:{who}, {self.today}{said}" if whose == "person" else f"found while working, {self.today}{said}"
         answer = self.carry_out({"kind": "record_add", "table": "knowledge", "key": claim, "fields": {
             "claim": claim, "kind": "evidence" if whose == "work" else kind if kind in KNOWLEDGE_KINDS else "lesson", "source": source, "solution_ids": ";".join(about), **({"replaces": ";".join(replaces)} if replaces else {})}}, words)
         return claim if answer.get("created") else ""
@@ -211,7 +217,7 @@ class Writing:
             value = ";".join(dict.fromkeys([*there, *self.places(item.get("value"), LINKS[name])]))
         answer = self.carry_out({"kind": {"intents": "intent_edit", "problems": "problem_edit", "ideals": "ideal_edit", "solutions": "spec_edit", "implementations": "implementation_edit"}[self.table_of(target)],
                                  "target": target, "field": name, "value": value}, words)
-        return f"{self.name_of(target)}, {name.replace('_', ' ')}: {value}" if answer.get("before") != value and name not in LINKS else ""
+        return f"Changed: {value}" if answer.get("before") != value and name not in LINKS else ""
 
     def write_retire(self, item: Mapping[str, Any], words: str, whose: str) -> str:
         """What no longer holds. A milestone that is dropped is named by its sentence, and why it was dropped is kept as what is known, so that nobody plans it again."""
@@ -241,6 +247,21 @@ class OneReadingThenTheWriter:
 
     def __init__(self, plumbing: Lazy[ModelPlumbing] = None, ask: Optional[Callable[[str, str], str]] = None):
         self.plumbing, self.given = plumbing, ask
+
+    def fitting(self, reply: str, kept: Sequence[str]) -> str:
+        """The reply without the sentences that deny what is told right below it: it was written before anyone knew what would be kept. A sentence goes only when the reading names it and the kept
+        line it denies, and the reply stays as it is where nothing would be left."""
+        parts = SENTENCE.split(reply)      # the sentences, and between them what separates them
+        sentences = [n for n in range(0, len(parts), 2) if plain(parts[n])]
+        found = parse_json(self.ask(brief_text("reply_beside_kept", {"text": "\n".join(f"{number}. {one_line(parts[n])}" for number, n in enumerate(sentences, 1)),
+                                                                     "lines": "\n".join(f"{number}. {line}" for number, line in enumerate(kept, 1))}), WRITING_TIER))
+
+        def named(one: Mapping[str, Any], name: str, count: int) -> int:
+            number = one_line(one.get(name))
+            return int(number) if number.isdigit() and 0 < int(number) <= count else 0
+        denied = {sentences[named(one, "sentence", len(sentences)) - 1] for one in found.get("denied") or () if named(one, "sentence", len(sentences)) and named(one, "line", len(kept))}
+        fitted = "".join("" if n in denied or n - 1 in denied and n % 2 and "\n" not in part else part for n, part in enumerate(parts))
+        return re.sub(r"[ \t]+$", "", re.sub(r"\n{3,}", "\n\n", fitted), flags=re.M).strip() if denied and fitted.strip() else reply
 
     def ask(self, prompt: str, tier: str = TIER) -> str:
         return self.given(prompt, tier) if self.given is not None else self.plumbing.ask(prompt, tier)
@@ -295,11 +316,18 @@ class OneReadingThenTheWriter:
         return {"kept": writing.kept, "refused": refused}
 
 
+def told(kind: str, fields: Mapping[str, str]) -> str:
+    """One new specification as the person reads it: what it says, after what it is to them."""
+    text = fields.get(SAYS[kind]) or fields["name"]
+    return f"{TOLD[kind]}: {fields['name'] + ': ' if kind == 'alternative' else ''}{text}"
+
+
 def own_turns(said: Mapping[str, Any]) -> List[str]:
     """Everything the person said themselves, one text for each time they spoke."""
     person = said.get("person")
+    now = [] if said.get("by") == "ai" else [str(said.get("words") or "")]      # a task an AI wrote is nobody's word
     earlier = [str(turn.get("text") or "") for turn in said.get("conversation") or () if turn.get("by") not in ("assistant", "ai") and (not person or turn.get("by") in (person, "person", "user"))]
-    return [*earlier, str(said.get("words") or "")]
+    return [*earlier, *now]
 
 
 def stands_in(words: str, text: str) -> bool:
@@ -311,7 +339,7 @@ def stands_in(words: str, text: str) -> bool:
 def happened(said: Mapping[str, Any], place: str = "") -> str:
     """What was said and done, for the reading: the newest of the conversation, the request and the report."""
     before = "\n".join(f"{turn.get('by') or 'unknown'}: {turn.get('text') or ''}" for turn in said.get("conversation") or ())
-    parts = [("WHERE THE WORK IS DONE", place), ("SAID BEFORE", before[-CONVERSATION:]), ("THE PERSON'S WORDS NOW", str(said["words"])), ("THE REPORT OF THE WORK DONE FOR THEM", str(said.get("report") or "")[:REPORT])]
+    parts = [("WHERE THE WORK IS DONE", place), ("SAID BEFORE", before[-CONVERSATION:]), ("THE TASK, WRITTEN BY AN AI: NOTHING IN IT WAS SETTLED BY A PERSON" if said.get("by") == "ai" else "THE PERSON'S WORDS NOW", str(said["words"])), ("THE REPORT OF THE WORK DONE FOR THEM", str(said.get("report") or "")[:REPORT])]
     return "\n\n".join(f"{title}\n{text}" for title, text in parts if text.strip())
 
 

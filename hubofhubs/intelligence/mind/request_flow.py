@@ -94,6 +94,7 @@ class Specified(Protocol):
 
     def bearing(self, request: str, settles: str = "settled_now") -> str: ...            # what they hold that bears on the request, and who sees to what it settles
     def beside(self, said: Mapping[str, Any], settles: str = "settled_now") -> Callable[[], Tuple[str, ...]]: ...      # specify what was settled, or put it up for their yes, while the reply is made: called, it gives the lines; its ``drop`` writes nothing more
+    def fitting(self, reply: str, kept: Sequence[str]) -> str: ...                       # the reply without what denies that these were kept
 
 
 class QuietHost:
@@ -147,8 +148,10 @@ def respond_to_request(asked: Asked, system: SystemOperating, parts: Parts, limi
     if stopped:
         record = record.received((Receipt(GO_ON, REFUSED, why=f"{stopped}, so what is not in this record was not done"),))
     record = write_reply(record, parts, limits, reply_beside(record, decision) or what_receipts_say(record, decision, operations), host)
-    lines = kept()
-    return Response(record.reply().text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))
+    lines, text = kept(), record.reply().text
+    if lines and settles == "settled_now":      # the reply was written before it was known what would be kept
+        text = specified.fitting(text, lines)
+    return Response(text, record, stopped, **({"offered": lines} if settles == "settled_offered" else {"kept": lines}))
 
 
 def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str = "", host: Host = QuietHost()) -> RequestRecord:

@@ -306,8 +306,8 @@ class StreamHarness:
             quit_.set()
         changed = list(stream.changed)
         for note in getattr(result, "observations", None) or []:
-            name = str(note).replace("changed ", "", 1)
-            if name not in changed:
+            name = str(note).removeprefix("changed ")
+            if name != str(note) and name not in changed:      # the other observations count calls and are no files
                 changed.append(name)
         outcome = ("stopped" if result.cancelled or result.paused else "met" if result.met else "failed" if result.launch_failed else "unmet")
         still = list(stream.open_agents)

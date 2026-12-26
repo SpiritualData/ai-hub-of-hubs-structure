@@ -62,7 +62,17 @@ def test_giving_up_is_not_a_met_goal(monkeypatch):
     for outcomes, rounds, code in (([2] * (answer_check.STALL_ROUNDS + 1), 5, "answer_stalled"), ([4, 3, 2], 2, "resume_cap")):
         record, _resumed, _told = run(outcomes, rounds, monkeypatch)
         result = answer_check.settle(SimpleNamespace(met=True, error="", end_reason="", cancelled=False), record)
-        assert result.met is False and result.end_reason == f"unmet_stopped:{code}" and result.error.startswith("the answer did not part")
+        assert result.met is False and result.end_reason == f"unmet_stopped:{code}" and result.error.startswith("still missing: part")
+
+
+def test_what_only_the_person_can_give_is_tried_once_more_and_not_again(monkeypatch):
+    waits = {"passed": False, "about_subject": True, "invents_task": False, "parts": [{"part": "set up the reminder", "met": False, "reason": "commands are refused", "only_they_can": True}]}
+    monkeypatch.setattr(answer_check, "judge", lambda original, answer, ask, apart="": waits)
+    resumed = []
+    record = answer_check.run_round("Set up the reminder", "I could not.", lambda s, p: "", lambda steer: resumed.append(steer) or "I still could not.")
+    assert len(resumed) == 1 and record["stopped"] == "needs_human"
+    result = answer_check.settle(SimpleNamespace(met=True, error="", end_reason="", cancelled=False), record)
+    assert result.met is False and result.end_reason == "unmet_stopped:needs_human"
 
 
 def test_a_pass_leaves_the_run_as_it_was(monkeypatch):

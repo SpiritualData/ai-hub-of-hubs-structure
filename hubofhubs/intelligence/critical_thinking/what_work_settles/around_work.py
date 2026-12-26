@@ -5,6 +5,7 @@ logged, and the work goes on as it would without."""
 from __future__ import annotations
 
 import logging
+import subprocess
 import threading
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as TooLate
 from dataclasses import dataclass, replace
@@ -19,6 +20,7 @@ WAIT_SECONDS = 45.0               # how long something that is being kept is wai
 STEP_ID = "specify-what-work-settles"
 KEPT, OFFERED = "settled_now", "settled_offered"      # what becomes of what this work settles, by the brief part that tells the worker: kept beside it, or offered for their yes; empty where nothing is
 APART = "settled_apart"                                 # the same for the check of the answer, which would otherwise ask the session to see to it
+OFF = "off"                                            # keeping is switched off by AHOHS_KEEP=off for one run, or by `git config ahohs.keep off` for a repository (with --global, everywhere)
 OFFERED_BESIDE = "settled_offered_beside"               # the same where the offer is made beside the work and the worker need not see to it
 
 
@@ -56,7 +58,18 @@ class Specified:
             return ()
         for line in answer.get("refused") or ():
             log.info("not specified: %s", line)
-        return tuple(answer.get("kept") or ())
+        note = str(getattr(source, "started", "") or "") if answer.get("kept") and settles == KEPT else ""      # where a place had no specifications, that it has them now
+        return (*(answer.get("kept") or ()), *([note] if note else []))
+
+    def fitting(self, reply: str, kept: Sequence[str]) -> str:
+        """The reply as it can stand above what was kept: written before that was known, it may say that nothing was. As it is where that can't be told."""
+        if not (reply.strip() and kept and hasattr(self.specifying, "fitting")):
+            return reply
+        try:
+            return str(self.specifying.fitting(reply, kept))
+        except Exception:      # noqa: BLE001
+            log.warning("the reply could not be read against what was kept", exc_info=True)
+            return reply
 
     def beside(self, said: Mapping[str, Any], settles: str = KEPT) -> "Beside":
         """Settle while the reply is being made, so that it costs the person no waiting; the answer gives the lines once they are there."""
@@ -92,6 +105,18 @@ class Beside:
         return self() if self.noticed.is_set() else ()
 
 
+def keeps(folder: str) -> bool:
+    """Whether what work settles may be written here. On, unless the person switched it off; what is specified already is read either way."""
+    from hubofhubs.self.assembler.resolution import process_environment
+    if str(process_environment().get("AHOHS_KEEP") or "").strip().lower() == OFF:
+        return False
+    try:
+        found = subprocess.run(["git", "-C", folder, "config", "--get", "ahohs.keep"], capture_output=True, text=True, timeout=10, check=False).stdout
+    except (OSError, subprocess.SubprocessError):      # no git: nothing was switched off by it
+        return True
+    return found.strip().lower() not in (OFF, "false", "no")
+
+
 def specified_in(folder: str, specifying: Any = None) -> Specified:
     """The specifications of a folder, read and written by ``specifying``, by default the first implementation with the hub's own model caller."""
     from hubofhubs.intelligence.critical_thinking.esoi_application.folder_specifications import FolderSpecifications
@@ -102,7 +127,7 @@ def specified_in(folder: str, specifying: Any = None) -> Specified:
             import hubofhubs
             return str(hubofhubs.run("send-model-calls-through-one-path", {"prompt": prompt, "tier": tier}))
         specifying = OneReadingThenTheWriter(ask=ask)
-    return Specified(specifying, FolderSpecifications(folder))
+    return Specified(specifying, FolderSpecifications(folder), reads_only=not keeps(folder))
 
 
 def kept_line(kept: Sequence[str]) -> str:
@@ -149,7 +174,7 @@ class SpecifiedSession:
         kept = self.specified.settle({"words": words, "report": final.report, "conversation": tuple(self.turns)}) if final.outcome != "stopped" else ()
         self.turns += [{"by": "person", "text": words}, {"by": "assistant", "text": final.report}]
         if kept:
-            final = replace(final, report="\n\n".join(text for text in (final.report, kept_line(kept)) if text))
+            final = replace(final, report="\n\n".join(text for text in (self.specified.fitting(final.report, kept), kept_line(kept)) if text))
         if ended:
             sink(final)
         return final
