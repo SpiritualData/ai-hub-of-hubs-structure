@@ -8,7 +8,7 @@ from hubofhubs.body.hands.system_operations.words import FAILED, REFUSED, UNKNOW
 from hubofhubs.intelligence.critical_thinking.response_quality.em_dash_free import remove_em_dashes
 from hubofhubs.intelligence.critical_thinking.response_quality.machine_paths import relativize, without_id_asides
 from hubofhubs.intelligence.mind.one_worker.check import with_its_links
-from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, tool_name, tool_of
+from hubofhubs.intelligence.mind.one_worker.tools import closed_list, settles, step_of, told_beside, tool_name, tool_of
 from hubofhubs.intelligence.mind.request_flow import Decision
 from hubofhubs.intelligence.mind.request_record import RequestRecord, told
 from hubofhubs.world.model_plumbing.solution_prompts.brief import brief_options, brief_text
@@ -30,6 +30,8 @@ WORDS_AGAIN = 1500
 WHOLE_LIFE = "one_worker_whole_life"
 #: The part that takes its place where a message needs no look at their life, one option for each kind of such a message.
 INSTEAD = "one_worker_instead"
+#: The one of them whose changes bring their reply with them.
+PLAIN_ORDER = "plain_order"
 
 
 class Conversation:
@@ -56,8 +58,9 @@ class Conversation:
             self.deliver(record)
         got = self.next_turn()
         if got.calls:
-            settled = settles(got.calls, self.by_tool, record.asked.words)
-            beside = self.clean(got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
+            told = told_beside(got.calls, self.by_tool)
+            settled = bool(told) or settles(got.calls, self.by_tool, record.asked.words)
+            beside = self.clean(told or got.text) if settled and self.reader.whole_life else ""      # written with the calls, so that it costs no turn of its own
             return Decision(tuple(step_of(call, self.by_tool) for call in got.calls), reply=beside, settled=settled)
         return Decision(reply=self.clean(got.text))
 
@@ -83,8 +86,8 @@ class Conversation:
     def open(self, record: RequestRecord, operations: Sequence[Operation]) -> None:
         self.operations = tuple(operations)
         self.by_tool = {tool_name(op.name): op for op in operations if op.open}
-        self.tools = [tool_of(op) for op in self.by_tool.values()]
         held = self.situations(record, WHOLE_LIFE) if self.reader.whole_life else ()
+        self.tools = [tool_of(op, PLAIN_ORDER in held) for op in self.by_tool.values()]
         self.whole_life = self.reader.whole_life and not needs_no_look(held)
         whole = whole_life_text(WHOLE_LIFE if self.whole_life else INSTEAD, self.reader, held)
         self.transcript.append(user_message("\n\n".join(part for part in (record.view(), closed_list(operations), whole, self.their_words(record)) if part)))

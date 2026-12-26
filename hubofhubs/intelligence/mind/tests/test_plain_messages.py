@@ -1,8 +1,9 @@
 """A message that needs no look at somebody's whole life: a word of thanks, a plain order, a plain question."""
 from hubofhubs.intelligence.mind.one_worker import Reader
-from hubofhubs.intelligence.mind.one_worker.check import OF_A_PLAIN_ONE, OVERLOOKED
+from hubofhubs.intelligence.mind.one_worker.check import HOW_IT_STANDS, OF_A_PLAIN_ONE, OVERLOOKED
 from hubofhubs.intelligence.mind.one_worker.check import about_the_whole as asked_of_the_whole
-from hubofhubs.intelligence.mind.tests.test_one_worker import Model, calls, run, says, shown
+from hubofhubs.intelligence.mind.tests.test_one_worker import Model, Shop, calls, run, says, shown
+from hubofhubs.body.hands.system_operations.words import Receipt
 from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import ModelTurn
 
 
@@ -16,3 +17,34 @@ def test_a_plain_order_or_question_gets_its_short_brief_and_only_the_checks_it_c
     run("How many things are on my list?", question, reader=Reader(whole_life=True))
     assert "Nothing you wrote beside your calls" in shown(question, 1) and "what you recommend and why" not in shown(question, 1)
     assert OVERLOOKED in asked_of_the_whole("3.", brief=True) and set(asked_of_the_whole("3.", plain=True)) == set(OF_A_PLAIN_ONE)
+
+
+def test_a_question_how_things_stand_gets_its_own_short_brief_and_is_asked_what_it_passes_over():
+    model = Model(calls(("find_list", {})), says("You are on course: 3 of 5 are done."))
+    model.holds = '["how_it_stands"]'
+    run("How is it going?", model, reader=Reader(whole_life=True))
+    assert "how things of theirs stand" in shown(model, 0) and "Go through today, tomorrow" not in shown(model, 0)
+    assert set(asked_of_the_whole("On course.", brief=True, plain=True, situations=(HOW_IT_STANDS,))) == {*OF_A_PLAIN_ONE, OVERLOOKED}
+
+
+def test_a_plain_orders_reply_comes_with_the_change_or_is_its_receipt_and_is_written_when_the_change_failed_or_more_was_said():
+    def model(**more):
+        found = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": "", "told_when_done": "Oil is on it now. The shop closes at 6.", **more})), says("I could not add it."))
+        found.holds = "[plain_order]"
+        return found
+    done, shop = run("Please add oil, I am not going today", model(), reader=Reader(whole_life=True))
+    assert done.text == "Oil is on it now. The shop closes at 6." and "told_when_done" not in str(shop.calls)
+    failed, _ = run("Please add oil", model(), shop=Shop(add_item=Receipt("add_item", "failed", "adds", why="The list is closed.")), reader=Reader(whole_life=True))
+    more, _ = run("Please add oil, and is it Monday?", model(else_said="is it Monday?", told_when_done=""), reader=Reader(whole_life=True))
+    none, _ = run("Please add oil", model(told_when_done=""), reader=Reader(whole_life=True))
+    assert none.text == "Oil is on your list."
+    assert failed.text == more.text == "I could not add it."
+
+
+def test_only_a_plain_order_asks_its_tools_for_the_reply():
+    for holds, asked in (('["plain_order"]', True), ('["body"]', False)):
+        model = Model(says("Yes."))
+        model.holds = holds
+        run("add oil", model, reader=Reader(whole_life=True))
+        tools = [t for t in model.tools[0] if t.name == "add_item"]
+        assert ("told_when_done" in tools[0].schema["properties"]) is asked

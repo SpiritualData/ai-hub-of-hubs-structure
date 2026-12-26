@@ -250,7 +250,9 @@ ABOUT_THE_WHOLE = {LEFT_OUT: "one_worker_check_whole", NO_OFFER: "one_worker_che
 OF_THEIR_LIFE = (NO_DAYS, NOT_READY, OVERLOOKED, CLASH_UNTOLD, USUAL_AS_TARGET, UNAGREED_HOUR, OUT_OF_ORDER)
 
 #: What a short reply to a plain order, a plain question or a word of thanks can break: it weighs nothing, so what is asked of advice is not asked of it.
-OF_A_PLAIN_ONE = (LEFT_OUT, NO_OFFER, WRONG_LANGUAGE, ONLY_OFFERED, CLASH_UNTOLD)
+OF_A_PLAIN_ONE = (LEFT_OUT, NO_OFFER, WRONG_LANGUAGE, ONLY_OFFERED)
+#: What an answer to how things stand can break besides: it is wrong when it passes over what stands today.
+HOW_IT_STANDS = "how_it_stands"
 
 #: Situations of a message whose answer rests on the world and not on their days.
 WORLD_ALONE = frozenset(("knowledge", "tool"))
@@ -274,7 +276,7 @@ def about_the_whole(text: str, liked: str = "", brief: bool = False, nothing_kno
     """The finding and the claim of each question about the reply as a whole. How they like replies is asked only of those who said it, and the length only of a long one; the words are counted by code,
     since a model counts them badly. Where ``nothing_known`` of their life is in the request, what could only be wrong about it is not asked:
     every question more makes the check slower and doubts a sound reply now and then."""
-    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE)}
+    claims = {why: brief_text(brief) for why, brief in ABOUT_THE_WHOLE.items() if not (nothing_known and why in OF_THEIR_LIFE) and (not plain or why in OF_A_PLAIN_ONE or (why == OVERLOOKED and HOW_IT_STANDS in situations))}
     claims.update({why: brief_text(claim) for why, (held, claim) in IN_A_SITUATION.items() if brief and set(held) & set(situations)})
     if brief and sum(sentence.endswith("?") for sentence in sentences_of(FOR_SOMEBODY_ELSE.sub("", text))) > 1:
         claims[MANY_QUESTIONS] = brief_text("one_worker_check_questions")

@@ -17,6 +17,10 @@ CHANGE_INPUTS = {
 }
 PROPOSAL = {PROPOSED: {"type": "boolean", "description": "True when they did not ask for this change and you recommend it. It is shown with your reply, each value open to them, and happens only when they say yes. Then leave their_words empty and give only what a person would write in a diary (what, day, hour, length), worded in the language of their latest message."}}
 
+#: What a change tool also asks for where the message is a plain order, so that the reply needs no turn of its own: a model that calls a tool seldom writes beside the call, and always fills in its inputs.
+TOLD = "told_when_done"
+REPLY_BESIDE = {TOLD: {"type": "string", "description": "Empty as a rule: what this changes is told to them for you, with its name, day and figures. Only when it runs into something, moves a total or a limit of theirs, their message holds more than the order, or it is in another language than English: your whole reply for when this has gone through, as YOUR REPLY says, in the language of their message. With several changes in one turn it stands on the last one, for all of them."}}
+
 #: Words of a message that may stand beside the ones that ask for a change and still say nothing (please, thank you so).
 SMALL_TALK = 3
 
@@ -26,19 +30,19 @@ def tool_name(operation: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "_", operation)[:48]
 
 
-def tool_of(operation: Operation) -> ToolSpec:
-    """One open operation as a tool; a change also asks for the person's words."""
+def tool_of(operation: Operation, plain_order: bool = False) -> ToolSpec:
+    """One open operation as a tool; a change also asks for the person's words, and for the reply where the message is a ``plain_order``."""
     described = [operation.does, f"For: {operation.serves}" if operation.serves else "", f"Not for: {operation.not_for}" if operation.not_for else ""]
     schema = dict(operation.inputs)
     schema["type"] = "object"
     schema["properties"] = dict(schema.get("properties") or {name: {} for name in schema.get("required") or ()})
     if operation.effect != READS:
-        added = {**CHANGE_INPUTS, **(PROPOSAL if operation.proposable else {})}
+        added = {**CHANGE_INPUTS, **(PROPOSAL if operation.proposable and not plain_order else {}), **(REPLY_BESIDE if plain_order else {})}
         taken = [name for name in added if name in schema["properties"]]
         if taken:      # left as it is, the operation would never be given its own input
             raise ValueError(f"{operation.name}: rename its input {', '.join(taken)}, every change already has one of that name")
         schema["properties"].update(added)
-        schema["required"] = list(schema.get("required") or ()) + ([] if operation.proposable else [THEIR_WORDS]) + [ELSE_SAID]
+        schema["required"] = list(schema.get("required") or ()) + ([] if operation.proposable and not plain_order else [THEIR_WORDS]) + [ELSE_SAID] + ([TOLD] if plain_order else [])
     return ToolSpec(tool_name(operation.name), " ".join(part for part in described if part), schema)
 
 
@@ -58,7 +62,7 @@ def step_of(call: ToolCall, by_tool: Mapping[str, Operation]) -> Step:
     operation = by_tool.get(call.name)
     if operation is None or operation.effect == READS:
         return Step(operation.name if operation else call.name, dict(call.args))
-    inputs = {name: value for name, value in call.args.items() if name not in (THEIR_WORDS, ELSE_SAID, PROPOSED)}
+    inputs = {name: value for name, value in call.args.items() if name not in (THEIR_WORDS, ELSE_SAID, PROPOSED, TOLD)}
     words = str(call.args.get(THEIR_WORDS) or "")
     return Step(operation.name, inputs, words, operation.proposable and (is_true(call.args.get(PROPOSED)) or not words.strip()))      # with no words of theirs it is a proposal, said or not
 
@@ -72,6 +76,13 @@ def settles(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation], message
     what the changes hold, are nearly all of it. Both are looked at, since a worker asked only whether something is left passed over what somebody told in passing. A proposal never settles: the reply says why it is made."""
     return (all(call.name in by_tool and by_tool[call.name].effect != READS and nothing_else(call) and not step_of(call, by_tool).proposed for call in calls)
             and left_over(message, [value for call in calls for name, value in call.args.items() if name != ELSE_SAID and isinstance(value, str)]) <= SMALL_TALK)
+
+
+def told_beside(calls: Sequence[ToolCall], by_tool: Mapping[str, Operation]) -> str:
+    """The reply that came with the changes of a plain order, empty when there is none or one of the calls only reads."""
+    if not all(call.name in by_tool and by_tool[call.name].effect != READS for call in calls):
+        return ""
+    return " ".join(str(call.args[TOLD]).strip() for call in calls if str(call.args.get(TOLD) or "").strip())
 
 
 def nothing_else(call: ToolCall) -> bool:
