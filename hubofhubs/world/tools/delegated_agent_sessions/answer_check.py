@@ -88,7 +88,7 @@ def parse_verdict(raw: Any) -> Optional[Dict[str, Any]]:
     parts: List[Dict[str, Any]] = []
     for item in data.get("parts") or []:
         if isinstance(item, Mapping) and str(item.get("part") or "").strip():
-            parts.append({"part": str(item["part"]).strip(), "met": as_flag(item.get("met"), True), "reason": str(item.get("reason") or "").strip(),
+            parts.append({"part": str(item["part"]).strip(), "met": as_flag(item.get("met"), True) or as_flag(item.get("apart"), False), "reason": str(item.get("reason") or "").strip(),
                           "only_they_can": as_flag(item.get("only_they_can"), False)})
     if not parts:
         return None
@@ -104,7 +104,7 @@ def judge(original_input: str, answer: str, ask: Callable[[str, str], str], apar
     if not str(original_input or "").strip() or not str(answer or "").strip():
         return None
     try:
-        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\n\n" if apart else ""))
+        reply = ask(SYSTEM, PROMPT.format(request=clip(original_input, INPUT_LIMIT), answer=clip(answer, ANSWER_LIMIT), apart=f"SEEN TO APART FROM THE ANSWER:\n{apart}\nWhere a rule bears on what was to be made now, make two parts of it: \"what was made now follows it\", judged like any other part, and \"it holds for later\". Only the second is seen to in this way: give it \"apart\": true.\n\n" if apart else ""))
     except Exception:  # noqa: BLE001 -- a failed call is no opinion
         return None
     return parse_verdict(reply)

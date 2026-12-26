@@ -42,6 +42,11 @@ def test_what_is_seen_to_beside_the_session_is_told_to_the_check():
     assert "SEEN TO APART" not in seen[1]
 
 
+def test_a_part_that_is_seen_to_elsewhere_is_not_asked_of_the_session():
+    said = json.dumps({"parts": [{"part": "make the letter", "met": True}, {"part": "do the same for all letters", "met": False, "apart": True}], "about_subject": True, "invents_task": False})
+    assert check.parse_verdict(said)["passed"] is True and check.unmet_parts(check.parse_verdict(said)) == []
+
+
 def test_nothing_to_judge_or_a_failing_call_is_no_opinion():
     assert check.judge("", "answer", lambda s, p: GOOD) is None and check.judge(ASKED, " ", lambda s, p: GOOD) is None
     assert check.judge(ASKED, "answer", lambda s, p: 1 / 0) is None

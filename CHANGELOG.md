@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Digest by need keeps a finding when the model wrote a wrong phrase for how sure it is, and when it cited an id in the brackets it was shown in. Both threw a true finding away before.
 - What a request settles for later is specified beside the reply, in the ESOI specifications of the folder or subject it belongs to, and one line says what was kept: a decision and why, a standing rule, what success is, an alternative ruled out, a milestone met. What is specified already and bears on a request is read before it. Nobody has to ask for either, and a place with no specifications gets them with the first thing worth keeping. Where changes wait for a person's yes, it is worked out on a draft that writes nothing and put up as one thing. New solution `specify-what-work-settles` under Critical Thinking; a consumer binds its own place with `Specified`.
 - What is kept in a folder can be switched off: `--keep off` for one run, `git config ahohs.keep off` for one repository, `AHOHS_KEEP=off` everywhere. The first time a folder gets specifications, the reply says so and how to switch it off. In a repository with a remote, which others may read, what was settled is written without the person's own words.
 - A reply no longer says that nothing was kept right above the lines that say what was. A newer rule is told with the one it replaces, and an option that was turned down is never shown as the one in use.

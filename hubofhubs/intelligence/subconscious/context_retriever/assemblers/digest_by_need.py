@@ -161,13 +161,19 @@ def window_hash(window: Sequence[Unit]) -> str:
     return hashlib.sha1("|".join(f"{unit.source_id}:{unit.text}" for unit in window).encode()).hexdigest()
 
 
+def as_shown(cited: Any, valid: set) -> str:
+    """An id as the model cites it, without the brackets it was shown in: "[7]" is record 7 and no invented one."""
+    cited = str(cited).strip()
+    return cited if cited in valid else cited.strip("[] ")
+
+
 def clean_findings(raw: Any, valid: set, caps: Mapping[str, int]) -> List[Dict[str, Any]]:
     """The model's findings with only ids that were in the window (an invented id is dropped; a finding left with none is dropped), clipped."""
     out: List[Dict[str, Any]] = []
     for row in (raw.get("findings") if isinstance(raw, dict) else None) or []:
         if not isinstance(row, dict):
             continue
-        cited = [source_id for source_id in dict.fromkeys(str(x).strip() for x in row.get("source_ids") or []) if source_id in valid]
+        cited = [source_id for source_id in dict.fromkeys(as_shown(x, valid) for x in row.get("source_ids") or []) if source_id in valid]
         text = clip(plain(row.get("text")), caps["finding_chars"])
         if text and cited:
             out.append({"text": text, "source_ids": cited, "quote": clip(plain(row.get("quote")), caps["quote_chars"])})
@@ -230,7 +236,7 @@ class Digester:
             log.warning("digest_by_need: reading %s failed: %s", window.group.group_id, error)
             window.status, window.reason = STATUS_FAILED, clip(plain(error), 200) or type(error).__name__
             return
-        if not read.ok:
+        if not isinstance(read.values.get("findings"), list):      # a slip in how sure it is, which nothing here uses, costs no finding
             window.status, window.reason = STATUS_FAILED, "the reply could not be read"
             return
         parsed = {"findings": read.values.get("findings") or [], "reason": read.values.get("reason") or ""}
