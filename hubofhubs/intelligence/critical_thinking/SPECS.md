@@ -468,13 +468,13 @@
 
 ### hideal-said-once-and-held
 
-<!-- esoi-base: name=7ba974b7 principle=0c02c008 state_description=1221aae5 hints_of_measurement=6cfa3cb4 problem_ids=9e75eef2 solution_ids=63b8f37f -->
+<!-- esoi-base: name=7ba974b7 principle=0c02c008 state_description=87fc598d hints_of_measurement=6cfa3cb4 problem_ids=9e75eef2 solution_ids=63b8f37f -->
 
 **Name:** Settled understanding that lasts
 
 **Principle:** What a person has settled once is part of the work from then on, whoever works on it.
 
-**State description:** I mention in passing how I like it done, and go on with my day. Weeks later a new session hands me the work, already that way. It names the one thing I had ruled out and why, and starts on what I said matters first. I never asked it to remember.
+**State description:** I mentioned it once in passing, and weeks later a new session hands me the work already done that way. It names the one thing I had ruled out and why, and starts on what I said matters first. I never asked it to remember.
 
 **Hints of measurement:** A later session that is told nothing acts on what was settled; nothing said for once is found among the specifications.
 

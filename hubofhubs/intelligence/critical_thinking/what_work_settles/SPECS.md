@@ -8,7 +8,7 @@
 
 ### specify-what-work-settles
 
-<!-- esoi-base: name=d3a6d714 approach=7ce3a06b purpose=9b78883d description=9e1f5dfa out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=d0df4ab2 knowledge=7524bc9a inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
+<!-- esoi-base: name=d3a6d714 approach=7ce3a06b purpose=9b78883d description=9e1f5dfa out_of_scope=775fff44 measures_of_success=8eb46fc0 milestones=d0df4ab2 knowledge=1f3b9370 inputs=84c9bf1c outputs=43455557 effects=7da61056 usage_notes=e2ee666a application_question=1d36c6c0 problem_ids=9e75eef2 ideal_ids=b78dedff metric_ids=db0344c1 implementations=a4b3c595 interface_name=08503dfc selected=a4b3c595 authoritative_metric_id=db0344c1 milestones_sentence=271f176a -->
 
 > Chosen now: [One Reading, Then the Writer](#specify-what-work-settlesone_reading_then_the_writer) (it is the one selected and the metric determines it best, 28 of 30 cases).
 
@@ -33,9 +33,10 @@
   - **Sentence:** A hundred real cases pass across every kind of work and place the hub serves.
 
 **Knowledge:**
-- - 2026-12-26, evidence: of thirty real cases the hub before this solution passed 7, all of them cases where nothing had to be kept. An instruction to a worker was not enough: a worker that was only told to offer the change saved a rule for the whole work as one person's own preference, so the next person got the opposite advice. So what is kept, and what is put up for a yes, is worked out by this solution and not left to the worker.
+- - 2026-12-26, evidence: of thirty real cases the hub before this solution passed 7, all of them cases where nothing had to be kept, and that by a kinder scorer than the one used since. An instruction to a worker was not enough: a worker that was only told to offer the change saved a rule for the whole work as one person's own preference, so the next person got the opposite advice. So what is kept, and what is put up for a yes, is worked out by this solution and not left to the worker.
 - - 2026-12-26, evidence: a reading that may name only new things leaves plans that nobody can work by: a problem no solution takes on, a solution for no problem. What code finds unfinished is given back to the model, at most twice, and most plans are then whole.
 - - 2026-12-26, evidence: with a small model writing what is kept, 26 of the thirty cases passed, twice, and other cases failed each time: it lost whose rule it was, what exactly it applied to, or a fact it had said twice. The small model told well whether there was anything to keep. With a middle model writing it 28 passed, so who finds and who writes are two calls.
+- - 2026-12-26, lesson: an example in a prompt that comes from a test case makes the result say less than it seems to. Two did, both were replaced by examples from no case, and 28 of the thirty passed again. The thirty cases were also used to improve the solution, so the hundred have to be drawn fresh.
 - - 2026-12-26, lesson: a check that asks only whether the right things are specified passes a specification that also contradicts, repeats or invents. The same sessions scored 29 before those faults were looked for and 20 after.
 - - 2026-12-26, evidence: a worker that is not told what becomes of a standing rule says that it can't save it, or offers to. It is told in one line that this is seen to.
 - - 2026-12-26, evidence: a place that keeps what is known only with a solution refused a rule for the whole work, and the rule was lost without a word. A location says where such a rule goes instead of refusing it.
