@@ -13,7 +13,8 @@ from hubofhubs.intelligence.mind.one_worker.check import check_reply
 from hubofhubs.intelligence.mind.one_worker.conversation import INSTEAD, Conversation, Turn, needs_no_look
 from hubofhubs.intelligence.mind.one_worker.situations import situations
 from hubofhubs.intelligence.mind.request_flow import Parts
-from hubofhubs.intelligence.mind.request_record import RequestRecord
+from hubofhubs.intelligence.mind.request_record import Finding, RequestRecord
+from hubofhubs.world.model_plumbing.vendor_model_caller.tool_calling import user_message
 from hubofhubs.world.model_plumbing.via_vendor import ViaVendor
 
 
@@ -40,8 +41,15 @@ def one_worker_parts(turn: Turn, ask: Callable[[str], str], reader: Reader = Rea
         held[:] = situations(record, ask, part, INSTEAD)
         return tuple(held)
     conversation = Conversation(turn, reader, found)
-    return Parts(conversation.decide, conversation.write,
-                 lambda record, text: check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, reader.whole_life and not needs_no_look(held), held, needs_no_look(held)),
+
+    def second(prompt: str) -> str:      # the worker's own model, in a conversation of its own: it has not written the reply it reads
+        return turn([user_message(prompt)], system="", tools=[]).text or ""
+
+    def check(record: RequestRecord, text: str) -> List[Finding]:
+        plain = needs_no_look(held)
+        weighs = reader.whole_life and not plain
+        return check_reply(record, text, conversation.operations, reading, ask, reader.private_roots, reader.liked, weighs, held, plain, second if weighs else None)
+    return Parts(conversation.decide, conversation.write, check,
                  lambda said, changes, standards: not_asked_for(said, changes, judge, ask, standards))
 
 

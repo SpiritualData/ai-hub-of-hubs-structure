@@ -448,3 +448,13 @@ def test_a_message_that_holds_more_than_the_words_quoted_for_its_changes_is_not_
     model = Model(calls(("add_item", {"title": "Oil", "their_words": "add oil", "else_said": ""})), says("That sounds hard. Oil is on your list."))
     response, _ = run("My sister left today and I miss her. Add oil", model)
     assert response.text.startswith("That sounds hard.")
+
+
+def test_a_second_reader_says_once_what_would_help_more_and_is_silent_when_nothing_would():
+    from hubofhubs.intelligence.mind.one_worker.check import WOULD_HELP_MORE, read_as_they_would
+    assert [f.why for f in read_as_they_would("their days", "Run on Sunday.", lambda prompt: "Say who waits for them at noon.")] == [WOULD_HELP_MORE + "Say who waits for them at noon."]
+    assert read_as_they_would("their days", "Run on Sunday.", lambda prompt: " Nothing. ") == []
+
+    def unreachable(prompt):
+        raise RuntimeError("no model")
+    assert read_as_they_would("their days", "Run on Sunday.", unreachable) == []

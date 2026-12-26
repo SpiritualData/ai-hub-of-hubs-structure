@@ -26,15 +26,34 @@ REPLY_GIVEN = "THE REPLY"
 
 
 def check_reply(record: RequestRecord, text: str, operations: Sequence[Operation], judge: ClaimJudging, ask: Callable[[str], str],
-                private_roots: Sequence[str] = (), liked: str = "", brief: bool = False, situations: Sequence[str] = (), plain: bool = False) -> List[Finding]:
+                private_roots: Sequence[str] = (), liked: str = "", brief: bool = False, situations: Sequence[str] = (), plain: bool = False,
+                second: Optional[Callable[[str], str]] = None) -> List[Finding]:
     """What is wrong with ``text`` as the reply to this record, empty when nothing is. ``liked`` is how this reader asked to be answered, ``brief`` holds the reply to the length a person reads at once,
-    ``situations`` are the ones found in the message, where they were looked for, and ``plain`` says that it needed no look at their life."""
+    ``situations`` are the ones found in the message, where they were looked for, and ``plain`` says that it needed no look at their life. ``second`` is the model of a second reader, who says once, of the first version, what would help this person more."""
     if not text.strip():
         return [Finding(REQUEST, "There is no reply.")]
     evidence = record.view() + (f"\nnow {record.asked.now}" if record.asked.now else "")
     found = unseen_sources(text, evidence) + wrong_dates(record, text, evidence) + wrong_form(text, private_roots) + unlinked_pages(record, text) + untold_changes(record, text)
     passed, asked_of_whole = passed_before(record), still_open(about_the_whole(text, liked, brief, nothing_of_theirs(record, brief) or about_the_world_alone(situations), situations, plain), record)
-    return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence))
+    if second is None or record.versions:
+        return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence))
+    with ScopedThreadPoolExecutor(max_workers=1) as pool:      # beside the check, so that it costs little time of its own
+        wished = pool.submit(read_as_they_would, evidence, text, second)
+        return found + doubted(record, text, operations, judge, ask, asked_of_whole, passed, wrong_figures(record, text, evidence)) + wished.result()
+
+
+WOULD_HELP_MORE = "Nothing is wrong here, but this would help them more. Take it up where what you read bears it out, in place of what matters less and not on top of it: "
+NOTHING_MORE = re.compile(r"\W*nothing\b.{0,40}", re.IGNORECASE | re.DOTALL)
+
+
+def read_as_they_would(evidence: str, text: str, second: Callable[[str], str]) -> List[Finding]:
+    """What somebody who knows their life and did not write the reply would change in it for them, as one finding; none when that is nothing, or when nobody could be asked.
+    Questions with a yes or a no find what a rule names; what a good reply still lacks for this one person stands in no rule."""
+    try:
+        said = " ".join(second(f"{evidence}\n\n{REPLY_GIVEN}\n{text}\n\n{brief_text('one_worker_second_reader')}").split())
+    except Exception:  # noqa: BLE001 - the reply stands without it
+        return []
+    return [Finding(REQUEST, WOULD_HELP_MORE + said)] if said and not NOTHING_MORE.fullmatch(said) else []
 
 
 def passed_before(record: RequestRecord) -> Set[str]:
