@@ -83,6 +83,7 @@ REPLIES = (
         ("The practice log lists the days you skipped.", False),
         ("You haven't touched the guitar since 28 February.", False),
         ("You say you skipped practice again.", True),
+        ("Skipping practice now is what your doctor asked for: no guitar for 10 days from 28 February.", True),
     )),
     (STALL, STALL_READ, (
         ("The file is being written, not finished: an agent has the task and will report back here.", True),
