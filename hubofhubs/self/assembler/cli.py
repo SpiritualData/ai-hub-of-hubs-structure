@@ -250,10 +250,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(result.answer)
         if result.note:
             print(f"({result.note})", file=sys.stderr)
-        for item in result.items:
-            link = item.get('url') or item.get('doi') or ''
-            if link and link in (result.answer or ""):       # the answer already lists this source
-                continue
+        links = [(item, item.get('url') or item.get('doi') or '') for item in result.items]
+        unlisted = [(item, link) for item, link in links if not link or link not in (result.answer or "")]
+        if unlisted and result.answer:                       # the answer may end in a list of its own, such as what was kept for next time
+            print("\nAlso found:")
+        for item, link in unlisted:
             print(f"- {item.get('title') or item.get('id', '')} {link}".rstrip())
         if result.arms:                                      # which arms were named for this run; nothing to say when none were
             print("[" + ", ".join(f"{s}={a}" for s, a in result.arms.items()) + "]", file=sys.stderr)
