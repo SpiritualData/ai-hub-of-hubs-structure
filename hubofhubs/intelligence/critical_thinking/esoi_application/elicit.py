@@ -15,6 +15,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from hubofhubs.consciousness.judgment_calls.confirm_answer.stated import SURE_RULE
 from hubofhubs.intelligence.critical_thinking.esoi_application import certainty as certainty_scale
+from hubofhubs.intelligence.critical_thinking.esoi_application.any_script import stems_of
 
 SOURCES = ("stated", "known", "default", "inferred")
 AUTHORS = ("person", "ai draft")
@@ -141,17 +142,13 @@ def parsed(reply: Any) -> Optional[Dict[str, Any]]:
     return found if isinstance(found, dict) and isinstance(found.get("values", {}), dict) else None
 
 
-def words_of(text: str) -> set:
-    return {w[:4] for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 or w.isdigit()}
-
-
 #: Below this the reader itself doubts a value it calls stated ("make a new quest" given as what the quest is for came with 0.5): it is a draft.
 STATED_SURE = 0.75
 
 
 def supported(value: str, request: str) -> bool:
     """Whether a value claimed as stated shares a word (or number) with the request; one that shares none cannot have been said and is a draft."""
-    return bool(words_of(value) & words_of(request))
+    return bool(stems_of(value) & stems_of(request))
 
 
 def text_of(value: Any) -> str:
@@ -167,7 +164,7 @@ SAME_LINE = 0.75
 
 
 def says_the_same(one: str, other: str) -> bool:
-    a, b = words_of(one), words_of(other)
+    a, b = stems_of(one), stems_of(other)
     return bool(a and b) and len(a & b) >= SAME_LINE * min(len(a), len(b))
 
 

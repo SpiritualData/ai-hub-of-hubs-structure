@@ -12,6 +12,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from esoi import Lazy, implementation
 
+from hubofhubs.intelligence.critical_thinking.esoi_application.any_script import size_of, words_in
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import RecordFieldEdit
 from hubofhubs.intelligence.critical_thinking.response_quality.levelled_rating import parse_json
 from hubofhubs.intelligence.critical_thinking.what_work_settles.view import linked, live, one_line, telling, view_of
@@ -46,7 +47,7 @@ KNOWLEDGE_KINDS = ("assumption", "best guess", "evidence", "theory", "perspectiv
 TOLD = {"intent": "What this is for", "problem": "What is wrong today", "ideal": "What good looks like", "solution": "How to get there", "alternative": "A way to do it"}
 SAYS = {"intent": "vision_statement", "problem": "description", "ideal": "principle", "solution": "approach", "alternative": "description"}
 FIRST = ("intent", "problem", "ideal", "solution", "alternative", "milestone", "knowledge", "change", "retire")
-SENTENCE = re.compile(r"((?<=[.!?])[ \t]+|\s*\n\s*)")      # where one sentence ends and the next begins
+SENTENCE = re.compile(r"((?<=[.!?])[ \t]+|(?<=[。！？])|\s*\n\s*)")      # where one sentence ends and the next begins
 EM_DASH = re.compile(r"\s*—\s*")
 
 
@@ -347,7 +348,7 @@ def own_turns(said: Mapping[str, Any]) -> List[str]:
 def stands_in(words: str, text: str) -> bool:
     """Whether the words stand in the text one after the other, whole, and are enough of it to say something."""
     quote, there = plain(words), plain(text)
-    return bool(quote) and f" {quote} " in f" {there} " and (len(quote.split()) >= ENOUGH or quote == there or quote in map(plain, re.split(r"[.!?;:\n]", text)))
+    return bool(quote) and f" {quote} " in f" {there} " and (size_of(quote.split()) >= ENOUGH or quote == there or quote in map(plain, re.split(r"[.!?;:\n。！？；：]", text)))
 
 
 def happened(said: Mapping[str, Any], place: str = "") -> str:
@@ -359,7 +360,7 @@ def happened(said: Mapping[str, Any], place: str = "") -> str:
 
 def plain(text: str) -> str:
     """The words alone, in lower case, so that a comma or a curly quote does not make them different ones."""
-    return " ".join(re.findall(r"\w+", str(text or "").lower()))
+    return " ".join(words_in(text))
 
 
 def tidy(value: Any) -> str:

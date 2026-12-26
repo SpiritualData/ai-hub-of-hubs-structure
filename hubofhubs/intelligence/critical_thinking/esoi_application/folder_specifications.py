@@ -15,6 +15,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional
 
+from hubofhubs.intelligence.critical_thinking.esoi_application.any_script import key_of_name
 from hubofhubs.intelligence.critical_thinking.esoi_application.apply import NO_SUCH_MILESTONE
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget
@@ -195,7 +196,7 @@ class FolderSpecifications(RepoRecords):
         name = str(fields.pop("name"))
         intent = str(fields.pop("intent_id", "") or "") or self.top_intent()
         taken = {ident for rows in self.read("").values() for ident in rows}
-        ident = rowedit.new_id(kind, {"name": name}, set())
+        ident = rowedit.new_id(kind, {"name": key_of_name(name)}, set())
         if ident in taken:
             return {"status": "unchanged", "target": ident}
         lead = specs_edit.TEXT_FIELD[kind]
@@ -293,7 +294,7 @@ def words(text: str) -> str:
 
 def key_of(sentence: str, taken: List[str]) -> str:
     """A milestone's short key, from its sentence."""
-    base = "-".join(re.findall(r"[a-z0-9]+", sentence.lower())[:5])[:36].strip("-")
+    base = key_of_name(sentence, limit=36, words=5)
     base = base if re.match(r"[a-z]", base) else f"m-{base}".strip("-")[:36]
     return next(key for key in (base, *(f"{base}-{n}" for n in range(2, 100))) if key not in taken)
 
