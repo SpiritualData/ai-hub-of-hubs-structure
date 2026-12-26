@@ -13,7 +13,7 @@ from typing import Any, Callable, Mapping, Optional, Protocol, Sequence, Tuple
 
 from hubofhubs.body.hands.system_operations.interface import SystemOperating
 from hubofhubs.body.hands.system_operations.words import ALREADY_SO, DONE, FAILED, HANDED_ON, NEEDS_A_YES, READS, REFUSED, UNKNOWN, WAITING, Operation, Receipt
-from hubofhubs.intelligence.mind.request_record import FORM, Asked, Finding, RequestRecord, Version, without_shown
+from hubofhubs.intelligence.mind.request_record import FORM, TRUTH, Asked, Finding, RequestRecord, Version, without_shown
 from hubofhubs.world.model_plumbing.scope import ScopedThreadPoolExecutor
 
 log = logging.getLogger(__name__)
@@ -209,11 +209,31 @@ def write_reply(record: RequestRecord, parts: Parts, limits: Limits, ready: str 
         record = record.version(text, tuple(parts.check(record, text)))
         if not record.versions[-1].findings:
             break
+        shorter = without_side_remarks(record.versions[-1])
+        if shorter:      # nothing new is said, so there is nothing to check or to write again
+            return record.version(shorter, ())
         better = with_swaps(record.versions[-1])
         if better:      # nothing is wrong and what would help is known to the word, so nobody writes it all again; where the new words don't hold, the reply stands as it was
             record = record.version(better, tuple(parts.check(record, better)))
             return record.version(text, ()) if record.versions[-1].findings else record
     return record
+
+
+BULLET = re.compile(r"^\s*[-*\u2022]\s")      # not a numbered step, of which every sentence may be needed
+
+
+def without_side_remarks(version: Version) -> str:
+    """The reply without the sentences the record does not bear out, when each only adds something to a list item that says its point before it; empty when any finding is more than that.
+    Writing the whole reply again and checking it takes a person 4 seconds more, for a remark they did not ask for. A sentence with a figure or an address may be what was asked, so it is never left out."""
+    text = version.text
+    for finding in version.findings:
+        said = finding.words.strip()
+        line = next((line for line in text.split("\n") if said and said in line), "")
+        before = line[:line.find(said)] if line else ""
+        if finding.about != TRUTH or finding.swaps or text.count(said) != 1 or not BULLET.match(line) or not before.rstrip().endswith((".", "!", "?")) or re.search(r"\d|https?://", said):
+            return ""
+        text = text.replace(line, f"{before.rstrip()} {line[len(before) + len(said):].lstrip()}".rstrip(), 1)
+    return text
 
 
 def with_swaps(version: Version) -> str:
