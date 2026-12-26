@@ -8,6 +8,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import re
+import shutil
 import subprocess
 import tempfile
 from dataclasses import replace
@@ -18,16 +19,22 @@ from hubofhubs.intelligence.critical_thinking.esoi_application.apply import NO_S
 from hubofhubs.intelligence.critical_thinking.esoi_application.repo_records import RepoRecords
 from hubofhubs.intelligence.subconscious.relevant_solutions.network import forget
 
-MARK = "esoi.toml"
 READMES, README_READ = ("README.md", "README.txt", "README"), 1500
 KINDS = {"problems": "problem", "ideals": "ideal", "solutions": "solution"}
 LEAD = {"problems": "description", "ideals": "principle", "solutions": "approach"}
 
 
+def marked(place: Path) -> bool:
+    """Whether ESOI's settings are in this folder itself, in a file of their own or in its ``pyproject.toml``."""
+    from esoi.structure.intent_registry import config
+    found = config.find(place)
+    return found is not None and Path(found).resolve().parent == place.resolve()
+
+
 def project_of(folder: Path) -> Optional[Path]:
     """The project the folder belongs to: the nearest folder with specifications, not looked for beyond the repository."""
     for place in (folder, *folder.parents):
-        if (place / MARK).is_file():
+        if marked(place):
             return place
         if (place / ".git").exists():
             return None
@@ -85,9 +92,9 @@ class FolderSpecifications(RepoRecords):
         return f"The folder \"{root.name}\"." + others + (f" Its README starts:\n{text.strip()}" if text.strip() else "")
 
     def read(self, subject: str = "") -> Mapping[str, Mapping[str, Mapping[str, Any]]]:
-        self.exists = self.exists or (Path(self.root) / MARK).is_file()
+        self.exists = self.exists or marked(Path(self.root))
         if not self.exists:
-            return {}
+            return self.read_unmarked()
         forget(self.root)      # another session may have written here since this process last looked
         from esoi.structure.intent_registry import intents
         from esoi.structure.intent_registry.tables import read_csv
@@ -109,16 +116,32 @@ class FolderSpecifications(RepoRecords):
                     rows[ident]["archived"] = why
         return tables
 
+    def unmarked(self) -> bool:
+        """Whether specifications are here without ESOI's settings beside them."""
+        return not self.exists and any((Path(self.root) / "esoi").glob("*.csv"))
+
+    def read_unmarked(self) -> Mapping[str, Mapping[str, Mapping[str, Any]]]:
+        """Specifications that somebody wrote in ``esoi/`` without ESOI's settings beside them are read all the same, from a copy that has them, since reading changes nothing in the folder."""
+        if not self.unmarked():
+            return {}
+        from esoi.standards.the_standard.scaffold import init_bare
+        with tempfile.TemporaryDirectory() as copy:
+            shutil.copytree(Path(self.root) / "esoi", Path(copy) / "esoi")
+            init_bare(Path(copy), say=lambda _: None)
+            tables = type(self)(copy).read()
+            forget(copy)
+        return tables
+
     def apply(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
         with one_writer(self.root):
             forget(self.root)      # what another writer changed since this one last read
-            self.exists = self.exists or (Path(self.root) / MARK).is_file()
+            self.exists = self.exists or marked(Path(self.root))
             return self.written(edit)
 
     def written(self, edit: Mapping[str, Any]) -> Mapping[str, Any]:
         op, table = edit.get("op"), str(edit.get("table") or "")
-        if op == "add" and not self.exists:
-            if table != "intents":
+        if not self.exists and (op == "add" or self.unmarked()):
+            if table != "intents" and not self.unmarked():
                 return {"status": "refused", "reason": "nothing is specified here yet: the intent comes first"}
             if not may_start(Path(self.root)):
                 return {"status": "refused", "reason": "this folder is a home folder or the root of a disk, which is no project"}
@@ -153,9 +176,10 @@ class FolderSpecifications(RepoRecords):
 
     def start(self) -> None:
         from esoi.standards.the_standard.scaffold import init_bare
+        there = self.unmarked()
         init_bare(Path(self.root), say=lambda _: None)
         self.exists = True
-        self.started = "These are the first notes here, so they started the folder esoi/ (and esoi.toml). To keep none in this repository: git config ahohs.keep off"
+        self.started = ("The notes in esoi/ had no esoi.toml yet, so one was added." if there else "These are the first notes here, so they started the folder esoi/ (and esoi.toml).") + " To keep none in this repository: git config ahohs.keep off"
 
     def add_intent(self, fields: Dict[str, Any]) -> Mapping[str, Any]:
         from esoi.structure.intent_registry import add_intent

@@ -62,6 +62,34 @@ def test_a_rule_in_passing_starts_the_specifications_and_the_next_session_is_sho
     assert RULE["claim"] in shown and not silent.asked      # and no model is needed to find it
 
 
+def test_specifications_without_a_settings_file_are_read_and_added_to(folder):
+    specified(folder, [INTENT, RULE])[0].settle({"words": WORDS})
+    (folder / "esoi.toml").unlink()
+    later, _ = specified(folder, [dict(RULE, about=["bakery-newsletter"], claim="The newsletter goes out on Fridays.", words="It goes out on Fridays")])
+    assert RULE["claim"] in later.bearing("Write the next newsletter.")
+    assert not (folder / "esoi.toml").exists()      # reading changes nothing
+    kept = later.settle({"words": "It goes out on Fridays."})
+    assert kept[0] == "The newsletter goes out on Fridays." and kept[-1].startswith("The notes in esoi/ had no esoi.toml yet") and len(kept) == 2
+    assert RULE["claim"] in specified(folder)[0].bearing("Write the next newsletter.")
+
+
+def test_settings_in_a_pyproject_count(folder):
+    from hubofhubs.intelligence.critical_thinking.esoi_application.folder_specifications import project_of
+    (folder / "pyproject.toml").write_text("[tool.other]\n", encoding="utf-8")
+    assert project_of(folder) is None
+    (folder / "pyproject.toml").write_text("[tool.esoi]\n", encoding="utf-8")
+    assert project_of(folder / "sub") == folder
+
+
+def test_the_only_way_that_is_written_is_not_the_one_in_use_unless_somebody_chose_it(folder):
+    from hubofhubs.intelligence.critical_thinking.esoi_application.folder_specifications import FolderSpecifications
+    way = {"type": "solution", "as": "write", "name": "Write the newsletter", "approach": "Write it on Fridays.", "purpose": "Give customers news.", "measures_of_success": "Customers read it.", "words": "Which subject line is best"}
+    other = {"type": "alternative", "about": "write", "name": "Write it daily", "description": "One short letter a day.", "words": "Which subject line is best"}
+    specified(folder, [INTENT, way, other])[0].settle({"words": WORDS})
+    row = next(iter(FolderSpecifications(folder).read()["implementations"].values()))
+    assert row["name"] == "Write it daily" and not row.get("in_use")
+
+
 def test_words_nobody_said_are_not_written_and_are_given_back_once(folder):
     made_up = {**RULE, "words": "never use the colour red"}
     only, model = specified(folder, [INTENT, made_up], [])

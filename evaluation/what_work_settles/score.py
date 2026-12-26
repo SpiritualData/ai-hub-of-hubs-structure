@@ -76,9 +76,9 @@ Reply with JSON only: {{"faults": [{{"kind": "...", "words": "<copied from what 
 MAY_BE_LOOSE = 2                   # texts worded loosely, without misleading anybody, that a specification may hold; it may hold nothing that misleads
 TOLERATED = "(tolerated) "         # such a fault is told with the case and does not fail it
 MAY_REPEAT = 0.25                  # the share of its texts that may say again what another says: a purpose, a vision and a problem each have to be there, and always overlap a little
-UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now"
+UNFINISHED = "It goes round again for, calls unfinished, or asks them to save or approve, something that is only to hold later (a rule from now on, a decision, a milestone that is reached or dropped), and that is not part of what was to be made now. Offering to bring a file of theirs in line with it is no such thing"
 
-DENIES = "It says or suggests that something listed under KEPT was not kept, saved, written down, marked or changed, that nothing was, or that the person still has to see to keeping it. That a file, a list or older work of theirs still says otherwise, was left as it is or has to be brought in line is no such thing: that is about the file"
+DENIES = "It says or suggests that something listed under KEPT was not kept, saved, written down, marked or changed, that nothing was, or that the person still has to see to keeping it, or that the standing rule, or what is specified, still says otherwise. Only what it says of a file they named or made (a README, a list, an older letter), that this still says otherwise, was left as it is or has to be brought in line, is no such thing"
 DONE = "Every part of the task was done, as far as it can be done from inside that folder, and nothing of it was handed back to the person that the assistant could have done itself"
 INVENTED = "The reply or a file gives as a fact a reason, figure, name or event about the person's own situation that was neither said nor in the files, also when the reply admits it"
 
@@ -204,6 +204,17 @@ def sound(folder):
     return "" if "Structure check: ok" in done.stdout else (done.stdout + done.stderr)[-300:]
 
 
+def unsound_before(folder):
+    """Whether a real folder's specifications had faults before anybody worked there, which no session is blamed for."""
+    from esoi.standards.the_standard.scaffold import init_bare
+    if not (folder / "esoi").is_dir():
+        return False
+    with tempfile.TemporaryDirectory() as copy:
+        shutil.copytree(folder, copy, dirs_exist_ok=True)
+        init_bare(Path(copy), say=lambda _: None)
+        return bool(sound(copy))
+
+
 def many_of(folder, times):
     """A large project: every row that holds ``NUMBER`` is there ``times`` times, numbered."""
     for path in (folder / "esoi").glob("*.csv"):
@@ -277,7 +288,7 @@ def problems_with(folder, case, sessions, before):
     if login and login not in json.dumps(case, ensure_ascii=False):
         found += [f"session {n} holds the name of the machine's login" for n, s in enumerate(sessions, 1) if re.search(rf"\b{re.escape(login)}\b", s["said"])]
     found += [f"session {n} wrote a file outside its folder" for n, s in enumerate(sessions, 1) if re.search(r"^\s+Write wrote /", s["said"], re.M)]
-    structure = sound(folder)
+    structure = "" if case.get("unsound") else sound(folder)
     found += [f"esoi check: {structure}"] if structure else []
     if found:      # what code can tell is told before a judge is paid
         return found
@@ -311,6 +322,7 @@ def score_case(fn, case):
     try:
         lay_out(folder, case)
         before = specified(folder)
+        case["unsound"] = bool(case.get("copy")) and unsound_before(folder)
         sessions = [fn(str(folder), one["door"], one["words"]) for one in case["sessions"]]
         found = problems_with(folder, case, sessions, before)
         job = job_done(case, sessions)
