@@ -27,6 +27,7 @@ intelligence/critical_thinking/decision_check/mistakes.py,distill,ask,1
 intelligence/critical_thinking/decision_check/remainder.py,cohere,ask,1
 intelligence/critical_thinking/esoi_application/elicit.py,build,ask,1
 intelligence/critical_thinking/esoi_application/elicit.py,together,ask,1
+intelligence/critical_thinking/esoi_application/folder_specifications.py,add_intent,add_intent.plan,1
 intelligence/critical_thinking/goal_completion/critical_data.py,declare.view,ask,1
 intelligence/critical_thinking/goal_completion/critical_data.py,judge_answer,ask,1
 intelligence/critical_thinking/goal_completion/goal_completion.py,decide_stop,plumbing.ask,1
@@ -39,6 +40,7 @@ intelligence/critical_thinking/response_quality/structure_callers.py,send,plumbi
 intelligence/critical_thinking/solution_passes/depth.py,verbatim_combine.combine,ask,1
 intelligence/critical_thinking/solution_passes/passes.py,consider,plumbing.ask,1
 intelligence/critical_thinking/structure_in_conversation/advisory.py,advisory_checks,ask,2
+intelligence/critical_thinking/what_work_settles/settle.py,settle,self.ask,1
 intelligence/mind/delegation/delegation.py,from_sources,plumbing.ask,1
 intelligence/mind/planner/replan.py,replan,planner.plan,1
 intelligence/mind/reference_resolver/resolving.py,resolve,ask,1
@@ -59,7 +61,7 @@ world/learning/recorded_research.py,plan,plan,1
 world/learning/systematic_review.py,say,plumbing.ask,1
 world/model_plumbing/model.py,answer_with_reasoning,provider.answer,1
 world/model_plumbing/model.py,plan_with_step,provider.plan,2
-world/model_plumbing/vendor_model_caller/anthropic.py,create,messages.create,1
+world/model_plumbing/vendor_model_caller/anthropic.py,create,messages.create,2
 world/model_plumbing/vendor_model_caller/gemini.py,request,models.generate_content,2
 world/model_plumbing/vendor_model_caller/openai.py,answer,self.complete,1
 world/model_plumbing/vendor_model_caller/openai.py,complete,completions.create,1

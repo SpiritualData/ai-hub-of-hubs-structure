@@ -60,6 +60,7 @@ class Writing:
     ids: Dict[str, str] = field(default_factory=dict)
     new: List[str] = field(default_factory=list)      # the ids of what was added
     plan: bool = False                             # whether they describe a project or a plan of their own
+    ideal_asked: bool = False                      # whether a plan without an ideal was given back for one
     kept: List[str] = field(default_factory=list)
     refused: List[str] = field(default_factory=list)
 
@@ -89,7 +90,16 @@ class Writing:
                [f"the solution [{ident}] {self.name_of(ident)!r} says for no problem that it solves it: add its problem_ids with a change, and the problem first if it is not there"
                 for ident in self.new if ident in solutions and not linked(solutions[ident], "problem_ids")] + \
                (["they describe a plan and it has no solution yet: add one for each strand of the work, by which it can be carried out and finished, with what is done in an order as its milestones"]
-                if self.plan and not solutions else [])
+                if self.plan and not solutions else []) + self.without_an_ideal()
+
+    def without_an_ideal(self) -> List[str]:
+        """A plan that says what is wrong and not yet what good looks like, by which one way is told to be better than another. Asked once, since their words may not say it."""
+        problems = [ident for ident in self.new if ident in live(self.tables.get("problems", {}))]
+        if not self.plan or not problems or self.ideal_asked or live(self.tables.get("ideals", {})):
+            return []
+        self.ideal_asked = True
+        return [f"the plan has no ideal yet: when their words say what good looks like for {' or '.join(f'[{ident}]' for ident in problems)}, add it as an ideal with its problem_ids, "
+                "and add its id to the ideal_ids of the solution with a change"]
 
     def place(self, given: Any, *tables: str) -> str:
         """The id that a place given in the reading stands for."""

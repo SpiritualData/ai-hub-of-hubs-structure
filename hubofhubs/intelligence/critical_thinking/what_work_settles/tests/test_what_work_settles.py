@@ -157,6 +157,16 @@ def test_a_plan_with_no_solution_is_given_back(folder):
     assert "it has no solution yet" in model.asked[1]
 
 
+def test_a_plan_without_an_ideal_is_given_back_for_one_once(folder):
+    problem = {"type": "problem", "as": "p", "name": "Nobody opens it", "description": "Customers do not open the newsletter.", "words": "Nobody opens it"}
+    solution = {"type": "solution", "as": "s", "name": "Write it better", "approach": "Write one good thing.", "purpose": "Serve readers.", "measures_of_success": "A third open it.", "problem_ids": ["p"],
+                "words": "a third to open it"}
+    only, model = specified(folder, [INTENT, problem, solution], [], [])
+    model.plan = True
+    only.settle({"words": "Nobody opens it. I want a third to open it."})
+    assert "has no ideal yet" in model.asked[1] and len(model.asked) == 2      # their words may say none, so it is not asked again
+
+
 def test_what_another_session_wrote_meanwhile_is_seen(folder):
     open_since_morning = FolderSpecifications(folder)
     assert not open_since_morning.read("")
